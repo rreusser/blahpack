@@ -155,7 +155,10 @@ function view( p, shape, f, layout, rng ) {
 	let len;
 	const offset = rng.int( 0, 3 );
 	if ( shape.length === 2 ) {
-		const pad = rng.int( 0, 2 );
+		// Never tight in the bit-exact layout: the reference's leading
+		// dimension is padded, and a kernel may take another path for
+		// contiguous storage (zunbdb6, 1 ULP); row-major views may be tight.
+		const pad = rng.int( ( layout === 'row-major' ) ? 0 : 1, 2 );
 		if ( layout === 'row-major' ) {
 			strides = [ shape[ 1 ] + pad, 1 ];
 		} else {

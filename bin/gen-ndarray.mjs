@@ -76,6 +76,16 @@ const MATH = {
 // Local names the generated code uses itself.
 const RESERVED = new Set( [ 'strided', 'workspace', 'ndarray', 'out', 'ws', 'result', 'info', 'bindDim', 'checkDim', 'checkArray', 'strides', 'checkAtLeast', 'alloc', 'format', 'min', 'max', 'abs' ] );
 
+// Routines whose inputs the generic harness (test/harness/ndarray-form.js)
+// cannot draw within their contract, so their forms cannot be tested
+// (ticket 0135).
+const EXCLUDE = {
+	'dlasd2': 'IDXQ must sort each subproblem; random permutations are out of contract (ticket 0135)',
+	'dlarrb': 'bisection on random intervals does not terminate (ticket 0135)',
+	'dlarrj': 'bisection on random intervals does not terminate (ticket 0135)',
+	'zlascl': 'band types read A as band storage the spec shape does not describe (ticket 0135)'
+};
+
 function skip( reason ) {
 	const e = new Error( reason );
 	e.skip = true;
@@ -230,6 +240,9 @@ function helperOf( dir ) {
 }
 
 function generate( m ) {
+	if ( EXCLUDE[ m.routine ] ) {
+		skip( `excluded: ${EXCLUDE[ m.routine ]}` );
+	}
 	const spec = specLib.load( m.routine );
 	const R = m.routine;
 	const params = spec.params;

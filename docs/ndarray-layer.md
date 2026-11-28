@@ -47,7 +47,7 @@ lib/lapack/zggev/
   lib/zggev.js       layout form (order, leading dimensions)
   lib/strided.js     offset form (was ndarray.js)
   lib/base.js        kernel; never public
-  lib/ndarray/…      ndarray-object form, where it fits
+  lib/ndarray.js     ndarray-object form, where it fits (generated: bin/gen-ndarray.mjs)
 dist/lapack/zggev.js, dist/lapack/zggev/ndarray.js   browser builds of the same subpaths
 ```
 
@@ -68,7 +68,7 @@ names. The package is unpublished, so no step keeps compatibility aliases.
 | 3 | Drop the `base` level from every module path, so modules live at `lib/<pkg>/<routine>` (done: `bin/codemod-flatten.mjs`, rerunnable; CI runs its `--check`) | ticket 0125 |
 | 4 | Rename the offset form: `ndarray.js` to `strided.js`, `.ndarray` to `.strided`, and the tooling's name for `<routine>.js` from `strided` to `wrapper` (done: `bin/codemod-strided.mjs`, rerunnable; CI runs its `--check`) | ticket 0126 |
 | 5a | Move each layout wrapper's `null`-workspace allocation into a shared `lib/workspace.js`, so every entry point that accepts `null` sizes workspace the same way (done: `bin/codemod-workspace-helper.mjs`, rerunnable; CI runs its `--check`; CONVENTIONS D5e) | ticket 0111 |
-| 5b | Generate the opt-in ndarray-object form `lib/ndarray.js` from `spec/*.json`, exported at `<pkg>/<routine>/ndarray` and allocating through `lib/workspace.js`: pilot on zggev, zggbal, dgesv, dgeev, dpotrf and dstevx, then roll out in waves | ticket 0111 |
+| 5b | Generate the opt-in ndarray-object form `lib/ndarray.js` from `spec/*.json`, exported at `<pkg>/<routine>/ndarray` and allocating through `lib/workspace.js` (done for 562 routines: `bin/gen-ndarray.mjs`, CONVENTIONS S15; CI runs its `--check`; `node bin/gen-ndarray.mjs --report` says why each other routine has none; four excluded, ticket 0135) | ticket 0111 |
 | 6 | Publish this package and verify the `npm:` import in Observable, including the best-guess CDN layout | ticket 0112 |
 | — | Any time: inline option checks to cut about 17 KB from each browser bundle | ticket 0114 |
 
@@ -177,20 +177,42 @@ It is out of scope for the first version.
 
 ### Pilot
 
-One routine per hard case, before generating everything: zggbal
-(square, complex), dgesv (rectangular RHS, `IPIV` output), dgeev (workspace,
-optional eigenvectors), one banded solver (dgbsv), and dstevx (run-time
-output count).
+The generator was piloted on zggbal (square, complex), dgesv (rectangular
+RHS, `IPIV` output), dgeev (workspace, optional eigenvectors), dpotrf, dstevx
+(run-time output count) and zggev, then run over every routine. Banded
+routines get no form (above), so dgbsv is not among them.
+
+### As built (step 5b)
+
+- **Return keys are the spec's parameter names** (`IPIV`, `ALPHA`, `w`, `m`),
+  the same names the other two forms' parameters have.
+- **Outputs are allocated column-major**, with stdlib's
+  `@stdlib/ndarray/base/ctor`, at the spec's shape. An output a flag leaves
+  unreferenced (zggev's `VL` with `jobvl = 'no-vectors'`) is still allocated
+  at full size, and a run-time count (dstevx's `m`) is returned beside the
+  full-size arrays rather than as a slice of them (ticket 0111).
+- **An empty array's strides** may be 0 (stdlib gives `[ 1, 0 ]` for shape
+  `[ 0, 3 ]`); the form passes non-zero ones, since `strided.js` rejects 0.
+- **Validation before allocation:** `strided.js` validates; a workspace size
+  computed from invalid arguments can be negative or NaN, so a failed
+  allocation passes empty workspaces and `strided.js` reports the argument.
+- **Types:** each parameter is typed with `@stdlib/types/ndarray`
+  (`float64ndarray`, `complex128ndarray`, `int32ndarray`, `uint8ndarray`), so
+  a stdlib ndarray passes with no cast and one of the wrong dtype is a type
+  error (`types/callers/ndarray-forms.js`). The package does not yet point
+  TypeScript consumers at any declarations (ticket 0134).
 
 ## Testing
 
-- **Replay:** every call the existing `test.strided.js` files make, rebuilt as
-  ndarray objects and run through the new layer, must give bit-identical
-  results. This is the same mechanism as `bin/wrapper-replay.mjs`.
-- **Layout invariance:** ndarray views make the harness's layout fuzzing
-  (offsets, negative strides, row/column major) a one-liner per argument.
-- **Typecheck:** the generated `docs/types/index.d.ts` is checked as callers
-  in the same way as the existing forms (S14).
+Each form's generated `test/test.ndarray.js` runs `test/harness/ndarray-form.js`:
+random dimensions, option strings, scalars and arrays drawn from the spec; the
+form on stdlib ndarray views compared with the layout wrapper on column-major
+copies (`WORK = null`). Bit for bit on padded column-major views with offsets,
+to rounding on row-major ones; the form's argument checks (non-ndarray, wrong
+dtype or rank, each extent one short). Calls outside a routine's contract are
+recognized and not compared: the reference is rerun with other poison outside
+the logical elements, and a NaN from finite inputs marks one
+(test/harness/LEARNINGS.md 2026-11-28).
 
 ## Distribution
 

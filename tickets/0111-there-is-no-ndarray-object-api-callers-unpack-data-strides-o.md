@@ -50,8 +50,14 @@ not the matrix's shape. Those 177 routines get no ndarray form for now.
   allocation of 437 layout wrappers into `lib/<pkg>/<routine>/lib/workspace.js`
   (`bin/codemod-workspace-helper.mjs`; CONVENTIONS D5e), so the ndarray form
   can allocate exactly what the wrapper does. `ztgsen` is exempt: its null
-  checks are nested in the `ijob`/`wantq` branches. Step 5b, the generator, is
-  what remains.
+  checks are nested in the `ijob`/`wantq` branches.
+- Progress: step 5b generated the ndarray-object form for 562 routines
+  (`bin/gen-ndarray.mjs`, CONVENTIONS S15; `--report` lists why the other 353
+  have none; four are excluded under ticket 0135). Left on this ticket:
+  outputs that a flag leaves unreferenced are still allocated at full size
+  (zggev's `VL` with `jobvl = 'no-vectors'`); a run-time count (dstevx's `m`)
+  is returned beside full-size arrays, not as views sliced to it; the module
+  README and docs site do not yet document the ndarray form.
 
 ## Reproduce
 

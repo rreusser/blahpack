@@ -22,14 +22,16 @@ function ticket( id, title, body ) {
 
 function repo() {
 	const dir = fs.mkdtempSync( path.join( os.tmpdir(), 'tickets-test-' ) );
-	const git = ( ...args ) => execFileSync( 'git', args, { 'cwd': dir, 'encoding': 'utf8', 'stdio': [ 'ignore', 'pipe', 'pipe' ] } );
+	// A fixed identity for every git call: CI runners have none, so a commit or merge would fail there.
+	const ident = { 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@t', 'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@t' };
+	const git = ( ...args ) => execFileSync( 'git', args, { 'cwd': dir, 'encoding': 'utf8', 'env': Object.assign( {}, process.env, ident ), 'stdio': [ 'ignore', 'pipe', 'pipe' ] } );
 	const put = ( rel, text ) => {
 		fs.mkdirSync( path.dirname( path.join( dir, rel ) ), { 'recursive': true } );
 		fs.writeFileSync( path.join( dir, rel ), text );
 	};
 	const commit = ( msg ) => {
 		git( 'add', '-A' );
-		git( '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', msg );
+		git( 'commit', '-q', '-m', msg );
 	};
 	const tickets = ( ...args ) => {
 		const env = Object.assign( {}, process.env );
@@ -127,7 +129,7 @@ test( 'renumber: moves the branch ticket and only the references the branch adde
 		r.put( 'bin/checks.json', '{ "x": { "kind": "ticket", "ticket": "0002" } }\n' );
 		r.put( 'docs/notes.md', 'Main cites ticket 0001.\nBranch b cites ticket 0002 (tickets 0001–0002).\n' );
 		r.commit( 'b: 0002' );
-		r.git( '-c', 'user.name=t', '-c', 'user.email=t@t', 'merge', '-q', '-m', 'merge main', 'origin/main', '-X', 'ours' );
+		r.git( 'merge', '-q', '-m', 'merge main', 'origin/main', '-X', 'ours' );
 		r.put( 'docs/notes.md', 'Main cites ticket 0001.\nMain cites ticket 0002 too.\nBranch b cites ticket 0002 (tickets 0001–0002).\n' );
 		let res = r.tickets( 'collisions' );
 		assert.equal( res.status, 1, res.out );

@@ -84,6 +84,10 @@ const barrelSrc = barrelLines.join( '\n' );
 const exportsMap = { '.': './index.js' };
 for ( const m of modules ) {
 	exportsMap[ m.subpath ] = m.relIndex;
+	// The opt-in ndarray-object form (bin/gen-ndarray.mjs; ticket 0111).
+	if ( existsSync( join( ROOT, m.relIndex.replace( /index\.js$/, 'ndarray.js' ) ) ) ) {
+		exportsMap[ m.subpath + '/ndarray' ] = m.relIndex.replace( /index\.js$/, 'ndarray.js' );
+	}
 }
 
 // Prebuilt browser ESM (bin/build-dist.mjs, run by `prepack`): one file per
@@ -162,6 +166,7 @@ pkg.dependencies = {
 	'@stdlib/complex': STDLIB_VERSION,
 	'@stdlib/constants': STDLIB_VERSION,
 	'@stdlib/math': STDLIB_VERSION,
+	'@stdlib/ndarray': STDLIB_VERSION,
 	'@stdlib/strided': STDLIB_VERSION,
 	'@stdlib/string': STDLIB_VERSION,
 	'@stdlib/types': STDLIB_TYPES_VERSION,

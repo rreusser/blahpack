@@ -28,6 +28,7 @@
 	"include": [
 		"types/jsdoc-aliases.d.ts",
 		"types/callers/globals.d.ts",
+		"types/callers/ndarray-forms.js",
 		"lib/*/*/lib/*.js",
 		"lib/*/*/benchmark/*.js",
 		"lib/*/*/examples/*.js"

@@ -46,6 +46,13 @@ not the matrix's shape. Those 177 routines get no ndarray form for now.
 - Spec roles that the shapes alone cannot settle (counted over `spec/*.json`
   params): `banded` 103, `packed` 123, `state` 4.
 
+- Progress: step 5a (docs/ndarray-layer.md) moved the `null`-workspace
+  allocation of 437 layout wrappers into `lib/<pkg>/<routine>/lib/workspace.js`
+  (`bin/codemod-workspace-helper.mjs`; CONVENTIONS D5e), so the ndarray form
+  can allocate exactly what the wrapper does. `ztgsen` is exempt: its null
+  checks are nested in the `ijob`/`wantq` branches. Step 5b, the generator, is
+  what remains.
+
 ## Reproduce
 
 ```bash

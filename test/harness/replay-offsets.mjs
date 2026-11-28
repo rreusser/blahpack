@@ -4,6 +4,8 @@
 * reports the length `n` it used and the source text of its stride argument
 * (`globalThis.__replayLens`). The wrapper's negative-stride offsets are then
 * checked against the length the call actually touches (ticket 0068).
+* The wrapper's `lib/workspace.js`, where its null-workspace allocations are
+* (step 5a of docs/ndarray-layer.md), is rewritten the same way.
 */
 
 import { register } from 'node:module';
@@ -79,8 +81,14 @@ function transform( src ) {
 	return out;
 }
 
+// The `lib/workspace.js` beside the target wrapper.
+function workspaceOf( wrapper ) {
+	const m = /\/([^/]+)\/lib\/([^/]+)\.js$/.exec( wrapper || '' );
+	return ( m && m[ 1 ] === m[ 2 ] ) ? wrapper.replace( /[^/]+\.js$/, 'workspace.js' ) : null;
+}
+
 export async function load( url, context, nextLoad ) {
-	if ( target && url === target ) {
+	if ( target && ( url === target || url === workspaceOf( target ) ) ) {
 		const res = await nextLoad( url, context );
 		return { 'format': 'module', 'source': transform( String( res.source ) ), 'shortCircuit': true };
 	}

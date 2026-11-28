@@ -44,7 +44,14 @@ const ALLOC = /\b[A-Za-z]*work\s*===?\s*(?:null|void 0)[\s\S]{0,400}?=\s*new\s+\
 function analyze( r ) {
 	const dir = moduleDir( r );
 	const wrapper = dir && path.join( dir, 'lib', r + '.js' );
-	if ( !wrapper || !fs.existsSync( wrapper ) || !ALLOC.test( fs.readFileSync( wrapper, 'utf8' ) ) ) {
+	if ( !wrapper || !fs.existsSync( wrapper ) ) {
+		return null;
+	}
+	// The allocation is in the wrapper or, since step 5a of
+	// docs/ndarray-layer.md, in the lib/workspace.js it calls.
+	const helper = path.join( dir, 'lib', 'workspace.js' );
+	const alloc = fs.readFileSync( wrapper, 'utf8' ) + ( fs.existsSync( helper ) ? '\n' + fs.readFileSync( helper, 'utf8' ) : '' );
+	if ( !ALLOC.test( alloc ) ) {
 		return null;
 	}
 	const tdir = path.join( dir, 'test' );

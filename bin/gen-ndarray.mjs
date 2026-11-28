@@ -74,7 +74,7 @@ const MATH = {
 	'abs': '@stdlib/math/base/special/abs/lib/index.js'
 };
 // Local names the generated code uses itself.
-const RESERVED = new Set( [ 'strided', 'workspace', 'ndarray', 'out', 'ws', 'result', 'info', 'bindDim', 'checkDim', 'checkArray', 'strides', 'checkAtLeast', 'alloc', 'format', 'min', 'max', 'abs' ] );
+const RESERVED = new Set( [ 'strided', 'workspace', 'ndarray', 'out', 'ws', 'result', 'info', 'bindDim', 'bound', 'checkDim', 'checkArray', 'strides', 'checkAtLeast', 'alloc', 'format', 'min', 'max', 'abs' ] );
 
 // Routines whose inputs the generic harness (test/harness/ndarray-form.js)
 // cannot draw within their contract, so their forms cannot be tested
@@ -503,6 +503,14 @@ function generate( m ) {
 			condChecks.push( { src: logical( specText( a.ast ) ), ref, label } );
 		}
 	}
+	// A dimension bound on every path, but in different branches (dgemm's K),
+	// is still `number|undefined` to tsc: say it is bound.
+	for ( const d of dimDecl ) {
+		if ( !sure.has( d ) ) {
+			body.push( `\t${d} = bound( ${d} );` );
+			ctx.helpers.add( 'bound' );
+		}
+	}
 	for ( const c of [ ...checks, ...condChecks ] ) {
 		exprText( c.src, ctx, c.label );
 		body.push( `\tcheckAtLeast( ${c.ref}, ${c.src}, '${c.label}' );` );
@@ -650,6 +658,9 @@ function generate( m ) {
 	}
 	if ( ctx.helpers.has( 'checkDim' ) ) {
 		fns.push( CHECK_DIM );
+	}
+	if ( ctx.helpers.has( 'bound' ) ) {
+		fns.push( BOUND );
 	}
 	if ( /checkAtLeast\(/.test( body.join( '\n' ) ) ) {
 		fns.push( CHECK_AT_LEAST );
@@ -805,6 +816,17 @@ function strides( x ) {
 		}
 	}
 	return x.strides;
+}`;
+
+const BOUND = `/**
+* Returns a dimension that every flag combination has bound (for tsc).
+*
+* @private
+* @param {(integer|undefined)} value - dimension
+* @returns {integer} the dimension
+*/
+function bound( value ) {
+	return /** @type {integer} */ ( value );
 }`;
 
 const CHECK_DIM = `/**

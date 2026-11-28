@@ -284,8 +284,10 @@ function checkNdarrayForm( test, o ) {
 	function build( seed, layout, supplyOut, poison ) {
 		const rng = new RNG( seed );
 		const env = {};
+		// A dimension no shape binds stays an argument; it is often a block
+		// size (dsytri_3x's nb), and 0 would never advance, so draw it >= 1.
 		dims.forEach( ( p ) => {
-			env[ p.name ] = rng.int( 0, 4 );
+			env[ p.name ] = rng.int( positional.includes( p.name ) ? 1 : 0, 4 );
 		} );
 		flags.forEach( ( p ) => {
 			env[ p.name ] = rng.pick( optionValues[ p.name ] );
@@ -353,7 +355,8 @@ function checkNdarrayForm( test, o ) {
 		if ( a.error || b.error ) {
 			return Boolean( a.error && b.error && a.error.constructor === b.error.constructor );
 		}
-		const snap = ( r, kk ) => [ r.value, ...Object.values( kk.scalarArrays ).map( ( x ) => Array.from( flat( x ) ) ), ...Object.values( kk.arrays ).map( ( x ) => elementsOfCanonical( x.ref, x.shape, x.f.w, x.ld ) ) ];
+		// A returned array is one of the arrays below (with its padding).
+		const snap = ( r, kk ) => [ ( typeof r.value === 'object' ) ? null : r.value, ...Object.values( kk.scalarArrays ).map( ( x ) => Array.from( flat( x ) ) ), ...Object.values( kk.arrays ).map( ( x ) => elementsOfCanonical( x.ref, x.shape, x.f.w, x.ld ) ) ];
 		return sameDeep( snap( a, ka ), snap( b, kb ) );
 	}
 
@@ -375,7 +378,7 @@ function checkNdarrayForm( test, o ) {
 			// The same call with other poison outside the logical elements: a
 			// different result means the routine read outside its arrays (an
 			// index scalar out of range), so the case says nothing.
-			const k2 = build( 1000 + c, layout, c % 2 === 1, 1e300 );
+			const k2 = build( 1000 + c, layout, c % 2 === 1, 3.25 );
 			if ( !sameRun( want, run( o.wrapper, k2.wargs ), k, k2 ) ) {
 				continue;
 			}

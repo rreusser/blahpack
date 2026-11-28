@@ -32,11 +32,15 @@ const DIR = path.resolve( ROOT, ( args.indexOf( '--dir' ) >= 0 ) ? args[ args.in
 const RUNTIME = '_stdlib.js';
 
 // Gzipped bytes, about 30% above what the build measured when it was added
-// (runtime 21.5 KB, largest routine zhegvx 33.8 KB, total 4.2 MB).
+// (runtime 21.5 KB, largest routine zhegvx 33.8 KB, total 4.2 MB). Raised for
+// the ndarray-object forms (ticket 0111), which add stdlib's ndarray
+// constructor to the runtime (28.8 KB) and one file per form, each bundling
+// its routine as every routine file does (total 7.4 MB; a page downloads only
+// the files it imports, so the per-file budget is what a browser sees).
 const BUDGET = {
-	runtime: 28 * 1024,
+	runtime: 36 * 1024,
 	largestRoutine: 44 * 1024,
-	total: 5.5 * 1024 * 1024
+	total: 9.5 * 1024 * 1024
 };
 
 // Each case runs as `( ...defaultExports ) => result` against the routines it

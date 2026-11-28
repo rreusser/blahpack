@@ -246,7 +246,7 @@ function check( mod ) {
 			// The wrapper allocates through lib/workspace.js when it has one
 			// (step 5a of docs/ndarray-layer.md): scan both.
 			var allocFiles = [ routineWrapperPath, path.join( mod.dir, 'lib', 'workspace.js' ) ];
-			var WRONG_CPLX_RE = /\b(WORK\d*)\s*=\s*new\s+(Float64Array|Float32Array)\s*\(/;
+			var WRONG_CPLX_RE = /\b(WORK\d*)\s*=\s*new\s+(Float64Array|Float32Array)\s*\(/i;
 			var wl, wt, cm, af, wrapperLines;
 			for ( af = 0; af < allocFiles.length; af++ ) {
 				wrapperLines = ( util.readFile( allocFiles[ af ] ) || '' ).split( '\n' );

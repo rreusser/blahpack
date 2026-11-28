@@ -1,9 +1,10 @@
 ---
 id: 0134
 title: TypeScript consumers get no types: package.json exports name no declaration files, so every import is untyped
-status: open
+status: resolved
 area: dist
 opened: 2026-11-28
+resolved: 2026-11-28
 ---
 
 ## Problem
@@ -34,3 +35,7 @@ string is not caught. This matters most for the ndarray-object form (ticket
 ```bash
 node -e "const p=require('./package.json');console.log(p.types, p.typesVersions, p.exports['./lapack/zggev'])"
 ```
+
+## Resolution
+
+package.json exports name dist/types/ declarations (bin/build-types.mjs, emitted by tsc from the JSDoc that npm run typecheck checks, aliases published as a module, stdlib implementation imports rewritten to package subpaths); top-level types too; prepack builds them; CI's check:types type-checks a strict consumer of the packed package under nodenext and bundler resolution with skipLibCheck off, and requires each of four wrong calls to fail with its own error code.

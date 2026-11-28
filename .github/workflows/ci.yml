@@ -309,6 +309,8 @@ jobs:
         run: npm run build:dist
       - name: dist/ is self-contained, loads in Chromium, matches Node, fits its budget
         run: npm run check:dist
+      - name: "The published TypeScript declarations build (ticket 0134)"
+        run: npm run build:types
 
   # Generated files are in sync + the published package imports and runs.
   package:
@@ -352,3 +354,6 @@ jobs:
               });
             });
           "
+
+      - name: "TypeScript consumers type-check against the packed declarations (ticket 0134)"
+        run: npm run check:types -- --tarball "$(ls -- *.tgz)"

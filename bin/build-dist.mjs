@@ -40,7 +40,7 @@ const entries = {};
 for ( const [ sub, file ] of Object.entries( pkg.exports ) ) {
 	const m = /^\.\/(\w+\/\w+(?:\/ndarray)?)$/.exec( sub );
 	if ( m ) {
-		entries[ m[ 1 ] ] = path.join( ROOT, file );
+		entries[ m[ 1 ] ] = path.join( ROOT, ( typeof file === 'string' ) ? file : file.default );
 	}
 }
 if ( Object.keys( entries ).length === 0 ) {
@@ -60,7 +60,13 @@ for ( const o of Object.values( scan.metafile.outputs ) ) {
 }
 const ids = new Map( [ ...specs ].sort().map( ( s, i ) => [ s, `s${i}` ] ) );
 
-fs.rmSync( OUT, { recursive: true, force: true } );
+// Everything but dist/types/, which bin/build-types.mjs owns (ticket 0134).
+fs.mkdirSync( OUT, { recursive: true } );
+for ( const e of fs.readdirSync( OUT ) ) {
+	if ( e !== 'types' ) {
+		fs.rmSync( path.join( OUT, e ), { recursive: true, force: true } );
+	}
+}
 
 // Pass 2: the vendored runtime, one named export per specifier.
 const runtime = await build( {

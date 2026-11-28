@@ -543,7 +543,17 @@ function generate( m ) {
 			const p = names.get( h.toLowerCase() );
 			return p.role === 'workspace' ? 'null' : p.name;
 		} );
-		body.push( `\tconst ws = workspace( ${args.join( ', ' )} );` );
+		// strided.js validates the arguments; the layout wrapper validates
+		// before it allocates, the form only after. Sizes computed from
+		// invalid arguments can be negative or NaN, so a failed allocation
+		// passes empty workspaces and lets strided.js say which is invalid.
+		const empty = helper.returns.map( ( r ) => {
+			const w = workspaces.find( ( x ) => x.name.toLowerCase() === r.toLowerCase() );
+			const ctor = DTYPES[ w.dtype ][ 1 ];
+			ctors.add( ctor );
+			return `\t\t\t'${r}': new ${ctor}( 0 )`;
+		} );
+		body.push( '\tlet ws;', '\ttry {', `\t\tws = workspace( ${args.join( ', ' )} );`, '\t} catch ( err ) {', '\t\tws = {', empty.join( ',\n' ), '\t\t};', '\t}' );
 	}
 	// The strided call, group by group.
 	const call = [];

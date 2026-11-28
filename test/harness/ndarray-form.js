@@ -86,9 +86,15 @@ function fill( p, shape, rng ) {
 	const [ , Ctor, w ] = DTYPE[ p.dtype ];
 	const n = shape.reduce( ( a, b ) => a * b, 1 );
 	const vals = new Float64Array( n * w );
+	// Integer inputs are pivots or permutations (0-based, S12): a random
+	// permutation of 0..n-1 is valid as either (dlapmt follows K's cycles).
+	const perm = [];
+	for ( let i = 0; i < n; i++ ) {
+		perm.splice( rng.int( 0, i ), 0, i );
+	}
 	for ( let i = 0; i < n; i++ ) {
 		if ( p.dtype === 'int32' ) {
-			vals[ i ] = rng.int( 0, Math.max( 0, ( shape[ 0 ] || 1 ) - 1 ) );
+			vals[ i ] = perm[ i ];
 		} else if ( p.dtype === 'bool' ) {
 			vals[ i ] = rng.int( 0, 1 );
 		} else {
@@ -120,12 +126,14 @@ function flat( arr ) {
 	return arr;
 }
 
-// Column-major storage holding `vals`, leading dimension `ld`, with three
-// trailing slots; every slot outside the logical elements is `poison`.
-function canonical( f, shape, ld, poison ) {
+// Column-major storage holding `vals`, leading dimension `ld`, with four
+// columns and 32 slots of slack; every slot outside the logical elements
+// is `poison`.
+function canonical( f, shape, ld, poison, vs ) {
 	const cols = ( shape.length === 2 ) ? shape[ 1 ] : 1;
 	const rows = shape[ 0 ];
-	const data = typed( f.Ctor, f.w, ( ld * cols ) + 3 );
+	const step = ( shape.length === 2 ) ? 1 : vs;
+	const data = typed( f.Ctor, f.w, ( ld * ( cols + 4 ) * step ) + 32 );
 	const fl = flat( data );
 	if ( f.Ctor !== Int32Array && f.Ctor !== Uint8Array ) {
 		fl.fill( poison );
@@ -133,7 +141,7 @@ function canonical( f, shape, ld, poison ) {
 	for ( let j = 0; j < cols; j++ ) {
 		for ( let i = 0; i < rows; i++ ) {
 			for ( let c = 0; c < f.w; c++ ) {
-				fl[ ( ( i + ( j * ld ) ) * f.w ) + c ] = f.vals[ ( ( i + ( j * rows ) ) * f.w ) + c ];
+				fl[ ( ( ( i * step ) + ( j * ld ) ) * f.w ) + c ] = f.vals[ ( ( i + ( j * rows ) ) * f.w ) + c ];
 			}
 		}
 	}
@@ -153,14 +161,21 @@ function view( p, shape, f, layout, rng ) {
 		} else {
 			strides = [ 1, shape[ 0 ] + pad ];
 		}
-		len = offset + ( ( shape[ 0 ] + pad ) * ( shape[ 1 ] + pad ) ) + 1;
+		// As much slack as the reference's storage (canonical()): a routine
+		// writing past its array (out of contract) must not differ by that.
+		len = offset + ( ( Math.max( shape[ 0 ], shape[ 1 ] ) + pad + 4 ) * ( Math.max( shape[ 0 ], shape[ 1 ] ) + pad + 4 ) ) + 32;
 	} else {
 		const s = ( layout === 'row-major' ) ? 2 : 1;
 		strides = [ s ];
-		len = offset + ( s * shape[ 0 ] ) + 1;
+		len = offset + ( s * ( shape[ 0 ] + 4 ) * 4 ) + 32;
 	}
 	const data = typed( f.Ctor, f.w, len );
 	const fl = flat( data );
+	// Poisoned as the reference's first run is (NaN): a read outside the
+	// logical elements sees the same value in both.
+	if ( f.Ctor !== Int32Array && f.Ctor !== Uint8Array ) {
+		fl.fill( NaN );
+	}
 	forEach( shape, ( i, j, k ) => {
 		const at = offset + ( i * strides[ 0 ] ) + ( ( shape.length === 2 ) ? j * strides[ 1 ] : 0 );
 		for ( let c = 0; c < f.w; c++ ) {
@@ -198,12 +213,13 @@ function elementsOf( x, w ) {
 	return out;
 }
 
-function elementsOfCanonical( data, shape, w, ld ) {
+function elementsOfCanonical( data, shape, w, ld, vs ) {
 	const out = [];
 	const fl = flat( data );
+	const step = ( shape.length === 2 ) ? 1 : vs;
 	forEach( shape, ( i, j ) => {
 		for ( let c = 0; c < w; c++ ) {
-			out.push( fl[ ( ( i + ( j * ld ) ) * w ) + c ] );
+			out.push( fl[ ( ( ( i * step ) + ( j * ld ) ) * w ) + c ] );
 		}
 	} );
 	return out;
@@ -217,7 +233,9 @@ function agree( got, want, exact, what ) {
 			scale = Math.max( scale, Math.abs( v ) );
 		}
 	}
-	const tol = TOL * ( scale || 1 );
+	// Inputs are O(1): a value much smaller (an error bound of rounding
+	// size, dsysvx's FERR) is noise that a reordered sum changes entirely.
+	const tol = TOL * Math.max( scale, 1 );
 	for ( let i = 0; i < got.length; i++ ) {
 		if ( Object.is( got[ i ], want[ i ] ) ) {
 			continue;
@@ -243,6 +261,13 @@ function scalarValue( p, rng, env ) {
 		return rng.int( 0, 1 ) === 1;
 	}
 	return rng.between( 0, 1 );
+}
+
+function finite( v ) {
+	if ( Array.isArray( v ) ) {
+		return v.every( finite );
+	}
+	return typeof v !== 'number' || Number.isFinite( v );
 }
 
 function sameDeep( a, b ) {
@@ -301,7 +326,11 @@ function checkNdarrayForm( test, o ) {
 			const f = ( p.intent === 'out' ) ? Object.assign( fill( p, shape, rng ), { 'vals': new Float64Array( shape.reduce( ( a, b ) => a * b, 1 ) * DTYPE[ p.dtype ][ 2 ] ) } ) : fill( p, shape, rng );
 			// A generous leading dimension: any the wrapper's LD rule allows.
 			const ld = ( shape.length === 2 ) ? Math.max( 1, shape[ 0 ], ...dims.map( ( d ) => env[ d.name ] ) ) + 2 : shape[ 0 ];
-			arrays[ p.name ] = { p, shape, f, ld, ref: canonical( f, shape, ld, ( poison === void 0 ) ? NaN : poison ), nd: view( p, shape, f, layout, rng ) };
+			// Vectors get the view's stride in the reference too: some
+			// routines branch on a unit stride, as the reference does
+			// (dla_gbamv's INCX = 1 path indexes x differently; its LEARNINGS).
+			const vs = ( layout === 'row-major' ) ? 2 : 1;
+			arrays[ p.name ] = { p, shape, f, ld, vs, ref: canonical( f, shape, ld, ( poison === void 0 ) ? NaN : poison, vs ), nd: view( p, shape, f, layout, rng ) };
 		}
 		// The wrapper's arguments (lint/lib/spec.cjs `wrapper`).
 		const wargs = specLib.takesOrder( spec ) ? [ 'column-major' ] : [];
@@ -315,7 +344,7 @@ function checkNdarrayForm( test, o ) {
 				wargs.push( null );
 			} else if ( isArray( p ) ) {
 				const a = arrays[ p.name ];
-				wargs.push( a.ref, ( g.names.length === 4 ) ? a.ld : 1 );
+				wargs.push( a.ref, ( g.names.length === 4 ) ? a.ld : a.vs );
 			} else if ( p.role === 'scalar' && ( p.intent !== 'in' || isOffsetScalar( p ) ) ) {
 				const [ , Ctor ] = DTYPE[ p.dtype ] || DTYPE.float64;
 				const arr = new Ctor( 1 );
@@ -350,14 +379,19 @@ function checkNdarrayForm( test, o ) {
 		return { env, arrays, wargs, fargs, scalarArrays };
 	}
 
+	// A wrapper run's results: its return value (a returned array is one of
+	// the arrays, with its padding, so it is left out), scalar outputs and
+	// every array's logical elements.
+	function snapshot( r, kk ) {
+		return [ ( typeof r.value === 'object' ) ? null : r.value, ...Object.values( kk.scalarArrays ).map( ( x ) => Array.from( flat( x ) ) ), ...Object.values( kk.arrays ).map( ( x ) => elementsOfCanonical( x.ref, x.shape, x.f.w, x.ld, x.vs ) ) ];
+	}
+
 	// Do two wrapper runs (same values, different poison) agree?
 	function sameRun( a, b, ka, kb ) {
 		if ( a.error || b.error ) {
 			return Boolean( a.error && b.error && a.error.constructor === b.error.constructor );
 		}
-		// A returned array is one of the arrays below (with its padding).
-		const snap = ( r, kk ) => [ ( typeof r.value === 'object' ) ? null : r.value, ...Object.values( kk.scalarArrays ).map( ( x ) => Array.from( flat( x ) ) ), ...Object.values( kk.arrays ).map( ( x ) => elementsOfCanonical( x.ref, x.shape, x.f.w, x.ld ) ) ];
-		return sameDeep( snap( a, ka ), snap( b, kb ) );
+		return sameDeep( snapshot( a, ka ), snapshot( b, kb ) );
 	}
 
 	function run( fn, args ) {
@@ -378,8 +412,19 @@ function checkNdarrayForm( test, o ) {
 			// The same call with other poison outside the logical elements: a
 			// different result means the routine read outside its arrays (an
 			// index scalar out of range), so the case says nothing.
-			const k2 = build( 1000 + c, layout, c % 2 === 1, 3.25 );
+			const k2 = build( 1000 + c, layout, c % 2 === 1, -3.25 );
 			if ( !sameRun( want, run( o.wrapper, k2.wargs ), k, k2 ) ) {
+				continue;
+			}
+			// The reference failed on a value read from outside its storage
+			// (a negative index): the call is out of contract.
+			if ( want.error && /Value: `(?:undefined|NaN)`/.test( want.error.message ) && !/^invalid argument\. (?:First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|\w+th) argument/.test( want.error.message ) ) {
+				continue;
+			}
+			// From finite inputs a call within the routine's contract gives
+			// finite results; a NaN or infinity means it is not (more
+			// selected vectors than columns, M > N where M <= N is assumed).
+			if ( !want.error && !finite( snapshot( want, k ) ) ) {
 				continue;
 			}
 			const got = run( o.form, k.fargs );
@@ -404,7 +449,7 @@ function checkNdarrayForm( test, o ) {
 					nd = ( ret.kind === 'array' && ret.param === name ) ? res : res[ name ];
 				}
 				assert.deepEqual( Array.from( nd.shape ), a.shape, `${where}: ${name} shape` );
-				agree( elementsOf( nd, a.f.w ), elementsOfCanonical( a.ref, a.shape, a.f.w, a.ld ), exact, `${where}: ${name}` );
+				agree( elementsOf( nd, a.f.w ), elementsOfCanonical( a.ref, a.shape, a.f.w, a.ld, a.vs ), exact, `${where}: ${name}` );
 				if ( a.p.intent === 'out' && c % 2 === 1 ) {
 					assert.equal( nd, a.nd, `${where}: out.${name} is the array supplied` );
 				}

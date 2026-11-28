@@ -316,7 +316,8 @@ contains
                 if (isc /= 1 .and. (ib == 2 .or. ib == 3)) cycle
                 ! The unscaled graded 8x8: DGEHRD's Hessenberg form differs from the
                 ! JS one by ~1e-9 relative, so its eigenvectors' signs and RCONDV
-                ! differ (dgehrd, not dgeevx; see ticket 0110's evidence).
+                ! differ: a one-ulp difference in the JS dnrm2's reordered fast path,
+                ! amplified by this input's conditioning (tickets 0120 and 0133).
                 if (in == 3 .and. it == 2 .and. isc == 1) cycle
                 write(nm, '(A,I0,A,I0,A,I0,5A)') 'bat_n', ns(in), '_t', it, '_s', isc, '_', bal(ib), jl(ij), jr(ij), sn(is)
                 call bat_case(trim(nm), ns(in), it, scs(isc), bal(ib), jl(ij), jr(ij), sn(is))

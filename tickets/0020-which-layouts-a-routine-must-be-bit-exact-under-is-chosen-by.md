@@ -14,6 +14,8 @@ Bit-exact layout invariance is the harness's strongest check, but it does not ho
 
 9 of 52 LEARNINGS entries are investigations of over-assertion or fast-path reordering, not routine bugs: #1, #3, #24, #25, #29, #31, #33, #37 and #40. Each ends by prescribing the family ("pure-addressing", "positive strides only") for a list of siblings.
 
+Another instance (2026-11-28, ticket 0120): dtrcon's test asserted bit-exactness across all 7 dense layouts. That held only by coincidence: dtrsv, called inside dlatrs, gives a different last bit in column-major and row-major. Once dasum summed in the reference's order, the coincidence ended and the test failed. Its invariance check now runs over `pureAddrLayouts()`, and its property test over all 7 layouts (LEARNINGS, 2026-11-28 dtrcon entry).
+
 ## Reproduce
 
 ```bash

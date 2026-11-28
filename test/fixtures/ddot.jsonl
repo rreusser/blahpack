@@ -5,3 +5,4 @@
 {"name":"neg_inc","result": 2.80000000000000000E+001}
 {"name":"orthogonal","result": 0.00000000000000000E+000}
 {"name":"unrolled","result": 1.30000000000000000E+003}
+{"name":"reference_order","result": 2.00000000000000000E+000}

@@ -66,4 +66,14 @@ program test_ddot
   call print_scalar('result', result)
   call end_test()
 
+  ! Test 8: the unrolled block adds to DTEMP left to right, term by term:
+  ! (((((1 + 1e16) + 1) - 1e16) + 1) + 1) = 2, where 1 + (1e16 + 1 - 1e16 + 1 + 1) = 3
+  dx = 0.0d0; dy = 0.0d0
+  dx(1:6) = (/1.0d0, 1.0d16, 1.0d0, -1.0d16, 1.0d0, 1.0d0/)
+  dy(1:6) = 1.0d0
+  result = ddot(6, dx, 1, dy, 1)
+  call begin_test('reference_order')
+  call print_scalar('result', result)
+  call end_test()
+
 end program

@@ -24,6 +24,7 @@ jobs:
   open-prs:
     name: Open PRs' ticket ids vs main
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:

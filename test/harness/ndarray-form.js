@@ -120,10 +120,23 @@ function flat( arr ) {
 	return arr;
 }
 
-// Column-major contiguous storage holding `vals`.
-function canonical( f ) {
-	const data = typed( f.Ctor, f.w, Math.max( 1, f.n ) );
-	flat( data ).set( f.vals );
+// Column-major storage holding `vals`, leading dimension `ld`, with three
+// trailing slots; every slot outside the logical elements is `poison`.
+function canonical( f, shape, ld, poison ) {
+	const cols = ( shape.length === 2 ) ? shape[ 1 ] : 1;
+	const rows = shape[ 0 ];
+	const data = typed( f.Ctor, f.w, ( ld * cols ) + 3 );
+	const fl = flat( data );
+	if ( f.Ctor !== Int32Array && f.Ctor !== Uint8Array ) {
+		fl.fill( poison );
+	}
+	for ( let j = 0; j < cols; j++ ) {
+		for ( let i = 0; i < rows; i++ ) {
+			for ( let c = 0; c < f.w; c++ ) {
+				fl[ ( ( i + ( j * ld ) ) * f.w ) + c ] = f.vals[ ( ( i + ( j * rows ) ) * f.w ) + c ];
+			}
+		}
+	}
 	return data;
 }
 
@@ -185,9 +198,15 @@ function elementsOf( x, w ) {
 	return out;
 }
 
-function elementsOfCanonical( data, shape, w ) {
-	const n = shape.reduce( ( a, b ) => a * b, 1 );
-	return Array.from( flat( data ).subarray( 0, n * w ) );
+function elementsOfCanonical( data, shape, w, ld ) {
+	const out = [];
+	const fl = flat( data );
+	forEach( shape, ( i, j ) => {
+		for ( let c = 0; c < w; c++ ) {
+			out.push( fl[ ( ( i + ( j * ld ) ) * w ) + c ] );
+		}
+	} );
+	return out;
 }
 
 function agree( got, want, exact, what ) {
@@ -226,6 +245,16 @@ function scalarValue( p, rng, env ) {
 	return rng.between( 0, 1 );
 }
 
+function sameDeep( a, b ) {
+	if ( Array.isArray( a ) && Array.isArray( b ) ) {
+		return a.length === b.length && a.every( ( x, i ) => sameDeep( x, b[ i ] ) );
+	}
+	if ( a && b && typeof a === 'object' ) {
+		return String( a ) === String( b );
+	}
+	return Object.is( a, b );
+}
+
 /**
 * Registers the ndarray-form tests of one module.
 *
@@ -252,7 +281,7 @@ function checkNdarrayForm( test, o ) {
 	const optionValues = Object.fromEntries( flags.map( ( p ) => [ p.name, specLib.optionValues( spec, p.fortran ) || [ 'N' ] ] ) );
 
 	// One case: its values, the wrapper's run, and the form's arguments.
-	function build( seed, layout, supplyOut ) {
+	function build( seed, layout, supplyOut, poison ) {
 		const rng = new RNG( seed );
 		const env = {};
 		dims.forEach( ( p ) => {
@@ -268,7 +297,9 @@ function checkNdarrayForm( test, o ) {
 		for ( const p of [ ...inArrays, ...outArrays ] ) {
 			const shape = shapeOf( p, env );
 			const f = ( p.intent === 'out' ) ? Object.assign( fill( p, shape, rng ), { 'vals': new Float64Array( shape.reduce( ( a, b ) => a * b, 1 ) * DTYPE[ p.dtype ][ 2 ] ) } ) : fill( p, shape, rng );
-			arrays[ p.name ] = { p, shape, f, ref: canonical( f ), nd: view( p, shape, f, layout, rng ) };
+			// A generous leading dimension: any the wrapper's LD rule allows.
+			const ld = ( shape.length === 2 ) ? Math.max( 1, shape[ 0 ], ...dims.map( ( d ) => env[ d.name ] ) ) + 2 : shape[ 0 ];
+			arrays[ p.name ] = { p, shape, f, ld, ref: canonical( f, shape, ld, ( poison === void 0 ) ? NaN : poison ), nd: view( p, shape, f, layout, rng ) };
 		}
 		// The wrapper's arguments (lint/lib/spec.cjs `wrapper`).
 		const wargs = specLib.takesOrder( spec ) ? [ 'column-major' ] : [];
@@ -282,7 +313,7 @@ function checkNdarrayForm( test, o ) {
 				wargs.push( null );
 			} else if ( isArray( p ) ) {
 				const a = arrays[ p.name ];
-				wargs.push( a.ref, ( g.names.length === 4 ) ? Math.max( 1, a.shape[ 0 ] ) : 1 );
+				wargs.push( a.ref, ( g.names.length === 4 ) ? a.ld : 1 );
 			} else if ( p.role === 'scalar' && ( p.intent !== 'in' || isOffsetScalar( p ) ) ) {
 				const [ , Ctor ] = DTYPE[ p.dtype ] || DTYPE.float64;
 				const arr = new Ctor( 1 );
@@ -317,6 +348,15 @@ function checkNdarrayForm( test, o ) {
 		return { env, arrays, wargs, fargs, scalarArrays };
 	}
 
+	// Do two wrapper runs (same values, different poison) agree?
+	function sameRun( a, b, ka, kb ) {
+		if ( a.error || b.error ) {
+			return Boolean( a.error && b.error && a.error.constructor === b.error.constructor );
+		}
+		const snap = ( r, kk ) => [ r.value, ...Object.values( kk.scalarArrays ).map( ( x ) => Array.from( flat( x ) ) ), ...Object.values( kk.arrays ).map( ( x ) => elementsOfCanonical( x.ref, x.shape, x.f.w, x.ld ) ) ];
+		return sameDeep( snap( a, ka ), snap( b, kb ) );
+	}
+
 	function run( fn, args ) {
 		try {
 			return { 'value': fn( ...args ) };
@@ -332,6 +372,13 @@ function checkNdarrayForm( test, o ) {
 			const exact = layout === 'offset';
 			const k = build( 1000 + c, layout, c % 2 === 1 );
 			const want = run( o.wrapper, k.wargs );
+			// The same call with other poison outside the logical elements: a
+			// different result means the routine read outside its arrays (an
+			// index scalar out of range), so the case says nothing.
+			const k2 = build( 1000 + c, layout, c % 2 === 1, 1e300 );
+			if ( !sameRun( want, run( o.wrapper, k2.wargs ), k, k2 ) ) {
+				continue;
+			}
 			const got = run( o.form, k.fargs );
 			const where = `case ${c} (${layout}, ${JSON.stringify( k.env, ( key, v ) => ( v instanceof Complex128 ) ? String( v ) : v )})`;
 			if ( want.error ) {
@@ -354,7 +401,7 @@ function checkNdarrayForm( test, o ) {
 					nd = ( ret.kind === 'array' && ret.param === name ) ? res : res[ name ];
 				}
 				assert.deepEqual( Array.from( nd.shape ), a.shape, `${where}: ${name} shape` );
-				agree( elementsOf( nd, a.f.w ), elementsOfCanonical( a.ref, a.shape, a.f.w ), exact, `${where}: ${name}` );
+				agree( elementsOf( nd, a.f.w ), elementsOfCanonical( a.ref, a.shape, a.f.w, a.ld ), exact, `${where}: ${name}` );
 				if ( a.p.intent === 'out' && c % 2 === 1 ) {
 					assert.equal( nd, a.nd, `${where}: out.${name} is the array supplied` );
 				}
@@ -394,11 +441,11 @@ function checkNdarrayForm( test, o ) {
 		let k = null;
 		for ( let s = 0; s < 200 && !k; s++ ) {
 			const cand = build( 5000 + s, 'offset', true );
-			if ( Object.values( cand.arrays ).every( ( a ) => a.shape.every( ( n ) => n > 1 ) ) && !run( o.wrapper, build( 5000 + s, 'offset', true ).wargs ).error ) {
+			if ( Object.values( cand.arrays ).every( ( a ) => a.shape.every( ( n ) => n > 0 ) ) && !run( o.wrapper, build( 5000 + s, 'offset', true ).wargs ).error ) {
 				k = Object.assign( cand, { 'seed': 5000 + s } );
 			}
 		}
-		assert.ok( k, 'no case with every extent above 1 that the wrapper accepts' );
+		assert.ok( k, 'no case with every extent above 0 that the wrapper accepts' );
 		const names = Object.keys( k.arrays );
 		const reject = ( args, Err, what ) => {
 			const r = run( o.form, args );

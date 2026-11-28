@@ -49,6 +49,8 @@ jobs:
         run: node bin/codemod-strided.mjs --check
       - name: "Every null-workspace allocation is in lib/workspace.js (ticket 0111, D5e; fix: node bin/codemod-workspace-helper.mjs --all)"
         run: node bin/codemod-workspace-helper.mjs --check
+      - name: "Every ndarray-object form matches its spec (ticket 0111, S15; fix: node bin/gen-ndarray.mjs --all)"
+        run: node bin/gen-ndarray.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint
@@ -342,6 +344,11 @@ jobs:
               const x = new Float64Array([1, 2, 3]);
               const d = m.ddot(3, x, 1, x, 1);
               if (d !== 14) throw new Error('ddot smoke test failed: ' + d);
-              console.log('pack smoke test OK:', n, 'exports');
+              return import(process.env.PKG_NAME + '/blas/ddot/ndarray').then((nd) => {
+                const v = { dtype: 'float64', data: x, shape: [3], strides: [1], offset: 0 };
+                const e = nd.default(v, v);
+                if (e !== 14) throw new Error('ddot ndarray-form smoke test failed: ' + e);
+                console.log('pack smoke test OK:', n, 'exports');
+              });
             });
           "

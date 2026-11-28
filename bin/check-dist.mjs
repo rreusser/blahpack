@@ -3,7 +3,8 @@
 /**
 * Checks the browser build in `dist/` (bin/build-dist.mjs; ticket 0112):
 *
-*   1. structure   one file per `./<pkg>/<routine>` export in package.json,
+*   1. structure   one file per `./<pkg>/<routine>` and `./<pkg>/<routine>/ndarray`
+*                  export in package.json,
 *                  plus `_stdlib.js` and `THIRD_PARTY_LICENSES.txt`, nothing else;
 *   2. vendoring   every routine file imports only `_stdlib.js` (by its path relative to the file), the
 *                  runtime imports nothing, and no file calls `require(`;
@@ -70,6 +71,16 @@ const CASES = [
 			const info2 = dgesvd( 'column-major', 'all-columns', 'all-rows', N, N, G, N, s, 1, U, N, VT, N, null );
 			return { info1, w: Array.from( w ), A: Array.from( A ), info2, s: Array.from( s ), U: Array.from( U ), VT: Array.from( VT ) };
 		}`
+	},
+	{
+		// The ndarray-object form, on a row-major ndarray-like view.
+		routines: [ 'lapack/dgesv/ndarray' ],
+		body: `( dgesv ) => {
+			const A = { dtype: 'float64', data: new Float64Array( [ 0, 4, 3, 1, 1, 5, 2, 2, 1, 6, 3 ] ), shape: [ 3, 3 ], strides: [ 3, 1 ], offset: 1, order: 'row-major' };
+			const B = { dtype: 'float64', data: new Float64Array( [ 1, 2, 3 ] ), shape: [ 3, 1 ], strides: [ 1, 3 ], offset: 0, order: 'column-major' };
+			const r = dgesv( A, B );
+			return { info: r.info, A: Array.from( A.data ), B: Array.from( B.data ), IPIV: Array.from( r.IPIV.data ) };
+		}`
 	}
 ];
 
@@ -81,12 +92,14 @@ const kb = ( n ) => `${( n / 1024 ).toFixed( 1 )} KB`;
 // 1. Structure.
 const pkg = JSON.parse( fs.readFileSync( path.join( ROOT, 'package.json' ), 'utf8' ) );
 const routines = Object.keys( pkg.exports ).map( ( k ) => ( /^\.\/(\w+\/\w+)$/.exec( k ) || [] )[ 1 ] ).filter( Boolean );
+// The ndarray-object forms (`./<pkg>/<routine>/ndarray`; ticket 0111).
+const forms = Object.keys( pkg.exports ).map( ( k ) => ( /^\.\/(\w+\/\w+\/ndarray)$/.exec( k ) || [] )[ 1 ] ).filter( Boolean );
 if ( !fs.existsSync( DIR ) ) {
 	console.error( `${path.relative( ROOT, DIR )}/ does not exist: run npm run build:dist first` );
 	process.exit( 1 );
 }
 const found = fs.readdirSync( DIR, { recursive: true } ).filter( ( f ) => f.endsWith( '.js' ) ).map( ( f ) => f.split( path.sep ).join( '/' ) );
-const want = new Set( [ RUNTIME, ...routines.map( ( r ) => `${r}.js` ) ] );
+const want = new Set( [ RUNTIME, ...routines.map( ( r ) => `${r}.js` ), ...forms.map( ( r ) => `${r}.js` ) ] );
 for ( const f of want ) {
 	if ( !found.includes( f ) ) fail( `missing: ${f}` );
 }
@@ -126,12 +139,14 @@ const expected = [];
 for ( const c of CASES ) {
 	const fns = [];
 	for ( const r of c.routines ) {
-		fns.push( ( await import( pathToFileURL( path.join( ROOT, 'lib', r, 'lib', 'index.js' ) ) ) ).default );
+		const file = r.endsWith( '/ndarray' ) ? path.join( ROOT, 'lib', r.replace( /\/ndarray$/, '' ), 'lib', 'ndarray.js' ) : path.join( ROOT, 'lib', r, 'lib', 'index.js' );
+		fns.push( ( await import( pathToFileURL( file ) ) ).default );
 	}
 	expected.push( JSON.stringify( ( 0, eval )( c.body )( ...fns ) ) );
 }
 const page = `<!doctype html><meta charset="utf-8"><script type="module">
 const routines = ${JSON.stringify( routines )};
+const forms = ${JSON.stringify( forms )};
 const cases = [ ${CASES.map( ( c ) => `{ routines: ${JSON.stringify( c.routines )}, fn: ${c.body} }` ).join( ',\n' )} ];
 const bad = [];
 const mods = {};
@@ -139,6 +154,13 @@ await Promise.all( routines.map( async ( r ) => {
 	try {
 		const m = ( await import( './dist/' + r + '.js' ) ).default;
 		if ( typeof m !== 'function' || typeof m.strided !== 'function' ) bad.push( r + ': default export or .strided is not a function' );
+		mods[ r ] = m;
+	} catch ( e ) { bad.push( r + ': ' + e.message ); }
+} ) );
+await Promise.all( forms.map( async ( r ) => {
+	try {
+		const m = ( await import( './dist/' + r + '.js' ) ).default;
+		if ( typeof m !== 'function' ) bad.push( r + ': default export is not a function' );
 		mods[ r ] = m;
 	} catch ( e ) { bad.push( r + ': ' + e.message ); }
 } ) );
@@ -179,7 +201,7 @@ try {
 	CASES.forEach( ( c, i ) => {
 		if ( results[ i ] !== expected[ i ] ) fail( `case ${c.routines.join( '+' )}: browser ${results[ i ]} !== node ${expected[ i ]}` );
 	} );
-	console.log( `browser: ${routines.length} routines loaded in ${requests.length - 1} requests; ${CASES.length} cases compared with Node` );
+	console.log( `browser: ${routines.length} routines and ${forms.length} ndarray forms loaded in ${requests.length - 1} requests; ${CASES.length} cases compared with Node` );
 } finally {
 	await browser.close();
 	server.close();

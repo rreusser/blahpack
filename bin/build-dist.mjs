@@ -38,7 +38,7 @@ const BANNER = `/*! ${pkg.name} ${pkg.version} | ${pkg.license} | ${pkg.homepage
 // exports map can never disagree.
 const entries = {};
 for ( const [ sub, file ] of Object.entries( pkg.exports ) ) {
-	const m = /^\.\/(\w+\/\w+)$/.exec( sub );
+	const m = /^\.\/(\w+\/\w+(?:\/ndarray)?)$/.exec( sub );
 	if ( m ) {
 		entries[ m[ 1 ] ] = path.join( ROOT, file );
 	}

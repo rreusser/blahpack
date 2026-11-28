@@ -74,7 +74,7 @@ const MATH = {
 	'abs': '@stdlib/math/base/special/abs/lib/index.js'
 };
 // Local names the generated code uses itself.
-const RESERVED = new Set( [ 'strided', 'workspace', 'ndarray', 'out', 'ws', 'result', 'info', 'bindDim', 'checkDim', 'checkArray', 'checkAtLeast', 'alloc', 'format', 'min', 'max', 'abs' ] );
+const RESERVED = new Set( [ 'strided', 'workspace', 'ndarray', 'out', 'ws', 'result', 'info', 'bindDim', 'checkDim', 'checkArray', 'strides', 'checkAtLeast', 'alloc', 'format', 'min', 'max', 'abs' ] );
 
 function skip( reason ) {
 	const e = new Error( reason );
@@ -279,6 +279,11 @@ function generate( m ) {
 	for ( const p of outArrays ) {
 		if ( shapeOf( p ).some( ( e ) => e === null || e === void 0 ) ) {
 			skip( `output ${p.name} has no shape in the spec, so it cannot be allocated` );
+		}
+	}
+	for ( const p of inArrays ) {
+		if ( shapeOf( p ).some( ( e ) => e === null || e === void 0 ) ) {
+			skip( `input ${p.name} has no shape in the spec, so its extents cannot be checked or tested` );
 		}
 	}
 
@@ -551,10 +556,11 @@ function generate( m ) {
 			const key = helper.returns.find( ( r ) => r.toLowerCase() === p.name.toLowerCase() );
 			call.push( `ws.${key}`, '1', '0' );
 		} else if ( isArray( p ) ) {
+			body.push( `\tconst ${p.name}$s = strides( ${p.name} );` );
 			if ( g.names.length === 4 ) {
-				call.push( `${p.name}.data`, `${p.name}.strides[ 0 ]`, `${p.name}.strides[ 1 ]`, `${p.name}.offset` );
+				call.push( `${p.name}.data`, `${p.name}$s[ 0 ]`, `${p.name}$s[ 1 ]`, `${p.name}.offset` );
 			} else if ( g.names.length === 3 ) {
-				call.push( `${p.name}.data`, `${p.name}.strides[ 0 ]`, `${p.name}.offset` );
+				call.push( `${p.name}.data`, `${p.name}$s[ 0 ]`, `${p.name}.offset` );
 			} else {
 				skip( `array ${p.name} crosses as ${g.names.length} argument(s)` );
 			}
@@ -615,7 +621,7 @@ function generate( m ) {
 		imports.push( "import workspace from './workspace.js';" );
 	}
 	const license = fs.readFileSync( path.join( m.dir, 'lib', 'strided.js' ), 'utf8' ).match( /^\/\*\*[\s\S]*?\*\// )[ 0 ];
-	const fns = [ CHECK_ARRAY ];
+	const fns = [ CHECK_ARRAY, STRIDES ];
 	if ( ctx.helpers.has( 'bindDim' ) ) {
 		fns.push( BIND_DIM );
 	}
@@ -759,6 +765,25 @@ function bindDim( value, extent, where, dim ) {
 	return value;
 }`;
 
+const STRIDES = `/**
+* Returns an ndarray's strides, or non-zero ones for an empty array.
+*
+* An array with no elements addresses nothing, but its strides can be 0
+* (stdlib gives \`[ 1, 0 ]\` for shape \`[ 0, 3 ]\`), which strided.js rejects.
+*
+* @private
+* @param {*} x - ndarray
+* @returns {Array<integer>} strides
+*/
+function strides( x ) {
+	for ( let i = 0; i < x.shape.length; i++ ) {
+		if ( x.shape[ i ] === 0 ) {
+			return ( x.shape.length === 2 ) ? [ 1, x.shape[ 0 ] || 1 ] : [ 1 ];
+		}
+	}
+	return x.strides;
+}`;
+
 const CHECK_DIM = `/**
 * Checks an array extent against a dimension already bound.
 *
@@ -810,7 +835,7 @@ function alloc( dtype, Ctor, shape ) {
 // ---- Driver. ----
 
 function run() {
-	const results = { written: 0, same: 0, stale: [], skipped: [] };
+	const results = { written: 0, same: 0, removed: 0, stale: [], skipped: [] };
 	for ( const m of modules() ) {
 		if ( !ALL && !only.has( m.routine ) ) {
 			continue;
@@ -824,8 +849,15 @@ function run() {
 				throw new Error( `${m.routine}: ${e.stack}` );
 			}
 			results.skipped.push( `${m.pkg}/${m.routine}: ${e.message}` );
-			if ( CHECK && fs.existsSync( file ) && fs.readFileSync( file, 'utf8' ).includes( MARK ) ) {
-				results.stale.push( `${m.pkg}/${m.routine}: lib/ndarray.js exists but the spec gives none (${e.message})` );
+			if ( fs.existsSync( file ) && fs.readFileSync( file, 'utf8' ).includes( MARK ) ) {
+				if ( CHECK ) {
+					results.stale.push( `${m.pkg}/${m.routine}: lib/ndarray.js exists but the spec gives none (${e.message})` );
+				} else if ( !DRY ) {
+					// A form this generator wrote, for a routine that no longer gets one.
+					fs.unlinkSync( file );
+					fs.rmSync( path.join( m.dir, 'test', 'test.ndarray.js' ), { force: true } );
+					results.removed += 1;
+				}
 			}
 			continue;
 		}
@@ -867,7 +899,7 @@ if ( CHECK ) {
 	console.log( `${res.same} ndarray forms match their specs; ${res.skipped.length} routines have none` );
 	process.exit( 0 );
 }
-console.log( `${DRY ? 'would write' : 'wrote'}: ${res.written}; unchanged: ${res.same}; no ndarray form: ${res.skipped.length}` );
+console.log( `${DRY ? 'would write' : 'wrote'}: ${res.written}; unchanged: ${res.same}; removed: ${res.removed}; no ndarray form: ${res.skipped.length}` );
 if ( !ALL ) {
 	res.skipped.forEach( ( s ) => console.log( `  skipped ${s}` ) );
 }

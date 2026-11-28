@@ -19,6 +19,15 @@ Three collisions in one session, 2026-11-27:
 
 Each renumbering also meant updating every `ticket NNNN` reference by hand: CONVENTIONS, docs and other tickets.
 
+2026-11-28: the class is a per-branch check of a property (unique ids) that holds only for the merged result. CI already runs `tickets.js check` on every push to main, so a collision that lands is caught at once; what was missing is catching it before the second PR lands, and making it rarer. Changes (uncommitted on `slop/gracious-dijkstra-q3yg0i`):
+- `tickets.js new` allocates past every local and fetched branch (`refs/heads`, `refs/remotes`, including PR heads fetched to `refs/remotes/pr/*`), not only origin/main. It cannot see a branch that has not been pushed.
+- `tickets.js collisions [<rev>...]` checks a revision's created ids against origin/main, and duplicate ids within it (the branch merged main after both took the id, which the merge-base check alone misses). On the checkout it also warns about collisions with other fetched, unmerged branches.
+- `.github/workflows/tickets-main.yml`: on every push to main, runs `collisions` on each open PR head and sets a `tickets / ids vs main` commit status on it. The PR that lost the race goes red without a new push.
+- `tickets.js renumber <id> [<new>]` renames the file, rewrites its id and the references this branch added; lines origin/main also has are left, since they cite main's ticket; ranges covering the id are reported.
+- `bin/lib/tickets.test.mjs` (`npm run test:tools`) reproduces the scenario in temp repos: allocation past a pushed branch, PR b clean before a merges and failing after, retitle not a collision, renumber. All four fail against the previous `bin/tickets.js`.
+
+Still open: the status is advisory. A PR can merge in the minute before the workflow runs, or while red, because GitHub does not block on a status context unless branch protection requires it, and that context is set only when main moves, so it cannot be required as is. Closing the class needs a repository setting: a merge queue (plus a `merge_group` trigger in ci.yml) or "Require branches to be up to date before merging" with Conformance required; then the existing merge-commit check runs against the real post-merge state.
+
 ## Reproduce
 
 ```bash

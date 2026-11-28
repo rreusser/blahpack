@@ -11,6 +11,11 @@
 //   node bin/tickets.js check                         validate every ticket, and that every
 //                                                     check and documented gap has one, and
 //                                                     that no id collides with origin/main (CI)
+//   node bin/tickets.js collisions [<rev>...]        ids created on the working tree (or on each
+//                                                     <rev>) that origin/main also created; CI runs
+//                                                     it on every open PR when main moves
+//   node bin/tickets.js renumber <id> [<new id>]     move this branch's ticket to a free id and
+//                                                     rewrite the references this branch added
 //   PR_BODY=... node bin/tickets.js pr-body           every deferral in a PR description
 //                                                     cites a ticket (CI)
 //
@@ -129,50 +134,157 @@ function git( args ) {
 	}
 }
 
-// Ticket ids present at a git revision, as { id: file }, or null if the
-// revision is unavailable (e.g. a shallow CI checkout without the base).
-function idsAt( rev ) {
-	var out = git( [ 'ls-tree', '--name-only', rev, 'tickets/' ] );
-	var ids = {};
+// Ticket file names at a git revision (null: the working tree), or null if
+// the revision is unavailable (e.g. a shallow CI checkout without the base).
+function filesAt( rev ) {
+	var out;
+	if ( !rev ) {
+		return all().filter( function f( t ) {
+			return t.meta && t.meta.id;
+		}).map( function m( t ) {
+			return t.file;
+		});
+	}
+	out = git( [ 'ls-tree', '--name-only', rev, 'tickets/' ] );
 	if ( out === null ) {
 		return null;
 	}
-	out.split( '\n' ).forEach( function each( line ) {
-		var m = /^tickets\/(\d{4})-.*\.md$/.exec( line );
-		if ( m ) {
-			ids[ m[ 1 ] ] = line.slice( 'tickets/'.length );
-		}
+	return out.split( '\n' ).filter( function f( line ) {
+		return /^tickets\/\d{4}-.*\.md$/.test( line );
+	}).map( function m( line ) {
+		return line.slice( 'tickets/'.length );
+	});
+}
+
+// Ticket ids at a revision (null: the working tree), as { id: file }, or null
+// if the revision is unavailable.
+function idsAt( rev ) {
+	var files = filesAt( rev );
+	var ids = {};
+	if ( files === null ) {
+		return null;
+	}
+	files.forEach( function each( f ) {
+		ids[ f.slice( 0, 4 ) ] = f;
 	});
 	return ids;
 }
 
-// Ids created on this branch (absent at the merge-base) that the base branch
-// also created independently. Returns { errors, warning }.
-function collisions() {
-	var base = idsAt( BASE_REF );
+// Pairs of files that share an id at a revision (null: the working tree), as
+// [ file, file ]; a branch that merged main after both took the id.
+function duplicatesAt( rev ) {
+	var seen = {};
+	var out = [];
+	( filesAt( rev ) || [] ).forEach( function each( f ) {
+		var id = f.slice( 0, 4 );
+		if ( seen[ id ] ) {
+			out.push( [ seen[ id ], f ] );
+		}
+		seen[ id ] = f;
+	});
+	return out;
+}
+
+function treeIds() {
+	return idsAt( null );
+}
+
+// Every local and fetched remote branch (and any other ref under refs/remotes,
+// such as PR heads fetched with `git fetch origin '+refs/pull/*/head:refs/remotes/pr/*'`).
+// Ids are taken past all of them, because a branch that has been pushed but not
+// merged holds ids main does not have yet (ticket 0122).
+function branchRefs() {
+	var out = git( [ 'for-each-ref', '--format=%(refname)', 'refs/heads', 'refs/remotes' ] );
+	if ( out === null ) {
+		return [];
+	}
+	return out.split( '\n' ).filter( function f( r ) {
+		return r && !/\/HEAD$/.test( r );
+	});
+}
+
+// Ids in `head` that it created (absent at its merge-base with `rev`) and that
+// `rev` also has under a different file. `headRev` names the revision `head`
+// came from, for the merge-base; null means the working tree (HEAD).
+function createdOnBoth( head, headRev, rev ) {
+	var other = idsAt( rev );
 	var mb;
 	var fork;
-	var errs = [];
-	if ( base === null ) {
-		if ( process.env.CI ) {
-			return { 'errors': [ 'ticket collisions: base `' + BASE_REF + '` is not available; fetch it before `tickets.js check` (ticket 0050)' ], 'warning': null };
-		}
-		return { 'errors': [], 'warning': 'warning: `' + BASE_REF + '` is not available, so ticket-number collisions with it were not checked (ticket 0050)' };
+	var out = [];
+	if ( other === null ) {
+		return null;
 	}
-	mb = git( [ 'merge-base', 'HEAD', BASE_REF ] );
+	mb = git( [ 'merge-base', headRev || 'HEAD', rev ] );
 	fork = ( mb === null ) ? {} : idsAt( mb.trim() ) || {};
-	all().forEach( function each( t ) {
-		var id = t.meta && t.meta.id;
-		if ( id && !fork[ id ] && base[ id ] && base[ id ] !== t.file ) {
-			errs.push( 'tickets/' + t.file + ': id ' + id + ' was also created on ' + BASE_REF + ' as tickets/' + base[ id ] + '; renumber this branch\'s ticket past ' + maxId( base ) + ' and update its references (ticket 0050)' );
+	Object.keys( head ).sort().forEach( function each( id ) {
+		if ( !fork[ id ] && other[ id ] && other[ id ] !== head[ id ] ) {
+			out.push( { 'id': id, 'file': head[ id ], 'other': other[ id ], 'max': maxId( other ) } );
 		}
 	});
-	return { 'errors': errs, 'warning': null };
+	return out;
+}
+
+// Collisions of a branch with the base branch (errors) and, for the working
+// tree only, with every other branch that has been fetched (warnings: the
+// branch that merges second renumbers, and which that is is not known yet).
+// `rev` is a revision to check instead of the working tree. A per-branch check
+// cannot see a branch that merged after its last CI run, so CI also runs this
+// for every open PR whenever main moves (.github/workflows/tickets-main.yml,
+// ticket 0122). Returns { errors, warnings }.
+function collisions( rev ) {
+	var head = rev ? idsAt( rev ) : treeIds();
+	var errs = [];
+	var warns = [];
+	var hits;
+	var self;
+	if ( head === null ) {
+		return { 'errors': [ 'ticket collisions: revision `' + rev + '` is not available' ], 'warnings': [] };
+	}
+	hits = createdOnBoth( head, rev, BASE_REF );
+	if ( hits === null ) {
+		if ( process.env.CI ) {
+			return { 'errors': [ 'ticket collisions: base `' + BASE_REF + '` is not available; fetch it before `tickets.js check` (ticket 0050)' ], 'warnings': [] };
+		}
+		return { 'errors': [], 'warnings': [ 'warning: `' + BASE_REF + '` is not available, so ticket-number collisions with it were not checked (ticket 0050)' ] };
+	}
+	hits.forEach( function each( h ) {
+		errs.push( ( rev ? rev + ': ' : '' ) + 'tickets/' + h.file + ': id ' + h.id + ' was also created on ' + BASE_REF + ' as tickets/' + h.other + '; renumber this branch\'s ticket (`node bin/tickets.js renumber ' + h.id + '`) (tickets 0050, 0122)' );
+	});
+	if ( rev ) {
+		return { 'errors': errs, 'warnings': warns };
+	}
+	self = git( [ 'symbolic-ref', '-q', 'HEAD' ] );
+	self = self ? self.trim() : '';
+	branchRefs().forEach( function each( r ) {
+		var near;
+		if ( r === self || r === 'refs/remotes/' + BASE_REF || r === BASE_REF ) {
+			return;
+		}
+		near = createdOnBoth( head, null, r ) || [];
+		near.forEach( function w( h ) {
+			warns.push( 'warning: tickets/' + h.file + ': id ' + h.id + ' was also created on ' + r.replace( /^refs\/(heads|remotes)\//, '' ) + ' as tickets/' + h.other + ', which has not merged; whichever merges second must renumber (ticket 0122)' );
+		});
+	});
+	return { 'errors': errs, 'warnings': warns };
 }
 
 function maxId( ids ) {
 	var n = Object.keys( ids ).map( Number );
 	return String( n.length ? Math.max.apply( null, n ) : 0 ).padStart( 4, '0' );
+}
+
+// The next free id: one past the highest in the working tree, the base branch
+// and every local and fetched branch (tickets 0050, 0122).
+function nextId() {
+	var ids = Object.keys( treeIds() ).map( Number );
+	var base = idsAt( BASE_REF );
+	if ( !base ) {
+		console.error( 'warning: `' + BASE_REF + '` is not available; the new id may collide with tickets created there (ticket 0050)' );
+	}
+	branchRefs().concat( [ BASE_REF ] ).forEach( function each( r ) {
+		ids = ids.concat( Object.keys( idsAt( r ) || {} ).map( Number ) );
+	});
+	return String( ( ids.length ? Math.max.apply( null, ids ) : 0 ) + 1 ).padStart( 4, '0' );
 }
 
 // Open tickets most like `text`, by TF-IDF cosine over each ticket's title
@@ -244,18 +356,7 @@ function create( title, area, reviewed ) {
 			return '  ' + t.id + '  ' + t.score.toFixed( 2 ) + '  ' + t.title;
 		}).join( '\n' ) + '\nIf none of them (nor any other open ticket: `node bin/tickets.js list`) is this problem, rerun with --reviewed.' );
 	}
-	var ids = all().map( function m( t ) {
-		return t.meta ? Number( t.meta.id ) : 0;
-	});
-	// Allocate past the base branch's tickets too, so a branch never reuses an
-	// id that has already merged (ticket 0050).
-	var base = idsAt( BASE_REF );
-	if ( base ) {
-		ids = ids.concat( Object.keys( base ).map( Number ) );
-	} else {
-		console.error( 'warning: `' + BASE_REF + '` is not available; the new id may collide with tickets created there (ticket 0050)' );
-	}
-	var id = String( ( ids.length ? Math.max.apply( null, ids ) : 0 ) + 1 ).padStart( 4, '0' );
+	var id = nextId();
 	var t;
 	if ( problems.length ) {
 		die( problems.join( '\n' ) );
@@ -353,9 +454,9 @@ function check() {
 	errs = errs.concat( coverage.checkRegistry( byId() ), coverage.checkArtifacts( byId() ), coverage.checkDocs( byId() ), coverage.checkCodeComments( byId() ) );
 	var col = collisions();
 	errs = errs.concat( col.errors );
-	if ( col.warning ) {
-		console.error( col.warning );
-	}
+	col.warnings.forEach( function w( x ) {
+		console.error( x );
+	});
 	if ( errs.length ) {
 		die( errs.join( '\n' ) + '\n\n' + errs.length + ' ticket problem(s)' );
 	}
@@ -379,6 +480,136 @@ function prBody() {
 		die( errs.join( '\n' ) + '\n\nThe PR description defers work without a ticket. Open one (node bin/tickets.js new "<problem>") and cite it as `ticket NNNN` (CONVENTIONS P1).' );
 	}
 	console.log( 'PR description: every deferral cites a ticket' );
+}
+
+// Files the repository tracks or would track (untracked, not ignored).
+function repoFiles() {
+	var out = git( [ 'ls-files', '-co', '--exclude-standard' ] );
+	return out ? out.split( '\n' ).filter( Boolean ) : [];
+}
+
+// Rewrites references to ticket `from` in `line` to `to`: `ticket NNNN`,
+// `tickets NNNN, NNNN`, `tickets/NNNN-...` and `"ticket": "NNNN"`. Returns
+// { line, range }, `range` true if an `NNNN–NNNN` range covers `from`; a
+// range is left for a person to split.
+function rewriteLine( line, from, to ) {
+	var range = false;
+	var out = line.replace( new RegExp( '\\b(tickets?/)' + from + '-', 'gi' ), '$1' + to + '-' );
+	out = out.replace( new RegExp( '("ticket"\\s*:\\s*")' + from + '"', 'g' ), '$1' + to + '"' );
+	out = out.replace( /\b(tickets?\s+)(\d{4}(?:(?:\s*(?:,|\/|&|and|or)\s*|\s*[–-]\s*)\d{4})*)/gi, function r( all, lead, list ) {
+		return lead + list.replace( /(\d{4})(\s*[–-]\s*)(\d{4})|\d{4}/g, function n( tok, a, dash, b ) {
+			if ( a ) {
+				if ( Number( a ) <= Number( from ) && Number( from ) <= Number( b ) ) {
+					range = true;
+				}
+				return tok;
+			}
+			return ( tok === from ) ? to : tok;
+		});
+	});
+	return { 'line': out, 'range': range };
+}
+
+// Renumbers this branch's ticket `from` to `to` (default: the next free id)
+// and rewrites its references in every repository file. Only lines this branch
+// added are rewritten: a line that `BASE_REF`'s copy of the file also has
+// refers to the base's ticket of that number (ticket 0122).
+function renumber( fromArg, toArg ) {
+	var from = String( fromArg || die( 'usage: renumber <id> [<new id>]' ) ).padStart( 4, '0' );
+	var base = idsAt( BASE_REF ) || {};
+	var mine = all().filter( function f( t ) {
+		return t.meta && t.meta.id === from;
+	});
+	var to;
+	var t;
+	var oldFile;
+	var changed = [];
+	var ranges = [];
+	if ( mine.length > 1 ) {
+		mine = mine.filter( function f( x ) {
+			return base[ from ] !== x.file;
+		});
+	}
+	if ( mine.length !== 1 ) {
+		die( mine.length ? 'more than one ticket ' + from + ' is new on this branch' : 'no ticket ' + from + ' on this branch' );
+	}
+	t = mine[ 0 ];
+	if ( base[ from ] === t.file ) {
+		die( 'tickets/' + t.file + ' is ' + BASE_REF + '\'s ticket ' + from + '; renumber the branch\'s ticket instead' );
+	}
+	to = toArg ? String( toArg ).padStart( 4, '0' ) : nextId();
+	if ( !/^\d{4}$/.test( to ) || treeIds()[ to ] || base[ to ] ) {
+		die( 'id ' + to + ' is taken or invalid' );
+	}
+	oldFile = t.file;
+	t.meta.id = to;
+	t.file = to + oldFile.slice( from.length );
+	fs.renameSync( path.join( DIR, oldFile ), path.join( DIR, t.file ) );
+	write( t );
+	repoFiles().forEach( function each( rel ) {
+		var abs = path.join( ROOT, rel );
+		var src;
+		var baseSrc;
+		var keep = {};
+		var out;
+		var dirty = false;
+		if ( rel === 'tickets/' + oldFile || !fs.existsSync( abs ) || !fs.statSync( abs ).isFile() ) {
+			return;
+		}
+		src = fs.readFileSync( abs, 'utf8' );
+		if ( src.indexOf( from ) < 0 || src.indexOf( '\0' ) >= 0 ) {
+			return;
+		}
+		baseSrc = git( [ 'show', BASE_REF + ':' + rel ] );
+		if ( baseSrc ) {
+			baseSrc.split( '\n' ).forEach( function k( l ) {
+				keep[ l ] = true;
+			});
+		}
+		out = src.split( '\n' ).map( function m( line, i ) {
+			var r;
+			if ( keep[ line ] ) {
+				return line;
+			}
+			r = rewriteLine( line, from, to );
+			if ( r.range ) {
+				ranges.push( rel + ':' + ( i + 1 ) );
+			}
+			dirty = dirty || r.line !== line;
+			return r.line;
+		}).join( '\n' );
+		if ( dirty ) {
+			fs.writeFileSync( abs, out );
+			changed.push( rel );
+		}
+	});
+	console.log( 'renumbered tickets/' + oldFile + ' -> tickets/' + t.file );
+	changed.forEach( function each( f ) {
+		console.log( '  rewrote references in ' + f );
+	});
+	ranges.forEach( function each( f ) {
+		console.error( 'warning: ' + f + ': ' + from + ' lies inside an id range; split it by hand' );
+	});
+}
+
+function collisionsCmd( revs ) {
+	var errs = [];
+	( revs.length ? revs : [ null ] ).forEach( function each( r ) {
+		var c = collisions( r );
+		// Two files with one id: a branch that merged main after both took it.
+		// (`check` reports the working tree's duplicates itself.)
+		duplicatesAt( r ).forEach( function dup( d ) {
+			errs.push( ( r ? r + ': ' : '' ) + 'tickets/' + d[ 1 ] + ': id ' + d[ 0 ].slice( 0, 4 ) + ' is also tickets/' + d[ 0 ] + '; renumber the one that is not on ' + BASE_REF + ' (`node bin/tickets.js renumber ' + d[ 0 ].slice( 0, 4 ) + '`) (ticket 0122)' );
+		});
+		errs = errs.concat( c.errors );
+		c.warnings.forEach( function w( x ) {
+			console.error( x );
+		});
+	});
+	if ( errs.length ) {
+		die( errs.join( '\n' ) );
+	}
+	console.log( 'no ticket-id collisions with ' + BASE_REF );
 }
 
 // MAIN //
@@ -417,6 +648,12 @@ case 'check':
 case 'pr-body':
 	prBody();
 	break;
+case 'collisions':
+	collisionsCmd( argv.slice( 1 ) );
+	break;
+case 'renumber':
+	renumber( argv[ 1 ], argv[ 2 ] );
+	break;
 default:
-	die( 'unknown command ' + cmd + ' (list|open|resolved|all|show|new|resolve|reopen|check|pr-body)' );
+	die( 'unknown command ' + cmd + ' (list|open|resolved|all|show|new|resolve|reopen|check|pr-body|collisions|renumber)' );
 }

@@ -183,6 +183,10 @@ never only prose (CONVENTIONS P1–P5). CI enforces most of this:
   `--reviewed` only when none matches. A verified defect confined to a module or
   two, found while doing other work, is fixed in that PR with its regression
   test rather than ticketed (P5).
+- **Ticket ids:** run `git fetch origin` before `tickets.js new`; it numbers
+  past every fetched branch. If `check` (or the `tickets / ids vs main` status
+  on a PR) reports a collision, `node bin/tickets.js renumber <id>` moves the
+  branch's ticket and its references (tickets/README.md).
 
 - **PR descriptions:** a "not in this PR" / "known gaps" / "follow-up" line, and
   each list item under such a heading, cites `ticket NNNN`

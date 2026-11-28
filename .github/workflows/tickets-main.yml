@@ -1,0 +1,50 @@
+name: Ticket ids vs main
+
+# Ticket ids are unique only in the merged result, but a PR's CI checks the
+# merge with main as main was at the PR's last push, and GitHub does not rerun
+# it when main moves. Two PRs that each took the same id both pass, both merge,
+# and main breaks (ticket 0122). Whenever main moves, this re-checks every open
+# PR's tickets against the new main and sets a `tickets / ids vs main` commit
+# status on the PR's head: failure means the PR must renumber
+# (`node bin/tickets.js renumber <id>`) before it merges. A new push to the PR
+# is checked by the ordinary CI run (`tickets.js check`).
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  open-prs:
+    name: Open PRs' ticket ids vs main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check each open PR head and set its status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --quiet origin main '+refs/pull/*/head:refs/remotes/pr/*'
+          for pr in $(gh pr list --state open --base main --limit 200 --json number -q '.[].number'); do
+            sha=$(git rev-parse "refs/remotes/pr/$pr")
+            if out=$(node bin/tickets.js collisions "refs/remotes/pr/$pr" 2>&1); then
+              state=success; desc="no ticket id collides with main"
+            else
+              state=failure; desc="a ticket id was also created on main; renumber it"
+              echo "::warning::PR #$pr: $out"
+            fi
+            gh api "repos/${GITHUB_REPOSITORY}/statuses/$sha" -f state="$state" \
+              -f context="tickets / ids vs main" -f description="$desc" \
+              -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" > /dev/null
+          done

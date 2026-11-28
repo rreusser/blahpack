@@ -43,17 +43,34 @@ node bin/tickets.js new "X is inconsistent across Y" --area base --reviewed   # 
 node bin/tickets.js resolve 7 "Fixed in <sha>; the ld-rules check now rejects array-typed bounds."
 node bin/tickets.js reopen 7 "Recurred in zfoo: ..."
 node bin/tickets.js check
+node bin/tickets.js collisions [<rev>...]  # ids also created on origin/main (default: the checkout)
+node bin/tickets.js renumber 7 [<new id>]
 PR_BODY="$(gh pr view 42 --json body -q .body)" node bin/tickets.js pr-body
 ```
 
 ## Numbering across branches
 
-Ids are global but allocated on branches. `new` numbers past the highest id in
-both the checkout and `origin/main` (override with `TICKETS_BASE`), so run
-`git fetch origin main` first. `check` fails when an id created on this branch
-was also created on `origin/main` since the branch forked; renumber this
-branch's ticket and its references. A PR's merge commit also fails `check`
-with a duplicate id. Retitling a ticket is not a collision.
+Ids are global but allocated on branches, and uniqueness holds only for the
+merged result, which no per-branch check sees (tickets 0050, 0122).
+
+- `new` numbers past the highest id in the checkout, `origin/main` (override
+  with `TICKETS_BASE`) and every local and fetched branch, so run `git fetch
+  origin` first; `git fetch origin '+refs/pull/*/head:refs/remotes/pr/*'`
+  adds open PR heads.
+- `check` fails when an id created on this branch was also created on
+  `origin/main` since the branch forked, and warns when another fetched,
+  unmerged branch created it too (whichever merges second renumbers). A PR's
+  merge commit also fails `check` with a duplicate id. Retitling a ticket is
+  not a collision.
+- A PR's CI sees main only as it was at the PR's last push. Whenever main
+  moves, `.github/workflows/tickets-main.yml` runs `tickets.js collisions` on
+  every open PR head and sets its `tickets / ids vs main` status; a failure
+  means renumber before merging.
+- `node bin/tickets.js renumber <id> [<new id>]` moves this branch's ticket
+  to the next free (or given) id and rewrites the references this branch
+  added (`ticket NNNN`, `tickets NNNN, NNNN`, `tickets/NNNN-...`, `"ticket":
+  "NNNN"`). Lines that `origin/main` also has are left alone, since they cite
+  main's ticket. It warns about an id range (`NNNN–NNNN`) that covers the id.
 
 ## Rules
 

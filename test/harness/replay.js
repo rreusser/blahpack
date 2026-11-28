@@ -247,7 +247,9 @@ function retEqual( a, b ) {
 
 function record( dir, routine ) {
 	const testDir = path.join( dir, 'test' );
-	const files = fs.readdirSync( testDir ).filter( ( f ) => /^test.*\.js$/.test( f ) && f !== 'test.replay.js' ).map( ( f ) => path.join( testDir, f ) );
+	// Not test.ndarray.js: its random cases are out of contract by design
+	// (test/harness/ndarray-form.js discards them), not calls to replay.
+	const files = fs.readdirSync( testDir ).filter( ( f ) => /^test.*\.js$/.test( f ) && f !== 'test.replay.js' && f !== 'test.ndarray.js' ).map( ( f ) => path.join( testDir, f ) );
 	const out = fs.mkdtempSync( path.join( os.tmpdir(), 'replay-' ) );
 	const env = Object.assign( {}, process.env, {
 		'NODE_OPTIONS': ( ( process.env.NODE_OPTIONS || '' ).replace( /--experimental-test-coverage/g, '' ) + ' --import=' + pathToFileURL( RECORDER ).href ).trim(),

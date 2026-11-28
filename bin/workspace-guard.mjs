@@ -55,7 +55,10 @@ function analyze( r ) {
 		return null;
 	}
 	const tdir = path.join( dir, 'test' );
-	const files = fs.readdirSync( tdir ).filter( ( f ) => /^test.*\.js$/.test( f ) ).map( ( f ) => path.join( tdir, f ) );
+	// The module's own tests, not test.ndarray.js: its random cases call the
+	// wrapper out of contract by design (test/harness/ndarray-form.js discards
+	// them), so an overrun there says nothing about the allocation.
+	const files = fs.readdirSync( tdir ).filter( ( f ) => /^test.*\.js$/.test( f ) && f !== 'test.ndarray.js' ).map( ( f ) => path.join( tdir, f ) );
 	const report = path.join( fs.mkdtempSync( path.join( os.tmpdir(), 'ws-guard-' ) ), 'report.jsonl' );
 	const env = Object.assign( {}, process.env, {
 		'NODE_OPTIONS': ( ( process.env.NODE_OPTIONS || '' ) + ' --import=' + pathToFileURL( LOADER ).href ).trim(),

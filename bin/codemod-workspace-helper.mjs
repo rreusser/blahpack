@@ -490,6 +490,20 @@ function migrate( m ) {
 	}
 	const fnDoc = ast.comments.filter( ( c ) => c.type === 'Block' && c.value.startsWith( '*' ) && c.range[ 1 ] <= fn.range[ 0 ] ).pop();
 	const docs = fnDoc ? paramDocs( src.slice( ...fnDoc.range ) ) : {};
+	// Each returned array's type: its @param type without `null`/`undefined`,
+	// so tsc types what the wrapper destructures.
+	const arrayType = ( p ) => {
+		const m = /@param\s+\{([^}]*)\}/.exec( docs[ p ] || '' );
+		if ( !m ) {
+			fail( `the wrapper JSDoc has no @param type for ${p}` );
+		}
+		const parts = m[ 1 ].replace( /^\?/, '' ).replace( /^\((.*)\)$/, '$1' ).split( '|' ).map( ( x ) => x.trim() ).filter( ( x ) => x !== 'null' && x !== 'undefined' );
+		if ( !parts.length ) {
+			fail( `the @param type of ${p} is only null` );
+		}
+		return parts.join( '|' );
+	};
+	const retType = `{${tested.map( ( t ) => `${t}: ${arrayType( t )}` ).join( ', ' )}}`;
 	for ( const p of usedParams ) {
 		if ( !docs[ p ] ) {
 			fail( `the wrapper JSDoc has no @param for ${p}` );
@@ -536,7 +550,7 @@ function migrate( m ) {
 		'*',
 		'* @private',
 		...usedParams.map( ( p ) => docs[ p ] ),
-		`* @returns {Object} the workspace arrays (${tested.map( ( t ) => `\`${t}\`` ).join( ', ' )}), each as given or newly allocated`,
+		`* @returns {${retType}} the workspace arrays (${tested.map( ( t ) => `\`${t}\`` ).join( ', ' )}), each as given or newly allocated`,
 		'*/',
 		`function workspace( ${usedParams.join( ', ' )} ) {`,
 		helperBody.join( '\n' ),

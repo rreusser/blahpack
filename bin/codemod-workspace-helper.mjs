@@ -5,7 +5,7 @@
 * null ) { WORK = new … }`) into a shared `lib/workspace.js` (step 5a of
 * docs/ndarray-layer.md; ticket 0111).
 *
-* The ndarray-object form (`lib/ndarray.js`, step 5b) must allocate exactly
+* The ndarray-object form (step 5b) must allocate exactly
 * what the layout wrapper allocates when a workspace is `null`. Rather than
 * generate a second copy of each sizing rule, both call one function:
 *

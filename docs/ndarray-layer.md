@@ -67,7 +67,8 @@ names. The package is unpublished, so no step keeps compatibility aliases.
 | 2 | Export ARPACK (done; conformance now covers it too, ticket 0043) | ticket 0123 |
 | 3 | Drop the `base` level from every module path, so modules live at `lib/<pkg>/<routine>` (done: `bin/codemod-flatten.mjs`, rerunnable; CI runs its `--check`) | ticket 0125 |
 | 4 | Rename the offset form: `ndarray.js` to `strided.js`, `.ndarray` to `.strided`, and the tooling's name for `<routine>.js` from `strided` to `wrapper` (done: `bin/codemod-strided.mjs`, rerunnable; CI runs its `--check`) | ticket 0126 |
-| 5 | Generate the opt-in ndarray-object form from `spec/*.json` at `<pkg>/<routine>/ndarray`: pilot on zggev, zggbal, dgesv, dgeev and dstevx, then roll out in waves | ticket 0111 |
+| 5a | Move each layout wrapper's `null`-workspace allocation into a shared `lib/workspace.js`, so every entry point that accepts `null` sizes workspace the same way (done: `bin/codemod-workspace-helper.mjs`, rerunnable; CI runs its `--check`; CONVENTIONS D5e) | ticket 0111 |
+| 5b | Generate the opt-in ndarray-object form `lib/ndarray.js` from `spec/*.json`, exported at `<pkg>/<routine>/ndarray` and allocating through `lib/workspace.js`: pilot on zggev, zggbal, dgesv, dgeev, dpotrf and dstevx, then roll out in waves | ticket 0111 |
 | 6 | Publish this package and verify the `npm:` import in Observable, including the best-guess CDN layout | ticket 0112 |
 | — | Any time: inline option checks to cut about 17 KB from each browser bundle | ticket 0114 |
 
@@ -149,7 +150,8 @@ Writing the layer by hand would repeat the same work across 900+ modules, so
 it should be generated from the spec (CLAUDE.md, "Automation-First"). The spec
 already has everything rules 1–8 need: each parameter's `role`, `dtype` and
 `intent`, and its `rows`/`cols`/`length` in JS terms. The `null`-workspace
-size expressions already exist in `<routine>.js`. A `bin/gen-ndarray.js`
+size rules live in each module's `lib/workspace.js` (step 5a), which the
+layout wrapper calls and the ndarray form will call too. A `bin/gen-ndarray.js`
 would emit `lib/<pkg>/<routine>/` with the stdlib file set (F1), plus
 `package.json` exports.
 

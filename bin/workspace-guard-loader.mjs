@@ -9,6 +9,9 @@
 * -   that allocation goes through `__wsGuard`, which appends a guard region
 *     filled with a sentinel.
 *
+* The wrapper allocates through its module's `lib/workspace.js` (step 5a of
+* docs/ndarray-layer.md), so that file is rewritten the same way.
+*
 * At exit, any changed sentinel means the routine wrote past what the wrapper
 * allocated: the allocation is insufficient (CONVENTIONS D5c; ticket 0060).
 * Findings are appended to `WS_GUARD_REPORT` as JSON lines.
@@ -241,8 +244,16 @@ export function transform( src, tagBase ) {
 	return out;
 }
 
+// The `lib/workspace.js` beside a wrapper `lib/<routine>/lib/<routine>.js`
+// (null when the target is another file). Also used by
+// bin/workspace-optimum-loader.mjs.
+export function workspaceOf( wrapper ) {
+	const m = /\/([^/]+)\/lib\/([^/]+)\.js$/.exec( wrapper || '' );
+	return ( m && m[ 1 ] === m[ 2 ] ) ? wrapper.replace( /[^/]+\.js$/, 'workspace.js' ) : null;
+}
+
 export async function load( url, context, nextLoad ) {
-	if ( target && url === target ) {
+	if ( target && ( url === target || url === workspaceOf( target ) ) ) {
 		const res = await nextLoad( url, context );
 		const tag = url.replace( /^.*\/lib\/[a-z]+\//, '' ).replace( /\/lib\/.*$/, '' );
 		return { 'format': 'module', 'source': transform( String( res.source ), tag ), 'shortCircuit': true };

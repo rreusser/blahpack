@@ -47,6 +47,8 @@ jobs:
         run: node bin/codemod-flatten.mjs --check
       - name: "Every offset-form name says strided (ticket 0126; fix: node bin/codemod-strided.mjs --all)"
         run: node bin/codemod-strided.mjs --check
+      - name: "Every null-workspace allocation is in lib/workspace.js (ticket 0111, D5e; fix: node bin/codemod-workspace-helper.mjs --all)"
+        run: node bin/codemod-workspace-helper.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint

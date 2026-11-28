@@ -72,6 +72,9 @@
 		"bin/codemod-strided.mjs": {
 			"kind": "gate"
 		},
+		"bin/codemod-workspace-helper.mjs": {
+			"kind": "gate"
+		},
 		"bin/codemod-tests.js": {
 			"kind": "tool",
 			"why": "codemod: mechanical test-file fixes"
@@ -519,6 +522,14 @@
 			]
 		},
 		"lib/<r>.js": {
+			"kind": "gate",
+			"by": [
+				"npm:test:unit",
+				"npm:test:lint",
+				"npm:conformance:fast"
+			]
+		},
+		"lib/workspace.js": {
 			"kind": "gate",
 			"by": [
 				"npm:test:unit",

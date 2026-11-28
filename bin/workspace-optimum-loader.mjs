@@ -6,14 +6,15 @@
 * -   unless `data.guard` is false, every null-workspace allocation goes
 *     through `globalThis.__wsGuard` (the rewrite of
 *     bin/workspace-guard-loader.mjs), which the optimum checker defines to
-*     record the requested size;
+*     record the requested size; the wrapper's `lib/workspace.js`, where
+*     those allocations are, is rewritten the same way;
 * -   the module's own `base.js` / `strided.js` default import is replaced by
 *     `globalThis.__wsOptStop`, which throws a sentinel: the call stops after
 *     validation (and allocation), before the algorithm runs.
 */
 
 import * as espree from 'espree';
-import { transform } from './workspace-guard-loader.mjs';
+import { transform, workspaceOf } from './workspace-guard-loader.mjs';
 
 let target = null;
 let guard = true;
@@ -51,6 +52,11 @@ export async function load( url, context, nextLoad ) {
 		const tag = url.replace( /^.*\/lib\/[a-z]+\//, '' ).replace( /\/lib\/.*$/, '' );
 		const src = String( res.source );
 		return { 'format': 'module', 'source': stopOwnEntry( guard ? transform( src, tag ) : src ), 'shortCircuit': true };
+	}
+	if ( target && guard && url === workspaceOf( target ) ) {
+		const res = await nextLoad( url, context );
+		const tag = url.replace( /^.*\/lib\/[a-z]+\//, '' ).replace( /\/lib\/.*$/, '' );
+		return { 'format': 'module', 'source': transform( String( res.source ), tag ), 'shortCircuit': true };
 	}
 	return nextLoad( url, context );
 }

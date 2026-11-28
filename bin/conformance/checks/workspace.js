@@ -243,28 +243,33 @@ function check( mod ) {
 		var wrapperContent = util.readFile( routineWrapperPath );
 		if ( wrapperContent ) {
 			var complexViolations = [];
-			var wrapperLines = wrapperContent.split( '\n' );
+			// The wrapper allocates through lib/workspace.js when it has one
+			// (step 5a of docs/ndarray-layer.md): scan both.
+			var allocFiles = [ routineWrapperPath, path.join( mod.dir, 'lib', 'workspace.js' ) ];
 			var WRONG_CPLX_RE = /\b(WORK\d*)\s*=\s*new\s+(Float64Array|Float32Array)\s*\(/;
-			var wl, wt, cm;
-			for ( i = 0; i < wrapperLines.length; i++ ) {
-				wl = wrapperLines[ i ];
-				wt = wl.trim();
-				if ( wt.charAt( 0 ) === '*' || /^\/\//.test( wt ) || wt.indexOf( 'import ' ) !== -1 ) {
-					continue;
-				}
-				cm = WRONG_CPLX_RE.exec( wl );
-				if ( cm ) {
-					// A real allocation is only a violation when the workspace is
-					// actually COMPLEX. Many z/c-prefix routines (matrix norms
-					// `zlan*`, pivot growth `zla_*pvgrw`, and real-arithmetic
-					// scratch like `zsteqr`/`zpstrf`) use a genuinely REAL WORK
-					// buffer; base.js documents it as `@param {Float64Array} WORK`
-					// and indexes it numerically. Skip those — allocating a real
-					// typed array for a real workspace is correct.
-					if ( baseWorkIsReal( baseContent, cm[ 1 ] ) ) {
+			var wl, wt, cm, af, wrapperLines;
+			for ( af = 0; af < allocFiles.length; af++ ) {
+				wrapperLines = ( util.readFile( allocFiles[ af ] ) || '' ).split( '\n' );
+				for ( i = 0; i < wrapperLines.length; i++ ) {
+					wl = wrapperLines[ i ];
+					wt = wl.trim();
+					if ( wt.charAt( 0 ) === '*' || /^\/\//.test( wt ) || wt.indexOf( 'import ' ) !== -1 ) {
 						continue;
 					}
-					complexViolations.push( path.relative( util.ROOT, routineWrapperPath ) + ':' + ( i + 1 ) + '  ' + wt );
+					cm = WRONG_CPLX_RE.exec( wl );
+					if ( cm ) {
+						// A real allocation is only a violation when the workspace is
+						// actually COMPLEX. Many z/c-prefix routines (matrix norms
+						// `zlan*`, pivot growth `zla_*pvgrw`, and real-arithmetic
+						// scratch like `zsteqr`/`zpstrf`) use a genuinely REAL WORK
+						// buffer; base.js documents it as `@param {Float64Array} WORK`
+						// and indexes it numerically. Skip those — allocating a real
+						// typed array for a real workspace is correct.
+						if ( baseWorkIsReal( baseContent, cm[ 1 ] ) ) {
+							continue;
+						}
+						complexViolations.push( path.relative( util.ROOT, allocFiles[ af ] ) + ':' + ( i + 1 ) + '  ' + wt );
+					}
 				}
 			}
 			if ( complexViolations.length > 0 ) {

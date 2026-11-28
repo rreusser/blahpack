@@ -15,7 +15,8 @@
  * convenience wrapper and making mis-allocation the path of least resistance.
  *
  * The check looks for `=== null` (or `== null`) on each workspace parameter
- * present in the routine's JS function signature. Accepts both UPPERCASE and
+ * present in the routine's JS function signature, in the wrapper or in the
+ * `lib/workspace.js` it allocates through (step 5a of docs/ndarray-layer.md). Accepts both UPPERCASE and
  * camelCase naming (WORK/work, IWORK/iwork, RWORK/rwork).
  *
  * There is no exception/skip mechanism: a flagged module is fixed, never
@@ -61,6 +62,7 @@ function check( mod ) {
 	var results = [];
 	var wrapperPath = path.join( mod.dir, 'lib', mod.routine + '.js' );
 	var wrapperContent = util.readFile( wrapperPath );
+	var allocContent;
 	var fArgsCached = util.fortranArgNames( mod.routine );
 
 	var fArgs;
@@ -95,6 +97,10 @@ function check( mod ) {
 	jsParamList = util.jsParams( wrapperContent, mod.routine );
 	jsParamLC = jsParamList.map( function lc( p ) { return p.toLowerCase(); });
 
+	allocContent = wrapperContent;
+	if ( wrapperContent.indexOf( "from './workspace.js'" ) >= 0 ) {
+		allocContent += '\n' + ( util.readFile( path.join( mod.dir, 'lib', 'workspace.js' ) ) || '' );
+	}
 	missing = [];
 	for ( i = 0; i < workArgs.length; i++ ) {
 		var idx = jsParamLC.indexOf( workArgs[ i ].toLowerCase() );
@@ -103,7 +109,7 @@ function check( mod ) {
 			continue;
 		}
 		param = jsParamList[ idx ];
-		if ( !hasNullBranch( wrapperContent, param ) ) {
+		if ( !hasNullBranch( allocContent, param ) ) {
 			missing.push( param );
 		}
 	}

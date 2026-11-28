@@ -1,0 +1,39 @@
+---
+id: 0133
+title: Reordered BLAS kernels sum in a different order from the reference, so LAPACK has no bit-exact Fortran oracle
+status: open
+area: accuracy
+opened: 2026-11-28
+---
+
+## Problem
+
+Several JS BLAS kernels are optimized in a way that reorders floating-point summation. Their `DIFFERENCES.md` puts them in the "backward error" verification tier of `docs/optimization-policy.md`. Each kernel is gated against its own preserved reference variant at a tolerance, which is fine for that kernel. But every LAPACK routine above a reordered kernel inherits the reordering, so its outputs can no longer be compared bit for bit with the reference Fortran fixtures, which CONVENTIONS T1 asks for ("a difference is a bug, not a tolerance").
+
+So fixture tests above these kernels need tolerances, and a tolerance cannot tell a rounding-order difference from a real translation bug. On an ill-conditioned input, a one-ulp difference in a kernel grows far beyond rounding (ticket 0120: about 1e-9 relative in dgehrd, and a flipped eigenvector sign and RCONDV = 0.20 against 0.58 in dgeevx). Each such case then costs an investigation, or gets left out of a test battery.
+
+## Evidence
+
+- **Reordered kernels** (their `DIFFERENCES.md` says "Verification tier: backward error"): dgemv, dnrm2, dznrm2, dsymm, dsymv, dsyr2k, dsyrk, dtrmm, dtrmv, dtrsm, dtrsv, zgemm, zgemv, zhemm, zhemv, zher2k, zherk, ztrmm and ztrsm. dgemm's `DIFFERENCES.md` compares it with stdlib and does not state a tier.
+- **Ticket 0120 (dgehrd on the graded 8×8 input):**
+  - The first operation that differs from the reference is dnrm2 of A(3:8,1) inside step 1's DLARFG. dnrm2's four-accumulator fast path gives 3480.3759853148176, and the reference's left-to-right Blue loop gives 3480.375985314817, one ulp apart.
+  - When dnrm2 is swapped for `bench/dnrm2-opt/variants/v0-reference.js`, all 7 steps of the reduction (every tau, every beta and every entry of A after each step) and the final DGEHRD output match gfortran -O2 bit for bit.
+  - The input is ill-conditioned for the reduction. A one-ulp change to A(8,1) alone moves H(8,7) by 2.2e-9 relative in the JS, while the backward error ‖QHQᵀ − A‖/‖A‖ is 2.5e-16 with the fast path and 1.9e-16 with the reference order.
+- **Ticket 0110's notes** list "rounding-level differences" as the largest class of surviving value mutants, and "a test-only reference-order summation mode for ddot and dnrm2" as tooling that would make the rest cheap.
+- **ddot and dasum were not optimizations but translation slips.** Their unrolled blocks computed `dtemp += ( a + b + ... )`, where the reference evaluates `DTEMP + a + b + ...` from left to right. Both are fixed in the ticket-0120 PR, with Fortran regression cases (`reference_order` in `test/fixtures/ddot.jsonl` and `test/fixtures/dasum.jsonl`).
+
+## Reproduce
+
+```bash
+node --input-type=module -e "
+import dnrm2 from './lib/blas/base/dnrm2/lib/base.js';
+import ref from './bench/dnrm2-opt/variants/v0-reference.js';
+import dgehrd from './lib/lapack/base/dgehrd/lib/base.js';
+const n = 8, A = new Float64Array( n*n ); let s = 1;
+for ( let j = 0; j < n; j++ ) for ( let i = 0; i < n; i++ ) { s = ( s*16807 ) % 2147483647; A[ i+j*n ] = ( s/2147483647 - 0.5 ) * 4**( i-j ); }
+console.log( 'dnrm2 of A(3:8,1): fast path', dnrm2( 6, A, 1, 2 ), 'reference order', ref( 6, A, 1, 2 ) );
+const H = ( B ) => { B = B.slice(); dgehrd( n, 1, n, B, 1, n, 0, new Float64Array( n ), 1, 0, new Float64Array( 64 ), 1, 0 ); return B; };
+const B = A.slice(); B[ 7 ] *= 1 + 2**-52;
+console.log( 'H(8,7):', H( A )[ 55 ], 'after a 1-ulp change to A(8,1):', H( B )[ 55 ], 'reference DGEHRD: -0.7514763617159963' );
+"
+```

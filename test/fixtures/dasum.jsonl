@@ -4,3 +4,4 @@
 {"name":"n_one","result": 4.20000000000000000E+001}
 {"name":"stride","result": 6.00000000000000000E+000}
 {"name":"unrolled","result": 9.10000000000000000E+001}
+{"name":"reference_order","result": 9.00719925474099800E+015}

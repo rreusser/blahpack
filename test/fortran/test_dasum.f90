@@ -52,4 +52,13 @@ program test_dasum
   call print_scalar('result', result)
   call end_test()
 
+  ! Test 7: the unrolled block adds to DTEMP left to right, term by term:
+  ! 1 + 1 + 1 + 1 + 1 + 1 + 2^53 = 2^53 + 6, where 1 + (1 + 1 + 1 + 1 + 1 + 2^53) rounds to 2^53 + 4
+  dx = 0.0d0
+  dx(1:7) = (/1.0d0, 1.0d0, 1.0d0, 1.0d0, 1.0d0, 1.0d0, 9007199254740992.0d0/)
+  result = dasum(7, dx, 1)
+  call begin_test('reference_order')
+  call print_scalar('result', result)
+  call end_test()
+
 end program

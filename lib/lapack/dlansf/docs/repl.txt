@@ -1,0 +1,79 @@
+{{alias}}( norm, transr, uplo, N, A, WORK )
+    @license Apache-2.0.
+
+    Parameters
+    ----------
+    norm: string
+        `norm`.
+
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( norm, transr, uplo, N, A, strideA, offsetA, WORK, strideWORK, offsetWORK )
+    @license Apache-2.0 using alternative indexing semantics.
+
+    Parameters
+    ----------
+    norm: string
+        `norm`.
+
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    strideA: integer
+        stride length for `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

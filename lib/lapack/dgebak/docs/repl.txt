@@ -1,0 +1,101 @@
+{{alias}}( job, side, N, ilo, ihi, SCALE, strideSCALE, M, V, LDV )
+    Back-transforms eigenvectors after balancing by dgebal.
+
+    Parameters
+    ----------
+    job: string
+        `job`.
+
+    side: string
+        specifies the side of the operation.
+
+    N: integer
+        number of columns.
+
+    ilo: integer
+        `ilo`.
+
+    ihi: integer
+        `ihi`.
+
+    SCALE: Float64Array
+        `SCALE`.
+
+    strideSCALE: integer
+        stride length for `SCALE`.
+
+    M: integer
+        number of rows.
+
+    V: Float64Array
+        `V`.
+
+    LDV: integer
+        leading dimension of `V`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( job, side, N, ilo, ihi, SCALE, strideSCALE, offsetSCALE, M, V, strideV1, strideV2, offsetV )
+    Back-transforms eigenvectors after balancing by dgebal using alternative
+    indexing semantics.
+
+    Parameters
+    ----------
+    job: string
+        `job`.
+
+    side: string
+        specifies the side of the operation.
+
+    N: integer
+        number of columns.
+
+    ilo: integer
+        `ilo`.
+
+    ihi: integer
+        `ihi`.
+
+    SCALE: Float64Array
+        `SCALE`.
+
+    strideSCALE: integer
+        stride length for `SCALE`.
+
+    offsetSCALE: integer
+        starting index for `SCALE`.
+
+    M: integer
+        number of rows.
+
+    V: Float64Array
+        `V`.
+
+    strideV1: integer
+        stride of dimension 1 of `V`.
+
+    strideV2: integer
+        stride of dimension 2 of `V`.
+
+    offsetV: integer
+        starting index for `V`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

@@ -1,0 +1,83 @@
+
+{{alias}}( order, M, N, A, LDA, A, LDA )
+    Converts a double precision matrix to a single precision matrix
+
+    Parameters
+    ----------
+        order: string
+            Row-major (C-style) or column-major (Fortran-style) order.
+
+        M: integer
+            number of rows.
+
+        N: integer
+            number of columns.
+
+        A: Float64Array
+            input matrix.
+
+        LDA: integer
+            leading dimension of `A`.
+
+        A: Float32Array
+            output matrix.
+
+        LDA: integer
+            leading dimension of `A`.
+
+    Returns
+    -------
+    out: integer
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( M, N, A, strideA1, strideA2, offsetA, A, strideA1, strideA2, offsetA )
+    Converts a double precision matrix to a single precision matrix, using alternative indexing semantics.
+
+    Parameters
+    ----------
+        M: integer
+            number of rows.
+
+        N: integer
+            number of columns.
+
+        A: Float64Array
+            input matrix.
+
+        strideA1: integer
+            stride of dimension 1 of `A`.
+
+        strideA2: integer
+            stride of dimension 2 of `A`.
+
+        offsetA: integer
+            starting index for `A`.
+
+        A: Float32Array
+            output matrix.
+
+        strideA1: integer
+            stride of dimension 1 of `A`.
+
+        strideA2: integer
+            stride of dimension 2 of `A`.
+
+        offsetA: integer
+            starting index for `A`.
+
+    Returns
+    -------
+    out: integer
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

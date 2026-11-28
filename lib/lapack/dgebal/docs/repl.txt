@@ -1,0 +1,82 @@
+{{alias}}( job, N, A, LDA, SCALE, strideSCALE )
+    Balances a general real matrix A.
+
+    Parameters
+    ----------
+    job: string
+        `job`.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    SCALE: Float64Array
+        `SCALE`.
+
+    strideSCALE: integer
+        stride length for `SCALE`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( job, N, A, strideA1, strideA2, offsetA, ilo, ihi, SCALE, strideSCALE, offsetSCALE )
+    Balances a general real matrix A using alternative indexing semantics.
+
+    Parameters
+    ----------
+    job: string
+        `job`.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    ilo: integer
+        `ilo`.
+
+    ihi: integer
+        `ihi`.
+
+    SCALE: Float64Array
+        `SCALE`.
+
+    strideSCALE: integer
+        stride length for `SCALE`.
+
+    offsetSCALE: integer
+        starting index for `SCALE`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

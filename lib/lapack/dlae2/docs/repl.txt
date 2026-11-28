@@ -1,0 +1,49 @@
+{{alias}}( a, b, c, rt1, rt2 )
+    @license Apache-2.0.
+
+    Parameters
+    ----------
+    a: number
+        `a`.
+
+    b: number
+        `b`.
+
+    c: number
+        `c`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( a, b, c, rt1, rt2 )
+    @license Apache-2.0 using alternative indexing semantics.
+
+    Parameters
+    ----------
+    a: number
+        `a`.
+
+    b: number
+        `b`.
+
+    c: number
+        `c`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

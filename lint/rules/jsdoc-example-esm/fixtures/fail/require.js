@@ -1,4 +1,4 @@
-// target: lib/lapack/base/ddisna/lib/index.js
+// target: lib/lapack/ddisna/lib/index.js
 // expect: commonjs
 /**
 * Computes reciprocal condition numbers.
@@ -10,4 +10,11 @@
 * var ddisna = require( '@stdlib/lapack/base/ddisna' );
 */
 
-export { default } from './main.js';
+import setReadOnly from '@stdlib/utils/define-nonenumerable-read-only-property/lib/index.js';
+import ddisna from './ddisna.js';
+import strided from './strided.js';
+
+setReadOnly( ddisna, 'strided', strided );
+
+export default /** @type {typeof ddisna & { strided: typeof strided }} */ ( ddisna );
+export { strided };

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Check for git-tracked modules whose test files are still scaffolded stubs.
-# A stub test has only "is a function" / "has .ndarray" assertions and no
+# A stub test has only "is a function" / "has .strided" assertions and no
 # real test cases. Exit 1 if any are found.
 #
 # Detection: a file is a stub if ANY of:
@@ -13,7 +13,7 @@
 set -euo pipefail
 
 stubs=()
-for f in $(git ls-files 'lib/*/base/*/test/test.js'); do
+for f in $(git ls-files 'lib/*/*/test/test.js'); do
   dir="${f%/test/test.js}"
   base="$dir/lib/base.js"
   git ls-files --error-unmatch "$base" &>/dev/null || continue

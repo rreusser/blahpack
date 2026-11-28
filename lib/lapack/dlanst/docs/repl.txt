@@ -1,0 +1,77 @@
+{{alias}}( norm, N, d, strideD, e, strideE )
+    Returns the value of the 1-norm, or the Frobenius norm, or the infinity
+    norm, or the element of largest absolute value of a real symmetric
+    tridiagonal matrix.
+
+    Parameters
+    ----------
+    norm: string
+        `norm`.
+
+    N: integer
+        number of columns.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    e: Float64Array
+        `e`.
+
+    strideE: integer
+        stride length for `E`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( norm, N, d, strideD, offsetD, e, strideE, offsetE )
+    Returns the value of the 1-norm, or the Frobenius norm, or the infinity
+    norm, or the element of largest absolute value of a real symmetric
+    tridiagonal matrix, using alternative indexing semantics.
+
+    Parameters
+    ----------
+    norm: string
+        `norm`.
+
+    N: integer
+        number of columns.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    offsetD: integer
+        starting index for `D`.
+
+    e: Float64Array
+        `e`.
+
+    strideE: integer
+        stride length for `E`.
+
+    offsetE: integer
+        starting index for `E`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

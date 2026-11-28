@@ -1,0 +1,115 @@
+{{alias}}( wantq, N, T, LDT, Q, LDQ, j1, n1, n2, WORK, strideWORK )
+    Swaps adjacent diagonal blocks of a real upper quasi-triangular matrix
+    in Schur canonical form, by an orthogonal similarity transformation.
+
+    Parameters
+    ----------
+    wantq: boolean
+        `wantq`.
+
+    N: integer
+        number of columns.
+
+    T: Float64Array
+        `T`.
+
+    LDT: integer
+        leading dimension of `T`.
+
+    Q: Float64Array
+        `Q`.
+
+    LDQ: integer
+        leading dimension of `Q`.
+
+    j1: number
+        `j1`.
+
+    n1: number
+        `n1`.
+
+    n2: number
+        `n2`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( wantq, N, T, strideT1, strideT2, offsetT, Q, strideQ1, strideQ2, offsetQ, j1, n1, n2, WORK, strideWORK, offsetWORK )
+    Swaps adjacent diagonal blocks of a real upper quasi-triangular matrix
+    in Schur canonical form, by an orthogonal similarity transformation,
+    using alternative indexing semantics.
+
+    Parameters
+    ----------
+    wantq: boolean
+        `wantq`.
+
+    N: integer
+        number of columns.
+
+    T: Float64Array
+        `T`.
+
+    strideT1: integer
+        stride of dimension 1 of `T`.
+
+    strideT2: integer
+        stride of dimension 2 of `T`.
+
+    offsetT: integer
+        starting index for `T`.
+
+    Q: Float64Array
+        `Q`.
+
+    strideQ1: integer
+        stride of dimension 1 of `Q`.
+
+    strideQ2: integer
+        stride of dimension 2 of `Q`.
+
+    offsetQ: integer
+        starting index for `Q`.
+
+    j1: number
+        `j1`.
+
+    n1: number
+        `n1`.
+
+    n2: number
+        `n2`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

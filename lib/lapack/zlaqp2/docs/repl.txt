@@ -1,0 +1,146 @@
+{{alias}}( order, M, N, offset, A, LDA, JPVT, strideJPVT, TAU, strideTAU, VN1, strideVN1, VN2, strideVN2, WORK, strideWORK )
+    Computes a QR factorization with column pivoting of the matrix block.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    offset: integer
+        `offset`.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    JPVT: Float64Array
+        `JPVT`.
+
+    strideJPVT: integer
+        stride length for `JPVT`.
+
+    TAU: Float64Array
+        `TAU`.
+
+    strideTAU: integer
+        stride length for `TAU`.
+
+    VN1: Float64Array
+        `VN1`.
+
+    strideVN1: integer
+        stride of dimension 1 of `VN`.
+
+    VN2: Float64Array
+        `VN2`.
+
+    strideVN2: integer
+        stride of dimension 2 of `VN`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( M, N, offset, A, strideA1, strideA2, offsetA, JPVT, strideJPVT, offsetJPVT, TAU, strideTAU, offsetTAU, VN1, strideVN1, offsetVN1, VN2, strideVN2, offsetVN2, WORK, strideWORK, offsetWORK )
+    Computes a QR factorization with column pivoting of the matrix block,
+    using alternative indexing semantics.
+
+    Parameters
+    ----------
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    offset: integer
+        `offset`.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    JPVT: Float64Array
+        `JPVT`.
+
+    strideJPVT: integer
+        stride length for `JPVT`.
+
+    offsetJPVT: integer
+        starting index for `JPVT`.
+
+    TAU: Float64Array
+        `TAU`.
+
+    strideTAU: integer
+        stride length for `TAU`.
+
+    offsetTAU: integer
+        starting index for `TAU`.
+
+    VN1: Float64Array
+        `VN1`.
+
+    strideVN1: integer
+        stride of dimension 1 of `VN`.
+
+    offsetVN1: integer
+        starting index for `VN1`.
+
+    VN2: Float64Array
+        `VN2`.
+
+    strideVN2: integer
+        stride of dimension 2 of `VN`.
+
+    offsetVN2: integer
+        starting index for `VN2`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

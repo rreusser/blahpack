@@ -1,0 +1,84 @@
+{{alias}}( order, uplo, M, N, alpha, beta, A, LDA )
+    Initializes the off-diagonal elements and the diagonal elements of a
+    matrix to given values.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    alpha: number
+        scalar constant.
+
+    beta: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( uplo, M, N, alpha, beta, A, strideA1, strideA2, offsetA )
+    Initializes the off-diagonal elements and the diagonal elements of a
+    matrix to given values, using alternative indexing semantics.
+
+    Parameters
+    ----------
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    alpha: number
+        scalar constant.
+
+    beta: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

@@ -1,0 +1,237 @@
+{{alias}}( ijob, nitmax, N, mmax, minp, nbmin, abstol, reltol, pivmin, d, strideD, e, strideE, E2, strideE2, NVAL, strideNVAL, AB, LDAB, c, strideC, mout, NAB, LDNAB, WORK, strideWORK, IWORK, strideIWORK )
+    Computes the number of eigenvalues of a real symmetric tridiagonal
+    matrix which are less than or equal to a given value, and performs other
+    tasks required by the routine sstebz.
+
+    Parameters
+    ----------
+    ijob: number
+        `ijob`.
+
+    nitmax: number
+        `nitmax`.
+
+    N: integer
+        number of columns.
+
+    mmax: number
+        `mmax`.
+
+    minp: number
+        `minp`.
+
+    nbmin: number
+        `nbmin`.
+
+    abstol: number
+        `abstol`.
+
+    reltol: number
+        `reltol`.
+
+    pivmin: number
+        `pivmin`.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    e: Float64Array
+        `e`.
+
+    strideE: integer
+        stride length for `E`.
+
+    E2: Float64Array
+        `E2`.
+
+    strideE2: integer
+        stride of dimension 2 of `E`.
+
+    NVAL: Float64Array
+        `NVAL`.
+
+    strideNVAL: integer
+        stride length for `NVAL`.
+
+    AB: Float64Array
+        `AB`.
+
+    LDAB: integer
+        leading dimension of `AB`.
+
+    c: Float64Array
+        `c`.
+
+    strideC: integer
+        stride length for `C`.
+
+    mout: number
+        `mout`.
+
+    NAB: Float64Array
+        `NAB`.
+
+    LDNAB: integer
+        leading dimension of `NAB`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    IWORK: Int32Array
+        `IWORK`.
+
+    strideIWORK: integer
+        stride length for `IWORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( ijob, nitmax, N, mmax, minp, nbmin, abstol, reltol, pivmin, d, strideD, offsetD, e, strideE, offsetE, E2, strideE2, offsetE2, NVAL, strideNVAL, offsetNVAL, AB, strideAB1, strideAB2, offsetAB, c, strideC, offsetC, mout, NAB, strideNAB1, strideNAB2, offsetNAB, WORK, strideWORK, offsetWORK, IWORK, strideIWORK, offsetIWORK )
+    Computes the number of eigenvalues of a real symmetric tridiagonal
+    matrix which are less than or equal to a given value, and performs other
+    tasks required by the routine sstebz, using alternative indexing
+    semantics.
+
+    Parameters
+    ----------
+    ijob: number
+        `ijob`.
+
+    nitmax: number
+        `nitmax`.
+
+    N: integer
+        number of columns.
+
+    mmax: number
+        `mmax`.
+
+    minp: number
+        `minp`.
+
+    nbmin: number
+        `nbmin`.
+
+    abstol: number
+        `abstol`.
+
+    reltol: number
+        `reltol`.
+
+    pivmin: number
+        `pivmin`.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    offsetD: integer
+        starting index for `D`.
+
+    e: Float64Array
+        `e`.
+
+    strideE: integer
+        stride length for `E`.
+
+    offsetE: integer
+        starting index for `E`.
+
+    E2: Float64Array
+        `E2`.
+
+    strideE2: integer
+        stride of dimension 2 of `E`.
+
+    offsetE2: integer
+        starting index for `E2`.
+
+    NVAL: Float64Array
+        `NVAL`.
+
+    strideNVAL: integer
+        stride length for `NVAL`.
+
+    offsetNVAL: integer
+        starting index for `NVAL`.
+
+    AB: Float64Array
+        `AB`.
+
+    strideAB1: integer
+        stride of dimension 1 of `AB`.
+
+    strideAB2: integer
+        stride of dimension 2 of `AB`.
+
+    offsetAB: integer
+        starting index for `AB`.
+
+    c: Float64Array
+        `c`.
+
+    strideC: integer
+        stride length for `C`.
+
+    offsetC: integer
+        starting index for `C`.
+
+    mout: number
+        `mout`.
+
+    NAB: Float64Array
+        `NAB`.
+
+    strideNAB1: integer
+        stride of dimension 1 of `NAB`.
+
+    strideNAB2: integer
+        stride of dimension 2 of `NAB`.
+
+    offsetNAB: integer
+        starting index for `NAB`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    IWORK: Int32Array
+        `IWORK`.
+
+    strideIWORK: integer
+        stride length for `IWORK`.
+
+    offsetIWORK: integer
+        starting index for `IWORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

@@ -1,0 +1,95 @@
+{{alias}}( order, trans, M, N, nrhs, A, LDA, B, LDB )
+    Solves overdetermined or underdetermined systems for general matrices.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    trans: string
+        specifies whether the matrix should be transposed.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    nrhs: integer
+        number of right-hand sides.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    B: Float64Array
+        `B`.
+
+    LDB: integer
+        leading dimension of `B`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( trans, M, N, nrhs, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB )
+    Solves overdetermined or underdetermined systems for general matrices,
+    using alternative indexing semantics.
+
+    Parameters
+    ----------
+    trans: string
+        specifies whether the matrix should be transposed.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    nrhs: integer
+        number of right-hand sides.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    B: Float64Array
+        `B`.
+
+    strideB1: integer
+        stride of dimension 1 of `B`.
+
+    strideB2: integer
+        stride of dimension 2 of `B`.
+
+    offsetB: integer
+        starting index for `B`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

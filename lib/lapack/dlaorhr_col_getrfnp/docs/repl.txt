@@ -1,0 +1,80 @@
+
+{{alias}}( order, M, N, A, LDA, d, strideD )
+    Computes the modified LU factorization without pivoting of a general M-by-N matrix (blocked driver).
+
+    Parameters
+    ----------
+        order: string
+            Row-major (C-style) or column-major (Fortran-style) order.
+
+        M: integer
+            number of rows.
+
+        N: integer
+            number of columns.
+
+        A: Float64Array
+            input matrix.
+
+        LDA: integer
+            leading dimension of `A`.
+
+        d: Float64Array
+            output array.
+
+        strideD: integer
+            stride length for `d`.
+
+    Returns
+    -------
+    out: integer
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( M, N, A, strideA1, strideA2, offsetA, d, strideD, offsetD )
+    Computes the modified LU factorization without pivoting of a general M-by-N matrix (blocked driver)., using alternative indexing semantics.
+
+    Parameters
+    ----------
+        M: integer
+            number of rows.
+
+        N: integer
+            number of columns.
+
+        A: Float64Array
+            input matrix.
+
+        strideA1: integer
+            stride of dimension 1 of `A`.
+
+        strideA2: integer
+            stride of dimension 2 of `A`.
+
+        offsetA: integer
+            starting index for `A`.
+
+        d: Float64Array
+            output array.
+
+        strideD: integer
+            stride length for `d`.
+
+        offsetD: integer
+            starting index for `D`.
+
+    Returns
+    -------
+    out: integer
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

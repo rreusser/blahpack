@@ -1,0 +1,105 @@
+{{alias}}( transr, uplo, trans, N, K, alpha, A, LDA, beta, C )
+    Performs a Hermitian rank-k operation for a matrix in Rectangular Full
+    Packed format.
+
+    Parameters
+    ----------
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    trans: string
+        specifies whether the matrix should be transposed.
+
+    N: integer
+        number of columns.
+
+    K: integer
+        inner dimension.
+
+    alpha: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    beta: number
+        scalar constant.
+
+    C: Float64Array
+        `C`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( transr, uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, beta, C, strideC, offsetC )
+    Performs a Hermitian rank-k operation for a matrix in Rectangular Full
+    Packed format using alternative indexing semantics.
+
+    Parameters
+    ----------
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    trans: string
+        specifies whether the matrix should be transposed.
+
+    N: integer
+        number of columns.
+
+    K: integer
+        inner dimension.
+
+    alpha: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    beta: number
+        scalar constant.
+
+    C: Float64Array
+        `C`.
+
+    strideC: integer
+        stride length for `C`.
+
+    offsetC: integer
+        starting index for `C`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

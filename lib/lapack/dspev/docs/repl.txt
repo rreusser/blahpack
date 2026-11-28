@@ -1,0 +1,108 @@
+{{alias}}( order, jobz, uplo, N, AP, w, Z, LDZ, WORK )
+    Computes all eigenvalues and, optionally, eigenvectors of a real
+    symmetric matrix in packed storage.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    jobz: string
+        `jobz`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    AP: Float64Array
+        `AP`.
+
+    w: Float64Array
+        `w`.
+
+    Z: Float64Array
+        `Z`.
+
+    LDZ: integer
+        leading dimension of `Z`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( jobz, uplo, N, AP, strideAP, offsetAP, w, strideW, offsetW, Z, strideZ1, strideZ2, offsetZ, WORK, strideWORK, offsetWORK )
+    Computes all eigenvalues and, optionally, eigenvectors of a real
+    symmetric matrix in packed storage using alternative indexing semantics.
+
+    Parameters
+    ----------
+    jobz: string
+        `jobz`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    AP: Float64Array
+        `AP`.
+
+    strideAP: integer
+        stride length for `AP`.
+
+    offsetAP: integer
+        starting index for `AP`.
+
+    w: Float64Array
+        `w`.
+
+    strideW: integer
+        stride length for `W`.
+
+    offsetW: integer
+        starting index for `W`.
+
+    Z: Float64Array
+        `Z`.
+
+    strideZ1: integer
+        stride of dimension 1 of `Z`.
+
+    strideZ2: integer
+        stride of dimension 2 of `Z`.
+
+    offsetZ: integer
+        starting index for `Z`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

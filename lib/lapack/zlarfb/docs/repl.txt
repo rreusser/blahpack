@@ -1,0 +1,150 @@
+{{alias}}( order, side, trans, direct, storev, M, N, K, V, LDV, T, LDT, C, LDC, WORK, LDWORK )
+    Applies a block reflector or its conjugate-transpose to a general
+    rectangular matrix.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    side: string
+        specifies the side of the operation.
+
+    trans: string
+        specifies whether the matrix should be transposed.
+
+    direct: string
+        `direct`.
+
+    storev: string
+        `storev`.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    K: integer
+        inner dimension.
+
+    V: Float64Array
+        `V`.
+
+    LDV: integer
+        leading dimension of `V`.
+
+    T: Float64Array
+        `T`.
+
+    LDT: integer
+        leading dimension of `T`.
+
+    C: Float64Array
+        `C`.
+
+    LDC: integer
+        leading dimension of `C`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    LDWORK: integer
+        leading dimension of `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( side, trans, direct, storev, M, N, K, V, strideV1, strideV2, offsetV, T, strideT1, strideT2, offsetT, C, strideC1, strideC2, offsetC, WORK, strideWORK1, strideWORK2, offsetWORK )
+    Applies a block reflector or its conjugate-transpose to a general
+    rectangular matrix, using alternative indexing semantics.
+
+    Parameters
+    ----------
+    side: string
+        specifies the side of the operation.
+
+    trans: string
+        specifies whether the matrix should be transposed.
+
+    direct: string
+        `direct`.
+
+    storev: string
+        `storev`.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    K: integer
+        inner dimension.
+
+    V: Float64Array
+        `V`.
+
+    strideV1: integer
+        stride of dimension 1 of `V`.
+
+    strideV2: integer
+        stride of dimension 2 of `V`.
+
+    offsetV: integer
+        starting index for `V`.
+
+    T: Float64Array
+        `T`.
+
+    strideT1: integer
+        stride of dimension 1 of `T`.
+
+    strideT2: integer
+        stride of dimension 2 of `T`.
+
+    offsetT: integer
+        starting index for `T`.
+
+    C: Float64Array
+        `C`.
+
+    strideC1: integer
+        stride of dimension 1 of `C`.
+
+    strideC2: integer
+        stride of dimension 2 of `C`.
+
+    offsetC: integer
+        starting index for `C`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK1: integer
+        stride of dimension 1 of `WORK`.
+
+    strideWORK2: integer
+        stride of dimension 2 of `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

@@ -1,0 +1,89 @@
+{{alias}}( order, norm, uplo, N, A, LDA, WORK, strideWORK )
+    Returns the value of the 1-norm, or the Frobenius norm, or the infinity
+    norm, or the element of largest absolute value of a real symmetric
+    matrix.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    norm: string
+        `norm`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( norm, uplo, N, A, strideA1, strideA2, offsetA, WORK, strideWORK, offsetWORK )
+    Returns the value of the 1-norm, or the Frobenius norm, or the infinity
+    norm, or the element of largest absolute value of a real symmetric
+    matrix, using alternative indexing semantics.
+
+    Parameters
+    ----------
+    norm: string
+        `norm`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

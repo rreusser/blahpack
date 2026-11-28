@@ -1,0 +1,43 @@
+{{alias}}( x, y )
+    Returns sqrt(x2+y2).
+
+    Parameters
+    ----------
+    x: number
+        `x`.
+
+    y: number
+        `y`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( x, y )
+    Returns sqrt(x2+y2), using alternative indexing semantics.
+
+    Parameters
+    ----------
+    x: number
+        `x`.
+
+    y: number
+        `y`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

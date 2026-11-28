@@ -1,0 +1,68 @@
+
+{{alias}}( N, d, strideD, e, strideE )
+    Tests whether a symmetric tridiagonal matrix warrants expensive computations for high relative accuracy
+
+    Parameters
+    ----------
+        N: integer
+            number of columns.
+
+        d: Float64Array
+            input array.
+
+        strideD: integer
+            stride length for `d`.
+
+        e: Float64Array
+            output array.
+
+        strideE: integer
+            stride length for `e`.
+
+    Returns
+    -------
+    out: integer
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( N, d, strideD, offsetD, e, strideE, offsetE )
+    Tests whether a symmetric tridiagonal matrix warrants expensive computations for high relative accuracy, using alternative indexing semantics.
+
+    Parameters
+    ----------
+        N: integer
+            number of columns.
+
+        d: Float64Array
+            input array.
+
+        strideD: integer
+            stride length for `d`.
+
+        offsetD: integer
+            starting index for `D`.
+
+        e: Float64Array
+            output array.
+
+        strideE: integer
+            stride length for `e`.
+
+        offsetE: integer
+            starting index for `E`.
+
+    Returns
+    -------
+    out: integer
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

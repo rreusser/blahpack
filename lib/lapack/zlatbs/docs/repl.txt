@@ -1,0 +1,88 @@
+{{alias}}( v, idx )
+    CABS1: |re(z)| + |im(z)|.
+
+    Parameters
+    ----------
+    v: number
+        `v`.
+
+    idx: number
+        `idx`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( uplo, trans, diag, normin, N, kd, AB, strideAB1, strideAB2, offsetAB, x, strideX, offsetX, scale, CNORM, strideCNORM, offsetCNORM )
+    CABS1: |re(z)| + |im(z)| using alternative indexing semantics.
+
+    Parameters
+    ----------
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    trans: string
+        specifies whether the matrix should be transposed.
+
+    diag: string
+        specifies whether the matrix is unit triangular.
+
+    normin: string
+        `normin`.
+
+    N: integer
+        number of columns.
+
+    kd: number
+        `kd`.
+
+    AB: Float64Array
+        `AB`.
+
+    strideAB1: integer
+        stride of dimension 1 of `AB`.
+
+    strideAB2: integer
+        stride of dimension 2 of `AB`.
+
+    offsetAB: integer
+        starting index for `AB`.
+
+    x: Float64Array
+        `x`.
+
+    strideX: integer
+        stride length for `X`.
+
+    offsetX: integer
+        starting index for `X`.
+
+    scale: number
+        `scale`.
+
+    CNORM: Float64Array
+        `CNORM`.
+
+    strideCNORM: integer
+        stride length for `CNORM`.
+
+    offsetCNORM: integer
+        starting index for `CNORM`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

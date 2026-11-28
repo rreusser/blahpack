@@ -26,9 +26,9 @@ So fixture tests above these kernels need tolerances, and a tolerance cannot tel
 
 ```bash
 node --input-type=module -e "
-import dnrm2 from './lib/blas/base/dnrm2/lib/base.js';
+import dnrm2 from './lib/blas/dnrm2/lib/base.js';
 import ref from './bench/dnrm2-opt/variants/v0-reference.js';
-import dgehrd from './lib/lapack/base/dgehrd/lib/base.js';
+import dgehrd from './lib/lapack/dgehrd/lib/base.js';
 const n = 8, A = new Float64Array( n*n ); let s = 1;
 for ( let j = 0; j < n; j++ ) for ( let i = 0; i < n; i++ ) { s = ( s*16807 ) % 2147483647; A[ i+j*n ] = ( s/2147483647 - 0.5 ) * 4**( i-j ); }
 console.log( 'dnrm2 of A(3:8,1): fast path', dnrm2( 6, A, 1, 2 ), 'reference order', ref( 6, A, 1, 2 ) );

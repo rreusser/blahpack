@@ -3,11 +3,13 @@
 *
 * Sources, in order of authority:
 *
-*   1. JSDoc in the module source: `lib/index.js` (module summary, examples),
-*      the layout wrapper exported by `lib/main.js`, and `lib/ndarray.js`.
+*   1. JSDoc in the module source: `lib/index.js` (module summary, examples,
+*      and the layout wrapper it default-exports) and `lib/strided.js`.
 *   2. `spec/<routine>.json`: parameter roles, intents, shapes and argument
 *      checks, generated from the reference Fortran.
 *   3. `lib/base.js` imports: the call graph.
+*   4. `data/fortran-routine-docs.json`: the reference's routine-level
+*      documentation (bin/fortran-docs.mjs), and `examples/index.js`.
 *
 * Nothing here is hand-written prose about a routine. The site is a pure function
 * of the code, so it can be deleted and rebuilt at any time.
@@ -20,9 +22,11 @@ import { join, resolve } from 'node:path';
 import doctrine from 'doctrine';
 import { createRequire } from 'node:module';
 import { classify, precision, stem } from './taxonomy.js';
+import { referenceNotes } from '../fortran-docs.mjs';
 
 const ROOT = resolve( import.meta.dirname, '..', '..' );
 const H = createRequire( import.meta.url )( '../../lint/lib/doc-health.cjs' );
+const ROUTINE_DOCS = JSON.parse( readFileSync( join( ROOT, 'data', 'fortran-routine-docs.json' ), 'utf8' ) );
 const PACKAGE_JSON = JSON.parse( readFileSync( join( ROOT, 'package.json' ), 'utf8' ) );
 const ARRAY_ROLES = new Set([ 'matrix', 'banded', 'packed', 'vector', 'workspace', 'index', 'result' ]);
 const DTYPE_ARRAY = {
@@ -66,7 +70,9 @@ function functionDoc( src, name ) {
 function moduleDoc( src ) {
 	const blocks = src.match( /\/\*\*(?:(?!\*\/)[\s\S])*\*\//g ) || [];
 	for ( const b of blocks ) {
-		if ( !/@license/.test( b ) && !/^\/\*\*\s*\*\s*\/$/.test( b ) ) {
+		// Skip the license, empty blocks, and the inline type cast on the
+		// default export (`/** @type {…} */ ( fn )`), which is not module doc.
+		if ( !/@license/.test( b ) && !/^\/\*\*\s*\*\s*\/$/.test( b ) && !/^\/\*\*\s*@type\b/.test( b ) ) {
 			return b;
 		}
 	}
@@ -112,7 +118,8 @@ function importedFile( src, ident ) {
 }
 
 function exportedIdent( src ) {
-	const m = src.match( /export\s+default\s+([A-Za-z_$][\w$]*)\s*;/ );
+	// `export default fn;` or the typed `export default /** @type {…} */ ( fn );`
+	const m = src.match( /export\s+default\s+(?:\/\*\*(?:(?!\*\/)[\s\S])*\*\/\s*)?\(?\s*([A-Za-z_$][\w$]*)\s*\)?\s*;/ );
 	return m ? m[ 1 ] : null;
 }
 
@@ -163,8 +170,14 @@ function shapeOf( sp ) {
 		return null;
 	}
 	if ( sp.rows || sp.cols ) {
-		const wrap = ( e ) => ( /[?:]/.test( e || '' ) ? '(' + e + ')' : e );
-		return wrap( expr( sp.rows ) ) + ' × ' + wrap( expr( sp.cols ) );
+		// A compound extent gets parentheses (`(kl + ku + 1) × N`); an unknown one reads `?`.
+		const wrap = ( e ) => {
+			if ( e === null || e === undefined || e === 'null' ) {
+				return '?';
+			}
+			return ( /[?:]|\s[-+*/]\s/.test( e ) ? '(' + e + ')' : e );
+		};
+		return wrap( sp.rows ? expr( sp.rows ) : null ) + ' × ' + wrap( sp.cols ? expr( sp.cols ) : null );
 	}
 	if ( sp.minLength ) {
 		return '≥ ' + expr( sp.minLength );
@@ -193,11 +206,11 @@ function fortranSignature( spec ) {
 // MAIN //
 
 /**
-* Builds the IR for one signature (layout wrapper or ndarray).
+* Builds the IR for one signature (layout wrapper or strided).
 *
 * @private
 * @param {Object} ctx - routine context
-* @param {string} kind - `'layout'` or `'ndarray'`
+* @param {string} kind - `'layout'` or `'strided'`
 * @param {string} file - repo-relative source path
 * @param {string} fname - function name in that file
 * @returns {(Object|null)} signature IR
@@ -235,11 +248,14 @@ function signature( ctx, kind, file, fname ) {
 			name,
 			type,
 			'description': tag ? ( tag.description || '' ) : '',
+			'optional': !!( tag && tag.type && tag.type.type === 'OptionalType' ),
+			'default': ( tag && tag.default !== undefined ) ? tag.default : null,
 			'role': sp ? sp.role : ( op ? op.aux : null ),
 			'intent': sp ? sp.intent : ( op ? 'in' : null ),
 			'dtype': sp ? sp.dtype : null,
 			'shape': shapeOf( sp ),
 			'fortran': sp ? sp.fortran : null,
+			'reference': ( sp && sp.reference ) || null,
 			'operand': ( op && !arrays.has( name.toLowerCase() ) ) ? op.operand : null,
 			'aux': ( op && !arrays.has( name.toLowerCase() ) ) ? op.aux : null,
 			'values': null,
@@ -300,7 +316,7 @@ function signature( ctx, kind, file, fname ) {
 	const rn = splitNamed( ret ? ret.description : '' );
 	return {
 		kind,
-		'call': kind === 'ndarray' ? ctx.name + '.ndarray' : ctx.name,
+		'call': kind === 'strided' ? ctx.name + '.strided' : ctx.name,
 		file,
 		'description': doc.description || '',
 		params,
@@ -318,7 +334,7 @@ function signature( ctx, kind, file, fname ) {
 * @returns {Object} routine IR
 */
 export function extractRoutine( pkg, name ) {
-	const dir = join( 'lib', pkg, 'base', name );
+	const dir = join( 'lib', pkg, name );
 	const spec = JSON.parse( read( join( ROOT, 'spec', name + '.json' ) ) || 'null' );
 	const ctx = {
 		name,
@@ -340,22 +356,21 @@ export function extractRoutine( pkg, name ) {
 	const mdoc = parseDoc( moduleDoc( indexSrc.replace( /^[\s\S]*?@license[\s\S]*?\*\//, '' ) ) );
 	const moduleExamples = ( mdoc.tags || [] ).filter( ( t ) => t.title === 'example' ).map( ( t ) => t.description );
 
-	// Layout wrapper: whatever `lib/main.js` default-exports.
-	const mainSrc = read( join( ROOT, dir, 'lib', 'main.js' ) ) || '';
-	const ident = exportedIdent( mainSrc );
-	const wrapperFile = ident ? importedFile( mainSrc, ident ) : null;
+	// Layout wrapper: whatever `lib/index.js` default-exports (ticket 0124).
+	const ident = exportedIdent( indexSrc );
+	const wrapperFile = ident ? importedFile( indexSrc, ident ) : null;
 	const signatures = [];
-	if ( wrapperFile && wrapperFile !== 'ndarray' ) {
+	if ( wrapperFile && wrapperFile !== 'strided' ) {
 		const wsrc = read( join( ROOT, dir, 'lib', wrapperFile + '.js' ) ) || '';
 		const s = signature( ctx, 'layout', join( dir, 'lib', wrapperFile + '.js' ), exportedIdent( wsrc ) || name );
 		if ( s ) {
 			signatures.push( s );
 		}
 	}
-	const nsrc = read( join( ROOT, dir, 'lib', 'ndarray.js' ) ) || '';
-	const ns = signature( ctx, 'ndarray', join( dir, 'lib', 'ndarray.js' ), exportedIdent( nsrc ) || name );
+	const nsrc = read( join( ROOT, dir, 'lib', 'strided.js' ) ) || '';
+	const ns = signature( ctx, 'strided', join( dir, 'lib', 'strided.js' ), exportedIdent( nsrc ) || name );
 	if ( ns ) {
-		if ( !wrapperFile || wrapperFile === 'ndarray' ) {
+		if ( !wrapperFile || wrapperFile === 'strided' ) {
 			ns.call = name;
 		}
 		signatures.push( ns );
@@ -364,8 +379,15 @@ export function extractRoutine( pkg, name ) {
 	const pkgJson = JSON.parse( read( join( ROOT, dir, 'package.json' ) ) || '{}' );
 	let description = ( mdoc.description || '' ).trim() || signatures.map( ( s ) => s.description.trim() ).find( Boolean ) || '';
 	if ( !description ) {
-		ctx.health.push({ 'code': 'no-summary', 'where': dir, 'message': 'no description in the JSDoc of lib/index.js, the wrapper or ndarray.js (fell back to package.json)' });
+		ctx.health.push({ 'code': 'no-summary', 'where': dir, 'message': 'no description in the JSDoc of lib/index.js, the wrapper or strided.js (fell back to package.json)' });
 		description = pkgJson.description || '';
+	}
+	// Module JSDoc may carry a `## Notes` part (usage facts specific to this translation).
+	let notes = '';
+	const ni = description.search( /^## Notes\s*$/m );
+	if ( ni >= 0 ) {
+		notes = description.slice( ni ).replace( /^## Notes\s*\n/, '' ).trim();
+		description = description.slice( 0, ni ).trim();
 	}
 	const summary = firstSentence( description );
 	const sp = H.summaryProblem({ description, 'tags': [] });
@@ -384,21 +406,45 @@ export function extractRoutine( pkg, name ) {
 
 	// Call graph from base.js imports:
 	const baseSrc = read( join( ROOT, dir, 'lib', 'base.js' ) ) || '';
-	const uses = [ ...new Set( [ ...baseSrc.matchAll( /from\s+'[./]*(?:(?:blas|lapack|arpack)\/base\/)?(\w+)\/lib\/(?:base|ndarray|main|index)\.js'/g ) ].map( ( m ) => m[ 1 ] ).filter( ( n ) => n !== name ) ) ].sort();
+	const uses = [ ...new Set( [ ...baseSrc.matchAll( /from\s+'[./]*(?:(?:blas|lapack|arpack)\/)?(\w+)\/lib\/(?:base|strided|main|index)\.js'/g ) ].map( ( m ) => m[ 1 ] ).filter( ( n ) => n !== name ) ) ].sort();
 
-	const exportKey = './' + pkg + '/base/' + name;
+	// The reference's routine-level documentation (Purpose, Further Details, ...), from
+	// data/fortran-routine-docs.json; omitted when it only restates the summary.
+	let reference = null;
+	if ( ROUTINE_DOCS[ name ] ) {
+		const notes = referenceNotes( name, ROUTINE_DOCS[ name ] );
+		if ( notes.substantive ) {
+			reference = { 'source': notes.rel, 'markdown': notes.markdown.replace( /^## [^\n]*\n/, '' ).trim() };
+		}
+	}
+
+	// The runnable example (examples/index.js, run by bin/examples-smoke.sh), license header
+	// dropped and the relative import replaced by the package path.
+	let exampleFile = read( join( ROOT, dir, 'examples', 'index.js' ) );
+	if ( exampleFile ) {
+		exampleFile = exampleFile.replace( /^\/\*\*[\s\S]*?@license[\s\S]*?\*\/\s*/, '' )
+			.replace( /(['"])\.\/\.\.\/lib(?:\/index\.js)?\1/g, '\'' + PACKAGE_JSON.name + '/' + pkg + '/' + name + '\'' )
+			.trim();
+	}
+
+	const exportKey = './' + pkg + '/' + name;
 	return {
 		name,
 		'package': pkg,
 		'path': dir,
-		'importPath': PACKAGE_JSON.exports && PACKAGE_JSON.exports[ exportKey ] ? PACKAGE_JSON.name + '/' + pkg + '/base/' + name : null,
+		'importPath': PACKAGE_JSON.exports && PACKAGE_JSON.exports[ exportKey ] ? PACKAGE_JSON.name + '/' + pkg + '/' + name : null,
 		summary,
 		description,
 		'precision': precision( name ),
 		'group': classify( pkg, name, spec ),
 		'stem': stem( name ),
 		'fortran': spec ? { 'signature': fortranSignature( spec ), 'kind': spec.kind } : null,
+		reference,
+		'referenceSource': ROUTINE_DOCS[ name ] ? ROUTINE_DOCS[ name ].source : null,
+		notes,
+		exampleFile,
 		'returns': spec ? spec.returns : null,
+		'infoReference': spec ? ( ( spec.params.find( ( q ) => q.role === 'info' ) || {} ).reference || null ) : null,
 		'quickReturn': spec ? ( spec.quickReturn || [] ).map( ( q ) => q.js || q.fortran ) : [],
 		signatures,
 		examples,
@@ -410,7 +456,7 @@ export function extractRoutine( pkg, name ) {
 }
 
 /**
-* Extracts the IR for every routine under `lib/<pkg>/base/`.
+* Extracts the IR for every routine under `lib/<pkg>/`.
 *
 * @param {Object} [opts] - options
 * @param {Array<string>} [opts.only] - restrict to these routine names
@@ -419,7 +465,7 @@ export function extractRoutine( pkg, name ) {
 export function extractAll( opts = {} ) {
 	const out = [];
 	for ( const pkg of [ 'blas', 'lapack', 'arpack' ] ) {
-		const base = join( ROOT, 'lib', pkg, 'base' );
+		const base = join( ROOT, 'lib', pkg );
 		if ( !existsSync( base ) ) {
 			continue;
 		}

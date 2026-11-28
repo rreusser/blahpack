@@ -1,0 +1,95 @@
+
+{{alias}}( N, nz, nrhs, res, LDRES, ayb, LDAYB, berr )
+    Computes a component-wise relative backward error
+
+    Parameters
+    ----------
+        N: integer
+            number of columns.
+
+        nz: integer
+            nz.
+
+        nrhs: integer
+            nrhs.
+
+        res: Float64Array
+            input array.
+
+        strideRES: integer
+            stride length for `res`.
+
+        ayb: Float64Array
+            input array.
+
+        strideAYB: integer
+            stride length for `ayb`.
+
+        berr: Float64Array
+            input array.
+
+        strideBERR: integer
+            stride length for `berr`.
+
+    Returns
+    -------
+    out: None
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( N, nz, nrhs, res, strideRES1, strideRES2, offsetRES, ayb, strideAYB1, strideAYB2, offsetAYB, berr, strideBERR, offsetBERR )
+    Computes a component-wise relative backward error, using alternative indexing semantics.
+
+    Parameters
+    ----------
+        N: integer
+            number of columns.
+
+        nz: integer
+            nz.
+
+        nrhs: integer
+            nrhs.
+
+        res: Float64Array
+            input array.
+
+        strideRES: integer
+            stride length for `res`.
+
+        offsetRES: integer
+            starting index for `RES`.
+
+        ayb: Float64Array
+            input array.
+
+        strideAYB: integer
+            stride length for `ayb`.
+
+        offsetAYB: integer
+            starting index for `AYB`.
+
+        berr: Float64Array
+            input array.
+
+        strideBERR: integer
+            stride length for `berr`.
+
+        offsetBERR: integer
+            starting index for `BERR`.
+
+    Returns
+    -------
+    out: None
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

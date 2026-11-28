@@ -1,0 +1,59 @@
+{{alias}}( N, sa, x, strideX )
+    Multiplies a vector by the reciprocal of a real scalar.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    sa: number
+        `sa`.
+
+    x: Float64Array
+        `x`.
+
+    strideX: integer
+        stride length for `X`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( N, sa, x, strideX, offsetX )
+    Multiplies a vector by the reciprocal of a real scalar, using
+    alternative indexing semantics.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    sa: number
+        `sa`.
+
+    x: Float64Array
+        `x`.
+
+    strideX: integer
+        stride length for `X`.
+
+    offsetX: integer
+        starting index for `X`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

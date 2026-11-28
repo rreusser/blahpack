@@ -1,0 +1,71 @@
+{{alias}}( uplo, N, AP, s )
+    Computes row and column scalings intended to equilibrate a symmetric
+    positive definite matrix in packed storage and reduce its condition
+    number.
+
+    Parameters
+    ----------
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    AP: Float64Array
+        `AP`.
+
+    s: Float64Array
+        `s`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( uplo, N, AP, strideAP, offsetAP, s, strideS, offsetS, scond, amax )
+    Computes row and column scalings intended to equilibrate a symmetric
+    positive definite matrix in packed storage and reduce its condition
+    number using alternative indexing semantics.
+
+    Parameters
+    ----------
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    AP: Float64Array
+        `AP`.
+
+    strideAP: integer
+        stride length for `AP`.
+
+    offsetAP: integer
+        starting index for `AP`.
+
+    s: Float64Array
+        `s`.
+
+    strideS: integer
+        stride length for `S`.
+
+    offsetS: integer
+        starting index for `S`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

@@ -1,0 +1,79 @@
+{{alias}}( order, A, LDA, B, LDB, safmin, scale1, scale2, wr1, wr2, wi )
+    Computes the eigenvalues of a 2-by-2 generalized eigenvalue problem `A -
+    w B`, with scaling as necessary to avoid over-/underflow.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    B: Float64Array
+        `B`.
+
+    LDB: integer
+        leading dimension of `B`.
+
+    safmin: number
+        `safmin`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, safmin, scale1, scale2, wr1, wr2, wi )
+    Computes the eigenvalues of a 2-by-2 generalized eigenvalue problem `A -
+    w B`, with scaling as necessary to avoid over-/underflow using
+    alternative indexing semantics.
+
+    Parameters
+    ----------
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    B: Float64Array
+        `B`.
+
+    strideB1: integer
+        stride of dimension 1 of `B`.
+
+    strideB2: integer
+        stride of dimension 2 of `B`.
+
+    offsetB: integer
+        starting index for `B`.
+
+    safmin: number
+        `safmin`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

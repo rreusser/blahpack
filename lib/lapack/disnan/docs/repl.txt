@@ -1,0 +1,38 @@
+{{alias}}( din )
+    Tests whether a double-precision floating-point number is NaN.
+
+    Parameters
+    ----------
+    din: number
+        `din`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( din )
+    Tests whether a double-precision floating-point number is NaN using
+    alternative indexing semantics.
+
+    Parameters
+    ----------
+    din: number
+        `din`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

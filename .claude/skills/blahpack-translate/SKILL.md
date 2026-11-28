@@ -62,7 +62,7 @@ python bin/init_routine.py <package> <routine> -d "<one-line description>"
 ```
 
 This scaffolds the full file set (F1), generates `test/fortran/deps_<routine>.txt`,
-generates a `test.ndarray.js` scaffold if a fixture already exists, and prints
+generates a `test.strided.js` scaffold if a fixture already exists, and prints
 the remaining commands. Option params need validators that accept exactly the
 reference's values (V3, N1, N8, Appendix A). For a flag not in Appendix A,
 adopt the sister module's canonical values (real ↔ complex pair).
@@ -119,13 +119,32 @@ Generate the fixture and the JS test scaffold:
 
 ```bash
 ./test/run_fortran.sh <package> <routine>
-python bin/gen_test.py <package> <routine> > lib/<package>/base/<routine>/test/test.ndarray.js
+python bin/gen_test.py <package> <routine> > lib/<package>/<routine>/test/test.strided.js
 ```
 
 ### Step 3: Translate base.js (judgment)
 
 ```bash
 python bin/fortran_body.py data/<source-path>/<routine>.f
+node bin/fortran-docs.mjs <routine>          # the routine's reference docs (Purpose, Arguments, Further Details) as Markdown + math
+```
+
+`fortran_body.py` strips the documentation; `fortran-docs.mjs` gives it back in
+readable form (argument semantics, workspace sizes, INFO codes, the storage
+layout of the output). Read it before translating, and fold the argument
+semantics into the module's own `@param` docs (the spec's `params[].reference`
+carries the reference's text; `node bin/reference-facts.mjs <routine>` lists
+not-referenced and destroyed-on-exit facts a description leaves out).
+
+The module README is generated, never written by hand: it is the same content
+as the API reference site, from the JSDoc, the spec, `examples/index.js` and
+the reference's routine notes. Usage facts specific to the translation (0-based
+pivots, scalar outputs in length-1 arrays, ...) go in `lib/index.js`'s module
+JSDoc under a `## Notes` heading. Once the module is done:
+
+```bash
+node bin/fortran-docs.mjs --extract-params      # refresh data/fortran-*-docs.json (new routine)
+node bin/docs/readme.js lib/<package>/<routine>
 ```
 
 Translate the stripped body following the reference sections below:
@@ -138,13 +157,13 @@ and N4.
 
 ### Step 4: JS tests
 
-Fill in `test/test.ndarray.js` with computation tests from the fixture; the
+Fill in `test/test.strided.js` with computation tests from the fixture; the
 scaffolded `test.js` and `test.<routine>.js` cover exports and the wrapper.
 Requirements: T1–T4. Test-design advice is in [Test design](#test-design).
 
 ```bash
-node --test lib/<package>/base/<routine>/test/test*.js 2>&1 | tail -20
-node --test --experimental-test-coverage lib/<package>/base/<routine>/test/test*.js 2>&1 | tail -30
+node --test lib/<package>/<routine>/test/test*.js 2>&1 | tail -20
+node --test --experimental-test-coverage lib/<package>/<routine>/test/test*.js 2>&1 | tail -30
 ```
 
 **Coverage does not verify early loop exits.** A `break` translating a Fortran
@@ -174,9 +193,9 @@ reason about, so changing that code means re-checking the proof.
 ### Step 5: Lint and conformance loop (until clean)
 
 ```bash
-bin/lint-fix.sh lib/<package>/base/<routine> 2>&1 | tail -20   # codemods + eslint --fix + test verify
-bin/lint.sh lib/<package>/base/<routine> 2>&1 | tail -20
-node bin/conformance.js lib/<package>/base/<routine>
+bin/lint-fix.sh lib/<package>/<routine> 2>&1 | tail -20   # codemods + eslint --fix + test verify
+bin/lint.sh lib/<package>/<routine> 2>&1 | tail -20
+node bin/conformance.js lib/<package>/<routine>
 bin/spec xcheck <routine>
 ```
 
@@ -187,7 +206,7 @@ gets fixed. To check dependents for regressions, run
 
 ### Step 6: LEARNINGS.md (mandatory)
 
-Fill in `lib/<package>/base/<routine>/LEARNINGS.md`: no `TODO: Fill in`
+Fill in `lib/<package>/<routine>/LEARNINGS.md`: no `TODO: Fill in`
 placeholder may remain; at least one concrete bullet (or `N/A`) per section.
 It captures what would make the NEXT translation faster:
 
@@ -208,8 +227,8 @@ scaffold stubs (conformance check `scaffold-noise.benchmark-generated` fails
 until it has run):
 
 ```bash
-node bin/gen-benchmark.mjs lib/<package>/base/<routine> --write
-ls lib/<package>/base/<routine>/benchmark/*.js > /tmp/bench-list.txt && bin/bench-smoke.sh /tmp/bench-list.txt
+node bin/gen-benchmark.mjs lib/<package>/<routine> --write
+ls lib/<package>/<routine>/benchmark/*.js > /tmp/bench-list.txt && bin/bench-smoke.sh /tmp/bench-list.txt
 ```
 
 Arrays that repeated in-place calls would grow to Inf/NaN are restored before
@@ -328,7 +347,7 @@ mirror reads, zeroed diagonal imaginary parts, and `'transpose'` →
 with 0-based loop variables, `A[offsetA + i*strideA1 + j*strideA2]`.
 
 - **IPIV is 0-based at the API** (S12). Fortran's 1-based values are converted
-  inside `base.js`; `ndarray.js` passes them through. Subtract 1 from Fortran
+  inside `base.js`; `strided.js` passes them through. Subtract 1 from Fortran
   fixture values when comparing.
 - **Negative IPIV (Bunch-Kaufman) is variant-dependent.** The `dsytrf`,
   `dsytrf_rk`, `dsytrf_rook` family (plus z and `_3` variants) encodes 2x2

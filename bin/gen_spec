@@ -13,6 +13,7 @@
 // spec file, so a spec can be generated before its module is written.
 //
 // Inputs are committed (data/fortran-signatures.json, data/fortran-checks.json,
+// data/fortran-param-docs.json,
 // spec/options.json, spec/overrides/), so --check runs without the Fortran
 // sources (CONVENTIONS T6).
 
@@ -29,12 +30,12 @@ function readJSON( p ) {
 	return JSON.parse( fs.readFileSync( p, 'utf8' ) );
 }
 
-// Routines with a module: lib/<pkg>/base/<routine>/lib/base.js.
+// Routines with a module: lib/<pkg>/<routine>/lib/base.js.
 function moduleRoutines() {
 	var out = {};
 	fs.readdirSync( path.join( ROOT, 'lib' ) ).forEach( function each( pkg ) {
-		var dir = path.join( ROOT, 'lib', pkg, 'base' );
-		if ( !fs.existsSync( dir ) ) {
+		var dir = path.join( ROOT, 'lib', pkg );
+		if ( !fs.statSync( dir ).isDirectory() ) {
 			return;
 		}
 		fs.readdirSync( dir ).forEach( function eachR( r ) {
@@ -147,6 +148,8 @@ function main() {
 	});
 	if ( argv.indexOf( '--extract' ) !== -1 ) {
 		require( './spec-gen/extract.cjs' ).main();
+		// Each argument's doc text, for the spec's `reference` field (data/fortran-param-docs.json).
+		require( 'child_process' ).execFileSync( process.execPath, [ path.join( __dirname, 'fortran-docs.mjs' ), '--extract-params' ], { 'stdio': 'inherit' } );
 		return;
 	}
 	var inputs = {

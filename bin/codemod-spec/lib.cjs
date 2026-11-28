@@ -10,12 +10,12 @@ var eslintScope = require( 'eslint-scope' );
 
 var ROOT = path.join( __dirname, '..', '..' );
 
-// Every module: { routine, pkg, dir (…/lib), files: { base, ndarray, strided } }.
+// Every module: { routine, pkg, dir (…/lib), files: { base, strided, strided } }.
 function modules( only ) {
 	var out = [];
 	fs.readdirSync( path.join( ROOT, 'lib' ) ).forEach( function each( pkg ) {
-		var bdir = path.join( ROOT, 'lib', pkg, 'base' );
-		if ( !fs.existsSync( bdir ) ) {
+		var bdir = path.join( ROOT, 'lib', pkg );
+		if ( !fs.statSync( bdir ).isDirectory() ) {
 			return;
 		}
 		fs.readdirSync( bdir ).forEach( function each( r ) {
@@ -32,8 +32,8 @@ function modules( only ) {
 				'dir': dir,
 				'files': {
 					'base': path.join( dir, 'base.js' ),
-					'ndarray': path.join( dir, 'ndarray.js' ),
-					'strided': path.join( dir, r + '.js' )
+					'strided': path.join( dir, 'strided.js' ),
+					'wrapper': path.join( dir, r + '.js' )
 				}
 			});
 		});

@@ -1,0 +1,126 @@
+{{alias}}( order, side, uplo, M, N, alpha, A, LDA, B, LDB, beta, C, LDC )
+    Performs one of the matrix-matrix operations C := α·A·B + β·C, or C :=
+    α·B·A + β·C.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    side: string
+        specifies the side of the operation.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    alpha: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    B: Float64Array
+        `B`.
+
+    LDB: integer
+        leading dimension of `B`.
+
+    beta: number
+        scalar constant.
+
+    C: Float64Array
+        `C`.
+
+    LDC: integer
+        leading dimension of `C`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( side, uplo, M, N, alpha, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, beta, C, strideC1, strideC2, offsetC )
+    Performs one of the matrix-matrix operations C := α·A·B + β·C, or C :=
+    α·B·A + β·C, using alternative indexing semantics.
+
+    Parameters
+    ----------
+    side: string
+        specifies the side of the operation.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    alpha: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    B: Float64Array
+        `B`.
+
+    strideB1: integer
+        stride of dimension 1 of `B`.
+
+    strideB2: integer
+        stride of dimension 2 of `B`.
+
+    offsetB: integer
+        starting index for `B`.
+
+    beta: number
+        scalar constant.
+
+    C: Float64Array
+        `C`.
+
+    strideC1: integer
+        stride of dimension 1 of `C`.
+
+    strideC2: integer
+        stride of dimension 2 of `C`.
+
+    offsetC: integer
+        starting index for `C`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

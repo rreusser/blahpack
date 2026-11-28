@@ -1,0 +1,63 @@
+{{alias}}( transr, uplo, N, A )
+    Computes the inverse of A real symmetric positive definite matrix in
+    Rectangular Full Packed format.
+
+    Parameters
+    ----------
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( transr, uplo, N, A, strideA, offsetA )
+    Computes the inverse of A real symmetric positive definite matrix in
+    Rectangular Full Packed format using alternative indexing semantics.
+
+    Parameters
+    ----------
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    strideA: integer
+        stride length for `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

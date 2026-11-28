@@ -1,0 +1,80 @@
+{{alias}}( N, x, strideX, y, strideY, param )
+    Applies a modified Givens plane rotation.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    x: Float64Array
+        `x`.
+
+    strideX: integer
+        stride length for `X`.
+
+    y: Float64Array
+        `y`.
+
+    strideY: integer
+        stride length for `Y`.
+
+    param: Float64Array
+        `param`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( N, x, strideX, offsetX, y, strideY, offsetY, param, strideParam, offsetParam )
+    Applies a modified Givens plane rotation using alternative indexing
+    semantics.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    x: Float64Array
+        `x`.
+
+    strideX: integer
+        stride length for `X`.
+
+    offsetX: integer
+        starting index for `X`.
+
+    y: Float64Array
+        `y`.
+
+    strideY: integer
+        stride length for `Y`.
+
+    offsetY: integer
+        starting index for `Y`.
+
+    param: Float64Array
+        `param`.
+
+    strideParam: integer
+        stride length for `Param`.
+
+    offsetParam: integer
+        starting index for `Param`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

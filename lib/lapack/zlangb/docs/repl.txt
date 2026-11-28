@@ -1,0 +1,89 @@
+{{alias}}( norm, N, KL, KU, AB, LDAB, WORK, strideWORK )
+    Returns the norm of a complex general band matrix.
+
+    Parameters
+    ----------
+    norm: string
+        `norm`.
+
+    N: integer
+        number of columns.
+
+    KL: Float64Array
+        `KL`.
+
+    KU: Float64Array
+        `KU`.
+
+    AB: Float64Array
+        `AB`.
+
+    LDAB: integer
+        leading dimension of `AB`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( norm, N, KL, KU, AB, strideAB1, strideAB2, offsetAB, WORK, strideWORK, offsetWORK )
+    Returns the norm of a complex general band matrix using alternative
+    indexing semantics.
+
+    Parameters
+    ----------
+    norm: string
+        `norm`.
+
+    N: integer
+        number of columns.
+
+    KL: Float64Array
+        `KL`.
+
+    KU: Float64Array
+        `KU`.
+
+    AB: Float64Array
+        `AB`.
+
+    strideAB1: integer
+        stride of dimension 1 of `AB`.
+
+    strideAB2: integer
+        stride of dimension 2 of `AB`.
+
+    offsetAB: integer
+        starting index for `AB`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

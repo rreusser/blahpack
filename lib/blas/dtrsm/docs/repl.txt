@@ -1,0 +1,113 @@
+{{alias}}( order, side, uplo, transa, diag, M, N, alpha, A, LDA, B, LDB )
+    Solves one of the matrix equations op(A)·X = α·B, or X·op(A) = α·B.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    side: string
+        specifies the side of the operation.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    transa: string
+        specifies the operation for matrix `A`.
+
+    diag: string
+        specifies whether the matrix is unit triangular.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    alpha: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    B: Float64Array
+        `B`.
+
+    LDB: integer
+        leading dimension of `B`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( side, uplo, transa, diag, M, N, alpha, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB )
+    Solves one of the matrix equations op(A)·X = α·B, or X·op(A) = α·B,
+    using alternative indexing semantics.
+
+    Parameters
+    ----------
+    side: string
+        specifies the side of the operation.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    transa: string
+        specifies the operation for matrix `A`.
+
+    diag: string
+        specifies whether the matrix is unit triangular.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    alpha: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    B: Float64Array
+        `B`.
+
+    strideB1: integer
+        stride of dimension 1 of `B`.
+
+    strideB2: integer
+        stride of dimension 2 of `B`.
+
+    offsetB: integer
+        starting index for `B`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

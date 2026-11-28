@@ -1,0 +1,80 @@
+{{alias}}( N, A, LDA, s, strideS )
+    Computes row and column scalings intended to equilibrate a symmetric
+    positive definite matrix A and reduce its condition number (with respect
+    to the two-norm).
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    s: Float64Array
+        `s`.
+
+    strideS: integer
+        stride length for `S`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( N, A, strideA1, strideA2, offsetA, s, strideS, offsetS, scond, amax )
+    Computes row and column scalings intended to equilibrate a symmetric
+    positive definite matrix A and reduce its condition number (with respect
+    to the two-norm), using alternative indexing semantics.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    s: Float64Array
+        `s`.
+
+    strideS: integer
+        stride length for `S`.
+
+    offsetS: integer
+        starting index for `S`.
+
+    scond: number
+        `scond`.
+
+    amax: number
+        `amax`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

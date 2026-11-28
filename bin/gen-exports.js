@@ -1,10 +1,10 @@
 /**
  * Generate the root barrel (index.js) and patch package.json exports map.
  *
- * For each module under lib/{blas,lapack}/base/<routine>/:
+ * For each module under lib/{blas,lapack}/<routine>/:
  *   - Emits `export { default as <routine> }` in the barrel
- *   - If the module index has a named `ndarray` export, also emits
- *     `export { ndarray as <routine>Ndarray }` in the barrel
+ *   - If the module index has a named `strided` export, also emits
+ *     `export { strided as <routine>Strided }` in the barrel
  *   - Adds a subpath entry to the exports map
  *
  * Usage:
@@ -21,7 +21,7 @@ const DRY = process.argv.includes( '--dry' );
 // --- Discover modules -------------------------------------------------------
 
 function discoverModules( pkg ) {
-	const base = join( ROOT, 'lib', pkg, 'base' );
+	const base = join( ROOT, 'lib', pkg );
 	if ( !existsSync( base ) ) return [];
 	return readdirSync( base, { withFileTypes: true } )
 		.filter( ( e ) => e.isDirectory() )
@@ -29,8 +29,8 @@ function discoverModules( pkg ) {
 			pkg,
 			name: e.name,
 			indexPath: join( base, e.name, 'lib', 'index.js' ),
-			subpath: `./${pkg}/base/${e.name}`,
-			relIndex: `./lib/${pkg}/base/${e.name}/lib/index.js`
+			subpath: `./${pkg}/${e.name}`,
+			relIndex: `./lib/${pkg}/${e.name}/lib/index.js`
 		}) )
 		.filter( ( m ) => existsSync( m.indexPath ) )
 		.sort( ( a, b ) => a.name < b.name ? -1 : 1 );
@@ -38,21 +38,22 @@ function discoverModules( pkg ) {
 
 const modules = [
 	...discoverModules( 'blas' ),
-	...discoverModules( 'lapack' )
+	...discoverModules( 'lapack' ),
+	...discoverModules( 'arpack' )
 ];
 
 console.log( `Found ${modules.length} modules` );
 
-// --- Determine which modules expose a named ndarray export ------------------
+// --- Determine which modules expose a named strided export ------------------
 
-// Modules with `export { ... ndarray ... }` in their index.js have ndarray as
+// Modules with `export { ... strided ... }` in their index.js have strided as
 // a proper named export. Modules with `export default main` only expose
-// ndarray as an attached property (main.ndarray); those still work for callers
+// strided as an attached property (main.strided); those still work for callers
 // but don't need a separate barrel line.
-function hasNamedNdarrayExport( indexPath ) {
+function hasNamedStridedExport( indexPath ) {
 	try {
 		const src = readFileSync( indexPath, 'utf8' );
-		return /export\s*\{[^}]*\bndarray\b/.test( src );
+		return /export\s*\{[^}]*\bstrided\b/.test( src );
 	} catch {
 		return false;
 	}
@@ -66,10 +67,10 @@ const barrelLines = [
 ];
 
 for ( const m of modules ) {
-	const hasNdarray = hasNamedNdarrayExport( m.indexPath );
-	if ( hasNdarray ) {
+	const hasStrided = hasNamedStridedExport( m.indexPath );
+	if ( hasStrided ) {
 		barrelLines.push(
-			`export { default as ${m.name}, ndarray as ${m.name}Ndarray } from '${m.relIndex}';`
+			`export { default as ${m.name}, strided as ${m.name}Strided } from '${m.relIndex}';`
 		);
 	} else {
 		barrelLines.push( `export { default as ${m.name} } from '${m.relIndex}';` );
@@ -128,9 +129,11 @@ pkg.keywords = [
 pkg.main = './index.js';
 pkg.exports = exportsMap;
 
-// Whitelist shipped files. Per-module test/benchmark/examples and the
-// stdlib REPL/type-test artifacts are development-only; the negations
-// keep the tarball to source, types, and docs.
+// Whitelist shipped files. Per-module test/benchmark/examples, the stdlib
+// REPL/type-test artifacts, internal notes (LEARNINGS, DIFFERENCES) and
+// lint config are development-only; the negations keep the tarball to
+// source, types, READMEs and dist/. This list is the only packing rule:
+// there is no .npmignore (it could not exclude files listed here anyway).
 pkg.files = [
 	'index.js',
 	'dist/',
@@ -141,7 +144,10 @@ pkg.files = [
 	'!lib/**/docs/repl.txt',
 	'!lib/**/docs/types/test.ts',
 	'!lib/**/LEARNINGS.md',
-	'!lib/**/LEARNINGS.integrated.md'
+	'!lib/**/LEARNINGS.integrated.md',
+	'!lib/**/DIFFERENCES.md',
+	'!lib/**/*.test.js',
+	'!lib/**/.eslintrc.cjs'
 ];
 
 // Swap @stdlib/stdlib mega-dep for the actually-used scoped packages.

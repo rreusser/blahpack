@@ -1,0 +1,147 @@
+{{alias}}( jobvl, jobvr, N, A, LDA, WR, strideWR, WI, strideWI, VL, LDVL, VR, LDVR )
+    Computes the eigenvalues and, optionally, the left and/or right
+    eigenvectors for general matrices.
+
+    Parameters
+    ----------
+    jobvl: string
+        `jobvl`.
+
+    jobvr: string
+        `jobvr`.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    WR: Float64Array
+        `WR`.
+
+    strideWR: integer
+        stride length for `WR`.
+
+    WI: Float64Array
+        `WI`.
+
+    strideWI: integer
+        stride length for `WI`.
+
+    VL: Float64Array
+        `VL`.
+
+    LDVL: integer
+        leading dimension of `VL`.
+
+    VR: Float64Array
+        `VR`.
+
+    LDVR: integer
+        leading dimension of `VR`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( jobvl, jobvr, N, A, strideA1, strideA2, offsetA, WR, strideWR, offsetWR, WI, strideWI, offsetWI, VL, strideVL1, strideVL2, offsetVL, VR, strideVR1, strideVR2, offsetVR, WORK, strideWORK, offsetWORK, lwork )
+    Computes the eigenvalues and, optionally, the left and/or right
+    eigenvectors for general matrices, using alternative indexing semantics.
+
+    Parameters
+    ----------
+    jobvl: string
+        `jobvl`.
+
+    jobvr: string
+        `jobvr`.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    WR: Float64Array
+        `WR`.
+
+    strideWR: integer
+        stride length for `WR`.
+
+    offsetWR: integer
+        starting index for `WR`.
+
+    WI: Float64Array
+        `WI`.
+
+    strideWI: integer
+        stride length for `WI`.
+
+    offsetWI: integer
+        starting index for `WI`.
+
+    VL: Float64Array
+        `VL`.
+
+    strideVL1: integer
+        stride of dimension 1 of `VL`.
+
+    strideVL2: integer
+        stride of dimension 2 of `VL`.
+
+    offsetVL: integer
+        starting index for `VL`.
+
+    VR: Float64Array
+        `VR`.
+
+    strideVR1: integer
+        stride of dimension 1 of `VR`.
+
+    strideVR2: integer
+        stride of dimension 2 of `VR`.
+
+    offsetVR: integer
+        starting index for `VR`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    lwork: integer
+        `lwork`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

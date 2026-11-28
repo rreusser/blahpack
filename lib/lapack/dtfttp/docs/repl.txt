@@ -1,0 +1,75 @@
+{{alias}}( transr, uplo, N, ARF, AP )
+    Copy a triangular matrix from Rectangular Full Packed (RFP) format to
+    standard packed format (TP).
+
+    Parameters
+    ----------
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    ARF: Float64Array
+        `ARF`.
+
+    AP: Float64Array
+        `AP`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( transr, uplo, N, ARF, strideARF, offsetARF, AP, strideAP, offsetAP )
+    Copy a triangular matrix from Rectangular Full Packed (RFP) format to
+    standard packed format (TP) using alternative indexing semantics.
+
+    Parameters
+    ----------
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    ARF: Float64Array
+        `ARF`.
+
+    strideARF: integer
+        stride length for `ARF`.
+
+    offsetARF: integer
+        starting index for `ARF`.
+
+    AP: Float64Array
+        `AP`.
+
+    strideAP: integer
+        stride length for `AP`.
+
+    offsetAP: integer
+        starting index for `AP`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

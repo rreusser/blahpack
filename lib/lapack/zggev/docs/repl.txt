@@ -1,0 +1,155 @@
+{{alias}}( order, jobvl, jobvr, N, A, LDA, B, LDB, ALPHA, strideALPHA, BETA, strideBETA, VL, LDVL, VR, LDVR )
+    ABS1: |re| + |im| (cheap complex absolute value).
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    jobvl: string
+        `jobvl`.
+
+    jobvr: string
+        `jobvr`.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    B: Float64Array
+        `B`.
+
+    LDB: integer
+        leading dimension of `B`.
+
+    ALPHA: Float64Array
+        `ALPHA`.
+
+    strideALPHA: integer
+        stride length for `ALPHA`.
+
+    BETA: Float64Array
+        `BETA`.
+
+    strideBETA: integer
+        stride length for `BETA`.
+
+    VL: Float64Array
+        `VL`.
+
+    LDVL: integer
+        leading dimension of `VL`.
+
+    VR: Float64Array
+        `VR`.
+
+    LDVR: integer
+        leading dimension of `VR`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( jobvl, jobvr, N, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, ALPHA, strideALPHA, offsetALPHA, BETA, strideBETA, offsetBETA, VL, strideVL1, strideVL2, offsetVL, VR, strideVR1, strideVR2, offsetVR )
+    ABS1: |re| + |im| (cheap complex absolute value) using alternative
+    indexing semantics.
+
+    Parameters
+    ----------
+    jobvl: string
+        `jobvl`.
+
+    jobvr: string
+        `jobvr`.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    B: Float64Array
+        `B`.
+
+    strideB1: integer
+        stride of dimension 1 of `B`.
+
+    strideB2: integer
+        stride of dimension 2 of `B`.
+
+    offsetB: integer
+        starting index for `B`.
+
+    ALPHA: Float64Array
+        `ALPHA`.
+
+    strideALPHA: integer
+        stride length for `ALPHA`.
+
+    offsetALPHA: integer
+        starting index for `ALPHA`.
+
+    BETA: Float64Array
+        `BETA`.
+
+    strideBETA: integer
+        stride length for `BETA`.
+
+    offsetBETA: integer
+        starting index for `BETA`.
+
+    VL: Float64Array
+        `VL`.
+
+    strideVL1: integer
+        stride of dimension 1 of `VL`.
+
+    strideVL2: integer
+        stride of dimension 2 of `VL`.
+
+    offsetVL: integer
+        starting index for `VL`.
+
+    VR: Float64Array
+        `VR`.
+
+    strideVR1: integer
+        stride of dimension 1 of `VR`.
+
+    strideVR2: integer
+        stride of dimension 2 of `VR`.
+
+    offsetVR: integer
+        starting index for `VR`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

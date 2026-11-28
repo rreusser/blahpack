@@ -1,0 +1,88 @@
+{{alias}}( transr, uplo, N, nrhs, A, B, LDB )
+    Solves a system of linear equations `A * X = B` with a symmetric
+    positive definite matrix in Rectangular Full Packed format.
+
+    Parameters
+    ----------
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    nrhs: integer
+        number of right-hand sides.
+
+    A: Float64Array
+        `A`.
+
+    B: Float64Array
+        `B`.
+
+    LDB: integer
+        leading dimension of `B`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( transr, uplo, N, nrhs, A, strideA, offsetA, B, strideB1, strideB2, offsetB )
+    Solves a system of linear equations `A * X = B` with a symmetric
+    positive definite matrix in Rectangular Full Packed format using
+    alternative indexing semantics.
+
+    Parameters
+    ----------
+    transr: string
+        `transr`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    nrhs: integer
+        number of right-hand sides.
+
+    A: Float64Array
+        `A`.
+
+    strideA: integer
+        stride length for `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    B: Float64Array
+        `B`.
+
+    strideB1: integer
+        stride of dimension 1 of `B`.
+
+    strideB2: integer
+        stride of dimension 2 of `B`.
+
+    offsetB: integer
+        starting index for `B`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

@@ -1,0 +1,59 @@
+{{alias}}( N, da, zx, strideX )
+    Scale a complex double-precision vector by a double-precision constant.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    da: number
+        `da`.
+
+    zx: number
+        `zx`.
+
+    strideX: integer
+        stride length for `X`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( N, da, zx, strideX, offsetX )
+    Scale a complex double-precision vector by a double-precision constant
+    using alternative indexing semantics.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    da: number
+        `da`.
+
+    zx: number
+        `zx`.
+
+    strideX: integer
+        stride length for `X`.
+
+    offsetX: integer
+        starting index for `X`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

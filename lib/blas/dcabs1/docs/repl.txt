@@ -1,0 +1,40 @@
+{{alias}}( z )
+    Computes the sum of the absolute values of the real and imaginary parts
+    of a double-precision complex number.
+
+    Parameters
+    ----------
+    z: Complex128
+        Complex number.
+
+    Returns
+    -------
+    out: number
+        |Re(z)| + |Im(z)|.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( z )
+    Computes the sum of the absolute values of the real and imaginary parts
+    of a double-precision complex number using alternative indexing
+    semantics.
+
+    Parameters
+    ----------
+    z: Complex128
+        Complex number.
+
+    Returns
+    -------
+    out: number
+        |Re(z)| + |Im(z)|.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

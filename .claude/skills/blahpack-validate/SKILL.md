@@ -28,8 +28,8 @@ structure. Fixture equality and coverage % are NOT correctness.
 - [ ] Level recorded via `ledger.checked(...)`; `node bin/validation-level.js`
       shows `$ARGUMENTS` at **L3 or higher**.
 - [ ] Any bug found is logged in `test/harness/LEARNINGS.md` (before/with the fix; T8).
-- [ ] Test lives at `lib/<pkg>/base/$ARGUMENTS/test/test.validate.js` and passes:
-      `node --test lib/<pkg>/base/$ARGUMENTS/test/test.validate.js 2>&1 | tail -20`
+- [ ] Test lives at `lib/<pkg>/$ARGUMENTS/test/test.validate.js` and passes:
+      `node --test lib/<pkg>/$ARGUMENTS/test/test.validate.js 2>&1 | tail -20`
 
 **L3 is the definition of done (CONVENTIONS T7; not yet gated, ticket 0034).** Reach L4 when a trusted-routine or
 Fortran oracle is available (see step 6).
@@ -106,7 +106,7 @@ exposes; assert the output is **bit-for-bit** identical. This is the cheapest,
 highest-signal test for offset/stride/row-vs-col-major bugs.
 
 ```js
-// from lib/<pkg>/base/<routine>/test/ the repo root is five levels up:
+// from lib/<pkg>/<routine>/test/ the repo root is five levels up:
 import { layoutInvariant } from '../../../../../test/harness/invariance.js';
 layoutInvariant( schemes.<scheme>.layouts(), ( layout, idx ) => {
   const rng = new RNG( FIXED_SEED );            // identical values every variant
@@ -132,9 +132,9 @@ row-major layout families **separately** for bit-exactness, and verify cross-ord
 agreement with the correctness *property* (Step 2), not bit-equality. A real
 row/col bug still fails the property. (See `LEARNINGS.md`, dgels.)
 
-## Step 4b — Leading-dimension conformance (drives `<routine>.js`, not `ndarray.js`)
+## Step 4b — Leading-dimension conformance (drives `<routine>.js`, not `strided.js`)
 
-Steps 2–4 drive `ndarray.js` with buffers sized to each operand's full shape, so
+Steps 2–4 drive `strided.js` with buffers sized to each operand's full shape, so
 they **never exercise the `order`+`LDA`/`LDB` wrapper** in `<routine>.js`, and
 never stress a routine whose OUTPUT region exceeds its INPUT region in a shared
 buffer (e.g. `dgels` `M<N`: `B` grows from `M` to `N` rows in place). A wrong `LD`
@@ -148,7 +148,7 @@ cols`. For `dgels`'s `B` that is `max(M,N) × nrhs` (not `M`/`N`).
 
 ```js
 import { realizeLD, requiredLD, assertLeadingDimGuard } from '../../../../../test/harness/leadingdim.js';
-import wrap from './../lib/<routine>.js';   // the LDA/LDB wrapper, not ndarray
+import wrap from './../lib/<routine>.js';   // the LDA/LDB wrapper, not strided
 
 // For each order ∈ {column-major,row-major}, each flag combo, and shapes that
 // make the output grow (e.g. M<N): the wrapper must REJECT required-1 and ACCEPT
@@ -186,7 +186,7 @@ application-workspace branch separately from factorization):
 ```js
 import { assertWorkspaceSufficient, poisonedWork } from '../../../../../test/harness/workspace.js';
 
-// run(workLen): build a poisoned WORK of that length, drive the ndarray form
+// run(workLen): build a poisoned WORK of that length, drive the strided form
 // (must THROW when WORK is too small), and return the flat output components.
 assertWorkspaceSufficient( ( workLen ) => {
   const R = schemes.dense.realize( sc, A, spec, layout );
@@ -214,7 +214,7 @@ Kinds → levels: `residual|reconstruct|structural|orthonormal` = L2,
 `layout-invariance` = L3, `cross-validation|differential` = L4. Then:
 
 ```bash
-node --test lib/<pkg>/base/$ARGUMENTS/test/test.validate.js 2>&1 | tail -20
+node --test lib/<pkg>/$ARGUMENTS/test/test.validate.js 2>&1 | tail -20
 node bin/validation-level.js            # confirm $ARGUMENTS is L3+
 ```
 

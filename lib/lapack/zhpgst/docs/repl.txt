@@ -1,0 +1,73 @@
+{{alias}}( itype, uplo, N, AP, BP )
+    @license Apache-2.0.
+
+    Parameters
+    ----------
+    itype: integer
+        `itype`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    AP: Float64Array
+        `AP`.
+
+    BP: Float64Array
+        `BP`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( itype, uplo, N, AP, strideAP, offsetAP, BP, strideBP, offsetBP )
+    @license Apache-2.0 using alternative indexing semantics.
+
+    Parameters
+    ----------
+    itype: integer
+        `itype`.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    AP: Float64Array
+        `AP`.
+
+    strideAP: integer
+        stride length for `AP`.
+
+    offsetAP: integer
+        starting index for `AP`.
+
+    BP: Float64Array
+        `BP`.
+
+    strideBP: integer
+        stride length for `BP`.
+
+    offsetBP: integer
+        starting index for `BP`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

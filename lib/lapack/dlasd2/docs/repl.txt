@@ -1,0 +1,239 @@
+{{alias}}( order, NL, NR, SQRE, K, D, Z, ALPHA, BETA, U, LDU, VT, LDVT, DSIGMA, U2, LDU2, VT2, LDVT2, IDXP, IDX, IDXC, IDXQ, COLTYP )
+    Merge two sets of singular values in bidiagonal SVD divide and conquer.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    NL: Float64Array
+        `NL`.
+
+    NR: Float64Array
+        `NR`.
+
+    SQRE: Float64Array
+        `SQRE`.
+
+    K: integer
+        inner dimension.
+
+    D: Float64Array
+        `D`.
+
+    Z: Float64Array
+        `Z`.
+
+    ALPHA: number
+        `ALPHA`.
+
+    BETA: number
+        `BETA`.
+
+    U: Float64Array
+        `U`.
+
+    LDU: integer
+        leading dimension of `U`.
+
+    VT: Float64Array
+        `VT`.
+
+    LDVT: integer
+        leading dimension of `VT`.
+
+    DSIGMA: Float64Array
+        `DSIGMA`.
+
+    U2: Float64Array
+        `U2`.
+
+    LDU2: Float64Array
+        `LDU2`.
+
+    VT2: Float64Array
+        `VT2`.
+
+    LDVT2: Float64Array
+        `LDVT2`.
+
+    IDXP: Int32Array
+        `IDXP`.
+
+    IDX: Int32Array
+        `IDX`.
+
+    IDXC: Float64Array
+        `IDXC`.
+
+    IDXQ: Int32Array
+        `IDXQ`.
+
+    COLTYP: Float64Array
+        `COLTYP`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( nl, nr, sqre, K, d, strideD, offsetD, z, strideZ, offsetZ, alpha, beta, U, strideU1, strideU2, offsetU, VT, strideVT1, strideVT2, offsetVT, DSIGMA, strideDSIGMA, offsetDSIGMA, U2, strideU21, strideU22, offsetU2, VT2, strideVT21, strideVT22, offsetVT2, IDXP, strideIDXP, offsetIDXP, IDX, strideIDX, offsetIDX, IDXC, strideIDXC, offsetIDXC, IDXQ, strideIDXQ, offsetIDXQ, COLTYP, strideCOLTYP, offsetCOLTYP )
+    Merge two sets of singular values in bidiagonal SVD divide and conquer
+    using alternative indexing semantics.
+
+    Parameters
+    ----------
+    nl: number
+        `nl`.
+
+    nr: number
+        `nr`.
+
+    sqre: number
+        `sqre`.
+
+    K: integer
+        inner dimension.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    offsetD: integer
+        starting index for `D`.
+
+    z: Float64Array
+        `z`.
+
+    strideZ: integer
+        stride length for `Z`.
+
+    offsetZ: integer
+        starting index for `Z`.
+
+    alpha: number
+        scalar constant.
+
+    beta: number
+        scalar constant.
+
+    U: Float64Array
+        `U`.
+
+    strideU1: integer
+        stride of dimension 1 of `U`.
+
+    strideU2: integer
+        stride of dimension 2 of `U`.
+
+    offsetU: integer
+        starting index for `U`.
+
+    VT: Float64Array
+        `VT`.
+
+    strideVT1: integer
+        stride of dimension 1 of `VT`.
+
+    strideVT2: integer
+        stride of dimension 2 of `VT`.
+
+    offsetVT: integer
+        starting index for `VT`.
+
+    DSIGMA: Float64Array
+        `DSIGMA`.
+
+    strideDSIGMA: integer
+        stride length for `DSIGMA`.
+
+    offsetDSIGMA: integer
+        starting index for `DSIGMA`.
+
+    U2: Float64Array
+        `U2`.
+
+    strideU21: integer
+        stride of dimension 1 of `U2`.
+
+    strideU22: integer
+        stride of dimension 2 of `U2`.
+
+    offsetU2: integer
+        starting index for `U2`.
+
+    VT2: Float64Array
+        `VT2`.
+
+    strideVT21: integer
+        stride of dimension 1 of `VT2`.
+
+    strideVT22: integer
+        stride of dimension 2 of `VT2`.
+
+    offsetVT2: integer
+        starting index for `VT2`.
+
+    IDXP: Int32Array
+        `IDXP`.
+
+    strideIDXP: integer
+        stride length for `IDXP`.
+
+    offsetIDXP: integer
+        starting index for `IDXP`.
+
+    IDX: Int32Array
+        `IDX`.
+
+    strideIDX: integer
+        stride length for `IDX`.
+
+    offsetIDX: integer
+        starting index for `IDX`.
+
+    IDXC: Float64Array
+        `IDXC`.
+
+    strideIDXC: integer
+        stride length for `IDXC`.
+
+    offsetIDXC: integer
+        starting index for `IDXC`.
+
+    IDXQ: Int32Array
+        `IDXQ`.
+
+    strideIDXQ: integer
+        stride length for `IDXQ`.
+
+    offsetIDXQ: integer
+        starting index for `IDXQ`.
+
+    COLTYP: Float64Array
+        `COLTYP`.
+
+    strideCOLTYP: integer
+        stride length for `COLTYP`.
+
+    offsetCOLTYP: integer
+        starting index for `COLTYP`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

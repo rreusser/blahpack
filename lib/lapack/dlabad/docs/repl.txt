@@ -1,0 +1,46 @@
+{{alias}}( small, large )
+    Adjusts the underflow and overflow thresholds if the exponent range is
+    very large (no-op on IEEE-754 machines).
+
+    Parameters
+    ----------
+    small: number
+        `small`.
+
+    large: number
+        `large`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( small, large )
+    Adjusts the underflow and overflow thresholds if the exponent range is
+    very large (no-op on IEEE-754 machines) using alternative indexing
+    semantics.
+
+    Parameters
+    ----------
+    small: number
+        `small`.
+
+    large: number
+        `large`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

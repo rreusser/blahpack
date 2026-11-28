@@ -2,7 +2,7 @@
 """
 Audit stdlib-js conformance of translated BLAS/LAPACK modules.
 
-Checks each module in lib/blas/base/* and lib/lapack/base/* against
+Checks each module in lib/blas/* and lib/lapack/* against
 the stdlib-js conventions documented in CLAUDE.md.
 
 Usage:
@@ -27,8 +27,8 @@ COLUMNS = [
     ('base', 'base.js exists'),
     ('test', 'test/test.js exists'),
     ('strings', 'Single-char string params (not full-word)'),
-    ('main', 'main.js uses setReadOnly'),
-    ('ndarray', 'ndarray.js has validation (TypeError/RangeError)'),
+    ('main', 'index.js uses setReadOnly (no main.js; ticket 0124)'),
+    ('strided', 'strided.js has validation (TypeError/RangeError)'),
     ('routine', 'routine.js implemented (no "not implemented")'),
     ('learnings', 'LEARNINGS.md exists and filled in'),
     ('license', 'base.js has Apache-2.0 license header'),
@@ -127,7 +127,7 @@ def has_string_params(base_js_path):
 
 def audit_module(pkg, routine):
     """Audit a single module. Returns dict of check_name -> bool/None."""
-    base_dir = os.path.join(ROOT, 'lib', pkg, 'base', routine)
+    base_dir = os.path.join(ROOT, 'lib', pkg, routine)
     lib_dir = os.path.join(base_dir, 'lib')
 
     results = {}
@@ -144,22 +144,23 @@ def audit_module(pkg, routine):
     str_result = has_string_params(base_js)
     results['strings'] = str_result  # None means N/A
 
-    # 4. main.js uses setReadOnly
-    main_js = os.path.join(lib_dir, 'main.js')
-    if os.path.isfile(main_js):
-        results['main'] = file_contains(main_js, [r'setReadOnly'])
+    # 4. index.js attaches .strided with setReadOnly (main.js was folded into
+    # index.js; ticket 0124)
+    index_js = os.path.join(lib_dir, 'index.js')
+    if os.path.isfile(index_js):
+        results['main'] = file_contains(index_js, [r'setReadOnly'])
     else:
-        results['main'] = None  # no main.js
+        results['main'] = None  # no index.js
 
-    # 5. ndarray.js has validation
-    ndarray_js = os.path.join(lib_dir, 'ndarray.js')
-    if os.path.isfile(ndarray_js):
-        has_throws = file_contains(ndarray_js, [
+    # 5. strided.js has validation
+    strided_js = os.path.join(lib_dir, 'strided.js')
+    if os.path.isfile(strided_js):
+        has_throws = file_contains(strided_js, [
             r'throw\s+new\s+TypeError',
             r'throw\s+new\s+RangeError',
         ])
         if has_throws:
-            results['ndarray'] = True
+            results['strided'] = True
         else:
             # Check if validation is actually needed (has string params or dimensions)
             needs_validation = False
@@ -175,9 +176,9 @@ def audit_module(pkg, routine):
                     needs_validation = True
             except FileNotFoundError:
                 pass
-            results['ndarray'] = None if not needs_validation else False
+            results['strided'] = None if not needs_validation else False
     else:
-        results['ndarray'] = None  # no ndarray.js
+        results['strided'] = None  # no strided.js
 
     # 6. routine.js implemented (no "not implemented" strings)
     routine_js = os.path.join(lib_dir, routine + '.js')
@@ -209,7 +210,7 @@ def audit_module(pkg, routine):
     results['license'] = file_starts_with_license(base_js)
 
     # 9. eslint — file-level disable (not inline eslint-disable-line)
-    js_files = [base_js, ndarray_js, routine_js]
+    js_files = [base_js, strided_js, routine_js]
     has_inline = False
     has_any_eslint = False
     for jf in js_files:
@@ -249,10 +250,10 @@ def audit_module(pkg, routine):
 
 
 def discover_modules():
-    """Find all modules under lib/blas/base/* and lib/lapack/base/*."""
+    """Find all modules under lib/blas/* and lib/lapack/*."""
     modules = []
     for pkg in ['blas', 'lapack']:
-        base_path = os.path.join(ROOT, 'lib', pkg, 'base')
+        base_path = os.path.join(ROOT, 'lib', pkg)
         if not os.path.isdir(base_path):
             continue
         for entry in sorted(os.listdir(base_path)):
@@ -296,11 +297,11 @@ def main():
         all_results.append((pkg, routine, results))
 
     col_keys = [c[0] for c in COLUMNS]
-    col_headers = ['base', 'test', 'strings', 'main', 'ndarray', 'routine',
+    col_headers = ['base', 'test', 'strings', 'main', 'strided', 'routine',
                    'learnings', 'license', 'eslint', 'example']
 
     # Compute column widths
-    module_names = [f'{pkg}/base/{routine}' for pkg, routine, _ in all_results]
+    module_names = [f'{pkg}/{routine}' for pkg, routine, _ in all_results]
     name_width = max(len(n) for n in module_names) if module_names else 20
     col_width = 9  # enough for 'learnings'
 
@@ -344,7 +345,7 @@ def main():
         'test': 'test.js',
         'strings': 'strings',
         'main': 'main.js',
-        'ndarray': 'ndarray',
+        'strided': 'strided',
         'routine': 'routine.js',
         'learnings': 'learnings',
         'license': 'license',

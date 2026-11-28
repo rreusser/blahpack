@@ -1,0 +1,103 @@
+{{alias}}( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK )
+    Reduces a complex general matrix to upper Hessenberg form using
+    unblocked algorithm.
+
+    Parameters
+    ----------
+    order: string
+        storage layout (`'row-major'` or `'column-major'`).
+
+    N: integer
+        order of the matrix `A`.
+
+    ilo: integer
+        lower index of the balanced matrix (1-based).
+
+    ihi: integer
+        upper index of the balanced matrix (1-based).
+
+    A: Complex128Array
+        input/output matrix; on exit, the upper Hessenberg matrix and the reflectors.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    TAU: Complex128Array
+        output array of scalar factors of the elementary reflectors (length `N-1`).
+
+    strideTAU: integer
+        stride length for `TAU`.
+
+    WORK: Complex128Array|null
+        workspace (or `null` to allocate one internally).
+
+    Returns
+    -------
+    info: integer
+        Status code (0 = success).
+
+    Examples
+    --------
+    > var A = new {{alias:@stdlib/array/complex128}}( [ 1.0, 0.0, 2.0, 1.0, 3.0, -1.0, 4.0, 0.0 ] );
+    > var TAU = new {{alias:@stdlib/array/complex128}}( 1 );
+
+    > var info = {{alias}}( 'column-major', 2, 1, 2, A, 2, TAU, 1, null );
+    // returns 0
+
+
+{{alias}}.strided( N, ilo, ihi, A, strideA1, strideA2, offsetA, TAU, strideTAU, offsetTAU, WORK, strideWORK, offsetWORK )
+    Reduces a complex general matrix to upper Hessenberg form using
+    unblocked algorithm using alternative indexing semantics.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    ilo: integer
+        `ilo`.
+
+    ihi: integer
+        `ihi`.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    TAU: Float64Array
+        `TAU`.
+
+    strideTAU: integer
+        stride length for `TAU`.
+
+    offsetTAU: integer
+        starting index for `TAU`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

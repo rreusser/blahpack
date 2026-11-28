@@ -1,0 +1,61 @@
+{{alias}}( a, b, c, s )
+    Constructs a Givens plane rotation.
+
+    Parameters
+    ----------
+    ab: Float64Array
+        `ab`.
+
+    strideAB: integer
+        stride length for `AB`.
+
+    cs: Float64Array
+        `cs`.
+
+    strideCS: integer
+        stride length for `CS`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( a, b, c, s )
+    Constructs a Givens plane rotation using alternative indexing semantics.
+
+    Parameters
+    ----------
+    ab: Float64Array
+        `ab`.
+
+    strideAB: integer
+        stride length for `AB`.
+
+    offsetAB: integer
+        starting index for `AB`.
+
+    cs: Float64Array
+        `cs`.
+
+    strideCS: integer
+        stride length for `CS`.
+
+    offsetCS: integer
+        starting index for `CS`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

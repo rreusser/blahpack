@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check for modules with stub wrapper files (throw "not yet implemented").
 #
-# Every module's JS files (index.js, main.js, <routine>.js, ndarray.js)
+# Every module's JS files (index.js, <routine>.js, strided.js)
 # must have real implementations, not scaffold stubs. base.js is the core
 # algorithm; everything else is a wrapper that must actually work.
 #
@@ -10,9 +10,9 @@
 set -uo pipefail
 
 stubs=()
-for dir in lib/blas/base/*/lib lib/lapack/base/*/lib; do
+for dir in lib/blas/*/lib lib/lapack/*/lib; do
   [ -d "$dir" ] || continue
-  routine=$(echo "$dir" | sed 's|.*/base/||' | sed 's|/lib||')
+  routine=$(basename "$(dirname "$dir")")
 
   for f in "$dir"/*.js; do
     [ -f "$f" ] || continue

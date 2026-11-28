@@ -11,6 +11,7 @@ jobs:
   unit:
     name: Unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,6 +33,7 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,6 +43,10 @@ jobs:
       - run: npm ci
       - name: Lint rule fixture tests
         run: npm run test:lint-rules
+      - name: "No module path keeps the retired base level (ticket 0125; fix: node bin/codemod-flatten.mjs --all)"
+        run: node bin/codemod-flatten.mjs --check
+      - name: "Every offset-form name says strided (ticket 0126; fix: node bin/codemod-strided.mjs --all)"
+        run: node bin/codemod-strided.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint
@@ -62,6 +68,7 @@ jobs:
   mutants:
     name: Early-exit mutants (changed modules)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       # Full history: modules are selected by diff against the merge-base with
       # origin/main.
@@ -85,6 +92,7 @@ jobs:
   value-mutants:
     name: Value mutants (changed base.js lines)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       # Full history: lines are selected by diff against the merge-base with
       # origin/main.
@@ -106,6 +114,7 @@ jobs:
   workspace:
     name: Workspace allocation (changed modules)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,6 +135,7 @@ jobs:
   optimum:
     name: Workspace optimum
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -138,16 +148,17 @@ jobs:
       - name: Every WORK = null allocation reaches the reference's optimum
         run: npm run check:workspace-optimum
 
-  # CONVENTIONS W3/W5 (ticket 0016): ndarray.js demands exactly the
+  # CONVENTIONS W3/W5 (ticket 0016): strided.js demands exactly the
   # reference's workspace minimum. Every row of the committed
   # data/fortran-lwmin.json (the smallest LWORK/LRWORK/LIWORK the reference
   # does not reject with INFO = -k, and each declared workspace extent) is
-  # replayed through ndarray.js with base.js stopped: a RangeError at the
+  # replayed through strided.js with base.js stopped: a RangeError at the
   # minimum, or reaching base.js at the minimum - 1, fails. The cache is
   # checked against the specs it was generated from.
   minimum:
     name: Workspace minimum
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -157,17 +168,18 @@ jobs:
       - run: npm ci
       - name: The workspace-minimum cache matches the specs
         run: npm run lwmin:check
-      - name: Every ndarray.js workspace check demands the reference's minimum
+      - name: Every strided.js workspace check demands the reference's minimum
         run: npm run check:workspace-minimum
 
   # CONVENTIONS T3/T4 (tickets 0033, 0064): every changed module's lib/ files
   # meet their per-file coverage floor under the module's own tests. The
-  # wrapper and ndarray.js must be fully covered (both orders, the
+  # wrapper and strided.js must be fully covered (both orders, the
   # WORK = null branch, every validation throw); base.js >= 90% lines and
   # >= 85% branches.
   coverage:
     name: Coverage (changed modules)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -180,7 +192,7 @@ jobs:
       - name: Every lib/ file of a changed module meets its coverage floor
         run: node bin/coverage.mjs --changed --check --uncovered
 
-  # Tickets 0065/0068: every valid ndarray.js call a changed module's tests
+  # Tickets 0065/0068: every valid strided.js call a changed module's tests
   # make is replayed through its <routine>.js wrapper (recorded workspaces:
   # bit-identical; WORK = null: same up to rounding), and every vector
   # length the wrapper assumes is checked against what the call touches and
@@ -188,6 +200,7 @@ jobs:
   replay:
     name: Wrapper replay (changed modules)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -197,12 +210,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Every changed wrapper computes what its ndarray.js computes
+      - name: Every changed wrapper computes what its strided.js computes
         run: node bin/wrapper-replay.mjs --changed --check
 
   conformance:
     name: Conformance
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       # Full history: `tickets.js check` compares ticket ids with origin/main
       # and its merge-base (ticket 0050).
@@ -216,6 +230,8 @@ jobs:
       - run: npm ci
       - name: Specs in sync with the committed Fortran facts and overrides
         run: npm run spec:check
+      - name: Module READMEs in sync with the code (bin/docs/readme.js)
+        run: npm run readme:check
       - name: Run conformance checks (fast; structural)
         run: npm run conformance:fast
       - name: Run conformance checks (full; includes per-module ESLint)
@@ -234,12 +250,13 @@ jobs:
       - name: Validate problem tickets and ticket coverage
         run: npm run tickets:check
 
-  # Benchmarks: every module benchmark (lib/*/base/*/benchmark/*.js) starts and
+  # Benchmarks: every module benchmark (lib/*/*/benchmark/*.js) starts and
   # runs. Each file gets `timeout 3`; a throw, a `not ok` (e.g. the NaN check),
   # or a nonzero exit other than the timeout fails. Hard gate (ticket 0027).
   benchmarks:
     name: Benchmark smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -254,6 +271,7 @@ jobs:
   examples:
     name: Examples smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -273,6 +291,7 @@ jobs:
   dist:
     name: Browser dist
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -291,6 +310,7 @@ jobs:
   package:
     name: Package
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

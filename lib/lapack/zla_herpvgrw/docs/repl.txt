@@ -1,0 +1,112 @@
+{{alias}}( uplo, N, info, A, LDA, AF, LDAF, IPIV, WORK )
+    Computes the reciprocal pivot growth factor `norm(A)/norm(U)` for a
+    complex Hermitian indefinite matrix.
+
+    Parameters
+    ----------
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    info: number
+        `info`.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    AF: Float64Array
+        `AF`.
+
+    LDAF: integer
+        leading dimension of `AF`.
+
+    IPIV: Int32Array
+        `IPIV`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( uplo, N, info, A, strideA1, strideA2, offsetA, AF, strideAF1, strideAF2, offsetAF, IPIV, strideIPIV, offsetIPIV, WORK, strideWORK, offsetWORK )
+    Computes the reciprocal pivot growth factor `norm(A)/norm(U)` for a
+    complex Hermitian indefinite matrix using alternative indexing
+    semantics.
+
+    Parameters
+    ----------
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    N: integer
+        number of columns.
+
+    info: number
+        `info`.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    AF: Float64Array
+        `AF`.
+
+    strideAF1: integer
+        stride of dimension 1 of `AF`.
+
+    strideAF2: integer
+        stride of dimension 2 of `AF`.
+
+    offsetAF: integer
+        starting index for `AF`.
+
+    IPIV: Int32Array
+        `IPIV`.
+
+    strideIPIV: integer
+        stride length for `IPIV`.
+
+    offsetIPIV: integer
+        starting index for `IPIV`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

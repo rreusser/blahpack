@@ -2,7 +2,8 @@
 
 **Status.** The browser build (`dist/`, below) is built and checked in CI; it
 is not yet on a CDN because the package is not published (ticket 0112). The
-ndarray-object layer is a proposal; nothing of it is built (ticket 0111).
+ndarray-object layer is a proposal; nothing of it is built (ticket 0111). The
+migration plan below orders the work.
 Ticket 0114 tracks the per-routine bundle floor. Measurements were taken on
 2026-11-27 with esbuild (minified, ESM, gzipped) against `@stdlib/*` 0.3.3.
 
@@ -15,27 +16,63 @@ every public entry point still takes raw storage:
 | Layer | File | Takes |
 | --- | --- | --- |
 | kernel | `base.js` | data, strides, offsets, dimensions, workspace; no validation |
-| offset form | `ndarray.js` (exposed as `routine.ndarray`) | same parameters as `base.js`, validated (S3) |
+| offset form | `strided.js` (exposed as `routine.strided`) | same parameters as `base.js`, validated (S3) |
 | BLAS form | `<routine>.js` | `order`, leading dimensions, `null` workspace (D1, D5c) |
 
-zggbal's `ndarray.js` takes 21 positional arguments. Its ndarray-object form
+zggbal's `strided.js` takes 21 positional arguments. Its ndarray-object form
 needs 3: `zggbal( job, A, B )`.
 
-## Naming
+## Naming and layout (decided 2026-11-27)
 
-In stdlib and here, "ndarray" already means the offset/stride form
-(`dgemm.ndarray( … )`). stdlib's ndarray-object packages sit one level above
-`base`. `@stdlib/blas/ddot` takes ndarrays, contracts the last dimension and
-loops over broadcast batch dimensions. Mirroring that:
+The raw interface stays the default, and the ndarray-object form is opt-in.
+Banded, packed and RFP storage, and ARPACK's reverse-communication state,
+are arrays whose shape is not the matrix's shape. An ndarray describes them
+poorly, so a default that took ndarrays could not be uniform across
+routines. Of 917 routines, 740 take only full-storage matrices and vectors
+(symmetric, Hermitian and triangular included: the ndarray is the square
+matrix and `uplo` names the triangle). The other 177 get no ndarray form for
+now.
+
+```js
+import zggev from '@rreusser/blahpack/lapack/zggev';          // layout form: order, LDA, WORK = null allocates
+zggev.strided( … );                                             // offset form: data, strides, offsets
+import zggevNd from '@rreusser/blahpack/lapack/zggev/ndarray'; // ndarray objects (740 routines)
+```
+
+Source layout after the migration:
 
 ```
-lib/lapack/base/zggbal/   strided kernel + offset form + BLAS form (today)
-lib/lapack/zggbal/        ndarray-object form (new)
+lib/lapack/zggev/
+  lib/index.js       default export: the layout form, with .strided attached
+  lib/zggev.js       layout form (order, leading dimensions)
+  lib/strided.js     offset form (was ndarray.js)
+  lib/base.js        kernel; never public
+  lib/ndarray/…      ndarray-object form, where it fits
+dist/lapack/zggev.js, dist/lapack/zggev/ndarray.js   browser builds of the same subpaths
 ```
 
-exported as `@rreusser/blahpack/lapack/zggbal` next to the existing
-`@rreusser/blahpack/lapack/base/zggbal`. A `lib/lapack/ndarray/zggbal` path is
-avoided because it suggests the offset form.
+`base.js` is never a public entry point. stdlib names the offset form
+`.ndarray`; here that name would collide with the ndarray-object subpath, so
+the offset form becomes `.strided` (ticket 0126).
+
+## Migration plan
+
+One PR per step, each with green CI before the next. The mechanical renames
+come first, so the ndarray-object generator writes into the final layout and
+names. The package is unpublished, so no step keeps compatibility aliases.
+
+| # | Step | Ticket |
+| --- | --- | --- |
+| 1 | Fold `main.js` into `index.js` in every module; update F1/F3, conformance, lint and the scaffold (done: `bin/codemod-fold-main.mjs`) | ticket 0124 |
+| 2 | Export ARPACK (done; conformance now covers it too, ticket 0043) | ticket 0123 |
+| 3 | Drop the `base` level from every module path, so modules live at `lib/<pkg>/<routine>` (done: `bin/codemod-flatten.mjs`, rerunnable; CI runs its `--check`) | ticket 0125 |
+| 4 | Rename the offset form: `ndarray.js` to `strided.js`, `.ndarray` to `.strided`, and the tooling's name for `<routine>.js` from `strided` to `wrapper` (done: `bin/codemod-strided.mjs`, rerunnable; CI runs its `--check`) | ticket 0126 |
+| 5 | Generate the opt-in ndarray-object form from `spec/*.json` at `<pkg>/<routine>/ndarray`: pilot on zggev, zggbal, dgesv, dgeev and dstevx, then roll out in waves | ticket 0111 |
+| 6 | Publish this package and verify the `npm:` import in Observable, including the best-guess CDN layout | ticket 0112 |
+| — | Any time: inline option checks to cut about 17 KB from each browser bundle | ticket 0114 |
+
+The sections below were written while the ndarray-object form was proposed
+as the default. Their rules still apply to the opt-in form.
 
 ## API rules
 
@@ -64,7 +101,7 @@ and enforcers when adopted.
    returned, not thrown: it is data (singular pivot, convergence failure
    count). Negative `info` cannot occur because the offset form validates first.
 7. **Allocate workspace internally.** Use the size the `<routine>.js` `null`
-   branch already computes (D5c, W6), then call `ndarray.js` so the workspace
+   branch already computes (D5c, W6), then call `strided.js` so the workspace
    guard (W3) still runs.
 8. **Options are unchanged.** Option strings stay positional, with the same
    vocabulary as the other two forms (N8).
@@ -95,7 +132,7 @@ function zggbal( job, A, B, out = {} ) {
 	const ilo = new Int32Array( 1 );
 	const ihi = new Int32Array( 1 );
 	const WORK = new Float64Array( Math.max( 1, 6 * N ) ); // rule 7
-	const info = zggbalNdarray( job, N, // lib/lapack/base/zggbal/lib/ndarray.js
+	const info = zggbalStrided( job, N, // lib/lapack/zggbal/lib/strided.js
 		A.data, A.strides[ 0 ], A.strides[ 1 ], A.offset,
 		B.data, B.strides[ 0 ], B.strides[ 1 ], B.offset,
 		ilo, ihi,
@@ -145,7 +182,7 @@ output count).
 
 ## Testing
 
-- **Replay:** every call the existing `test.ndarray.js` files make, rebuilt as
+- **Replay:** every call the existing `test.strided.js` files make, rebuilt as
   ndarray objects and run through the new layer, must give bit-identical
   results. This is the same mechanism as `bin/wrapper-replay.mjs`.
 - **Layout invariance:** ndarray views make the harness's layout fuzzing
@@ -161,10 +198,13 @@ output count).
 | --- | --- |
 | `lib/` on disk | 145 MB (57 MB apparent; the rest is per-file block overhead) |
 | npm tarball before `dist/` | 2.5 MB; 23 MB unpacked; 7,383 files |
-| npm tarball with `dist/` | 6.8 MB; 36.8 MB unpacked; 8,287 files |
+| npm tarball with `dist/` | 6.7 MB; 36.6 MB unpacked; 8,233 files |
 
-The `files` field excludes tests, fixtures and benchmarks, so npm users do
-not download the repository. `dist/` nearly triples the download for Node and
+The `files` whitelist, generated by `bin/gen-exports.js`, is the only packing
+rule (there is no `.npmignore`, which could not exclude listed files anyway).
+It excludes tests, fixtures, benchmarks and internal notes, so npm users do
+not download the repository. ARPACK ships without being importable
+(ticket 0123). `dist/` nearly triples the download for Node and
 bundler users, who never load it; publishing it as a separate package would
 avoid that, at the cost of a second name to import from.
 
@@ -191,7 +231,7 @@ checked against inline whitelists. That needs a decision against stdlib
 conformance, which is why ticket 0114 is open rather than fixed.
 
 The package also has no `"sideEffects": false`. Each module's only side
-effect is attaching `.ndarray` to its own function, so the flag looks safe,
+effect is attaching `.strided` to its own function, so the flag looks safe,
 but no one has checked that yet.
 
 ### Browser / CDN users
@@ -209,7 +249,7 @@ So the package ships a build, `dist/`, made by `npm run build:dist`
 | File | Contents |
 | --- | --- |
 | `dist/_stdlib.js` | Every stdlib module the library imports (47 specifiers from 13 packages), converted to ESM and bundled once: 21.5 KB gzipped |
-| `dist/<pkg>/base/<routine>.js` | One file per `./<pkg>/base/<routine>` export (902): the routine and its in-library dependencies, importing only `../../_stdlib.js` |
+| `dist/<pkg>/<routine>.js` | One file per `./<pkg>/<routine>` export (902): the routine and its in-library dependencies, importing only `../../_stdlib.js` |
 | `dist/THIRD_PARTY_LICENSES.txt` | The licenses and notices of the vendored stdlib packages (Apache-2.0) |
 
 A routine costs two requests, and `_stdlib.js` is cached across routines.
@@ -221,10 +261,10 @@ Once published, a notebook imports a routine with no bundler:
 
 ```js
 // Observable notebook
-dgesv = ( await import( 'https://cdn.jsdelivr.net/npm/@rreusser/blahpack@1/dist/lapack/base/dgesv.js' ) ).default
+dgesv = ( await import( 'https://cdn.jsdelivr.net/npm/@rreusser/blahpack@1/dist/lapack/dgesv.js' ) ).default
 
 // Observable Framework, or any ESM page
-import dgesv from 'https://cdn.jsdelivr.net/npm/@rreusser/blahpack@1/dist/lapack/base/dgesv.js';
+import dgesv from 'https://cdn.jsdelivr.net/npm/@rreusser/blahpack@1/dist/lapack/dgesv.js';
 ```
 
 `npm run check:dist` (`bin/check-dist.mjs`, in CI) checks that:

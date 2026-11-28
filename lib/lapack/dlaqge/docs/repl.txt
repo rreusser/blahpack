@@ -1,0 +1,114 @@
+{{alias}}( M, N, A, LDA, r, strideR, c, strideC, rowcnd, colcnd, amax )
+    Scales a general rectangular matrix, using row and column scaling
+    factors computed by sgeequ.
+
+    Parameters
+    ----------
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    r: Float64Array
+        `r`.
+
+    strideR: integer
+        stride length for `R`.
+
+    c: Float64Array
+        `c`.
+
+    strideC: integer
+        stride length for `C`.
+
+    rowcnd: number
+        `rowcnd`.
+
+    colcnd: number
+        `colcnd`.
+
+    amax: number
+        `amax`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( M, N, A, strideA1, strideA2, offsetA, r, strideR, offsetR, c, strideC, offsetC, rowcnd, colcnd, amax, equed )
+    Scales a general rectangular matrix, using row and column scaling
+    factors computed by sgeequ, using alternative indexing semantics.
+
+    Parameters
+    ----------
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    r: Float64Array
+        `r`.
+
+    strideR: integer
+        stride length for `R`.
+
+    offsetR: integer
+        starting index for `R`.
+
+    c: Float64Array
+        `c`.
+
+    strideC: integer
+        stride length for `C`.
+
+    offsetC: integer
+        starting index for `C`.
+
+    rowcnd: number
+        `rowcnd`.
+
+    colcnd: number
+        `colcnd`.
+
+    amax: number
+        `amax`.
+
+    equed: string
+        `equed`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

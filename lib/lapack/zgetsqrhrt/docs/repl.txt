@@ -1,0 +1,116 @@
+
+{{alias}}( order, M, N, mb1, nb1, nb2, A, LDA, T, LDT, WORK, RWORK )
+    Computes a column-blocked QR factorization of a complex M-by-N matrix using TSQR followed by Householder reconstruction.
+
+    Parameters
+    ----------
+    order: string
+        Storage layout (`'row-major'` or `'column-major'`).
+
+    M: integer
+        Number of rows of `A` (`M >= N`).
+
+    N: integer
+        Number of columns of `A`.
+
+    mb1: integer
+        Row block size for the internal TSQR (`mb1 > N`).
+
+    nb1: integer
+        Column block size for the internal TSQR.
+
+    nb2: integer
+        Block size for the output blocked QR.
+
+    A: Complex128Array
+        Input/output matrix `A`.
+
+    LDA: integer
+        Leading dimension of `A`.
+
+    T: Complex128Array
+        Output block reflector factors.
+
+    LDT: integer
+        Leading dimension of `T`.
+
+    WORK: Complex128Array|null
+        Workspace of length at least `lwt + N*N + lw2` (see `zgetsqrhrt` for `lwt`, `lw2`); if `null`, a workspace is allocated internally.
+
+    RWORK: Float64Array|null
+        Workspace of length at least `N`; if `null`, a workspace is allocated internally.
+
+    Returns
+    -------
+    out: integer
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( M, N, mb1, nb1, nb2, A, strideA1, strideA2, offsetA, T, strideT1, strideT2, offsetT, WORK, strideWORK, offsetWORK )
+    Computes a column-blocked QR factorization of a complex M-by-N matrix using TSQR followed by Householder reconstruction., using alternative indexing semantics.
+
+    Parameters
+    ----------
+        M: integer
+            number of rows.
+
+        N: integer
+            number of columns.
+
+        mb1: integer
+            mb1.
+
+        nb1: integer
+            nb1.
+
+        nb2: integer
+            nb2.
+
+        A: Float64Array
+            input matrix.
+
+        strideA1: integer
+            stride of dimension 1 of `A`.
+
+        strideA2: integer
+            stride of dimension 2 of `A`.
+
+        offsetA: integer
+            starting index for `A`.
+
+        T: Float64Array
+            input matrix.
+
+        strideT1: integer
+            stride of dimension 1 of `T`.
+
+        strideT2: integer
+            stride of dimension 2 of `T`.
+
+        offsetT: integer
+            starting index for `T`.
+
+        WORK: Float64Array
+            output array.
+
+        strideWORK: integer
+            stride length for `WORK`.
+
+        offsetWORK: integer
+            starting index for `WORK`.
+
+    Returns
+    -------
+    out: integer
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

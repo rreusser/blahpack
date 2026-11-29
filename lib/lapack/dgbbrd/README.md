@@ -217,7 +217,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgbbrd from '@rreusser/blahpack/lapack/dgbbrd';
 
 const M = 5;

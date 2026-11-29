@@ -220,8 +220,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dtbrfs from '@rreusser/blahpack/lapack/dtbrfs';
 
 // 4x4 upper triangular band (kd=2), band storage (col-major, ldab=3):

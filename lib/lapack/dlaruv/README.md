@@ -93,8 +93,6 @@ with 12 bits per element.
 ## Examples
 
 ```js
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaruv from '@rreusser/blahpack/lapack/dlaruv';
 
 const N = 3;

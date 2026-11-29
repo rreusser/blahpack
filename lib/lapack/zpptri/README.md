@@ -117,7 +117,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zpptri from '@rreusser/blahpack/lapack/zpptri';
 
 // 2x2 upper Cholesky factor, packed column-major: [ (3,0), (1,0), (2,0) ]

@@ -121,7 +121,7 @@ zlags2.strided(
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import zlags2 from '@rreusser/blahpack/lapack/zlags2';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 
 const csu = new Float64Array( 1 );
 const snu = new Complex128Array( 1 );

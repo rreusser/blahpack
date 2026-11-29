@@ -174,8 +174,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zsytri3 from '@rreusser/blahpack/lapack/zsytri_3';
 
 // Trivial 1x1 complex-symmetric example: factored form of [[5+2i]] equals itself; its inverse is [[1/(5+2i)]] = [[5/29, -2/29]].

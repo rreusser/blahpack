@@ -127,8 +127,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Float32Array from '@stdlib/array/float32/lib/index.js';
 import dlag2s from '@rreusser/blahpack/lapack/dlag2s';
 
 const M = 3;

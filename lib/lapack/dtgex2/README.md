@@ -171,7 +171,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtgex2 from '@rreusser/blahpack/lapack/dtgex2';
 
 // 3x3 upper triangular matrix pair (column-major):

@@ -184,7 +184,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zunbdb6 from '@rreusser/blahpack/lapack/zunbdb6';
 
 // Construct an orthonormal basis Q whose columns span (e1; e1)/sqrt(2) and (e2; e2)/sqrt(2), stored as a 4-by-2 column-major complex matrix split into top (Q1) and bottom (Q2) halves of two rows each.

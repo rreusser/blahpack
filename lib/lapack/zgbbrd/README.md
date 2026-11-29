@@ -219,7 +219,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zgbbrd from '@rreusser/blahpack/lapack/zgbbrd';
 
 // Reduce a 3x3 complex tridiagonal band matrix (KL=KU=1) to real bidiagonal form:

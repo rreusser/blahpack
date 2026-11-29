@@ -164,7 +164,7 @@ The reference documents `INFO` as:
 /* eslint-disable no-restricted-syntax, max-len */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztgexc from '@rreusser/blahpack/lapack/ztgexc';
 
 // 3x3 upper triangular matrix pair (column-major, interleaved re/im):

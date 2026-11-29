@@ -94,7 +94,6 @@ dlarfg.strided( N, alpha, offsetAlpha, x, strideX, offsetX, tau, offsetTau ) →
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlarfg from './../lib/base.js';
 
 // Generate a Householder reflector for a 4-element vector [3; 4; 0; 0]:

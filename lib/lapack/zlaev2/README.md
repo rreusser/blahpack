@@ -99,7 +99,7 @@ zlaev2.strided( a, b, c, rt1, rt2, cs1, sn1, offsetSn1 ) → void
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import zlaev2 from '@rreusser/blahpack/lapack/zlaev2';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 
 const rt1 = new Float64Array( 1 );
 const rt2 = new Float64Array( 1 );

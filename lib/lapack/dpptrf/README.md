@@ -118,7 +118,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dpptrf from '@rreusser/blahpack/lapack/dpptrf';
 
 // 3x3 SPD matrix in upper packed format:

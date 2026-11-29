@@ -38,6 +38,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import * as espree from 'espree';
+import { rewrite as localUtil } from './codemod-local-util.mjs';
 
 const require = createRequire( import.meta.url );
 const specLib = require( '../lint/lib/spec.cjs' );
@@ -720,7 +721,10 @@ function generate( m ) {
 		'checkNdarrayForm( test, { spec, form, wrapper } );',
 		''
 	].join( '\n' );
-	return { text, testText, positional, inferred: [ ...inferred ], explicit: explicitDims.map( ( p ) => p.name ) };
+	// The stdlib modules lib/util.js or a global replaces, as
+	// bin/codemod-local-util.mjs rewrites them in every other file.
+	const final = localUtil( text, { file: path.join( m.dir, 'lib', 'ndarray.js' ) } ) || text;
+	return { text: final, testText, positional, inferred: [ ...inferred ], explicit: explicitDims.map( ( p ) => p.name ) };
 }
 
 function jsName( r ) {

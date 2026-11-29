@@ -92,7 +92,7 @@ zaxpy.strided( N, alpha, x, strideX, offsetX, y, strideY, offsetY ) → Complex1
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import zaxpy from '@rreusser/blahpack/blas/zaxpy';
 

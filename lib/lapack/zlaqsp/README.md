@@ -136,8 +136,7 @@ zlaqsp.strided(
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlaqsp from '@rreusser/blahpack/lapack/zlaqsp';
 
 // 3x3 complex symmetric matrix (upper packed):

@@ -193,7 +193,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zunhrCol from '@rreusser/blahpack/lapack/zunhr_col';
 
 // 3x3 identity matrix Q_in (orthonormal columns), stored as Complex128 entries:

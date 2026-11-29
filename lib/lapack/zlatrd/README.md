@@ -169,7 +169,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zlatrd from '@rreusser/blahpack/lapack/zlatrd';
 
 const N = 3;

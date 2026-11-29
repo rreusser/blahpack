@@ -164,7 +164,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zsyconv from '@rreusser/blahpack/lapack/zsyconv';
 
 // A 3x3 symmetric matrix already factorized in place by zsytrf (upper, 1x1 pivots):

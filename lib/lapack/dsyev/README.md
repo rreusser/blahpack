@@ -149,7 +149,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsyev from '@rreusser/blahpack/lapack/dsyev';
 
 // Symmetric 3x3 matrix (column-major; only the upper triangle is referenced):

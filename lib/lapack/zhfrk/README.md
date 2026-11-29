@@ -203,7 +203,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 /* eslint-disable no-restricted-syntax, stdlib/first-unit-test */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhfrk from '@rreusser/blahpack/lapack/zhfrk';
 
 // 3x2 complex matrix A (column-major, strideA1=1, strideA2=3):

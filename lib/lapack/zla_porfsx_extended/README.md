@@ -438,7 +438,6 @@ The reference documents `INFO` as:
 /* eslint-disable camelcase */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zla_porfsx_extended from '@rreusser/blahpack/lapack/zla_porfsx_extended';
 import zpotrf from './../../zpotrf/lib/base.js';
 import zpotrs from './../../zpotrs/lib/base.js';

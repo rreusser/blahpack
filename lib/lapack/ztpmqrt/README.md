@@ -213,9 +213,8 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztpmqrt from '@rreusser/blahpack/lapack/ztpmqrt';
 
 // A small precomputed pentagonal compact-WY V and block triangular factor T

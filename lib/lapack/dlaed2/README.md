@@ -222,8 +222,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlaed2 from '@rreusser/blahpack/lapack/dlaed2';
 
 const N = 6;

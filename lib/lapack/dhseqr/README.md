@@ -244,7 +244,6 @@ If $\mathrm{INFO} > 0$ and `COMPZ = 'N'`, then Z is not accessed.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dhseqr from '@rreusser/blahpack/lapack/dhseqr';
 
 const N = 3;

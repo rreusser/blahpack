@@ -173,7 +173,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zhetrfRook from '@rreusser/blahpack/lapack/zhetrf_rook';
 
 // Build a 4x4 Hermitian matrix (lower triangle, column-major, complex interleaved).

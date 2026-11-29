@@ -174,7 +174,7 @@ be performed before calling this routine.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztpsv from '@rreusser/blahpack/blas/ztpsv';
 
 // Solve A*x = b for complex upper triangular packed A = [ [2, 3], [0, 4] ]:

@@ -140,7 +140,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zsytriRook from '@rreusser/blahpack/lapack/zsytri_rook';
 
 // 1x1 complex symmetric factorization (already factored): A = [4 + i].

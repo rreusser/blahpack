@@ -212,7 +212,6 @@ Signals processing OK (=0) or failure (=1)
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlarrf from '@rreusser/blahpack/lapack/dlarrf';
 
 // Build a simple 4x4 well-separated symmetric tridiagonal cluster (LDL^T form):

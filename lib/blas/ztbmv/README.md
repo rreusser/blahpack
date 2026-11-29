@@ -234,7 +234,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztbmv from '@rreusser/blahpack/blas/ztbmv';
 
 // Perform x = A*x for complex upper triangular banded A (N=2, K=1, column-major band storage):

@@ -111,7 +111,6 @@ dlaneg.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaneg from '@rreusser/blahpack/lapack/dlaneg';
 
 // Build a simple positive-definite tridiagonal L*D*L^T with D[i] > 0:

@@ -150,7 +150,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dopgtr from './../lib/base.js';
 
 // 3x3 symmetric matrix, upper packed after dsptrd:

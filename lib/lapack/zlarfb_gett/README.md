@@ -205,7 +205,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 /* eslint-disable camelcase */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlarfb_gett from '@rreusser/blahpack/lapack/zlarfb_gett';
 
 const K = 2;

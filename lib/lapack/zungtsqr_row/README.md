@@ -189,7 +189,7 @@ The reference documents `INFO` as:
 /* eslint-disable camelcase */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlatsqr from './../../zlatsqr/lib/index.js';
 import zungtsqr_row from '@rreusser/blahpack/lapack/zungtsqr_row';
 

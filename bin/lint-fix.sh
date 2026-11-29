@@ -69,6 +69,11 @@ for mod in "${MODULES[@]}"; do
     # Step 2: Apply index.js codemod
     [ -f "$index_file" ] && node bin/codemod-index.js "$index_file" > /dev/null 2>&1
 
+    # Step 2b: stdlib imports that are a JS builtin, a global, a literal or a
+    # lib/util.js helper (the scaffold and generators may still write them).
+    node bin/codemod-builtin-math.mjs "$name" > /dev/null 2>&1
+    node bin/codemod-local-util.mjs "$name" > /dev/null 2>&1
+
     # Step 3a: eslint --fix on lib and examples files (no backup needed)
     for f in "$mod"/lib/*.js "$mod"/examples/index.js; do
         [ -f "$f" ] || continue

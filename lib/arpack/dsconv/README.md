@@ -77,7 +77,6 @@ dsconv.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsconv from './../lib/base.js';
 
 // Ritz values and their associated Ritz estimates (bounds):

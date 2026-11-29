@@ -163,7 +163,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ```js
 import uniform from '@stdlib/random/array/uniform/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zlaHeamv from '@rreusser/blahpack/lapack/zla_heamv';
 
 /** @type {{ dtype: 'float64' }} */

@@ -182,7 +182,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgghrd from '@rreusser/blahpack/lapack/dgghrd';
 
 // 3x3 general matrix A (column-major):

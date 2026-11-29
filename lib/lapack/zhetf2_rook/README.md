@@ -161,7 +161,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zhetf2Rook from '@rreusser/blahpack/lapack/zhetf2_rook';
 
 const N = 3;

@@ -103,7 +103,6 @@ only absolute accuracy.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlarrr from '@rreusser/blahpack/lapack/dlarrr';
 
 // Well-conditioned tridiagonal matrix:

@@ -457,8 +457,6 @@ The reference documents `INFO` as:
 ```js
 /* eslint-disable camelcase, max-len */
 
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import zla_gbrfsx_extended from '@rreusser/blahpack/lapack/zla_gbrfsx_extended';
 

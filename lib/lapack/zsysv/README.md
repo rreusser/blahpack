@@ -176,7 +176,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zsysv from '@rreusser/blahpack/lapack/zsysv';
 
 // Solve A*X = B for a column-major complex symmetric 3x3 matrix A (upper triangle referenced):

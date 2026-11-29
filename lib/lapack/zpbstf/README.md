@@ -136,7 +136,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zpbstf from '@rreusser/blahpack/lapack/zpbstf';
 
 // 4x4 HPD band matrix with KD=1, upper storage (LDAB=2):

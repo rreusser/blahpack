@@ -177,7 +177,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zhetri3x from '@rreusser/blahpack/lapack/zhetri_3x';
 
 // Trivial 1x1 example: the factored form of [[5+0i]] is itself, and its inverse is [[0.2+0i]].

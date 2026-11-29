@@ -234,8 +234,6 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import { strided as dsytf2rk } from '@rreusser/blahpack/lapack/dsytf2_rk';
 
 const A = new Float64Array([

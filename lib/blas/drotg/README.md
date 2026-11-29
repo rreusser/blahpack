@@ -96,7 +96,6 @@ where `c**2 + s**2 = 1`.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import drotg from './../lib/base.js';
 
 const ab = new Float64Array( [ 3.0, 4.0 ] );

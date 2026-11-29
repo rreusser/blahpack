@@ -91,7 +91,6 @@ drot.strided( N, x, strideX, offsetX, y, strideY, offsetY, c, s ) → Float64Arr
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import drot from './../lib/base.js';
 
 // Apply a Givens rotation to vectors x and y:

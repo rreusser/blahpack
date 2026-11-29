@@ -95,7 +95,7 @@ zlarfg.strided( N, alpha, offsetAlpha, x, strideX, offsetX, tau, offsetTau ) →
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlarfg from '@rreusser/blahpack/lapack/zlarfg';
 
 // Generate an elementary reflector H such that H^H * [alpha; x] = [beta; 0]:

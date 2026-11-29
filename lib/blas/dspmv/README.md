@@ -157,7 +157,6 @@ Performs the matrix-vector operation `y = alpha*A*x + beta*y` where `A` is an.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dspmv from './../lib/base.js';
 
 // Perform y = alpha*A*x + beta*y for symmetric packed A:

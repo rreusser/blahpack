@@ -135,7 +135,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zungr2 from '@rreusser/blahpack/lapack/zungr2';
 
 // Generate a 3x4 unitary matrix Q from K=2 reflectors (RQ factorization):

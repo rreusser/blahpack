@@ -158,7 +158,7 @@ The reference documents `INFO` as:
 /* eslint-disable camelcase, no-console */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhetrd_he2hb from '@rreusser/blahpack/lapack/zhetrd_he2hb';
 
 const N = 6;

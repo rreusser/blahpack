@@ -211,7 +211,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dptsvx from '@rreusser/blahpack/lapack/dptsvx';
 
 // Solve A_x = b where A is a 4x4 SPD tridiagonal matrix:

@@ -118,7 +118,6 @@ Compute the square root of the i-th eigenvalue of a positive symmetric rank-one 
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlasd5 from '@rreusser/blahpack/lapack/dlasd5';
 
 // Compute the square root of the first eigenvalue of diag( D )^2 + rho * Z * Z^T, with 0 <= D[0] < D[1]:

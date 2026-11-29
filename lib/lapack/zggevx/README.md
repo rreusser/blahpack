@@ -392,7 +392,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zggevx from '@rreusser/blahpack/lapack/zggevx';
 
 const ilo = new Int32Array( 1 );

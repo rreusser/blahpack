@@ -122,7 +122,6 @@ dlasq6.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlasq6 from '@rreusser/blahpack/lapack/dlasq6';
 
 // Apply one dqd (zero-shift)  transform to a qd array of order 4 (ping-pong layout, pp = 0):

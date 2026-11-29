@@ -157,7 +157,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dstev from '@rreusser/blahpack/lapack/dstev';
 
 // Symmetric tridiagonal matrix with diagonal `d` and subdiagonal `e`:

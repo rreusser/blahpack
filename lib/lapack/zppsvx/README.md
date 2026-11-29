@@ -248,8 +248,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zppsvx from '@rreusser/blahpack/lapack/zppsvx';
 
 // 3x3 Hermitian positive definite matrix in upper packed storage.

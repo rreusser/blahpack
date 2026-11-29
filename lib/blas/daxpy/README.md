@@ -91,7 +91,6 @@ daxpy.strided( N, alpha, x, strideX, offsetX, y, strideY, offsetY ) → Float64A
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import daxpy from './../lib/base.js';
 
 // Scale x by alpha and add to y: y = alpha*x + y

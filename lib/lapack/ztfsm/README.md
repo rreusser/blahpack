@@ -224,7 +224,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztfsm from '@rreusser/blahpack/lapack/ztfsm';
 
 // 3x3 lower triangular matrix in RFP format (TRANSR='N', UPLO='L'):

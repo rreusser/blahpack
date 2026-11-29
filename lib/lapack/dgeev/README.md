@@ -215,7 +215,6 @@ The reference documents `INFO` as:
 
 ```js
 import discreteUniform from '@stdlib/random/array/discrete-uniform/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgeev from '@rreusser/blahpack/lapack/dgeev';
 
 /** @type {{ dtype: 'float64' }} */

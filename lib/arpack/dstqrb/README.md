@@ -88,7 +88,6 @@ An `info` status code: `0` on success. A positive value reports a numerical cond
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dstqrb from './../lib/base.js';
 
 // Symmetric tridiagonal matrix with diagonal 2 and subdiagonal -1:

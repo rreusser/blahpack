@@ -232,8 +232,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dgbtrf from './../../dgbtrf/lib/base.js';
 import dgbtrs from './../../dgbtrs/lib/base.js';
 import dgbrfs from './../lib/base.js';

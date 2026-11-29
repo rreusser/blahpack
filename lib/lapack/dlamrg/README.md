@@ -112,8 +112,6 @@ internally by the divide-and-conquer eigensolver.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlamrg from '@rreusser/blahpack/lapack/dlamrg';
 
 // Two sorted sublists: [ 1, 3, 5 ] (ascending) and [ 6, 4, 2 ] (descending):

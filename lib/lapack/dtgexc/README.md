@@ -178,7 +178,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtgexc from '@rreusser/blahpack/lapack/dtgexc';
 
 // 4x4 upper triangular matrices in row-major order:

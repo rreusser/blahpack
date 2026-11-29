@@ -140,7 +140,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsptrd from '@rreusser/blahpack/lapack/dsptrd';
 
 // 3x3 symmetric matrix [[2,3,1],[3,5,4],[1,4,8]] in upper packed storage:

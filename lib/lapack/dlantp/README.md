@@ -130,7 +130,6 @@ dlantp.strided(
 ```js
 /* eslint-disable no-console */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlantp from '@rreusser/blahpack/lapack/dlantp';
 
 /*

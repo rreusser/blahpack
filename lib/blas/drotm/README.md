@@ -95,7 +95,6 @@ drotm.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import drotm from './../lib/base.js';
 
 // Apply a modified Givens rotation:

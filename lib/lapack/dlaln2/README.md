@@ -186,7 +186,6 @@ An error flag. It will be set to zero if no error occurs, a negative number if a
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaln2 from '@rreusser/blahpack/lapack/dlaln2';
 
 const scale = new Float64Array( 1 );

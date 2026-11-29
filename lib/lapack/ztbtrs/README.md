@@ -171,7 +171,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztbtrs from '@rreusser/blahpack/lapack/ztbtrs';
 
 // Upper triangular band matrix with KD=1, N=3, Dense: [3  1+i  0; 0  4  2; 0  0  5]

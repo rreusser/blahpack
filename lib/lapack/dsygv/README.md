@@ -190,7 +190,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsygv from '@rreusser/blahpack/lapack/dsygv';
 
 // Generalized symmetric-definite eigenproblem A*x = lambda*B*x (itype = 1),

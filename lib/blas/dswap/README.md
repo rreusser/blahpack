@@ -85,7 +85,6 @@ Interchange two double-precision floating-point vectors.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dswap from './../lib/base.js';
 
 // Swap vectors x and y:

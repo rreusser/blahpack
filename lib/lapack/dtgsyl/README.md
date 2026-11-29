@@ -249,8 +249,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dtgsyl from '@rreusser/blahpack/lapack/dtgsyl';
 
 // Upper triangular 3-by-3 matrices (column-major) whose pencils (A,D) and (B,E) have disjoint spectra:

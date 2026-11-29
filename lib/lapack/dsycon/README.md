@@ -173,8 +173,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsycon from '@rreusser/blahpack/lapack/dsycon';
 
 // Estimate the reciprocal condition number of the 3x3 symmetric matrix

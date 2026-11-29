@@ -173,7 +173,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztrmv from '@rreusser/blahpack/blas/ztrmv';
 
 // Perform x = A*x for complex upper triangular A = [ [2, 3], [0, 4] ] (column-major):

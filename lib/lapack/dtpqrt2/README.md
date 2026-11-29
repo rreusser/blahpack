@@ -147,7 +147,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtpqrt2 from '@rreusser/blahpack/lapack/dtpqrt2';
 
 // Build a small `N`-by-`N` upper triangular `A` and an `M`-by-`N` upper triangular `B` (`L = M = N`):

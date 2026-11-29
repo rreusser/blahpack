@@ -160,7 +160,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ```js
 import discreteUniform from '@stdlib/random/array/discrete-uniform/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlasr from '@rreusser/blahpack/lapack/dlasr';
 
 /** @type {{ dtype: 'float64' }} */

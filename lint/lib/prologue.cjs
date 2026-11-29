@@ -43,17 +43,22 @@ var VALIDATORS = {
 	'non-unit,unit': { 'fn': 'isDiagonalType', 'what': 'a valid diagonal type' }
 };
 
-// Import path for every identifier a generated prologue may reference.
+// Import source for every identifier a generated prologue may reference:
+// `'util'`, a named export of lib/util.js (bin/codemod-local-util.mjs).
 var IMPORTS = {
-	'format': '@stdlib/string/format/lib/index.js',
-	'isLayout': '@stdlib/blas/base/assert/is-layout/lib/index.js',
-	'isTransposeOperation': '@stdlib/blas/base/assert/is-transpose-operation/lib/index.js',
-	'isMatrixTriangle': '@stdlib/blas/base/assert/is-matrix-triangle/lib/index.js',
-	'isOperationSide': '@stdlib/blas/base/assert/is-operation-side/lib/index.js',
-	'isDiagonalType': '@stdlib/blas/base/assert/is-diagonal-type/lib/index.js',
-	'real': '@stdlib/complex/float64/real/lib/index.js',
-	'imag': '@stdlib/complex/float64/imag/lib/index.js'
+	'format': 'util',
+	'isLayout': 'util',
+	'isTransposeOperation': 'util',
+	'isMatrixTriangle': 'util',
+	'isOperationSide': 'util',
+	'isDiagonalType': 'util',
+	'real': 'util',
+	'imag': 'util'
 };
+
+// Where `'util'` imports come from: lib/util.js, from a module source file
+// (lib/<pkg>/<routine>/lib/*.js, all at the same depth).
+var UTIL_SPEC = '../../../util.js';
 
 // Functions a spec expression may call, and what the prologue writes for
 // each: the JS builtin for the numeric ones (no import), the
@@ -512,6 +517,7 @@ module.exports = {
 	'render': render,
 	'imports': imports,
 	'IMPORTS': IMPORTS,
+	'UTIL_SPEC': UTIL_SPEC,
 	'nameMap': nameMap,
 	'rename': rename,
 	'ordinal': ordinal,

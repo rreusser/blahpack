@@ -128,7 +128,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zgeql2 from '@rreusser/blahpack/lapack/zgeql2';
 
 // 3x2 complex matrix in column-major order. Pairs are (re, im):

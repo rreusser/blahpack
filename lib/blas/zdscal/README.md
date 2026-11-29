@@ -87,7 +87,7 @@ zdscal.strided( N, alpha, x, strideX, offsetX ) → Complex128Array
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zdscal from '@rreusser/blahpack/blas/zdscal';
 
 // Scale a complex vector by a real constant:

@@ -190,8 +190,6 @@ dlasq3.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlasq3 from '@rreusser/blahpack/lapack/dlasq3';
 
 // Perform one dqds step on a qd array of order 4 (ping-pong layout, pp = 0):

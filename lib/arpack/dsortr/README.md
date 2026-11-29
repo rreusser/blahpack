@@ -79,7 +79,6 @@ dsortr.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsortr from './../lib/base.js';
 
 // Ritz values and a companion vector (e.g. their error bounds):

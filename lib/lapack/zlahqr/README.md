@@ -171,7 +171,7 @@ where U is the orthogonal matrix in (\*) (regardless of the value of `WANTT`.)
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlahqr from '@rreusser/blahpack/lapack/zlahqr';
 
 const N = 3;

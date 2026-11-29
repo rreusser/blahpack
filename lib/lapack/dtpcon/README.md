@@ -157,8 +157,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dtpcon from '@rreusser/blahpack/lapack/dtpcon';
 
 // Upper triangular 3x3 identity matrix in packed storage:

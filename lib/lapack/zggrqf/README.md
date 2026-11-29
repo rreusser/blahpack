@@ -164,7 +164,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zggrqf from '@rreusser/blahpack/lapack/zggrqf';
 
 // 1x1 case: A = (5+2i), B = (3-1i)

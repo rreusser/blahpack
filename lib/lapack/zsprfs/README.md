@@ -219,8 +219,6 @@ The reference documents `INFO` as:
 /* eslint-disable no-restricted-syntax, no-console */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zsprfs from './../lib/base.js';
 
 // 1x1 complex symmetric system: A = (3+i), B = (1+i), X = (0.4+0.2i)

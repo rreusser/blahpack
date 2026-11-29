@@ -203,7 +203,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dorbdb3 from '@rreusser/blahpack/lapack/dorbdb3';
 
 // Build a tall and skinny matrix [X11; X21] with orthonormal columns. We use M=4, P=3, Q=2 (M-P=1, the dorbdb3 partition where the lower block is the smallest dimension).

@@ -186,8 +186,6 @@ An `info` status code: `0` on success. A positive value reports a numerical cond
 ## Examples
 
 ```js
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsaup2 from '@rreusser/blahpack/arpack/dsaup2';
 
 // Compute the 3 largest eigenvalues of the 10x10 1-D Laplacian (OP = A):

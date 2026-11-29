@@ -161,7 +161,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtplqt from '@rreusser/blahpack/lapack/dtplqt';
 
 // Lower triangular M-by-M matrix A (column-major):

@@ -111,7 +111,6 @@ On exit, X and Y are overwritten.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zlapll from '@rreusser/blahpack/lapack/zlapll';
 
 // Parallel vectors (linearly dependent):

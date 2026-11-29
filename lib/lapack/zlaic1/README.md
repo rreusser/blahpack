@@ -139,7 +139,6 @@ zlaic1.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import zlaic1 from '@rreusser/blahpack/lapack/zlaic1';

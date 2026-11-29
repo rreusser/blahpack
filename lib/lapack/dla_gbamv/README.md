@@ -183,7 +183,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ```js
 /* eslint-disable camelcase */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dla_gbamv from '@rreusser/blahpack/lapack/dla_gbamv';
 
 const N = 4;

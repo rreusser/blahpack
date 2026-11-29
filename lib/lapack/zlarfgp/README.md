@@ -106,7 +106,7 @@ zlarfgp.strided(
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlarfgp from '@rreusser/blahpack/lapack/zlarfgp';
 
 const alpha = new Complex128Array( [ 2.0, 1.0 ] );

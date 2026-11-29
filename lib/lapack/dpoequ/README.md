@@ -136,7 +136,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dpoequ from '@rreusser/blahpack/lapack/dpoequ';
 
 // Symmetric positive definite matrix with a wide range of diagonal scales (column-major):

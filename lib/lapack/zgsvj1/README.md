@@ -237,8 +237,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zgsvj1 from '@rreusser/blahpack/lapack/zgsvj1';
 
 const EPS = 2.220446049250313e-16;

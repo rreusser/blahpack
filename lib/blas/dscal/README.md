@@ -90,7 +90,6 @@ dscal.strided( N, alpha, x, strideX, offsetX ) → Float64Array
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dscal from '@rreusser/blahpack/blas/dscal';
 
 const N = 3;

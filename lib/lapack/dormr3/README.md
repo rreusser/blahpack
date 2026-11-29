@@ -187,7 +187,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dormr3 from '@rreusser/blahpack/lapack/dormr3';
 
 // Set up a tiny synthetic problem with K=2 reflectors, L=1 trailing

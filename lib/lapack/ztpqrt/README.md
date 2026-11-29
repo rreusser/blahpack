@@ -162,7 +162,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztpqrt from '@rreusser/blahpack/lapack/ztpqrt';
 
 // Upper triangular N-by-N matrix A (column-major, complex):

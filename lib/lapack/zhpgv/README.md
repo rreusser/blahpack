@@ -201,7 +201,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zhpgv from '@rreusser/blahpack/lapack/zhpgv';
 
 // 3x3 Hermitian A = [[4,1-i,2+i],[1+i,5,3],[2-i,3,6]] lower packed:

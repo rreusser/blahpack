@@ -147,8 +147,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsytri from '@rreusser/blahpack/lapack/dsytri';
 
 // 3x3 symmetric positive definite matrix (column-major), already factored:

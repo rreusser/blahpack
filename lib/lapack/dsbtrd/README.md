@@ -184,7 +184,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsbtrd from '@rreusser/blahpack/lapack/dsbtrd';
 
 // 4x4 symmetric band matrix with KD=2, lower storage:

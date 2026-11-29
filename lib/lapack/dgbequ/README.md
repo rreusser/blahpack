@@ -167,7 +167,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgbequ from '@rreusser/blahpack/lapack/dgbequ';
 
 // Diagonal real band matrix (KL=0, KU=0):

@@ -245,9 +245,8 @@ The reference documents `INFO` as:
 ```js
 /* eslint-disable max-len */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zgsvj0 from './../lib/zgsvj0.js';
 
 const EPS = 2.220446049250313e-16;

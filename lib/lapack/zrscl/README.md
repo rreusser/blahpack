@@ -86,7 +86,7 @@ zrscl.strided( N, a, x, strideX, offsetX ) → Complex128Array
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zrscl from '@rreusser/blahpack/lapack/zrscl';
 
 const x = new Complex128Array( [ 6.0, 8.0, 12.0, 16.0 ] );

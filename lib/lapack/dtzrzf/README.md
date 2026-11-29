@@ -135,7 +135,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtzrzf from '@rreusser/blahpack/lapack/dtzrzf';
 
 // 3x5 upper trapezoidal matrix in column-major layout.

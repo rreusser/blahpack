@@ -185,7 +185,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaqz2 from '@rreusser/blahpack/lapack/dlaqz2';
 
 // Set up a 5x5 upper-Hessenberg `A` and upper-triangular `B` with a 2x2 bulge at rows 1..2, cols 0..1 (column-major layout):

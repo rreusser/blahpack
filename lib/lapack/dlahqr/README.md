@@ -187,7 +187,6 @@ where U is the orthogonal matrix in (\*) (regardless of the value of `WANTT`.)
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlahqr from '@rreusser/blahpack/lapack/dlahqr';
 
 const N = 3;

@@ -262,8 +262,6 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlasyfRk from '@rreusser/blahpack/lapack/dlasyf_rk';
 
 const kb = new Int32Array( 1 );

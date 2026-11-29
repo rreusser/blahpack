@@ -179,7 +179,6 @@ check the inputs for errors.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaqtr from '@rreusser/blahpack/lapack/dlaqtr';
 
 // Upper quasi-triangular matrix T (4-by-4, column-major); the leading 3-by-3 block is used:

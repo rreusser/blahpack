@@ -131,7 +131,7 @@ an `N` by `N` Hermitian matrix supplied in packed form.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhpr from '@rreusser/blahpack/blas/zhpr';
 
 // Perform A = alpha*x*x^H + A for a 2x2 Hermitian matrix A in packed (upper) storage:

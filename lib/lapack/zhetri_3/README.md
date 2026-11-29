@@ -174,8 +174,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhetri3 from '@rreusser/blahpack/lapack/zhetri_3';
 
 // Trivial 1x1 Hermitian example: factored form of [[5]] equals itself; its inverse is [[0.2]].

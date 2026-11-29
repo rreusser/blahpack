@@ -95,7 +95,6 @@ Generates a plane rotation designed to introduce a bulge in implicit QR iteratio
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlartgs from '@rreusser/blahpack/lapack/dlartgs';
 
 const cs = new Float64Array( 1 );

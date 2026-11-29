@@ -154,7 +154,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhemv from '@rreusser/blahpack/blas/zhemv';
 
 // Perform y = alpha*A*x + beta*y for Hermitian A:

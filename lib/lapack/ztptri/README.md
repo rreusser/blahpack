@@ -126,7 +126,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztptri from '@rreusser/blahpack/lapack/ztptri';
 
 // 2x2 upper triangular: A = [ (2,1) (1,0); (0,0) (3,-1) ]

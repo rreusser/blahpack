@@ -80,7 +80,6 @@ Finds the index of the first element having the maximum absolute value.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import idamax from './../lib/base.js';
 
 // Find the index of the element with max absolute value:

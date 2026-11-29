@@ -248,7 +248,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlatrs3 from '@rreusser/blahpack/lapack/dlatrs3';
 
 // Upper triangular A (column-major): A = [[2,1,1],[0,3,2],[0,0,4]]

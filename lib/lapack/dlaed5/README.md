@@ -124,7 +124,6 @@ Solves the 2-by-2 secular equation.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaed5 from '@rreusser/blahpack/lapack/dlaed5';
 
 // Original eigenvalues (D[0] < D[1]) and unit-norm updating vector:

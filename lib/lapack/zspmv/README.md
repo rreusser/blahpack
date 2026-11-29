@@ -153,7 +153,7 @@ Perform the symmetric packed matrix-vector operation y := alpha_A_x + beta*y whe
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import zspmv from '@rreusser/blahpack/lapack/zspmv';
 

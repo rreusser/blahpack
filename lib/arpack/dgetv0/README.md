@@ -126,8 +126,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Examples
 
 ```js
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgetv0 from '@rreusser/blahpack/arpack/dgetv0';
 
 // Generate a starting vector for OP = A (a 4x4 symmetric tridiagonal), j = 1.

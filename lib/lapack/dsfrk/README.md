@@ -190,7 +190,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ```js
 /* eslint-disable max-len, no-console */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsfrk from '@rreusser/blahpack/lapack/dsfrk';
 
 // 3x2 matrix A (column-major, strideA1=1, strideA2=3):

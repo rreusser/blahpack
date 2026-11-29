@@ -247,9 +247,6 @@ The reference documents `INFO` as:
 /* eslint-disable no-restricted-syntax, max-len */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Uint8Array from '@stdlib/array/uint8/lib/index.js';
 import ztgsen from '@rreusser/blahpack/lapack/ztgsen';
 
 // 3x3 upper triangular matrix pair (column-major, interleaved re/im):

@@ -182,8 +182,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlaGercond from '@rreusser/blahpack/lapack/dla_gercond';
 
 // 3x3 well-conditioned matrix (column-major):

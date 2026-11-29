@@ -10,7 +10,8 @@
 * lib/util.test.js compares each lib/util.js export with the stdlib module.
 *
 *   global   @stdlib/array/float64, int32, uint8, float32 (stdlib exports the global)
-*   literal  @stdlib/constants/float64/smallest-normal, float32/max
+*   literal  @stdlib/constants/float64/smallest-normal, float32/max, as a module
+*            constant under the import's name (`const SAFE_MIN = 2.2250738585072014e-308;`)
 *   util     format, the blas option asserts, stride2offset, reinterpret-complex128/64,
 *            shape2strides, define-(nonenumerable-)read-only-property, real, imag,
 *            fast/max, and the assert/is-* checks (their `.isPrimitive` where the
@@ -201,12 +202,18 @@ function rewriteImports( src, f ) {
 			}
 			continue;
 		}
-		const to = t.m.global || t.m.literal;
-		if ( t.m.global && t.local === to ) {
+		if ( t.m.literal ) {
+			// A module constant under the import's own name: no code line changes.
+			edits.pop();
+			edits.push( [ t.node.range[ 0 ], t.node.range[ 1 ], `const ${t.local} = ${t.m.literal};` ] );
+			continue;
+		}
+		const to = t.m.global;
+		if ( t.local === to ) {
 			continue; // the import shadowed the global with itself
 		}
 		for ( const s of sm.scopes ) {
-			if ( t.m.global && s.variables.some( ( x ) => x.name === to ) ) {
+			if ( s.variables.some( ( x ) => x.name === to ) ) {
 				fail( f, `declares ${to}` );
 			}
 		}

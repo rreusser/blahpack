@@ -4,7 +4,6 @@
 /* eslint-disable max-len, max-params */
 
 import format from '@stdlib/string/format/lib/index.js';
-import max from '@stdlib/math/base/special/fast/max/lib/index.js';
 import base from './base.js';
 
 function dlaqgb( order, M, N, kl, ku, AB, LDAB, r, strideR, c, strideC, rowcnd, colcnd, amax, equed ) {

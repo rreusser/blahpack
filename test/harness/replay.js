@@ -651,10 +651,6 @@ const VALIDATOR_PATHS = {
 	'isMatrixTriangle': '@stdlib/blas/base/assert/is-matrix-triangle/lib/index.js',
 	'isOperationSide': '@stdlib/blas/base/assert/is-operation-side/lib/index.js',
 	'isDiagonalType': '@stdlib/blas/base/assert/is-diagonal-type/lib/index.js',
-	'max': '@stdlib/math/base/special/fast/max/lib/index.js',
-	'min': '@stdlib/math/base/special/fast/min/lib/index.js',
-	'abs': '@stdlib/math/base/special/abs/lib/index.js',
-	'trunc': '@stdlib/math/base/special/trunc/lib/index.js',
 	'real': '@stdlib/complex/float64/real/lib/index.js',
 	'imag': '@stdlib/complex/float64/imag/lib/index.js'
 };

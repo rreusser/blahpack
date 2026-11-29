@@ -152,7 +152,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ```js
 import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Int32Array from '@stdlib/array/int32/lib/index.js';
-import sqrt from '@stdlib/math/base/special/sqrt/lib/index.js';
 import dlaqp2 from '@rreusser/blahpack/lapack/dlaqp2';
 
 /**
@@ -174,7 +173,7 @@ function colnorms( v, N, VN1, VN2 ) {
 		for ( i = 0; i < len; i++ ) {
 			s += v[ ( j * len ) + i ] * v[ ( j * len ) + i ];
 		}
-		VN1[ j ] = sqrt( s );
+		VN1[ j ] = Math.sqrt( s );
 		VN2[ j ] = VN1[ j ];
 	}
 }

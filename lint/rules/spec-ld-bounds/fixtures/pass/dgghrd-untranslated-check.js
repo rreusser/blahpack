@@ -3,7 +3,6 @@
 /* eslint-disable max-len, max-params */
 
 import format from '@stdlib/string/format/lib/index.js';
-import max from '@stdlib/math/base/special/fast/max/lib/index.js';
 import base from './base.js';
 
 function dgghrd( order, compq, compz, N, ilo, ihi, A, LDA, B, LDB, Q, LDQ, Z, LDZ ) {

@@ -68,10 +68,11 @@ const CTOR_IMPORT = {
 	'Int32Array': '@stdlib/array/int32/lib/index.js',
 	'Uint8Array': '@stdlib/array/uint8/lib/index.js'
 };
+// Functions a spec shape expression may call; the form writes the builtin.
 const MATH = {
-	'min': '@stdlib/math/base/special/fast/min/lib/index.js',
-	'max': '@stdlib/math/base/special/fast/max/lib/index.js',
-	'abs': '@stdlib/math/base/special/abs/lib/index.js'
+	'min': 'Math.min',
+	'max': 'Math.max',
+	'abs': 'Math.abs'
 };
 // Local names the generated code uses itself.
 const RESERVED = new Set( [ 'strided', 'workspace', 'ndarray', 'out', 'ws', 'result', 'info', 'bindDim', 'bound', 'checkDim', 'checkArray', 'strides', 'checkAtLeast', 'alloc', 'format', 'min', 'max', 'abs' ] );
@@ -644,9 +645,7 @@ function generate( m ) {
 	for ( const c of [ ...ctors ].sort() ) {
 		imports.push( `import ${c} from '${CTOR_IMPORT[ c ]}';` );
 	}
-	for ( const f of [ ...ctx.math ].sort() ) {
-		imports.push( `import ${f} from '${MATH[ f ]}';` );
-	}
+
 	imports.push( "import strided from './strided.js';" );
 	if ( helper ) {
 		imports.push( "import workspace from './workspace.js';" );
@@ -698,7 +697,7 @@ function generate( m ) {
 		`* @returns {${retType}}${retDesc ? ' ' + retDesc : ''}`,
 		'*/',
 		`function ${jsName( R )}( ${positional.join( ', ' )} ) {`,
-		body.join( '\n' ),
+		body.join( '\n' ).replace( /(?<![.\w$])(min|max|abs)(\s*)\(/g, ( m, f, sp ) => `${MATH[ f ]}${sp}(` ),
 		'}',
 		'',
 		'',

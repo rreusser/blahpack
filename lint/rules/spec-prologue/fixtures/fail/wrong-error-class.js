@@ -18,7 +18,6 @@ import isLayout from '@stdlib/blas/base/assert/is-layout/lib/index.js';
 import stride2offset from '@stdlib/strided/base/stride2offset/lib/index.js';
 import format from '@stdlib/string/format/lib/index.js';
 import isTransposeOperation from '@stdlib/blas/base/assert/is-transpose-operation/lib/index.js';
-import max from '@stdlib/math/base/special/fast/max/lib/index.js';
 import base from './base.js';
 
 
@@ -61,13 +60,13 @@ function dgetrs( order, trans, N, nrhs, A, LDA, IPIV, strideIPIV, B, LDB ) {
 	if ( nrhs < 0 ) {
 		throw new RangeError( format( 'invalid argument. Fourth argument must be a nonnegative integer. Value: `%d`.', nrhs ) );
 	}
-	if ( LDA < max( 1, N ) ) {
+	if ( LDA < Math.max( 1, N ) ) {
 		throw new RangeError( format( 'invalid argument. Sixth argument must be greater than or equal to max(1,%d). Value: `%d`.', N, LDA ) );
 	}
-	if ( order === 'column-major' && ( LDB < max( 1, N ) ) ) {
+	if ( order === 'column-major' && ( LDB < Math.max( 1, N ) ) ) {
 		throw new RangeError( format( 'invalid argument. Tenth argument must be greater than or equal to max(1,%d). Value: `%d`.', N, LDB ) );
 	}
-	if ( order === 'row-major' && ( LDB < max( 1, nrhs ) ) ) {
+	if ( order === 'row-major' && ( LDB < Math.max( 1, nrhs ) ) ) {
 		throw new RangeError( format( 'invalid argument. Tenth argument must be greater than or equal to max(1,%d). Value: `%d`.', nrhs, LDB ) );
 	}
 	if ( order === 'column-major' ) {

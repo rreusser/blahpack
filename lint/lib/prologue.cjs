@@ -51,15 +51,14 @@ var IMPORTS = {
 	'isMatrixTriangle': '@stdlib/blas/base/assert/is-matrix-triangle/lib/index.js',
 	'isOperationSide': '@stdlib/blas/base/assert/is-operation-side/lib/index.js',
 	'isDiagonalType': '@stdlib/blas/base/assert/is-diagonal-type/lib/index.js',
-	'max': '@stdlib/math/base/special/fast/max/lib/index.js',
-	'min': '@stdlib/math/base/special/fast/min/lib/index.js',
-	'abs': '@stdlib/math/base/special/abs/lib/index.js',
-	'trunc': '@stdlib/math/base/special/trunc/lib/index.js',
 	'real': '@stdlib/complex/float64/real/lib/index.js',
 	'imag': '@stdlib/complex/float64/imag/lib/index.js'
 };
 
-var HELPERS = { 'max': true, 'min': true, 'abs': true, 'trunc': true, 'real': true, 'imag': true };
+// Functions a spec expression may call, and what the prologue writes for
+// each: the JS builtin for the numeric ones (no import), the
+// stdlib accessor for the complex parts.
+var HELPERS = { 'max': 'Math.max', 'min': 'Math.min', 'abs': 'Math.abs', 'trunc': 'Math.trunc', 'real': 'real', 'imag': 'imag' };
 
 function ordinal( n ) {
 	if ( n <= 20 ) {
@@ -209,7 +208,7 @@ function rename( js, map ) {
 	ids.forEach( function each( id ) {
 		var to;
 		if ( HELPERS[ id.name ] ) {
-			to = id.name;
+			to = HELPERS[ id.name ];
 		} else if ( Object.prototype.hasOwnProperty.call( map, lc( id.name ) ) ) {
 			to = map[ lc( id.name ) ];
 		} else {
@@ -234,7 +233,9 @@ function tidy( js ) {
 		var prev = toks[ i - 1 ];
 		var v = ( t.type === 'String' ) ? '\'' + t.value.slice( 1, -1 ).replace( /\\?'/g, '\\\'' ) + '\'' : t.value;
 		if ( i > 0 ) {
-			if ( v === ')' ) {
+			if ( v === '.' || prev.value === '.' ) {
+				out += '';
+			} else if ( v === ')' ) {
 				out += ( prev.value === '(' ) ? '' : ' ';
 			} else if ( v === ',' ) {
 				out += '';
@@ -281,13 +282,19 @@ function valueFmt( p ) {
 	return ( p && p.dtype === 'int32' ) ? '%d' : '%s';
 }
 
+// Text of a check for a message or a doc: quotes as `"`, and the numeric
+// builtins as the spec writes them (`max( 1, N )`, not `Math.max( 1, N )`).
 function quoteMsg( s ) {
-	return s.replace( /'/g, '"' );
+	return plain( s ).replace( /'/g, '"' );
 }
 
-// `max( 1, X )` → X; anything else → null.
+function plain( s ) {
+	return s.replace( /\bMath\.(max|min|abs|trunc)\b/g, '$1' );
+}
+
+// `max( 1, X )` (or `Math.max( 1, X )`, as the prologue writes it) → X; anything else → null.
 function maxOneArg( js ) {
-	var m = /^max\( 1, (.*) \)$/.exec( js );
+	var m = /^(?:Math\.)?max\( 1, (.*) \)$/.exec( js );
 	return m ? m[ 1 ] : null;
 }
 
@@ -334,7 +341,7 @@ function ldStatement( c, p, ld, pos, layout, test ) {
 	if ( c.kind === 'ld' && bound ) {
 		s.format = 'invalid argument. ' + ordinal( pos ) + ' argument must be greater than or equal to ' + ( ( inner !== null ) ? 'max(1,%d)' : '%d' ) + '. Value: `%d`.';
 		s.args = [ ( inner !== null ) ? inner : bound, ld ];
-		s.doc = ordinal( pos ).toLowerCase() + ' argument must be greater than or equal to `' + bound + '`' + ( layout ? ' (' + layout + ')' : '' );
+		s.doc = ordinal( pos ).toLowerCase() + ' argument must be greater than or equal to `' + plain( bound ) + '`' + ( layout ? ' (' + layout + ')' : '' );
 		return s;
 	}
 	s.format = 'invalid argument. ' + ordinal( pos ) + ' argument is invalid (' + where + 'rejected when `' + quoteMsg( unwrap( test ) ) + '`). Value: `%d`.';

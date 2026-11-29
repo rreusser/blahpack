@@ -324,8 +324,6 @@ def gen_routine_js(routine, sig, package, description):
                 imports.append(f"import {var_name} from '{require_path}';")
                 seen_vars.add(var_name)
 
-    if array_ld_map:
-        imports.append("import max from '@stdlib/math/base/special/fast/max/lib/index.js';")
     if arrays_1d and not has_order:
         imports.append("import stride2offset from '@stdlib/strided/base/stride2offset/lib/index.js';")
     imports.append("import base from './base.js';")
@@ -393,17 +391,17 @@ def gen_routine_js(routine, sig, package, description):
         ld_ordinal = ORDINALS[ld_idx] if ld_idx < len(ORDINALS) else f'{ld_idx+1}th'
         if arr_name == 'T' and block_param is not None:
             # Compact-WY: T is block-by-something, LDT >= max(1, block_param)
-            validation_lines.append(f"\tif ( {ld_name} < max( 1, {block_param} ) ) {{")
+            validation_lines.append(f"\tif ( {ld_name} < Math.max( 1, {block_param} ) ) {{")
             validation_lines.append(f"\t\tthrow new RangeError( format( 'invalid argument. {ld_ordinal} argument must be greater than or equal to max(1,{block_param}). Value: `%d`.', {ld_name} ) );")
             validation_lines.append('\t}')
             continue
         dim_for_ld = 'N' if 'N' in blas_args else ('M' if 'M' in blas_args else None)
         if dim_for_ld:
-            validation_lines.append(f"\tif ( order === 'row-major' && {ld_name} < max( 1, N ) ) {{")
+            validation_lines.append(f"\tif ( order === 'row-major' && {ld_name} < Math.max( 1, N ) ) {{")
             validation_lines.append(f"\t\tthrow new RangeError( format( 'invalid argument. {ld_ordinal} argument must be greater than or equal to max(1,N). Value: `%d`.', {ld_name} ) );")
             validation_lines.append('\t}')
             if 'M' in blas_args:
-                validation_lines.append(f"\tif ( order === 'column-major' && {ld_name} < max( 1, M ) ) {{")
+                validation_lines.append(f"\tif ( order === 'column-major' && {ld_name} < Math.max( 1, M ) ) {{")
                 validation_lines.append(f"\t\tthrow new RangeError( format( 'invalid argument. {ld_ordinal} argument must be greater than or equal to max(1,M). Value: `%d`.', {ld_name} ) );")
                 validation_lines.append('\t}')
 

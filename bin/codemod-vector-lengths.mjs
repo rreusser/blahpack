@@ -110,7 +110,8 @@ function main() {
 							edits.push( [ a0.range[ 0 ], a0.range[ 1 ], expr ] );
 							summary.changed.push( r.routine + '.' + g.param.name + ': ' + old + ' -> ' + expr );
 							[ 'min', 'max' ].forEach( ( f ) => {
-								if ( new RegExp( '\\b' + f + '\\s*\\(' ).test( expr ) ) {
+								// A bare `max(`; `Math.max(` needs no import.
+								if ( new RegExp( '(?<![.\\w$])' + f + '\\s*\\(' ).test( expr ) ) {
 									needs.add( f );
 								}
 							});

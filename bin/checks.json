@@ -78,6 +78,9 @@
 		"bin/codemod-strided.mjs": {
 			"kind": "gate"
 		},
+		"bin/codemod-builtin-math.mjs": {
+			"kind": "gate"
+		},
 		"bin/codemod-workspace-helper.mjs": {
 			"kind": "gate"
 		},

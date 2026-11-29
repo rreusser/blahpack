@@ -64,7 +64,7 @@ function throwsOnly( stmt ) {
 // `max( 1, X )` / `max( X, 1 )` → X; anything else unchanged. (A spec extent
 // such as dlange's `max( M, 1 )` already includes the floor.)
 function core( js ) {
-	var m = /^max\( 1, (.*) \)$/.exec( js ) || /^max\( (.*), 1 \)$/.exec( js );
+	var m = /^(?:Math\.)?max\( 1, (.*) \)$/.exec( js ) || /^(?:Math\.)?max\( (.*), 1 \)$/.exec( js );
 	return m ? m[ 1 ] : js;
 }
 
@@ -224,7 +224,7 @@ var rule = {
 						});
 						return;
 					}
-					want = ld + ' < max( 1, ' + want + ' )';
+					want = ld + ' < Math.max( 1, ' + want + ' )';
 					if ( names.length === 1 && P.sameTokens( rest, want ) ) {
 						return;
 					}

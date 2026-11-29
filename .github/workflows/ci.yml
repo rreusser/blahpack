@@ -51,6 +51,8 @@ jobs:
         run: node bin/codemod-workspace-helper.mjs --check
       - name: "Every ndarray-object form matches its spec (ticket 0111, S15; fix: node bin/gen-ndarray.mjs --all)"
         run: node bin/gen-ndarray.mjs --check
+      - name: "No module imports a stdlib module that is a JS builtin (fix: node bin/codemod-builtin-math.mjs --all)"
+        run: node bin/codemod-builtin-math.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint

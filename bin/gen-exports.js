@@ -150,16 +150,8 @@ pkg.files = [
 	'!lib/**/test/',
 	'!lib/**/benchmark/',
 	'!lib/**/examples/',
-	// Each module's docs/ (repl.txt, and docs/types/index.d.ts, stale for
-	// about 640 modules: ticket 0037). TypeScript resolves dist/types/ through
-	// each export's `types` (ticket 0134).
-	'!lib/**/docs/',
-	// Module READMEs: npm shows only the root one; they are on GitHub and the
-	// docs site.
-	'!lib/**/README.md',
-	// Module package.json files: Node resolves every subpath through the root
-	// `exports`, and lib/package.json sets `"type": "module"` for lib/.
-	'!lib/*/*/package.json',
+	'!lib/**/docs/repl.txt',
+	'!lib/**/docs/types/test.ts',
 	'!lib/**/LEARNINGS.md',
 	'!lib/**/LEARNINGS.integrated.md',
 	'!lib/**/DIFFERENCES.md',

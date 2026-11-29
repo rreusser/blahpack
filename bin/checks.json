@@ -20,11 +20,17 @@
 		"bin/build-dist.mjs": {
 			"kind": "gate"
 		},
+		"bin/build-types.mjs": {
+			"kind": "gate"
+		},
 		"bin/changed-modules.mjs": {
 			"kind": "part",
 			"of": "bin/bench-smoke.sh"
 		},
 		"bin/check-dist.mjs": {
+			"kind": "gate"
+		},
+		"bin/check-types.mjs": {
 			"kind": "gate"
 		},
 		"bin/check-stub-tests.sh": {
@@ -312,6 +318,9 @@
 		"npm:build:dist": {
 			"kind": "gate"
 		},
+		"npm:build:types": {
+			"kind": "gate"
+		},
 		"npm:bundle:naca": {
 			"kind": "gate"
 		},
@@ -322,6 +331,9 @@
 			"kind": "gate"
 		},
 		"npm:check:dist": {
+			"kind": "gate"
+		},
+		"npm:check:types": {
 			"kind": "gate"
 		},
 		"npm:check:modules": {
@@ -438,7 +450,8 @@
 		"npm:prepack": {
 			"kind": "alias",
 			"of": [
-				"npm:build:dist"
+				"npm:build:dist",
+				"npm:build:types"
 			]
 		},
 		"npm:readme:build": {

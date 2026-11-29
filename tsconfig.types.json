@@ -1,0 +1,16 @@
+{
+	"$comment": "Emits the published declarations (bin/build-types.mjs; ticket 0134) from the JSDoc of every public entry point: the root barrel, each module's index.js and each ndarray form. Everything they import is emitted too. `--outDir` is given by bin/build-types.mjs.",
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"noEmit": false,
+		"declaration": true,
+		"emitDeclarationOnly": true,
+		"rootDir": "."
+	},
+	"include": [
+		"types/jsdoc-aliases.d.ts",
+		"index.js",
+		"lib/*/*/lib/index.js",
+		"lib/*/*/lib/ndarray.js"
+	]
+}

@@ -199,8 +199,10 @@ routines get no form (above), so dgbsv is not among them.
 - **Types:** each parameter is typed with `@stdlib/types/ndarray`
   (`float64ndarray`, `complex128ndarray`, `int32ndarray`, `uint8ndarray`), so
   a stdlib ndarray passes with no cast and one of the wrong dtype is a type
-  error (`types/callers/ndarray-forms.js`). The package does not yet point
-  TypeScript consumers at any declarations (ticket 0134).
+  error (`types/callers/ndarray-forms.js`). The package publishes those
+  types: `dist/types/` is emitted from the JSDoc and named by each export's
+  `types` condition, and `npm run check:types` type-checks a strict consumer
+  of the packed package (ticket 0134).
 
 ## Testing
 

@@ -81,12 +81,16 @@ const barrelSrc = barrelLines.join( '\n' );
 
 // --- Generate exports map ---------------------------------------------------
 
-const exportsMap = { '.': './index.js' };
+// Each entry names its TypeScript declarations (ticket 0134): built into
+// dist/types/ by bin/build-types.mjs (run by `prepack`), at the JS file's
+// path. `types` comes first, as TypeScript requires.
+const entry = ( js ) => ( { 'types': './dist/types/' + js.replace( /^\.\//, '' ).replace( /\.js$/, '.d.ts' ), 'default': js } );
+const exportsMap = { '.': entry( './index.js' ) };
 for ( const m of modules ) {
-	exportsMap[ m.subpath ] = m.relIndex;
+	exportsMap[ m.subpath ] = entry( m.relIndex );
 	// The opt-in ndarray-object form (bin/gen-ndarray.mjs; ticket 0111).
 	if ( existsSync( join( ROOT, m.relIndex.replace( /index\.js$/, 'ndarray.js' ) ) ) ) {
-		exportsMap[ m.subpath + '/ndarray' ] = m.relIndex.replace( /index\.js$/, 'ndarray.js' );
+		exportsMap[ m.subpath + '/ndarray' ] = entry( m.relIndex.replace( /index\.js$/, 'ndarray.js' ) );
 	}
 }
 
@@ -131,6 +135,7 @@ pkg.keywords = [
 	'qr'
 ];
 pkg.main = './index.js';
+pkg.types = './dist/types/index.d.ts';
 pkg.exports = exportsMap;
 
 // Whitelist shipped files. Per-module test/benchmark/examples, the stdlib
@@ -177,7 +182,7 @@ pkg.dependencies = {
 if ( pkg.scripts ) pkg.scripts[ 'gen-exports' ] = 'node bin/gen-exports.js';
 
 // Keep key order clean: name, version, description, main, type, exports, files, ...
-const KEY_ORDER = [ 'name', 'version', 'description', 'license', 'author', 'repository', 'homepage', 'bugs', 'keywords', 'main', 'type', 'exports', 'files', 'scripts', 'dependencies', 'devDependencies' ];
+const KEY_ORDER = [ 'name', 'version', 'description', 'license', 'author', 'repository', 'homepage', 'bugs', 'keywords', 'main', 'types', 'type', 'exports', 'files', 'scripts', 'dependencies', 'devDependencies' ];
 const ordered = {};
 for ( const k of KEY_ORDER ) if ( k in pkg ) ordered[ k ] = pkg[ k ];
 for ( const k of Object.keys( pkg ) ) if ( !( k in ordered ) ) ordered[ k ] = pkg[ k ];

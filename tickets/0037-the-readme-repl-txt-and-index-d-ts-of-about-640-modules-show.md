@@ -21,6 +21,13 @@ Comparing each module's `function <r>( ... )` in `lib/<r>.js` with its docs, ove
 - `README.md` usage sections show the same wrong signatures as `repl.txt`.
 - `docs/repl.txt` files also carry a stray `@license Apache-2.0.` line as the description (e.g. `lib/blas/base/ddot/docs/repl.txt:2`).
 
+- Since ticket 0134, TypeScript resolves each export's `types` to
+  `dist/types/` (emitted from the JSDoc by bin/build-types.mjs), not to
+  `docs/types/index.d.ts`, so a TypeScript consumer no longer gets these
+  signatures. They are still published and still read by people, so the
+  problem stands; regenerating them from the same JSDoc (or dropping them in
+  favour of dist/types/) would resolve it.
+
 ## Reproduce
 
 ```bash

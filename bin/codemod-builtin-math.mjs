@@ -20,11 +20,13 @@
 *       differs from Math.max/min only when the FIRST argument is NaN or the
 *       two are zeros of opposite sign. Every use is integer size arithmetic
 *       (`max( 1, N )`, workspace lengths, zla_gbamv's band limits) except
-*       in dtgex2's base.js, whose arguments are floating point: it is
-*       listed under KEEP and keeps the stdlib import.
+*       in dtgex2's base.js, whose arguments are floating point; that file
+*       is in SKIP.
 *
 * Not replaced: special/cabs (an overflow-safe hypot, not Math.hypot), and
 * pow, sin, cos (fdlibm implementations; tests only).
+*
+* Files in SKIP are left alone (ticket 0136).
 *
 * Each reference to the imported binding becomes the builtin (scope-aware:
 * a local of the same name is left alone); the import goes. Rerunning is a
@@ -66,13 +68,21 @@ const MAP = {
 	'@stdlib/constants/float64/eps': 'Number.EPSILON',
 	'@stdlib/constants/float64/max': 'Number.MAX_VALUE'
 };
-const FAST = /\/special\/fast\/(?:max|min)$/;
 
-// base.js files whose fast/max or fast/min may see a floating-point NaN or
-// signed zero first: they keep the stdlib module.
-// dtgex2: `max( TWENTY * EPS * dnorma, SMLNUM )` is SMLNUM for a NaN norm,
-// Math.max NaN.
-const KEEP = new Set( [ 'dtgex2' ] );
+// base.js files the codemod leaves alone: the lines it would edit carry value
+// mutants no test kills, which CI's value-mutants gate checks on edited
+// lines (ticket 0136). They keep their stdlib imports until those are killed.
+const SKIP = new Set( [
+	'lib/lapack/dlasd2/lib/base.js',
+	'lib/lapack/dlasd7/lib/base.js',
+	'lib/lapack/dtgex2/lib/base.js', // also: its fast/max sees floating point (a NaN norm gives SMLNUM, not NaN)
+	'lib/blas/drotmg/lib/base.js',
+	'lib/lapack/dlarrr/lib/base.js',
+	'lib/lapack/dorbdb5/lib/base.js',
+	'lib/lapack/dorbdb6/lib/base.js',
+	'lib/lapack/zunbdb5/lib/base.js',
+	'lib/lapack/zunbdb6/lib/base.js'
+] );
 
 function moduleOf( spec ) {
 	return spec.replace( /\/lib\/index\.js$/, '' );
@@ -135,6 +145,9 @@ function lineSpan( src, a, b ) {
 
 // Returns the rewritten source, or null when nothing applies.
 function rewrite( src, f ) {
+	if ( SKIP.has( path.relative( ROOT, f.file ).split( path.sep ).join( '/' ) ) ) {
+		return null;
+	}
 	const ast = espree.parse( src, { ecmaVersion: 2025, sourceType: 'module', range: true } );
 	const targets = [];
 	for ( const s of ast.body ) {
@@ -143,9 +156,6 @@ function rewrite( src, f ) {
 		}
 		const mod = moduleOf( s.source.value );
 		if ( !MAP[ mod ] || s.specifiers.length !== 1 || s.specifiers[ 0 ].type !== 'ImportDefaultSpecifier' ) {
-			continue;
-		}
-		if ( FAST.test( mod ) && f.base && KEEP.has( f.routine ) ) {
 			continue;
 		}
 		targets.push( { node: s, local: s.specifiers[ 0 ].local.name, to: MAP[ mod ] } );
@@ -204,7 +214,7 @@ if ( CHECK ) {
 		console.error( `${changed.length} module file(s) import a stdlib module that is a JS builtin (fix: node bin/codemod-builtin-math.mjs --all):\n  ${changed.slice( 0, 20 ).join( '\n  ' )}` );
 		process.exit( 1 );
 	}
-	console.log( 'no module file imports a stdlib module that is a JS builtin' );
+	console.log( `no module file imports a stdlib module that is a JS builtin (except the ${SKIP.size} base.js files in SKIP, ticket 0136)` );
 	process.exit( 0 );
 }
 console.log( `${DRY ? 'would change' : 'changed'}: ${changed.length} file(s)` );

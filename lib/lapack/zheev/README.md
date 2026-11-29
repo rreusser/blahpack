@@ -154,7 +154,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zheev from '@rreusser/blahpack/lapack/zheev';
 
 // Eigen-decomposition of a 3x3 Hermitian matrix A (column-major):

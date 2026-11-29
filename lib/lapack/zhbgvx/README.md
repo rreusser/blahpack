@@ -299,8 +299,6 @@ The reference documents `INFO` as:
 ```js
 /* eslint-disable no-restricted-syntax, stdlib/first-unit-test */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import zhbgvx from '@rreusser/blahpack/lapack/zhbgvx';
 

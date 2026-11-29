@@ -130,8 +130,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlaswp from '@rreusser/blahpack/lapack/dlaswp';
 
 // 3x3 matrix (row-major) whose rows are [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8, 9 ]:

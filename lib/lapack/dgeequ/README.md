@@ -160,7 +160,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgeequ from '@rreusser/blahpack/lapack/dgeequ';
 
 // Compute row and column scalings to equilibrate a badly scaled 3x3 matrix (column-major):

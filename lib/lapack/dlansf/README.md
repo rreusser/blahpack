@@ -127,7 +127,6 @@ dlansf.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlansf from '@rreusser/blahpack/lapack/dlansf';
 
 /*

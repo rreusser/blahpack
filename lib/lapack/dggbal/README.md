@@ -207,7 +207,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dggbal from '@rreusser/blahpack/lapack/dggbal';
 
 const ilo = new Int32Array( 1 );

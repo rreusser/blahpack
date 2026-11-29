@@ -126,7 +126,6 @@ Returns the value of the one-norm, Frobenius norm, infinity-norm, or the largest
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zlanhp from '@rreusser/blahpack/lapack/zlanhp';
 
 /*

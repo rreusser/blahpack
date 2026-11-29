@@ -139,7 +139,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtftri from '@rreusser/blahpack/lapack/dtftri';
 
 // 3x3 lower triangular matrix in RFP format (TRANSR='N', UPLO='L'):

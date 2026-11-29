@@ -81,7 +81,7 @@ zladiv.strided( x, offsetX, y, offsetY, out, offsetOut ) → Complex128Array
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zladiv from '@rreusser/blahpack/lapack/zladiv';
 
 // Compute (1+2i) / (3-4i):

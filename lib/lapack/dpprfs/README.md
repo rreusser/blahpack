@@ -202,8 +202,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dpptrf from '../../dpptrf/lib/index.js';
 import dpptrs from '../../dpptrs/lib/index.js';
 import dpprfs from '@rreusser/blahpack/lapack/dpprfs';

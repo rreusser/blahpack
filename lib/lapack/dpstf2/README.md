@@ -159,8 +159,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dpstf2 from '@rreusser/blahpack/lapack/dpstf2';
 
 // 3x3 positive semi-definite matrix A (column-major):

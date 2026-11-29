@@ -164,7 +164,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 /* eslint-disable camelcase */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zpotrf from './../../zpotrf/lib/base.js';
 import zla_porcond_c from './../lib/base.js';
 

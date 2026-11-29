@@ -175,7 +175,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsbgst from '@rreusser/blahpack/lapack/dsbgst';
 
 // Small symmetric band matrix A (upper, ka=1, N=3):

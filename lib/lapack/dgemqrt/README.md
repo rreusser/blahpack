@@ -185,7 +185,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgemqrt from '@rreusser/blahpack/lapack/dgemqrt';
 
 // Compact-WY V/T from a 4x3 QR factorization (precomputed by dgeqrt with NB=2).

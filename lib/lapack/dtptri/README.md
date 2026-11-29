@@ -123,7 +123,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtptri from '@rreusser/blahpack/lapack/dtptri';
 
 // 3x3 upper triangular packed: A = [2 1 3; 0 4 5; 0 0 6]

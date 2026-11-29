@@ -91,7 +91,6 @@ zlansf.strided(
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zlansf from '@rreusser/blahpack/lapack/zlansf';
 
 /*

@@ -116,7 +116,6 @@ dlansp.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlansp from '@rreusser/blahpack/lapack/dlansp';
 
 // 3x3 symmetric matrix in upper packed storage:

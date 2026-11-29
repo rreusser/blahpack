@@ -162,7 +162,6 @@ The reference documents `INFO` as:
 
 ```js
 import discreteUniform from '@stdlib/random/array/discrete-uniform/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgels from '@rreusser/blahpack/lapack/dgels';
 
 /** @type {{ dtype: 'float64' }} */

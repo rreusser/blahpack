@@ -136,7 +136,6 @@ zlaqhp.strided(
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zlaqhp from '@rreusser/blahpack/lapack/zlaqhp';
 
 // 3x3 Hermitian packed upper: A(1,1), A(1,2), A(2,2), A(1,3), A(2,3), A(3,3)

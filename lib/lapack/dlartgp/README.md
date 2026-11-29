@@ -101,7 +101,6 @@ Generates a plane rotation with non-negative diagonal.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlartgp from '@rreusser/blahpack/lapack/dlartgp';
 
 const cs = new Float64Array( 1 );

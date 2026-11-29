@@ -221,7 +221,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import ztrrfs from '@rreusser/blahpack/lapack/ztrrfs';
 
 // 3x3 upper triangular matrix (col-major):

@@ -197,7 +197,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsbgv from '@rreusser/blahpack/lapack/dsbgv';
 
 // 3x3 diagonal matrices (KA=KB=0), A = diag(5, 6, 7), B = diag(2, 3, 4):

@@ -135,7 +135,6 @@ dlaqsp.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaqsp from '@rreusser/blahpack/lapack/dlaqsp';
 
 // 3x3 symmetric matrix (upper packed):

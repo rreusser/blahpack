@@ -171,8 +171,6 @@ Error flag.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlarrj from '@rreusser/blahpack/lapack/dlarrj';
 
 // Refine the eigenvalues of T = tridiag( 1, 2, 1 ), which are 2 - sqrt(2), 2, 2 + sqrt(2):

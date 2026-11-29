@@ -171,7 +171,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlaqz1 from '@rreusser/blahpack/lapack/zlaqz1';
 
 // Construct a 5x5 complex pencil (A, B) with a small bulge at (2,1).

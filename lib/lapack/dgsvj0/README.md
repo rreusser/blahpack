@@ -229,7 +229,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgsvj0 from '@rreusser/blahpack/lapack/dgsvj0';
 
 const EPS = 2.220446049250313e-16;

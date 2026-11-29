@@ -175,8 +175,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsysv from '@rreusser/blahpack/lapack/dsysv';
 
 // Solve A*X = B for a column-major symmetric 3x3 matrix A (upper triangle referenced):

@@ -88,7 +88,7 @@ zcopy.strided( N, x, strideX, offsetX, y, strideY, offsetY ) → Complex128Array
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zcopy from '@rreusser/blahpack/blas/zcopy';
 
 // Copy complex vector zx into zy:

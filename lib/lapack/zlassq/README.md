@@ -100,7 +100,6 @@ zlassq.strided( N, x, strideX, offsetX, scale, sumsq ) → void
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import zlassq from '@rreusser/blahpack/lapack/zlassq';
 

@@ -291,8 +291,6 @@ The reference documents `INFO` as:
 ```js
 /* eslint-disable no-restricted-syntax, stdlib/first-unit-test */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsbgvx from '@rreusser/blahpack/lapack/dsbgvx';
 
 // 5x5 symmetric band matrix A (KA=2), upper band storage:

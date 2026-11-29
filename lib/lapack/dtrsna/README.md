@@ -224,9 +224,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Uint8Array from '@stdlib/array/uint8/lib/index.js';
 import dtrsna from '@rreusser/blahpack/lapack/dtrsna';
 
 // Upper (quasi-)triangular Schur factor T = diag( 1, 2, 3 ) (column-major):

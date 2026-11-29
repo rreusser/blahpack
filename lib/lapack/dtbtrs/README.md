@@ -170,7 +170,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtbtrs from '@rreusser/blahpack/lapack/dtbtrs';
 
 // Upper triangular band matrix with KD=1, N=3:

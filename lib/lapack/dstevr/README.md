@@ -267,8 +267,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dstevr from '@rreusser/blahpack/lapack/dstevr';
 
 // Symmetric tridiagonal matrix with diagonal `d` and subdiagonal `e`:

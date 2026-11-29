@@ -666,19 +666,40 @@ async function validators() {
 	return VALIDATORS;
 }
 
-// Every default import of a module file (`import isInteger from '…'`), so
-// a validation statement is evaluated with the helpers it actually calls
-// (hand-written type checks use many stdlib asserts).
+// Every import of a module file, default (`import isInteger from '…'`) or
+// named (`import { isLayout, format as fmt } from '../../../util.js'`), and
+// its numeric module constants (`const SAFE_MIN = 2.2e-308;`), so a
+// validation statement is evaluated with the helpers it actually calls
+// (hand-written type checks use many asserts).
 async function moduleImports( file ) {
 	const out = {};
 	const src = fs.readFileSync( file, 'utf8' );
-	for ( const m of src.matchAll( /^import ([\w$]+) from '([^']+)';/gm ) ) {
-		const spec = ( m[ 2 ].startsWith( '.' ) ) ? pathToFileURL( path.resolve( path.dirname( file ), m[ 2 ] ) ).href : m[ 2 ];
+	const load = async ( from ) => {
+		const spec = ( from.startsWith( '.' ) ) ? pathToFileURL( path.resolve( path.dirname( file ), from ) ).href : from;
 		try {
-			out[ m[ 1 ] ] = ( await import( spec ) ).default;
+			return await import( spec );
 		} catch ( e ) {
-			// unavailable: checks that call it stay unevaluable
+			return null; // unavailable: checks that call it stay unevaluable
 		}
+	};
+	for ( const m of src.matchAll( /^import ([\w$]+) from '([^']+)';/gm ) ) {
+		const mod = await load( m[ 2 ] );
+		if ( mod ) {
+			out[ m[ 1 ] ] = mod.default;
+		}
+	}
+	for ( const m of src.matchAll( /^import \{([^}]*)\} from '([^']+)';/gm ) ) {
+		const mod = await load( m[ 2 ] );
+		if ( !mod ) {
+			continue;
+		}
+		for ( const part of m[ 1 ].split( ',' ).map( ( x ) => x.trim() ).filter( Boolean ) ) {
+			const [ name, as ] = part.split( /\s+as\s+/ );
+			out[ as || name ] = mod[ name ];
+		}
+	}
+	for ( const m of src.matchAll( /^const ([\w$]+) = (-?[\d.]+(?:e[+-]?\d+)?);/gm ) ) {
+		out[ m[ 1 ] ] = Number( m[ 2 ] );
 	}
 	// Module-level rebindings of an import (`const isInteger =
 	// isInteger$cjs.isPrimitive;`).

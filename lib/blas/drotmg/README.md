@@ -102,7 +102,6 @@ respectively. Values implied by the value of `DPARAM[0]` are not stored.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import drotmg from './../lib/base.js';
 
 const D = new Float64Array( [ 1.0, 1.0 ] );

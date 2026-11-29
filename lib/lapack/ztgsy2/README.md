@@ -226,8 +226,7 @@ On exit, if `INFO` is set to
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztgsy2 from '@rreusser/blahpack/lapack/ztgsy2';
 
 // 2x2 upper triangular complex matrices (A,D) and (B,E):

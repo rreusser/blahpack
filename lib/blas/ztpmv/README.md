@@ -172,7 +172,7 @@ upper or lower triangular matrix, supplied in packed form.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztpmv from '@rreusser/blahpack/blas/ztpmv';
 
 // Perform x = A*x for complex upper triangular packed A = [ [2, 3], [0, 4] ]:

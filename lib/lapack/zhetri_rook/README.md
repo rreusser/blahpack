@@ -140,7 +140,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zhetriRook from '@rreusser/blahpack/lapack/zhetri_rook';
 
 // 1x1 Hermitian factorization (already factored): A = [4 + 0i].

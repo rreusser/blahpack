@@ -204,9 +204,8 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhbgv from '@rreusser/blahpack/lapack/zhbgv';
 
 // 3x3 diagonal Hermitian matrices (KA=KB=0), A = diag(5, 6, 7), B = diag(2, 3, 4):

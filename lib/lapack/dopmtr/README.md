@@ -182,7 +182,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dopmtr from '@rreusser/blahpack/lapack/dopmtr';
 
 // AP and TAU from dsptrd('upper', 4, ...) on a symmetric packed matrix:

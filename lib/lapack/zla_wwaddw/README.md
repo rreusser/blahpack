@@ -111,7 +111,7 @@ Adds a complex vector W into a doubled-single accumulation vector (X, Y).
 ```js
 import uniform from '@stdlib/random/array/uniform/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlaWwaddw from '@rreusser/blahpack/lapack/zla_wwaddw';
 
 /** @type {{ dtype: 'float64' }} */

@@ -150,7 +150,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zgtsv from '@rreusser/blahpack/lapack/zgtsv';
 
 // Solve A*X = B for a complex tridiagonal matrix A (N = 4); the right-hand side is b = A*[1,2,3,4]:

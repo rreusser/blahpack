@@ -212,7 +212,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtpmqrt from '@rreusser/blahpack/lapack/dtpmqrt';
 
 // Compact-WY pentagonal V/T from a triangular-pentagonal QR factorization (precomputed via dtpqrt with M=4, N=K=3, L=2, NB=2).

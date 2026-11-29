@@ -100,7 +100,6 @@ zlanht.strided( norm, N, d, strideD, offsetD, e, strideE, offsetE ) → number
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import zlanht from '@rreusser/blahpack/lapack/zlanht';
 

@@ -195,7 +195,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgebd2 from '@rreusser/blahpack/lapack/dgebd2';
 
 // Reduce a 4x3 matrix (column-major) to upper bidiagonal form Q^H * A * P = B:

@@ -130,7 +130,6 @@ symmetric matrix supplied in packed form.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dspr from './../lib/base.js';
 
 // Perform A = alpha*x*x' + A for symmetric packed A:

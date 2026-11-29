@@ -233,10 +233,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Uint8Array from '@stdlib/array/uint8/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztrevc3 from '@rreusser/blahpack/lapack/ztrevc3';
 
 // Complex upper triangular matrix T in Schur form (column-major):

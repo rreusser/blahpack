@@ -242,8 +242,6 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsytrfrk from '@rreusser/blahpack/lapack/dsytrf_rk';
 
 // Build a 4x4 symmetric positive-definite matrix (lower triangle, column-major):

@@ -192,7 +192,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dbdsqr from '@rreusser/blahpack/lapack/dbdsqr';
 
 // Singular values and vectors of a 3x3 upper bidiagonal matrix B = Q * S * P^T:

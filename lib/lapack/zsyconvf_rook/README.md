@@ -226,7 +226,6 @@ The reference documents `INFO` as:
 /* eslint-disable camelcase */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zsyconvf_rook from '@rreusser/blahpack/lapack/zsyconvf_rook';
 
 // 2x2 complex symmetric factor (column-major) with a 2x2 rook pivot:

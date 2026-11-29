@@ -153,8 +153,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsytrfAa from '@rreusser/blahpack/lapack/dsytrf_aa';
 
 // 4x4 symmetric positive definite matrix in column-major lower-triangular layout:

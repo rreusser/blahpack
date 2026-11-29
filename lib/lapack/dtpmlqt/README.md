@@ -212,7 +212,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtpmlqt from '@rreusser/blahpack/lapack/dtpmlqt';
 
 // Compact-WY pentagonal V/T from a triangular-pentagonal LQ factorization (precomputed via dtplqt with M=K=3, N=4, L=2, MB=2). V is K-by-M = 3-by-4 (column-major); each row contains a Householder reflector.

@@ -170,7 +170,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zgbequ from '@rreusser/blahpack/lapack/zgbequ';
 
 // Diagonal complex band matrix (KL=0, KU=0):

@@ -278,8 +278,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dspgvx from '@rreusser/blahpack/lapack/dspgvx';
 
 // A = [4 2 1; 2 5 3; 1 3 6] in upper packed storage:

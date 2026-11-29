@@ -89,7 +89,6 @@ Computes the dot product of two vectors with extended precision accumulation.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsdot from './../lib/base.js';
 
 // Compute the dot product with extended precision:

@@ -229,8 +229,6 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlar1v from '@rreusser/blahpack/lapack/dlar1v';
 
 const n = 5;

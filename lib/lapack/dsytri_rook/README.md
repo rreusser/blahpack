@@ -139,8 +139,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsytriRook from '@rreusser/blahpack/lapack/dsytri_rook';
 
 // 3x3 symmetric positive definite matrix already factored by dsytrf_rook

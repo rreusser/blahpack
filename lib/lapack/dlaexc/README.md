@@ -142,7 +142,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaexc from '@rreusser/blahpack/lapack/dlaexc';
 
 // 3x3 upper triangular matrix in Schur form (column-major):

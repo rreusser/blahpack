@@ -178,8 +178,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsycon3 from '@rreusser/blahpack/lapack/dsycon_3';
 
 // 3x3 diagonal "factorization" with 1x1 pivots; D = diag(4, 4, 4), e = 0.

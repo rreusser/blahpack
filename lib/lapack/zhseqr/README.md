@@ -229,7 +229,7 @@ If $\mathrm{INFO} > 0$ and `COMPZ = 'N'`, then Z is not accessed.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhseqr from '@rreusser/blahpack/lapack/zhseqr';
 
 const N = 3;

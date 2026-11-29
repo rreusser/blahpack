@@ -220,7 +220,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zsyconvf from '@rreusser/blahpack/lapack/zsyconvf';
 
 const N = 3;

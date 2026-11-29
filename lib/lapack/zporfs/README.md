@@ -201,9 +201,8 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zpotrf from './../../zpotrf/lib/index.js';
 import zpotrs from './../../zpotrs/lib/index.js';
 import zporfs from '@rreusser/blahpack/lapack/zporfs';

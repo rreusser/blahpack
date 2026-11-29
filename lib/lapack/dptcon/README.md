@@ -132,7 +132,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dpttrf from './../../dpttrf/lib/index.js';
 import dptcon from '@rreusser/blahpack/lapack/dptcon';
 

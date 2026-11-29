@@ -185,7 +185,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zhbtrd from '@rreusser/blahpack/lapack/zhbtrd';
 
 // 4x4 Hermitian tridiagonal (KD=1), upper band storage (LDAB=2):

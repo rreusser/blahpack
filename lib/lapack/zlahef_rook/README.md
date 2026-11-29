@@ -182,7 +182,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zlahefRook from '@rreusser/blahpack/lapack/zlahef_rook';
 
 const kb = new Int32Array( 1 );

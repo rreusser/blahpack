@@ -100,7 +100,6 @@ dlassq.strided( N, x, strideX, offsetX, scale, sumsq ) → void
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlassq from '@rreusser/blahpack/lapack/dlassq';
 
 const x = new Float64Array( [ 3.0, -4.0, 1.0, 2.0, 2.0 ] );

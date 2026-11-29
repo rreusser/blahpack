@@ -263,6 +263,44 @@ function sameNames( a, b ) {
 	});
 }
 
+// Make sure each name is imported from lib/util.js: added to the file's
+// util import, or a new one after the last stdlib import (else first).
+function addUtilImports( src, ids ) {
+	var ast = lib.parse( src );
+	var have = null;
+	var anchor = null;
+	var missing;
+	var names;
+	ast.body.forEach( function each( n ) {
+		if ( n.type !== 'ImportDeclaration' ) {
+			return;
+		}
+		if ( n.source.value === P.UTIL_SPEC ) {
+			have = n;
+		}
+		if ( /^@stdlib\//.test( n.source.value ) || !anchor ) {
+			anchor = n;
+		}
+	});
+	names = have ? have.specifiers.map( function m( s ) {
+		return s.local.name;
+	}) : [];
+	missing = ids.filter( function f( id ) {
+		return names.indexOf( id ) < 0;
+	});
+	if ( !missing.length ) {
+		return src;
+	}
+	if ( have ) {
+		var list = have.specifiers.map( function m( s ) {
+			return src.slice( s.range[ 0 ], s.range[ 1 ] );
+		}).concat( missing ).join( ', ' );
+		return src.slice( 0, have.range[ 0 ] ) + 'import { ' + list + ' } from \'' + P.UTIL_SPEC + '\';' + src.slice( have.range[ 1 ] );
+	}
+	var at = anchor ? lineEnd( src, anchor.range[ 1 ] ) : 0;
+	return src.slice( 0, at ) + 'import { ' + missing.join( ', ' ) + ' } from \'' + P.UTIL_SPEC + '\';\n' + src.slice( at );
+}
+
 function fixImports( src, needs ) {
 	var ast = lib.parse( src );
 	var imports = ast.body.filter( function f( n ) {
@@ -283,7 +321,13 @@ function fixImports( src, needs ) {
 	});
 	var renames = [];
 	var adds = [];
-	needs.forEach( function each( id ) {
+	var utilNeeds = needs.filter( function f( id ) {
+		return P.IMPORTS[ id ] === 'util';
+	});
+	src = addUtilImports( src, utilNeeds );
+	needs.filter( function f( id ) {
+		return P.IMPORTS[ id ] !== 'util';
+	}).forEach( function each( id ) {
 		var p = P.IMPORTS[ id ];
 		var have = byPath[ p ];
 		if ( have && have.local === id ) {

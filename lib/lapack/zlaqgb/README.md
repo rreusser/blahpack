@@ -161,8 +161,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlaqgb from '@rreusser/blahpack/lapack/zlaqgb';
 
 // 2x2 band matrix with kl=1, ku=0, ldab=2:

@@ -144,8 +144,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsytrsRook from '@rreusser/blahpack/lapack/dsytrs_rook';
 
 // Solve a 1x1 system: 4*x = 8

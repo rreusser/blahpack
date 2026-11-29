@@ -237,7 +237,6 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import { strided as zsytf2rk } from '@rreusser/blahpack/lapack/zsytf2_rk';
 
 const A = new Complex128Array([

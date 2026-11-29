@@ -203,7 +203,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zpprfs from '@rreusser/blahpack/lapack/zpprfs';
 
 // Original 2x2 Hermitian positive definite matrix A (upper packed):

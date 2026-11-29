@@ -219,8 +219,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Uint8Array from '@stdlib/array/uint8/lib/index.js';
 import dtrevc from '@rreusser/blahpack/lapack/dtrevc';
 
 // 4x4 quasi-triangular matrix (column-major):

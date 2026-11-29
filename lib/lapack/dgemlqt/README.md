@@ -188,7 +188,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgemlqt from '@rreusser/blahpack/lapack/dgemlqt';
 
 // Compact-WY V/T from a 3x4 LQ factorization (precomputed by dgelqt with MB=2).

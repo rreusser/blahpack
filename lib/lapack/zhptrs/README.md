@@ -153,8 +153,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhptrs from '@rreusser/blahpack/lapack/zhptrs';
 
 // Solve a 2x2 Hermitian system A*x = b using pre-factored packed storage.

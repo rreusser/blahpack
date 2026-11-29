@@ -369,9 +369,7 @@ The reference documents `INFO` as:
 /* eslint-disable no-console */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztgsja from '@rreusser/blahpack/lapack/ztgsja';
 
 // Set up a 2x2 GSVD problem with K=0, L=2:

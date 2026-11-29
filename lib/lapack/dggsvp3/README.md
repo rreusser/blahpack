@@ -285,8 +285,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dggsvp3 from '@rreusser/blahpack/lapack/dggsvp3';
 
 // Preprocess the matrix pair (A, B) for the generalized SVD (column-major, 3x3):

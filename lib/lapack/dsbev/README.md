@@ -168,7 +168,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsbev from '@rreusser/blahpack/lapack/dsbev';
 
 // 4x4 symmetric tridiagonal matrix (KD=1), lower band storage:

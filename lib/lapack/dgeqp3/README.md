@@ -150,8 +150,6 @@ The reference documents `INFO` as:
 
 ```js
 import discreteUniform from '@stdlib/random/array/discrete-uniform/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dgeqp3 from '@rreusser/blahpack/lapack/dgeqp3';
 
 /** @type {{ dtype: 'float64' }} */

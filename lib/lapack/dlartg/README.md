@@ -91,7 +91,6 @@ Generates a plane rotation with real cosine and real sine, using alternative ind
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlartg from '@rreusser/blahpack/lapack/dlartg';
 
 // Using the standard interface:

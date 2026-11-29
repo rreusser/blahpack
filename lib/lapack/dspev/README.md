@@ -156,7 +156,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dspev from '@rreusser/blahpack/lapack/dspev';
 
 // 3x3 symmetric matrix [[5,1,2],[1,4,1],[2,1,6]] in lower packed storage:

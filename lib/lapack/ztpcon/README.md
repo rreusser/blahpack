@@ -154,7 +154,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import ztpcon from '@rreusser/blahpack/lapack/ztpcon';
 
 // 3x3 upper triangular matrix in packed storage:

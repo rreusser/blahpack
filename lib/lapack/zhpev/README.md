@@ -164,7 +164,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zhpev from '@rreusser/blahpack/lapack/zhpev';
 
 // 3x3 Hermitian matrix [[5,1-i,2+i],[1+i,4,1],[2-i,1,6]] in lower packed storage:

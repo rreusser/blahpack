@@ -85,7 +85,7 @@ zlacgv.strided( N, x, strideX, offsetX ) → Complex128Array
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlacgv from '@rreusser/blahpack/lapack/zlacgv';
 
 const N = 3;

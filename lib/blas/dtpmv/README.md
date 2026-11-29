@@ -171,7 +171,6 @@ lower triangular matrix, supplied in packed form.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtpmv from './../lib/base.js';
 
 // Perform x = A*x for triangular packed A:

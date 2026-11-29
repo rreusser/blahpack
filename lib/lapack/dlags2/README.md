@@ -131,7 +131,6 @@ and
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlags2 from '@rreusser/blahpack/lapack/dlags2';
 
 // Upper triangular A = [ 4 1; 0 3 ] and B = [ 2 1; 0 1 ]:

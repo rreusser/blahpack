@@ -201,8 +201,7 @@ The reference documents `INFO` as:
 /* eslint-disable no-restricted-syntax, stdlib/first-unit-test */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlatps from '@rreusser/blahpack/lapack/zlatps';
 
 // Upper triangular 2x2 packed matrix:

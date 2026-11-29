@@ -124,7 +124,6 @@ Create a tree of subproblems for bidiagonal divide and conquer.
 ## Examples
 
 ```js
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlasdt from '@rreusser/blahpack/lapack/dlasdt';
 
 // Build the divide-and-conquer computation tree for a bidiagonal matrix of order 20 (leaf size <= 5):

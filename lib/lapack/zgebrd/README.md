@@ -197,9 +197,8 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zgebrd from '@rreusser/blahpack/lapack/zgebrd';
 
 // Reduce a 4x3 complex matrix (column-major) to upper bidiagonal form Q^H * A * P = B:

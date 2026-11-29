@@ -222,7 +222,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dtfsm from '@rreusser/blahpack/lapack/dtfsm';
 
 // 3x3 lower triangular matrix in RFP format (TRANSR='N', UPLO='L'):

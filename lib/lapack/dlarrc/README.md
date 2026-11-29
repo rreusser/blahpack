@@ -152,8 +152,6 @@ An `info` status code: `0` on success. A positive value reports a numerical cond
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlarrc from '@rreusser/blahpack/lapack/dlarrc';
 
 const eigcnt = new Int32Array( 1 );

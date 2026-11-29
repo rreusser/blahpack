@@ -181,7 +181,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dorbdb5 from '@rreusser/blahpack/lapack/dorbdb5';
 
 // Construct an orthonormal basis Q whose two columns span (e1; e1)/sqrt(2) and (e2; e2)/sqrt(2), stored as 4-by-2 column-major matrices split into top (Q1) and bottom (Q2) halves of two rows each.

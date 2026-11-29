@@ -207,7 +207,6 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zhegv from '@rreusser/blahpack/lapack/zhegv';
 
 // Solve the generalized Hermitian-definite eigenproblem A*x = lambda*B*x (3x3, column-major):

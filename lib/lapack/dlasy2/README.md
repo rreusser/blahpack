@@ -208,7 +208,6 @@ check the inputs for errors.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlasy2 from '@rreusser/blahpack/lapack/dlasy2';
 
 // Solve TL*X + X*TR = scale*B for 2-by-2 TL, TR and B (column-major):

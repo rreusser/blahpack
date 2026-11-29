@@ -190,7 +190,6 @@ The reference documents `INFO` as:
 ```js
 /* eslint-disable camelcase */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlatsqr from './../../dlatsqr/lib/strided.js';
 import dorgtsqr_row from './../lib/strided.js';
 

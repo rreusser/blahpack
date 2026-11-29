@@ -118,7 +118,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaed6 from '@rreusser/blahpack/lapack/dlaed6';
 
 const d = new Float64Array( [ 1.0, 3.0, 7.0 ] );

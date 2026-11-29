@@ -129,7 +129,6 @@ The reference documents `INFO` as:
 ```js
 /* eslint-disable camelcase */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlaorhr_col_getrfnp2 from '@rreusser/blahpack/lapack/dlaorhr_col_getrfnp2';
 
 const M = 3;

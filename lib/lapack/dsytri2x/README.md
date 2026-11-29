@@ -144,8 +144,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsytri2x from '@rreusser/blahpack/lapack/dsytri2x';
 
 // Trivial 1x1 example: the factored form of [[5]] is itself, and its inverse is [[0.2]].

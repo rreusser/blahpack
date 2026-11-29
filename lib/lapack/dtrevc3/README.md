@@ -227,9 +227,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Uint8Array from '@stdlib/array/uint8/lib/index.js';
 import dtrevc3 from '@rreusser/blahpack/lapack/dtrevc3';
 
 // Upper triangular matrix T in Schur canonical form (column-major):

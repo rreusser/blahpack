@@ -203,7 +203,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dorbdb2 from '@rreusser/blahpack/lapack/dorbdb2';
 
 // Build an M=8, P=2, Q=2 matrix [X11; X21] with orthonormal columns. Each column has only two non-zero entries, one in X11 and one in X21, so orthonormality is easy to arrange by hand.

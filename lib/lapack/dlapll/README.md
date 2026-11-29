@@ -110,7 +110,6 @@ On exit, X and Y are overwritten.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlapll from '@rreusser/blahpack/lapack/dlapll';
 
 // Parallel vectors (linearly dependent):

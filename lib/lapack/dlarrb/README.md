@@ -196,8 +196,6 @@ Error flag.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlarrb from '@rreusser/blahpack/lapack/dlarrb';
 
 // Diagonal 4x4 tridiagonal with known eigenvalues 1, 3, 5, 7:

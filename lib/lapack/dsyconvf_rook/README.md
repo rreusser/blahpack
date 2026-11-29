@@ -219,8 +219,6 @@ The reference documents `INFO` as:
 ```js
 /* eslint-disable camelcase */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsyconvf_rook from '@rreusser/blahpack/lapack/dsyconvf_rook';
 
 // 2x2 symmetric factor (column-major) with a 2x2 rook pivot:

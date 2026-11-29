@@ -153,7 +153,7 @@ are `N`-element complex vectors, and `alpha` and `beta` are complex scalars.
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhpmv from '@rreusser/blahpack/blas/zhpmv';
 
 // Perform y = alpha*A*x + beta*y for a 2x2 Hermitian matrix A in packed (upper) storage:

@@ -189,7 +189,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dggrqf from '@rreusser/blahpack/lapack/dggrqf';
 
 // Define a 3x3 matrix A in column-major order:

@@ -133,7 +133,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dpptrs from '@rreusser/blahpack/lapack/dpptrs';
 
 // Factored upper Cholesky of A = [4 2 1; 2 5 3; 1 3 9]:

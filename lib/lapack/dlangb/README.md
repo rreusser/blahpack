@@ -119,7 +119,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlangb from '@rreusser/blahpack/lapack/dlangb';
 
 // 3x3 diagonal matrix (KL=0, KU=0, LDAB=1):

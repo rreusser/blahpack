@@ -176,8 +176,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlasyfRook from '@rreusser/blahpack/lapack/dlasyf_rook';
 
 // 2x2 symmetric matrix [[4, 1], [1, 3]] in column-major order:

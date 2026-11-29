@@ -112,8 +112,7 @@ sines, and `c` receives the real cosines of the plane rotations.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlargv from '@rreusser/blahpack/lapack/zlargv';
 
 const x = new Complex128Array( [ 3.0, 1.0, 1.0, 2.0 ] );

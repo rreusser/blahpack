@@ -243,7 +243,6 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import zsytrfrk from '@rreusser/blahpack/lapack/zsytrf_rk';
 
 // Build a 4x4 complex symmetric matrix (lower triangle, column-major):

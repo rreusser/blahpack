@@ -134,8 +134,6 @@ An `info` status code: `0` on success. A positive value reports a numerical cond
 ## Examples
 
 ```js
-import Int32Array from '@stdlib/array/int32/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsaitr from '@rreusser/blahpack/arpack/dsaitr';
 
 // Build a 3-step Lanczos factorization of OP = A (a 5x5 symmetric matrix).

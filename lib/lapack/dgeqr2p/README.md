@@ -126,7 +126,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dgeqr2p from '@rreusser/blahpack/lapack/dgeqr2p';
 
 // Column-major 3-by-2 matrix A:

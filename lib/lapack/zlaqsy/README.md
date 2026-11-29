@@ -150,7 +150,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import zlaqsy from '@rreusser/blahpack/lapack/zlaqsy';
 
 // 2x2 complex symmetric matrix (column-major):

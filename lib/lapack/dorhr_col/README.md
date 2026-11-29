@@ -191,7 +191,6 @@ The reference documents `INFO` as:
 ```js
 /* eslint-disable camelcase */
 
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dorhr_col from '@rreusser/blahpack/lapack/dorhr_col';
 
 // Build a trivially orthonormal 4x2 matrix (two orthogonal columns of

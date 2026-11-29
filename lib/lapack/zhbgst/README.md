@@ -192,8 +192,7 @@ The reference documents `INFO` as:
 /* eslint-disable no-console, no-restricted-syntax, max-len */
 
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zhbgst from '@rreusser/blahpack/lapack/zhbgst';
 
 // Small example: N=3, KA=1, KB=0 (diagonal B)

@@ -140,7 +140,6 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlantb from '@rreusser/blahpack/lapack/dlantb';
 
 // Upper triangular 4x4 band matrix with K=1 (bandwidth 1):

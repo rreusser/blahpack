@@ -90,7 +90,7 @@ Computes x <- x / sa by iteratively multiplying by safe scale factors.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zdrscl from '@rreusser/blahpack/lapack/zdrscl';
 
 // Divide a complex vector by a real scalar (x := x / sa):

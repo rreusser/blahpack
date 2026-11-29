@@ -157,8 +157,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zgbsv from '@rreusser/blahpack/lapack/zgbsv';
 
 // 4x4 complex tridiagonal matrix (kl=ku=1) in column-major band storage with LDAB = 2*kl+ku+1 = 4:

@@ -184,7 +184,7 @@ If $\mathrm{INFO} > 0$ and `WANTZ` is .FALSE., then Z is not accessed.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zlaqr0 from '@rreusser/blahpack/lapack/zlaqr0';
 
 /**

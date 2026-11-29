@@ -134,7 +134,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dlarrk from '@rreusser/blahpack/lapack/dlarrk';
 
 // 3x3 symmetric tridiagonal matrix with D=[2,2,2], E=[1,1], E2=[1,1]

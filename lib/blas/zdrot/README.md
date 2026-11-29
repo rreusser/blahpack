@@ -102,7 +102,7 @@ Applies a plane rotation, using alternative indexing semantics.
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zdrot from '@rreusser/blahpack/blas/zdrot';
 
 // Apply a real Givens rotation to complex vectors:

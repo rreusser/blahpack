@@ -138,7 +138,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import discreteUniform from '@stdlib/random/array/discrete-uniform/lib/index.js';
 import ztpttf from '@rreusser/blahpack/lapack/ztpttf';
 

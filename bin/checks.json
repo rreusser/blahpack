@@ -81,6 +81,9 @@
 		"bin/codemod-builtin-math.mjs": {
 			"kind": "gate"
 		},
+		"bin/codemod-local-util.mjs": {
+			"kind": "gate"
+		},
 		"bin/codemod-workspace-helper.mjs": {
 			"kind": "gate"
 		},

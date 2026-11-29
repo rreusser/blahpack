@@ -92,7 +92,6 @@ dsgets.strided(
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dsgets from './../lib/base.js';
 
 // Current Ritz values and their error bounds:

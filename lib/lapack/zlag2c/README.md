@@ -130,8 +130,7 @@ The reference documents `INFO` as:
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex64Array from '@stdlib/array/complex64/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
-import reinterpret64 from '@stdlib/strided/base/reinterpret-complex64/lib/index.js';
+import { reinterpret, reinterpret64 } from '../../../util.js';
 import zlag2c from '@rreusser/blahpack/lapack/zlag2c';
 
 const M = 3;

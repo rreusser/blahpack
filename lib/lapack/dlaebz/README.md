@@ -279,8 +279,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dlaebz from '@rreusser/blahpack/lapack/dlaebz';
 
 // 3x3 symmetric tridiagonal matrix T with diagonal `d` and off-diagonal `e` (all eigenvalues lie in [-5, 5]):

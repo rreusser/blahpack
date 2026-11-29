@@ -123,7 +123,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import ddisna from '@rreusser/blahpack/lapack/ddisna';
 
 // Sorted (increasing) eigenvalues of a 4x4 symmetric matrix:

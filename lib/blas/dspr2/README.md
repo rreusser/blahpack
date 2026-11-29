@@ -146,7 +146,6 @@ Performs the symmetric rank-2 operation `A := alpha*x*y^T + alpha*y*x^T + A`.
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dspr2 from './../lib/base.js';
 
 // Perform A = alpha*x*y' + alpha*y*x' + A:

@@ -272,8 +272,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
 import dsyevx from '@rreusser/blahpack/lapack/dsyevx';
 
 // Symmetric 3x3 matrix (column-major; only the upper triangle is referenced):

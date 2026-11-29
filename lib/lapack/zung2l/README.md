@@ -149,7 +149,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import zgeqlf from './../../zgeqlf/lib/index.js';
 import zung2l from '@rreusser/blahpack/lapack/zung2l';
 

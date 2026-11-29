@@ -127,7 +127,6 @@ The reference documents `INFO` as:
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dpftrf from '@rreusser/blahpack/lapack/dpftrf';
 
 // 3x3 SPD matrix in RFP format (TRANSR='N', UPLO='L'):

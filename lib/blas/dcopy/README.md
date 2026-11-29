@@ -87,7 +87,6 @@ dcopy.strided( N, x, strideX, offsetX, y, strideY, offsetY ) → Float64Array
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dcopy from './../lib/base.js';
 
 // Copy x into y:

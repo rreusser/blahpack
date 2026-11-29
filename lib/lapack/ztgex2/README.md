@@ -145,7 +145,7 @@ The reference documents `INFO` as:
 
 ```js
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
+import { reinterpret } from '../../../util.js';
 import ztgex2 from '@rreusser/blahpack/lapack/ztgex2';
 
 // 2x2 upper triangular pair (A,B) in column-major order:

@@ -82,7 +82,6 @@ dnrm2.strided( N, x, strideX, offsetX ) → number
 ## Examples
 
 ```js
-import Float64Array from '@stdlib/array/float64/lib/index.js';
 import dnrm2 from './../lib/base.js';
 
 // Compute the Euclidean norm of a vector:

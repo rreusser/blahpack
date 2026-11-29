@@ -7,8 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
-import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
-import Int32Array from '@stdlib/array/int32/lib/index.js';
+import { reinterpret } from '../../../../../lib/util.js';
 import zhetrf from '../../../../../lib/lapack/zhetrf/lib/strided.js';
 
 // FIXTURES //

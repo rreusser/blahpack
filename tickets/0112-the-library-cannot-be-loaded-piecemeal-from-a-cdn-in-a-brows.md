@@ -40,6 +40,16 @@ What is left:
    npm download) or moves to a separate one: `docs/ndarray-layer.md`, open
    question 5.
 
+Progress (2026-11-30): the package publishes `dist/esm/` (bin/build-esm.mjs,
+run by `prepack`), one minified, code-split bundle of every public entry
+point with source maps that embed the sources, in place of `lib/`; each
+export's `default` names it, and `dependencies` is only `@stdlib/types`
+(the declarations'). An install of the packed package brings no other
+stdlib package (`npm run check:types` asserts it): 13.2 MB packed, 62 MB
+unpacked, where the umbrella stdlib dependencies came to 388 MB. What is left
+here is unchanged: the first publish, and loading it from the CDNs and
+Observable.
+
 ## Evidence
 
 - `npm view @rreusser/blahpack` returns 404 from the registry (2026-11-27).

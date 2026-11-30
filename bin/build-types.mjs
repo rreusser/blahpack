@@ -19,6 +19,10 @@
 *     (`@stdlib/array/float64`), whose own `package.json` names its
 *     declarations.
 *
+* Only the declarations the entry points reach are kept, and the build fails
+* if one of them imports a package other than @stdlib/types (dist/esm/ bundles
+* stdlib, so an install has no other).
+*
 * bin/check-types.mjs type-checks a strict TypeScript consumer of the packed
 * package against the result.
 *
@@ -95,4 +99,57 @@ for ( const rel of fs.readdirSync( OUT, { recursive: true } ) ) {
 	fs.writeFileSync( file, src );
 	files += 1;
 }
+// 4. Publish only what the entry points reach (the exports' `types`, and
+// what they import), and check that it needs no package but @stdlib/types:
+// dist/esm/ bundles stdlib, so an install has no other stdlib package. A
+// stdlib class used only as a type becomes its @stdlib/types interface.
+const AS_TYPE = {
+	'@stdlib/complex/float64/ctor': [ '@stdlib/types/complex', 'Complex128' ],
+	'@stdlib/complex/float32/ctor': [ '@stdlib/types/complex', 'Complex64' ],
+	'@stdlib/array/complex128': [ '@stdlib/types/array', 'Complex128Array' ],
+	'@stdlib/array/complex64': [ '@stdlib/types/array', 'Complex64Array' ]
+};
+const pkg = JSON.parse( fs.readFileSync( path.join( ROOT, 'package.json' ), 'utf8' ) );
+const reached = new Set();
+const queue = Object.values( pkg.exports ).filter( ( v ) => v && v.types ).map( ( v ) => path.join( ROOT, v.types ) );
+const external = [];
+while ( queue.length ) {
+	const f = queue.pop();
+	if ( reached.has( f ) ) {
+		continue;
+	}
+	if ( !fs.existsSync( f ) ) {
+		external.push( `${path.relative( ROOT, f )}: missing (named by package.json or imported)` );
+		continue;
+	}
+	reached.add( f );
+	let src = fs.readFileSync( f, 'utf8' );
+	src = src.replace( /^import ([\w$]+) from '(@stdlib\/[^']+)';$/gm, ( line, local, spec ) => {
+		const t = AS_TYPE[ spec ];
+		return t ? `import type { ${t[ 1 ]}${local === t[ 1 ] ? '' : ' as ' + local} } from '${t[ 0 ]}';` : line;
+	} );
+	fs.writeFileSync( f, src );
+	const code = src.replace( /\/\*[\s\S]*?\*\//g, '' ).replace( /\/\/.*$/gm, '' );
+	for ( const m of code.matchAll( /(?:\bfrom|\bimport\()\s*['"]([^'"]+)['"]/g ) ) {
+		if ( m[ 1 ].startsWith( '.' ) ) {
+			queue.push( path.resolve( path.dirname( f ), m[ 1 ] ).replace( /\.js$/, '.d.ts' ) );
+		} else if ( !/^@stdlib\/types(\/|$)/.test( m[ 1 ] ) ) {
+			external.push( `${path.relative( ROOT, f )}: imports ${m[ 1 ]}` );
+		}
+	}
+}
+let pruned = 0;
+for ( const rel of fs.readdirSync( OUT, { recursive: true } ) ) {
+	const file = path.join( OUT, rel );
+	if ( rel.endsWith( '.d.ts' ) && !reached.has( file ) ) {
+		fs.rmSync( file );
+		pruned += 1;
+	}
+}
+if ( external.length ) {
+	console.error( `build-types: a published declaration needs something an install does not have:\n  ${external.slice( 0, 20 ).join( '\n  ' )}` );
+	process.exit( 1 );
+}
+files = reached.size;
+console.log( `build-types: ${pruned} unreachable declarations dropped` );
 console.log( `build-types: ${files} declaration files → ${path.relative( ROOT, OUT )}/ (${names.length} aliases in aliases.d.ts)` );

@@ -93,6 +93,8 @@ node bin/docs/readme.js --all                 # Regenerate every module README.m
                                               #   never edit a README by hand: edit the JSDoc/spec; CI: npm run readme:check)
 npm run build:dist                    # Browser/CDN build: dist/_stdlib.js + one ES module per routine
 npm run check:dist                    # dist/ is self-contained, loads in Chromium, matches Node, fits its budget
+npm run build:esm                     # The published code: dist/esm/, one minified, code-split bundle with source maps (stdlib inlined)
+npm run check:esm                     # dist/esm/ imports nothing outside itself, loads in Node, matches lib/ bit for bit
 npm run build:types                   # Published declarations: dist/types/ from the JSDoc (run by prepack after build:dist)
 npm run check:types                   # A strict TypeScript consumer of the packed package type-checks (and wrong calls fail)
 ```

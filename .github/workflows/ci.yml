@@ -315,6 +315,10 @@ jobs:
         run: npm run check:dist
       - name: "The published TypeScript declarations build (ticket 0134)"
         run: npm run build:types
+      - name: "The npm build bundles every entry point, loads in Node and matches lib/ (ticket 0112)"
+        run: |
+          npm run build:esm
+          npm run check:esm
 
   # Generated files are in sync + the published package imports and runs.
   package:

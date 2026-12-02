@@ -2,7 +2,8 @@
 
 /**
 * Checks the published TypeScript declarations as a consumer sees them
-* (ticket 0134): installs the packed package into an empty project and
+* (ticket 0134): installs the packed package into an empty project (and
+* checks that it brings no stdlib package but @stdlib/types), then
 * type-checks CONSUMER below under `strict`, with `skipLibCheck` off (so every
 * declaration the imports reach is checked too), once with
 * `moduleResolution: nodenext` and once with `bundler`.
@@ -29,8 +30,8 @@ const PKG = JSON.parse( fs.readFileSync( path.join( ROOT, 'package.json' ), 'utf
 const TSC = path.join( ROOT, 'node_modules', 'typescript', 'bin', 'tsc' );
 
 const CONSUMER = `
-import Complex128Array from '@stdlib/array/complex128';
-import zeros from '@stdlib/ndarray/zeros';
+import Complex128Array from '@stdlib/array-complex128';
+import zeros from '@stdlib/ndarray-zeros';
 import zggev from '${PKG}/lapack/zggev';
 import zggevNd from '${PKG}/lapack/zggev/ndarray';
 import dgesvNd from '${PKG}/lapack/dgesv/ndarray';
@@ -99,6 +100,16 @@ try {
 	fs.mkdirSync( proj );
 	fs.writeFileSync( path.join( proj, 'package.json' ), JSON.stringify( { 'name': 'consumer', 'private': true, 'type': 'module' } ) );
 	run( 'npm', [ 'install', '--silent', '--no-audit', '--no-fund', tarball ], proj );
+	// The package bundles stdlib (dist/esm/): an install brings no stdlib
+	// package but @stdlib/types, which its declarations use (ticket 0112).
+	const scoped = fs.readdirSync( path.join( proj, 'node_modules', '@stdlib' ) ).sort();
+	if ( scoped.join( ',' ) !== 'types' ) {
+		console.error( `types: installing the package brought @stdlib/${scoped.join( ', @stdlib/' )}; only @stdlib/types is expected` );
+		process.exit( 1 );
+	}
+	console.log( 'install: the package brings @stdlib/types and no other stdlib package' );
+	// The consumer's own stdlib packages, as a user would install them.
+	run( 'npm', [ 'install', '--silent', '--no-audit', '--no-fund', '@stdlib/array-complex128@0.3.2', '@stdlib/ndarray-zeros@0.3.1' ], proj );
 	fs.writeFileSync( path.join( proj, 'consumer.ts' ), CONSUMER );
 	const failed = [];
 	for ( const resolution of [ 'nodenext', 'bundler' ] ) {
@@ -116,11 +127,20 @@ try {
 		};
 		fs.writeFileSync( path.join( proj, 'tsconfig.json' ), JSON.stringify( config, null, 1 ) );
 		const r = spawnSync( process.execPath, [ TSC, '-p', proj ], { cwd: proj, encoding: 'utf8' } );
-		if ( r.status === 0 ) {
-			console.log( `types (${resolution}): consumer type-checks` );
-		} else {
+		// Errors in stdlib's own declarations are stdlib's: @stdlib/types
+		// 0.5.1 names Float16Array (not in the es2022 lib) and an undeclared
+		// Complex32Array, so any strict consumer of it sees them. Every
+		// other error (in this package's declarations or in CONSUMER) fails.
+		const errs = ( r.stdout || '' ).split( '\n' ).filter( ( l ) => /error TS\d+/.test( l ) );
+		const ours = errs.filter( ( l ) => !l.startsWith( 'node_modules/@stdlib/' ) );
+		if ( r.status !== 0 && !errs.length ) {
 			failed.push( resolution );
-			console.error( `types (${resolution}): FAIL\n` + ( r.stdout || '' ).split( '\n' ).slice( 0, 30 ).join( '\n' ) );
+			console.error( `types (${resolution}): FAIL (tsc exit ${r.status})\n${r.stdout}${r.stderr}` );
+		} else if ( ours.length ) {
+			failed.push( resolution );
+			console.error( `types (${resolution}): FAIL\n` + ours.slice( 0, 30 ).join( '\n' ) );
+		} else {
+			console.log( `types (${resolution}): consumer type-checks${errs.length ? ` (${errs.length} error(s) inside stdlib's own declarations, not counted)` : ''}` );
 		}
 		// Each wrong call alone: it must fail, with its code, in that file.
 		// (The declarations were checked above; skipLibCheck keeps this fast.)

@@ -20,6 +20,9 @@
 		"bin/build-dist.mjs": {
 			"kind": "gate"
 		},
+		"bin/build-esm.mjs": {
+			"kind": "gate"
+		},
 		"bin/build-types.mjs": {
 			"kind": "gate"
 		},
@@ -28,6 +31,9 @@
 			"of": "bin/bench-smoke.sh"
 		},
 		"bin/check-dist.mjs": {
+			"kind": "gate"
+		},
+		"bin/check-esm.mjs": {
 			"kind": "gate"
 		},
 		"bin/check-types.mjs": {
@@ -324,6 +330,9 @@
 		"npm:build:dist": {
 			"kind": "gate"
 		},
+		"npm:build:esm": {
+			"kind": "gate"
+		},
 		"npm:build:types": {
 			"kind": "gate"
 		},
@@ -337,6 +346,9 @@
 			"kind": "gate"
 		},
 		"npm:check:dist": {
+			"kind": "gate"
+		},
+		"npm:check:esm": {
 			"kind": "gate"
 		},
 		"npm:check:types": {
@@ -457,6 +469,7 @@
 			"kind": "alias",
 			"of": [
 				"npm:build:dist",
+				"npm:build:esm",
 				"npm:build:types"
 			]
 		},

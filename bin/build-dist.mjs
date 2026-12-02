@@ -37,10 +37,12 @@ const BANNER = `/*! ${pkg.name} ${pkg.version} | ${pkg.license} | ${pkg.homepage
 // Entries: every routine the package exports, so the browser build and the
 // exports map can never disagree.
 const entries = {};
-for ( const [ sub, file ] of Object.entries( pkg.exports ) ) {
+for ( const sub of Object.keys( pkg.exports ) ) {
 	const m = /^\.\/(\w+\/\w+(?:\/ndarray)?)$/.exec( sub );
 	if ( m ) {
-		entries[ m[ 1 ] ] = path.join( ROOT, ( typeof file === 'string' ) ? file : file.default );
+		// The source of the subpath (the export's default is the npm build, dist/esm/).
+		const [ pk, r, nd ] = m[ 1 ].split( '/' );
+		entries[ m[ 1 ] ] = path.join( ROOT, 'lib', pk, r, 'lib', nd ? 'ndarray.js' : 'index.js' );
 	}
 }
 if ( Object.keys( entries ).length === 0 ) {
@@ -60,10 +62,11 @@ for ( const o of Object.values( scan.metafile.outputs ) ) {
 }
 const ids = new Map( [ ...specs ].sort().map( ( s, i ) => [ s, `s${i}` ] ) );
 
-// Everything but dist/types/, which bin/build-types.mjs owns (ticket 0134).
+// Everything but dist/types/ and dist/esm/, which bin/build-types.mjs and
+// bin/build-esm.mjs own (tickets 0134, 0112).
 fs.mkdirSync( OUT, { recursive: true } );
 for ( const e of fs.readdirSync( OUT ) ) {
-	if ( e !== 'types' ) {
+	if ( e !== 'types' && e !== 'esm' ) {
 		fs.rmSync( path.join( OUT, e ), { recursive: true, force: true } );
 	}
 }

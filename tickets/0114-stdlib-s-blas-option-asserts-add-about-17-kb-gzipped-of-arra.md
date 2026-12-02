@@ -1,9 +1,10 @@
 ---
 id: 0114
 title: stdlib's BLAS option asserts add about 17 KB gzipped of array constructors to every routine's browser bundle
-status: open
+status: resolved
 area: distribution
 opened: 2026-11-27
+resolved: 2026-11-30
 ---
 
 ## Problem
@@ -39,3 +40,7 @@ CDN distribution in ticket 0112 and for anyone bundling one or two routines.
 ```bash
 for x in '' '--external:@stdlib/blas/base/assert/*'; do npx -y esbuild@0.24.0 lib/lapack/base/zggbal/lib/index.js --bundle --minify --format=esm --log-level=error $x | gzip -c | wc -c; done
 ```
+
+## Resolution
+
+The option asserts and every other small stdlib module are now lib/util.js helpers with no imports (PR rreusser/blahpack#79 and the dist/esm build PR): ddot bundles to 0.9 KB gzipped (was 4), zggbal 3.6 (25), dgesv 5.1 (27), dgesvd 23.4 (45). lib/util.js imports nothing, so isComplex128Array reads the constructor name on the prototype chain instead of importing Complex128Array.

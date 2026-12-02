@@ -84,13 +84,20 @@ const barrelSrc = barrelLines.join( '\n' );
 // Each entry names its TypeScript declarations (ticket 0134): built into
 // dist/types/ by bin/build-types.mjs (run by `prepack`), at the JS file's
 // path. `types` comes first, as TypeScript requires.
-const entry = ( js ) => ( { 'types': './dist/types/' + js.replace( /^\.\//, '' ).replace( /\.js$/, '.d.ts' ), 'default': js } );
-const exportsMap = { '.': entry( './index.js' ) };
+// The published code is the bundle bin/build-esm.mjs writes into dist/esm/
+// (ticket 0112), and its TypeScript declarations are in dist/types/ (ticket
+// 0134), both built by `prepack`: an install gets no stdlib package but
+// @stdlib/types. `types` comes first, as TypeScript requires.
+const entry = ( sub, js ) => ( {
+	'types': './dist/types/' + js.replace( /^\.\//, '' ).replace( /\.js$/, '.d.ts' ),
+	'default': './dist/esm/' + ( ( sub === '.' ) ? 'index' : sub.slice( 2 ) ) + '.js'
+} );
+const exportsMap = { '.': entry( '.', './index.js' ) };
 for ( const m of modules ) {
-	exportsMap[ m.subpath ] = entry( m.relIndex );
+	exportsMap[ m.subpath ] = entry( m.subpath, m.relIndex );
 	// The opt-in ndarray-object form (bin/gen-ndarray.mjs; ticket 0111).
 	if ( existsSync( join( ROOT, m.relIndex.replace( /index\.js$/, 'ndarray.js' ) ) ) ) {
-		exportsMap[ m.subpath + '/ndarray' ] = entry( m.relIndex.replace( /index\.js$/, 'ndarray.js' ) );
+		exportsMap[ m.subpath + '/ndarray' ] = entry( m.subpath + '/ndarray', m.relIndex.replace( /index\.js$/, 'ndarray.js' ) );
 	}
 }
 
@@ -134,7 +141,7 @@ pkg.keywords = [
 	'lu',
 	'qr'
 ];
-pkg.main = './index.js';
+pkg.main = './dist/esm/index.js';
 pkg.types = './dist/types/index.d.ts';
 pkg.exports = exportsMap;
 
@@ -144,19 +151,10 @@ pkg.exports = exportsMap;
 // source, types, READMEs and dist/. This list is the only packing rule:
 // there is no .npmignore (it could not exclude files listed here anyway).
 pkg.files = [
-	'index.js',
-	'dist/',
-	'lib/',
-	'!lib/**/test/',
-	'!lib/**/benchmark/',
-	'!lib/**/examples/',
-	'!lib/**/docs/repl.txt',
-	'!lib/**/docs/types/test.ts',
-	'!lib/**/LEARNINGS.md',
-	'!lib/**/LEARNINGS.integrated.md',
-	'!lib/**/DIFFERENCES.md',
-	'!lib/**/*.test.js',
-	'!lib/**/.eslintrc.cjs'
+	// dist/esm/ (the npm build), dist/types/ (declarations), and the
+	// per-routine browser files dist/<pkg>/<routine>.js with dist/_stdlib.js.
+	// lib/ is not published: its code is in dist/esm/.
+	'dist/'
 ];
 
 // Swap @stdlib/stdlib mega-dep for the actually-used scoped packages.
@@ -164,19 +162,17 @@ pkg.files = [
 // (every docs/types/index.d.ts references it).
 const STDLIB_VERSION = '^0.3.3';
 const STDLIB_TYPES_VERSION = '^0.5.1';
+// The source's stdlib packages are needed to build and test, not to use:
+// dist/esm/ bundles what it uses. @stdlib/types backs the declarations.
+const STDLIB_DEV = [ 'array', 'assert', 'blas', 'complex', 'constants', 'math', 'ndarray', 'strided', 'string', 'utils' ];
 pkg.dependencies = {
-	'@stdlib/array': STDLIB_VERSION,
-	'@stdlib/assert': STDLIB_VERSION,
-	'@stdlib/blas': STDLIB_VERSION,
-	'@stdlib/complex': STDLIB_VERSION,
-	'@stdlib/constants': STDLIB_VERSION,
-	'@stdlib/math': STDLIB_VERSION,
-	'@stdlib/ndarray': STDLIB_VERSION,
-	'@stdlib/strided': STDLIB_VERSION,
-	'@stdlib/string': STDLIB_VERSION,
-	'@stdlib/types': STDLIB_TYPES_VERSION,
-	'@stdlib/utils': STDLIB_VERSION
+	'@stdlib/types': STDLIB_TYPES_VERSION
 };
+pkg.devDependencies = pkg.devDependencies || {};
+for ( const n of STDLIB_DEV ) {
+	pkg.devDependencies[ '@stdlib/' + n ] = STDLIB_VERSION;
+}
+pkg.devDependencies = Object.fromEntries( Object.entries( pkg.devDependencies ).sort( ( a, b ) => a[ 0 ].localeCompare( b[ 0 ] ) ) );
 
 // Ensure gen-exports is runnable from npm scripts.
 if ( pkg.scripts ) pkg.scripts[ 'gen-exports' ] = 'node bin/gen-exports.js';

@@ -25,6 +25,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { CASES } from './lib/dist-cases.mjs';
 
 const ROOT = path.resolve( import.meta.dirname, '..' );
 const args = process.argv.slice( 2 );
@@ -43,50 +44,7 @@ const BUDGET = {
 	total: 9.5 * 1024 * 1024
 };
 
-// Each case runs as `( ...defaultExports ) => result` against the routines it
-// names, once in Node from lib/ and once in Chromium from dist/.
-const CASES = [
-	{
-		routines: [ 'blas/ddot' ],
-		body: `( ddot ) => {
-			const x = new Float64Array( [ 1, 2, 3, 4 ] );
-			return [ ddot( 4, x, 1, x, 1 ), ddot.strided( 2, x, 2, 1, x, 2, 1 ) ];
-		}`
-	},
-	{
-		routines: [ 'lapack/dgesv' ],
-		body: `( dgesv ) => {
-			const A = new Float64Array( [ 4, 1, 2, 3, 5, 1, 1, 2, 6 ] );
-			const B = new Float64Array( [ 1, 2, 3, 4, 5, 6 ] );
-			const IPIV = new Int32Array( 3 );
-			const info = dgesv( 'column-major', 3, 2, A, 3, IPIV, 1, B, 3 );
-			return { info, A: Array.from( A ), B: Array.from( B ), IPIV: Array.from( IPIV ) };
-		}`
-	},
-	{
-		routines: [ 'lapack/dsyev', 'lapack/dgesvd' ],
-		body: `( dsyev, dgesvd ) => {
-			const N = 5;
-			const S = new Float64Array( N * N );
-			for ( let j = 0; j < N; j++ ) for ( let i = 0; i < N; i++ ) S[ i + j*N ] = 1 / ( i + j + 1 );
-			const A = S.slice(), w = new Float64Array( N );
-			const info1 = dsyev( 'column-major', 'compute-vectors', 'upper', N, A, N, w, 1, null );
-			const G = S.slice(), s = new Float64Array( N ), U = new Float64Array( N*N ), VT = new Float64Array( N*N );
-			const info2 = dgesvd( 'column-major', 'all-columns', 'all-rows', N, N, G, N, s, 1, U, N, VT, N, null );
-			return { info1, w: Array.from( w ), A: Array.from( A ), info2, s: Array.from( s ), U: Array.from( U ), VT: Array.from( VT ) };
-		}`
-	},
-	{
-		// The ndarray-object form, on a row-major ndarray-like view.
-		routines: [ 'lapack/dgesv/ndarray' ],
-		body: `( dgesv ) => {
-			const A = { dtype: 'float64', data: new Float64Array( [ 0, 4, 3, 1, 1, 5, 2, 2, 1, 6, 3 ] ), shape: [ 3, 3 ], strides: [ 3, 1 ], offset: 1, order: 'row-major' };
-			const B = { dtype: 'float64', data: new Float64Array( [ 1, 2, 3 ] ), shape: [ 3, 1 ], strides: [ 1, 3 ], offset: 0, order: 'column-major' };
-			const r = dgesv( A, B );
-			return { info: r.info, A: Array.from( A.data ), B: Array.from( B.data ), IPIV: Array.from( r.IPIV.data ) };
-		}`
-	}
-];
+// CASES (bin/lib/dist-cases.mjs) are shared with bin/check-esm.mjs.
 
 const errors = [];
 const fail = ( msg ) => errors.push( msg );
@@ -102,7 +60,8 @@ if ( !fs.existsSync( DIR ) ) {
 	console.error( `${path.relative( ROOT, DIR )}/ does not exist: run npm run build:dist first` );
 	process.exit( 1 );
 }
-const found = fs.readdirSync( DIR, { recursive: true } ).filter( ( f ) => f.endsWith( '.js' ) ).map( ( f ) => f.split( path.sep ).join( '/' ) );
+// dist/esm/ and dist/types/ are the npm build and the declarations (bin/check-esm.mjs, bin/check-types.mjs).
+const found = fs.readdirSync( DIR, { recursive: true } ).map( ( f ) => f.split( path.sep ).join( '/' ) ).filter( ( f ) => f.endsWith( '.js' ) && !/^(esm|types)\//.test( f ) );
 const want = new Set( [ RUNTIME, ...routines.map( ( r ) => `${r}.js` ), ...forms.map( ( r ) => `${r}.js` ) ] );
 for ( const f of want ) {
 	if ( !found.includes( f ) ) fail( `missing: ${f}` );

@@ -6,6 +6,91 @@
 
 Idiomatic JavaScript implementations of BLAS and LAPACK routines (hence the portmanteau "BLA"), translated from the Fortran reference implementations via an LLM (hence the resulting "BLAH").
 
+## Install
+
+```bash
+npm install @rreusser/blahpack
+```
+
+The package is ES modules only and ships TypeScript declarations. The code it needs from [stdlib](https://github.com/stdlib-js/stdlib) is bundled in, so its only dependency is `@stdlib/types`, which holds nothing but those declarations' types. Import each routine from its own subpath, `@rreusser/blahpack/<blas|lapack|arpack>/<routine>`, so you load only that routine and what it calls. Every routine is also a named export of the package root (`import { dgesv } from '@rreusser/blahpack'`).
+
+## Usage
+
+Each routine has the reference routine's arguments and comes in up to three forms.
+
+**The layout form** (the default export) takes a storage order and leading dimensions, as LAPACKE does. Arrays are typed arrays: `Float64Array` for real data and stdlib's [`Complex128Array`](https://github.com/stdlib-js/array-complex128) for complex data.
+
+```js
+import dgesv from '@rreusser/blahpack/lapack/dgesv';
+
+// Solve A X = B, with A 3×3 (stored column-major) and one right-hand side.
+const A = new Float64Array( [ 4, 1, 2, 1, 3, 0, 2, 0, 5 ] );
+const B = new Float64Array( [ 1, 2, 3 ] );
+const IPIV = new Int32Array( 3 );
+
+const info = dgesv( 'column-major', 3, 1, A, 3, IPIV, 1, B, 3 );
+// info: 0
+// B:    [ ~-0.3023, ~0.7674, ~0.7209 ]  (the solution X)
+// A:    its LU factors; IPIV: the pivot indices, 0-based
+```
+
+**The strided form**, `.strided`, takes each array's strides and offset instead: views into a larger buffer, row-major data, or any other layout, with no copying.
+
+```js
+// The same system, stored row-major from index 1 of a larger buffer.
+const A2 = new Float64Array( [ 0, 4, 1, 2, 1, 3, 0, 2, 0, 5 ] );
+const B2 = new Float64Array( [ 1, 2, 3 ] );
+
+dgesv.strided( 3, 1, A2, 3, 1, 1, new Int32Array( 3 ), 1, 0, B2, 1, 1, 0 );
+// B2: [ ~-0.3023, ~0.7674, ~0.7209 ]
+```
+
+**The ndarray form**, at `<routine>/ndarray`, takes [stdlib ndarrays](https://github.com/stdlib-js/ndarray), or any object with `dtype`, `data`, `shape`, `strides` and `offset`. Dimensions come from the shapes, outputs are allocated (or passed in a final `out` object), and the result is returned as an object. Most routines whose arrays are full matrices and vectors have one (562 of them); banded, packed and RFP routines have only the first two forms.
+
+```js
+import array from '@stdlib/ndarray-array';
+import dgesv from '@rreusser/blahpack/lapack/dgesv/ndarray';
+
+const A = array( [ [ 4, 1, 2 ], [ 1, 3, 0 ], [ 2, 0, 5 ] ] );
+const B = array( [ [ 1 ], [ 2 ], [ 3 ] ] );
+
+const { info, IPIV } = dgesv( A, B );
+// info: 0; B now holds X; IPIV is a new int32 ndarray
+```
+
+A few conventions hold across all of them:
+
+- Option arguments are strings: `'column-major'`, `'no-transpose'`, `'upper'`, `'compute-vectors'`, and so on. Each routine's page lists the ones it takes.
+- Index arrays (pivots, permutations) are 0-based.
+- A routine that returns LAPACK's `INFO` returns it: 0 on success, or a positive status such as the index of a zero pivot. Invalid arguments throw a `TypeError` or `RangeError` instead.
+- Workspace arguments (`WORK`, `IWORK`, …) can be `null` in the layout form, which then allocates them. The ndarray form always allocates its own.
+- Complex strides and offsets count complex elements, not real numbers.
+
+```js
+import dsyev from '@rreusser/blahpack/lapack/dsyev';
+
+const S = new Float64Array( [ 2, 1, 0, 1, 2, 1, 0, 1, 2 ] );
+const w = new Float64Array( 3 );
+dsyev( 'column-major', 'compute-vectors', 'upper', 3, S, 3, w, 1, null );
+// w: [ ~0.5858, 2, ~3.4142 ]; S: the eigenvectors
+```
+
+### In the browser
+
+Each routine is also built as a standalone ES module, so a page can load one routine straight from a CDN with no build step:
+
+```html
+<script type="module">
+import dgesv from 'https://cdn.jsdelivr.net/npm/@rreusser/blahpack@0.1.0/dist/lapack/dgesv.js';
+</script>
+```
+
+In an [Observable](https://observablehq.com) notebook, import it as an npm module:
+
+```js
+import dgesv from "npm:@rreusser/blahpack/lapack/dgesv";
+```
+
 ## What's included
 
 ### Linear systems

@@ -48,7 +48,10 @@ export's `default` names it, and `dependencies` is only `@stdlib/types`
 stdlib package (`npm run check:types` asserts it): 13.2 MB packed, 62 MB
 unpacked, where the umbrella stdlib dependencies came to 388 MB. What is left
 here is unchanged: the first publish, and loading it from the CDNs and
-Observable.
+Observable. The root README now documents installing the package (version
+0.1.0), the three forms, the conventions, and the CDN and Observable imports
+(2026-12-03); its CDN and Observable lines are what this ticket still has to
+confirm against the published package.
 
 ## Evidence
 

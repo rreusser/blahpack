@@ -215,4 +215,34 @@ program test_dorbdb6
   call print_array('X2', X2, m2)
   call end_test()
 
+  ! ---------------------------------------------------------------------
+  ! Test 9: NORM_NEW exactly equal to N*EPS*NORM (ticket 0136). N = 2,
+  ! EPS = 2^-52, Q has columns e_1, e_2 in X1, X1 = [2^60, 0, 2^9].
+  ! NORM = 2^60 (2^120 + 2^18 rounds to 2^120), the first projection is
+  ! exact and leaves [0, 0, 2^9], so NORM_NEW = 2^9 = N*EPS*NORM. The
+  ! .LE. test holds and X is truncated to zero; with .LT. the second
+  ! projection would keep [0, 0, 2^9].
+  ! ---------------------------------------------------------------------
+  m1 = 3
+  m2 = 1
+  n  = 2
+  do j = 1, NMAX
+     do i = 1, NMAX
+        Q1(i,j) = 0.0d0
+        Q2(i,j) = 0.0d0
+     end do
+  end do
+  X1 = 0.0d0
+  X2 = 0.0d0
+  Q1(1,1) = 1.0d0
+  Q1(2,2) = 1.0d0
+  X1(1) = 2.0d0**60
+  X1(3) = 2.0d0**9
+  call DORBDB6(m1, m2, n, X1, 1, X2, 1, Q1, NMAX, Q2, NMAX, WORK, NMAX, info)
+  call begin_test('norm_new_equals_n_eps_norm')
+  call print_int('info', info)
+  call print_array('X1', X1, m1)
+  call print_array('X2', X2, m2)
+  call end_test()
+
 end program

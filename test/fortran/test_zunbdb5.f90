@@ -295,4 +295,34 @@ program test_zunbdb5
   call print_array('X2', X2_r, 2*m2)
   call end_test()
 
+  ! ---------------------------------------------------------------------
+  ! NORM exactly equal to N*EPS (ticket 0136). EPS = 2^-52, N = 2,
+  ! X1 = [(0, 2^-51), 0, 0] has NORM = 2^-51 = N*EPS exactly. NORM .GT.
+  ! N*EPS is false, so the basis search returns e_1 = [(1,0), 0, 0]; the
+  ! scaled branch would return [(0,1), 0, 0]. Q has columns e_2 and
+  ! i*e_3 in X1.
+  ! ---------------------------------------------------------------------
+  m1 = 3
+  m2 = 1
+  n  = 2
+  do j = 1, NMAX
+     do i = 1, NMAX
+        Q1(i,j) = ZERO
+        Q2(i,j) = ZERO
+     end do
+  end do
+  do i = 1, NMAX
+     X1(i) = ZERO
+     X2(i) = ZERO
+  end do
+  Q1(2,1) = (1.0d0, 0.0d0)
+  Q1(3,2) = (0.0d0, 1.0d0)
+  X1(1) = dcmplx(0.0d0, 2.0d0**(-51))
+  call ZUNBDB5(m1, m2, n, X1, 1, X2, 1, Q1, NMAX, Q2, NMAX, WORK, NMAX, info)
+  call begin_test('norm_equals_n_eps')
+  call print_int('info', info)
+  call print_array('X1', X1_r, 2*m1)
+  call print_array('X2', X2_r, 2*m2)
+  call end_test()
+
 end program

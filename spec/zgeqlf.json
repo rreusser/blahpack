@@ -84,9 +84,9 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "MAX(1,N)",
-				"js": "max( 1, N )",
-				"source": "check"
+				"fortran": "1",
+				"js": "1",
+				"source": "doc"
 			},
 			"adaptive": true,
 			"reference": "On exit, if `INFO = 0`, `WORK(1)` returns the optimal `LWORK`."
@@ -99,7 +99,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge \\max (1,N)$. For optimum performance $\\mathrm{LWORK} \\ge N \\, \\mathrm{NB}$, where NB is the optimal blocksize.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge 1$, if $\\min (M,N) = 0$, and $\\mathrm{LWORK} \\ge N$, otherwise. For optimum performance $\\mathrm{LWORK} \\ge N \\, \\mathrm{NB}$, where NB is the optimal blocksize.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",
@@ -165,5 +165,8 @@
 			"name": "ZGEQLF",
 			"into": "NBMIN"
 		}
+	],
+	"notes": [
+		"workspace check for LWORK not reducible to a minimum: LWORK.LE.0 .OR. ( M.GT.0 .AND. LWORK.LT.MAX( 1, N ) )"
 	]
 }

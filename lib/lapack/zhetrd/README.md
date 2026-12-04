@@ -148,7 +148,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhetrd()` corresponds to the reference LAPACK routine [`ZHETRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhetrd.f).
+-   `zhetrd()` corresponds to the reference LAPACK routine [`ZHETRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetrd.f).
 
 </section>
 
@@ -193,7 +193,7 @@ console.log( d, e );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHETRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHETRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "zggqrf",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGGQRF( N, M, P, A, LDA, TAUA, B, LDB, TAUB, WORK,",
+	"signature": "SUBROUTINE ZGGQRF( N, M, P, A, LDA, TAUA, B, LDB, TAUB, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

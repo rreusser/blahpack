@@ -1,9 +1,10 @@
 ---
 id: 0112
 title: The library cannot be loaded piecemeal from a CDN in a browser: bare @stdlib imports do not resolve
-status: open
+status: resolved
 area: distribution
 opened: 2026-11-27
+resolved: 2026-12-04
 ---
 
 ## Problem
@@ -70,9 +71,30 @@ confirm against the published package.
   and the alternatives are in `docs/ndarray-layer.md` ("Shared dependencies
   between routines").
 - Ticket 0114 sets the per-routine floor.
+- Published 2026-12-04: `npm publish` staged 0.1.0 (npm created the public
+  placeholder `0.0.0-stage` for the new name); after validation and approval
+  on npmjs.com it became `latest`, and its tarball was downloadable about five
+  minutes later. Until then the registry, esm.sh and jsDelivr all returned
+  404 for it.
+- `npm install @rreusser/blahpack@0.1.0` from the public registry, in an
+  empty project, adds two packages (it and `@stdlib/types`); the README's
+  layout, `.strided` and `/ndarray` dgesv examples return info 0 and
+  B = [-0.3023, 0.7674, 0.7209], dsyev gives w = [0.5858, 2, 3.4142], and the
+  root named export and the zggev subpath load.
+- Observable (2026-12-04): `import dgesv from
+  "npm:@rreusser/blahpack/lapack/dgesv/ndarray"` with stdlib ndarrays from
+  `npm:@stdlib/ndarray-array` solves the README system; the CDN resolved the
+  subpath through the `exports` map's `default` (`dist/esm/`; no `browser`
+  condition is needed). The layout form at `npm:@rreusser/blahpack/lapack/dgesv`
+  works too, and `https://cdn.jsdelivr.net/npm/@rreusser/blahpack@0.1.0/dist/lapack/dgesv.js`
+  loads as a raw file.
 
 ## Reproduce
 
 ```bash
 npm view @rreusser/blahpack version 2>&1 | grep -m1 -E "404|^[0-9]"
 ```
+
+## Resolution
+
+Published as 0.1.0 (2026-12-04). Installing it from the public registry brings only @stdlib/types, and the README examples give the documented results. In Observable, npm:@rreusser/blahpack/lapack/dgesv and .../dgesv/ndarray import and solve through the exports map's default (dist/esm/), and the raw jsDelivr dist/lapack/dgesv.js URL loads. dist/ stays in the main package (item 4): the published package is the only one.

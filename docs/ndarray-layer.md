@@ -1,7 +1,7 @@
 # ndarray-Object Layer and Piecemeal Distribution
 
-**Status.** The browser build (`dist/`, below) is built and checked in CI; it
-is not yet on a CDN because the package is not published (ticket 0112). The
+**Status.** The package is published (0.1.0, 2026-12-04); Observable's `npm:`
+import and jsDelivr load routines from it (ticket 0112, resolved). The
 ndarray-object layer is a proposal; nothing of it is built (ticket 0111). The
 migration plan below orders the work.
 Ticket 0114 tracks the per-routine bundle floor. Measurements were taken on
@@ -69,7 +69,7 @@ names. The package is unpublished, so no step keeps compatibility aliases.
 | 4 | Rename the offset form: `ndarray.js` to `strided.js`, `.ndarray` to `.strided`, and the tooling's name for `<routine>.js` from `strided` to `wrapper` (done: `bin/codemod-strided.mjs`, rerunnable; CI runs its `--check`) | ticket 0126 |
 | 5a | Move each layout wrapper's `null`-workspace allocation into a shared `lib/workspace.js`, so every entry point that accepts `null` sizes workspace the same way (done: `bin/codemod-workspace-helper.mjs`, rerunnable; CI runs its `--check`; CONVENTIONS D5e) | ticket 0111 |
 | 5b | Generate the opt-in ndarray-object form `lib/ndarray.js` from `spec/*.json`, exported at `<pkg>/<routine>/ndarray` and allocating through `lib/workspace.js` (done for 562 routines: `bin/gen-ndarray.mjs`, CONVENTIONS S15; CI runs its `--check`; `node bin/gen-ndarray.mjs --report` says why each other routine has none; four excluded, ticket 0135) | ticket 0111 |
-| 6 | Publish this package and verify the `npm:` import in Observable, including the best-guess CDN layout | ticket 0112 |
+| 6 | Publish this package and verify the `npm:` import in Observable, including the best-guess CDN layout (done: 0.1.0; the `npm:` subpath imports and the raw `dist/` URL load) | ticket 0112 |
 | — | Any time: inline option checks to cut about 17 KB from each browser bundle | ticket 0114 |
 
 The sections below were written while the ndarray-object form was proposed

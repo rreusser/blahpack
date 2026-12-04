@@ -216,7 +216,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlaqr3()` corresponds to the reference LAPACK routine [`DLAQR3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqr3.f).
+-   `dlaqr3()` corresponds to the reference LAPACK routine [`DLAQR3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqr3.f).
 
 </section>
 
@@ -299,7 +299,7 @@ console.log( SI );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAQR3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAQR3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

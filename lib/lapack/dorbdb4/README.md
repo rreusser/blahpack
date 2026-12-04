@@ -200,7 +200,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorbdb4()` corresponds to the reference LAPACK routine [`DORBDB4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorbdb4.f).
+-   `dorbdb4()` corresponds to the reference LAPACK routine [`DORBDB4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorbdb4.f).
 -   `dorbdb4` is one of four sister routines (`dorbdb1`/`dorbdb2`/`dorbdb3`/`dorbdb4`) that handle the four orientations of the input matrix in CS-decomposition reductions. `dorbdb4` is the variant for which `M-Q <= min(P, M-P, Q)` (i.e. the matrix has many columns relative to the row partition).
 -   The bidiagonal blocks `B11` and `B21` are stored implicitly via the angle arrays `THETA` (length `Q`) and `PHI` (length `Q-1`); each entry of the bidiagonal is a product of `sin`/`cos` of a `THETA` and a `PHI`. See [1] or `dorcsd` for details.
 -   `P1`, `P2`, and `Q1` are stored as products of elementary Householder reflectors; the reflector vectors live in the `X11`/`X21` blocks (and `PHANTOM` for the first-iteration synthesized direction) and the scalar factors live in `TAUP1`/`TAUP2`/`TAUQ1`.
@@ -248,7 +248,7 @@ console.log( 'TAUQ1 =', Array.prototype.slice.call( TAUQ1 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORBDB4`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORBDB4`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -285,7 +285,7 @@ Algorithms, 50(1):33-65, 2009.
 ## See also
 
 -   Other precisions: [`zunbdb4`](../zunbdb4)
--   Calls: [`dlarf`](../dlarf), [`dlarfgp`](../dlarfgp), [`dnrm2`](../../blas/dnrm2), [`dorbdb5`](../dorbdb5), [`drot`](../../blas/drot), [`dscal`](../../blas/dscal)
+-   Calls: [`dlarf1f`](../dlarf1f), [`dlarfgp`](../dlarfgp), [`dnrm2`](../../blas/dnrm2), [`dorbdb5`](../dorbdb5), [`drot`](../../blas/drot), [`dscal`](../../blas/dscal)
 
 </section>
 

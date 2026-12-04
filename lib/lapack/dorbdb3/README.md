@@ -187,7 +187,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorbdb3()` corresponds to the reference LAPACK routine [`DORBDB3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorbdb3.f).
+-   `dorbdb3()` corresponds to the reference LAPACK routine [`DORBDB3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorbdb3.f).
 -   `dorbdb3` is one of four sister routines (`dorbdb1`/`dorbdb2`/`dorbdb3`/`dorbdb4`) that handle the four orientations of the input matrix in CS-decomposition reductions. `dorbdb3` is the variant for which `M-P <= min(P, Q, M-Q)` — the lower block `X21` is the smallest dimension (complementary to `dorbdb2`).
 -   The bidiagonal blocks `B11` and `B21` are `(M-P)`-by-`(M-P)` and stored implicitly via the angle arrays `THETA` (only entries `0..M-P-1` are written) and `PHI` (only entries `0..M-P-2` are written). After the bidiagonalization, the bottom-right `Q-(M-P)` columns of `X11` are reduced to the identity by additional Householder reflectors stored in `TAUP1[M-P..Q-1]`.
 -   `P1`, `P2`, and `Q1` are stored as products of elementary Householder reflectors; the reflector vectors live in the `X11`/`X21` blocks and the scalar factors live in `TAUP1`/`TAUP2`/`TAUQ1`.
@@ -240,7 +240,7 @@ console.log( 'TAUQ1 =', Array.prototype.slice.call( TAUQ1 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORBDB3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORBDB3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -277,7 +277,7 @@ Algorithms, 50(1):33-65, 2009.
 ## See also
 
 -   Other precisions: [`zunbdb3`](../zunbdb3)
--   Calls: [`dlarf`](../dlarf), [`dlarfgp`](../dlarfgp), [`dnrm2`](../../blas/dnrm2), [`dorbdb5`](../dorbdb5), [`drot`](../../blas/drot)
+-   Calls: [`dlarf1f`](../dlarf1f), [`dlarfgp`](../dlarfgp), [`dnrm2`](../../blas/dnrm2), [`dorbdb5`](../dorbdb5), [`drot`](../../blas/drot)
 
 </section>
 

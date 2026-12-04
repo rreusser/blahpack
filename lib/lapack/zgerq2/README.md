@@ -131,7 +131,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgerq2()` corresponds to the reference LAPACK routine [`ZGERQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgerq2.f).
+-   `zgerq2()` corresponds to the reference LAPACK routine [`ZGERQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgerq2.f).
 
 </section>
 
@@ -174,7 +174,7 @@ console.log( out ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGERQ2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGERQ2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -205,7 +205,7 @@ where $\tau$ is a complex scalar, and v is a complex vector with $v(n-k+i+1:n) =
 ## See also
 
 -   Other precisions: [`dgerq2`](../dgerq2)
--   Calls: [`zlacgv`](../zlacgv), [`zlarf`](../zlarf), [`zlarfg`](../zlarfg)
+-   Calls: [`zlacgv`](../zlacgv), [`zlarf1l`](../zlarf1l), [`zlarfg`](../zlarfg)
 -   Called by: [`zgerqf`](../zgerqf), [`zggsvp3`](../zggsvp3)
 
 </section>

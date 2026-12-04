@@ -112,7 +112,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgelqt3()` corresponds to the reference LAPACK routine [`ZGELQT3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgelqt3.f).
+-   `zgelqt3()` corresponds to the reference LAPACK routine [`ZGELQT3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgelqt3.f).
 -   Requires `M <= N`.
 -   On exit, the elements on and below the diagonal of `A` contain the `M`-by-`M` lower triangular matrix `L`; the elements above the diagonal are the rows of `V` defining the elementary reflectors. The implicit `1`s on the diagonal of `V` are not stored.
 -   On exit, the elements on and above the diagonal of `T` contain the `M`-by-`M` upper triangular block reflector factor; the elements below the diagonal are not used.
@@ -156,7 +156,7 @@ console.log( info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGELQT3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGELQT3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

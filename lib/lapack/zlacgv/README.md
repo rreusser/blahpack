@@ -73,7 +73,7 @@ zlacgv.strided( N, x, strideX, offsetX ) → Complex128Array
 
 ## Notes
 
--   `zlacgv()` corresponds to the reference LAPACK routine [`ZLACGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlacgv.f).
+-   `zlacgv()` corresponds to the reference LAPACK routine [`ZLACGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlacgv.f).
 
 </section>
 

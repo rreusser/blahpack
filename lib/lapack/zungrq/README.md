@@ -123,7 +123,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zungrq()` corresponds to the reference LAPACK routine [`ZUNGRQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zungrq.f).
+-   `zungrq()` corresponds to the reference LAPACK routine [`ZUNGRQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zungrq.f).
 -   `Q` is defined as `Q = H(1)^H H(2)^H ... H(K)^H`, where each `H(i)` is an elementary reflector.
 -   The blocked algorithm uses `NB = 32` and falls back to `ZUNGR2` for the leading unblocked block.
 
@@ -163,7 +163,7 @@ console.log( out ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNGRQ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNGRQ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

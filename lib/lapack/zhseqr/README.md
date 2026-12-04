@@ -217,7 +217,7 @@ If $\mathrm{INFO} > 0$ and `COMPZ = 'N'`, then Z is not accessed.
 
 ## Notes
 
--   `zhseqr()` corresponds to the reference LAPACK routine [`ZHSEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhseqr.f).
+-   `zhseqr()` corresponds to the reference LAPACK routine [`ZHSEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhseqr.f).
 
 </section>
 
@@ -265,7 +265,7 @@ console.log( reinterpret( w, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHSEQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHSEQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

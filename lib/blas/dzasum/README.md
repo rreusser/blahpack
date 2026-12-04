@@ -71,7 +71,7 @@ Computes the sum of the absolute values of the real and imaginary components of 
 
 ## Notes
 
--   `dzasum()` corresponds to the reference BLAS routine [`DZASUM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dzasum.f).
+-   `dzasum()` corresponds to the reference BLAS routine [`DZASUM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dzasum.f).
 
 </section>
 
@@ -107,7 +107,7 @@ console.log( out ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DZASUM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DZASUM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

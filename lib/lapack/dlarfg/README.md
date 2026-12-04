@@ -83,7 +83,7 @@ dlarfg.strided( N, alpha, offsetAlpha, x, strideX, offsetX, tau, offsetTau ) →
 
 ## Notes
 
--   `dlarfg()` corresponds to the reference LAPACK routine [`DLARFG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarfg.f).
+-   `dlarfg()` corresponds to the reference LAPACK routine [`DLARFG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarfg.f).
 
 </section>
 
@@ -121,7 +121,7 @@ console.log( 'v:', x ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARFG`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARFG`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -115,7 +115,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztrttp()` corresponds to the reference LAPACK routine [`ZTRTTP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztrttp.f).
+-   `ztrttp()` corresponds to the reference LAPACK routine [`ZTRTTP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrttp.f).
 
 </section>
 

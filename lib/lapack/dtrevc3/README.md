@@ -216,7 +216,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtrevc3()` corresponds to the reference LAPACK routine [`DTREVC3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrevc3.f).
+-   `dtrevc3()` corresponds to the reference LAPACK routine [`DTREVC3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtrevc3.f).
 
 </section>
 
@@ -257,7 +257,7 @@ console.log( info, M[ 0 ], VR );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTREVC3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTREVC3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

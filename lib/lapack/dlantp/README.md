@@ -117,7 +117,7 @@ dlantp.strided(
 
 ## Notes
 
--   `dlantp()` corresponds to the reference LAPACK routine [`DLANTP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlantp.f).
+-   `dlantp()` corresponds to the reference LAPACK routine [`DLANTP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlantp.f).
 
 </section>
 
@@ -164,7 +164,7 @@ console.log( 'Max norm (unit): %d', result );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANTP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANTP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

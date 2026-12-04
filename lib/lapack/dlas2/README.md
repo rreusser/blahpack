@@ -80,7 +80,7 @@ Computes singular values of a 2-by-2 triangular matrix, using alternative indexi
 
 ## Notes
 
--   `dlas2()` corresponds to the reference LAPACK routine [`DLAS2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlas2.f).
+-   `dlas2()` corresponds to the reference LAPACK routine [`DLAS2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlas2.f).
 
 </section>
 
@@ -115,7 +115,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAS2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAS2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

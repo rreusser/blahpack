@@ -230,7 +230,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsysvx()` corresponds to the reference LAPACK routine [`ZSYSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsysvx.f).
+-   `zsysvx()` corresponds to the reference LAPACK routine [`ZSYSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsysvx.f).
 
 </section>
 
@@ -290,7 +290,7 @@ console.log( reinterpret( X, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYSVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYSVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -189,7 +189,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zhfrk()` corresponds to the reference LAPACK routine [`ZHFRK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhfrk.f).
+-   `zhfrk()` corresponds to the reference LAPACK routine [`ZHFRK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhfrk.f).
 
 </section>
 
@@ -226,7 +226,7 @@ console.log( reinterpret( C, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHFRK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHFRK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

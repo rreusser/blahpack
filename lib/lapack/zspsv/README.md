@@ -136,7 +136,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zspsv()` corresponds to the reference LAPACK routine [`ZSPSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zspsv.f).
+-   `zspsv()` corresponds to the reference LAPACK routine [`ZSPSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zspsv.f).
 
 </section>
 
@@ -181,7 +181,7 @@ console.log( '  x[2] =', view[ 4 ], '+', view[ 5 ], 'i' );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSPSV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSPSV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -35,6 +35,22 @@ Applies a real elementary reflector H, with an implicit unit first element of v,
 | ↳ `LDC` | `PositiveInteger` | Leading dimension of `C` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ N</sub> | **out** · Input array |
 
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: form  $H \, C$
+  -   `= 'R'`: form  $C \, H$
+- `M`: The number of rows of the matrix C.
+- `N`: The number of columns of the matrix C.
+- `v`: or (1 + (N-1)\*abs(`INCV`)) if `SIDE = 'R'` The vector v in the representation of H. V is not used if `TAU = 0`. `V(1)` is not referenced or modified.
+- `tau`: The value $\tau$ in the representation of H.
+- `C`: On entry, the m by n matrix C. On exit, C is overwritten by the matrix $H \, C$ if `SIDE = 'L'`, or $C \, H$ if `SIDE = 'R'`.
+- `WORK`: or (M) if `SIDE = 'R'`
+
+</details>
+
 **Returns** `Float64Array`: `C`
 
 **Throws**
@@ -78,6 +94,22 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideWork` | `integer` | Stride for WORK |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK |
 
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: form  $H \, C$
+  -   `= 'R'`: form  $C \, H$
+- `M`: The number of rows of the matrix C.
+- `N`: The number of columns of the matrix C.
+- `v`: or (1 + (N-1)\*abs(`INCV`)) if `SIDE = 'R'` The vector v in the representation of H. V is not used if `TAU = 0`. `V(1)` is not referenced or modified.
+- `tau`: The value $\tau$ in the representation of H.
+- `C`: On entry, the m by n matrix C. On exit, C is overwritten by the matrix $H \, C$ if `SIDE = 'L'`, or $C \, H$ if `SIDE = 'R'`.
+- `WORK`: or (M) if `SIDE = 'R'`
+
+</details>
+
 **Returns** `Float64Array`: `C`
 
 **Throws**
@@ -94,12 +126,13 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
+-   `dlarf1f()` corresponds to the reference LAPACK routine [`DLARF1F`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarf1f.f).
 -   The reflector is `H = I - tau*v*v**T` with `v(1)` equal to 1. That
     element of `v` is never read or written, so the caller need not store a
     1 there (with `dlarf` it must). The arguments are those of `dlarf`.
 -   Logical element `k` of `v` is at `offsetV + (k-1)*strideV` for either
-    sign of `strideV`; see `DIFFERENCES.md` for how this differs from the
-    reference when `INCV < 0`.
+    sign of `strideV`; `DIFFERENCES.md` compares this with the reference
+    addressing for `INCV < 0`.
 
 </section>
 
@@ -135,12 +168,35 @@ console.log( out );
 
 <!-- /.examples -->
 
+<section class="reference-notes">
+
+## Reference notes
+
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARF1F`. Indices are the 1-based Fortran indices of the source.
+
+### Purpose
+
+DLARF1F applies a real elementary reflector H to a real m by n matrix C, from either the left or the right. H is represented in the form
+
+$$
+H = I - \tau \, v \, v^T
+$$
+
+where $\tau$ is a real scalar and v is a real vector.
+
+If $\tau = 0$, then H is taken to be the unit matrix.
+
+</section>
+
+<!-- /.reference-notes -->
+
 <section class="related">
 
 ## See also
 
 -   Other precisions: [`zlarf1f`](../zlarf1f)
 -   Calls: [`daxpy`](../../blas/daxpy), [`dgemv`](../../blas/dgemv), [`dger`](../../blas/dger), [`dscal`](../../blas/dscal), [`iladlc`](../iladlc), [`iladlr`](../iladlr)
+-   Called by: [`dgebd2`](../dgebd2), [`dgehd2`](../dgehd2), [`dgelq2`](../dgelq2), [`dgeqr2`](../dgeqr2), [`dgeqr2p`](../dgeqr2p), [`dlaqp2`](../dlaqp2), [`dlaqr2`](../dlaqr2), [`dorbdb1`](../dorbdb1), [`dorbdb2`](../dorbdb2), [`dorbdb3`](../dorbdb3), [`dorbdb4`](../dorbdb4), [`dorg2r`](../dorg2r), [`dorgl2`](../dorgl2), [`dorm2r`](../dorm2r), [`dorml2`](../dorml2)
 
 </section>
 

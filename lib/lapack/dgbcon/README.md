@@ -166,7 +166,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgbcon()` corresponds to the reference LAPACK routine [`DGBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgbcon.f).
+-   `dgbcon()` corresponds to the reference LAPACK routine [`DGBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgbcon.f).
 
 </section>
 
@@ -223,7 +223,7 @@ console.log( info, rcond[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGBCON`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGBCON`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

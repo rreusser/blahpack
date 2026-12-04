@@ -89,7 +89,7 @@ zlassq.strided( N, x, strideX, offsetX, scale, sumsq ) → void
 
 ## Notes
 
--   `zlassq()` corresponds to the reference LAPACK routine [`ZLASSQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlassq.f90).
+-   `zlassq()` corresponds to the reference LAPACK routine [`ZLASSQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlassq.f90).
 
 </section>
 
@@ -140,7 +140,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLASSQ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLASSQ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -147,7 +147,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dla_syamv()` corresponds to the reference LAPACK routine [`DLA_SYAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_syamv.f).
+-   `dla_syamv()` corresponds to the reference LAPACK routine [`DLA_SYAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_syamv.f).
 -   Computes `y := alpha*|A|*|x| + beta*|y|` using the symmetric matrix `A`; both triangles of `A` contribute via symmetry regardless of which triangle is referenced.
 -   To protect against underflow, non-symbolically-zero components are perturbed by `(N+1)` times the underflow threshold. An entry is considered "symbolically zero" only when every multiplication contributing to it has a zero operand.
 -   This routine is primarily used in LAPACK error-bound computations (e.g., `dsyrfsx`).
@@ -188,7 +188,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_SYAMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_SYAMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

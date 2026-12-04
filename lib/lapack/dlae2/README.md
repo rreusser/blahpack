@@ -78,7 +78,7 @@ dlae2.strided( a, b, c, rt1, rt2 ) → void
 
 ## Notes
 
--   `dlae2()` corresponds to the reference LAPACK routine [`DLAE2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlae2.f).
+-   `dlae2()` corresponds to the reference LAPACK routine [`DLAE2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlae2.f).
 
 </section>
 
@@ -121,7 +121,7 @@ console.log( 'Zero trace: rt1=%d, rt2=%d', rt1[ 0 ], rt2[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAE2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAE2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

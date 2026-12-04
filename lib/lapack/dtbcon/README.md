@@ -154,7 +154,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtbcon()` corresponds to the reference LAPACK routine [`DTBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtbcon.f).
+-   `dtbcon()` corresponds to the reference LAPACK routine [`DTBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtbcon.f).
 
 </section>
 
@@ -199,7 +199,7 @@ console.log( 'rcond (inf-norm):', rcond[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTBCON`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTBCON`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

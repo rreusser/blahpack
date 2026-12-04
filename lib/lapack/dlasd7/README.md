@@ -300,7 +300,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlasd7()` corresponds to the reference LAPACK routine [`DLASD7`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasd7.f).
+-   `dlasd7()` corresponds to the reference LAPACK routine [`DLASD7`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasd7.f).
 -   `N = nl + nr + 1` and `M = N + sqre`.
 -   `d`, `DSIGMA`, `IDX`, `IDXP`, `IDXQ`, and `PERM` have length `N`; `z`, `ZW`, `VF`, `VFW`, `VL`, and `VLW` have length `M`.
 -   `GIVCOL` and `GIVNUM` are `N`-by-2 matrices.
@@ -358,7 +358,7 @@ console.log( DSIGMA );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASD7`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASD7`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

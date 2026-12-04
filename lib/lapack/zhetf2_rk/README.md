@@ -223,7 +223,7 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 
 ## Notes
 
--   `zhetf2_rk()` corresponds to the reference LAPACK routine [`ZHETF2_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhetf2_rk.f).
+-   `zhetf2_rk()` corresponds to the reference LAPACK routine [`ZHETF2_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetf2_rk.f).
 
 </section>
 
@@ -262,7 +262,7 @@ console.log( 'info: ' + info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHETF2_RK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHETF2_RK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

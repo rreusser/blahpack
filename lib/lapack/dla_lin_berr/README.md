@@ -120,7 +120,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dla_lin_berr()` corresponds to the reference LAPACK routine [`DLA_LIN_BERR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_lin_berr.f).
+-   `dla_lin_berr()` corresponds to the reference LAPACK routine [`DLA_LIN_BERR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_lin_berr.f).
 -   `dla_lin_berr` is an auxiliary routine used by iterative refinement routines (e.g., `dla_gerfsx_extended`, `dla_porfsx_extended`).
 -   The safeguard `safe1 = (nz+1) * DLAMCH('Safe minimum')` matches the guard used in `SLA_yyAMV` when computing `AYB`, ensuring `BERR` is not inflated by spuriously zero residuals.
 -   Rows where `AYB(i,j) == 0` are skipped: if `AYB` was computed by `SLA_yyAMV`, the exact-zero denominator implies the true residual is also exactly zero.
@@ -162,7 +162,7 @@ console.log( berr ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_LIN_BERR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_LIN_BERR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -105,7 +105,7 @@ dlansp.strided(
 
 ## Notes
 
--   `dlansp()` corresponds to the reference LAPACK routine [`DLANSP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlansp.f).
+-   `dlansp()` corresponds to the reference LAPACK routine [`DLANSP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlansp.f).
 
 </section>
 
@@ -150,7 +150,7 @@ console.log( 'Frobenius norm:', result );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANSP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANSP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

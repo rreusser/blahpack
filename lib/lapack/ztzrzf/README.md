@@ -128,7 +128,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztzrzf()` corresponds to the reference LAPACK routine [`ZTZRZF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztzrzf.f).
+-   `ztzrzf()` corresponds to the reference LAPACK routine [`ZTZRZF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztzrzf.f).
 -   This is the blocked driver for the complex RZ factorization. The unblocked kernel `zlatrz` is invoked for the trailing columns; for sufficiently large `M` (`M > 128`), block reflectors are formed and applied via `zlarzt`/`zlarzb`.
 -   The reflectors are stored in the "Z-form": each `H(i) = I - tau(i) * v(i) * v(i)**H` has a length-`(N-M+1)` vector `v(i)` consisting of a leading `1` (implicit) followed by `N-M` non-trivial entries stored in row `i` of `A` from column `M` to `N-1`.
 -   The function returns `0` on success.
@@ -194,7 +194,7 @@ console.log( 'INFO: ' + info );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTZRZF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTZRZF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

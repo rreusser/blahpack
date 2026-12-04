@@ -115,7 +115,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtrttp()` corresponds to the reference LAPACK routine [`DTRTTP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrttp.f).
+-   `dtrttp()` corresponds to the reference LAPACK routine [`DTRTTP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtrttp.f).
 
 </section>
 

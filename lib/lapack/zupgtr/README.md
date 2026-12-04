@@ -139,7 +139,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zupgtr()` corresponds to the reference LAPACK routine [`ZUPGTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zupgtr.f).
+-   `zupgtr()` corresponds to the reference LAPACK routine [`ZUPGTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zupgtr.f).
 
 </section>
 
@@ -193,7 +193,7 @@ console.log( 'Unitary matrix Q:', reinterpret( Q, 0 ) ); // eslint-disable-line 
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUPGTR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUPGTR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

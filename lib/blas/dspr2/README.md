@@ -135,7 +135,7 @@ Performs the symmetric rank-2 operation `A := alpha*x*y^T + alpha*y*x^T + A`.
 
 ## Notes
 
--   `dspr2()` corresponds to the reference BLAS routine [`DSPR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dspr2.f).
+-   `dspr2()` corresponds to the reference BLAS routine [`DSPR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dspr2.f).
 
 </section>
 
@@ -165,7 +165,7 @@ console.log( AP ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DSPR2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DSPR2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

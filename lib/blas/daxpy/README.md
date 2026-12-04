@@ -80,7 +80,7 @@ daxpy.strided( N, alpha, x, strideX, offsetX, y, strideY, offsetY ) → Float64A
 
 ## Notes
 
--   `daxpy()` corresponds to the reference BLAS routine [`DAXPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/daxpy.f).
+-   `daxpy()` corresponds to the reference BLAS routine [`DAXPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/daxpy.f).
 
 </section>
 
@@ -110,7 +110,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DAXPY`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DAXPY`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -129,7 +129,7 @@ jack dongarra, linpack, 3/11/78. modified 12/3/93, array(1) declarations changed
 ## See also
 
 -   Other precisions: [`zaxpy`](../zaxpy)
--   Called by: [`dgbcon`](../../lapack/dgbcon), [`dgbrfs`](../../lapack/dgbrfs), [`dgehrd`](../../lapack/dgehrd), [`dgerfs`](../../lapack/dgerfs), [`dggbal`](../../lapack/dggbal), [`dgsvj0`](../../lapack/dgsvj0), [`dgsvj1`](../../lapack/dgsvj1), [`dgtrfs`](../../lapack/dgtrfs), [`dla_gbrfsx_extended`](../../lapack/dla_gbrfsx_extended), [`dlahr2`](../../lapack/dlahr2), [`dlapll`](../../lapack/dlapll), [`dlaqtr`](../../lapack/dlaqtr), [`dlarfy`](../../lapack/dlarfy), [`dlarz`](../../lapack/dlarz), [`dlasyf_aa`](../../lapack/dlasyf_aa), [`dlatbs`](../../lapack/dlatbs), [`dlatdf`](../../lapack/dlatdf), [`dlatps`](../../lapack/dlatps), [`dlatrd`](../../lapack/dlatrd), [`dlatrs`](../../lapack/dlatrs), [`dpbrfs`](../../lapack/dpbrfs), [`dporfs`](../../lapack/dporfs), [`dpprfs`](../../lapack/dpprfs), [`dptrfs`](../../lapack/dptrfs), [`dsapps`](../../arpack/dsapps), [`dsband`](../../arpack/dsband), [`dspgst`](../../lapack/dspgst), [`dsprfs`](../../lapack/dsprfs), [`dsptrd`](../../lapack/dsptrd), [`dstein`](../../lapack/dstein), [`dsygs2`](../../lapack/dsygs2), [`dsyrfs`](../../lapack/dsyrfs), [`dsytd2`](../../lapack/dsytd2), [`dtbrfs`](../../lapack/dtbrfs), [`dtgsy2`](../../lapack/dtgsy2), [`dtprfs`](../../lapack/dtprfs), [`dtrevc`](../../lapack/dtrevc), [`dtrevc3`](../../lapack/dtrevc3), [`dtrrfs`](../../lapack/dtrrfs), [`zggbal`](../../lapack/zggbal)
+-   Called by: [`dgbcon`](../../lapack/dgbcon), [`dgbrfs`](../../lapack/dgbrfs), [`dgehrd`](../../lapack/dgehrd), [`dgerfs`](../../lapack/dgerfs), [`dggbal`](../../lapack/dggbal), [`dgsvj0`](../../lapack/dgsvj0), [`dgsvj1`](../../lapack/dgsvj1), [`dgtrfs`](../../lapack/dgtrfs), [`dla_gbrfsx_extended`](../../lapack/dla_gbrfsx_extended), [`dlahr2`](../../lapack/dlahr2), [`dlapll`](../../lapack/dlapll), [`dlaqtr`](../../lapack/dlaqtr), [`dlarf1f`](../../lapack/dlarf1f), [`dlarf1l`](../../lapack/dlarf1l), [`dlarfy`](../../lapack/dlarfy), [`dlarz`](../../lapack/dlarz), [`dlasyf_aa`](../../lapack/dlasyf_aa), [`dlatbs`](../../lapack/dlatbs), [`dlatdf`](../../lapack/dlatdf), [`dlatps`](../../lapack/dlatps), [`dlatrd`](../../lapack/dlatrd), [`dlatrs`](../../lapack/dlatrs), [`dpbrfs`](../../lapack/dpbrfs), [`dporfs`](../../lapack/dporfs), [`dpprfs`](../../lapack/dpprfs), [`dptrfs`](../../lapack/dptrfs), [`dsapps`](../../arpack/dsapps), [`dsband`](../../arpack/dsband), [`dspgst`](../../lapack/dspgst), [`dsprfs`](../../lapack/dsprfs), [`dsptrd`](../../lapack/dsptrd), [`dstein`](../../lapack/dstein), [`dsygs2`](../../lapack/dsygs2), [`dsyrfs`](../../lapack/dsyrfs), [`dsytd2`](../../lapack/dsytd2), [`dtbrfs`](../../lapack/dtbrfs), [`dtgsy2`](../../lapack/dtgsy2), [`dtprfs`](../../lapack/dtprfs), [`dtrevc`](../../lapack/dtrevc), [`dtrevc3`](../../lapack/dtrevc3), [`dtrrfs`](../../lapack/dtrrfs), [`zggbal`](../../lapack/zggbal)
 
 </section>
 

@@ -224,7 +224,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhsein()` corresponds to the reference LAPACK routine [`ZHSEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhsein.f).
+-   `zhsein()` corresponds to the reference LAPACK routine [`ZHSEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhsein.f).
 -   `w` supplies the eigenvalues (e.g. from `zhseqr`) whose eigenvectors are wanted.
     `SELECT[j]` chooses which eigenvectors to compute; `M` returns how many.
 -   `H` must be upper Hessenberg. Eigenvectors are found by inverse iteration and
@@ -274,7 +274,7 @@ console.log( 'info: %d, m: %d', out, m[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHSEIN`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHSEIN`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

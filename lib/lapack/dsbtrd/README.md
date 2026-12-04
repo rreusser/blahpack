@@ -173,7 +173,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsbtrd()` corresponds to the reference LAPACK routine [`DSBTRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsbtrd.f).
+-   `dsbtrd()` corresponds to the reference LAPACK routine [`DSBTRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsbtrd.f).
 
 </section>
 
@@ -217,7 +217,7 @@ console.log( 'Q:', Q );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSBTRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSBTRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

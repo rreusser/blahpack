@@ -142,7 +142,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zheev()` corresponds to the reference LAPACK routine [`ZHEEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zheev.f).
+-   `zheev()` corresponds to the reference LAPACK routine [`ZHEEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zheev.f).
 
 </section>
 

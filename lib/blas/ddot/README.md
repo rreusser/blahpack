@@ -80,7 +80,7 @@ ddot.strided( N, x, strideX, offsetX, y, strideY, offsetY ) → number
 
 ## Notes
 
--   `ddot()` corresponds to the reference BLAS routine [`DDOT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/ddot.f).
+-   `ddot()` corresponds to the reference BLAS routine [`DDOT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/ddot.f).
 
 </section>
 
@@ -119,7 +119,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DDOT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DDOT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

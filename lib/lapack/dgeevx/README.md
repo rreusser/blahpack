@@ -291,7 +291,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgeevx()` corresponds to the reference LAPACK routine [`DGEEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgeevx.f).
+-   `dgeevx()` corresponds to the reference LAPACK routine [`DGEEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeevx.f).
 -   When `balanc` is `'none'`, no balancing is performed and `SCALE` entries are set to 1.
 -   Complex eigenvalues appear as consecutive conjugate pairs; the eigenvalue with positive imaginary part is stored first.
 
@@ -342,7 +342,7 @@ console.log( out ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

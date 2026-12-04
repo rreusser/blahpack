@@ -115,7 +115,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeqr2()` corresponds to the reference LAPACK routine [`ZGEQR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeqr2.f).
+-   `zgeqr2()` corresponds to the reference LAPACK routine [`ZGEQR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeqr2.f).
 
 </section>
 
@@ -157,7 +157,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEQR2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEQR2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -196,7 +196,7 @@ where $\tau$ is a complex scalar, and v is a complex vector with $v(1:i-1) = 0$ 
 ## See also
 
 -   Other precisions: [`dgeqr2`](../dgeqr2)
--   Calls: [`zlarf`](../zlarf), [`zlarfg`](../zlarfg)
+-   Calls: [`zlarf1f`](../zlarf1f), [`zlarfg`](../zlarfg)
 -   Called by: [`zgeqrf`](../zgeqrf), [`zggsvp3`](../zggsvp3)
 
 </section>

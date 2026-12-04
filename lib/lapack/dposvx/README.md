@@ -265,7 +265,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dposvx()` corresponds to the reference LAPACK routine [`DPOSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dposvx.f).
+-   `dposvx()` corresponds to the reference LAPACK routine [`DPOSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dposvx.f).
 
 </section>
 
@@ -315,7 +315,7 @@ console.log( X );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPOSVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPOSVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

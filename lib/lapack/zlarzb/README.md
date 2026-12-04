@@ -185,7 +185,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlarzb()` corresponds to the reference LAPACK routine [`ZLARZB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarzb.f).
+-   `zlarzb()` corresponds to the reference LAPACK routine [`ZLARZB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarzb.f).
 -   Currently only `direct = 'backward'` and `storev = 'rowwise'` are supported (matching the Fortran reference).
 -   `V` is a K-by-L matrix of row-stored reflector vectors.
 -   `T` is the K-by-K lower triangular block-reflector factor from `zlarzt`.
@@ -233,7 +233,7 @@ console.log( reinterpret( C, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARZB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARZB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

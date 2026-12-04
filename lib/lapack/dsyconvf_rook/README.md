@@ -204,7 +204,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsyconvf_rook()` corresponds to the reference LAPACK routine [`DSYCONVF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsyconvf_rook.f).
+-   `dsyconvf_rook()` corresponds to the reference LAPACK routine [`DSYCONVF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyconvf_rook.f).
 -   `way` is one of `'convert'` or `'revert'`. `'convert'` extracts the off-diagonal of the block-diagonal factor `D` from a `dsytrf_rook` factorization into `e`, zeroes those positions in `A`, then applies the row/column interchanges. `'revert'` reverses the procedure.
 -   Rook pivoting encodes each 2-by-2 pivot block by making BOTH adjacent `IPIV` entries negative. Each entry describes an independent row interchange.
 
@@ -238,7 +238,7 @@ console.log( info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYCONVF_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYCONVF_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

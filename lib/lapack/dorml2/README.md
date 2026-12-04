@@ -50,7 +50,7 @@ dorml2( order, side, trans, M, N, K, A, LDA, TAU, strideTAU, C, LDC, WORK ) → 
 - `M`: The number of rows of the matrix C. $M \ge 0$.
 - `N`: The number of columns of the matrix C. $N \ge 0$.
 - `K`: The number of elementary reflectors whose product defines the matrix Q. If `SIDE = 'L'`, $M \ge K \ge 0$; if `SIDE = 'R'`, $N \ge K \ge 0$.
-- `A`: (`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGELQF in the first k rows of its array argument A. A is modified by the routine but restored on exit.
+- `A`: (`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGELQF in the first k rows of its array argument A.
 - `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGELQF.
 - `C`: On entry, the m by n matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
 - `WORK`: (M) if `SIDE = 'R'`
@@ -125,7 +125,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `M`: The number of rows of the matrix C. $M \ge 0$.
 - `N`: The number of columns of the matrix C. $N \ge 0$.
 - `K`: The number of elementary reflectors whose product defines the matrix Q. If `SIDE = 'L'`, $M \ge K \ge 0$; if `SIDE = 'R'`, $N \ge K \ge 0$.
-- `A`: (`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGELQF in the first k rows of its array argument A. A is modified by the routine but restored on exit.
+- `A`: (`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGELQF in the first k rows of its array argument A.
 - `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGELQF.
 - `C`: On entry, the m by n matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
 - `WORK`: (M) if `SIDE = 'R'`
@@ -159,7 +159,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorml2()` corresponds to the reference LAPACK routine [`DORML2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorml2.f).
+-   `dorml2()` corresponds to the reference LAPACK routine [`DORML2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorml2.f).
 
 </section>
 
@@ -200,7 +200,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORML2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORML2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -239,7 +239,7 @@ as returned by DGELQF. Q is of order m if `SIDE = 'L'` and of order n if `SIDE =
 ## See also
 
 -   Other precisions: [`zunml2`](../zunml2)
--   Calls: [`dlarf`](../dlarf)
+-   Calls: [`dlarf1f`](../dlarf1f)
 -   Called by: [`dormlq`](../dormlq)
 
 </section>

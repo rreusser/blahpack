@@ -145,7 +145,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtpqrt()` corresponds to the reference LAPACK routine [`DTPQRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtpqrt.f).
+-   `dtpqrt()` corresponds to the reference LAPACK routine [`DTPQRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtpqrt.f).
 -   `A` is an `N`-by-`N` upper triangular matrix; on exit it contains the upper triangular factor `R` of the QR factorization of `[ A; B ]`.
 -   `B` is an `M`-by-`N` pentagonal matrix whose first `M - l` rows are rectangular and whose last `l` rows form an upper trapezoidal block; on exit it contains the Householder reflector representation `V`.
 -   `T` stores the `ib`-by-`ib` upper triangular block reflector factors `T1, T2, ..., TB` for each panel, packed side-by-side as an `nb`-by-`N` matrix `T = [T1 T2 ... TB]`.
@@ -223,7 +223,7 @@ console.log( T ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTPQRT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTPQRT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

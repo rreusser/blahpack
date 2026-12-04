@@ -35,6 +35,25 @@ Applies a complex elementary reflector `H = I - tau*v*v^H`, whose vector `v` has
 | ↳ `LDC` | `PositiveInteger` | Leading dimension of `C` |
 | `WORK` | `Complex128Array \| null`<br><sub>length ≥ N</sub> | **out** · Input array |
 
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: form  $H \, C$
+
+  \\param\[in\] M \\verbatim
+
+  -   M is INTEGER
+  -   The number of rows of the matrix C.
+- `N`: The number of columns of the matrix C.
+- `v`: or (1 + (N-1)\*abs(`INCV`)) if `SIDE = 'R'` The vector v in the representation of H. V is not used if `TAU = 0`. `V(1)` is not referenced or modified.
+- `tau`: The value $\tau$ in the representation of H.
+- `C`: On entry, the m by n matrix C. On exit, C is overwritten by the matrix $H \, C$ if `SIDE = 'L'`, or $C \, H$ if `SIDE = 'R'`.
+- `WORK`: or (M) if `SIDE = 'R'`
+
+</details>
+
 **Returns** `Complex128Array`: `C`
 
 **Throws**
@@ -79,6 +98,25 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideWork` | `integer` | Stride for WORK (in complex elements) |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK (in complex elements) |
 
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: form  $H \, C$
+
+  \\param\[in\] M \\verbatim
+
+  -   M is INTEGER
+  -   The number of rows of the matrix C.
+- `N`: The number of columns of the matrix C.
+- `v`: or (1 + (N-1)\*abs(`INCV`)) if `SIDE = 'R'` The vector v in the representation of H. V is not used if `TAU = 0`. `V(1)` is not referenced or modified.
+- `tau`: The value $\tau$ in the representation of H.
+- `C`: On entry, the m by n matrix C. On exit, C is overwritten by the matrix $H \, C$ if `SIDE = 'L'`, or $C \, H$ if `SIDE = 'R'`.
+- `WORK`: or (M) if `SIDE = 'R'`
+
+</details>
+
 **Returns** `Complex128Array`: `C`
 
 **Throws**
@@ -95,6 +133,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
+-   `zlarf1f()` corresponds to the reference LAPACK routine [`ZLARF1F`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarf1f.f).
 -   The first logical element of `v` (the one at `offsetV`) is taken to be one and is never read or written, so callers need not store 1 there: it may hold, for example, the diagonal of a QR factor.
 -   The argument list is that of `zlarf`, so a caller can switch between the two by name.
 -   `tau` is an element of a `Complex128Array` (`tau, offsetTau`), as in `zlarf`.
@@ -138,12 +177,37 @@ console.log( reinterpret( C, 0 ) );
 
 <!-- /.examples -->
 
+<section class="reference-notes">
+
+## Reference notes
+
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARF1F`. Indices are the 1-based Fortran indices of the source.
+
+### Purpose
+
+ZLARF1F applies a complex elementary reflector H to a real m by n matrix C, from either the left or the right. H is represented in the form
+
+$$
+H = I - \tau \, v \, v^H
+$$
+
+where $\tau$ is a complex scalar and v is a complex vector.
+
+If $\tau = 0$, then H is taken to be the unit matrix.
+
+To apply $H^H$, supply conjg($\tau$) instead $\tau$.
+
+</section>
+
+<!-- /.reference-notes -->
+
 <section class="related">
 
 ## See also
 
 -   Other precisions: [`dlarf1f`](../dlarf1f)
 -   Calls: [`ilazlc`](../ilazlc), [`ilazlr`](../ilazlr), [`zaxpy`](../../blas/zaxpy), [`zgemv`](../../blas/zgemv), [`zgerc`](../../blas/zgerc), [`zscal`](../../blas/zscal)
+-   Called by: [`zgebd2`](../zgebd2), [`zgehd2`](../zgehd2), [`zgelq2`](../zgelq2), [`zgeqr2`](../zgeqr2), [`zgeqr2p`](../zgeqr2p), [`zlaqp2`](../zlaqp2), [`zlaqr2`](../zlaqr2), [`zlaqr3`](../zlaqr3), [`zunbdb1`](../zunbdb1), [`zunbdb2`](../zunbdb2), [`zunbdb3`](../zunbdb3), [`zunbdb4`](../zunbdb4), [`zung2r`](../zung2r), [`zungl2`](../zungl2), [`zunm2r`](../zunm2r), [`zunml2`](../zunml2), [`zupmtr`](../zupmtr)
 
 </section>
 

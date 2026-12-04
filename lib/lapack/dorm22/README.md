@@ -156,7 +156,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorm22()` corresponds to the reference LAPACK routine [`DORM22`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorm22.f).
+-   `dorm22()` corresponds to the reference LAPACK routine [`DORM22`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorm22.f).
 -   The orthogonal matrix `Q` is assumed to have a 2x2 block structure: an upper-left rectangular block, a lower-triangular block, an upper-triangular block, and a lower-right rectangular block. It is typically produced by the multi-shift QR iteration (`dlaqr2`/`dlaqr3`).
 
 </section>
@@ -198,7 +198,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORM22`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORM22`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

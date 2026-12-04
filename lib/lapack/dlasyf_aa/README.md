@@ -137,7 +137,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlasyf_aa()` corresponds to the reference LAPACK routine [`DLASYF_AA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasyf_aa.f).
+-   `dlasyf_aa()` corresponds to the reference LAPACK routine [`DLASYF_AA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasyf_aa.f).
 -   Implements LAPACK's `DLASYF_AA`: factorizes a panel of `M` rows or columns of a real symmetric matrix `A` using Aasen's algorithm.
 -   The panel kernel is intended to be invoked by the higher-level `dsytrf_aa` driver, which is responsible for initializing the first column of the workspace `H` to the corresponding column (or row, for `'upper'`) of `A`.
 -   `IPIV` entries are stored as 0-based row/column indices.
@@ -172,7 +172,7 @@ console.log( IPIV );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASYF_AA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASYF_AA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

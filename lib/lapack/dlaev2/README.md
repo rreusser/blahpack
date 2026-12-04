@@ -84,7 +84,7 @@ dlaev2.strided( a, b, c, rt1, rt2, cs1, sn1 ) → void
 
 ## Notes
 
--   `dlaev2()` corresponds to the reference LAPACK routine [`DLAEV2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaev2.f).
+-   `dlaev2()` corresponds to the reference LAPACK routine [`DLAEV2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaev2.f).
 
 </section>
 
@@ -123,7 +123,7 @@ console.log( 'Sine of rotation (sn1):', sn1[ 0 ] ); // eslint-disable-line no-co
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAEV2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAEV2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

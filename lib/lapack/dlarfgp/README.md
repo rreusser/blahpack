@@ -96,7 +96,7 @@ Generates a real elementary reflector `H` of order `N` with non-negative `beta`.
 
 ## Notes
 
--   `dlarfgp()` corresponds to the reference LAPACK routine [`DLARFGP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarfgp.f).
+-   `dlarfgp()` corresponds to the reference LAPACK routine [`DLARFGP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarfgp.f).
 -   Unlike `dlarfg`, on exit the scalar `beta` written to `alpha` is guaranteed to be non-negative. When `x` is (relatively) zero and `alpha` is negative, `tau` is set to `2.0` and `alpha` is flipped to `-alpha` (non-negative). When `x` is zero and `alpha` is non-negative, `tau` is set to `0.0`.
 
 </section>
@@ -130,7 +130,7 @@ console.log( 'v    =', x ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARFGP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARFGP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

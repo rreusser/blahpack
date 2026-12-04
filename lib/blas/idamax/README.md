@@ -69,7 +69,7 @@ Finds the index of the first element having the maximum absolute value.
 
 ## Notes
 
--   `idamax()` corresponds to the reference BLAS routine [`IDAMAX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/idamax.f).
+-   `idamax()` corresponds to the reference BLAS routine [`IDAMAX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/idamax.f).
 
 </section>
 
@@ -98,7 +98,7 @@ console.log( idx ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `IDAMAX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `IDAMAX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

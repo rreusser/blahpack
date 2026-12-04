@@ -194,7 +194,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zgemm()` corresponds to the reference BLAS routine [`ZGEMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zgemm.f).
+-   `zgemm()` corresponds to the reference BLAS routine [`ZGEMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zgemm.f).
 
 </section>
 
@@ -234,7 +234,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZGEMM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZGEMM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -272,7 +272,7 @@ Level 3 Blas routine.
 ## See also
 
 -   Other precisions: [`dgemm`](../dgemm)
--   Called by: [`zgbtrf`](../../lapack/zgbtrf), [`zgebrd`](../../lapack/zgebrd), [`zgehrd`](../../lapack/zgehrd), [`zgelqt3`](../../lapack/zgelqt3), [`zgelss`](../../lapack/zgelss), [`zgeqrt3`](../../lapack/zgeqrt3), [`zgesvd`](../../lapack/zgesvd), [`zgetrf`](../../lapack/zgetrf), [`zgetrf2`](../../lapack/zgetrf2), [`zgetri`](../../lapack/zgetri), [`zhetrd_he2hb`](../../lapack/zhetrd_he2hb), [`zhetri2x`](../../lapack/zhetri2x), [`zhetri_3x`](../../lapack/zhetri_3x), [`zhfrk`](../../lapack/zhfrk), [`zlahef`](../../lapack/zlahef), [`zlahef_rk`](../../lapack/zlahef_rk), [`zlahef_rook`](../../lapack/zlahef_rook), [`zlahr2`](../../lapack/zlahr2), [`zlaqps`](../../lapack/zlaqps), [`zlaqr2`](../../lapack/zlaqr2), [`zlaqr3`](../../lapack/zlaqr3), [`zlaqr5`](../../lapack/zlaqr5), [`zlarfb`](../../lapack/zlarfb), [`zlarfb_gett`](../../lapack/zlarfb_gett), [`zlarft`](../../lapack/zlarft), [`zlarzb`](../../lapack/zlarzb), [`zlasyf`](../../lapack/zlasyf), [`zlasyf_rk`](../../lapack/zlasyf_rk), [`zlasyf_rook`](../../lapack/zlasyf_rook), [`zlaunhr_col_getrfnp`](../../lapack/zlaunhr_col_getrfnp), [`zlaunhr_col_getrfnp2`](../../lapack/zlaunhr_col_getrfnp2), [`zlauum`](../../lapack/zlauum), [`zpbtrf`](../../lapack/zpbtrf), [`zpotrf`](../../lapack/zpotrf), [`zsytrf_aa`](../../lapack/zsytrf_aa), [`zsytri2x`](../../lapack/zsytri2x), [`zsytri_3x`](../../lapack/zsytri_3x), [`ztfsm`](../../lapack/ztfsm), [`ztgsyl`](../../lapack/ztgsyl), [`ztprfb`](../../lapack/ztprfb), [`ztrevc3`](../../lapack/ztrevc3), [`zunm22`](../../lapack/zunm22)
+-   Called by: [`zgbtrf`](../../lapack/zgbtrf), [`zgebrd`](../../lapack/zgebrd), [`zgehrd`](../../lapack/zgehrd), [`zgelqt3`](../../lapack/zgelqt3), [`zgelss`](../../lapack/zgelss), [`zgeqrt3`](../../lapack/zgeqrt3), [`zgesvd`](../../lapack/zgesvd), [`zgetrf`](../../lapack/zgetrf), [`zgetrf2`](../../lapack/zgetrf2), [`zgetri`](../../lapack/zgetri), [`zhetrd_he2hb`](../../lapack/zhetrd_he2hb), [`zhetri2x`](../../lapack/zhetri2x), [`zhetri_3x`](../../lapack/zhetri_3x), [`zhfrk`](../../lapack/zhfrk), [`zlahef_rook`](../../lapack/zlahef_rook), [`zlahr2`](../../lapack/zlahr2), [`zlaqps`](../../lapack/zlaqps), [`zlaqr2`](../../lapack/zlaqr2), [`zlaqr3`](../../lapack/zlaqr3), [`zlaqr5`](../../lapack/zlaqr5), [`zlarfb`](../../lapack/zlarfb), [`zlarfb_gett`](../../lapack/zlarfb_gett), [`zlarft`](../../lapack/zlarft), [`zlarzb`](../../lapack/zlarzb), [`zlaunhr_col_getrfnp`](../../lapack/zlaunhr_col_getrfnp), [`zlaunhr_col_getrfnp2`](../../lapack/zlaunhr_col_getrfnp2), [`zlauum`](../../lapack/zlauum), [`zpbtrf`](../../lapack/zpbtrf), [`zpotrf`](../../lapack/zpotrf), [`zsytrf_aa`](../../lapack/zsytrf_aa), [`zsytri2x`](../../lapack/zsytri2x), [`zsytri_3x`](../../lapack/zsytri_3x), [`ztfsm`](../../lapack/ztfsm), [`ztgsyl`](../../lapack/ztgsyl), [`ztprfb`](../../lapack/ztprfb), [`ztrevc3`](../../lapack/ztrevc3), [`zunm22`](../../lapack/zunm22)
 
 </section>
 

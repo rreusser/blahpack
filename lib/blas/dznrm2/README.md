@@ -77,7 +77,7 @@ dznrm2.strided( N, x, strideX, offsetX ) → number
 
 ## Notes
 
--   `dznrm2()` corresponds to the reference BLAS routine [`DZNRM2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dznrm2.f90).
+-   `dznrm2()` corresponds to the reference BLAS routine [`DZNRM2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dznrm2.f90).
 
 </section>
 
@@ -113,7 +113,7 @@ console.log( out ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DZNRM2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DZNRM2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -333,7 +333,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dggsvd3()` corresponds to the reference LAPACK routine [`DGGSVD3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dggsvd3.f).
+-   `dggsvd3()` corresponds to the reference LAPACK routine [`DGGSVD3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggsvd3.f).
 
 </section>
 
@@ -385,7 +385,7 @@ console.log( out, K[ 0 ], L[ 0 ], ALPHA, BETA ); // eslint-disable-line no-conso
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGGSVD3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGGSVD3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

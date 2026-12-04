@@ -188,7 +188,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlarfb_gett()` corresponds to the reference LAPACK routine [`ZLARFB_GETT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarfb_gett.f).
+-   `zlarfb_gett()` corresponds to the reference LAPACK routine [`ZLARFB_GETT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarfb_gett.f).
 -   On input, the upper-trapezoidal `K`-by-`N` block is stored in `A`; when `ident = 'not-identity'` the columns of `V1` (unit lower-triangular) occupy the strict lower triangle of `A(1:K,1:K)`. On output, `A` is overwritten by `H*A`.
 -   The reflector `V2` is stored in the first `K` columns of `B`; on output, `B` contains the rectangular product `H*B`.
 -   `WORK` must have dimension at least `K`-by-`max(K, N-K)`.
@@ -235,7 +235,7 @@ console.log( reinterpret( B, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARFB_GETT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARFB_GETT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

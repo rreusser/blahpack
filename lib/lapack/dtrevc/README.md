@@ -205,7 +205,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtrevc()` corresponds to the reference LAPACK routine [`DTREVC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrevc.f).
+-   `dtrevc()` corresponds to the reference LAPACK routine [`DTREVC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtrevc.f).
 -   Workspace `WORK` must have length at least `3*N`.
 -   The matrix `T` must be in real upper quasi-triangular (Schur) form.
 -   For complex eigenvalues, eigenvectors are stored as consecutive column pairs (real part, imaginary part).
@@ -271,7 +271,7 @@ console.log( 'VR:', VR ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTREVC`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTREVC`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

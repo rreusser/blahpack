@@ -253,7 +253,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhpevx()` corresponds to the reference LAPACK routine [`ZHPEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhpevx.f).
+-   `zhpevx()` corresponds to the reference LAPACK routine [`ZHPEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhpevx.f).
 
 </section>
 
@@ -306,7 +306,7 @@ console.log( 'Eigenvalues:', w );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHPEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHPEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

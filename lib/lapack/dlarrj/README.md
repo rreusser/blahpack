@@ -160,7 +160,7 @@ Error flag.
 
 ## Notes
 
--   `dlarrj()` corresponds to the reference LAPACK routine [`DLARRJ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarrj.f).
+-   `dlarrj()` corresponds to the reference LAPACK routine [`DLARRJ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrj.f).
 
 </section>
 
@@ -203,7 +203,7 @@ console.log( info, w, WERR ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARRJ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARRJ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

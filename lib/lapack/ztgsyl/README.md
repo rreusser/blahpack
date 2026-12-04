@@ -226,7 +226,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztgsyl()` corresponds to the reference LAPACK routine [`ZTGSYL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztgsyl.f).
+-   `ztgsyl()` corresponds to the reference LAPACK routine [`ZTGSYL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztgsyl.f).
 
 </section>
 
@@ -272,7 +272,7 @@ console.log( 'F (re/im):', Array.prototype.slice.call( Fv ) ); // eslint-disable
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTGSYL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTGSYL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

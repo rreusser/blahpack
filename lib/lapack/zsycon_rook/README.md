@@ -142,7 +142,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsycon_rook()` corresponds to the reference LAPACK routine [`ZSYCON_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsycon_rook.f).
+-   `zsycon_rook()` corresponds to the reference LAPACK routine [`ZSYCON_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsycon_rook.f).
 -   IPIV uses the same Fortran 1-based encoding as `zsytrf_rook`: positive values are 1x1 pivots; negative values encode 2x2 pivots.
 -   The matrix is treated as complex symmetric (`A = A^T`), not Hermitian — diagonal values are fully complex.
 
@@ -177,7 +177,7 @@ console.log( rcond[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYCON_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYCON_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

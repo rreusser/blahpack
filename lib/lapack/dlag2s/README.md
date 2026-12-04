@@ -115,7 +115,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlag2s()` corresponds to the reference LAPACK routine [`DLAG2S`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlag2s.f).
+-   `dlag2s()` corresponds to the reference LAPACK routine [`DLAG2S`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlag2s.f).
 -   The routine returns `info = 1` as soon as an element is found whose magnitude exceeds the IEEE 754 binary32 overflow threshold (approximately `3.4028e+38`). In that case, elements visited prior to the offending element have already been written to `SA`.
 
 </section>
@@ -147,7 +147,7 @@ console.log( SA ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAG2S`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAG2S`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

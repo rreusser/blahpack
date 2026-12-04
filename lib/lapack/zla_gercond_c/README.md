@@ -158,7 +158,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zla_gercond_c()` corresponds to the reference LAPACK routine [`ZLA_GERCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_gercond_c.f).
+-   `zla_gercond_c()` corresponds to the reference LAPACK routine [`ZLA_GERCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_gercond_c.f).
 -   `WORK` must have length at least `2*N` complex elements; `RWORK` must have length at least `N`.
 -   `AF` and `IPIV` must come from a previous `zgetrf` factorization of `A`.
 -   When `capply` is `true`, `C` is applied as inverse column scaling (`inv(diag(C))`); otherwise `C` is ignored.
@@ -219,7 +219,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_GERCOND_C`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_GERCOND_C`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

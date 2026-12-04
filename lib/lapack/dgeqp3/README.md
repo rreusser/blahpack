@@ -138,7 +138,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgeqp3()` corresponds to the reference LAPACK routine [`DGEQP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgeqp3.f).
+-   `dgeqp3()` corresponds to the reference LAPACK routine [`DGEQP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqp3.f).
 
 </section>
 
@@ -181,7 +181,7 @@ console.log( out, JPVT );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEQP3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEQP3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

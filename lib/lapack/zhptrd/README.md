@@ -129,7 +129,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhptrd()` corresponds to the reference LAPACK routine [`ZHPTRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhptrd.f).
+-   `zhptrd()` corresponds to the reference LAPACK routine [`ZHPTRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhptrd.f).
 
 </section>
 
@@ -177,7 +177,7 @@ console.log( 'off-diagonal:', e );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHPTRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHPTRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

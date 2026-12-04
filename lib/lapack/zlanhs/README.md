@@ -98,7 +98,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlanhs()` corresponds to the reference LAPACK routine [`ZLANHS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlanhs.f).
+-   `zlanhs()` corresponds to the reference LAPACK routine [`ZLANHS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlanhs.f).
 
 </section>
 
@@ -138,7 +138,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLANHS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLANHS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -124,7 +124,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dpbstf()` corresponds to the reference LAPACK routine [`DPBSTF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpbstf.f).
+-   `dpbstf()` corresponds to the reference LAPACK routine [`DPBSTF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpbstf.f).
 
 </section>
 
@@ -163,7 +163,7 @@ console.log( 'S (band storage):', ab );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPBSTF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPBSTF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

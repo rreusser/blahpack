@@ -173,7 +173,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zungtsqr_row()` corresponds to the reference LAPACK routine [`ZUNGTSQR_ROW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zungtsqr_row.f).
+-   `zungtsqr_row()` corresponds to the reference LAPACK routine [`ZUNGTSQR_ROW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zungtsqr_row.f).
 -   `zungtsqr_row` reconstructs the orthonormal factor `Q` from the row-block-by-column-block compact-WY storage produced by `zlatsqr`. The algorithm sweeps row blocks bottom-up so the resulting `Q` is built in row-major order — hence the `_row` suffix.
 -   `T` is treated as `nb`-by-(`N` * `Number_of_row_blocks`) where `Number_of_row_blocks = ceil((M - N) / (mb - N))` when `mb < M`, and `1` otherwise.
 
@@ -228,7 +228,7 @@ console.log( reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNGTSQR_ROW`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNGTSQR_ROW`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

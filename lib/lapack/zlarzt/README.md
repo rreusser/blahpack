@@ -132,7 +132,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlarzt()` corresponds to the reference LAPACK routine [`ZLARZT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarzt.f).
+-   `zlarzt()` corresponds to the reference LAPACK routine [`ZLARZT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarzt.f).
 -   Only `direct = 'backward'` and `storev = 'rowwise'` are currently supported, matching the reference LAPACK implementation.
 -   All array strides and offsets are in complex elements (not Float64 units).
 
@@ -190,7 +190,7 @@ console.log( reinterpret( T, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARZT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARZT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

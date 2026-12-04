@@ -168,7 +168,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunbdb6()` corresponds to the reference LAPACK routine [`ZUNBDB6`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunbdb6.f).
+-   `zunbdb6()` corresponds to the reference LAPACK routine [`ZUNBDB6`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunbdb6.f).
 -   The projection is computed with at most two iterations of classical Gram-Schmidt with reorthogonalization, following Giraud, Langou, & Rozložník (2002). On orthonormal `Q`, the second pass is rarely required and the result is accurate to working precision.
 -   The projection coefficients are computed using the conjugate-transpose `Q^H` (rather than `Q^T`), as required for complex matrices.
 -   When the projection collapses to a norm at most `N * eps * ||X||`, `X` is truncated to zero.
@@ -214,7 +214,7 @@ console.log( 'X2 =', Array.prototype.slice.call( reinterpret( X2, 0 ) ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNBDB6`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNBDB6`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

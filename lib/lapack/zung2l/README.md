@@ -137,7 +137,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zung2l()` corresponds to the reference LAPACK routine [`ZUNG2L`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zung2l.f).
+-   `zung2l()` corresponds to the reference LAPACK routine [`ZUNG2L`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zung2l.f).
 
 </section>
 
@@ -194,7 +194,7 @@ console.log( reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNG2L`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNG2L`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -215,7 +215,7 @@ as returned by ZGEQLF.
 ## See also
 
 -   Other precisions: [`dorg2l`](../dorg2l)
--   Calls: [`zlarf`](../zlarf), [`zscal`](../../blas/zscal)
+-   Calls: [`zlarf1l`](../zlarf1l), [`zscal`](../../blas/zscal)
 -   Called by: [`zungql`](../zungql), [`zupgtr`](../zupgtr)
 
 </section>

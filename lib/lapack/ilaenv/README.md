@@ -116,7 +116,7 @@ Returns problem-dependent parameters for the local environment, using alternativ
 
 ## Notes
 
--   `ilaenv()` corresponds to the reference LAPACK routine [`ILAENV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ilaenv.f).
+-   `ilaenv()` corresponds to the reference LAPACK routine [`ILAENV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ilaenv.f).
 
 </section>
 
@@ -144,7 +144,7 @@ console.log( ilaenv.strided( 1, 'DGEQRF', ' ', 100, 100, -1, -1 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ILAENV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ILAENV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

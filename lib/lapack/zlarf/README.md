@@ -123,7 +123,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlarf()` corresponds to the reference LAPACK routine [`ZLARF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarf.f).
+-   `zlarf()` corresponds to the reference LAPACK routine [`ZLARF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarf.f).
 
 </section>
 
@@ -166,7 +166,7 @@ console.log( reinterpret( C, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -192,7 +192,7 @@ To apply $H^H$, supply conjg($\tau$) instead $\tau$.
 
 -   Other precisions: [`dlarf`](../dlarf)
 -   Calls: [`ilazlc`](../ilazlc), [`ilazlr`](../ilazlr), [`zgemv`](../../blas/zgemv), [`zgerc`](../../blas/zgerc)
--   Called by: [`zgebd2`](../zgebd2), [`zgehd2`](../zgehd2), [`zgelq2`](../zgelq2), [`zgeql2`](../zgeql2), [`zgeqr2`](../zgeqr2), [`zgeqr2p`](../zgeqr2p), [`zgerq2`](../zgerq2), [`zlaqp2`](../zlaqp2), [`zlaqr2`](../zlaqr2), [`zlaqr3`](../zlaqr3), [`zlarfx`](../zlarfx), [`zunbdb1`](../zunbdb1), [`zunbdb2`](../zunbdb2), [`zunbdb3`](../zunbdb3), [`zunbdb4`](../zunbdb4), [`zung2l`](../zung2l), [`zung2r`](../zung2r), [`zungl2`](../zungl2), [`zungr2`](../zungr2), [`zunm2l`](../zunm2l), [`zunm2r`](../zunm2r), [`zunml2`](../zunml2), [`zunmr2`](../zunmr2), [`zupmtr`](../zupmtr)
+-   Called by: [`zlarfx`](../zlarfx)
 
 </section>
 

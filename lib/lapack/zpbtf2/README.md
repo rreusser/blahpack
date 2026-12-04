@@ -116,7 +116,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zpbtf2()` corresponds to the reference LAPACK routine [`ZPBTF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zpbtf2.f).
+-   `zpbtf2()` corresponds to the reference LAPACK routine [`ZPBTF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpbtf2.f).
 
 </section>
 
@@ -161,7 +161,7 @@ console.log( reinterpret( AB, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPBTF2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPBTF2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

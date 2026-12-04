@@ -213,7 +213,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dstebz()` corresponds to the reference LAPACK routine [`DSTEBZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dstebz.f).
+-   `dstebz()` corresponds to the reference LAPACK routine [`DSTEBZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstebz.f).
 
 </section>
 
@@ -255,7 +255,7 @@ console.log( info, M[ 0 ], w );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSTEBZ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSTEBZ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

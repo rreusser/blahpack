@@ -222,7 +222,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtgevc()` corresponds to the reference LAPACK routine [`DTGEVC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtgevc.f).
+-   `dtgevc()` corresponds to the reference LAPACK routine [`DTGEVC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtgevc.f).
 -   `dtgevc()` computes eigenvectors of a pair of real matrices `(S, P)` where `S` is upper quasi-triangular and `P` is upper triangular, as produced by the generalized Schur decomposition.
 -   The workspace array `WORK` must have length at least `6*N`.
 -   When `howmny` is `'backtransform'`, the input `VL`/`VR` matrices are multiplied by the computed eigenvectors.
@@ -269,7 +269,7 @@ console.log( 'Left eigenvectors (VL):', VL ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTGEVC`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTGEVC`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -354,7 +354,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztgsja()` corresponds to the reference LAPACK routine [`ZTGSJA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztgsja.f).
+-   `ztgsja()` corresponds to the reference LAPACK routine [`ZTGSJA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztgsja.f).
 -   This is a placeholder for a future BLAS/LAPACK-style API (order/layout, LDA). Use `ztgsja.strided` for the strided interface.
 
 </section>
@@ -422,7 +422,7 @@ console.log( 'ncycle:', ncycle[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTGSJA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTGSJA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

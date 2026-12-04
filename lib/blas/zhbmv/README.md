@@ -202,7 +202,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zhbmv()` corresponds to the reference BLAS routine [`ZHBMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zhbmv.f).
+-   `zhbmv()` corresponds to the reference BLAS routine [`ZHBMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zhbmv.f).
 
 </section>
 
@@ -237,7 +237,7 @@ console.log( reinterpret( y, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZHBMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZHBMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

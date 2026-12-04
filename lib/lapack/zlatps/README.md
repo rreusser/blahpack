@@ -187,7 +187,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlatps()` corresponds to the reference LAPACK routine [`ZLATPS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlatps.f).
+-   `zlatps()` corresponds to the reference LAPACK routine [`ZLATPS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlatps.f).
 
 </section>
 
@@ -229,7 +229,7 @@ console.log( 'x: [%d, %d, %d, %d]', xv[ 0 ], xv[ 1 ], xv[ 2 ], xv[ 3 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLATPS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLATPS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

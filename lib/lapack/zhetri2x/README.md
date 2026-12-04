@@ -133,7 +133,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhetri2x()` corresponds to the reference LAPACK routine [`ZHETRI2X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhetri2x.f).
+-   `zhetri2x()` corresponds to the reference LAPACK routine [`ZHETRI2X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetri2x.f).
 
 </section>
 
@@ -172,7 +172,7 @@ console.log( 'inv(A) = ' + Av[ 0 ] + ' + ' + Av[ 1 ] + 'i' ); // eslint-disable-
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHETRI2X`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHETRI2X`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

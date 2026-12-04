@@ -274,7 +274,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dggsvp3()` corresponds to the reference LAPACK routine [`DGGSVP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dggsvp3.f).
+-   `dggsvp3()` corresponds to the reference LAPACK routine [`DGGSVP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggsvp3.f).
 
 </section>
 
@@ -324,7 +324,7 @@ console.log( 'info: %d, K: %d, L: %d', info, K[ 0 ], l[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGGSVP3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGGSVP3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

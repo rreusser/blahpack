@@ -80,7 +80,7 @@ Generates a plane rotation with real cosine and real sine, using alternative ind
 
 ## Notes
 
--   `dlartg()` corresponds to the reference LAPACK routine [`DLARTG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlartg.f90).
+-   `dlartg()` corresponds to the reference LAPACK routine [`DLARTG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlartg.f90).
 
 </section>
 
@@ -116,7 +116,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARTG`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARTG`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -116,7 +116,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dpbtf2()` corresponds to the reference LAPACK routine [`DPBTF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpbtf2.f).
+-   `dpbtf2()` corresponds to the reference LAPACK routine [`DPBTF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpbtf2.f).
 
 </section>
 
@@ -154,7 +154,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPBTF2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPBTF2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

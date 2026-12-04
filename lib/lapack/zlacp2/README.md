@@ -111,7 +111,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlacp2()` corresponds to the reference LAPACK routine [`ZLACP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlacp2.f).
+-   `zlacp2()` corresponds to the reference LAPACK routine [`ZLACP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlacp2.f).
 
 </section>
 

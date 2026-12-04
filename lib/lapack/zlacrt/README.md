@@ -94,7 +94,7 @@ zlacrt.strided( N, x, strideX, offsetX, y, strideY, offsetY, c, s ) → Complex1
 
 ## Notes
 
--   `zlacrt()` corresponds to the reference LAPACK routine [`ZLACRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlacrt.f).
+-   `zlacrt()` corresponds to the reference LAPACK routine [`ZLACRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlacrt.f).
 
 </section>
 
@@ -128,7 +128,7 @@ console.log( 'cy:', cy );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLACRT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLACRT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

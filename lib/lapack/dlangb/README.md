@@ -108,7 +108,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlangb()` corresponds to the reference LAPACK routine [`DLANGB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlangb.f).
+-   `dlangb()` corresponds to the reference LAPACK routine [`DLANGB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlangb.f).
 
 </section>
 
@@ -142,7 +142,7 @@ console.log( 'Frobenius norm (diagonal): ' + v ); // eslint-disable-line no-cons
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANGB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANGB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -139,7 +139,7 @@ dlasq5.strided(
 
 ## Notes
 
--   `dlasq5()` corresponds to the reference LAPACK routine [`DLASQ5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasq5.f).
+-   `dlasq5()` corresponds to the reference LAPACK routine [`DLASQ5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasq5.f).
 
 </section>
 

@@ -141,7 +141,7 @@ An `info` status code: `0` on success. A positive value reports a numerical cond
 
 ## Notes
 
--   `dlarrc()` corresponds to the reference LAPACK routine [`DLARRC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarrc.f).
+-   `dlarrc()` corresponds to the reference LAPACK routine [`DLARRC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrc.f).
 
 </section>
 

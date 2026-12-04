@@ -145,7 +145,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgbsv()` corresponds to the reference LAPACK routine [`ZGBSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgbsv.f).
+-   `zgbsv()` corresponds to the reference LAPACK routine [`ZGBSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgbsv.f).
 
 </section>
 
@@ -201,7 +201,7 @@ console.log( info, reinterpret( B, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGBSV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGBSV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

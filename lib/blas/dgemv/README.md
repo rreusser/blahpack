@@ -156,7 +156,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dgemv()` corresponds to the reference BLAS routine [`DGEMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dgemv.f).
+-   `dgemv()` corresponds to the reference BLAS routine [`DGEMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dgemv.f).
 
 </section>
 
@@ -186,7 +186,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DGEMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DGEMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -218,7 +218,7 @@ Level 2 Blas routine. The vector and matrix arguments are not referenced when $N
 ## See also
 
 -   Other precisions: [`zgemv`](../zgemv)
--   Called by: [`dgbtrs`](../../lapack/dgbtrs), [`dgelss`](../../lapack/dgelss), [`dgeqrt2`](../../lapack/dgeqrt2), [`dgerfs`](../../lapack/dgerfs), [`dgetri`](../../lapack/dgetri), [`dgetv0`](../../arpack/dgetv0), [`dlabrd`](../../lapack/dlabrd), [`dlaeda`](../../lapack/dlaeda), [`dlahr2`](../../lapack/dlahr2), [`dlaqps`](../../lapack/dlaqps), [`dlarf`](../../lapack/dlarf), [`dlarft`](../../lapack/dlarft), [`dlarz`](../../lapack/dlarz), [`dlarzt`](../../lapack/dlarzt), [`dlasyf`](../../lapack/dlasyf), [`dlasyf_aa`](../../lapack/dlasyf_aa), [`dlasyf_rk`](../../lapack/dlasyf_rk), [`dlasyf_rook`](../../lapack/dlasyf_rook), [`dlatrd`](../../lapack/dlatrd), [`dlauu2`](../../lapack/dlauu2), [`dorbdb6`](../../lapack/dorbdb6), [`dpotf2`](../../lapack/dpotf2), [`dpstf2`](../../lapack/dpstf2), [`dpstrf`](../../lapack/dpstrf), [`dsaitr`](../../arpack/dsaitr), [`dsapps`](../../arpack/dsapps), [`dsbevx`](../../lapack/dsbevx), [`dsbgvx`](../../lapack/dsbgvx), [`dsptrs`](../../lapack/dsptrs), [`dsytrf_aa`](../../lapack/dsytrf_aa), [`dsytrs`](../../lapack/dsytrs), [`dsytrs_rook`](../../lapack/dsytrs_rook), [`dtgevc`](../../lapack/dtgevc), [`dtgsna`](../../lapack/dtgsna), [`dtgsy2`](../../lapack/dtgsy2), [`dtplqt2`](../../lapack/dtplqt2), [`dtpqrt2`](../../lapack/dtpqrt2), [`dtrevc`](../../lapack/dtrevc), [`dtrevc3`](../../lapack/dtrevc3)
+-   Called by: [`dgbtrs`](../../lapack/dgbtrs), [`dgelss`](../../lapack/dgelss), [`dgeqrt2`](../../lapack/dgeqrt2), [`dgerfs`](../../lapack/dgerfs), [`dgetri`](../../lapack/dgetri), [`dgetv0`](../../arpack/dgetv0), [`dlabrd`](../../lapack/dlabrd), [`dlaeda`](../../lapack/dlaeda), [`dlahr2`](../../lapack/dlahr2), [`dlaqps`](../../lapack/dlaqps), [`dlarf`](../../lapack/dlarf), [`dlarf1f`](../../lapack/dlarf1f), [`dlarf1l`](../../lapack/dlarf1l), [`dlarz`](../../lapack/dlarz), [`dlarzt`](../../lapack/dlarzt), [`dlasyf`](../../lapack/dlasyf), [`dlasyf_aa`](../../lapack/dlasyf_aa), [`dlasyf_rk`](../../lapack/dlasyf_rk), [`dlasyf_rook`](../../lapack/dlasyf_rook), [`dlatrd`](../../lapack/dlatrd), [`dlauu2`](../../lapack/dlauu2), [`dorbdb6`](../../lapack/dorbdb6), [`dpotf2`](../../lapack/dpotf2), [`dpstf2`](../../lapack/dpstf2), [`dpstrf`](../../lapack/dpstrf), [`dsaitr`](../../arpack/dsaitr), [`dsapps`](../../arpack/dsapps), [`dsbevx`](../../lapack/dsbevx), [`dsbgvx`](../../lapack/dsbgvx), [`dsptrs`](../../lapack/dsptrs), [`dsytrf_aa`](../../lapack/dsytrf_aa), [`dsytrs`](../../lapack/dsytrs), [`dsytrs_rook`](../../lapack/dsytrs_rook), [`dtgevc`](../../lapack/dtgevc), [`dtgsna`](../../lapack/dtgsna), [`dtgsy2`](../../lapack/dtgsy2), [`dtplqt2`](../../lapack/dtplqt2), [`dtpqrt2`](../../lapack/dtpqrt2), [`dtrevc`](../../lapack/dtrevc), [`dtrevc3`](../../lapack/dtrevc3)
 
 </section>
 

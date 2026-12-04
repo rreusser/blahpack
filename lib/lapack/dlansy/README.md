@@ -110,7 +110,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlansy()` corresponds to the reference LAPACK routine [`DLANSY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlansy.f).
+-   `dlansy()` corresponds to the reference LAPACK routine [`DLANSY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlansy.f).
 
 </section>
 
@@ -149,7 +149,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANSY`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANSY`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

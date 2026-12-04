@@ -221,7 +221,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgbrfs()` corresponds to the reference LAPACK routine [`DGBRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgbrfs.f).
+-   `dgbrfs()` corresponds to the reference LAPACK routine [`DGBRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgbrfs.f).
 
 </section>
 
@@ -271,7 +271,7 @@ console.log( 'berr: %d', berr[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGBRFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGBRFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

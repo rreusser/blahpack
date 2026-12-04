@@ -221,7 +221,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztgsna()` corresponds to the reference LAPACK routine [`ZTGSNA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztgsna.f).
+-   `ztgsna()` corresponds to the reference LAPACK routine [`ZTGSNA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztgsna.f).
 -   `job` is one of `'eigenvalues'`, `'eigenvectors'`, or `'both'`.
 -   `howmny` is one of `'all'` or `'selected'`.
 -   `A`, `B`, `VL`, `VR`, and `WORK` are `Complex128Array`s; `s` and `DIF` are `Float64Array`s.
@@ -268,7 +268,7 @@ console.log( 'm      =', m[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTGSNA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTGSNA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

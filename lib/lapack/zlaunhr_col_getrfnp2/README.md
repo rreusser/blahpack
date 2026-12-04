@@ -114,7 +114,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlaunhr_col_getrfnp2()` corresponds to the reference LAPACK routine [`ZLAUNHR_COL_GETRFNP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaunhr_col_getrfnp2.f).
+-   `zlaunhr_col_getrfnp2()` corresponds to the reference LAPACK routine [`ZLAUNHR_COL_GETRFNP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaunhr_col_getrfnp2.f).
 -   The factorization has the form `A - S = L*U`, where `S` is a diagonal sign matrix with `D(i) = -sign(Re(A(i,i)))` (after `i-1` Gaussian elimination steps). Because `|D(i,i)| = 1`, no pivoting is needed for stability.
 -   `A` is overwritten with the unit-lower-triangular factor `L` (below the diagonal) and the upper triangular factor `U` (on and above the diagonal). The diagonal entries of `U` are stored negated.
 -   This is an auxiliary routine used by `zunhr_col` for Householder reconstruction.
@@ -152,7 +152,7 @@ console.log( D ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAUNHR_COL_GETRFNP2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAUNHR_COL_GETRFNP2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

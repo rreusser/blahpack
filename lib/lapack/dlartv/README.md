@@ -105,7 +105,7 @@ For `i = 0, 1, ..., N-1`:
 
 ## Notes
 
--   `dlartv()` corresponds to the reference LAPACK routine [`DLARTV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlartv.f).
+-   `dlartv()` corresponds to the reference LAPACK routine [`DLARTV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlartv.f).
 
 </section>
 
@@ -146,7 +146,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARTV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARTV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

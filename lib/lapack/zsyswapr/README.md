@@ -102,7 +102,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zsyswapr()` corresponds to the reference LAPACK routine [`ZSYSWAPR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsyswapr.f).
+-   `zsyswapr()` corresponds to the reference LAPACK routine [`ZSYSWAPR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsyswapr.f).
 -   `zsyswapr` is used internally by the Bunch-Kaufman factorization routines (e.g., `zsytrf_rook`) to apply pivot interchanges to a complex symmetric matrix while preserving the upper- or lower-triangular storage layout.
 -   The matrix is complex *symmetric* (not Hermitian): diagonal and off-diagonal elements may have non-zero imaginary parts, and mirror elements are equal without conjugation.
 -   Indices `i1` and `i2` are zero-based and must satisfy `0 <= i1 <= i2 < N`. When `i1 === i2`, the call is a no-op.

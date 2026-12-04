@@ -157,7 +157,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlatrd()` corresponds to the reference LAPACK routine [`ZLATRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlatrd.f).
+-   `zlatrd()` corresponds to the reference LAPACK routine [`ZLATRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlatrd.f).
 
 </section>
 
@@ -202,7 +202,7 @@ console.log( e );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLATRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLATRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

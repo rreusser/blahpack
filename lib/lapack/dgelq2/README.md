@@ -115,7 +115,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgelq2()` corresponds to the reference LAPACK routine [`DGELQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgelq2.f).
+-   `dgelq2()` corresponds to the reference LAPACK routine [`DGELQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgelq2.f).
 
 </section>
 
@@ -155,7 +155,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGELQ2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGELQ2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -194,7 +194,7 @@ where $\tau$ is a real scalar, and v is a real vector with $v(1:i-1) = 0$ and $v
 ## See also
 
 -   Other precisions: [`zgelq2`](../zgelq2)
--   Calls: [`dlarf`](../dlarf), [`dlarfg`](../dlarfg)
+-   Calls: [`dlarf1f`](../dlarf1f), [`dlarfg`](../dlarfg)
 -   Called by: [`dgelqf`](../dgelqf)
 
 </section>

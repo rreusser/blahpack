@@ -155,7 +155,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zla_hercond_c()` corresponds to the reference LAPACK routine [`ZLA_HERCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_hercond_c.f).
+-   `zla_hercond_c()` corresponds to the reference LAPACK routine [`ZLA_HERCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_hercond_c.f).
 -   The routine assumes that `A` is a Hermitian indefinite matrix whose upper or lower triangle is stored in column-major order. Only the triangle indicated by `uplo` is referenced; the diagonal entries are treated as real.
 -   `AF` must contain the Bunch-Kaufman factorization produced by `zhetrf`, and `IPIV` must hold the associated pivot indices.
 -   When `capply` is `true`, the routine estimates the reciprocal infinity-norm condition number of `A * inv(diag(C))`; otherwise, it estimates the reciprocal infinity-norm condition number of `A` (the scaling vector `C` is ignored).
@@ -222,7 +222,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_HERCOND_C`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_HERCOND_C`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

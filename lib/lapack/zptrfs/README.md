@@ -211,7 +211,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zptrfs()` corresponds to the reference LAPACK routine [`ZPTRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zptrfs.f).
+-   `zptrfs()` corresponds to the reference LAPACK routine [`ZPTRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zptrfs.f).
 
 </section>
 
@@ -268,7 +268,7 @@ console.log( info, reinterpret( X, 0 ), FERR, BERR );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPTRFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPTRFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

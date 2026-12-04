@@ -178,7 +178,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dstein()` corresponds to the reference LAPACK routine [`DSTEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dstein.f).
+-   `dstein()` corresponds to the reference LAPACK routine [`DSTEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstein.f).
 
 </section>
 
@@ -224,7 +224,7 @@ console.log( info, Z );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSTEIN`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSTEIN`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

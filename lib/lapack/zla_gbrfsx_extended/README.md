@@ -443,7 +443,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zla_gbrfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_GBRFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_gbrfsx_extended.f).
+-   `zla_gbrfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_GBRFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_gbrfsx_extended.f).
 -   Extended-precision residual paths (`BLAS_ZGBMV_X`, `BLAS_ZGBMV2_X`) are not available in this build; the routine always uses the standard `zgbmv` residual. The `prec_type` parameter is accepted for API compatibility but has no effect.
 
 </section>
@@ -496,7 +496,7 @@ console.log( BERR_OUT ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_GBRFSX_EXTENDED`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_GBRFSX_EXTENDED`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

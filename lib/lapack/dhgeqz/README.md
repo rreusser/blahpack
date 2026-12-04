@@ -221,7 +221,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dhgeqz()` corresponds to the reference LAPACK routine [`DHGEQZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dhgeqz.f).
+-   `dhgeqz()` corresponds to the reference LAPACK routine [`DHGEQZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dhgeqz.f).
 -   The generalized eigenvalues are `(ALPHAR(j) + i*ALPHAI(j)) / BETA(j)`, for j = 0, ..., N-1.
 -   `H` must be in upper Hessenberg form and `T` must be in upper triangular form on entry.
 -   The function returns INFO: 0 on success, j+1 if the j-th eigenvalue failed to converge, N+1 or N+2 for unexpected failures.
@@ -263,7 +263,7 @@ console.log( 'BETA:', BETA ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DHGEQZ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DHGEQZ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

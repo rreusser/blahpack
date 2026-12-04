@@ -179,7 +179,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dormbr()` corresponds to the reference LAPACK routine [`DORMBR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dormbr.f).
+-   `dormbr()` corresponds to the reference LAPACK routine [`DORMBR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dormbr.f).
 
 </section>
 
@@ -220,7 +220,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORMBR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORMBR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

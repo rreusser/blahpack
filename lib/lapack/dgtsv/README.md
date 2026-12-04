@@ -142,7 +142,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgtsv()` corresponds to the reference LAPACK routine [`DGTSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgtsv.f).
+-   `dgtsv()` corresponds to the reference LAPACK routine [`DGTSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgtsv.f).
 
 </section>
 
@@ -183,7 +183,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGTSV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGTSV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

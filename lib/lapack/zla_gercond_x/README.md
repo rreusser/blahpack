@@ -151,7 +151,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zla_gercond_x()` corresponds to the reference LAPACK routine [`ZLA_GERCOND_X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_gercond_x.f).
+-   `zla_gercond_x()` corresponds to the reference LAPACK routine [`ZLA_GERCOND_X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_gercond_x.f).
 -   The input matrix `AF` must be the LU factorization produced by `zgetrf`.
 -   `WORK` must have length at least `2*N` complex elements; `RWORK` must have length at least `N` doubles.
 -   `X` is a complex scaling vector: this routine estimates the condition number of `op(A) * diag(X)`.
@@ -210,7 +210,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_GERCOND_X`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_GERCOND_X`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

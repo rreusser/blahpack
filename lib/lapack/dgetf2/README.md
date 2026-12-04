@@ -126,7 +126,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgetf2()` corresponds to the reference LAPACK routine [`DGETF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgetf2.f).
+-   `dgetf2()` corresponds to the reference LAPACK routine [`DGETF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetf2.f).
 
 </section>
 
@@ -164,7 +164,7 @@ console.log( 'IPIV:', IPIV );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGETF2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGETF2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

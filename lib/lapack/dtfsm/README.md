@@ -87,7 +87,7 @@ dtfsm(
 - `M`: On entry, M specifies the number of rows of B. M must be at least zero. Unchanged on exit.
 - `N`: On entry, N specifies the number of columns of B. N must be at least zero. Unchanged on exit.
 - `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$. When $\alpha$ is zero then A is not referenced and B need not be set before entry. Unchanged on exit.
-- `A`: $\mathrm{NT} = N \, (N+1)/2$. On entry, the matrix A in RFP Format. RFP Format is described by `TRANSR`, `UPLO` and N as follows: If `TRANSR='N'` then RFP A is (0:N,0:K-1) when N is even; $K=N/2$. RFP A is (0:N-1,0:K) when N is odd; $K=N/2$. If `TRANSR = 'T'` then RFP is the transpose of RFP A as defined when `TRANSR = 'N'`. The contents of RFP A are defined by `UPLO` as follows: If `UPLO = 'U'` the RFP A contains the NT elements of upper packed A either in normal or transpose Format. If `UPLO = 'L'` the RFP A contains the NT elements of lower packed A either in normal or transpose Format. The LDA of RFP A is (N+1)/2 when `TRANSR = 'T'`. When `TRANSR` is 'N' the LDA is N+1 when N is even and is N when is odd. See the Note below for more details. Unchanged on exit.
+- `A`: $\mathrm{NT} = N \, (N+1)/2$ if `SIDE='R'` and $\mathrm{NT} = M \, (M+1)/2$ otherwise. On entry, the matrix A in RFP Format. RFP Format is described by `TRANSR`, `UPLO` and N as follows: If `TRANSR='N'` then RFP A is (0:N,0:K-1) when N is even; $K=N/2$. RFP A is (0:N-1,0:K) when N is odd; $K=N/2$. If `TRANSR = 'T'` then RFP is the transpose of RFP A as defined when `TRANSR = 'N'`. The contents of RFP A are defined by `UPLO` as follows: If `UPLO = 'U'` the RFP A contains the NT elements of upper packed A either in normal or transpose Format. If `UPLO = 'L'` the RFP A contains the NT elements of lower packed A either in normal or transpose Format. The LDA of RFP A is (N+1)/2 when `TRANSR = 'T'`. When `TRANSR` is 'N' the LDA is N+1 when N is even and is N when is odd. See the Note below for more details. Unchanged on exit.
 - `B`: Before entry, the leading m by n part of the array B must contain the right-hand side matrix B, and on exit is overwritten by the solution matrix X.
 
 </details>
@@ -186,7 +186,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `M`: On entry, M specifies the number of rows of B. M must be at least zero. Unchanged on exit.
 - `N`: On entry, N specifies the number of columns of B. N must be at least zero. Unchanged on exit.
 - `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$. When $\alpha$ is zero then A is not referenced and B need not be set before entry. Unchanged on exit.
-- `A`: $\mathrm{NT} = N \, (N+1)/2$. On entry, the matrix A in RFP Format. RFP Format is described by `TRANSR`, `UPLO` and N as follows: If `TRANSR='N'` then RFP A is (0:N,0:K-1) when N is even; $K=N/2$. RFP A is (0:N-1,0:K) when N is odd; $K=N/2$. If `TRANSR = 'T'` then RFP is the transpose of RFP A as defined when `TRANSR = 'N'`. The contents of RFP A are defined by `UPLO` as follows: If `UPLO = 'U'` the RFP A contains the NT elements of upper packed A either in normal or transpose Format. If `UPLO = 'L'` the RFP A contains the NT elements of lower packed A either in normal or transpose Format. The LDA of RFP A is (N+1)/2 when `TRANSR = 'T'`. When `TRANSR` is 'N' the LDA is N+1 when N is even and is N when is odd. See the Note below for more details. Unchanged on exit.
+- `A`: $\mathrm{NT} = N \, (N+1)/2$ if `SIDE='R'` and $\mathrm{NT} = M \, (M+1)/2$ otherwise. On entry, the matrix A in RFP Format. RFP Format is described by `TRANSR`, `UPLO` and N as follows: If `TRANSR='N'` then RFP A is (0:N,0:K-1) when N is even; $K=N/2$. RFP A is (0:N-1,0:K) when N is odd; $K=N/2$. If `TRANSR = 'T'` then RFP is the transpose of RFP A as defined when `TRANSR = 'N'`. The contents of RFP A are defined by `UPLO` as follows: If `UPLO = 'U'` the RFP A contains the NT elements of upper packed A either in normal or transpose Format. If `UPLO = 'L'` the RFP A contains the NT elements of lower packed A either in normal or transpose Format. The LDA of RFP A is (N+1)/2 when `TRANSR = 'T'`. When `TRANSR` is 'N' the LDA is N+1 when N is even and is N when is odd. See the Note below for more details. Unchanged on exit.
 - `B`: Before entry, the leading m by n part of the array B must contain the right-hand side matrix B, and on exit is overwritten by the solution matrix X.
 
 </details>
@@ -211,7 +211,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dtfsm()` corresponds to the reference LAPACK routine [`DTFSM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtfsm.f).
+-   `dtfsm()` corresponds to the reference LAPACK routine [`DTFSM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtfsm.f).
 
 </section>
 
@@ -248,7 +248,7 @@ console.log( B );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTFSM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTFSM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

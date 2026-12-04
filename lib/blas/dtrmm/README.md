@@ -195,7 +195,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dtrmm()` corresponds to the reference BLAS routine [`DTRMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dtrmm.f).
+-   `dtrmm()` corresponds to the reference BLAS routine [`DTRMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dtrmm.f).
 
 </section>
 
@@ -224,7 +224,7 @@ console.log( B ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DTRMM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DTRMM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -260,7 +260,7 @@ Level 3 Blas routine.
 ## See also
 
 -   Other precisions: [`ztrmm`](../ztrmm)
--   Called by: [`dgehrd`](../../lapack/dgehrd), [`dgelqt3`](../../lapack/dgelqt3), [`dgeqrt3`](../../lapack/dgeqrt3), [`dlahr2`](../../lapack/dlahr2), [`dlarfb`](../../lapack/dlarfb), [`dlarfb_gett`](../../lapack/dlarfb_gett), [`dlarzb`](../../lapack/dlarzb), [`dlauum`](../../lapack/dlauum), [`dorm22`](../../lapack/dorm22), [`dpftri`](../../lapack/dpftri), [`dsygst`](../../lapack/dsygst), [`dsygv`](../../lapack/dsygv), [`dsygvx`](../../lapack/dsygvx), [`dsytri2x`](../../lapack/dsytri2x), [`dsytri_3x`](../../lapack/dsytri_3x), [`dtftri`](../../lapack/dtftri), [`dtprfb`](../../lapack/dtprfb), [`dtrtri`](../../lapack/dtrtri)
+-   Called by: [`dgehrd`](../../lapack/dgehrd), [`dgelqt3`](../../lapack/dgelqt3), [`dgeqrt3`](../../lapack/dgeqrt3), [`dlahr2`](../../lapack/dlahr2), [`dlarfb`](../../lapack/dlarfb), [`dlarfb_gett`](../../lapack/dlarfb_gett), [`dlarft`](../../lapack/dlarft), [`dlarzb`](../../lapack/dlarzb), [`dlauum`](../../lapack/dlauum), [`dorm22`](../../lapack/dorm22), [`dpftri`](../../lapack/dpftri), [`dsygst`](../../lapack/dsygst), [`dsygv`](../../lapack/dsygv), [`dsygvx`](../../lapack/dsygvx), [`dsytri2x`](../../lapack/dsytri2x), [`dsytri_3x`](../../lapack/dsytri_3x), [`dtftri`](../../lapack/dtftri), [`dtprfb`](../../lapack/dtprfb), [`dtrtri`](../../lapack/dtrtri)
 
 </section>
 

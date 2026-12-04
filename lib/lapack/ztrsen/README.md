@@ -194,7 +194,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztrsen()` corresponds to the reference LAPACK routine [`ZTRSEN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztrsen.f).
+-   `ztrsen()` corresponds to the reference LAPACK routine [`ZTRSEN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrsen.f).
 
 </section>
 
@@ -246,7 +246,7 @@ console.log( info, M[ 0 ], s[ 0 ], sep[ 0 ], reinterpret( W, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTRSEN`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTRSEN`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

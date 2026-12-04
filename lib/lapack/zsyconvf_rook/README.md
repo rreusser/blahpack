@@ -208,7 +208,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsyconvf_rook()` corresponds to the reference LAPACK routine [`ZSYCONVF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsyconvf_rook.f).
+-   `zsyconvf_rook()` corresponds to the reference LAPACK routine [`ZSYCONVF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsyconvf_rook.f).
 -   Converts between the `zsytrf_rook` and `zsytrf_rk` (or `zsytrf_bk`) factorization output formats for a complex symmetric matrix.
 -   `way = 'convert'` extracts the off-diagonal entries of 2x2 diagonal blocks of `D` into `E` and then applies the rook pivoting permutations to the triangular factor. `way = 'revert'` undoes both steps in reverse order.
 -   `IPIV` is used in-place and is NOT reformatted by this routine.
@@ -245,7 +245,7 @@ console.log( info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYCONVF_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYCONVF_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

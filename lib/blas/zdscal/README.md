@@ -75,7 +75,7 @@ zdscal.strided( N, alpha, x, strideX, offsetX ) → Complex128Array
 
 ## Notes
 
--   `zdscal()` corresponds to the reference BLAS routine [`ZDSCAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zdscal.f).
+-   `zdscal()` corresponds to the reference BLAS routine [`ZDSCAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zdscal.f).
 
 </section>
 
@@ -110,7 +110,7 @@ console.log( reinterpret( zx, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZDSCAL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZDSCAL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

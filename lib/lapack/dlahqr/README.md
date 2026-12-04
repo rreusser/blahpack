@@ -176,7 +176,7 @@ where U is the orthogonal matrix in (\*) (regardless of the value of `WANTT`.)
 
 ## Notes
 
--   `dlahqr()` corresponds to the reference LAPACK routine [`DLAHQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlahqr.f).
+-   `dlahqr()` corresponds to the reference LAPACK routine [`DLAHQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlahqr.f).
 
 </section>
 
@@ -218,7 +218,7 @@ console.log( WR, WI );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAHQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAHQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

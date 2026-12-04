@@ -88,7 +88,7 @@ Checks whether infinity and NaN arithmetic is safe, using alternative indexing s
 
 ## Notes
 
--   `ieeeck()` corresponds to the reference LAPACK routine [`IEEECK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ieeeck.f).
+-   `ieeeck()` corresponds to the reference LAPACK routine [`IEEECK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ieeeck.f).
 
 </section>
 
@@ -116,7 +116,7 @@ console.log( ieeeck.strided( 1, 0.0, 1.0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `IEEECK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `IEEECK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

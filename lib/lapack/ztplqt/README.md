@@ -145,7 +145,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztplqt()` corresponds to the reference LAPACK routine [`ZTPLQT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztplqt.f).
+-   `ztplqt()` corresponds to the reference LAPACK routine [`ZTPLQT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztplqt.f).
 -   `A` is an `M`-by-`M` lower triangular complex matrix; on exit it contains the lower triangular factor `L` of the LQ factorization of `[A, B]`.
 -   `B` is an `M`-by-`N` pentagonal complex matrix whose first `N - l` columns are rectangular and whose last `l` columns form a lower trapezoidal block; on exit it contains the Householder reflector representation `V`.
 -   `T` stores the `mb`-by-`mb` upper triangular block reflector factors `T1, T2, ..., TB` for each panel, packed side-by-side as an `mb`-by-`M` matrix `T = [T1 T2 ... TB]`.
@@ -264,7 +264,7 @@ console.log( T ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTPLQT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTPLQT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

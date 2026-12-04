@@ -181,7 +181,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zungtsqr()` corresponds to the reference LAPACK routine [`ZUNGTSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zungtsqr.f).
+-   `zungtsqr()` corresponds to the reference LAPACK routine [`ZUNGTSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zungtsqr.f).
 -   `Q` is formed by applying the unitary factor `Q` (from `zlatsqr`) to the `M`-by-`N` identity via `zlamtsqr` and copying the result back into `A`.
 
 </section>
@@ -239,7 +239,7 @@ console.log( reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNGTSQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNGTSQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

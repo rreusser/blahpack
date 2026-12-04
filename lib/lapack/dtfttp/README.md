@@ -125,7 +125,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtfttp()` corresponds to the reference LAPACK routine [`DTFTTP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtfttp.f).
+-   `dtfttp()` corresponds to the reference LAPACK routine [`DTFTTP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtfttp.f).
 
 </section>
 
@@ -164,7 +164,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTFTTP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTFTTP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

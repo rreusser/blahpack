@@ -69,7 +69,7 @@ zladiv.strided( x, offsetX, y, offsetY, out, offsetOut ) → Complex128Array
 
 ## Notes
 
--   `zladiv()` corresponds to the reference LAPACK routine [`ZLADIV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zladiv.f).
+-   `zladiv()` corresponds to the reference LAPACK routine [`ZLADIV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zladiv.f).
 
 </section>
 
@@ -109,7 +109,7 @@ console.log( reinterpret( outs, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLADIV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLADIV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

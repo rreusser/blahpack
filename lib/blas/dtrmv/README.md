@@ -161,7 +161,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dtrmv()` corresponds to the reference BLAS routine [`DTRMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dtrmv.f).
+-   `dtrmv()` corresponds to the reference BLAS routine [`DTRMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dtrmv.f).
 
 </section>
 
@@ -190,7 +190,7 @@ console.log( x ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DTRMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DTRMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -222,7 +222,7 @@ Level 2 Blas routine. The vector and matrix arguments are not referenced when $N
 ## See also
 
 -   Other precisions: [`ztrmv`](../ztrmv)
--   Called by: [`dgeqrt2`](../../lapack/dgeqrt2), [`dlahr2`](../../lapack/dlahr2), [`dlarft`](../../lapack/dlarft), [`dlarzt`](../../lapack/dlarzt), [`dsygs2`](../../lapack/dsygs2), [`dtplqt2`](../../lapack/dtplqt2), [`dtpqrt2`](../../lapack/dtpqrt2), [`dtrrfs`](../../lapack/dtrrfs), [`dtrti2`](../../lapack/dtrti2)
+-   Called by: [`dgeqrt2`](../../lapack/dgeqrt2), [`dlahr2`](../../lapack/dlahr2), [`dlarzt`](../../lapack/dlarzt), [`dsygs2`](../../lapack/dsygs2), [`dtplqt2`](../../lapack/dtplqt2), [`dtpqrt2`](../../lapack/dtpqrt2), [`dtrrfs`](../../lapack/dtrrfs), [`dtrti2`](../../lapack/dtrti2)
 
 </section>
 

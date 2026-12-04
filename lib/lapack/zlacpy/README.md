@@ -111,7 +111,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlacpy()` corresponds to the reference LAPACK routine [`ZLACPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlacpy.f).
+-   `zlacpy()` corresponds to the reference LAPACK routine [`ZLACPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlacpy.f).
 
 </section>
 
@@ -154,7 +154,7 @@ console.log( reinterpret( B, 0 ) ); // eslint-disable-line no-console
 ## See also
 
 -   Other precisions: [`dlacpy`](../dlacpy)
--   Called by: [`zgbsvx`](../zgbsvx), [`zgees`](../zgees), [`zgeev`](../zgeev), [`zgeevx`](../zgeevx), [`zgelss`](../zgelss), [`zgesvd`](../zgesvd), [`zgesvx`](../zgesvx), [`zgges`](../zgges), [`zggev`](../zggev), [`zggevx`](../zggevx), [`zggsvp3`](../zggsvp3), [`zgtsvx`](../zgtsvx), [`zhbevx`](../zhbevx), [`zhbgvx`](../zhbgvx), [`zheevx`](../zheevx), [`zhesvx`](../zhesvx), [`zhpsvx`](../zhpsvx), [`zhseqr`](../zhseqr), [`zlahr2`](../zlahr2), [`zlaqr0`](../zlaqr0), [`zlaqr2`](../zlaqr2), [`zlaqr3`](../zlaqr3), [`zlaqr4`](../zlaqr4), [`zlaqr5`](../zlaqr5), [`zpbsvx`](../zpbsvx), [`zposvx`](../zposvx), [`zppsvx`](../zppsvx), [`zptsvx`](../zptsvx), [`zspsvx`](../zspsvx), [`zsysvx`](../zsysvx), [`ztgex2`](../ztgex2), [`ztgsen`](../ztgsen), [`ztgsna`](../ztgsna), [`ztgsyl`](../ztgsyl), [`ztrevc3`](../ztrevc3), [`ztrsen`](../ztrsen), [`ztrsna`](../ztrsna), [`zunm22`](../zunm22)
+-   Called by: [`zgbsvx`](../zgbsvx), [`zgees`](../zgees), [`zgeev`](../zgeev), [`zgeevx`](../zgeevx), [`zgelss`](../zgelss), [`zgesvd`](../zgesvd), [`zgesvx`](../zgesvx), [`zgges`](../zgges), [`zggev`](../zggev), [`zggevx`](../zggevx), [`zggsvp3`](../zggsvp3), [`zgtsvx`](../zgtsvx), [`zhbevx`](../zhbevx), [`zhbgvx`](../zhbgvx), [`zheevx`](../zheevx), [`zhesvx`](../zhesvx), [`zhpsvx`](../zhpsvx), [`zhseqr`](../zhseqr), [`zlahr2`](../zlahr2), [`zlaqr0`](../zlaqr0), [`zlaqr2`](../zlaqr2), [`zlaqr3`](../zlaqr3), [`zlaqr4`](../zlaqr4), [`zlaqr5`](../zlaqr5), [`zlarft`](../zlarft), [`zpbsvx`](../zpbsvx), [`zposvx`](../zposvx), [`zppsvx`](../zppsvx), [`zptsvx`](../zptsvx), [`zspsvx`](../zspsvx), [`zsysvx`](../zsysvx), [`ztgex2`](../ztgex2), [`ztgsen`](../ztgsen), [`ztgsna`](../ztgsna), [`ztgsyl`](../ztgsyl), [`ztrevc3`](../ztrevc3), [`ztrsen`](../ztrsen), [`ztrsna`](../ztrsna), [`zunm22`](../zunm22)
 
 </section>
 

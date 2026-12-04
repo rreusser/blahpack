@@ -148,7 +148,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zla_geamv()` corresponds to the reference LAPACK routine [`ZLA_GEAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_geamv.f).
+-   `zla_geamv()` corresponds to the reference LAPACK routine [`ZLA_GEAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_geamv.f).
 -   To protect against underflow, components in the resulting vector are perturbed away from zero by `(N+1)` times the underflow threshold. "Symbolically" zero components (where every contributing product has a zero operand) are not perturbed.
 -   Absolute values use the CABS1 norm: `|re(z)| + |im(z)|` (not the true modulus).
 -   This routine is primarily used in calculating error bounds for iterative refinement.
@@ -191,7 +191,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_GEAMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_GEAMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

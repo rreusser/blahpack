@@ -162,7 +162,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsycon()` corresponds to the reference LAPACK routine [`DSYCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsycon.f).
+-   `dsycon()` corresponds to the reference LAPACK routine [`DSYCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsycon.f).
 
 </section>
 
@@ -205,7 +205,7 @@ console.log( info, rcond[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYCON`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYCON`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -205,7 +205,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsprfs()` corresponds to the reference LAPACK routine [`ZSPRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsprfs.f).
+-   `zsprfs()` corresponds to the reference LAPACK routine [`ZSPRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsprfs.f).
 
 </section>
 
@@ -247,7 +247,7 @@ console.log( 'BERR:', BERR[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSPRFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSPRFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

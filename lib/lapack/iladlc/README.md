@@ -86,7 +86,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `iladlc()` corresponds to the reference LAPACK routine [`ILADLC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/iladlc.f).
+-   `iladlc()` corresponds to the reference LAPACK routine [`ILADLC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/iladlc.f).
 
 </section>
 
@@ -124,7 +124,7 @@ console.log( out );
 
 ## See also
 
--   Called by: [`dlarf`](../dlarf)
+-   Called by: [`dlarf`](../dlarf), [`dlarf1f`](../dlarf1f), [`dlarf1l`](../dlarf1l)
 
 </section>
 

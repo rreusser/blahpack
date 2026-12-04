@@ -121,7 +121,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlarrk()` corresponds to the reference LAPACK routine [`DLARRK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarrk.f).
+-   `dlarrk()` corresponds to the reference LAPACK routine [`DLARRK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrk.f).
 -   `dlarrk` is a helper routine used internally by `dlarrd` to refine individual eigenvalues via bisection on the Sturm count of a symmetric tridiagonal matrix.
 -   The eigenvalue is refined within the interval `[gl, gu]`, which is widened slightly to ensure the target eigenvalue is bracketed.
 
@@ -162,7 +162,7 @@ console.log( 'Third eigenvalue: %d (error: %d, info: %d)', w[ 0 ], werr[ 0 ], in
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARRK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARRK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

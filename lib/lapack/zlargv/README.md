@@ -100,7 +100,7 @@ sines, and `c` receives the real cosines of the plane rotations.
 
 ## Notes
 
--   `zlargv()` corresponds to the reference LAPACK routine [`ZLARGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlargv.f).
+-   `zlargv()` corresponds to the reference LAPACK routine [`ZLARGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlargv.f).
 
 </section>
 
@@ -134,7 +134,7 @@ console.log( 'y (sines):', reinterpret( y, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARGV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARGV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -131,7 +131,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtplqt2()` corresponds to the reference LAPACK routine [`DTPLQT2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtplqt2.f).
+-   `dtplqt2()` corresponds to the reference LAPACK routine [`DTPLQT2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtplqt2.f).
 -   `A` is an `M`-by-`M` lower triangular matrix; on exit it contains the lower triangular factor `L`.
 -   `B` is an `M`-by-`N` pentagonal matrix whose first `N - l` columns are rectangular and whose last `l` columns form a lower trapezoidal block; on exit it contains the Householder reflector representation `V`.
 -   `T` is the `M`-by-`M` upper triangular factor of the compact-WY block reflector.
@@ -168,7 +168,7 @@ console.log( T ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTPLQT2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTPLQT2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

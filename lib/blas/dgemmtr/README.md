@@ -46,6 +46,50 @@ dgemmtr(
 | `C` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input/output matrix (only the `uplo` triangle is accessed) |
 | ↳ `LDC` | `PositiveInteger` | Leading dimension of `C`<br>Requires `LDC ≥ max(1, N)` |
 
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: On entry, `UPLO` specifies whether the lower or the upper triangular part of C is access and updated.
+
+  `UPLO = 'L'` or 'l', the lower triangular part of C is used.
+
+  `UPLO = 'U'` or 'u', the upper triangular part of C is used.
+- `transa`: On entry, `TRANSA` specifies the form of op( A ) to be used in the matrix multiplication as follows:
+
+  $$
+  \mathrm{TRANSA} = \text{'N'} \quad\text{or}\quad \text{'n'}, \operatorname{op}( A ) = A
+  $$
+
+  $$
+  \mathrm{TRANSA} = \text{'T'} \quad\text{or}\quad \text{'t'}, \operatorname{op}( A ) = A^T
+  $$
+
+  $$
+  \mathrm{TRANSA} = \text{'C'} \quad\text{or}\quad \text{'c'}, \operatorname{op}( A ) = A^T
+  $$
+- `transb`: On entry, `TRANSB` specifies the form of op( B ) to be used in the matrix multiplication as follows:
+
+  $$
+  \mathrm{TRANSB} = \text{'N'} \quad\text{or}\quad \text{'n'}, \operatorname{op}( B ) = B
+  $$
+
+  $$
+  \mathrm{TRANSB} = \text{'T'} \quad\text{or}\quad \text{'t'}, \operatorname{op}( B ) = B^T
+  $$
+
+  $$
+  \mathrm{TRANSB} = \text{'C'} \quad\text{or}\quad \text{'c'}, \operatorname{op}( B ) = B^T
+  $$
+- `N`: On entry, N specifies the number of rows and columns of the matrix C, the number of columns of op(B) and the number of rows of op(A). N must be at least zero.
+- `K`: On entry, K specifies the number of columns of the matrix op( A ) and the number of rows of the matrix op( B ). K must be at least zero.
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$.
+- `A`: k when `TRANSA = 'N'` or 'n', and is n otherwise. Before entry with `TRANSA = 'N'` or 'n', the leading n by k part of the array A must contain the matrix A, otherwise the leading k by m part of the array A must contain the matrix A.
+- `B`: n when `TRANSB = 'N'` or 'n', and is k otherwise. Before entry with `TRANSB = 'N'` or 'n', the leading k by n part of the array B must contain the matrix B, otherwise the leading n by k part of the array B must contain the matrix B.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$. When `BETA` is supplied as zero then C need not be set on input.
+- `C`: Before entry, the leading n by n part of the array C must contain the matrix C, except when $\beta$ is zero, in which case C need not be set on entry. On exit, the upper or lower triangular part of the matrix C is overwritten by the n by n matrix ( $\alpha$\*op( A )\*op( B ) + $\beta$\*C ).
+
+</details>
+
 **Returns** `Float64Array`: `C`
 
 **Throws**
@@ -104,6 +148,50 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideC2` | `integer` | Stride of the second dimension of `C` |
 | ↳ `offsetC` | `NonNegativeInteger` | Starting index for `C` |
 
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: On entry, `UPLO` specifies whether the lower or the upper triangular part of C is access and updated.
+
+  `UPLO = 'L'` or 'l', the lower triangular part of C is used.
+
+  `UPLO = 'U'` or 'u', the upper triangular part of C is used.
+- `transa`: On entry, `TRANSA` specifies the form of op( A ) to be used in the matrix multiplication as follows:
+
+  $$
+  \mathrm{TRANSA} = \text{'N'} \quad\text{or}\quad \text{'n'}, \operatorname{op}( A ) = A
+  $$
+
+  $$
+  \mathrm{TRANSA} = \text{'T'} \quad\text{or}\quad \text{'t'}, \operatorname{op}( A ) = A^T
+  $$
+
+  $$
+  \mathrm{TRANSA} = \text{'C'} \quad\text{or}\quad \text{'c'}, \operatorname{op}( A ) = A^T
+  $$
+- `transb`: On entry, `TRANSB` specifies the form of op( B ) to be used in the matrix multiplication as follows:
+
+  $$
+  \mathrm{TRANSB} = \text{'N'} \quad\text{or}\quad \text{'n'}, \operatorname{op}( B ) = B
+  $$
+
+  $$
+  \mathrm{TRANSB} = \text{'T'} \quad\text{or}\quad \text{'t'}, \operatorname{op}( B ) = B^T
+  $$
+
+  $$
+  \mathrm{TRANSB} = \text{'C'} \quad\text{or}\quad \text{'c'}, \operatorname{op}( B ) = B^T
+  $$
+- `N`: On entry, N specifies the number of rows and columns of the matrix C, the number of columns of op(B) and the number of rows of op(A). N must be at least zero.
+- `K`: On entry, K specifies the number of columns of the matrix op( A ) and the number of rows of the matrix op( B ). K must be at least zero.
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$.
+- `A`: k when `TRANSA = 'N'` or 'n', and is n otherwise. Before entry with `TRANSA = 'N'` or 'n', the leading n by k part of the array A must contain the matrix A, otherwise the leading k by m part of the array A must contain the matrix A.
+- `B`: n when `TRANSB = 'N'` or 'n', and is k otherwise. Before entry with `TRANSB = 'N'` or 'n', the leading k by n part of the array B must contain the matrix B, otherwise the leading n by k part of the array B must contain the matrix B.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$. When `BETA` is supplied as zero then C need not be set on input.
+- `C`: Before entry, the leading n by n part of the array C must contain the matrix C, except when $\beta$ is zero, in which case C need not be set on entry. On exit, the upper or lower triangular part of the matrix C is overwritten by the n by n matrix ( $\alpha$\*op( A )\*op( B ) + $\beta$\*C ).
+
+</details>
+
 **Returns** `Float64Array`: `C`
 
 **Throws**
@@ -118,6 +206,16 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </section>
 
 <!-- /.usage -->
+
+<section class="notes">
+
+## Notes
+
+-   `dgemmtr()` corresponds to the reference BLAS routine [`DGEMMTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dgemmtr.f).
+
+</section>
+
+<!-- /.notes -->
 
 <section class="examples">
 
@@ -140,11 +238,46 @@ console.log( C ); // eslint-disable-line no-console
 
 <!-- /.examples -->
 
+<section class="reference-notes">
+
+## Reference notes
+
+The mathematical description from the reference BLAS 3.12.1 source of `DGEMMTR`. Indices are the 1-based Fortran indices of the source.
+
+### Purpose
+
+DGEMMTR performs one of the matrix-matrix operations
+
+$$
+C := \alpha \, \operatorname{op}( A ) \, \operatorname{op}( B ) + \beta \, C
+$$
+
+where op( X ) is one of
+
+$$
+\operatorname{op}( X ) = X \quad\text{or}\quad \operatorname{op}( X ) = X^T
+$$
+
+$\alpha$ and $\beta$ are scalars, and A, B and C are matrices, with op( A ) an n by k matrix, op( B ) a k by n matrix and C an n by n matrix. Thereby, the routine only accesses and updates the upper or lower triangular part of the result matrix C. This behaviour can be used if the resulting matrix C is known to be symmetric.
+
+### Further Details
+
+Level 3 Blas routine.
+
+-- Written on 19-July-2023.
+
+Martin Koehler, MPI Magdeburg
+
+</section>
+
+<!-- /.reference-notes -->
+
 <section class="related">
 
 ## See also
 
 -   Other precisions: [`zgemmtr`](../zgemmtr)
+-   Called by: [`dlasyf`](../../lapack/dlasyf), [`dlasyf_rk`](../../lapack/dlasyf_rk), [`dlasyf_rook`](../../lapack/dlasyf_rook)
 
 </section>
 

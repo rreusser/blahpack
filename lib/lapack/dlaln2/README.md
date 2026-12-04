@@ -175,7 +175,7 @@ An error flag. It will be set to zero if no error occurs, a negative number if a
 
 ## Notes
 
--   `dlaln2()` corresponds to the reference LAPACK routine [`DLALN2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaln2.f).
+-   `dlaln2()` corresponds to the reference LAPACK routine [`DLALN2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaln2.f).
 
 </section>
 
@@ -229,7 +229,7 @@ console.log( X );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLALN2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLALN2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

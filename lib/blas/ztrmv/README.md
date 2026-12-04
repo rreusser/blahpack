@@ -161,7 +161,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `ztrmv()` corresponds to the reference BLAS routine [`ZTRMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/ztrmv.f).
+-   `ztrmv()` corresponds to the reference BLAS routine [`ZTRMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/ztrmv.f).
 
 </section>
 
@@ -198,7 +198,7 @@ console.log( reinterpret( x, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZTRMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZTRMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -230,7 +230,7 @@ Level 2 Blas routine. The vector and matrix arguments are not referenced when $N
 ## See also
 
 -   Other precisions: [`dtrmv`](../dtrmv)
--   Called by: [`zgeqrt2`](../../lapack/zgeqrt2), [`zhegs2`](../../lapack/zhegs2), [`zlahr2`](../../lapack/zlahr2), [`zlarft`](../../lapack/zlarft), [`zlarzt`](../../lapack/zlarzt), [`ztplqt2`](../../lapack/ztplqt2), [`ztpqrt2`](../../lapack/ztpqrt2), [`ztrrfs`](../../lapack/ztrrfs), [`ztrti2`](../../lapack/ztrti2)
+-   Called by: [`zgeqrt2`](../../lapack/zgeqrt2), [`zhegs2`](../../lapack/zhegs2), [`zlahr2`](../../lapack/zlahr2), [`zlarzt`](../../lapack/zlarzt), [`ztplqt2`](../../lapack/ztplqt2), [`ztpqrt2`](../../lapack/ztpqrt2), [`ztrrfs`](../../lapack/ztrrfs), [`ztrti2`](../../lapack/ztrti2)
 
 </section>
 

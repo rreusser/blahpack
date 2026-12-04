@@ -174,7 +174,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgemlqt()` corresponds to the reference LAPACK routine [`DGEMLQT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgemlqt.f).
+-   `dgemlqt()` corresponds to the reference LAPACK routine [`DGEMLQT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgemlqt.f).
 -   The `WORK` buffer should provide at least `ldwork * mb` elements where `ldwork = max(1,N)` for `side='left'` or `max(1,M)` for `side='right'`. If the buffer is too small, an internal scratch array is allocated.
 -   `V` and `T` must come from a prior call to `dgelqt` with the same block size `mb`.
 -   In the LQ representation produced by `dgelqt`, rows of `V` hold the Householder reflectors. `dgemlqt` therefore drives the underlying block-reflector kernel with row-wise storage and an opposite-sense `trans` per block; the user-visible `(side, trans)` semantics described above are unaffected.
@@ -240,7 +240,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEMLQT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEMLQT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

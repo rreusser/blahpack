@@ -128,7 +128,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlantr()` corresponds to the reference LAPACK routine [`DLANTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlantr.f).
+-   `dlantr()` corresponds to the reference LAPACK routine [`DLANTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlantr.f).
 
 </section>
 
@@ -167,7 +167,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANTR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANTR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

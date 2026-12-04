@@ -126,7 +126,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlarra()` corresponds to the reference LAPACK routine [`DLARRA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarra.f).
+-   `dlarra()` corresponds to the reference LAPACK routine [`DLARRA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarra.f).
 
 </section>
 

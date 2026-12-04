@@ -120,7 +120,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlarfy()` corresponds to the reference LAPACK routine [`ZLARFY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarfy.f).
+-   `zlarfy()` corresponds to the reference LAPACK routine [`ZLARFY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarfy.f).
 -   `C` is accessed as a Hermitian matrix; only the triangle indicated by `uplo` is referenced, and the diagonal is treated as real.
 -   If `tau` is zero, `H` is taken to be the identity and `C` is unchanged.
 -   `WORK` must have length `N` complex elements.
@@ -177,7 +177,7 @@ console.log( C.length ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARFY`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARFY`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

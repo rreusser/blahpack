@@ -121,7 +121,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zungr2()` corresponds to the reference LAPACK routine [`ZUNGR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zungr2.f).
+-   `zungr2()` corresponds to the reference LAPACK routine [`ZUNGR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zungr2.f).
 -   `zungr2` generates Q = H(1)^H \* H(2)^H \* ... \* H(K)^H, where each H(i) is an elementary reflector of the form `H(i) = I - tau(i) * v * v^H`.
 -   On entry, the last K rows of A must contain the reflector vectors as returned by `zgerqf`. On exit, A contains the M-by-N matrix Q.
 
@@ -187,7 +187,7 @@ console.log( 'Q:', reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNGR2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNGR2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -208,7 +208,7 @@ as returned by ZGERQF.
 ## See also
 
 -   Other precisions: [`dorgr2`](../dorgr2)
--   Calls: [`zlacgv`](../zlacgv), [`zlarf`](../zlarf), [`zscal`](../../blas/zscal)
+-   Calls: [`zlacgv`](../zlacgv), [`zlarf1l`](../zlarf1l), [`zscal`](../../blas/zscal)
 -   Called by: [`zungrq`](../zungrq)
 
 </section>

@@ -180,7 +180,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dspgv()` corresponds to the reference LAPACK routine [`DSPGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dspgv.f).
+-   `dspgv()` corresponds to the reference LAPACK routine [`DSPGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dspgv.f).
 
 </section>
 
@@ -214,7 +214,7 @@ console.log( 'Eigenvectors (Z):', Z );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSPGV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSPGV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

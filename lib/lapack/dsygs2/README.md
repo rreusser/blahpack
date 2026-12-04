@@ -145,7 +145,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsygs2()` corresponds to the reference LAPACK routine [`DSYGS2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsygs2.f).
+-   `dsygs2()` corresponds to the reference LAPACK routine [`DSYGS2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsygs2.f).
 
 </section>
 
@@ -184,7 +184,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYGS2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYGS2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

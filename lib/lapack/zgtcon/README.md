@@ -169,7 +169,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgtcon()` corresponds to the reference LAPACK routine [`ZGTCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgtcon.f).
+-   `zgtcon()` corresponds to the reference LAPACK routine [`ZGTCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgtcon.f).
 
 </section>
 
@@ -217,7 +217,7 @@ console.log( 'info:', info, 'rcond:', rcond[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGTCON`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGTCON`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

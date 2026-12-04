@@ -147,7 +147,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgelss()` corresponds to the reference LAPACK routine [`DGELSS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgelss.f).
+-   `dgelss()` corresponds to the reference LAPACK routine [`DGELSS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgelss.f).
 
 </section>
 
@@ -193,7 +193,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGELSS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGELSS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

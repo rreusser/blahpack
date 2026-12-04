@@ -166,7 +166,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dla_syrcond()` corresponds to the reference LAPACK routine [`DLA_SYRCOND`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_syrcond.f).
+-   `dla_syrcond()` corresponds to the reference LAPACK routine [`DLA_SYRCOND`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_syrcond.f).
 -   The routine uses the factorization `A = U*D*U^T` or `A = L*D*L^T` computed by `dsytrf`.
 -   Uses `dlacn2` reverse communication for condition number estimation.
 -   The returned value is the reciprocal of the Skeel condition number.
@@ -208,7 +208,7 @@ console.log( 'rcond:', rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_SYRCOND`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_SYRCOND`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

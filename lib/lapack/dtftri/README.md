@@ -128,7 +128,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtftri()` corresponds to the reference LAPACK routine [`DTFTRI`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtftri.f).
+-   `dtftri()` corresponds to the reference LAPACK routine [`DTFTRI`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtftri.f).
 
 </section>
 
@@ -164,7 +164,7 @@ console.log( 'info:', info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTFTRI`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTFTRI`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

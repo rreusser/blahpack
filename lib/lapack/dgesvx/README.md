@@ -281,7 +281,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgesvx()` corresponds to the reference LAPACK routine [`DGESVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgesvx.f).
+-   `dgesvx()` corresponds to the reference LAPACK routine [`DGESVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgesvx.f).
 
 </section>
 
@@ -340,7 +340,7 @@ console.log( X );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGESVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGESVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

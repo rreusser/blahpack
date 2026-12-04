@@ -90,7 +90,7 @@ only absolute accuracy.
 
 ## Notes
 
--   `dlarrr()` corresponds to the reference LAPACK routine [`DLARRR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarrr.f).
+-   `dlarrr()` corresponds to the reference LAPACK routine [`DLARRR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrr.f).
 -   The function returns `0` if the matrix may be relatively robust, indicating that expensive computations guaranteeing high relative accuracy in eigenvalues are warranted. It returns `1` if standard methods should be used instead.
 -   The routine checks whether `sqrt(|d(i)|)` is sufficiently large and whether the accumulated off-diagonal ratios remain below a threshold (`RELCOND = 0.999`).
 

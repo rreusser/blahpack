@@ -177,7 +177,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dsfrk()` corresponds to the reference LAPACK routine [`DSFRK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsfrk.f).
+-   `dsfrk()` corresponds to the reference LAPACK routine [`DSFRK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsfrk.f).
 
 </section>
 
@@ -213,7 +213,7 @@ console.log( C );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSFRK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSFRK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

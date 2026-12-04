@@ -214,7 +214,7 @@ On exit, if `INFO` is set to
 
 ## Notes
 
--   `ztgsy2()` corresponds to the reference LAPACK routine [`ZTGSY2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztgsy2.f).
+-   `ztgsy2()` corresponds to the reference LAPACK routine [`ZTGSY2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztgsy2.f).
 
 </section>
 
@@ -259,7 +259,7 @@ console.log( 'F (re/im):', Array.prototype.slice.call( Fv ) ); // eslint-disable
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTGSY2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTGSY2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -172,7 +172,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zggbak()` corresponds to the reference LAPACK routine [`ZGGBAK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zggbak.f).
+-   `zggbak()` corresponds to the reference LAPACK routine [`ZGGBAK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zggbak.f).
 
 </section>
 
@@ -217,7 +217,7 @@ console.log( out, reinterpret( V, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGGBAK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGGBAK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

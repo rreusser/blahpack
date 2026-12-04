@@ -130,7 +130,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztgex2()` corresponds to the reference LAPACK routine [`ZTGEX2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztgex2.f).
+-   `ztgex2()` corresponds to the reference LAPACK routine [`ZTGEX2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztgex2.f).
 -   `ztgex2` is the complex version of `dtgex2`. Since complex triangular matrices have only 1-by-1 blocks (no 2-by-2 blocks as in the real case), this routine is simpler.
 -   The routine computes unitary matrices Q and Z such that `Q' * A * Z` and `Q' * B * Z` have their diagonal blocks swapped.
 -   Returns 0 on success, 1 if the swap was rejected (the blocks are too close to being degenerate).
@@ -175,7 +175,7 @@ console.log( 'B(2,2):', Bv[ 6 ], '+', Bv[ 7 ], 'i' ); // eslint-disable-line no-
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTGEX2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTGEX2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

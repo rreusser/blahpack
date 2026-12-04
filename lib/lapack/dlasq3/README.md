@@ -179,7 +179,7 @@ dlasq3.strided(
 
 ## Notes
 
--   `dlasq3()` corresponds to the reference LAPACK routine [`DLASQ3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasq3.f).
+-   `dlasq3()` corresponds to the reference LAPACK routine [`DLASQ3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasq3.f).
 
 </section>
 
@@ -306,7 +306,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASQ3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASQ3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

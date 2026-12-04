@@ -50,7 +50,7 @@ dorm2l( order, side, trans, M, N, K, A, LDA, TAU, strideTAU, C, LDC, WORK ) → 
 - `M`: The number of rows of the matrix C. $M \ge 0$.
 - `N`: The number of columns of the matrix C. $N \ge 0$.
 - `K`: The number of elementary reflectors whose product defines the matrix Q. If `SIDE = 'L'`, $M \ge K \ge 0$; if `SIDE = 'R'`, $N \ge K \ge 0$.
-- `A`: The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQLF in the last k columns of its array argument A. A is modified by the routine but restored on exit.
+- `A`: The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQLF in the last k columns of its array argument A.
 - `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGEQLF.
 - `C`: On entry, the m by n matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
 - `WORK`: (M) if `SIDE = 'R'`
@@ -130,7 +130,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `M`: The number of rows of the matrix C. $M \ge 0$.
 - `N`: The number of columns of the matrix C. $N \ge 0$.
 - `K`: The number of elementary reflectors whose product defines the matrix Q. If `SIDE = 'L'`, $M \ge K \ge 0$; if `SIDE = 'R'`, $N \ge K \ge 0$.
-- `A`: The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQLF in the last k columns of its array argument A. A is modified by the routine but restored on exit.
+- `A`: The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQLF in the last k columns of its array argument A.
 - `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGEQLF.
 - `C`: On entry, the m by n matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
 - `WORK`: (M) if `SIDE = 'R'`
@@ -164,7 +164,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorm2l()` corresponds to the reference LAPACK routine [`DORM2L`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorm2l.f).
+-   `dorm2l()` corresponds to the reference LAPACK routine [`DORM2L`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorm2l.f).
 
 </section>
 
@@ -205,7 +205,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORM2L`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORM2L`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -244,7 +244,7 @@ as returned by DGEQLF. Q is of order m if `SIDE = 'L'` and of order n if `SIDE =
 ## See also
 
 -   Other precisions: [`zunm2l`](../zunm2l)
--   Calls: [`dlarf`](../dlarf)
+-   Calls: [`dlarf1l`](../dlarf1l)
 -   Called by: [`dormql`](../dormql)
 
 </section>

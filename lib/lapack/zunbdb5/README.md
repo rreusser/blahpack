@@ -168,7 +168,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunbdb5()` corresponds to the reference LAPACK routine [`ZUNBDB5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunbdb5.f).
+-   `zunbdb5()` corresponds to the reference LAPACK routine [`ZUNBDB5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunbdb5.f).
 -   `zunbdb5` is the complex analog of `dorbdb5`. The projection step uses the conjugate-transpose `Q^H` (rather than `Q^T`).
 -   When the orthogonalization collapses to zero, `zunbdb5` searches the standard basis vectors `e_1, ..., e_(m1+m2)` (X1 partition first) and returns the first one whose projection onto the orthogonal complement of `Q` is nonzero.
 -   `zunbdb5` is used as a kernel inside the LAPACK CS Decomposition (CSD) family of routines (notably `zunbdb1`-`zunbdb4`).
@@ -211,7 +211,7 @@ console.log( 'X2 =', Array.prototype.slice.call( X2 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNBDB5`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNBDB5`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

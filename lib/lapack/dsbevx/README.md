@@ -268,7 +268,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsbevx()` corresponds to the reference LAPACK routine [`DSBEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsbevx.f).
+-   `dsbevx()` corresponds to the reference LAPACK routine [`DSBEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsbevx.f).
 
 </section>
 
@@ -327,7 +327,7 @@ console.log( 'Eigenvalues (W):', W );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSBEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSBEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

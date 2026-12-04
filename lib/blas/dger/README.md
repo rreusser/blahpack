@@ -118,7 +118,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dger()` corresponds to the reference BLAS routine [`DGER`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dger.f).
+-   `dger()` corresponds to the reference BLAS routine [`DGER`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dger.f).
 
 </section>
 
@@ -148,7 +148,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DGER`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DGER`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -179,7 +179,7 @@ Level 2 Blas routine.
 
 ## See also
 
--   Called by: [`dgbtf2`](../../lapack/dgbtf2), [`dgbtrf`](../../lapack/dgbtrf), [`dgbtrs`](../../lapack/dgbtrs), [`dgeqrt2`](../../lapack/dgeqrt2), [`dgetc2`](../../lapack/dgetc2), [`dgetf2`](../../lapack/dgetf2), [`dlarf`](../../lapack/dlarf), [`dlarz`](../../lapack/dlarz), [`dsbgst`](../../lapack/dsbgst), [`dseupd`](../../arpack/dseupd), [`dsptrs`](../../lapack/dsptrs), [`dsytrs`](../../lapack/dsytrs), [`dsytrs_rook`](../../lapack/dsytrs_rook), [`dtgsy2`](../../lapack/dtgsy2), [`dtplqt2`](../../lapack/dtplqt2), [`dtpqrt2`](../../lapack/dtpqrt2)
+-   Called by: [`dgbtf2`](../../lapack/dgbtf2), [`dgbtrf`](../../lapack/dgbtrf), [`dgbtrs`](../../lapack/dgbtrs), [`dgeqrt2`](../../lapack/dgeqrt2), [`dgetc2`](../../lapack/dgetc2), [`dgetf2`](../../lapack/dgetf2), [`dlarf`](../../lapack/dlarf), [`dlarf1f`](../../lapack/dlarf1f), [`dlarf1l`](../../lapack/dlarf1l), [`dlarz`](../../lapack/dlarz), [`dsbgst`](../../lapack/dsbgst), [`dseupd`](../../arpack/dseupd), [`dsptrs`](../../lapack/dsptrs), [`dsytrs`](../../lapack/dsytrs), [`dsytrs_rook`](../../lapack/dsytrs_rook), [`dtgsy2`](../../lapack/dtgsy2), [`dtplqt2`](../../lapack/dtplqt2), [`dtpqrt2`](../../lapack/dtpqrt2)
 
 </section>
 

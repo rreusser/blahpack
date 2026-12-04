@@ -145,7 +145,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dspev()` corresponds to the reference LAPACK routine [`DSPEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dspev.f).
+-   `dspev()` corresponds to the reference LAPACK routine [`DSPEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dspev.f).
 
 </section>
 

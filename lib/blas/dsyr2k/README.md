@@ -203,7 +203,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dsyr2k()` corresponds to the reference BLAS routine [`DSYR2K`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dsyr2k.f).
+-   `dsyr2k()` corresponds to the reference BLAS routine [`DSYR2K`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dsyr2k.f).
 
 </section>
 
@@ -233,7 +233,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DSYR2K`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DSYR2K`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

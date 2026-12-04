@@ -76,7 +76,7 @@ zswap.strided( N, x, strideX, offsetX, y, strideY, offsetY ) → Complex128Array
 
 ## Notes
 
--   `zswap()` corresponds to the reference BLAS routine [`ZSWAP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zswap.f).
+-   `zswap()` corresponds to the reference BLAS routine [`ZSWAP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zswap.f).
 
 </section>
 
@@ -115,7 +115,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZSWAP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZSWAP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

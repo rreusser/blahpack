@@ -164,7 +164,7 @@ check the inputs for errors.
 
 ## Notes
 
--   `dlaqtr()` corresponds to the reference LAPACK routine [`DLAQTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqtr.f).
+-   `dlaqtr()` corresponds to the reference LAPACK routine [`DLAQTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqtr.f).
 -   The right-hand side is supplied in `x` (real part) and `b` (imaginary part) and
     is overwritten by the solution. `scale` (0 < scale <= 1) is returned to avoid
     overflow; the computed solution solves the scaled system.
@@ -214,7 +214,7 @@ console.log( 'x: [ %s ]', Array.prototype.slice.call( x, 0, 3 ).join( ', ' ) ); 
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAQTR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAQTR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

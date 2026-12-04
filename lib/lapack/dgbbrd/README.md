@@ -203,7 +203,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgbbrd()` corresponds to the reference LAPACK routine [`DGBBRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgbbrd.f).
+-   `dgbbrd()` corresponds to the reference LAPACK routine [`DGBBRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgbbrd.f).
 -   `vect` must be one of `'no-vectors'`, `'q-only'`, `'p-only'`, or `'both'` to control whether `Q` and/or `P**T` are accumulated.
 -   Band storage follows LAPACK convention: `AB(ku+1+i-j, j) = A(i,j)`, so the matrix is stored with `KL+KU+1` rows.
 -   `WORK` must have length at least `2 * max(M, N)`.
@@ -263,7 +263,7 @@ console.log( e ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGBBRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGBBRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

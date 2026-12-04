@@ -97,7 +97,7 @@ dlaneg.strided(
 
 ## Notes
 
--   `dlaneg()` corresponds to the reference LAPACK routine [`DLANEG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaneg.f).
+-   `dlaneg()` corresponds to the reference LAPACK routine [`DLANEG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaneg.f).
 -   `dlaneg` computes the Sturm count — the number of negative pivots encountered while factoring `T - sigma*I = L*D*L^T`. This count equals the number of eigenvalues of the symmetric tridiagonal matrix `T` that are strictly less than `sigma`, and is the building block of bisection-based eigenvalue algorithms (e.g., `dlarrb`).
 -   The implementation relies on IEEE-754 Inf/NaN propagation: a zero pivot is allowed to produce infinities, which the slow fallback path resolves by substituting `1` for `Inf/Inf`. The `pivmin` parameter is accepted for API compatibility but not used by the reference algorithm.
 -   `r` is the 1-based twist index: the factorization sweeps from index `1` up to `r-1` and from `N-1` down to `r`, then combines the two partial factorizations at position `r`.
@@ -134,7 +134,7 @@ console.log( 'Sturm count (sigma=10): %d', negcnt ); // eslint-disable-line no-c
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANEG`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANEG`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -198,7 +198,7 @@ Signals processing OK (=0) or failure (=1)
 
 ## Notes
 
--   `dlarrf()` corresponds to the reference LAPACK routine [`DLARRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarrf.f).
+-   `dlarrf()` corresponds to the reference LAPACK routine [`DLARRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrf.f).
 -   This is an auxiliary routine used within the MRRR eigenvalue algorithm. Given a parent `LDL^T` factorization of a symmetric tridiagonal matrix and a set of approximate eigenvalues forming a tight cluster, it selects a shift `sigma` and computes a new factorization `L(+) D(+) L(+)^T = L D L^T - sigma*I` such that at least one eigenvalue of the shifted matrix is relatively isolated.
 -   Two candidate shifts derived from the outer bounds of the cluster are tested, each followed by a growth-bounded differential-stationary `qd` factorization; the first to satisfy the growth heuristic is chosen.
 -   `pivmin` should be a safe pivot threshold such as a small multiple of the smallest normal double-precision number.
@@ -245,7 +245,7 @@ console.log( 'lplus: ' + lplus ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

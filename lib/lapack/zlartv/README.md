@@ -98,7 +98,7 @@ Apply a vector of complex plane rotations with real cosines to two complex vecto
 
 ## Notes
 
--   `zlartv()` corresponds to the reference LAPACK routine [`ZLARTV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlartv.f).
+-   `zlartv()` corresponds to the reference LAPACK routine [`ZLARTV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlartv.f).
 
 </section>
 
@@ -140,7 +140,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARTV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARTV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

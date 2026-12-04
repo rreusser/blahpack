@@ -141,7 +141,7 @@ Perform the symmetric packed matrix-vector operation y := alpha_A_x + beta*y whe
 
 ## Notes
 
--   `zspmv()` corresponds to the reference LAPACK routine [`ZSPMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zspmv.f).
+-   `zspmv()` corresponds to the reference LAPACK routine [`ZSPMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zspmv.f).
 
 </section>
 
@@ -183,7 +183,7 @@ console.log( reinterpret( y, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSPMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSPMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

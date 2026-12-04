@@ -102,7 +102,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dpttrf()` corresponds to the reference LAPACK routine [`DPTTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpttrf.f).
+-   `dpttrf()` corresponds to the reference LAPACK routine [`DPTTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpttrf.f).
 
 </section>
 
@@ -141,7 +141,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPTTRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPTTRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

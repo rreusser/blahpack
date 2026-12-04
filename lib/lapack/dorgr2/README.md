@@ -121,7 +121,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorgr2()` corresponds to the reference LAPACK routine [`DORGR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorgr2.f).
+-   `dorgr2()` corresponds to the reference LAPACK routine [`DORGR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorgr2.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
 </section>
@@ -167,7 +167,7 @@ console.log( A );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORGR2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORGR2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -188,7 +188,7 @@ as returned by DGERQF.
 ## See also
 
 -   Other precisions: [`zungr2`](../zungr2)
--   Calls: [`dlarf`](../dlarf), [`dscal`](../../blas/dscal)
+-   Calls: [`dlarf1l`](../dlarf1l), [`dscal`](../../blas/dscal)
 -   Called by: [`dorgrq`](../dorgrq), [`dtgex2`](../dtgex2)
 
 </section>

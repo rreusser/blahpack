@@ -119,7 +119,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeqr2p()` corresponds to the reference LAPACK routine [`ZGEQR2P`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeqr2p.f).
+-   `zgeqr2p()` corresponds to the reference LAPACK routine [`ZGEQR2P`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeqr2p.f).
 -   `zgeqr2p` is identical to `zgeqr2` except that the diagonal elements of `R` are guaranteed to be real and non-negative.
 
 </section>
@@ -156,7 +156,7 @@ console.log( TAU ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEQR2P`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEQR2P`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -197,7 +197,7 @@ See Lapack Working Note 203 for details
 ## See also
 
 -   Other precisions: [`dgeqr2p`](../dgeqr2p)
--   Calls: [`zlarf`](../zlarf), [`zlarfgp`](../zlarfgp)
+-   Calls: [`zlarf1f`](../zlarf1f), [`zlarfgp`](../zlarfgp)
 -   Called by: [`zgeqrfp`](../zgeqrfp)
 
 </section>

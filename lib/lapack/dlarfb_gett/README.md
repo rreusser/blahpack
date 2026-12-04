@@ -190,7 +190,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlarfb_gett()` corresponds to the reference LAPACK routine [`DLARFB_GETT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarfb_gett.f).
+-   `dlarfb_gett()` corresponds to the reference LAPACK routine [`DLARFB_GETT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarfb_gett.f).
 -   `dlarfb_gett` applies a block Householder reflector `H` from the left to a `(K+M)`-by-`N` "triangular-pentagonal" matrix composed of an upper trapezoidal `K`-by-`N` block `A` and a rectangular `M`-by-`N` block `B`.
 -   The elementary reflectors are held in the strictly lower triangle of the leading `K`-by-`K` block of `A` (`V1`, with implicit unit diagonal) and in the leading `M`-by-`K` block of `B` (`V2`). The upper triangular `K`-by-`K` matrix `T` defines the block reflector.
 -   When `ident` is `'identity'`, `V1` is taken to be the identity and is not read from `A`.
@@ -241,7 +241,7 @@ console.log( B ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARFB_GETT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARFB_GETT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

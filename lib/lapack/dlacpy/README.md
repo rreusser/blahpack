@@ -111,7 +111,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlacpy()` corresponds to the reference LAPACK routine [`DLACPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlacpy.f).
+-   `dlacpy()` corresponds to the reference LAPACK routine [`DLACPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlacpy.f).
 
 </section>
 
@@ -151,7 +151,7 @@ console.log( out );
 ## See also
 
 -   Other precisions: [`zlacpy`](../zlacpy)
--   Called by: [`dgbsvx`](../dgbsvx), [`dgees`](../dgees), [`dgeev`](../dgeev), [`dgeevx`](../dgeevx), [`dgelss`](../dgelss), [`dgesvd`](../dgesvd), [`dgesvx`](../dgesvx), [`dgges`](../dgges), [`dggev`](../dggev), [`dggevx`](../dggevx), [`dggsvp3`](../dggsvp3), [`dgtsvx`](../dgtsvx), [`dhseqr`](../dhseqr), [`dlaed2`](../dlaed2), [`dlaexc`](../dlaexc), [`dlahr2`](../dlahr2), [`dlaqr0`](../dlaqr0), [`dlaqr2`](../dlaqr2), [`dlaqr4`](../dlaqr4), [`dlaqr5`](../dlaqr5), [`dlaqz4`](../dlaqz4), [`dlasd2`](../dlasd2), [`dorm22`](../dorm22), [`dpbsvx`](../dpbsvx), [`dposvx`](../dposvx), [`dppsvx`](../dppsvx), [`dptsvx`](../dptsvx), [`dsband`](../../arpack/dsband), [`dsbevx`](../dsbevx), [`dsbgvx`](../dsbgvx), [`dseupd`](../../arpack/dseupd), [`dspsvx`](../dspsvx), [`dsyevx`](../dsyevx), [`dsysvx`](../dsysvx), [`dtgevc`](../dtgevc), [`dtgex2`](../dtgex2), [`dtgsen`](../dtgsen), [`dtgsna`](../dtgsna), [`dtgsyl`](../dtgsyl), [`dtrevc3`](../dtrevc3), [`dtrsen`](../dtrsen), [`dtrsna`](../dtrsna)
+-   Called by: [`dgbsvx`](../dgbsvx), [`dgees`](../dgees), [`dgeev`](../dgeev), [`dgeevx`](../dgeevx), [`dgelss`](../dgelss), [`dgesvd`](../dgesvd), [`dgesvx`](../dgesvx), [`dgges`](../dgges), [`dggev`](../dggev), [`dggevx`](../dggevx), [`dggsvp3`](../dggsvp3), [`dgtsvx`](../dgtsvx), [`dhseqr`](../dhseqr), [`dlaed2`](../dlaed2), [`dlaexc`](../dlaexc), [`dlahr2`](../dlahr2), [`dlaqr0`](../dlaqr0), [`dlaqr2`](../dlaqr2), [`dlaqr4`](../dlaqr4), [`dlaqr5`](../dlaqr5), [`dlaqz4`](../dlaqz4), [`dlarft`](../dlarft), [`dlasd2`](../dlasd2), [`dorm22`](../dorm22), [`dpbsvx`](../dpbsvx), [`dposvx`](../dposvx), [`dppsvx`](../dppsvx), [`dptsvx`](../dptsvx), [`dsband`](../../arpack/dsband), [`dsbevx`](../dsbevx), [`dsbgvx`](../dsbgvx), [`dseupd`](../../arpack/dseupd), [`dspsvx`](../dspsvx), [`dsyevx`](../dsyevx), [`dsysvx`](../dsysvx), [`dtgevc`](../dtgevc), [`dtgex2`](../dtgex2), [`dtgsen`](../dtgsen), [`dtgsna`](../dtgsna), [`dtgsyl`](../dtgsyl), [`dtrevc3`](../dtrevc3), [`dtrsen`](../dtrsen), [`dtrsna`](../dtrsna)
 
 </section>
 

@@ -192,7 +192,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlaeda()` corresponds to the reference LAPACK routine [`DLAEDA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaeda.f).
+-   `dlaeda()` corresponds to the reference LAPACK routine [`DLAEDA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaeda.f).
 
 </section>
 
@@ -235,7 +235,7 @@ console.log( 'Z = %s', z.toString() );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAEDA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAEDA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

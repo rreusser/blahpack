@@ -133,7 +133,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlarfx()` corresponds to the reference LAPACK routine [`ZLARFX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarfx.f).
+-   `zlarfx()` corresponds to the reference LAPACK routine [`ZLARFX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarfx.f).
 
 </section>
 
@@ -188,7 +188,7 @@ console.log( Array.prototype.slice.call( view ) ); // eslint-disable-line no-con
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARFX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARFX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

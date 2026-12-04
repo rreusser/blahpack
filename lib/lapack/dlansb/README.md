@@ -117,7 +117,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlansb()` corresponds to the reference LAPACK routine [`DLANSB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlansb.f).
+-   `dlansb()` corresponds to the reference LAPACK routine [`DLANSB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlansb.f).
 
 </section>
 
@@ -164,7 +164,7 @@ console.log( 'Frobenius norm:', dlansb.strided( 'frobenius', 'upper', 4, 1, AB, 
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANSB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANSB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

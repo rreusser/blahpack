@@ -149,7 +149,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhetf2_rook()` corresponds to the reference LAPACK routine [`ZHETF2_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhetf2_rook.f).
+-   `zhetf2_rook()` corresponds to the reference LAPACK routine [`ZHETF2_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetf2_rook.f).
 
 </section>
 
@@ -201,7 +201,7 @@ console.log( info );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHETF2_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHETF2_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

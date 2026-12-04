@@ -223,7 +223,7 @@ RFP A                   RFP A
 
 ## Notes
 
--   `zpftrf()` corresponds to the reference LAPACK routine [`ZPFTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zpftrf.f).
+-   `zpftrf()` corresponds to the reference LAPACK routine [`ZPFTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpftrf.f).
 
 </section>
 
@@ -266,7 +266,7 @@ console.log( 'info:', info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPFTRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPFTRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

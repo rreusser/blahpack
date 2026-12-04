@@ -135,7 +135,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlarz()` corresponds to the reference LAPACK routine [`ZLARZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarz.f).
+-   `zlarz()` corresponds to the reference LAPACK routine [`ZLARZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarz.f).
 -   `zlarz` applies a complex elementary reflector `H = I - tau * v * v^H` to `C`, where `v` has the compressed form used by the `RZ` factorization (see `ztzrzf`): the first component of `v` is implicitly unity, and only the last `l` components are stored in the `v` argument.
 -   If `tau = 0`, `H` is taken to be the identity.
 
@@ -202,7 +202,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARZ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARZ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

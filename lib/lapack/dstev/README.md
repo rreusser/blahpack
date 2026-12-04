@@ -146,7 +146,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dstev()` corresponds to the reference LAPACK routine [`DSTEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dstev.f).
+-   `dstev()` corresponds to the reference LAPACK routine [`DSTEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstev.f).
 
 </section>
 

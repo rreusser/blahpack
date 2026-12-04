@@ -120,7 +120,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlarcm()` corresponds to the reference LAPACK routine [`ZLARCM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarcm.f).
+-   `zlarcm()` corresponds to the reference LAPACK routine [`ZLARCM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarcm.f).
 -   `zlarcm` exploits the fact that `A` is purely real by extracting the real and imaginary parts of `B` separately and applying `dgemm` twice. The `RWORK` array provides scratch space for this decomposition and must hold at least `2*M*N` real values.
 
 </section>
@@ -160,7 +160,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARCM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARCM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

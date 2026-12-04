@@ -133,7 +133,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeqp3()` corresponds to the reference LAPACK routine [`ZGEQP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeqp3.f).
+-   `zgeqp3()` corresponds to the reference LAPACK routine [`ZGEQP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeqp3.f).
 
 </section>
 
@@ -179,7 +179,7 @@ console.log( out, JPVT );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEQP3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEQP3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

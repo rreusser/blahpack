@@ -165,7 +165,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsytri_3x()` corresponds to the reference LAPACK routine [`ZSYTRI_3X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsytri_3x.f).
+-   `zsytri_3x()` corresponds to the reference LAPACK routine [`ZSYTRI_3X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytri_3x.f).
 
 </section>
 
@@ -199,7 +199,7 @@ console.log( A.get( 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYTRI_3X`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYTRI_3X`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -127,7 +127,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zpotrs()` corresponds to the reference LAPACK routine [`ZPOTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zpotrs.f).
+-   `zpotrs()` corresponds to the reference LAPACK routine [`ZPOTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpotrs.f).
 
 </section>
 
@@ -178,7 +178,7 @@ console.log( reinterpret( B, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPOTRS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPOTRS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

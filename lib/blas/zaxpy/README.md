@@ -80,7 +80,7 @@ zaxpy.strided( N, alpha, x, strideX, offsetX, y, strideY, offsetY ) → Complex1
 
 ## Notes
 
--   `zaxpy()` corresponds to the reference BLAS routine [`ZAXPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zaxpy.f).
+-   `zaxpy()` corresponds to the reference BLAS routine [`ZAXPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zaxpy.f).
 
 </section>
 
@@ -118,7 +118,7 @@ console.log( reinterpret( zy, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZAXPY`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZAXPY`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -137,7 +137,7 @@ jack dongarra, 3/11/78. modified 12/3/93, array(1) declarations changed to array
 ## See also
 
 -   Other precisions: [`daxpy`](../daxpy)
--   Called by: [`zgbcon`](../../lapack/zgbcon), [`zgbrfs`](../../lapack/zgbrfs), [`zgehrd`](../../lapack/zgehrd), [`zgerfs`](../../lapack/zgerfs), [`zgsvj0`](../../lapack/zgsvj0), [`zgsvj1`](../../lapack/zgsvj1), [`zgtrfs`](../../lapack/zgtrfs), [`zhegs2`](../../lapack/zhegs2), [`zherfs`](../../lapack/zherfs), [`zhetd2`](../../lapack/zhetd2), [`zhpgst`](../../lapack/zhpgst), [`zhprfs`](../../lapack/zhprfs), [`zhptrd`](../../lapack/zhptrd), [`zla_gbrfsx_extended`](../../lapack/zla_gbrfsx_extended), [`zla_gerfsx_extended`](../../lapack/zla_gerfsx_extended), [`zla_herfsx_extended`](../../lapack/zla_herfsx_extended), [`zla_porfsx_extended`](../../lapack/zla_porfsx_extended), [`zlahr2`](../../lapack/zlahr2), [`zlapll`](../../lapack/zlapll), [`zlarfy`](../../lapack/zlarfy), [`zlarz`](../../lapack/zlarz), [`zlasyf_aa`](../../lapack/zlasyf_aa), [`zlatbs`](../../lapack/zlatbs), [`zlatdf`](../../lapack/zlatdf), [`zlatps`](../../lapack/zlatps), [`zlatrd`](../../lapack/zlatrd), [`zlatrs`](../../lapack/zlatrs), [`zpbrfs`](../../lapack/zpbrfs), [`zporfs`](../../lapack/zporfs), [`zpprfs`](../../lapack/zpprfs), [`zptrfs`](../../lapack/zptrfs), [`zsprfs`](../../lapack/zsprfs), [`zsyrfs`](../../lapack/zsyrfs), [`ztbrfs`](../../lapack/ztbrfs), [`ztgsy2`](../../lapack/ztgsy2), [`ztprfs`](../../lapack/ztprfs), [`ztrrfs`](../../lapack/ztrrfs)
+-   Called by: [`zgbcon`](../../lapack/zgbcon), [`zgbrfs`](../../lapack/zgbrfs), [`zgehrd`](../../lapack/zgehrd), [`zgerfs`](../../lapack/zgerfs), [`zgsvj0`](../../lapack/zgsvj0), [`zgsvj1`](../../lapack/zgsvj1), [`zgtrfs`](../../lapack/zgtrfs), [`zhegs2`](../../lapack/zhegs2), [`zherfs`](../../lapack/zherfs), [`zhetd2`](../../lapack/zhetd2), [`zhpgst`](../../lapack/zhpgst), [`zhprfs`](../../lapack/zhprfs), [`zhptrd`](../../lapack/zhptrd), [`zla_gbrfsx_extended`](../../lapack/zla_gbrfsx_extended), [`zla_gerfsx_extended`](../../lapack/zla_gerfsx_extended), [`zla_herfsx_extended`](../../lapack/zla_herfsx_extended), [`zla_porfsx_extended`](../../lapack/zla_porfsx_extended), [`zlahr2`](../../lapack/zlahr2), [`zlapll`](../../lapack/zlapll), [`zlarf1f`](../../lapack/zlarf1f), [`zlarf1l`](../../lapack/zlarf1l), [`zlarfy`](../../lapack/zlarfy), [`zlarz`](../../lapack/zlarz), [`zlasyf_aa`](../../lapack/zlasyf_aa), [`zlatbs`](../../lapack/zlatbs), [`zlatdf`](../../lapack/zlatdf), [`zlatps`](../../lapack/zlatps), [`zlatrd`](../../lapack/zlatrd), [`zlatrs`](../../lapack/zlatrs), [`zpbrfs`](../../lapack/zpbrfs), [`zporfs`](../../lapack/zporfs), [`zpprfs`](../../lapack/zpprfs), [`zptrfs`](../../lapack/zptrfs), [`zsprfs`](../../lapack/zsprfs), [`zsyrfs`](../../lapack/zsyrfs), [`ztbrfs`](../../lapack/ztbrfs), [`ztgsy2`](../../lapack/ztgsy2), [`ztprfs`](../../lapack/ztprfs), [`ztrrfs`](../../lapack/ztrrfs)
 
 </section>
 

@@ -76,7 +76,7 @@ zcopy.strided( N, x, strideX, offsetX, y, strideY, offsetY ) → Complex128Array
 
 ## Notes
 
--   `zcopy()` corresponds to the reference BLAS routine [`ZCOPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zcopy.f).
+-   `zcopy()` corresponds to the reference BLAS routine [`ZCOPY`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zcopy.f).
 
 </section>
 
@@ -112,7 +112,7 @@ console.log( reinterpret( zy, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZCOPY`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZCOPY`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

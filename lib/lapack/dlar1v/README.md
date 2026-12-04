@@ -211,7 +211,7 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 
 ## Notes
 
--   `dlar1v()` corresponds to the reference LAPACK routine [`DLAR1V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlar1v.f).
+-   `dlar1v()` corresponds to the reference LAPACK routine [`DLAR1V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlar1v.f).
 -   This routine is a helper for `dstemr` and `dstegr`. When `lambda` is
     close to an eigenvalue of the submatrix, the returned vector is an
     unnormalized eigenvector.
@@ -275,7 +275,7 @@ console.log( 'r =', r[ 0 ], 'ztz =', ztz[ 0 ] ); // eslint-disable-line no-conso
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAR1V`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAR1V`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

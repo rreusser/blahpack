@@ -183,7 +183,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeev()` corresponds to the reference LAPACK routine [`ZGEEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeev.f).
+-   `zgeev()` corresponds to the reference LAPACK routine [`ZGEEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeev.f).
 
 </section>
 
@@ -228,7 +228,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEEV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEEV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

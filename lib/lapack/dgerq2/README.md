@@ -131,7 +131,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgerq2()` corresponds to the reference LAPACK routine [`DGERQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgerq2.f).
+-   `dgerq2()` corresponds to the reference LAPACK routine [`DGERQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgerq2.f).
 
 </section>
 
@@ -171,7 +171,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGERQ2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGERQ2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -202,7 +202,7 @@ where $\tau$ is a real scalar, and v is a real vector with $v(n-k+i+1:n) = 0$ an
 ## See also
 
 -   Other precisions: [`zgerq2`](../zgerq2)
--   Calls: [`dlarf`](../dlarf), [`dlarfg`](../dlarfg)
+-   Calls: [`dlarf1l`](../dlarf1l), [`dlarfg`](../dlarfg)
 -   Called by: [`dgerqf`](../dgerqf), [`dggsvp3`](../dggsvp3), [`dtgex2`](../dtgex2)
 
 </section>

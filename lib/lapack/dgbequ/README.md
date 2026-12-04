@@ -156,7 +156,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgbequ()` corresponds to the reference LAPACK routine [`DGBEQU`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgbequ.f).
+-   `dgbequ()` corresponds to the reference LAPACK routine [`DGBEQU`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgbequ.f).
 
 </section>
 
@@ -193,7 +193,7 @@ console.log( 'c:', c );             // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGBEQU`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGBEQU`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

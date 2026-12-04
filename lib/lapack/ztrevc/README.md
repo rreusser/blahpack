@@ -212,7 +212,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztrevc()` corresponds to the reference LAPACK routine [`ZTREVC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztrevc.f).
+-   `ztrevc()` corresponds to the reference LAPACK routine [`ZTREVC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrevc.f).
 -   The routine computes eigenvectors of a complex upper triangular matrix T obtained from the Schur decomposition. It can compute right eigenvectors, left eigenvectors, or both.
 -   When `howmny` is `'backtransform'`, VL/VR should contain the Schur vectors on entry, and the routine back-transforms them to eigenvectors of the original matrix.
 
@@ -276,7 +276,7 @@ console.log( 'VL[0]:', vlv[ 0 ], vlv[ 1 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTREVC`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTREVC`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

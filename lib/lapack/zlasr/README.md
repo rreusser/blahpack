@@ -148,7 +148,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlasr()` corresponds to the reference LAPACK routine [`ZLASR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlasr.f).
+-   `zlasr()` corresponds to the reference LAPACK routine [`ZLASR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlasr.f).
 
 </section>
 
@@ -192,7 +192,7 @@ console.log( reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLASR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLASR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -169,7 +169,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zla_gbamv()` corresponds to the reference LAPACK routine [`ZLA_GBAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_gbamv.f).
+-   `zla_gbamv()` corresponds to the reference LAPACK routine [`ZLA_GBAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_gbamv.f).
 -   `AB` and `x` are `Complex128Array`; `y` is a real `Float64Array`.
 -   Absolute values use the `CABS1` norm: `|re| + |im|`. Because `|conj(z)| = |z|`, `'transpose'` and `'conjugate-transpose'` produce identical results.
 -   Band storage: `AB` has `kl+ku+1` rows by `N` columns with `A[i,j]` stored at band row `ku+i-j`.
@@ -215,7 +215,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_GBAMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_GBAMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

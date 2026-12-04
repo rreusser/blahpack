@@ -128,7 +128,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgelqt()` corresponds to the reference LAPACK routine [`ZGELQT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgelqt.f).
+-   `zgelqt()` corresponds to the reference LAPACK routine [`ZGELQT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgelqt.f).
 -   `zgelqt` calls the recursive panel kernel `zgelqt3` and applies each panel's block reflector to the trailing matrix via `zlarfb` (side `'right'`, no-transpose, forward, rowwise storage).
 -   Unlike the Fortran reference, `mb` is exposed as an explicit parameter (no `ILAENV` query). Pass `mb = 32` for a typical default.
 
@@ -222,7 +222,7 @@ console.log( T );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGELQT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGELQT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

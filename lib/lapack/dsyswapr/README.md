@@ -102,7 +102,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dsyswapr()` corresponds to the reference LAPACK routine [`DSYSWAPR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsyswapr.f).
+-   `dsyswapr()` corresponds to the reference LAPACK routine [`DSYSWAPR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyswapr.f).
 -   `dsyswapr` is used internally by the Bunch-Kaufman factorization routines (e.g., `dsytrf_rook`) to apply pivot interchanges to a symmetric matrix while preserving the upper- or lower-triangular storage layout.
 -   Indices `i1` and `i2` are zero-based and must satisfy `0 <= i1 <= i2 < N`. When `i1 === i2`, the call is a no-op.
 

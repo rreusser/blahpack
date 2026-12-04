@@ -134,7 +134,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgbsv()` corresponds to the reference LAPACK routine [`DGBSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgbsv.f).
+-   `dgbsv()` corresponds to the reference LAPACK routine [`DGBSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgbsv.f).
 
 </section>
 
@@ -188,7 +188,7 @@ console.log( info, B ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGBSV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGBSV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

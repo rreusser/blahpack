@@ -128,7 +128,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztrttf()` corresponds to the reference LAPACK routine [`ZTRTTF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztrttf.f).
+-   `ztrttf()` corresponds to the reference LAPACK routine [`ZTRTTF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrttf.f).
 
 </section>
 
@@ -174,7 +174,7 @@ console.log( reinterpret( ARF, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTRTTF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTRTTF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

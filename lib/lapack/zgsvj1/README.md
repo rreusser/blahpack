@@ -220,7 +220,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgsvj1()` corresponds to the reference LAPACK routine [`ZGSVJ1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgsvj1.f).
+-   `zgsvj1()` corresponds to the reference LAPACK routine [`ZGSVJ1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgsvj1.f).
 -   `zgsvj1` is the off-diagonal-block companion to `zgsvj0`. It is invoked from `zgesvj` after `zgsvj0` has done the diagonal-block sweeps, to suppress the (1,2) off-diagonal coupling between the first `n1` columns and the remaining `N - n1` columns. There is no de Rijk pivoting, no `lkahead`, and no convergence test inside the q-loop — the routine just performs `nsweep` block-row-cyclic complex Jacobi sweeps over the off-diagonal tile grid.
 -   The complex `D` array accumulates a sequence of unit-modulus phase factors applied as part of each rotation. `A * diag(D)` (before and after) represents the same scaled input matrix, with `A` reorthogonalised toward singular vectors.
 -   `tol` must be strictly greater than `eps` (otherwise the routine returns the negative argument-error code `-21`).
@@ -279,7 +279,7 @@ console.log( 'info: %d', info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGSVJ1`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGSVJ1`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

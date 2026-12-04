@@ -287,7 +287,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsygvx()` corresponds to the reference LAPACK routine [`DSYGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsygvx.f).
+-   `dsygvx()` corresponds to the reference LAPACK routine [`DSYGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsygvx.f).
 
 </section>
 
@@ -333,7 +333,7 @@ console.log( info, m[ 0 ], w, Z );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYGVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYGVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

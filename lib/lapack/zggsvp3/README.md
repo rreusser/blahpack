@@ -265,7 +265,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zggsvp3()` corresponds to the reference LAPACK routine [`ZGGSVP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zggsvp3.f).
+-   `zggsvp3()` corresponds to the reference LAPACK routine [`ZGGSVP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zggsvp3.f).
 -   `jobu`, `jobv`, `jobq` accept either `'compute-U'`/`'compute-V'`/`'compute-Q'` to compute the corresponding unitary matrix, or `'none'` to skip.
 -   On exit, `K[0]` and `L[0]` hold the numerical ranks that define the GSVD block structure.
 -   `RWORK` must have length at least `2*N`; `TAU` must have length at least `min(M,N)`; `WORK` must have length `lwork` as returned by the workspace query path in reference LAPACK.
@@ -309,7 +309,7 @@ console.log( 'info: %d, K: %d, L: %d', info, K[ 0 ], L[ 0 ] ); // eslint-disable
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGGSVP3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGGSVP3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

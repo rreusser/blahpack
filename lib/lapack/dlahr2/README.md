@@ -127,7 +127,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlahr2()` corresponds to the reference LAPACK routine [`DLAHR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlahr2.f).
+-   `dlahr2()` corresponds to the reference LAPACK routine [`DLAHR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlahr2.f).
 
 </section>
 
@@ -168,7 +168,7 @@ console.log( tau );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAHR2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAHR2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

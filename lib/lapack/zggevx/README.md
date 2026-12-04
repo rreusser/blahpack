@@ -378,7 +378,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zggevx()` corresponds to the reference LAPACK routine [`ZGGEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zggevx.f).
+-   `zggevx()` corresponds to the reference LAPACK routine [`ZGGEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zggevx.f).
 -   On exit, `A` is overwritten by the generalized Schur form and `B` by the corresponding upper-triangular matrix.
 -   Strides and offsets for `A`, `B`, `ALPHA`, `BETA`, `VL`, `VR` are in complex elements.
 
@@ -431,7 +431,7 @@ console.log( r ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGGEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGGEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

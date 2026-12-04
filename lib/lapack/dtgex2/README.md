@@ -157,7 +157,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtgex2()` corresponds to the reference LAPACK routine [`DTGEX2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtgex2.f).
+-   `dtgex2()` corresponds to the reference LAPACK routine [`DTGEX2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtgex2.f).
 -   The routine is used by `dtgexc` for reordering the generalized Schur form of a matrix pair (A, B).
 -   If the swap is rejected (ill-conditioned), the function returns `info = 1`.
 -   If the workspace is too small, the function returns `info = -16` and `WORK[0]` is set to the required size.
@@ -236,7 +236,7 @@ console.log( 'Q:', Q ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTGEX2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTGEX2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -273,7 +273,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlarrd()` corresponds to the reference LAPACK routine [`DLARRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarrd.f).
+-   `dlarrd()` corresponds to the reference LAPACK routine [`DLARRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrd.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
 </section>
@@ -316,7 +316,7 @@ console.log( w ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

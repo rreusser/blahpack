@@ -149,7 +149,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlaein()` corresponds to the reference LAPACK routine [`ZLAEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaein.f).
+-   `zlaein()` corresponds to the reference LAPACK routine [`ZLAEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaein.f).
 -   On entry, if `noinit` is `true`, the initial eigenvector is generated internally; otherwise `v` is used as the initial vector.
 -   On exit, `v` contains the normalized eigenvector.
 -   Returns `0` on success, `1` if inverse iteration failed to converge.

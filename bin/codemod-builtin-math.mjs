@@ -72,17 +72,7 @@ const MAP = {
 // base.js files the codemod leaves alone: the lines it would edit carry value
 // mutants no test kills, which CI's value-mutants gate checks on edited
 // lines (ticket 0136). They keep their stdlib imports until those are killed.
-const SKIP = new Set( [
-	'lib/lapack/dlasd2/lib/base.js',
-	'lib/lapack/dlasd7/lib/base.js',
-	'lib/lapack/dtgex2/lib/base.js', // also: its fast/max sees floating point (a NaN norm gives SMLNUM, not NaN)
-	'lib/blas/drotmg/lib/base.js',
-	'lib/lapack/dlarrr/lib/base.js',
-	'lib/lapack/dorbdb5/lib/base.js',
-	'lib/lapack/dorbdb6/lib/base.js',
-	'lib/lapack/zunbdb5/lib/base.js',
-	'lib/lapack/zunbdb6/lib/base.js'
-] );
+const SKIP = new Set( [] );
 
 function moduleOf( spec ) {
 	return spec.replace( /\/lib\/index\.js$/, '' );

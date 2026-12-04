@@ -44,7 +44,7 @@ dgebrd(
 | ↳ `strideTAUQ` | `integer` | `TAUQ` stride length |
 | `TAUP` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Input array |
 | ↳ `strideTAUP` | `integer` | `TAUP` stride length |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ max(max(1, M), N)</sub> | **out** · Workspace of length at least `max(1,M,N)`; `(M+N)*NB` (NB from ilaenv) enables the blocked path; if `null`, that optimum is allocated |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ min(M, N) === 0 ? 1 : max(M, N)</sub> | **out** · Workspace of length at least `max(1,M,N)`; `(M+N)*NB` (NB from ilaenv) enables the blocked path; if `null`, that optimum is allocated |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -126,7 +126,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `TAUP` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Output array of scalar factors for P, length min(M,N) |
 | ↳ `strideTAUP` | `integer` | Stride for TAUP |
 | ↳ `offsetTAUP` | `NonNegativeInteger` | Starting index for TAUP |
-| `WORK` | `Float64Array`<br><sub>length ≥ max(max(1, M), N)</sub> | **out** · Workspace array |
+| `WORK` | `Float64Array`<br><sub>length ≥ min(M, N) === 0 ? 1 : max(M, N)</sub> | **out** · Workspace array |
 | ↳ `strideWork` | `integer` | Stride for WORK |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK |
 
@@ -186,7 +186,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgebrd()` corresponds to the reference LAPACK routine [`DGEBRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebrd.f).
+-   `dgebrd()` corresponds to the reference LAPACK routine [`DGEBRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebrd.f).
 
 </section>
 
@@ -231,7 +231,7 @@ console.log( info, d, e, TAUQ, TAUP ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEBRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEBRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

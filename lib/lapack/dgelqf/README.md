@@ -38,7 +38,7 @@ dgelqf( order, M, N, A, LDA, TAU, strideTAU, WORK ) → integer
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
 | `TAU` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Input array |
 | ↳ `strideTAU` | `integer` | `TAU` stride length |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ max(1, M)</sub> | **out** · Workspace of length at least `max(1,M)` (for optimal performance at least `M*NB`, which enables the blocked path), or `null` to allocate the optimal size |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ 1</sub> | **out** · Workspace of length at least `max(1,M)` (for optimal performance at least `M*NB`, which enables the blocked path), or `null` to allocate the optimal size |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -93,7 +93,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `TAU` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Output array of scalar factors (length min(M,N)) |
 | ↳ `strideTAU` | `integer` | Stride for TAU |
 | ↳ `offsetTAU` | `NonNegativeInteger` | Starting index for TAU |
-| `WORK` | `Float64Array`<br><sub>length ≥ max(1, M)</sub> | **out** · Workspace of length at least `max(1,M)`; for optimal performance at least `M*NB`, which enables the blocked path |
+| `WORK` | `Float64Array`<br><sub>length ≥ 1</sub> | **out** · Workspace of length at least `max(1,M)`; for optimal performance at least `M*NB`, which enables the blocked path |
 | ↳ `strideWork` | `integer` | Stride for WORK |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK |
 
@@ -132,7 +132,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgelqf()` corresponds to the reference LAPACK routine [`DGELQF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgelqf.f).
+-   `dgelqf()` corresponds to the reference LAPACK routine [`DGELQF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgelqf.f).
 
 </section>
 
@@ -172,7 +172,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGELQF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGELQF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

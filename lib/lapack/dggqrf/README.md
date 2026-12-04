@@ -158,7 +158,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dggqrf()` corresponds to the reference LAPACK routine [`DGGQRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dggqrf.f).
+-   `dggqrf()` corresponds to the reference LAPACK routine [`DGGQRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggqrf.f).
 
 </section>
 
@@ -200,7 +200,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGGQRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGGQRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

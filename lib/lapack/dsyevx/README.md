@@ -261,7 +261,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsyevx()` corresponds to the reference LAPACK routine [`DSYEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsyevx.f).
+-   `dsyevx()` corresponds to the reference LAPACK routine [`DSYEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyevx.f).
 
 </section>
 
@@ -303,7 +303,7 @@ console.log( info, m[ 0 ], w, Z );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

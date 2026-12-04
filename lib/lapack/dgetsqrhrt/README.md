@@ -32,7 +32,7 @@ dgetsqrhrt( order, M, N, mb1, nb1, nb2, A, LDA, T, LDT, WORK ) → integer
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
 | `T` | `Float64Array`<br><sub>min(nb2, N) × N</sub> | **out** · Output `nb2`-by-`N` matrix of upper triangular block reflectors |
 | ↳ `LDT` | `PositiveInteger` | Leading dimension of `T`<br>Column-major requires `LDT ≥ max(1, min(nb2, N))`<br>Row-major requires `LDT ≥ max(1, N)` |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ MAX(1,LWORKOPT)</sub> | **out** · Workspace array |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ LWORKOPT</sub> | **out** · Workspace array |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -105,7 +105,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideT1` | `integer` | Stride of the first dimension of `T` |
 | ↳ `strideT2` | `integer` | Stride of the second dimension of `T` |
 | ↳ `offsetT` | `NonNegativeInteger` | Starting index for `T` |
-| `WORK` | `Float64Array`<br><sub>length ≥ MAX(1,LWORKOPT)</sub> | **out** · Workspace array |
+| `WORK` | `Float64Array`<br><sub>length ≥ LWORKOPT</sub> | **out** · Workspace array |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` |
 
@@ -159,7 +159,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgetsqrhrt()` corresponds to the reference LAPACK routine [`DGETSQRHRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgetsqrhrt.f).
+-   `dgetsqrhrt()` corresponds to the reference LAPACK routine [`DGETSQRHRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetsqrhrt.f).
 
 </section>
 
@@ -209,7 +209,7 @@ console.log( T ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGETSQRHRT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGETSQRHRT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

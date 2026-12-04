@@ -35,7 +35,7 @@ prefer passing a reusable caller-provided buffer.
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
 | `TAU` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Output array of scalar factors |
 | ↳ `strideTAU` | `integer` | Stride length for `TAU` |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace of length at least `max(1,N)` (for optimal performance at least `N*NB`, which enables the blocked path), or `null` to allocate the optimal size |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ 1</sub> | **out** · Workspace of length at least `max(1,N)` (for optimal performance at least `N*NB`, which enables the blocked path), or `null` to allocate the optimal size |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -84,7 +84,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `TAU` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Output array of scalar factors |
 | ↳ `strideTAU` | `integer` | Stride length for `TAU` |
 | ↳ `offsetTAU` | `NonNegativeInteger` | Starting index for `TAU` |
-| `WORK` | `Float64Array`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace of length at least `max(1,N)`; for optimal performance at least `N*NB`, which enables the blocked path |
+| `WORK` | `Float64Array`<br><sub>length ≥ 1</sub> | **out** · Workspace of length at least `max(1,N)`; for optimal performance at least `N*NB`, which enables the blocked path |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` |
 
@@ -124,7 +124,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgeqlf()` corresponds to the reference LAPACK routine [`DGEQLF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgeqlf.f).
+-   `dgeqlf()` corresponds to the reference LAPACK routine [`DGEQLF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqlf.f).
 -   The matrix `Q` is represented as a product of elementary reflectors `Q = H(k) ... H(2) H(1)` where `k = min(M, N)`. The lower trapezoidal factor `L` is stored in the bottom of `A` (rows `M-k` to `M-1`). Reflector vectors are stored in the remaining portion of `A`, and their scalar factors are stored in `TAU`.
 
 </section>
@@ -165,7 +165,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEQLF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEQLF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

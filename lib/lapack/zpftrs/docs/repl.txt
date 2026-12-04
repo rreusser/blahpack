@@ -1,5 +1,5 @@
 {{alias}}( order, transr, uplo, N, nrhs, A, strideA, B, LDB )
-    @license Apache-2.0.
+    Solves a system of linear equations `A * X = B` with a Hermitian positive definite matrix `A` in Rectangular Full Packed (RFP) format.
 
     Parameters
     ----------
@@ -41,7 +41,7 @@
 
 
 {{alias}}.strided( transr, uplo, N, nrhs, A, strideA, offsetA, B, strideB1, strideB2, offsetB )
-    @license Apache-2.0 using alternative indexing semantics.
+    Solves a system of linear equations `A * X = B` with a Hermitian positive definite matrix `A` in Rectangular Full Packed (RFP) format using alternative indexing semantics.
 
     Parameters
     ----------

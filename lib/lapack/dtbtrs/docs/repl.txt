@@ -1,5 +1,5 @@
 {{alias}}( order, uplo, trans, diag, N, kd, nrhs, AB, LDAB, B, LDB )
-    @license Apache-2.0.
+    Solves a triangular banded system of the form `A*X = B`, `A^T*X = B`, or `A^H*X = B` where A is a triangular band matrix of order N with kd super- or sub-diagonals, and B is an N-by-NRHS matrix.
 
     Parameters
     ----------
@@ -47,7 +47,7 @@
 
 
 {{alias}}.strided( uplo, trans, diag, N, kd, nrhs, AB, strideAB1, strideAB2, offsetAB, B, strideB1, strideB2, offsetB )
-    @license Apache-2.0 using alternative indexing semantics.
+    Solves a triangular banded system of the form `A*X = B`, `A^T*X = B`, or `A^H*X = B` where A is a triangular band matrix of order N with kd super- or sub-diagonals, and B is an N-by-NRHS matrix using alternative indexing semantics.
 
     Parameters
     ----------

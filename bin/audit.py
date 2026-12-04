@@ -31,7 +31,7 @@ COLUMNS = [
     ('strided', 'strided.js has validation (TypeError/RangeError)'),
     ('routine', 'routine.js implemented (no "not implemented")'),
     ('learnings', 'LEARNINGS.md exists and filled in'),
-    ('license', 'base.js has Apache-2.0 license header'),
+    ('license', 'base.js has the MIT license header'),
     ('eslint', 'File-level eslint-disable (not inline)'),
     ('example', 'index.js has @example (not TODO)'),
 ]
@@ -51,11 +51,11 @@ def file_contains(path, patterns):
 
 
 def file_starts_with_license(path):
-    """Check if a file starts with the Apache-2.0 license block."""
+    """Check if a file starts with the MIT license block."""
     try:
         with open(path, 'r', errors='replace') as f:
             head = f.read(200)
-        return '@license Apache-2.0' in head
+        return '@license MIT' in head
     except FileNotFoundError:
         return False
 

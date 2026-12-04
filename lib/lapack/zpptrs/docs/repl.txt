@@ -1,5 +1,5 @@
 {{alias}}( order, uplo, N, nrhs, AP, B, LDB )
-    @license Apache-2.0.
+    Solves a system of linear equations `A * X = B` with a complex Hermitian positive definite matrix `A` in packed storage using the Cholesky factorization `A = U**H * U` or `A = L * L**H` computed by zpptrf.
 
     Parameters
     ----------
@@ -35,7 +35,7 @@
 
 
 {{alias}}.strided( uplo, N, nrhs, AP, strideAP, offsetAP, B, strideB1, strideB2, offsetB )
-    @license Apache-2.0 using alternative indexing semantics.
+    Solves a system of linear equations `A * X = B` with a complex Hermitian positive definite matrix `A` in packed storage using the Cholesky factorization `A = U**H * U` or `A = L * L**H` computed by zpptrf using alternative indexing semantics.
 
     Parameters
     ----------

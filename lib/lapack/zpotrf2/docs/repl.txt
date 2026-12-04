@@ -1,5 +1,5 @@
 {{alias}}( uplo, N, A, strideA1, strideA2, offsetA )
-    @license Apache-2.0.
+    Computes the Cholesky factorization of a complex Hermitian positive definite matrix using the recursive algorithm.
 
     Parameters
     ----------

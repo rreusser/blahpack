@@ -1,5 +1,5 @@
 {{alias}}( order, M, N, A, LDA, IPIV, strideIPIV )
-    @license Apache-2.0.
+    Computes an LU factorization of a general M-by-N matrix `A` using partial pivoting with row interchanges.
 
     Parameters
     ----------
@@ -35,7 +35,7 @@
 
 
 {{alias}}.strided( M, N, A, strideA1, strideA2, offsetA, IPIV, strideIPIV, offsetIPIV )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes an LU factorization of a general M-by-N matrix `A` using partial pivoting with row interchanges using alternative indexing semantics.
 
     Parameters
     ----------

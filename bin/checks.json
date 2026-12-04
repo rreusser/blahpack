@@ -84,6 +84,9 @@
 		"bin/codemod-strided.mjs": {
 			"kind": "gate"
 		},
+		"bin/codemod-license.mjs": {
+			"kind": "gate"
+		},
 		"bin/codemod-builtin-math.mjs": {
 			"kind": "gate"
 		},

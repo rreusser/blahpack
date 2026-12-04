@@ -1,5 +1,5 @@
 {{alias}}( uplo, N, nrhs, AP, B, LDB )
-    @license Apache-2.0.
+    Computes the solution to a real system of linear equations `A * X = B`.
 
     Parameters
     ----------
@@ -32,7 +32,7 @@
 
 
 {{alias}}.strided( uplo, N, nrhs, AP, strideAP, offsetAP, B, strideB1, strideB2, offsetB )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes the solution to a real system of linear equations `A * X = B` using alternative indexing semantics.
 
     Parameters
     ----------

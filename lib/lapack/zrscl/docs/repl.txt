@@ -1,5 +1,5 @@
 {{alias}}( N, a, x, strideX )
-    @license Apache-2.0.
+    Multiplies a complex vector by the reciprocal of a complex scalar.
 
     Parameters
     ----------
@@ -26,7 +26,7 @@
 
 
 {{alias}}.strided( N, a, x, strideX, offsetX )
-    @license Apache-2.0 using alternative indexing semantics.
+    Multiplies a complex vector by the reciprocal of a complex scalar using alternative indexing semantics.
 
     Parameters
     ----------

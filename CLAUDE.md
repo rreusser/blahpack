@@ -33,6 +33,7 @@ bin/                           # Pipeline scripts
   build-dist.mjs               #   Browser/CDN build into dist/ (vendors stdlib); run by prepack
   codemod-flatten.mjs          #   Layout codemod: lib/<pkg>/<routine>; --check is a CI gate (rerun it on old branches)
   codemod-strided.mjs          #   Offset-form rename to strided (tooling calls <routine>.js the wrapper); --check is a CI gate
+  codemod-license.mjs          #   License headers and package.json authorship: MIT, this project (F4); --check is a CI gate
   codemod-tests.js             #   Test file mechanical fixes
   codemod-index.js             #   Index.js mechanical fixes
 lint/                          # THE rule library: one dir per rule (rule, README, fixtures, test)

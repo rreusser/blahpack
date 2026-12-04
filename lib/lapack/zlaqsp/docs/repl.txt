@@ -1,5 +1,5 @@
 {{alias}}( uplo, N, AP, S, strideS, scond, amax )
-    @license Apache-2.0.
+    Equilibrates a complex symmetric matrix A in packed storage using the scaling factors in the vector S.
 
     Parameters
     ----------
@@ -35,7 +35,7 @@
 
 
 {{alias}}.strided( uplo, N, AP, strideAP, offsetAP, S, strideS, offsetS, scond, amax )
-    @license Apache-2.0 using alternative indexing semantics.
+    Equilibrates a complex symmetric matrix A in packed storage using the scaling factors in the vector S using alternative indexing semantics.
 
     Parameters
     ----------

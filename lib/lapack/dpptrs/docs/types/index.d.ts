@@ -1,19 +1,11 @@
 /*
-* @license Apache-2.0
+* @license MIT
 *
-* Copyright (c) 2025 The Stdlib Authors.
+* Copyright (c) 2026 Ricky Reusser.
 *
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*    http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
+* Derived from the LAPACK 3.12.0 reference implementation (BSD-3-Clause).
+* See LICENSE.txt in the repository root for the full license text and
+* upstream attribution.
 */
 
 // TypeScript Version: 4.1
@@ -27,7 +19,7 @@ import { MatrixTriangle, Layout } from '@stdlib/types/blas';
 */
 interface Routine {
 	/**
-	* @license Apache-2.0.
+	* Solves a system of linear equations `A * X = B` with a symmetric positive definite matrix `A` in packed storage using the Cholesky factorization computed by dpptrf.
 	*
 	* @param order - storage layout
 	* @param uplo - specifies whether the upper or lower triangular part is referenced
@@ -41,7 +33,7 @@ interface Routine {
 	( order: Layout, uplo: MatrixTriangle, N: number, nrhs: number, AP: Float64Array, B: Float64Array, LDB: number ): Float64Array;
 
 	/**
-	* @license Apache-2.0 using alternative indexing semantics.
+	* Solves a system of linear equations `A * X = B` with a symmetric positive definite matrix `A` in packed storage using the Cholesky factorization computed by dpptrf using alternative indexing semantics.
 	*
 	* @param uplo - specifies whether the upper or lower triangular part is referenced
 	* @param N - number of columns
@@ -59,7 +51,7 @@ interface Routine {
 }
 
 /**
-* @license Apache-2.0.
+* Solves a system of linear equations `A * X = B` with a symmetric positive definite matrix `A` in packed storage using the Cholesky factorization computed by dpptrf.
 */
 declare var dpptrs: Routine;
 

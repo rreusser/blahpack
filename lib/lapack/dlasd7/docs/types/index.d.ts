@@ -1,19 +1,11 @@
 /*
-* @license Apache-2.0
+* @license MIT
 *
-* Copyright (c) 2025 The Stdlib Authors.
+* Copyright (c) 2026 Ricky Reusser.
 *
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*    http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
+* Derived from the LAPACK 3.12.0 reference implementation (BSD-3-Clause).
+* See LICENSE.txt in the repository root for the full license text and
+* upstream attribution.
 */
 
 // TypeScript Version: 4.1
@@ -27,7 +19,7 @@ import { Layout } from '@stdlib/types/blas';
 */
 interface Routine {
 	/**
-	* @license Apache-2.0.
+	* Merges two sets of singular values together into a single sorted set and deflates.
 	*
 	* @param order - storage layout of `GIVCOL` and `GIVNUM`
 	* @param icompq - `icompq`
@@ -69,7 +61,7 @@ interface Routine {
 	( order: Layout, icompq: number, nl: number, nr: number, sqre: number, d: Float64Array, strideD: number, z: Float64Array, strideZ: number, ZW: Float64Array, strideZW: number, VF: Float64Array, strideVF: number, VFW: Float64Array, strideVFW: number, VL: Float64Array, strideVL: number, VLW: Float64Array, strideVLW: number, alpha: number, beta: number, DSIGMA: Float64Array, strideDSIGMA: number, IDX: Int32Array, strideIDX: number, IDXP: Int32Array, strideIDXP: number, IDXQ: Int32Array, strideIDXQ: number, PERM: Int32Array, stridePERM: number, GIVCOL: Int32Array, LDGIVCOL: number, GIVNUM: Float64Array, LDGIVNUM: number ): Float64Array;
 
 	/**
-	* @license Apache-2.0 using alternative indexing semantics.
+	* Merges two sets of singular values together into a single sorted set and deflates using alternative indexing semantics.
 	*
 	* @param order - storage layout of `GIVCOL` and `GIVNUM`
 	* @param icompq - `icompq`
@@ -140,7 +132,7 @@ interface Routine {
 }
 
 /**
-* @license Apache-2.0.
+* Merges two sets of singular values together into a single sorted set and deflates.
 */
 declare var dlasd7: Routine;
 

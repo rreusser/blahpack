@@ -1,5 +1,5 @@
 {{alias}}( fact, uplo, N, nrhs, AP, AFP, equed, S, strideS, B, LDB, X, LDX, rcond, FERR, strideFERR, BERR, strideBERR, WORK, strideWORK, IWORK, strideIWORK )
-    @license Apache-2.0.
+    Solves a real symmetric positive definite system A*X = B where A is in packed storage, with optional equilibration, condition estimation, and error bounds.
 
     Parameters
     ----------
@@ -80,7 +80,7 @@
 
 
 {{alias}}.strided( fact, uplo, N, nrhs, AP, strideAP, offsetAP, AFP, strideAFP, offsetAFP, equed, S, strideS, offsetS, B, strideB1, strideB2, offsetB, X, strideX1, strideX2, offsetX, rcond, FERR, strideFERR, offsetFERR, BERR, strideBERR, offsetBERR, WORK, strideWORK, offsetWORK, IWORK, strideIWORK, offsetIWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Solves a real symmetric positive definite system A*X = B where A is in packed storage, with optional equilibration, condition estimation, and error bounds using alternative indexing semantics.
 
     Parameters
     ----------

@@ -1,5 +1,5 @@
 {{alias}}( a, b, c, d, rt1r, rt1i, rt2r, rt2i, cs, sn )
-    @license Apache-2.0.
+    Computes the Schur factorization of a real 2-by-2 nonsymmetric matrix in standard form.
 
     Parameters
     ----------
@@ -26,7 +26,7 @@
 
 
 {{alias}}.strided( A, B, C, D, rt1r, rt1i, rt2r, rt2i, cs, sn )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes the Schur factorization of a real 2-by-2 nonsymmetric matrix in standard form using alternative indexing semantics.
 
     Parameters
     ----------

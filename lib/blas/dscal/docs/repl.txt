@@ -1,5 +1,5 @@
 {{alias}}( N, da, x, strideX, offsetX )
-    @license Apache-2.0.
+    Multiplies a double-precision floating-point vector by a constant.
 
     Parameters
     ----------

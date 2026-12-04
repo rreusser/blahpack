@@ -1,5 +1,5 @@
 {{alias}}( order, itype, jobz, uplo, N, AP, BP, w, Z, LDZ, WORK, RWORK )
-    @license Apache-2.0.
+    Computes all eigenvalues and, optionally, eigenvectors of a complex generalized Hermitian-definite eigenproblem in packed storage.
 
     Parameters
     ----------
@@ -50,7 +50,7 @@
 
 
 {{alias}}.strided( itype, jobz, uplo, N, AP, strideAP, offsetAP, BP, strideBP, offsetBP, w, strideW, offsetW, Z, strideZ1, strideZ2, offsetZ, WORK, strideWORK, offsetWORK, RWORK, strideRWORK, offsetRWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes all eigenvalues and, optionally, eigenvectors of a complex generalized Hermitian-definite eigenproblem in packed storage using alternative indexing semantics.
 
     Parameters
     ----------

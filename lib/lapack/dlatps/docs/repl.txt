@@ -1,5 +1,5 @@
 {{alias}}( uplo, trans, diag, normin, N, AP, x, strideX, scale, CNORM, strideCNORM )
-    @license Apache-2.0.
+    Solves a triangular system with scaling to prevent overflow, where the matrix is in packed storage.
 
     Parameters
     ----------
@@ -47,7 +47,7 @@
 
 
 {{alias}}.strided( uplo, trans, diag, normin, N, AP, strideAP, offsetAP, x, strideX, offsetX, scale, CNORM, strideCNORM, offsetCNORM )
-    @license Apache-2.0 using alternative indexing semantics.
+    Solves a triangular system with scaling to prevent overflow, where the matrix is in packed storage using alternative indexing semantics.
 
     Parameters
     ----------

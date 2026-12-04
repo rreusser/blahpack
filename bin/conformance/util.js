@@ -252,8 +252,71 @@ function flagCheckCode( text ) {
 	return text.replace( /\s\/\/.*$/, '' ).replace( /\b(?:ilaenv|iparmq)\s*\([^)]*\)/g, '' );
 }
 
+// The license header every file carries (CONVENTIONS F4; ticket 0131):
+// MIT, this project's copyright, and the derived-from notice of the module's
+// reference package. bin/codemod-license.mjs rewrites to it and gates on it;
+// bin/scaffold.py has the Python copy.
+var LICENSE_HOLDER = 'Ricky Reusser';
+var LICENSE_COPYRIGHT = 'Copyright (c) 2026 ' + LICENSE_HOLDER + '.';
+var LICENSE_DERIVED = {
+	'blas': [
+		'Derived from the BLAS 3.12.0 reference implementation (BSD-3-Clause).',
+		'See LICENSE.txt in the repository root for the full license text and',
+		'upstream attribution.'
+	],
+	'lapack': [
+		'Derived from the LAPACK 3.12.0 reference implementation (BSD-3-Clause).',
+		'See LICENSE.txt in the repository root for the full license text and',
+		'upstream attribution.'
+	],
+	'arpack': [
+		'Derived from ARPACK (arpack-ng 3.9.1), Copyright (c) 1996-2008 Rice',
+		'University. Developed by D.C. Sorensen, R.B. Lehoucq, C. Yang, and',
+		'K. Maschhoff, under the BSD-3-Clause license. See LICENSE.txt in the',
+		'repository root for the full license text and upstream attribution.'
+	]
+};
+
+// Paragraphs (arrays of lines) of the header for a file of package `pkg`
+// (null: a file outside the modules, which derives from no reference).
+function licenseParagraphs( pkg ) {
+	var out = [ [ '@license MIT' ], [ LICENSE_COPYRIGHT ] ];
+	if ( pkg ) {
+		out.push( LICENSE_DERIVED[ pkg ] );
+	}
+	return out;
+}
+
+// Renders paragraphs as a comment block opened by `/**`, `/*` or `<!--`.
+function renderComment( open, paragraphs ) {
+	var lines = [];
+	if ( open === '<!--' ) {
+		return '<!--\n\n' + paragraphs.map( function join( p ) {
+			return p.join( '\n' );
+		}).join( '\n\n' ) + '\n\n-->';
+	}
+	paragraphs.forEach( function each( p, i ) {
+		if ( i > 0 ) {
+			lines.push( '*' );
+		}
+		p.forEach( function line( l ) {
+			lines.push( ( l === '' ) ? '*' : '* ' + l );
+		});
+	});
+	return open + '\n' + lines.join( '\n' ) + '\n*/';
+}
+
+// The header as a comment block.
+function licenseHeader( pkg, open ) {
+	return renderComment( open || '/**', licenseParagraphs( pkg ) );
+}
+
 module.exports = {
 	ROOT: ROOT,
+	LICENSE_HOLDER: LICENSE_HOLDER,
+	licenseParagraphs: licenseParagraphs,
+	licenseHeader: licenseHeader,
+	renderComment: renderComment,
 	FORTRAN_WORK_ARGS: FORTRAN_WORK_ARGS,
 	clearCache: clearCache,
 	readFile: readFile,

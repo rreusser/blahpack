@@ -1,5 +1,5 @@
 {{alias}}( order, compz, N, d, strideD, e, strideE, Z, LDZ, WORK, strideWORK )
-    @license Apache-2.0.
+    Computes all eigenvalues and, optionally, eigenvectors of a real symmetric.
 
     Parameters
     ----------
@@ -47,7 +47,7 @@
 
 
 {{alias}}.strided( compz, N, d, strideD, offsetD, e, strideE, offsetE, Z, strideZ1, strideZ2, offsetZ, WORK, strideWORK, offsetWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes all eigenvalues and, optionally, eigenvectors of a real symmetric using alternative indexing semantics.
 
     Parameters
     ----------

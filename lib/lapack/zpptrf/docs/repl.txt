@@ -1,5 +1,5 @@
 {{alias}}( uplo, N, AP )
-    @license Apache-2.0.
+    Computes the Cholesky factorization of a complex Hermitian positive definite matrix stored in packed format.
 
     Parameters
     ----------
@@ -23,7 +23,7 @@
 
 
 {{alias}}.strided( uplo, N, AP, strideAP, offsetAP )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes the Cholesky factorization of a complex Hermitian positive definite matrix stored in packed format using alternative indexing semantics.
 
     Parameters
     ----------

@@ -1,5 +1,5 @@
 {{alias}}( uplo, N, AP )
-    @license Apache-2.0.
+    Computes the inverse of a real symmetric positive definite matrix in packed storage using the Cholesky factorization.
 
     Parameters
     ----------
@@ -23,7 +23,7 @@
 
 
 {{alias}}.strided( uplo, N, AP, strideAP, offsetAP )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes the inverse of a real symmetric positive definite matrix in packed storage using the Cholesky factorization using alternative indexing semantics.
 
     Parameters
     ----------

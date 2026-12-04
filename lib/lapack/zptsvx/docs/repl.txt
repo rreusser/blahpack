@@ -1,5 +1,5 @@
 {{alias}}( fact, N, nrhs, d, e, DF, EF, B, LDB, X, LDX, rcond, FERR, BERR, WORK, RWORK )
-    @license Apache-2.0.
+    Solves a complex Hermitian positive definite tridiagonal system A*X = B, and provides an estimate of the condition number and error bounds on the solution.
 
     Parameters
     ----------
@@ -62,7 +62,7 @@
 
 
 {{alias}}.strided( fact, N, nrhs, d, strideD, offsetD, e, strideE, offsetE, DF, strideDF, offsetDF, EF, strideEF, offsetEF, B, strideB1, strideB2, offsetB, X, strideX1, strideX2, offsetX, rcond, FERR, strideFERR, offsetFERR, BERR, strideBERR, offsetBERR, WORK, strideWORK, offsetWORK, RWORK, strideRWORK, offsetRWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Solves a complex Hermitian positive definite tridiagonal system A*X = B, and provides an estimate of the condition number and error bounds on the solution using alternative indexing semantics.
 
     Parameters
     ----------

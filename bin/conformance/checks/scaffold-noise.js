@@ -121,12 +121,12 @@ function check( mod ) {
 		));
 	}
 
-	// 3. Stray "Ricky Reusser" comment beneath the Apache-2.0 header.
+	// 3. Stray "Ricky Reusser" line comment beneath the license header.
 	locs = [];
 	for ( i = 0; i < libFiles.length; i++ ) {
 		hits = util.grepFile( libFiles[ i ][ 0 ], STRAY_COPYRIGHT );
 		for ( j = 0; j < hits.length; j++ ) {
-			// The proper Apache-2.0 header says "The Stdlib Authors", not Ricky Reusser.
+			// The copyright line belongs in the block header (bin/codemod-license.mjs), not in a line comment.
 			locs.push( libFiles[ i ][ 1 ] + ':' + hits[ j ].line );
 		}
 	}

@@ -1,5 +1,5 @@
 {{alias}}( order, job, side, N, ilo, ihi, LSCALE, strideLSCALE, RSCALE, strideRSCALE, M, V, LDV )
-    @license Apache-2.0.
+    Forms the right or left eigenvectors of a real generalized eigenvalue problem by backward transformation on the computed eigenvectors of the balanced matrix output by DGGBAL.
 
     Parameters
     ----------
@@ -53,7 +53,7 @@
 
 
 {{alias}}.strided( job, side, N, ilo, ihi, LSCALE, strideLSCALE, offsetLSCALE, RSCALE, strideRSCALE, offsetRSCALE, M, V, strideV1, strideV2, offsetV )
-    @license Apache-2.0 using alternative indexing semantics.
+    Forms the right or left eigenvectors of a real generalized eigenvalue problem by backward transformation on the computed eigenvectors of the balanced matrix output by DGGBAL using alternative indexing semantics.
 
     Parameters
     ----------

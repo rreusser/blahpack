@@ -1,5 +1,5 @@
 {{alias}}( trans, N, kl, ku, nrhs, AB, LDAB, AFB, LDAFB, IPIV, B, LDB, X, LDX, FERR, BERR, WORK, IWORK )
-    @license Apache-2.0.
+    Improves the computed solution to a real system of linear equations and provides error bounds and backward error estimates for the solution.
 
     Parameters
     ----------
@@ -68,7 +68,7 @@
 
 
 {{alias}}.strided( trans, N, kl, ku, nrhs, AB, strideAB1, strideAB2, offsetAB, AFB, strideAFB1, strideAFB2, offsetAFB, IPIV, strideIPIV, offsetIPIV, B, strideB1, strideB2, offsetB, X, strideX1, strideX2, offsetX, FERR, strideFERR, offsetFERR, BERR, strideBERR, offsetBERR, WORK, strideWORK, offsetWORK, IWORK, strideIWORK, offsetIWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Improves the computed solution to a real system of linear equations and provides error bounds and backward error estimates for the solution using alternative indexing semantics.
 
     Parameters
     ----------

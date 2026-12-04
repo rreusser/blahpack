@@ -1,5 +1,5 @@
 {{alias}}( fact, trans, N, nrhs, DL, strideDL, d, strideD, DU, strideDU, DLF, strideDLF, DF, strideDF, DUF, strideDUF, DU2, strideDU2, IPIV, strideIPIV, B, LDB, X, LDX, rcond, FERR, strideFERR, BERR, strideBERR, WORK, strideWORK, RWORK, strideRWORK )
-    @license Apache-2.0.
+    Uses the LU factorization to compute the solution to a complex system of.
 
     Parameters
     ----------
@@ -113,7 +113,7 @@
 
 
 {{alias}}.strided( fact, trans, N, nrhs, DL, strideDL, offsetDL, d, strideD, offsetD, DU, strideDU, offsetDU, DLF, strideDLF, offsetDLF, DF, strideDF, offsetDF, DUF, strideDUF, offsetDUF, DU2, strideDU2, offsetDU2, IPIV, strideIPIV, offsetIPIV, B, strideB1, strideB2, offsetB, X, strideX1, strideX2, offsetX, rcond, FERR, strideFERR, offsetFERR, BERR, strideBERR, offsetBERR, WORK, strideWORK, offsetWORK, RWORK, strideRWORK, offsetRWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Uses the LU factorization to compute the solution to a complex system of using alternative indexing semantics.
 
     Parameters
     ----------

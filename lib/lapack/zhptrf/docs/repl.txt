@@ -1,5 +1,5 @@
 {{alias}}( uplo, N, AP, IPIV )
-    @license Apache-2.0.
+    Computes the Bunch-Kaufman factorization of a complex Hermitian matrix stored.
 
     Parameters
     ----------
@@ -26,7 +26,7 @@
 
 
 {{alias}}.strided( uplo, N, AP, strideAP, offsetAP, IPIV, strideIPIV, offsetIPIV )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes the Bunch-Kaufman factorization of a complex Hermitian matrix stored using alternative indexing semantics.
 
     Parameters
     ----------

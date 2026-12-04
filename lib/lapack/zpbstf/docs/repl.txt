@@ -1,5 +1,5 @@
 {{alias}}( order, uplo, N, kd, AB, LDAB )
-    @license Apache-2.0.
+    Computes a split Cholesky factorization of a complex Hermitian positive.
 
     Parameters
     ----------
@@ -32,7 +32,7 @@
 
 
 {{alias}}.strided( uplo, N, kd, AB, strideAB1, strideAB2, offsetAB )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes a split Cholesky factorization of a complex Hermitian positive using alternative indexing semantics.
 
     Parameters
     ----------

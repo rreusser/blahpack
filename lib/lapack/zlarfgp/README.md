@@ -92,7 +92,7 @@ zlarfgp.strided(
 
 ## Notes
 
--   `zlarfgp()` corresponds to the reference LAPACK routine [`ZLARFGP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarfgp.f).
+-   `zlarfgp()` corresponds to the reference LAPACK routine [`ZLARFGP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarfgp.f).
 -   `zlarfgp` is the complex analog of `dlarfgp` and is used by `zgeqr2p`/`zgeqrfp` to enforce a non-negative diagonal.
 -   If the elements of `x` are all zero and `alpha` is real, then `tau = 0` and `H` is taken to be the unit matrix.
 
@@ -129,7 +129,7 @@ console.log( 'v    =', reinterpret( x, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARFGP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARFGP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

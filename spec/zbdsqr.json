@@ -2,7 +2,7 @@
 	"routine": "zbdsqr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZBDSQR( UPLO, N, NCVT, NRU, NCC, D, E, VT, LDVT, U,",
+	"signature": "SUBROUTINE ZBDSQR( UPLO, N, NCVT, NRU, NCC, D, E, VT, LDVT, U, LDU, C, LDC, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -188,17 +188,10 @@
 			"dtype": "float64",
 			"intent": "out",
 			"dims": [
-				"4*N"
+				"LRWORK"
 			],
-			"length": {
-				"fortran": "4*N",
-				"js": "4 * N"
-			},
-			"minLength": {
-				"fortran": "4*N",
-				"js": "4 * N",
-				"source": "dimension"
-			}
+			"minLength": null,
+			"reference": "$\\mathrm{LRWORK} = 4 \\, N$, if `NCVT = NRU = NCC = 0`, and $\\mathrm{LRWORK} = 4 \\, (N-1)$, otherwise"
 		},
 		{
 			"name": "info",
@@ -286,5 +279,8 @@
 			"fortran": "N.EQ.0",
 			"js": "N === 0"
 		}
+	],
+	"notes": [
+		"no derivable minimum length for workspace RWORK"
 	]
 }

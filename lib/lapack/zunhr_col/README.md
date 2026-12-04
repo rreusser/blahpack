@@ -180,7 +180,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunhr_col()` corresponds to the reference LAPACK routine [`ZUNHR_COL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunhr_col.f).
+-   `zunhr_col()` corresponds to the reference LAPACK routine [`ZUNHR_COL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunhr_col.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
 </section>
@@ -222,7 +222,7 @@ console.log( d );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNHR_COL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNHR_COL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

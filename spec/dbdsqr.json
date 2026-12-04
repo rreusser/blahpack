@@ -2,7 +2,7 @@
 	"routine": "dbdsqr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DBDSQR( UPLO, N, NCVT, NRU, NCC, D, E, VT, LDVT, U,",
+	"signature": "SUBROUTINE DBDSQR( UPLO, N, NCVT, NRU, NCC, D, E, VT, LDVT, U, LDU, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -188,17 +188,10 @@
 			"dtype": "float64",
 			"intent": "out",
 			"dims": [
-				"4*(N-1)"
+				"LWORK"
 			],
-			"length": {
-				"fortran": "4*(N-1)",
-				"js": "4 * (N - 1)"
-			},
-			"minLength": {
-				"fortran": "4*(N-1)",
-				"js": "4 * (N - 1)",
-				"source": "dimension"
-			}
+			"minLength": null,
+			"reference": "$\\mathrm{LWORK} = 4 \\, N$, if `NCVT = NRU = NCC = 0`, and $\\mathrm{LWORK} = 4 \\, (N-1)$, otherwise"
 		},
 		{
 			"name": "info",
@@ -286,5 +279,8 @@
 			"fortran": "N.EQ.0",
 			"js": "N === 0"
 		}
+	],
+	"notes": [
+		"no derivable minimum length for workspace WORK"
 	]
 }

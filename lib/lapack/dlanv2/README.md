@@ -86,7 +86,7 @@ Computes the Schur factorization of A real 2-by-2 nonsymmetric matrix in standar
 
 ## Notes
 
--   `dlanv2()` corresponds to the reference LAPACK routine [`DLANV2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlanv2.f).
+-   `dlanv2()` corresponds to the reference LAPACK routine [`DLANV2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlanv2.f).
 
 </section>
 
@@ -141,7 +141,7 @@ console.log( '  Rotation: cs=' + cs[ 0 ] + ', sn=' + sn[ 0 ] ); // eslint-disabl
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANV2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANV2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -170,4 +170,18 @@ program test_zlarfgp
   call print_array('x', x_real, 4)
   call end_test()
 
+  ! Test 15: tiny nonzero x (xnorm <= eps*|alpha|) with complex alpha.
+  ! LAPACK 3.12.1 takes the general path (x is scaled, not zeroed); 3.12.0
+  ! special-cased it, zeroing x.
+  alpha = (-4.0d0, 3.0d0)
+  x(1) = (1.0d-20, 2.0d-20)
+  x(2) = (-3.0d-20, 1.0d-20)
+  tau = (0.0d0, 0.0d0)
+  call zlarfgp(3, alpha, x, 1, tau)
+  call begin_test('zlarfgp_tiny_x_alpha_complex')
+  call print_array('alpha', alpha_real, 2)
+  call print_array('tau', tau_real, 2)
+  call print_array('x', x_real, 4)
+  call end_test()
+
 end program

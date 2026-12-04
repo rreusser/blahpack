@@ -62,4 +62,18 @@ program test_dgetc2
   call print_int_array('jpiv', JPIV, 2)
   call end_test()
 
+  ! Test 6: tie in the pivot search between A(1,3) and A(3,1) (distinct entries).
+  ! LAPACK 3.12.1 scans column by column, so the last maximum in column-major
+  ! order wins: A(1,3) = 9, not A(3,1) = -9 as under 3.12.0's row-by-row scan.
+  A(1,1) = 1.0d0;  A(1,2) = 2.0d0; A(1,3) = 9.0d0
+  A(2,1) = 3.0d0;  A(2,2) = 4.0d0; A(2,3) = 5.0d0
+  A(3,1) = -9.0d0; A(3,2) = 6.0d0; A(3,3) = 7.0d0
+  call DGETC2(3, A, 4, IPIV, JPIV, INFO)
+  call begin_test('pivot_tie_3x3')
+  call print_int('info', INFO)
+  call print_matrix('A', A, 4, 3, 3)
+  call print_int_array('ipiv', IPIV, 3)
+  call print_int_array('jpiv', JPIV, 3)
+  call end_test()
+
 end program

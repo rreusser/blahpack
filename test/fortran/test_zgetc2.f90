@@ -102,4 +102,24 @@ program test_zgetc2
   call print_int_array('jpiv', JPIV, n)
   call end_test()
 
+  ! Test 6: tie in the pivot search between A(1,3) and A(3,1) (distinct entries,
+  ! |3+4i| = |-5i| = 5). LAPACK 3.12.1 scans column by column, so the last
+  ! maximum in column-major order wins: A(1,3), not A(3,1) as under 3.12.0.
+  n = 3
+  A(1,1) = (1.0d0, 0.0d0); A(1,2) = (2.0d0, 1.0d0);  A(1,3) = (3.0d0, 4.0d0)
+  A(2,1) = (1.0d0, 1.0d0); A(2,2) = (2.0d0, -1.0d0); A(2,3) = (1.0d0, 2.0d0)
+  A(3,1) = (0.0d0, -5.0d0); A(3,2) = (3.0d0, 1.0d0); A(3,3) = (2.0d0, 2.0d0)
+  call ZGETC2(n, A, NMAX, IPIV, JPIV, INFO)
+  do j = 1, n
+    do i = 1, n
+      Apk(i + (j-1)*n) = A(i, j)
+    end do
+  end do
+  call begin_test('pivot_tie_3x3')
+  call print_int('info', INFO)
+  call print_array('A', Apk_r, 2*n*n)
+  call print_int_array('ipiv', IPIV, n)
+  call print_int_array('jpiv', JPIV, n)
+  call end_test()
+
 end program

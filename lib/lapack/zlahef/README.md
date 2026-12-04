@@ -187,7 +187,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlahef()` corresponds to the reference LAPACK routine [`ZLAHEF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlahef.f).
+-   `zlahef()` corresponds to the reference LAPACK routine [`ZLAHEF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlahef.f).
 -   This is a HERMITIAN factorization; the factorization uses conjugate-transpose (`A**H`).
 
 </section>
@@ -255,7 +255,7 @@ console.log( IPIV );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAHEF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAHEF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -281,7 +281,7 @@ ZLAHEF is an auxiliary routine called by ZHETRF. It uses blocked code (calling L
 
 ## See also
 
--   Calls: [`izamax`](../../blas/izamax), [`zcopy`](../../blas/zcopy), [`zdscal`](../../blas/zdscal), [`zgemm`](../../blas/zgemm), [`zgemv`](../../blas/zgemv), [`zlacgv`](../zlacgv), [`zswap`](../../blas/zswap)
+-   Calls: [`izamax`](../../blas/izamax), [`zcopy`](../../blas/zcopy), [`zdscal`](../../blas/zdscal), [`zgemmtr`](../../blas/zgemmtr), [`zgemv`](../../blas/zgemv), [`zlacgv`](../zlacgv), [`zswap`](../../blas/zswap)
 -   Called by: [`zhetrf`](../zhetrf)
 
 </section>

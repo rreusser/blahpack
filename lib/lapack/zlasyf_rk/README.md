@@ -250,7 +250,7 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 
 ## Notes
 
--   `zlasyf_rk()` corresponds to the reference LAPACK routine [`ZLASYF_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlasyf_rk.f).
+-   `zlasyf_rk()` corresponds to the reference LAPACK routine [`ZLASYF_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlasyf_rk.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
 </section>
@@ -308,7 +308,7 @@ console.log( result ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLASYF_RK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLASYF_RK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -335,7 +335,7 @@ ZLASYF\_RK is an auxiliary routine called by ZSYTRF\_RK. It uses blocked code (c
 ## See also
 
 -   Other precisions: [`dlasyf_rk`](../dlasyf_rk)
--   Calls: [`izamax`](../../blas/izamax), [`zcopy`](../../blas/zcopy), [`zgemm`](../../blas/zgemm), [`zgemv`](../../blas/zgemv), [`zscal`](../../blas/zscal), [`zswap`](../../blas/zswap)
+-   Calls: [`izamax`](../../blas/izamax), [`zcopy`](../../blas/zcopy), [`zgemmtr`](../../blas/zgemmtr), [`zgemv`](../../blas/zgemv), [`zscal`](../../blas/zscal), [`zswap`](../../blas/zswap)
 -   Called by: [`zsytrf_rk`](../zsytrf_rk)
 
 </section>

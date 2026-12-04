@@ -165,7 +165,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlasyf()` corresponds to the reference LAPACK routine [`DLASYF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasyf.f).
+-   `dlasyf()` corresponds to the reference LAPACK routine [`DLASYF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasyf.f).
 
 </section>
 
@@ -207,7 +207,7 @@ console.log( info, kb[ 0 ], A, IPIV );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASYF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASYF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -234,7 +234,7 @@ DLASYF is an auxiliary routine called by DSYTRF. It uses blocked code (calling L
 ## See also
 
 -   Other precisions: [`zlasyf`](../zlasyf)
--   Calls: [`dcopy`](../../blas/dcopy), [`dgemm`](../../blas/dgemm), [`dgemv`](../../blas/dgemv), [`dscal`](../../blas/dscal), [`dswap`](../../blas/dswap), [`idamax`](../../blas/idamax)
+-   Calls: [`dcopy`](../../blas/dcopy), [`dgemmtr`](../../blas/dgemmtr), [`dgemv`](../../blas/dgemv), [`dscal`](../../blas/dscal), [`dswap`](../../blas/dswap), [`idamax`](../../blas/idamax)
 -   Called by: [`dsytrf`](../dsytrf)
 
 </section>

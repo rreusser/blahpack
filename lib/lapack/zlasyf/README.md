@@ -184,7 +184,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlasyf()` corresponds to the reference LAPACK routine [`ZLASYF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlasyf.f).
+-   `zlasyf()` corresponds to the reference LAPACK routine [`ZLASYF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlasyf.f).
 -   This is a SYMMETRIC factorization (not Hermitian); the factorization uses transpose (`A**T`), not conjugate-transpose (`A**H`).
 
 </section>
@@ -228,7 +228,7 @@ console.log( info, kb[ 0 ], A, IPIV );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLASYF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLASYF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -255,7 +255,7 @@ ZLASYF is an auxiliary routine called by ZSYTRF. It uses blocked code (calling L
 ## See also
 
 -   Other precisions: [`dlasyf`](../dlasyf)
--   Calls: [`izamax`](../../blas/izamax), [`zcopy`](../../blas/zcopy), [`zgemm`](../../blas/zgemm), [`zgemv`](../../blas/zgemv), [`zscal`](../../blas/zscal), [`zswap`](../../blas/zswap)
+-   Calls: [`izamax`](../../blas/izamax), [`zcopy`](../../blas/zcopy), [`zgemmtr`](../../blas/zgemmtr), [`zgemv`](../../blas/zgemv), [`zscal`](../../blas/zscal), [`zswap`](../../blas/zswap)
 -   Called by: [`zsytrf`](../zsytrf)
 
 </section>

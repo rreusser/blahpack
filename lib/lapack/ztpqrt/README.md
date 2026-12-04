@@ -66,7 +66,7 @@ Computes a blocked QR factorization of a complex triangular-pentagonal matrix `C
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` leading dimensions must be valid
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -127,6 +127,45 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument is invalid (rejected when `l < 0 \|\| ( l > min( M, N ) && min( M, N ) >= 0 )`)
 - `RangeError` fourth argument is invalid (rejected when `nb < 1 \|\| ( nb > N && N > 0 )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztpqrtNd from '@rreusser/blahpack/lapack/ztpqrt/ndarray';
+
+ztpqrtNd( L, nb, A, B, out ) → {info: integer, T: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `L` | `NonNegativeInteger` | Number of rows of the upper trapezoidal part of `B` (`0 <= l <= min(M,N)`)<br>Rejects `L < 0 \|\| (L > min(M, N) && min(M, N) >= 0)` |
+| `nb` | `NonNegativeInteger` | Block size (`1 <= nb`; if `N > 0`, also `nb <= N`)<br>Rejects `nb < 1 \|\| (nb > N && N > 0)` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix; on exit contains the upper triangular factor `R` |
+| `B` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input/output pentagonal matrix; on exit contains the Householder reflectors `V` |
+| `out` | `{T: complex128ndarray}` | Output arrays to reuse (`T`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `L`: The number of rows of the upper trapezoidal part of B. $\min (M,N) \ge L \ge 0$. See Further Details.
+- `nb`: The block size to be used in the blocked QR. $N \ge \mathrm{NB} \ge 1$.
+- `A`: On entry, the upper triangular N-by-N matrix A. On exit, the elements on and above the diagonal of the array contain the upper triangular matrix R.
+- `B`: On entry, the pentagonal M-by-N matrix B. The first M-L rows are rectangular, and the last L rows are upper trapezoidal. On exit, B contains the pentagonal matrix V. See Further Details.
+
+</details>
+
+**Returns** `{info: integer, T: complex128ndarray}`: `info` (0, or the routine's positive status code), `T`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

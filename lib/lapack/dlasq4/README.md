@@ -68,7 +68,7 @@ dlasq4(
 
 **Returns** `void`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -124,6 +124,60 @@ dlasq4.strided(
 </details>
 
 **Returns** `void`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlasq4Nd from '@rreusser/blahpack/lapack/dlasq4/ndarray';
+
+dlasq4Nd( i0, n0, z, pp, n0in, dmin, dmin1, dmin2, dn, dn1, dn2, g ) → {tau: number, ttype: number, g: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `i0` | `integer` | First index (1-based) |
+| `n0` | `NonNegativeInteger` | Last index (1-based) |
+| `z` | `float64ndarray`<br><sub>length 4 * n0</sub> | Input array |
+| `pp` | `integer` | Ping-pong flag (0 or 1) |
+| `n0in` | `integer` | Value of n0 at start of eigtest |
+| `dmin` | `number` | Minimum value of d |
+| `dmin1` | `number` | Minimum value of d, excluding d(n0) |
+| `dmin2` | `number` | Minimum value of d, excluding d(n0) and d(n0-1) |
+| `dn` | `number` | D(n0) |
+| `dn1` | `number` | D(n0-1) |
+| `dn2` | `number` | D(n0-2) |
+| `g` | `number` | **in/out** · On entry, input/output (length-1 array): damping parameter preserved between calls |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `i0`: First index.
+- `n0`: Last index.
+- `z`: Z holds the qd array.
+- `pp`: `PP=0` for ping, `PP=1` for pong.
+- `n0in`: The value of `N0` at start of EIGTEST.
+- `dmin`: Minimum value of d.
+- `dmin1`: Minimum value of d, excluding D( `N0` ).
+- `dmin2`: Minimum value of d, excluding D( `N0` ) and D( `N0`-1 ).
+- `dn`: d(N)
+- `dn1`: d(N-1)
+- `dn2`: d(N-2)
+- `g`: G is passed as an argument in order to save its value between calls to DLASQ4.
+
+</details>
+
+**Returns** `{tau: number, ttype: number, g: number}`: `tau`, `ttype`, `g`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

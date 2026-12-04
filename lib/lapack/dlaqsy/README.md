@@ -62,7 +62,7 @@ dlaqsy( order, uplo, N, A, LDA, s, strideS, scond, amax, equed ) → Float64Arra
 - `TypeError` second argument must be a valid matrix triangle
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

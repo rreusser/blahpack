@@ -55,7 +55,7 @@ zungqr( order, M, N, K, A, LDA, TAU, strideTAU, WORK ) → integer
 - `RangeError` sixth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -105,6 +105,40 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument is invalid (rejected when `N < 0 \|\| N > M`)
 - `RangeError` third argument is invalid (rejected when `K < 0 \|\| K > N`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zungqrNd from '@rreusser/blahpack/lapack/zungqr/ndarray';
+
+zungqrNd( A, TAU ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `TAU` | `complex128ndarray`<br><sub>length K</sub> | Input array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by ZGEQRF in the first k columns of its array argument A. On exit, the M-by-N matrix Q.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by ZGEQRF.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

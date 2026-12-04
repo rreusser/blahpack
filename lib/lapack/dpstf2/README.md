@@ -68,7 +68,7 @@ dpstf2( order, uplo, N, A, LDA, PIV, stridePIV, RANK, tol, WORK ) → integer
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -129,6 +129,48 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dpstf2Nd from '@rreusser/blahpack/lapack/dpstf2/ndarray';
+
+dpstf2Nd( uplo, A, tol, out ) → {info: integer, rank: number, PIV: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether upper or lower triangle is stored (`'upper'` or `'lower'`) |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix |
+| `tol` | `number` | User-defined tolerance (negative => use default) |
+| `out` | `{PIV: int32ndarray}` | Output arrays to reuse (`PIV`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the upper or lower triangular part of the symmetric matrix A is stored.
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `A`: On entry, the symmetric matrix A. If `UPLO = 'U'`, the leading n by n upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading n by n lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced.
+
+  On exit, if `INFO = 0`, the factor U or L from the Cholesky factorization as above.
+- `tol`: User defined tolerance. If $\mathrm{TOL} < 0$, then $N \, U \, \max ( A( K,K ) )$ will be used. The algorithm terminates at the (K-1)st step if the pivot \<= `TOL`.
+
+</details>
+
+**Returns** `{info: integer, rank: number, PIV: int32ndarray}`: `info` (0, or the routine's positive status code), `rank`, `PIV`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

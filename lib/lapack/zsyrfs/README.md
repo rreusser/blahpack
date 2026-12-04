@@ -105,7 +105,7 @@ zsyrfs(
 - `RangeError` fourteenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` fourteenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -192,6 +192,52 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` WORK array must be large enough
 - `RangeError` RWORK array must be large enough
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zsyrfsNd from '@rreusser/blahpack/lapack/zsyrfs/ndarray';
+
+zsyrfsNd( uplo, A, AF, IPIV, B, X, out ) → {info: integer, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'`, must match the factorization |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Original symmetric N-by-N matrix |
+| `AF` | `complex128ndarray`<br><sub>N × N</sub> | Factored N-by-N matrix (from zsytrf) |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from zsytrf (0-based) |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | Right-hand side matrix |
+| `X` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · Solution matrix (improved on exit) |
+| `out` | `{FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`:
+
+  -   `= 'U'`: Upper triangle of A is stored;
+  -   `= 'L'`: Lower triangle of A is stored.
+- `A`: The symmetric matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced.
+- `AF`: The factored form of the matrix A. `AF` contains the block diagonal matrix D and the multipliers used to obtain the factor U or L from the factorization $A = U \, D \, U^T$ or $A = L \, D \, L^T$ as computed by ZSYTRF.
+- `IPIV`: Details of the interchanges and the block structure of D as determined by ZSYTRF.
+- `B`: The right hand side matrix B.
+- `X`: On entry, the solution matrix X, as computed by ZSYTRS. On exit, the improved solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

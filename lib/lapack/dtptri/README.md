@@ -53,7 +53,7 @@ dtptri( order, uplo, diag, N, AP ) → integer
 - `TypeError` third argument must be a valid diagonal type
 - `RangeError` fourth argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

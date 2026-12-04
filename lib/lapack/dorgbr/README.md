@@ -61,7 +61,7 @@ dorgbr( order, vect, M, N, K, A, LDA, TAU, strideTAU, WORK ) → integer
 - `RangeError` seventh argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -120,6 +120,47 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument is invalid (rejected when `( N < 0 \|\| ( vect === "apply-Q" && ( N > M \|\| N < min( M, K ) ) ) ) \|\| ( vect !== "apply-Q" && ( M > N \|\| M < min( N, K ) ) )`)
 - `RangeError` fourth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dorgbrNd from '@rreusser/blahpack/lapack/dorgbr/ndarray';
+
+dorgbrNd( vect, K, A, TAU ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `vect` | `"apply-Q" \| "apply-P"` | `'apply-Q'` to generate Q, `'apply-P'` to generate P^T |
+| `K` | `NonNegativeInteger` | Number of columns/rows in original matrix<br>Requires `K ≥ 0` |
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `TAU` | `float64ndarray`<br><sub>length (vect === 'apply-P') ? min(N, K) : min(M, K)</sub> | Scalar factors of reflectors |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `vect`: Specifies whether the matrix Q or the matrix $P^T$ is required, as defined in the transformation applied by DGEBRD:
+
+  -   `= 'Q'`: generate Q;
+  -   `= 'P'`: generate $P^T$.
+- `K`: If `VECT = 'Q'`, the number of columns in the original M-by-K matrix reduced by DGEBRD. If `VECT = 'P'`, the number of rows in the original K-by-N matrix reduced by DGEBRD. $K \ge 0$.
+- `A`: On entry, the vectors which define the elementary reflectors, as returned by DGEBRD. On exit, the M-by-N matrix Q or $P^T$.
+- `TAU`: (min(N,K)) if `VECT = 'P'` `TAU(i)` must contain the scalar factor of the elementary reflector H(i) or G(i), which determines Q or $P^T$, as returned by DGEBRD in its array argument TAUQ or TAUP.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

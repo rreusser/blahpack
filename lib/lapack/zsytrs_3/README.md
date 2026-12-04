@@ -76,7 +76,7 @@ zsytrs_3(
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -141,6 +141,54 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zsytrs3Nd from '@rreusser/blahpack/lapack/zsytrs_3/ndarray';
+
+zsytrs3Nd( uplo, A, e, IPIV, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'`, must match the factorization |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Factored matrix from `zsytrf_rk` |
+| `e` | `complex128ndarray`<br><sub>length N</sub> | Super- or sub-diagonal entries of the block diagonal matrix `D` |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · Input/output right-hand side / solution matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the details of the factorization are stored as an upper or lower triangular matrix:
+
+  -   `= 'U'`: Upper triangular, form is $A = P \, U \, D \, (U^T) \, (P^T)$;
+  -   `= 'L'`: Lower triangular, form is $A = P \, L \, D \, (L^T) \, (P^T)$.
+- `A`: Diagonal of the block diagonal matrix D and factors U or L as computed by ZSYTRF\_RK and ZSYTRF\_BK:
+
+  -   a) ONLY diagonal elements of the symmetric block diagonal matrix D on the diagonal of A, i.e. $D(k,k) = A(k,k)$; (superdiagonal (or subdiagonal) elements of D should be provided on entry in array E), and
+  -   b) If `UPLO = 'U'`: factor U in the superdiagonal part of A. If `UPLO = 'L'`: factor L in the subdiagonal part of A.
+- `e`: On entry, contains the superdiagonal (or subdiagonal) elements of the symmetric block diagonal matrix D with 1-by-1 or 2-by-2 diagonal blocks, where If `UPLO = 'U'`: $E(i) = D(i-1,i)$,$i=2$:N, `E(1)` not referenced; If `UPLO = 'L'`: $E(i) = D(i+1,i)$,$i=1$:N-1, `E(N)` not referenced.
+
+  NOTE: For 1-by-1 diagonal block D(k), where $1 \le k \le N$, the element `E(k)` is not referenced in both `UPLO = 'U'` or `UPLO = 'L'` cases.
+- `IPIV`: Details of the interchanges and the block structure of D as determined by ZSYTRF\_RK or ZSYTRF\_BK.
+- `B`: On entry, the right hand side matrix B. On exit, the solution matrix X.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

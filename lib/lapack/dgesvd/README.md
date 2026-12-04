@@ -100,7 +100,7 @@ dgesvd(
 - `RangeError` eleventh argument is invalid (row-major: rejected when `LDU < 1 \|\| ( ( jobu === "all-columns" \|\| jobu === "economy" ) && LDU < max( 1, jobu === "all-columns" ? M : min( M, N ) ) )`)
 - `RangeError` thirteenth argument is invalid (rejected when `( LDVT < 1 \|\| ( jobvt === "all-rows" && LDVT < N ) ) \|\| ( jobvt === "economy" && LDVT < min( M, N ) )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -191,6 +191,67 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` work array must have sufficient length
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgesvdNd from '@rreusser/blahpack/lapack/dgesvd/ndarray';
+
+dgesvdNd( jobu, jobvt, A, out ) → {info: integer, s: float64ndarray, U: float64ndarray, VT: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobu` | `"all-columns" \| "economy" \| "overwrite" \| "none"` | `'all-columns'`: all M columns of U returned, `'economy'`: first min(M,N) columns, `'overwrite'`: overwrite A, `'none'`: no U |
+| `jobvt` | `"all-rows" \| "economy" \| "overwrite" \| "none"` | `'all-rows'`: all N rows of V^T returned, `'economy'`: first min(M,N) rows, `'overwrite'`: overwrite A, `'none'`: no VT<br>Rejects `!(((jobvt === 'all-rows' \|\| jobvt === 'economy') \|\| jobvt === 'overwrite') \|\| jobvt === 'none') \|\| (jobvt === 'overwrite' && jobu === 'overwrite')` |
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+| `out` | `{s: float64ndarray, U: float64ndarray, VT: float64ndarray}` | Output arrays to reuse (`s`, `U`, `VT`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobu`: Specifies options for computing all or part of the matrix U:
+
+  -   `= 'A'`: all M columns of U are returned in array U:
+  -   `= 'S'`: the first min(m,n) columns of U (the left singular vectors) are returned in the array U;
+  -   `= 'O'`: the first min(m,n) columns of U (the left singular vectors) are overwritten on the array A;
+  -   `= 'N'`: no columns of U (no left singular vectors) are computed.
+- `jobvt`: Specifies options for computing all or part of the matrix $V^T$:
+
+  -   `= 'A'`: all N rows of $V^T$ are returned in the array `VT`;
+  -   `= 'S'`: the first min(m,n) rows of $V^T$ (the right singular vectors) are returned in the array `VT`;
+  -   `= 'O'`: the first min(m,n) rows of $V^T$ (the right singular vectors) are overwritten on the array A;
+  -   `= 'N'`: no rows of $V^T$ (no right singular vectors) are computed.
+
+  `JOBVT` and `JOBU` cannot both be 'O'.
+- `A`: On entry, the M-by-N matrix A. On exit, if `JOBU = 'O'`, A is overwritten with the first min(m,n)
+
+  -   columns of U (the left singular vectors,
+  -   stored columnwise);
+
+  if `JOBVT = 'O'`, A is overwritten with the first min(m,n)
+
+  -   rows of $V^T$ (the right singular vectors,
+  -   stored rowwise);
+
+  if $\mathrm{JOBU} \ne \text{'O'}$ and $\mathrm{JOBVT} \ne \text{'O'}$, the contents of A
+
+  are destroyed.
+
+</details>
+
+**Returns** `{info: integer, s: float64ndarray, U: float64ndarray, VT: float64ndarray}`: `info` (0, or the routine's positive status code), `s`, `U`, `VT`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

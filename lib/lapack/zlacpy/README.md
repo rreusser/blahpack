@@ -52,7 +52,7 @@ zlacpy( order, uplo, M, N, A, LDA, B, LDB ) → Complex128Array
 - `TypeError` first argument must be a valid order
 - `TypeError` second argument must be one of the following: "upper", "lower", "all"
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -102,6 +102,44 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "upper", "lower", "all"
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlacpyNd from '@rreusser/blahpack/lapack/zlacpy/ndarray';
+
+zlacpyNd( uplo, A, out ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `"upper" \| "lower" \| "all"` | Specifies whether to copy the upper triangle, lower triangle, or all of `A` |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | Input matrix |
+| `out` | `{B: complex128ndarray}` | Output arrays to reuse (`B`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies the part of the matrix A to be copied to B.
+
+  -   `= 'U'`: Upper triangular part
+  -   `= 'L'`: Lower triangular part Otherwise:  All of the matrix A
+- `A`: The m by n matrix A. If `UPLO = 'U'`, only the upper trapezium is accessed; if `UPLO = 'L'`, only the lower trapezium is accessed.
+
+</details>
+
+**Returns** `complex128ndarray`: `B`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

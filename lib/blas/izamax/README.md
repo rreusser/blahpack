@@ -35,7 +35,7 @@ izamax( N, x, strideX ) → integer
 
 **Returns** `integer`: 0-based index of the max element, or -1 if N < 1
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -62,6 +62,31 @@ izamax.strided( N, x, strideX, offsetX ) → integer
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import izamaxNd from '@rreusser/blahpack/blas/izamax/ndarray';
+
+izamaxNd( x ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `complex128ndarray`<br><sub>length N</sub> | Input array |
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -59,7 +59,7 @@ zhpr( order, uplo, N, alpha, x, strideX, AP ) → Complex128Array
 - `RangeError` sixth argument must be non-zero
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

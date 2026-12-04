@@ -105,7 +105,7 @@ dsysvx(
 - `RangeError` fifteenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -209,6 +209,59 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` `IWORK` must have at least `N` elements from `offsetIWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsysvxNd from '@rreusser/blahpack/lapack/dsysvx/ndarray';
+
+dsysvxNd( fact, uplo, A, AF, IPIV, B, out ) → {info: integer, rcond: number, X: float64ndarray, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `fact` | `"not-factored" \| "factored"` | Specifies whether or not the factored form of A has been supplied on entry. `'factored'`: On entry, AF and IPIV contain the factored form of A. AF and IPIV will not be modified. `'not-factored'`: The matrix A will be copied to AF and factored. |
+| `uplo` | `MatrixTriangle` | `'upper'`: Upper triangle of A is stored; `'lower'`: Lower triangle of A is stored. |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | The symmetric matrix A. |
+| `AF` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · If `fact === 'factored'`, then AF is an input argument and on entry contains the block diagonal matrix D and the multipliers used to obtain the factor U or L from the factorization A = U\*D\*U\*\*T or A = L\*D\*L\*\*T as computed by DSYTRF. |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | **in/out** · If `fact === 'factored'`, then IPIV is an input argument and on entry contains details of the interchanges and the block structure of D, as determined by DSYTRF (0-based). |
+| `B` | `float64ndarray`<br><sub>N × nrhs</sub> | The N-by-NRHS right hand side matrix B. |
+| `out` | `{X: float64ndarray, FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`X`, `FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `fact`: Specifies whether or not the factored form of A has been supplied on entry.
+
+  -   `= 'F'`: On entry, `AF` and `IPIV` contain the factored form of A.  `AF` and `IPIV` will not be modified.
+  -   `= 'N'`: The matrix A will be copied to `AF` and factored.
+- `uplo`:
+
+  -   `= 'U'`: Upper triangle of A is stored;
+  -   `= 'L'`: Lower triangle of A is stored.
+- `A`: The symmetric matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced.
+- `AF`: If `FACT = 'F'`, then `AF` is an input argument and on entry contains the block diagonal matrix D and the multipliers used to obtain the factor U or L from the factorization $A = U \, D \, U^T$ or $A = L \, D \, L^T$ as computed by DSYTRF.
+
+  If `FACT = 'N'`, then `AF` is an output argument and on exit returns the block diagonal matrix D and the multipliers used to obtain the factor U or L from the factorization $A = U \, D \, U^T$ or $A = L \, D \, L^T$.
+- `IPIV`: If `FACT = 'F'`, then `IPIV` is an input argument and on entry contains details of the interchanges and the block structure of D, as determined by DSYTRF. If $\mathrm{IPIV}(k) > 0$, then rows and columns k and `IPIV(k)` were interchanged and D(k,k) is a 1-by-1 diagonal block. If `UPLO = 'U'` and $\mathrm{IPIV}(k) = \mathrm{IPIV}(k-1) < 0$, then rows and columns k-1 and -`IPIV(k)` were interchanged and D(k-1:k,k-1:k) is a 2-by-2 diagonal block. If `UPLO = 'L'` and $\mathrm{IPIV}(k) = \mathrm{IPIV}(k+1) < 0$, then rows and columns k+1 and -`IPIV(k)` were interchanged and D(k:k+1,k:k+1) is a 2-by-2 diagonal block.
+
+  If `FACT = 'N'`, then `IPIV` is an output argument and on exit contains details of the interchanges and the block structure of D, as determined by DSYTRF.
+- `B`: The N-by-`NRHS` right hand side matrix B.
+
+</details>
+
+**Returns** `{info: integer, rcond: number, X: float64ndarray, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `rcond`, `X`, `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

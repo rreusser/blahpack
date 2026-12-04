@@ -72,7 +72,7 @@ zlaqr0(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -136,6 +136,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `integer`: status code (0 = success)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlaqr0Nd from '@rreusser/blahpack/lapack/zlaqr0/ndarray';
+
+zlaqr0Nd( wantt, wantz, ilo, H, iloz, ihiz, Z, out ) → {info: integer, w: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `wantt` | `boolean` | Whether the full Schur form T is required |
+| `wantz` | `boolean` | Whether the Schur vectors Z are required |
+| `ilo` | `integer` | Lower index of the active submatrix (1-based) |
+| `H` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix; overwritten |
+| `iloz` | `integer` | Lower row index for accumulating Z (1-based) |
+| `ihiz` | `integer` | Upper row index for accumulating Z (1-based) |
+| `Z` | `complex128ndarray`<br><sub>ihiz × ihi</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
+| `out` | `{w: complex128ndarray}` | Output arrays to reuse (`w`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `wantt`: = .TRUE. : the full Schur form T is required; = .FALSE.: only eigenvalues are required.
+- `wantz`: = .TRUE. : the matrix of Schur vectors Z is required; = .FALSE.: Schur vectors are not required.
+- `H`: On entry, the upper Hessenberg matrix H. On exit, if `INFO = 0` and `WANTT` is .TRUE., then H contains the upper triangular matrix T from the Schur decomposition (the Schur form). If `INFO = 0` and WANT is .FALSE., then the contents of H are unspecified on exit. (The output value of H when $\mathrm{INFO} > 0$ is given under the description of `INFO` below.)
+
+  This subroutine may explicitly set $H(i,j) = 0$ for $i > j$ and $j = 1$, 2, ... `ILO`-1 or $j = \mathrm{IHI}+1$, `IHI`+2, ... N.
+- `ihiz`: Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \le \mathrm{ILOZ} \le \mathrm{ILO}$; $\mathrm{IHI} \le \mathrm{IHIZ} \le N$.
+- `Z`: If `WANTZ` is .FALSE., then Z is not referenced. If `WANTZ` is .TRUE., then `Z(ILO:IHI,ILOZ:IHIZ)` is replaced by $Z(\mathrm{ILO}:\mathrm{IHI},\mathrm{ILOZ}:\mathrm{IHIZ}) \, U$ where U is the orthogonal Schur factor of `H(ILO:IHI,ILO:IHI)`. (The output value of Z when $\mathrm{INFO} > 0$ is given under the description of `INFO` below.)
+
+</details>
+
+**Returns** `{info: integer, w: complex128ndarray}`: `info` (0, or the routine's positive status code), `w`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

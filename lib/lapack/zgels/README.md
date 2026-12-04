@@ -66,7 +66,7 @@ zgels( order, trans, M, N, nrhs, A, LDA, B, LDB, WORK ) → integer
 - `RangeError` ninth argument must be greater than or equal to `max( max( 1, M ), N )` (column-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -148,6 +148,48 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` WORK array must be large enough
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgelsNd from '@rreusser/blahpack/lapack/zgels/ndarray';
+
+zgelsNd( trans, A, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `"no-transpose" \| "conjugate-transpose"` | `'no-transpose'` or `'conjugate-transpose'` |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix, overwritten with its factorization |
+| `B` | `complex128ndarray`<br><sub>max(max(1, M), N) × nrhs</sub> | **in/out** · On entry, the right-hand sides; on exit, the solution (its leading extent must be `max(M,N)`) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`:
+
+  -   `= 'N'`: the linear system involves A;
+  -   `= 'C'`: the linear system involves $A^H$.
+- `A`: On entry, the M-by-N matrix A.
+
+  -   if $M \ge N$, A is overwritten by details of its QR factorization as returned by ZGEQRF;
+  -   if $M < N$, A is overwritten by details of its LQ factorization as returned by ZGELQF.
+- `B`: On entry, the matrix B of right hand side vectors, stored columnwise; B is M-by-`NRHS` if `TRANS = 'N'`, or N-by-`NRHS` if `TRANS = 'C'`. On exit, if `INFO = 0`, B is overwritten by the solution vectors, stored columnwise: if `TRANS = 'N'` and $m \ge n$, rows 1 to n of B contain the least squares solution vectors; the residual sum of squares for the solution in each column is given by the sum of squares of the modulus of elements N+1 to M in that column; if `TRANS = 'N'` and $m < n$, rows 1 to N of B contain the minimum norm solution vectors; if `TRANS = 'C'` and $m \ge n$, rows 1 to M of B contain the minimum norm solution vectors; if `TRANS = 'C'` and $m < n$, rows 1 to M of B contain the least squares solution vectors; the residual sum of squares for the solution in each column is given by the sum of squares of the modulus of elements M+1 to N in that column.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

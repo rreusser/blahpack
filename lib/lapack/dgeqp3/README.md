@@ -65,7 +65,7 @@ dgeqp3( order, M, N, A, LDA, JPVT, strideJPVT, TAU, strideTAU, WORK ) → intege
 - `RangeError` fifth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -120,6 +120,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` WORK array must have sufficient length
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgeqp3Nd from '@rreusser/blahpack/lapack/dgeqp3/ndarray';
+
+dgeqp3Nd( A, JPVT, out ) → {info: integer, TAU: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix (M-by-N, column-major) |
+| `JPVT` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Column permutation (1-based on exit) |
+| `out` | `{TAU: float64ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the M-by-N matrix A. On exit, the upper triangle of the array contains the min(M,N)-by-N upper trapezoidal matrix R; the elements below the diagonal, together with the array `TAU`, represent the orthogonal matrix Q as a product of min(M,N) elementary reflectors.
+- `JPVT`: On entry, if $\mathrm{JPVT}(J) \ne 0$, the J-th column of A is permuted to the front of $A \, P$ (a leading column); if `JPVT(J)=0`, the J-th column of A is a free column. On exit, if `JPVT(J)=K`, then the J-th column of $A \, P$ was the the K-th column of A.
+
+</details>
+
+**Returns** `{info: integer, TAU: float64ndarray}`: `info` (0, or the routine's positive status code), `TAU`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

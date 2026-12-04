@@ -57,7 +57,7 @@ zlarcm( order, M, N, A, LDA, B, LDB, C, LDC, RWORK ) → Complex128Array
 - `RangeError` ninth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -111,6 +111,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` `RWORK` must have at least `2 * M * N` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlarcmNd from '@rreusser/blahpack/lapack/zlarcm/ndarray';
+
+zlarcmNd( A, B, out ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>M × M</sub> | Real `M`-by-`M` input matrix |
+| `B` | `complex128ndarray`<br><sub>M × N</sub> | Complex `M`-by-`N` input matrix |
+| `out` | `{C: complex128ndarray}` | Output arrays to reuse (`C`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, A contains the M by M matrix A.
+- `B`: On entry, B contains the M by N matrix B.
+
+</details>
+
+**Returns** `complex128ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -48,7 +48,7 @@ zrot( N, x, strideX, y, strideY, c, s ) → Complex128Array
 
 **Returns** `Complex128Array`: output array
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -89,6 +89,49 @@ zrot.strided( N, x, strideX, offsetX, y, strideY, offsetY, c, s ) → Complex128
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zrotNd from '@rreusser/blahpack/lapack/zrot/ndarray';
+
+zrotNd( x, y, c, s ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `y` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `c` | `number` | Cosine of rotation (real) |
+| `s` | `Complex128` | Sine of rotation |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `x`: On input, the vector X. On output, `CX` is overwritten with $C \, X + S \, Y$.
+- `y`: On input, the vector Y. On output, `CY` is overwritten with $-\overline{S} \, X + C \, Y$.
+- `s`: C and S define a rotation
+
+  $$
+  \begin{bmatrix} C & S \\ -\overline{S} & C \end{bmatrix}
+  $$
+
+  where $C \, C + S \, \overline{S} = 1.0$.
+
+</details>
+
+**Returns** `complex128ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -109,7 +109,7 @@ dtgsen(
 - `RangeError` nineteenth argument is invalid (rejected when `LDQ < 1 \|\| ( wantq && LDQ < N )`)
 - `RangeError` twenty-first argument is invalid (rejected when `LDZ < 1 \|\| ( wantz && LDZ < N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

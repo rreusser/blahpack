@@ -66,7 +66,7 @@ dgels( order, trans, M, N, nrhs, A, LDA, B, LDB, work ) → integer
 - `RangeError` ninth argument must be greater than or equal to `max( max( 1, M ), N )` (column-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -131,6 +131,48 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` work array must be large enough
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgelsNd from '@rreusser/blahpack/lapack/dgels/ndarray';
+
+dgelsNd( trans, A, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `"no-transpose" \| "transpose"` | `'no-transpose'` or `'transpose'` |
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `B` | `float64ndarray`<br><sub>max(max(1, M), N) × nrhs</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`:
+
+  -   `= 'N'`: the linear system involves A;
+  -   `= 'T'`: the linear system involves $A^T$.
+- `A`: On entry, the M-by-N matrix A. On exit,
+
+  -   if $M \ge N$, A is overwritten by details of its QR factorization as returned by DGEQRF;
+  -   if $M < N$, A is overwritten by details of its LQ factorization as returned by DGELQF.
+- `B`: On entry, the matrix B of right hand side vectors, stored columnwise; B is M-by-`NRHS` if `TRANS = 'N'`, or N-by-`NRHS` if `TRANS = 'T'`. On exit, if `INFO = 0`, B is overwritten by the solution vectors, stored columnwise: if `TRANS = 'N'` and $m \ge n$, rows 1 to n of B contain the least squares solution vectors; the residual sum of squares for the solution in each column is given by the sum of squares of elements N+1 to M in that column; if `TRANS = 'N'` and $m < n$, rows 1 to N of B contain the minimum norm solution vectors; if `TRANS = 'T'` and $m \ge n$, rows 1 to M of B contain the minimum norm solution vectors; if `TRANS = 'T'` and $m < n$, rows 1 to M of B contain the least squares solution vectors; the residual sum of squares for the solution in each column is given by the sum of squares of elements M+1 to N in that column.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -72,7 +72,7 @@ dlasr( order, side, pivot, direct, M, N, c, strideC, s, strideS, A, LDA ) → Fl
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -139,6 +139,58 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` third argument must be one of the following: "backward", "forward"
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlasrNd from '@rreusser/blahpack/lapack/dlasr/ndarray';
+
+dlasrNd( side, pivot, direct, c, s, A ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'` or `'right'` |
+| `pivot` | `"variable" \| "top" \| "bottom"` | `'variable'`, `'top'`, or `'bottom'` |
+| `direct` | `"forward" \| "backward"` | `'forward'` or `'backward'` |
+| `c` | `float64ndarray`<br><sub>length (side === 'left') ? M - 1 : N - 1</sub> | Input array |
+| `s` | `float64ndarray`<br><sub>length (side === 'left') ? M - 1 : N - 1</sub> | Input array |
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`: Specifies whether the plane rotation matrix P is applied to A on the left or the right.
+
+  -   `= 'L'`: Left, compute A := $P \, A$
+  -   `= 'R'`: Right, compute A:= $A \, P^T$
+- `pivot`: Specifies the plane for which P(k) is a plane rotation matrix.
+
+  -   `= 'V'`: Variable pivot, the plane (k,k+1)
+  -   `= 'T'`: Top pivot, the plane (1,k+1)
+  -   `= 'B'`: Bottom pivot, the plane (k,z)
+- `direct`: Specifies whether P is a forward or backward sequence of plane rotations.
+
+  -   `= 'F'`: Forward, $P = P(z-1)$\*...\*$P(2) \, P(1)$
+  -   `= 'B'`: Backward, $P = P(1) \, P(2)$\*...\*P(z-1)
+- `c`: (N-1) if `SIDE = 'R'` The cosines c(k) of the plane rotations.
+- `s`: (N-1) if `SIDE = 'R'` The sines s(k) of the plane rotations. The 2-by-2 plane rotation part of the matrix P(k), R(k), has the form $R(k) = ( c(k) s(k) )$ ( -s(k) c(k) ).
+- `A`: The M-by-N matrix A. On exit, A is overwritten by $P \, A$ if `SIDE = 'L'` or by $A \, P^T$ if `SIDE = 'R'`.
+
+</details>
+
+**Returns** `float64ndarray`: `A`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

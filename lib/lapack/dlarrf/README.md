@@ -92,7 +92,7 @@ Finds a new relatively robust representation (RRR) for a tridiagonal cluster.
 
 - `RangeError` `N` must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

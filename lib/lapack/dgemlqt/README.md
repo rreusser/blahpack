@@ -80,7 +80,7 @@ Overwrites a real M-by-N matrix C with `op(Q)*C` or `C*op(Q)`, where Q is a real
 - `RangeError` fourth, fifth, and sixth arguments must be nonnegative integers
 - `RangeError` sixth argument (K) must satisfy K <= M when side='left' or K <= N when side='right'
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

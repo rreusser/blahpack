@@ -106,7 +106,7 @@ dgsvj1(
 - `RangeError` eighteenth argument must be a nonnegative integer
 - `RangeError` dimensions and leading dimensions must be consistent
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -202,6 +202,74 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fifteenth argument is invalid (rejected when `( jobv === "compute-v" \|\| jobv === "apply-v" ) && mv < 0`)
 - `RangeError` twenty-second argument is invalid (rejected when `tol <= eps`)
 - `RangeError` twenty-third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgsvj1Nd from '@rreusser/blahpack/lapack/dgsvj1/ndarray';
+
+dgsvj1Nd( jobv, n1, A, d, SVA, mv, V, eps, sfmin, tol, nsweep ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobv` | `"compute-v" \| "apply-v" \| "no-v"` | One of `'compute-v'`, `'apply-v'`, or `'no-v'` |
+| `n1` | `NonNegativeInteger` | Block partition (first `n1` columns rotated against the remaining `N-n1`)<br>Requires `n1 ≥ 0` |
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `d` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Diagonal scale array |
+| `SVA` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Column-norm vector |
+| `mv` | `integer` | Rows of `V` when `jobv === 'apply-v'`<br>Rejects `(jobv === 'compute-v' \|\| jobv === 'apply-v') && mv < 0` |
+| `V` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Matrix used/updated when `jobv` is not `'no-v'` |
+| `eps` | `number` | Machine epsilon |
+| `sfmin` | `number` | Safe minimum |
+| `tol` | `number` | Convergence tolerance<br>Rejects `tol <= eps` |
+| `nsweep` | `NonNegativeInteger` | Number of sweeps<br>Requires `nsweep ≥ 0` |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobv`: Specifies whether the output from this procedure is used to compute the matrix V:
+
+  -   `= 'V'`: the product of the Jacobi rotations is accumulated by postmultiplying the N-by-N array V. (See the description of V.)
+  -   `= 'A'`: the product of the Jacobi rotations is accumulated by postmultiplying the `MV`-by-N array V. (See the descriptions of `MV` and V.)
+  -   `= 'N'`: the Jacobi rotations are not accumulated.
+- `n1`: `N1` specifies the 2 x 2 block partition, the first `N1` columns are rotated 'against' the remaining N-`N1` columns of A.
+- `A`: On entry, M-by-N matrix A, such that $A \, \operatorname{diag}(D)$ represents the input matrix. On exit, A\_onexit \* D\_onexit represents the input matrix $A \, \operatorname{diag}(D)$ post-multiplied by a sequence of Jacobi rotations, where the rotation threshold and the total number of sweeps are given in `TOL` and `NSWEEP`, respectively. (See the descriptions of `N1`, D, `TOL` and `NSWEEP`.)
+- `d`: The array D accumulates the scaling factors from the fast scaled Jacobi rotations. On entry, $A \, \operatorname{diag}(D)$ represents the input matrix. On exit, A\_onexit\*diag(D\_onexit) represents the input matrix post-multiplied by a sequence of Jacobi rotations, where the rotation threshold and the total number of sweeps are given in `TOL` and `NSWEEP`, respectively. (See the descriptions of `N1`, A, `TOL` and `NSWEEP`.)
+- `SVA`: On entry, `SVA` contains the Euclidean norms of the columns of the matrix $A \, \operatorname{diag}(D)$. On exit, `SVA` contains the Euclidean norms of the columns of the matrix onexit\*diag(D\_onexit).
+- `mv`: If `JOBV = 'A'`, then `MV` rows of V are post-multiplied by a
+
+  sequence of Jacobi rotations.
+
+  If `JOBV = 'N'`, then `MV` is not referenced.
+- `V`: If `JOBV = 'V'`, then N rows of V are post-multiplied by a
+
+  sequence of Jacobi rotations.
+
+  If `JOBV = 'A'`, then `MV` rows of V are post-multiplied by a
+
+  sequence of Jacobi rotations.
+
+  If `JOBV = 'N'`, then V is not referenced.
+- `eps`: `EPS = DLAMCH('Epsilon')`
+- `sfmin`: `SFMIN` = DLAMCH('Safe Minimum')
+- `tol`: `TOL` is the threshold for Jacobi rotations. For a pair `A(:,p)`, `A(:,q)` of pivot columns, the Jacobi rotation is applied only if DABS(COS(angle(`A(:,p)`,`A(:,q)`))) \> `TOL`.
+- `nsweep`: `NSWEEP` is the number of sweeps of Jacobi rotations to be performed.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

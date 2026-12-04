@@ -71,7 +71,7 @@ dggqrf(
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` tenth argument must be greater than or equal to `max( 1, p )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -140,6 +140,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dggqrfNd from '@rreusser/blahpack/lapack/dggqrf/ndarray';
+
+dggqrfNd( A, B, out ) → {info: integer, TAUA: float64ndarray, TAUB: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>N × M</sub> | **in/out** · On entry, the N-by-M matrix A. On exit, the elements on and above the diagonal of the array contain the min(N,M)-by-M upper trapezoidal matrix R (R is upper triangular if N >= M); the elements below the diagonal, with the array TAUA, represent the orthogonal matrix Q as a product of min(N,M) elementary reflectors (see Further Details). |
+| `B` | `float64ndarray`<br><sub>N × P</sub> | **in/out** · On entry, the N-by-P matrix B. On exit, if N <= P, the upper triangle of the subarray B(1:N,P-N+1:P) contains the N-by-N upper triangular matrix T; if N > P, the elements on and above the (N-P)-th subdiagonal contain the N-by-P upper trapezoidal matrix T; the remaining elements, with the array TAUB, represent the orthogonal matrix Z as a product of elementary reflectors (see Further Details). |
+| `out` | `{TAUA: float64ndarray, TAUB: float64ndarray}` | Output arrays to reuse (`TAUA`, `TAUB`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the N-by-M matrix A. On exit, the elements on and above the diagonal of the array contain the min(N,M)-by-M upper trapezoidal matrix R (R is upper triangular if $N \ge M$); the elements below the diagonal, with the array `TAUA`, represent the orthogonal matrix Q as a product of min(N,M) elementary reflectors (see Further Details).
+- `B`: On entry, the N-by-P matrix B. On exit, if $N \le P$, the upper triangle of the subarray `B(1:N,P-N+1:P)` contains the N-by-N upper triangular matrix T; if $N > P$, the elements on and above the (N-P)-th subdiagonal contain the N-by-P upper trapezoidal matrix T; the remaining elements, with the array `TAUB`, represent the orthogonal matrix Z as a product of elementary reflectors (see Further Details).
+
+</details>
+
+**Returns** `{info: integer, TAUA: float64ndarray, TAUB: float64ndarray}`: `info` (0, or the routine's positive status code), `TAUA`, `TAUB`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

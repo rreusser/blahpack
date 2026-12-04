@@ -55,7 +55,7 @@ zungtr( order, uplo, N, A, LDA, TAU, strideTAU, WORK ) → integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -117,6 +117,45 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zungtrNd from '@rreusser/blahpack/lapack/zungtr/ndarray';
+
+zungtrNd( uplo, A, TAU ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'`: Upper triangle of A contains elementary reflectors from ZHETRD; `'lower'`: Lower triangle of A contains elementary reflectors from ZHETRD. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the vectors which define the elementary reflectors, as returned by ZHETRD. On exit, the N-by-N unitary matrix Q. |
+| `TAU` | `complex128ndarray`<br><sub>length N - 1</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by ZHETRD. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`:
+
+  -   `= 'U'`: Upper triangle of A contains elementary reflectors from ZHETRD;
+  -   `= 'L'`: Lower triangle of A contains elementary reflectors from ZHETRD.
+- `A`: On entry, the vectors which define the elementary reflectors, as returned by ZHETRD. On exit, the N-by-N unitary matrix Q.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by ZHETRD.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -94,7 +94,7 @@ dptsvx(
 - `RangeError` sixteenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -181,6 +181,52 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "factored", "not-factored"
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dptsvxNd from '@rreusser/blahpack/lapack/dptsvx/ndarray';
+
+dptsvxNd( fact, d, e, DF, EF, B, out ) → {info: integer, rcond: number, X: float64ndarray, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `fact` | `"not-factored" \| "factored"` | `'not-factored'` or `'factored'` |
+| `d` | `float64ndarray`<br><sub>length N</sub> | Diagonal elements of A (length N) |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | Off-diagonal elements of A (length N-1) |
+| `DF` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Factored diagonal (length N) |
+| `EF` | `float64ndarray`<br><sub>length N - 1</sub> | **in/out** · Factored off-diagonal (length N-1) |
+| `B` | `float64ndarray`<br><sub>N × nrhs</sub> | Right-hand side matrix |
+| `out` | `{X: float64ndarray, FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`X`, `FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `fact`: Specifies whether or not the factored form of A has been supplied on entry.
+
+  -   `= 'F'`: On entry, `DF` and `EF` contain the factored form of A. D, E, `DF`, and `EF` will not be modified.
+  -   `= 'N'`: The matrix A will be copied to `DF` and `EF` and factored.
+- `d`: The n diagonal elements of the tridiagonal matrix A.
+- `e`: The (n-1) subdiagonal elements of the tridiagonal matrix A.
+- `DF`: If `FACT = 'F'`, then `DF` is an input argument and on entry contains the n diagonal elements of the diagonal matrix D from the $L \, D \, L^T$ factorization of A. If `FACT = 'N'`, then `DF` is an output argument and on exit contains the n diagonal elements of the diagonal matrix D from the $L \, D \, L^T$ factorization of A.
+- `EF`: If `FACT = 'F'`, then `EF` is an input argument and on entry contains the (n-1) subdiagonal elements of the unit bidiagonal factor L from the $L \, D \, L^T$ factorization of A. If `FACT = 'N'`, then `EF` is an output argument and on exit contains the (n-1) subdiagonal elements of the unit bidiagonal factor L from the $L \, D \, L^T$ factorization of A.
+- `B`: The N-by-`NRHS` right hand side matrix B.
+
+</details>
+
+**Returns** `{info: integer, rcond: number, X: float64ndarray, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `rcond`, `X`, `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

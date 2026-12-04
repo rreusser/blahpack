@@ -81,7 +81,7 @@ Orthogonalizes the column vector `X = [X1; X2]` against the columns of `Q = [Q1;
 - `RangeError` `LDQ1` must satisfy the leading-dimension constraint
 - `RangeError` `LDQ2` must satisfy the leading-dimension constraint
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -150,6 +150,44 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` `N` must be a nonnegative integer
 - `RangeError` `strideX1` must be nonzero
 - `RangeError` `strideX2` must be nonzero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dorbdb5Nd from '@rreusser/blahpack/lapack/dorbdb5/ndarray';
+
+dorbdb5Nd( X1, X2, Q1, Q2 ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `X1` | `float64ndarray`<br><sub>length m1</sub> | **in/out** · Top part of the vector |
+| `X2` | `float64ndarray`<br><sub>length m2</sub> | **in/out** · Bottom part of the vector |
+| `Q1` | `float64ndarray`<br><sub>m1 × N</sub> | Top part of the orthonormal basis matrix |
+| `Q2` | `float64ndarray`<br><sub>m2 × N</sub> | Bottom part of the orthonormal basis matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `X1`: On entry, the top part of the vector to be orthogonalized. On exit, the top part of the projected vector.
+- `X2`: On entry, the bottom part of the vector to be orthogonalized. On exit, the bottom part of the projected vector.
+- `Q1`: The top part of the orthonormal basis matrix.
+- `Q2`: The bottom part of the orthonormal basis matrix.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

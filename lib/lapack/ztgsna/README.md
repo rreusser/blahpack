@@ -104,7 +104,7 @@ ztgsna(
 - `RangeError` N must be a nonnegative integer
 - `RangeError` leading dimensions must be compatible with matrix dimensions
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -203,6 +203,58 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` sixth argument must be a nonnegative integer
 - `RangeError` N must be nonnegative
 - `RangeError` WORK must have at least the reference's minimum, and IWORK at least `N+2` elements, when `N > 0`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztgsnaNd from '@rreusser/blahpack/lapack/ztgsna/ndarray';
+
+ztgsnaNd( job, howmny, SELECT, A, B, VL, VR, out ) → {info: integer, m: number, s: float64ndarray, DIF: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"eigenvalues" \| "eigenvectors" \| "both"` | Specifies the operation type<br>One of `'both'`, `'eigenvalues'`, `'eigenvectors'`. |
+| `howmny` | `"all" \| "selected"` | Specifies the operation type<br>One of `'all'`, `'selected'`. |
+| `SELECT` | `uint8ndarray`<br><sub>length N</sub> | Input array |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `B` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `VL` | `complex128ndarray`<br><sub>N × mm</sub> | Input matrix |
+| `VR` | `complex128ndarray`<br><sub>N × mm</sub> | Input matrix |
+| `out` | `{s: float64ndarray, DIF: float64ndarray}` | Output arrays to reuse (`s`, `DIF`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies whether condition numbers are required for eigenvalues (S) or eigenvectors (`DIF`):
+
+  -   `= 'E'`: for eigenvalues only (S);
+  -   `= 'V'`: for eigenvectors only (`DIF`);
+  -   `= 'B'`: for both eigenvalues and eigenvectors (S and `DIF`).
+- `howmny`:
+
+  -   `= 'A'`: compute condition numbers for all eigenpairs;
+  -   `= 'S'`: compute condition numbers for selected eigenpairs specified by the array `SELECT`.
+- `SELECT`: If `HOWMNY = 'S'`, `SELECT` specifies the eigenpairs for which condition numbers are required. To select condition numbers for the corresponding j-th eigenvalue and/or eigenvector, `SELECT(j)` must be set to .TRUE.. If `HOWMNY = 'A'`, `SELECT` is not referenced.
+- `A`: The upper triangular matrix A in the pair (A,B).
+- `B`: The upper triangular matrix B in the pair (A, B).
+- `VL`: IF `JOB = 'E'` or 'B', `VL` must contain left eigenvectors of (A, B), corresponding to the eigenpairs specified by `HOWMNY` and `SELECT`. The eigenvectors must be stored in consecutive columns of `VL`, as returned by ZTGEVC. If `JOB = 'V'`, `VL` is not referenced.
+- `VR`: IF `JOB = 'E'` or 'B', `VR` must contain right eigenvectors of (A, B), corresponding to the eigenpairs specified by `HOWMNY` and `SELECT`. The eigenvectors must be stored in consecutive columns of `VR`, as returned by ZTGEVC. If `JOB = 'V'`, `VR` is not referenced.
+
+</details>
+
+**Returns** `{info: integer, m: number, s: float64ndarray, DIF: float64ndarray}`: `info` (0, or the routine's positive status code), `m`, `s`, `DIF`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

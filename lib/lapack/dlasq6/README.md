@@ -52,7 +52,7 @@ dlasq6( i0, n0, z, strideZ, pp, dmin, dmin1, dmin2, dn, dnm1, dnm2 ) → void
 
 **Returns** `void`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

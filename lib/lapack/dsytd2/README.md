@@ -58,7 +58,7 @@ dsytd2( order, uplo, N, A, LDA, d, strideD, e, strideE, TAU, strideTAU ) → int
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -114,6 +114,44 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsytd2Nd from '@rreusser/blahpack/lapack/dsytd2/ndarray';
+
+dsytd2Nd( uplo, A, out ) → {info: integer, d: float64ndarray, e: float64ndarray, TAU: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether the upper ('upper') or lower ('lower') triangular part of A is stored |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `out` | `{d: float64ndarray, e: float64ndarray, TAU: float64ndarray}` | Output arrays to reuse (`d`, `e`, `TAU`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the upper or lower triangular part of the symmetric matrix A is stored:
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `A`: On entry, the symmetric matrix A. If `UPLO = 'U'`, the leading n-by-n upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading n-by-n lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced. On exit, if `UPLO = 'U'`, the diagonal and first superdiagonal of A are overwritten by the corresponding elements of the tridiagonal matrix T, and the elements above the first superdiagonal, with the array `TAU`, represent the orthogonal matrix Q as a product of elementary reflectors; if `UPLO = 'L'`, the diagonal and first subdiagonal of A are over- written by the corresponding elements of the tridiagonal matrix T, and the elements below the first subdiagonal, with the array `TAU`, represent the orthogonal matrix Q as a product of elementary reflectors. See Further Details.
+
+</details>
+
+**Returns** `{info: integer, d: float64ndarray, e: float64ndarray, TAU: float64ndarray}`: `info` (0, or the routine's positive status code), `d`, `e`, `TAU`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

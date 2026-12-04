@@ -110,7 +110,7 @@ dgtrfs(
 - `RangeError` twenty-fourth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -224,6 +224,63 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` `IWORK` must have at least `N` elements from `offsetIWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgtrfsNd from '@rreusser/blahpack/lapack/dgtrfs/ndarray';
+
+dgtrfsNd( trans, DL, d, DU, DLF, DF, DUF, DU2, IPIV, B, X, out ) → {info: integer, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | Specifies the form of the system of equations: `'no-transpose'`: A \* X = B (No transpose) `'transpose'`: A\*\*T \* X = B (Transpose)<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `DL` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) subdiagonal elements of A. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | The diagonal elements of A. |
+| `DU` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) superdiagonal elements of A. |
+| `DLF` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) multipliers that define the matrix L from the LU factorization of A as computed by DGTTRF. |
+| `DF` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the upper triangular matrix U from the LU factorization of A. |
+| `DUF` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) elements of the first superdiagonal of U. |
+| `DU2` | `float64ndarray`<br><sub>length N - 2</sub> | The (n-2) elements of the second superdiagonal of U. |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | The pivot indices; for 1 <= i <= n, row i of the matrix was interchanged with row IPIV(i) (0-based). |
+| `B` | `float64ndarray`<br><sub>N × nrhs</sub> | The right hand side matrix B. |
+| `X` | `float64ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the solution matrix X, as computed by DGTTRS. On exit, the improved solution matrix X. |
+| `out` | `{FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$     (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^H \, X = B$  (Conjugate transpose = Transpose)
+- `DL`: The (n-1) subdiagonal elements of A.
+- `d`: The diagonal elements of A.
+- `DU`: The (n-1) superdiagonal elements of A.
+- `DLF`: The (n-1) multipliers that define the matrix L from the LU factorization of A as computed by DGTTRF.
+- `DF`: The n diagonal elements of the upper triangular matrix U from the LU factorization of A.
+- `DUF`: The (n-1) elements of the first superdiagonal of U.
+- `DU2`: The (n-2) elements of the second superdiagonal of U.
+- `IPIV`: The pivot indices; for $1 \le i \le n$, row i of the matrix was interchanged with row `IPIV(i)`. `IPIV(i)` will always be either i or i+1; `IPIV(i) = i` indicates a row interchange was not required.
+- `B`: The right hand side matrix B.
+- `X`: On entry, the solution matrix X, as computed by DGTTRS. On exit, the improved solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -97,7 +97,7 @@ dstebz(
 - `RangeError` third argument must be a nonnegative integer
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -193,6 +193,64 @@ by bisection.
 - `TypeError` second argument must be one of the following: "block", "entire"
 - `RangeError` third argument must be a nonnegative integer
 - `TypeError` if a string argument is not a valid option
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dstebzNd from '@rreusser/blahpack/lapack/dstebz/ndarray';
+
+dstebzNd( range, order, vl, vu, il, iu, abstol, d, e, out ) → {info: integer, m: number, nsplit: number, w: float64ndarray, IBLOCK: int32ndarray, ISPLIT: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `range` | `"all" \| "value" \| "index"` | `'all'`: ("All") all eigenvalues will be found. `'value'`: ("Value") all eigenvalues in the half-open interval (VL, VU] will be found. `'index'`: ("Index") the IL-th through IU-th eigenvalues (of the entire matrix) will be found. |
+| `order` | `"block" \| "entire"` | Storage layout (`'row-major'` or `'column-major'`)<br>One of `'block'`, `'entire'`. |
+| `vl` | `number` | If `range === 'value'`, the lower bound of the interval to be searched for eigenvalues. |
+| `vu` | `number` | If `range === 'value'`, the upper bound of the interval to be searched for eigenvalues. |
+| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0. |
+| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0. |
+| `abstol` | `number` | The absolute tolerance for the eigenvalues. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the tridiagonal matrix T. |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) off-diagonal elements of the tridiagonal matrix T. |
+| `out` | `{w: float64ndarray, IBLOCK: int32ndarray, ISPLIT: int32ndarray}` | Output arrays to reuse (`w`, `IBLOCK`, `ISPLIT`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `range`:
+
+  -   `= 'A'`: ("All")   all eigenvalues will be found.
+  -   `= 'V'`: ("Value") all eigenvalues in the half-open interval (`VL`, `VU`\] will be found.
+  -   `= 'I'`: ("Index") the `IL`-th through `IU`-th eigenvalues (of the entire matrix) will be found.
+- `order`:
+
+  -   `= 'B'`: ("By Block") the eigenvalues will be grouped by split-off block (see `IBLOCK`, `ISPLIT`) and ordered from smallest to largest within the block.
+  -   `= 'E'`: ("Entire matrix") the eigenvalues for the entire matrix will be ordered from smallest to largest.
+- `vl`: If `RANGE='V'`, the lower bound of the interval to be searched for eigenvalues. Eigenvalues less than or equal to `VL`, or greater than `VU`, will not be returned. $\mathrm{VL} < \mathrm{VU}$. Not referenced if `RANGE = 'A'` or 'I'.
+- `vu`: If `RANGE='V'`, the upper bound of the interval to be searched for eigenvalues. Eigenvalues less than or equal to `VL`, or greater than `VU`, will not be returned. $\mathrm{VL} < \mathrm{VU}$. Not referenced if `RANGE = 'A'` or 'I'.
+- `il`: If `RANGE='I'`, the index of the smallest eigenvalue to be returned. $1 \le \mathrm{IL} \le \mathrm{IU} \le N$, if $N > 0$; `IL = 1` and `IU = 0` if $N = 0$. Not referenced if `RANGE = 'A'` or 'V'.
+- `iu`: If `RANGE='I'`, the index of the largest eigenvalue to be returned. $1 \le \mathrm{IL} \le \mathrm{IU} \le N$, if $N > 0$; `IL = 1` and `IU = 0` if $N = 0$. Not referenced if `RANGE = 'A'` or 'V'.
+- `abstol`: The absolute tolerance for the eigenvalues. An eigenvalue (or cluster) is considered to be located if it has been determined to lie in an interval whose width is `ABSTOL` or less. If `ABSTOL` is less than or equal to zero, then ULP\*\|T\| will be used, where \|T\| means the 1-norm of T.
+
+  Eigenvalues will be computed most accurately when `ABSTOL` is set to twice the underflow threshold $2 \, \mathrm{DLAMCH}(\text{'S'})$, not zero.
+- `d`: The n diagonal elements of the tridiagonal matrix T.
+- `e`: The (n-1) off-diagonal elements of the tridiagonal matrix T.
+
+</details>
+
+**Returns** `{info: integer, m: number, nsplit: number, w: float64ndarray, IBLOCK: int32ndarray, ISPLIT: int32ndarray}`: `info` (0, or the routine's positive status code), `m`, `nsplit`, `w`, `IBLOCK`, `ISPLIT`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

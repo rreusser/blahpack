@@ -60,7 +60,7 @@ dtrexc( order, compq, N, T, LDT, Q, LDQ, ifst, ilst, WORK ) → integer
 - `RangeError` ninth argument is invalid (rejected when `( ilst[ 0 ] < 1 \|\| ilst[ 0 ] > N ) && N > 0`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -134,6 +134,48 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` eleventh argument is invalid (rejected when `( ifst[ 0 ] < 1 \|\| ifst[ 0 ] > N ) && N > 0`)
 - `RangeError` twelfth argument is invalid (rejected when `( ilst[ 0 ] < 1 \|\| ilst[ 0 ] > N ) && N > 0`)
 - `TypeError` if a string argument is not a valid option
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtrexcNd from '@rreusser/blahpack/lapack/dtrexc/ndarray';
+
+dtrexcNd( compq, T, Q, ifst, ilst ) → {info: integer, ifst: number, ilst: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `compq` | `"none" \| "update"` | `'update'`: update the matrix Q of Schur vectors; `'none'`: do not update Q. |
+| `T` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper quasi-triangular matrix T, in Schur Schur canonical form. On exit, the reordered upper quasi-triangular matrix, again in Schur canonical form. |
+| `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, if `compq === 'update'`, the matrix Q of Schur vectors. On exit, if `compq === 'update'`, Q has been postmultiplied by the orthogonal transformation matrix Z which reorders T. |
+| `ifst` | `number` | **in/out** · On entry, input/output (length-1 array): ifst<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
+| `ilst` | `number` | **in/out** · On entry, input/output (length-1 array): ilst<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `compq`:
+
+  -   `= 'V'`: update the matrix Q of Schur vectors;
+  -   `= 'N'`: do not update Q.
+- `T`: On entry, the upper quasi-triangular matrix T, in Schur Schur canonical form. On exit, the reordered upper quasi-triangular matrix, again in Schur canonical form.
+- `Q`: On entry, if `COMPQ = 'V'`, the matrix Q of Schur vectors. On exit, if `COMPQ = 'V'`, Q has been postmultiplied by the orthogonal transformation matrix Z which reorders T. If `COMPQ = 'N'`, Q is not referenced.
+- `ilst`: Specify the reordering of the diagonal blocks of T. The block with row index `IFST` is moved to row `ILST`, by a sequence of transpositions between adjacent blocks. On exit, if `IFST` pointed on entry to the second row of a 2-by-2 block, it is changed to point to the first row; `ILST` always points to the first row of the block in its final position (which may differ from its input value by +1 or -1). $1 \le \mathrm{IFST} \le N$; $1 \le \mathrm{ILST} \le N$.
+
+</details>
+
+**Returns** `{info: integer, ifst: number, ilst: number}`: `info` (0, or the routine's positive status code), `ifst`, `ilst`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

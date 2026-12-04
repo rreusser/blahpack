@@ -61,7 +61,7 @@ dsygs2( order, itype, uplo, N, A, LDA, B, LDB ) → integer
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -127,6 +127,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument is invalid (rejected when `itype < 1 \|\| itype > 3`)
 - `TypeError` second argument must be a valid matrix triangle
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsygs2Nd from '@rreusser/blahpack/lapack/dsygs2/ndarray';
+
+dsygs2Nd( itype, uplo, A, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `itype` | `integer` | = 1: compute inv(U\*\*T)\*A\*inv(U) or inv(L)\*A\*inv(L\*\*T); = 2 or 3: compute U\*A\*U\*\*T or L\*\*T \*A\*L.<br>Rejects `itype < 1 \|\| itype > 3` |
+| `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangular part of the symmetric matrix A is stored, and how B has been factorized. `'upper'`: Upper triangular `'lower'`: Lower triangular. |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the symmetric matrix A. On exit, if INFO = 0, the transformed matrix, stored in the same format as A. |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | The triangular factor from the Cholesky factorization of B, as returned by DPOTRF. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `itype`:
+
+  -   `= 1`: compute $\operatorname{inv}(U^T) \, A \, \operatorname{inv}(U)$ or $\operatorname{inv}(L) \, A \, \operatorname{inv}(L^T)$; = 2 or 3: compute $U \, A \, U^T$ or $L^T \, A \, L$.
+- `uplo`: Specifies whether the upper or lower triangular part of the symmetric matrix A is stored, and how B has been factorized.
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `A`: On entry, the symmetric matrix A. If `UPLO = 'U'`, the leading n by n upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading n by n lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced.
+
+  On exit, if `INFO = 0`, the transformed matrix, stored in the same format as A.
+- `B`: The triangular factor from the Cholesky factorization of B, as returned by DPOTRF.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

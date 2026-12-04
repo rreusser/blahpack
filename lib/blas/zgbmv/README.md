@@ -98,7 +98,7 @@ zgbmv(
 - `RangeError` eleventh argument must be non-zero
 - `RangeError` fourteenth argument must be non-zero
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

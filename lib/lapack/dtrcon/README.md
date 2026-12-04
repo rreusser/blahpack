@@ -65,7 +65,7 @@ dtrcon( order, norm, uplo, diag, N, A, LDA, RCOND, WORK, IWORK ) → integer
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )`
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -135,6 +135,52 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be a valid matrix triangle
 - `TypeError` third argument must be a valid diagonal type
 - `RangeError` fourth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtrconNd from '@rreusser/blahpack/lapack/dtrcon/ndarray';
+
+dtrconNd( norm, uplo, diag, A ) → {info: integer, rcond: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `norm` | `"one-norm" \| "inf-norm"` | Specifies whether the 1-norm condition number or the infinity-norm condition number is required: `'one-norm'`: 1-norm; `'inf-norm'`: Infinity-norm. |
+| `uplo` | `MatrixTriangle` | `'upper'`: A is upper triangular; `'lower'`: A is lower triangular. |
+| `diag` | `DiagonalType` | `'non-unit'`: A is non-unit triangular; `'unit'`: A is unit triangular. |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | The triangular matrix A. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `norm`: Specifies whether the 1-norm condition number or the infinity-norm condition number is required: = '1' or 'O': 1-norm;
+
+  -   `= 'I'`: Infinity-norm.
+- `uplo`:
+
+  -   `= 'U'`: A is upper triangular;
+  -   `= 'L'`: A is lower triangular.
+- `diag`:
+
+  -   `= 'N'`: A is non-unit triangular;
+  -   `= 'U'`: A is unit triangular.
+- `A`: The triangular matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of the array A contains the upper triangular matrix, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading N-by-N lower triangular part of the array A contains the lower triangular matrix, and the strictly upper triangular part of A is not referenced. If `DIAG = 'U'`, the diagonal elements of A are also not referenced and are assumed to be 1.
+
+</details>
+
+**Returns** `{info: integer, rcond: number}`: `info` (0, or the routine's positive status code), `rcond`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

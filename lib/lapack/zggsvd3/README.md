@@ -159,7 +159,7 @@ Computes the generalized singular value decomposition (GSVD) of an M-by-N comple
 - `RangeError` twenty-first argument is invalid (rejected when `LDV < 1 \|\| ( jobv === "compute-V" && LDV < p )`)
 - `RangeError` twenty-third argument is invalid (rejected when `LDQ < 1 \|\| ( jobq === "compute-Q" && LDQ < N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -315,6 +315,56 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zggsvd3Nd from '@rreusser/blahpack/lapack/zggsvd3/ndarray';
+
+zggsvd3Nd( jobu, jobv, jobq, A, B, out ) → {info: integer, k: number, l: number, ALPHA: float64ndarray, BETA: float64ndarray, U: complex128ndarray, V: complex128ndarray, Q: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobu` | `"compute-U" \| "none"` | `'compute-U'` or `'none'` |
+| `jobv` | `"compute-V" \| "none"` | `'compute-V'` or `'none'` |
+| `jobq` | `"compute-Q" \| "none"` | `'compute-Q'` or `'none'` |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · M-by-N matrix A |
+| `B` | `complex128ndarray`<br><sub>P × N</sub> | **in/out** · P-by-N matrix B |
+| `out` | `{ALPHA: float64ndarray, BETA: float64ndarray, U: complex128ndarray, V: complex128ndarray, Q: complex128ndarray}` | Output arrays to reuse (`ALPHA`, `BETA`, `U`, `V`, `Q`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobu`:
+
+  -   `= 'U'`: Unitary matrix U is computed;
+  -   `= 'N'`: U is not computed.
+- `jobv`:
+
+  -   `= 'V'`: Unitary matrix V is computed;
+  -   `= 'N'`: V is not computed.
+- `jobq`:
+
+  -   `= 'Q'`: Unitary matrix Q is computed;
+  -   `= 'N'`: Q is not computed.
+- `A`: On entry, the M-by-N matrix A. On exit, A contains the triangular matrix R, or part of R. See Purpose for details.
+- `B`: On entry, the P-by-N matrix B. On exit, B contains part of the triangular matrix R if $M-K-L < 0$. See Purpose for details.
+
+</details>
+
+**Returns** `{info: integer, k: number, l: number, ALPHA: float64ndarray, BETA: float64ndarray, U: complex128ndarray, V: complex128ndarray, Q: complex128ndarray}`: `info` (0, or the routine's positive status code), `k`, `l`, `ALPHA`, `BETA`, `U`, `V`, `Q`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

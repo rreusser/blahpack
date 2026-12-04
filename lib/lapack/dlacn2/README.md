@@ -66,7 +66,7 @@ dlacn2(
 
 **Returns** `Int32Array`: `ISAVE`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

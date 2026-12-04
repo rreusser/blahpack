@@ -40,7 +40,7 @@ drotm( N, x, strideX, y, strideY, param, strideParam ) → Float64Array
 
 **Returns** `Float64Array`: `y`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -75,6 +75,40 @@ drotm.strided(
 </details>
 
 **Returns** `Float64Array`: `y`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import drotmNd from '@rreusser/blahpack/blas/drotm/ndarray';
+
+drotmNd( x, y, param ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `float64ndarray`<br><sub>length N</sub> | **in/out** · First input array |
+| `y` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Second input array |
+| `param` | `float64ndarray`<br><sub>length 5</sub> | Parameters for the modified Givens transformation |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `param`: `DPARAM(1)=DFLAG` `DPARAM(2)=DH11` `DPARAM(3)=DH21` `DPARAM(4)=DH12` `DPARAM(5)=DH22`
+
+</details>
+
+**Returns** `float64ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

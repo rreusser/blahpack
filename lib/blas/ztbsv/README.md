@@ -104,7 +104,7 @@ ztbsv( order, uplo, trans, diag, N, K, A, LDA, x, strideX ) → Complex128Array
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` tenth argument must be non-zero
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

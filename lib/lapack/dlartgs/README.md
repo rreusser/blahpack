@@ -43,7 +43,7 @@ Generates a plane rotation designed to introduce a bulge in implicit QR iteratio
 
 **Returns** `void`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

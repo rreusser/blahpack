@@ -72,7 +72,7 @@ dormqr( order, side, trans, M, N, K, A, LDA, TAU, strideTAU, C, LDC, WORK ) → 
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -141,6 +141,52 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument is invalid (rejected when `K < 0 \|\| K > ( side === "left" ? M : N )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dormqrNd from '@rreusser/blahpack/lapack/dormqr/ndarray';
+
+dormqrNd( side, trans, A, TAU, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'` to apply Q from left, `'right'` from right |
+| `trans` | `"no-transpose" \| "transpose"` | `'no-transpose'` for Q, `'transpose'` for Q^T |
+| `A` | `float64ndarray`<br><sub>(side === 'left' ? M : N) × K</sub> | Input matrix |
+| `TAU` | `float64ndarray`<br><sub>length K</sub> | Input array |
+| `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: apply Q or $Q^T$ from the Left;
+  -   `= 'R'`: apply Q or $Q^T$ from the Right.
+- `trans`:
+
+  -   `= 'N'`: No transpose, apply Q;
+  -   `= 'T'`: Transpose, apply $Q^T$.
+- `A`: The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQRF in the first k columns of its array argument A.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGEQRF.
+- `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

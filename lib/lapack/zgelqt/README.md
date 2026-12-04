@@ -58,7 +58,7 @@ Computes a blocked LQ factorization of a complex `M`-by-`N` matrix `A` using the
 - `RangeError` eighth argument must be greater than or equal to `mb` (column-major)
 - `RangeError` eighth argument must be greater than or equal to `max( 1, min( M, N ) )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -110,6 +110,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument is invalid (rejected when `mb < 1 \|\| ( mb > min( M, N ) && min( M, N ) > 0 )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgelqtNd from '@rreusser/blahpack/lapack/zgelqt/ndarray';
+
+zgelqtNd( mb, A, out ) → {info: integer, T: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `mb` | `NonNegativeInteger` | Block size<br>Rejects `mb < 1 \|\| (mb > min(M, N) && min(M, N) > 0)` |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+| `out` | `{T: complex128ndarray}` | Output arrays to reuse (`T`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `mb`: The block size to be used in the blocked QR. $\min (M,N) \ge \mathrm{MB} \ge 1$.
+- `A`: On entry, the M-by-N matrix A. On exit, the elements on and below the diagonal of the array contain the M-by-MIN(M,N) lower trapezoidal matrix L (L is lower triangular if $M \le N$); the elements above the diagonal are the rows of V.
+
+</details>
+
+**Returns** `{info: integer, T: complex128ndarray}`: `info` (0, or the routine's positive status code), `T`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -85,7 +85,7 @@ zla_gbrcond_c(
 - `RangeError` ninth argument must be greater than or equal to `2 * kl + ku + 1` (column-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -162,6 +162,56 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument is invalid (rejected when `kl < 0 \|\| kl > N - 1`)
 - `RangeError` fourth argument is invalid (rejected when `ku < 0 \|\| ku > N - 1`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlaGbrcondCNd from '@rreusser/blahpack/lapack/zla_gbrcond_c/ndarray';
+
+zlaGbrcondCNd( trans, kl, ku, AB, AFB, IPIV, c, capply ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | `'no-transpose'` or `'conjugate-transpose'` |
+| `kl` | `NonNegativeInteger` | Number of subdiagonals<br>Rejects `kl < 0 \|\| kl > N - 1` |
+| `ku` | `NonNegativeInteger` | Number of superdiagonals<br>Rejects `ku < 0 \|\| ku > N - 1` |
+| `AB` | `complex128ndarray`<br><sub>(kl + ku + 1) × N</sub> | Original banded matrix in band storage |
+| `AFB` | `complex128ndarray`<br><sub>(2 * kl + ku + 1) × N</sub> | LU factored banded matrix from `zgbtrf` |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zgbtrf` |
+| `c` | `float64ndarray`<br><sub>length N</sub> | Real scaling vector of length `N` |
+| `capply` | `boolean` | If `true`, scale by `inv(diag(C))` |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$     (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^H \, X = B$  (Conjugate Transpose = Transpose)
+- `kl`: The number of subdiagonals within the band of A. $\mathrm{KL} \ge 0$.
+- `ku`: The number of superdiagonals within the band of A. $\mathrm{KU} \ge 0$.
+- `AB`: On entry, the matrix A in band storage, in rows 1 to `KL`+`KU`+1. The j-th column of A is stored in the j-th column of the array `AB` as follows: `AB(KU+1+i-j,j) = A(i,j)` for $\max (1,j-\mathrm{KU}) \le i \le \min (N,j+\mathrm{kl})$
+- `AFB`: Details of the LU factorization of the band matrix A, as computed by ZGBTRF. U is stored as an upper triangular band matrix with `KL`+`KU` superdiagonals in rows 1 to `KL`+`KU`+1, and the multipliers used during the factorization are stored in rows `KL`+`KU`+2 to $2 \, \mathrm{KL}+\mathrm{KU}+1$.
+- `IPIV`: The pivot indices from the factorization $A = P \, L \, U$ as computed by ZGBTRF; row i of the matrix was interchanged with row `IPIV(i)`.
+- `c`: The vector C in the formula $\operatorname{op}(A) \, \operatorname{inv}(\operatorname{diag}(C))$.
+- `capply`: If .TRUE. then access the vector C in the formula above.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

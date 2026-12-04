@@ -47,7 +47,7 @@ dgetc2( order, N, A, LDA, IPIV, strideIPIV, JPIV, strideJPIV ) → integer
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -95,6 +95,39 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `info: integer`: 0 if successful, >0 if U(info,info) is small
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgetc2Nd from '@rreusser/blahpack/lapack/dgetc2/ndarray';
+
+dgetc2Nd( A, out ) → {info: integer, IPIV: int32ndarray, JPIV: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the n-by-n matrix A to be factored. On exit, the factors L and U from the factorization A = P\*L\*U\*Q; the unit diagonal elements of L are not stored. |
+| `out` | `{IPIV: int32ndarray, JPIV: int32ndarray}` | Output arrays to reuse (`IPIV`, `JPIV`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the n-by-n matrix A to be factored. On exit, the factors L and U from the factorization $A = P \, L \, U \, Q$; the unit diagonal elements of L are not stored. If U(k, k) appears to be less than SMIN, U(k, k) is given the value of SMIN, i.e., giving a nonsingular perturbed system.
+
+</details>
+
+**Returns** `{info: integer, IPIV: int32ndarray, JPIV: int32ndarray}`: `info` (0, or the routine's positive status code), `IPIV`, `JPIV`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -74,7 +74,7 @@ zgtts2(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -147,6 +147,54 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `Complex128Array`: `B`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgtts2Nd from '@rreusser/blahpack/lapack/zgtts2/ndarray';
+
+zgtts2Nd( itrans, DL, d, DU, DU2, IPIV, B ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `itrans` | `integer` | Specifies the form of the system of equations. = 0: A \* X = B (No transpose) = 1: A\*\*T \* X = B (Transpose) = 2: A\*\*H \* X = B (Conjugate transpose) |
+| `DL` | `complex128ndarray`<br><sub>length N - 1</sub> | The (n-1) multipliers that define the matrix L from the LU factorization of A. |
+| `d` | `complex128ndarray`<br><sub>length N</sub> | The n diagonal elements of the upper triangular matrix U from the LU factorization of A. |
+| `DU` | `complex128ndarray`<br><sub>length N - 1</sub> | The (n-1) elements of the first super-diagonal of U. |
+| `DU2` | `complex128ndarray`<br><sub>length N - 2</sub> | The (n-2) elements of the second super-diagonal of U. |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | The pivot indices; for 1 <= i <= n, row i of the matrix was interchanged with row IPIV(i) (0-based). |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the matrix of right hand side vectors B. On exit, B is overwritten by the solution vectors X. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `itrans`: Specifies the form of the system of equations.
+
+  -   `= 0`: $A \, X = B$     (No transpose)
+  -   `= 1`: $A^T \, X = B$  (Transpose)
+  -   `= 2`: $A^H \, X = B$  (Conjugate transpose)
+- `DL`: The (n-1) multipliers that define the matrix L from the LU factorization of A.
+- `d`: The n diagonal elements of the upper triangular matrix U from the LU factorization of A.
+- `DU`: The (n-1) elements of the first super-diagonal of U.
+- `DU2`: The (n-2) elements of the second super-diagonal of U.
+- `IPIV`: The pivot indices; for $1 \le i \le n$, row i of the matrix was interchanged with row `IPIV(i)`. `IPIV(i)` will always be either i or i+1; `IPIV(i) = i` indicates a row interchange was not required.
+- `B`: On entry, the matrix of right hand side vectors B. On exit, B is overwritten by the solution vectors X.
+
+</details>
+
+**Returns** `complex128ndarray`: `B`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

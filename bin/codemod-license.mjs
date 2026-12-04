@@ -104,10 +104,12 @@ function header( src, pkg, required ) {
 			return all;
 		}
 		n += 1;
+		// Outside a module (bench/ variants), the old header says which reference the file derives from.
+		const from = pkg || ( ( text.match( /Derived from (?:the )?(BLAS|LAPACK|ARPACK)\b/ ) || [] )[ 1 ] || '' ).toLowerCase() || null;
 		if ( n > 1 && kept.length === 0 ) {
 			return ''; // a second, redundant header
 		}
-		return util.renderComment( open, util.licenseParagraphs( pkg ).concat( kept ) ) + gap;
+		return util.renderComment( open, util.licenseParagraphs( from ).concat( kept ) ) + gap;
 	} );
 	if ( n === 0 && required ) {
 		return util.licenseHeader( pkg ) + '\n\n' + src;

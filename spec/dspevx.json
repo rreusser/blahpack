@@ -2,7 +2,7 @@
 	"routine": "dspevx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSPEVX( JOBZ, RANGE, UPLO, N, AP, VL, VU, IL, IU,",
+	"signature": "SUBROUTINE DSPEVX( JOBZ, RANGE, UPLO, N, AP, VL, VU, IL, IU, ABSTOL, M, W, Z, LDZ, WORK, IWORK, IFAIL, INFO )",
 	"returns": {
 		"kind": "info"
 	},

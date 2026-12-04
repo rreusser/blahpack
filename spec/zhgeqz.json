@@ -2,7 +2,7 @@
 	"routine": "zhgeqz",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHGEQZ( JOB, COMPQ, COMPZ, N, ILO, IHI, H, LDH, T, LDT,",
+	"signature": "SUBROUTINE ZHGEQZ( JOB, COMPQ, COMPZ, N, ILO, IHI, H, LDH, T, LDT, ALPHA, BETA, Q, LDQ, Z, LDZ, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

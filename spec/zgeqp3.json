@@ -2,7 +2,7 @@
 	"routine": "zgeqp3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGEQP3( M, N, A, LDA, JPVT, TAU, WORK, LWORK, RWORK,",
+	"signature": "SUBROUTINE ZGEQP3( M, N, A, LDA, JPVT, TAU, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

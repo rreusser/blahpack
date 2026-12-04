@@ -2,7 +2,7 @@
 	"routine": "dstein",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSTEIN( N, D, E, M, W, IBLOCK, ISPLIT, Z, LDZ, WORK,",
+	"signature": "SUBROUTINE DSTEIN( N, D, E, M, W, IBLOCK, ISPLIT, Z, LDZ, WORK, IWORK, IFAIL, INFO )",
 	"returns": {
 		"kind": "info"
 	},

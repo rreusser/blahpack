@@ -2,7 +2,7 @@
 	"routine": "dtrexc",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTREXC( COMPQ, N, T, LDT, Q, LDQ, IFST, ILST, WORK,",
+	"signature": "SUBROUTINE DTREXC( COMPQ, N, T, LDT, Q, LDQ, IFST, ILST, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

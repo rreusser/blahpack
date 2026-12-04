@@ -2,7 +2,7 @@
 	"routine": "dpbcon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DPBCON( UPLO, N, KD, AB, LDAB, ANORM, RCOND, WORK,",
+	"signature": "SUBROUTINE DPBCON( UPLO, N, KD, AB, LDAB, ANORM, RCOND, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

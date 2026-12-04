@@ -2,7 +2,7 @@
 	"routine": "zgebak",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGEBAK( JOB, SIDE, N, ILO, IHI, SCALE, M, V, LDV,",
+	"signature": "SUBROUTINE ZGEBAK( JOB, SIDE, N, ILO, IHI, SCALE, M, V, LDV, INFO )",
 	"returns": {
 		"kind": "info"
 	},

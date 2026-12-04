@@ -2,7 +2,7 @@
 	"routine": "ztgsen",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTGSEN( IJOB, WANTQ, WANTZ, SELECT, N, A, LDA, B, LDB,",
+	"signature": "SUBROUTINE ZTGSEN( IJOB, WANTQ, WANTZ, SELECT, N, A, LDA, B, LDB, ALPHA, BETA, Q, LDQ, Z, LDZ, M, PL, PR, DIF, WORK, LWORK, IWORK, LIWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

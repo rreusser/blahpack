@@ -2,7 +2,7 @@
 	"routine": "dgels",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGELS( TRANS, M, N, NRHS, A, LDA, B, LDB, WORK, LWORK,",
+	"signature": "SUBROUTINE DGELS( TRANS, M, N, NRHS, A, LDA, B, LDB, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -141,7 +141,7 @@
 			"role": "info",
 			"dtype": "int32",
 			"intent": "out",
-			"reference": "-   `= 0`: successful exit\n-   `< 0`: if `INFO = -i`, the i-th argument had an illegal value\n-   `> 0`: if `INFO =  i`, the i-th diagonal element of the triangular factor of A is zero, so that A does not have full rank; the least squares solution could not be computed."
+			"reference": "-   `= 0`: successful exit\n-   `< 0`: if `INFO = -i`, the i-th argument had an illegal value\n-   `> 0`: if `INFO =  i`, the i-th diagonal element of the triangular factor of A is exactly zero, so that A does not have full rank; the least squares solution could not be computed."
 		}
 	],
 	"checks": [

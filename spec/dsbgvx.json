@@ -2,7 +2,7 @@
 	"routine": "dsbgvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSBGVX( JOBZ, RANGE, UPLO, N, KA, KB, AB, LDAB, BB,",
+	"signature": "SUBROUTINE DSBGVX( JOBZ, RANGE, UPLO, N, KA, KB, AB, LDAB, BB, LDBB, Q, LDQ, VL, VU, IL, IU, ABSTOL, M, W, Z, LDZ, WORK, IWORK, IFAIL, INFO )",
 	"returns": {
 		"kind": "info"
 	},

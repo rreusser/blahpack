@@ -2,7 +2,7 @@
 	"routine": "dgges",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGGES( JOBVSL, JOBVSR, SORT, SELCTG, N, A, LDA, B, LDB,",
+	"signature": "SUBROUTINE DGGES( JOBVSL, JOBVSR, SORT, SELCTG, N, A, LDA, B, LDB, SDIM, ALPHAR, ALPHAI, BETA, VSL, LDVSL, VSR, LDVSR, WORK, LWORK, BWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -260,7 +260,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`. If $N = 0$, $\\mathrm{LWORK} \\ge 1$, else $\\mathrm{LWORK} \\ge 8 \\, N+16$. For good performance , `LWORK` must generally be larger.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. If $N = 0$, $\\mathrm{LWORK} \\ge 1$, else $\\mathrm{LWORK} \\ge \\max (8 \\, N,6 \\, N+16)$. For good performance, `LWORK` must generally be larger.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "BWORK",

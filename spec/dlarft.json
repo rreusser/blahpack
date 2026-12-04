@@ -128,8 +128,19 @@
 	"checks": [],
 	"quickReturn": [
 		{
-			"fortran": "N.EQ.0",
-			"js": "N === 0"
+			"fortran": "N.EQ.0.OR.K.EQ.0",
+			"js": null
+		},
+		{
+			"fortran": "N.EQ.1.OR.K.EQ.1",
+			"js": null,
+			"sets": [
+				"T(1,1) = TAU(1)"
+			]
 		}
+	],
+	"untranslated": [
+		"quickReturn 0: cannot tokenize at: .K.EQ.0",
+		"quickReturn 1: cannot tokenize at: .K.EQ.1"
 	]
 }

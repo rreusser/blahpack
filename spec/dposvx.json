@@ -2,7 +2,7 @@
 	"routine": "dposvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DPOSVX( FACT, UPLO, N, NRHS, A, LDA, AF, LDAF, EQUED,",
+	"signature": "SUBROUTINE DPOSVX( FACT, UPLO, N, NRHS, A, LDA, AF, LDAF, EQUED, S, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

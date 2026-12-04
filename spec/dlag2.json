@@ -2,7 +2,7 @@
 	"routine": "dlag2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAG2( A, LDA, B, LDB, SAFMIN, SCALE1, SCALE2, WR1,",
+	"signature": "SUBROUTINE DLAG2( A, LDA, B, LDB, SAFMIN, SCALE1, SCALE2, WR1, WR2, WI )",
 	"returns": {
 		"kind": "none"
 	},

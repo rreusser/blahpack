@@ -2,7 +2,7 @@
 	"routine": "dgtcon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGTCON( NORM, N, DL, D, DU, DU2, IPIV, ANORM, RCOND,",
+	"signature": "SUBROUTINE DGTCON( NORM, N, DL, D, DU, DU2, IPIV, ANORM, RCOND, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

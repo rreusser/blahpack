@@ -2,7 +2,7 @@
 	"routine": "dggbak",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGGBAK( JOB, SIDE, N, ILO, IHI, LSCALE, RSCALE, M, V,",
+	"signature": "SUBROUTINE DGGBAK( JOB, SIDE, N, ILO, IHI, LSCALE, RSCALE, M, V, LDV, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -2,7 +2,7 @@
 	"routine": "dlansb",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION DLANSB( NORM, UPLO, N, K, AB, LDAB,",
+	"signature": "DOUBLE PRECISION FUNCTION DLANSB( NORM, UPLO, N, K, AB, LDAB, WORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

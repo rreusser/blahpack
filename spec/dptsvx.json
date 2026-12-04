@@ -2,7 +2,7 @@
 	"routine": "dptsvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DPTSVX( FACT, N, NRHS, D, E, DF, EF, B, LDB, X, LDX,",
+	"signature": "SUBROUTINE DPTSVX( FACT, N, NRHS, D, E, DF, EF, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

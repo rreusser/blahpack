@@ -2,7 +2,7 @@
 	"routine": "dgemqrt",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGEMQRT( SIDE, TRANS, M, N, K, NB, V, LDV, T, LDT,",
+	"signature": "SUBROUTINE DGEMQRT( SIDE, TRANS, M, N, K, NB, V, LDV, T, LDT, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

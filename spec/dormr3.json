@@ -2,7 +2,7 @@
 	"routine": "dormr3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DORMR3( SIDE, TRANS, M, N, K, L, A, LDA, TAU, C, LDC,",
+	"signature": "SUBROUTINE DORMR3( SIDE, TRANS, M, N, K, L, A, LDA, TAU, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

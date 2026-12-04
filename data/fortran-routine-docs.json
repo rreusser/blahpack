@@ -888,6 +888,35 @@
 			}
 		]
 	},
+	"dgemmtr": {
+		"source": "data/lapack-3.12.1/BLAS/SRC/dgemmtr.f",
+		"brief": "DGEMMTR",
+		"names": [
+			"UPLO",
+			"TRANSA",
+			"TRANSB",
+			"N",
+			"K",
+			"ALPHA",
+			"A",
+			"LDA",
+			"B",
+			"LDB",
+			"BETA",
+			"C",
+			"LDC"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " DGEMMTR  performs one of the matrix-matrix operations\n\n    C := alpha*op( A )*op( B ) + beta*C,\n\n where  op( X ) is one of\n\n    op( X ) = X   or   op( X ) = X**T,\n\n alpha and beta are scalars, and A, B and C are matrices, with op( A )\n an n by k matrix,  op( B )  a  k by n matrix and  C an n by n matrix.\n Thereby, the routine only accesses and updates the upper or lower\n triangular part of the result matrix C. This behaviour can be used if\n the resulting matrix C is known to be symmetric."
+			},
+			{
+				"title": "Further Details",
+				"lines": "  Level 3 Blas routine.\n\n  -- Written on 19-July-2023.\n     Martin Koehler, MPI Magdeburg"
+			}
+		]
+	},
 	"dgemqrt": {
 		"source": "data/lapack-3.12.1/SRC/dgemqrt.f",
 		"brief": "DGEMQRT",
@@ -4344,6 +4373,48 @@
 			{
 				"title": "Purpose",
 				"lines": " DLARF applies a real elementary reflector H to a real m by n matrix\n C, from either the left or the right. H is represented in the form\n\n       H = I - tau * v * v**T\n\n where tau is a real scalar and v is a real vector.\n\n If tau = 0, then H is taken to be the unit matrix."
+			}
+		]
+	},
+	"dlarf1f": {
+		"source": "data/lapack-3.12.1/SRC/dlarf1f.f",
+		"brief": "DLARF1F applies an elementary reflector to a general rectangular",
+		"names": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " DLARF1F applies a real elementary reflector H to a real m by n matrix\n C, from either the left or the right. H is represented in the form\n\n       H = I - tau * v * v**T\n\n where tau is a real scalar and v is a real vector.\n\n If tau = 0, then H is taken to be the unit matrix."
+			}
+		]
+	},
+	"dlarf1l": {
+		"source": "data/lapack-3.12.1/SRC/dlarf1l.f",
+		"brief": "DLARF1L applies an elementary reflector to a general rectangular",
+		"names": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " DLARF1L applies a real elementary reflector H to a real m by n matrix\n C, from either the left or the right. H is represented in the form\n\n       H = I - tau * v * v**T\n\n where tau is a real scalar and v is a real vector.\n\n If tau = 0, then H is taken to be the unit matrix."
 			}
 		]
 	},
@@ -12212,6 +12283,35 @@
 			}
 		]
 	},
+	"zgemmtr": {
+		"source": "data/lapack-3.12.1/BLAS/SRC/zgemmtr.f",
+		"brief": "ZGEMMTR",
+		"names": [
+			"UPLO",
+			"TRANSA",
+			"TRANSB",
+			"N",
+			"K",
+			"ALPHA",
+			"A",
+			"LDA",
+			"B",
+			"LDB",
+			"BETA",
+			"C",
+			"LDC"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " ZGEMMTR  performs one of the matrix-matrix operations\n\n    C := alpha*op( A )*op( B ) + beta*C,\n\n where  op( X ) is one of\n\n    op( X ) = X   or   op( X ) = X**T,\n\n alpha and beta are scalars, and A, B and C are matrices, with op( A )\n an n by k matrix,  op( B )  a  k by n matrix and  C an n by n matrix.\n Thereby, the routine only accesses and updates the upper or lower\n triangular part of the result matrix C. This behaviour can be used if\n the resulting matrix C is known to be Hermitian or symmetric."
+			},
+			{
+				"title": "Further Details",
+				"lines": "  Level 3 Blas routine.\n\n  -- Written on 19-July-2023.\n     Martin Koehler, MPI Magdeburg"
+			}
+		]
+	},
 	"zgemqrt": {
 		"source": "data/lapack-3.12.1/SRC/zgemqrt.f",
 		"brief": "ZGEMQRT",
@@ -17296,6 +17396,47 @@
 			{
 				"title": "Purpose",
 				"lines": " ZLARF applies a complex elementary reflector H to a complex M-by-N\n matrix C, from either the left or the right. H is represented in the\n form\n\n       H = I - tau * v * v**H\n\n where tau is a complex scalar and v is a complex vector.\n\n If tau = 0, then H is taken to be the unit matrix.\n\n To apply H**H, supply conjg(tau) instead\n tau."
+			}
+		]
+	},
+	"zlarf1f": {
+		"source": "data/lapack-3.12.1/SRC/zlarf1f.f",
+		"brief": "ZLARF1F applies an elementary reflector to a general rectangular",
+		"names": [
+			"SIDE",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " ZLARF1F applies a complex elementary reflector H to a real m by n matrix\n C, from either the left or the right. H is represented in the form\n\n       H = I - tau * v * v**H\n\n where tau is a complex scalar and v is a complex vector.\n\n If tau = 0, then H is taken to be the unit matrix.\n\n To apply H**H, supply conjg(tau) instead\n tau."
+			}
+		]
+	},
+	"zlarf1l": {
+		"source": "data/lapack-3.12.1/SRC/zlarf1l.f",
+		"brief": "ZLARF1L applies an elementary reflector to a general rectangular",
+		"names": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " ZLARF1L applies a complex elementary reflector H to a complex m by n matrix\n C, from either the left or the right. H is represented in the form\n\n       H = I - tau * v * v**H\n\n where tau is a real scalar and v is a real vector assuming v(lastv) = 1,\n where lastv is the last non-zero element.\n\n If tau = 0, then H is taken to be the unit matrix.\n\n To apply H**H (the conjugate transpose of H), supply conjg(tau) instead\n tau."
 			}
 		]
 	},

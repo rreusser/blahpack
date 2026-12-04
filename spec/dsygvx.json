@@ -2,7 +2,7 @@
 	"routine": "dsygvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSYGVX( ITYPE, JOBZ, RANGE, UPLO, N, A, LDA, B, LDB,",
+	"signature": "SUBROUTINE DSYGVX( ITYPE, JOBZ, RANGE, UPLO, N, A, LDA, B, LDB, VL, VU, IL, IU, ABSTOL, M, W, Z, LDZ, WORK, LWORK, IWORK, IFAIL, INFO )",
 	"returns": {
 		"kind": "info"
 	},

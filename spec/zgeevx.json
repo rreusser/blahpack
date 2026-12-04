@@ -2,7 +2,7 @@
 	"routine": "zgeevx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGEEVX( BALANC, JOBVL, JOBVR, SENSE, N, A, LDA, W, VL,",
+	"signature": "SUBROUTINE ZGEEVX( BALANC, JOBVL, JOBVR, SENSE, N, A, LDA, W, VL, LDVL, VR, LDVR, ILO, IHI, SCALE, ABNRM, RCONDE, RCONDV, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

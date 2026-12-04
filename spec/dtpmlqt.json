@@ -2,7 +2,7 @@
 	"routine": "dtpmlqt",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTPMLQT( SIDE, TRANS, M, N, K, L, MB, V, LDV, T, LDT,",
+	"signature": "SUBROUTINE DTPMLQT( SIDE, TRANS, M, N, K, L, MB, V, LDV, T, LDT, A, LDA, B, LDB, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

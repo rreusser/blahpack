@@ -2,7 +2,7 @@
 	"routine": "dppsvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DPPSVX( FACT, UPLO, N, NRHS, AP, AFP, EQUED, S, B, LDB,",
+	"signature": "SUBROUTINE DPPSVX( FACT, UPLO, N, NRHS, AP, AFP, EQUED, S, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

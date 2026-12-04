@@ -2,7 +2,7 @@
 	"routine": "zunmql",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZUNMQL( SIDE, TRANS, M, N, K, A, LDA, TAU, C, LDC,",
+	"signature": "SUBROUTINE ZUNMQL( SIDE, TRANS, M, N, K, A, LDA, TAU, C, LDC, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

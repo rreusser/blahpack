@@ -2,7 +2,7 @@
 	"routine": "zhbevx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHBEVX( JOBZ, RANGE, UPLO, N, KD, AB, LDAB, Q, LDQ, VL,",
+	"signature": "SUBROUTINE ZHBEVX( JOBZ, RANGE, UPLO, N, KD, AB, LDAB, Q, LDQ, VL, VU, IL, IU, ABSTOL, M, W, Z, LDZ, WORK, RWORK, IWORK, IFAIL, INFO )",
 	"returns": {
 		"kind": "info"
 	},

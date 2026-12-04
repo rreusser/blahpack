@@ -108,7 +108,7 @@
 			"role": "info",
 			"dtype": "int32",
 			"intent": "out",
-			"reference": "-   `= 0`: successful exit\n-   `< 0`: if `INFO = -i`, the i-th argument had an illegal value\n-   `> 0`: if `INFO = i`, the i-th diagonal element of A is zero, indicating that the matrix is singular and the solutions X have not been computed."
+			"reference": "-   `= 0`: successful exit\n-   `< 0`: if `INFO = -i`, the i-th argument had an illegal value\n-   `> 0`: if `INFO = i`, the i-th diagonal element of A is exactly zero, indicating that the matrix is singular and the solutions X have not been computed."
 		}
 	],
 	"checks": [

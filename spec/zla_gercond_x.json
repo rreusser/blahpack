@@ -2,7 +2,7 @@
 	"routine": "zla_gercond_x",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION ZLA_GERCOND_X( TRANS, N, A, LDA, AF,",
+	"signature": "DOUBLE PRECISION FUNCTION ZLA_GERCOND_X( TRANS, N, A, LDA, AF, LDAF, IPIV, X, INFO, WORK, RWORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

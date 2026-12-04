@@ -2,7 +2,7 @@
 	"routine": "zgbbrd",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGBBRD( VECT, M, N, NCC, KL, KU, AB, LDAB, D, E, Q,",
+	"signature": "SUBROUTINE ZGBBRD( VECT, M, N, NCC, KL, KU, AB, LDAB, D, E, Q, LDQ, PT, LDPT, C, LDC, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

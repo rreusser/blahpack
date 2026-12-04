@@ -2,7 +2,7 @@
 	"routine": "zgges",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGGES( JOBVSL, JOBVSR, SORT, SELCTG, N, A, LDA, B, LDB,",
+	"signature": "SUBROUTINE ZGGES( JOBVSL, JOBVSR, SORT, SELCTG, N, A, LDA, B, LDB, SDIM, ALPHA, BETA, VSL, LDVSL, VSR, LDVSR, WORK, LWORK, RWORK, BWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

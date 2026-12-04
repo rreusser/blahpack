@@ -2,7 +2,7 @@
 	"routine": "zlatrs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLATRS( UPLO, TRANS, DIAG, NORMIN, N, A, LDA, X, SCALE,",
+	"signature": "SUBROUTINE ZLATRS( UPLO, TRANS, DIAG, NORMIN, N, A, LDA, X, SCALE, CNORM, INFO )",
 	"returns": {
 		"kind": "info"
 	},

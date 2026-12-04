@@ -2,7 +2,7 @@
 	"routine": "dorm2l",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DORM2L( SIDE, TRANS, M, N, K, A, LDA, TAU, C, LDC,",
+	"signature": "SUBROUTINE DORM2L( SIDE, TRANS, M, N, K, A, LDA, TAU, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -72,7 +72,7 @@
 				"fortran": "K",
 				"js": "K"
 			},
-			"reference": "The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQLF in the last k columns of its array argument A. A is modified by the routine but restored on exit."
+			"reference": "The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQLF in the last k columns of its array argument A."
 		},
 		{
 			"name": "lda",

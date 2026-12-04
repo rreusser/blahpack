@@ -2,7 +2,7 @@
 	"routine": "zla_porcond_x",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION ZLA_PORCOND_X( UPLO, N, A, LDA, AF,",
+	"signature": "DOUBLE PRECISION FUNCTION ZLA_PORCOND_X( UPLO, N, A, LDA, AF, LDAF, X, INFO, WORK, RWORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

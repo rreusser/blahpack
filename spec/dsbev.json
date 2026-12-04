@@ -2,7 +2,7 @@
 	"routine": "dsbev",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSBEV( JOBZ, UPLO, N, KD, AB, LDAB, W, Z, LDZ, WORK,",
+	"signature": "SUBROUTINE DSBEV( JOBZ, UPLO, N, KD, AB, LDAB, W, Z, LDZ, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

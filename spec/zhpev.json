@@ -2,7 +2,7 @@
 	"routine": "zhpev",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHPEV( JOBZ, UPLO, N, AP, W, Z, LDZ, WORK, RWORK,",
+	"signature": "SUBROUTINE ZHPEV( JOBZ, UPLO, N, AP, W, Z, LDZ, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

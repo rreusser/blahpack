@@ -2,7 +2,7 @@
 	"routine": "dopmtr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DOPMTR( SIDE, UPLO, TRANS, M, N, AP, TAU, C, LDC, WORK,",
+	"signature": "SUBROUTINE DOPMTR( SIDE, UPLO, TRANS, M, N, AP, TAU, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

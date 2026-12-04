@@ -2,7 +2,7 @@
 	"routine": "dsycon_3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSYCON_3( UPLO, N, A, LDA, E, IPIV, ANORM, RCOND,",
+	"signature": "SUBROUTINE DSYCON_3( UPLO, N, A, LDA, E, IPIV, ANORM, RCOND, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

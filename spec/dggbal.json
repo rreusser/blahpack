@@ -2,7 +2,7 @@
 	"routine": "dggbal",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGGBAL( JOB, N, A, LDA, B, LDB, ILO, IHI, LSCALE,",
+	"signature": "SUBROUTINE DGGBAL( JOB, N, A, LDA, B, LDB, ILO, IHI, LSCALE, RSCALE, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

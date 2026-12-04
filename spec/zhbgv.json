@@ -2,7 +2,7 @@
 	"routine": "zhbgv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHBGV( JOBZ, UPLO, N, KA, KB, AB, LDAB, BB, LDBB, W, Z,",
+	"signature": "SUBROUTINE ZHBGV( JOBZ, UPLO, N, KA, KB, AB, LDAB, BB, LDBB, W, Z, LDZ, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -2,7 +2,7 @@
 	"routine": "dlaqr4",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAQR4( WANTT, WANTZ, N, ILO, IHI, H, LDH, WR, WI,",
+	"signature": "SUBROUTINE DLAQR4( WANTT, WANTZ, N, ILO, IHI, H, LDH, WR, WI, ILOZ, IHIZ, Z, LDZ, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info",
 		"workDependent": "the QR iteration's path depends on LWORK, as the reference's does; with 1 or 2 elements it makes no progress and returns INFO = IHI, as the compiled reference does"

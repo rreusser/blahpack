@@ -2,7 +2,7 @@
 	"routine": "zgemqrt",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGEMQRT( SIDE, TRANS, M, N, K, NB, V, LDV, T, LDT,",
+	"signature": "SUBROUTINE ZGEMQRT( SIDE, TRANS, M, N, K, NB, V, LDV, T, LDT, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

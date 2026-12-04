@@ -2,7 +2,7 @@
 	"routine": "dptrfs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DPTRFS( N, NRHS, D, E, DF, EF, B, LDB, X, LDX, FERR,",
+	"signature": "SUBROUTINE DPTRFS( N, NRHS, D, E, DF, EF, B, LDB, X, LDX, FERR, BERR, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

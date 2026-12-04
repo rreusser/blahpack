@@ -2,7 +2,7 @@
 	"routine": "dla_gerpvgrw",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION DLA_GERPVGRW( N, NCOLS, A, LDA, AF,",
+	"signature": "DOUBLE PRECISION FUNCTION DLA_GERPVGRW( N, NCOLS, A, LDA, AF, LDAF )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

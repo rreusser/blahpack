@@ -2,7 +2,7 @@
 	"routine": "dporfs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DPORFS( UPLO, N, NRHS, A, LDA, AF, LDAF, B, LDB, X,",
+	"signature": "SUBROUTINE DPORFS( UPLO, N, NRHS, A, LDA, AF, LDAF, B, LDB, X, LDX, FERR, BERR, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

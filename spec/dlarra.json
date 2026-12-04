@@ -2,7 +2,7 @@
 	"routine": "dlarra",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLARRA( N, D, E, E2, SPLTOL, TNRM,",
+	"signature": "SUBROUTINE DLARRA( N, D, E, E2, SPLTOL, TNRM, NSPLIT, ISPLIT, INFO )",
 	"returns": {
 		"kind": "info"
 	},

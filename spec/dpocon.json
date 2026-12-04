@@ -2,7 +2,7 @@
 	"routine": "dpocon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DPOCON( UPLO, N, A, LDA, ANORM, RCOND, WORK, IWORK,",
+	"signature": "SUBROUTINE DPOCON( UPLO, N, A, LDA, ANORM, RCOND, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

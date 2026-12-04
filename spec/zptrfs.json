@@ -2,7 +2,7 @@
 	"routine": "zptrfs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZPTRFS( UPLO, N, NRHS, D, E, DF, EF, B, LDB, X, LDX,",
+	"signature": "SUBROUTINE ZPTRFS( UPLO, N, NRHS, D, E, DF, EF, B, LDB, X, LDX, FERR, BERR, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

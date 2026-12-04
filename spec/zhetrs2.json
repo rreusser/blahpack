@@ -2,7 +2,7 @@
 	"routine": "zhetrs2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHETRS2( UPLO, N, NRHS, A, LDA, IPIV, B, LDB,",
+	"signature": "SUBROUTINE ZHETRS2( UPLO, N, NRHS, A, LDA, IPIV, B, LDB, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

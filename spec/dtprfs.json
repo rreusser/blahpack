@@ -2,7 +2,7 @@
 	"routine": "dtprfs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTPRFS( UPLO, TRANS, DIAG, N, NRHS, AP, B, LDB, X, LDX,",
+	"signature": "SUBROUTINE DTPRFS( UPLO, TRANS, DIAG, N, NRHS, AP, B, LDB, X, LDX, FERR, BERR, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

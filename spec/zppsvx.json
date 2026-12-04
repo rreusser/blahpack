@@ -2,7 +2,7 @@
 	"routine": "zppsvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZPPSVX( FACT, UPLO, N, NRHS, AP, AFP, EQUED, S, B, LDB,",
+	"signature": "SUBROUTINE ZPPSVX( FACT, UPLO, N, NRHS, AP, AFP, EQUED, S, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

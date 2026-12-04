@@ -2,7 +2,7 @@
 	"routine": "ztrsen",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTRSEN( JOB, COMPQ, SELECT, N, T, LDT, Q, LDQ, W, M, S,",
+	"signature": "SUBROUTINE ZTRSEN( JOB, COMPQ, SELECT, N, T, LDT, Q, LDQ, W, M, S, SEP, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

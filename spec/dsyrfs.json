@@ -2,7 +2,7 @@
 	"routine": "dsyrfs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSYRFS( UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B, LDB,",
+	"signature": "SUBROUTINE DSYRFS( UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B, LDB, X, LDX, FERR, BERR, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

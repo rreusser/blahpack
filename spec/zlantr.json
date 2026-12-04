@@ -2,7 +2,7 @@
 	"routine": "zlantr",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION ZLANTR( NORM, UPLO, DIAG, M, N, A, LDA,",
+	"signature": "DOUBLE PRECISION FUNCTION ZLANTR( NORM, UPLO, DIAG, M, N, A, LDA, WORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

@@ -2,7 +2,7 @@
 	"routine": "zhecon_rook",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHECON_ROOK( UPLO, N, A, LDA, IPIV, ANORM, RCOND, WORK,",
+	"signature": "SUBROUTINE ZHECON_ROOK( UPLO, N, A, LDA, IPIV, ANORM, RCOND, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

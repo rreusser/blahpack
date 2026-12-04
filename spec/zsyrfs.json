@@ -2,7 +2,7 @@
 	"routine": "zsyrfs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZSYRFS( UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B, LDB,",
+	"signature": "SUBROUTINE ZSYRFS( UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B, LDB, X, LDX, FERR, BERR, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

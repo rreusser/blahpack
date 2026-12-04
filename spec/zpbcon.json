@@ -2,7 +2,7 @@
 	"routine": "zpbcon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZPBCON( UPLO, N, KD, AB, LDAB, ANORM, RCOND, WORK,",
+	"signature": "SUBROUTINE ZPBCON( UPLO, N, KD, AB, LDAB, ANORM, RCOND, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

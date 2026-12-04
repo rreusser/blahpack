@@ -2,7 +2,7 @@
 	"routine": "dspgvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSPGVX( ITYPE, JOBZ, RANGE, UPLO, N, AP, BP, VL, VU,",
+	"signature": "SUBROUTINE DSPGVX( ITYPE, JOBZ, RANGE, UPLO, N, AP, BP, VL, VU, IL, IU, ABSTOL, M, W, Z, LDZ, WORK, IWORK, IFAIL, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -2,7 +2,7 @@
 	"routine": "dlangb",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION DLANGB( NORM, N, KL, KU, AB, LDAB,",
+	"signature": "DOUBLE PRECISION FUNCTION DLANGB( NORM, N, KL, KU, AB, LDAB, WORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

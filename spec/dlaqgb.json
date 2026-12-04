@@ -2,7 +2,7 @@
 	"routine": "dlaqgb",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAQGB( M, N, KL, KU, AB, LDAB, R, C, ROWCND, COLCND,",
+	"signature": "SUBROUTINE DLAQGB( M, N, KL, KU, AB, LDAB, R, C, ROWCND, COLCND, AMAX, EQUED )",
 	"returns": {
 		"kind": "array",
 		"param": "AB"

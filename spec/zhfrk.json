@@ -2,7 +2,7 @@
 	"routine": "zhfrk",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHFRK( TRANSR, UPLO, TRANS, N, K, ALPHA, A, LDA, BETA,",
+	"signature": "SUBROUTINE ZHFRK( TRANSR, UPLO, TRANS, N, K, ALPHA, A, LDA, BETA, C )",
 	"returns": {
 		"kind": "array",
 		"param": "C"

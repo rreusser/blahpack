@@ -2,7 +2,7 @@
 	"routine": "dlaebz",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAEBZ( IJOB, NITMAX, N, MMAX, MINP, NBMIN, ABSTOL,",
+	"signature": "SUBROUTINE DLAEBZ( IJOB, NITMAX, N, MMAX, MINP, NBMIN, ABSTOL, RELTOL, PIVMIN, D, E, E2, NVAL, AB, C, MOUT, NAB, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

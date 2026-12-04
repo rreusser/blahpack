@@ -2,7 +2,7 @@
 	"routine": "dsbgv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSBGV( JOBZ, UPLO, N, KA, KB, AB, LDAB, BB, LDBB, W, Z,",
+	"signature": "SUBROUTINE DSBGV( JOBZ, UPLO, N, KA, KB, AB, LDAB, BB, LDBB, W, Z, LDZ, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

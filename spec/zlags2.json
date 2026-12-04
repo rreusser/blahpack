@@ -2,7 +2,7 @@
 	"routine": "zlags2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLAGS2( UPPER, A1, A2, A3, B1, B2, B3, CSU, SNU, CSV,",
+	"signature": "SUBROUTINE ZLAGS2( UPPER, A1, A2, A3, B1, B2, B3, CSU, SNU, CSV, SNV, CSQ, SNQ )",
 	"returns": {
 		"kind": "none"
 	},

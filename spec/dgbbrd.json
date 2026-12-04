@@ -2,7 +2,7 @@
 	"routine": "dgbbrd",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGBBRD( VECT, M, N, NCC, KL, KU, AB, LDAB, D, E, Q,",
+	"signature": "SUBROUTINE DGBBRD( VECT, M, N, NCC, KL, KU, AB, LDAB, D, E, Q, LDQ, PT, LDPT, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

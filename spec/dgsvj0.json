@@ -2,7 +2,7 @@
 	"routine": "dgsvj0",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGSVJ0( JOBV, M, N, A, LDA, D, SVA, MV, V, LDV, EPS,",
+	"signature": "SUBROUTINE DGSVJ0( JOBV, M, N, A, LDA, D, SVA, MV, V, LDV, EPS, SFMIN, TOL, NSWEEP, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

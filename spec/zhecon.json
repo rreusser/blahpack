@@ -2,7 +2,7 @@
 	"routine": "zhecon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHECON( UPLO, N, A, LDA, IPIV, ANORM, RCOND, WORK,",
+	"signature": "SUBROUTINE ZHECON( UPLO, N, A, LDA, IPIV, ANORM, RCOND, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

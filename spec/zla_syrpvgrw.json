@@ -2,7 +2,7 @@
 	"routine": "zla_syrpvgrw",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION ZLA_SYRPVGRW( UPLO, N, INFO, A, LDA, AF,",
+	"signature": "DOUBLE PRECISION FUNCTION ZLA_SYRPVGRW( UPLO, N, INFO, A, LDA, AF, LDAF, IPIV, WORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

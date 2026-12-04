@@ -2,7 +2,7 @@
 	"routine": "zlahqr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLAHQR( WANTT, WANTZ, N, ILO, IHI, H, LDH, W, ILOZ,",
+	"signature": "SUBROUTINE ZLAHQR( WANTT, WANTZ, N, ILO, IHI, H, LDH, W, ILOZ, IHIZ, Z, LDZ, INFO )",
 	"returns": {
 		"kind": "info"
 	},

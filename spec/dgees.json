@@ -2,7 +2,7 @@
 	"routine": "dgees",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGEES( JOBVS, SORT, SELECT, N, A, LDA, SDIM, WR, WI,",
+	"signature": "SUBROUTINE DGEES( JOBVS, SORT, SELECT, N, A, LDA, SDIM, WR, WI, VS, LDVS, WORK, LWORK, BWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

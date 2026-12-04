@@ -2,7 +2,7 @@
 	"routine": "dla_gbrcond",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION DLA_GBRCOND( TRANS, N, KL, KU, AB, LDAB,",
+	"signature": "DOUBLE PRECISION FUNCTION DLA_GBRCOND( TRANS, N, KL, KU, AB, LDAB, AFB, LDAFB, IPIV, CMODE, C, INFO, WORK, IWORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

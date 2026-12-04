@@ -2,7 +2,7 @@
 	"routine": "dlarrd",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLARRD( RANGE, ORDER, N, VL, VU, IL, IU, GERS,",
+	"signature": "SUBROUTINE DLARRD( RANGE, ORDER, N, VL, VU, IL, IU, GERS, RELTOL, D, E, E2, PIVMIN, NSPLIT, ISPLIT, M, W, WERR, WL, WU, IBLOCK, INDEXW, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

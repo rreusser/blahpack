@@ -2,7 +2,7 @@
 	"routine": "zlasyf_aa",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLASYF_AA( UPLO, J1, M, NB, A, LDA, IPIV,",
+	"signature": "SUBROUTINE ZLASYF_AA( UPLO, J1, M, NB, A, LDA, IPIV, H, LDH, WORK )",
 	"returns": {
 		"kind": "array",
 		"param": "H"

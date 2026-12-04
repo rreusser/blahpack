@@ -2,7 +2,7 @@
 	"routine": "zsytri_3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZSYTRI_3( UPLO, N, A, LDA, E, IPIV, WORK, LWORK,",
+	"signature": "SUBROUTINE ZSYTRI_3( UPLO, N, A, LDA, E, IPIV, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

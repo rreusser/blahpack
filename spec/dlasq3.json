@@ -2,7 +2,7 @@
 	"routine": "dlasq3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLASQ3( I0, N0, Z, PP, DMIN, SIGMA, DESIG, QMAX, NFAIL,",
+	"signature": "SUBROUTINE DLASQ3( I0, N0, Z, PP, DMIN, SIGMA, DESIG, QMAX, NFAIL, ITER, NDIV, IEEE, TTYPE, DMIN1, DMIN2, DN, DN1, DN2, G, TAU )",
 	"returns": {
 		"kind": "array",
 		"param": "z"

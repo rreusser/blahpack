@@ -2,7 +2,7 @@
 	"routine": "dlaein",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAEIN( RIGHTV, NOINIT, N, H, LDH, WR, WI, VR, VI, B,",
+	"signature": "SUBROUTINE DLAEIN( RIGHTV, NOINIT, N, H, LDH, WR, WI, VR, VI, B, LDB, WORK, EPS3, SMLNUM, BIGNUM, INFO )",
 	"returns": {
 		"kind": "info"
 	},

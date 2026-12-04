@@ -2,7 +2,7 @@
 	"routine": "dlatbs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLATBS( UPLO, TRANS, DIAG, NORMIN, N, KD, AB, LDAB, X,",
+	"signature": "SUBROUTINE DLATBS( UPLO, TRANS, DIAG, NORMIN, N, KD, AB, LDAB, X, SCALE, CNORM, INFO )",
 	"returns": {
 		"kind": "info"
 	},

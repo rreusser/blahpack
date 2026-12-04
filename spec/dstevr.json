@@ -2,7 +2,7 @@
 	"routine": "dstevr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSTEVR( JOBZ, RANGE, N, D, E, VL, VU, IL, IU, ABSTOL,",
+	"signature": "SUBROUTINE DSTEVR( JOBZ, RANGE, N, D, E, VL, VU, IL, IU, ABSTOL, M, W, Z, LDZ, ISUPPZ, WORK, LWORK, IWORK, LIWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

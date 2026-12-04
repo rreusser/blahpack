@@ -2,7 +2,7 @@
 	"routine": "dstebz",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSTEBZ( RANGE, ORDER, N, VL, VU, IL, IU, ABSTOL, D, E,",
+	"signature": "SUBROUTINE DSTEBZ( RANGE, ORDER, N, VL, VU, IL, IU, ABSTOL, D, E, M, NSPLIT, W, IBLOCK, ISPLIT, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

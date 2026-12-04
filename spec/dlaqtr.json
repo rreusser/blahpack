@@ -2,7 +2,7 @@
 	"routine": "dlaqtr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAQTR( LTRAN, LREAL, N, T, LDT, B, W, SCALE, X, WORK,",
+	"signature": "SUBROUTINE DLAQTR( LTRAN, LREAL, N, T, LDT, B, W, SCALE, X, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — 2x2 complex register-tiled kernel over the stored triangle
 
-The reference (BLAS 3.12.0 `zherk.f`) computes the Hermitian rank-k update
+The reference (BLAS 3.12.1 `zherk.f`) computes the Hermitian rank-k update
 `C := alpha*A*A^H + beta*C` (trans=N) or `C := alpha*A^H*A + beta*C` (trans=C)
 with a beta-scaling pass over one triangle followed by a scalar rank-1 /
 dot-product accumulation. Our `base.js` accumulates each `C(i,j)` of the stored

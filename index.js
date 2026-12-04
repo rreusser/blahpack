@@ -7,6 +7,7 @@ export { default as dcopy, strided as dcopyStrided } from './lib/blas/dcopy/lib/
 export { default as ddot, strided as ddotStrided } from './lib/blas/ddot/lib/index.js';
 export { default as dgbmv, strided as dgbmvStrided } from './lib/blas/dgbmv/lib/index.js';
 export { default as dgemm, strided as dgemmStrided } from './lib/blas/dgemm/lib/index.js';
+export { default as dgemmtr, strided as dgemmtrStrided } from './lib/blas/dgemmtr/lib/index.js';
 export { default as dgemv, strided as dgemvStrided } from './lib/blas/dgemv/lib/index.js';
 export { default as dger, strided as dgerStrided } from './lib/blas/dger/lib/index.js';
 export { default as dnrm2, strided as dnrm2Strided } from './lib/blas/dnrm2/lib/index.js';
@@ -47,6 +48,7 @@ export { default as zdrot, strided as zdrotStrided } from './lib/blas/zdrot/lib/
 export { default as zdscal, strided as zdscalStrided } from './lib/blas/zdscal/lib/index.js';
 export { default as zgbmv, strided as zgbmvStrided } from './lib/blas/zgbmv/lib/index.js';
 export { default as zgemm, strided as zgemmStrided } from './lib/blas/zgemm/lib/index.js';
+export { default as zgemmtr, strided as zgemmtrStrided } from './lib/blas/zgemmtr/lib/index.js';
 export { default as zgemv, strided as zgemvStrided } from './lib/blas/zgemv/lib/index.js';
 export { default as zgerc, strided as zgercStrided } from './lib/blas/zgerc/lib/index.js';
 export { default as zgeru, strided as zgeruStrided } from './lib/blas/zgeru/lib/index.js';
@@ -237,6 +239,8 @@ export { default as dlaqz4, strided as dlaqz4Strided } from './lib/lapack/dlaqz4
 export { default as dlar1v, strided as dlar1vStrided } from './lib/lapack/dlar1v/lib/index.js';
 export { default as dlar2v, strided as dlar2vStrided } from './lib/lapack/dlar2v/lib/index.js';
 export { default as dlarf, strided as dlarfStrided } from './lib/lapack/dlarf/lib/index.js';
+export { default as dlarf1f, strided as dlarf1fStrided } from './lib/lapack/dlarf1f/lib/index.js';
+export { default as dlarf1l, strided as dlarf1lStrided } from './lib/lapack/dlarf1l/lib/index.js';
 export { default as dlarfb, strided as dlarfbStrided } from './lib/lapack/dlarfb/lib/index.js';
 export { default as dlarfb_gett, strided as dlarfb_gettStrided } from './lib/lapack/dlarfb_gett/lib/index.js';
 export { default as dlarfg, strided as dlarfgStrided } from './lib/lapack/dlarfg/lib/index.js';
@@ -706,6 +710,8 @@ export { default as zlar1v, strided as zlar1vStrided } from './lib/lapack/zlar1v
 export { default as zlar2v, strided as zlar2vStrided } from './lib/lapack/zlar2v/lib/index.js';
 export { default as zlarcm, strided as zlarcmStrided } from './lib/lapack/zlarcm/lib/index.js';
 export { default as zlarf, strided as zlarfStrided } from './lib/lapack/zlarf/lib/index.js';
+export { default as zlarf1f, strided as zlarf1fStrided } from './lib/lapack/zlarf1f/lib/index.js';
+export { default as zlarf1l, strided as zlarf1lStrided } from './lib/lapack/zlarf1l/lib/index.js';
 export { default as zlarfb, strided as zlarfbStrided } from './lib/lapack/zlarfb/lib/index.js';
 export { default as zlarfb_gett, strided as zlarfb_gettStrided } from './lib/lapack/zlarfb_gett/lib/index.js';
 export { default as zlarfg, strided as zlarfgStrided } from './lib/lapack/zlarfg/lib/index.js';

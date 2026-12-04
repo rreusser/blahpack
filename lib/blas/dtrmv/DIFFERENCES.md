@@ -151,7 +151,7 @@ Stdlib has 2 JS benchmark files. Ours has none.
 
 ## [OPTIMIZATION] base.js -- Layout-adaptive four-wide blocked kernel
 
-The reference (BLAS 3.12.0 `dtrmv.f`) walks one column (or row) of the
+The reference (BLAS 3.12.1 `dtrmv.f`) walks one column (or row) of the
 triangle at a time. Our `base.js` folds the transpose into logical strides
 (`B = op(A)`, which also flips which triangle `B` occupies, collapsing the
 four `(uplo, trans)` cases into two) and then selects whichever of two

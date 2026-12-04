@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — fast path ahead of Blue's scaled algorithm
 
-The reference (BLAS 3.12.0 `dnrm2.f90`) computes the norm with Blue's
+The reference (BLAS 3.12.1 `dnrm2.f90`) computes the norm with Blue's
 three-accumulator scaled algorithm unconditionally. Our `base.js` first
 computes the plain (unscaled) sum of squares in four independent
 accumulators and returns `sqrt(sumsq)` when the sum lies in

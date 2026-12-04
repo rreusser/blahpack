@@ -150,7 +150,7 @@ Stdlib has 2 JS benchmark files. Ours has none.
 
 ## [OPTIMIZATION] base.js -- Layout-adaptive four-wide blocked substitution
 
-The reference (BLAS 3.12.0 `dtrsv.f`) performs scalar forward/backward
+The reference (BLAS 3.12.1 `dtrsv.f`) performs scalar forward/backward
 substitution one unknown at a time. Our `base.js` folds the transpose into
 logical strides (`B = op(A)`, which also flips which triangle `B` occupies)
 and performs **block substitution**: the 4x4 triangular diagonal corner is

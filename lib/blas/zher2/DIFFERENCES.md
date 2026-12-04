@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — Four-wide register-blocked Hermitian rank-2 update
 
-The reference (BLAS 3.12.0 `zher2.f`) walks one column of `A` at a time,
+The reference (BLAS 3.12.1 `zher2.f`) walks one column of `A` at a time,
 updating the stored triangle with the two-term fused update
 `A[i,j] += x[i]*temp1 + y[i]*temp2`, where `temp1 = alpha*conj(y[j])` and
 `temp2 = conj(alpha)*conj(x[j])`. Our `base.js` selects whichever traversal

@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — 2x2 complex register tile over a packed Hermitian operand
 
-The reference (BLAS 3.12.0 `zhemm.f90`) walks the stored triangle of the
+The reference (BLAS 3.12.1 `zhemm.f90`) walks the stored triangle of the
 Hermitian operand element-by-element with the classic two-accumulator update
 (`C[k,j] += temp1*A[k,i]`, `temp2 += B[k,j]*conj(A[k,i])`). Our `base.js`
 instead *materializes* the Hermitian operand two rows at a time from the stored

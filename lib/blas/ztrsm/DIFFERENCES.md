@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — blocked substitution with a 2x2 complex update tile
 
-The reference (BLAS 3.12.0 `ztrsm.f`) solves `op(A)*X = alpha*B` /
+The reference (BLAS 3.12.1 `ztrsm.f`) solves `op(A)*X = alpha*B` /
 `X*op(A) = alpha*B` in place with column-at-a-time complex substitution,
 applying the rank update as a sequence of complex AXPYs. Our `base.js` folds
 all twelve `(side, uplo, transa)` structural combinations into a single

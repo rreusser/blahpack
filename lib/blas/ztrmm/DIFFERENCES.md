@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — 2x2 complex register-tiled triangular multiply
 
-The reference (BLAS 3.12.0 `ztrmm.f`) walks B one complex element at a time
+The reference (BLAS 3.12.1 `ztrmm.f`) walks B one complex element at a time
 through eight branchy `side`/`uplo`/`transa` code paths, recomputing indices
 per element and skipping work via `!= 0` guards. Our `base.js` replaces the
 inner computation with a single pair of directional register-tiled kernels

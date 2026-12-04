@@ -7,7 +7,7 @@ rendering of the BLAS 3.12.0 reference (`dsymv.f`).
 
 ## [OPTIMIZATION] base.js -- Symmetry-normalized four-wide register blocking
 
-The reference (BLAS 3.12.0 `dsymv.f`) has separate upper/lower column loops
+The reference (BLAS 3.12.1 `dsymv.f`) has separate upper/lower column loops
 whose inner stride is whatever the storage order dictates. Our `base.js`
 exploits symmetry — reading the stored triangle with strides `(sa1, sa2)`
 as the opposite triangle with strides `(sa2, sa1)` visits the same stored

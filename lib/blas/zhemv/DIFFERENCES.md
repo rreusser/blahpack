@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — 4-wide register-blocked fused-triangle traversal
 
-The reference (BLAS 3.12.0 `zhemv.f90`) walks the stored triangle of the
+The reference (BLAS 3.12.1 `zhemv.f90`) walks the stored triangle of the
 Hermitian matrix one column at a time, doing a separate scalar pass for the
 row (`A*x`) and the mirrored conjugate column contribution. Our `base.js`
 adapts the shipped `dsymv` optimization: a fused traversal of the stored

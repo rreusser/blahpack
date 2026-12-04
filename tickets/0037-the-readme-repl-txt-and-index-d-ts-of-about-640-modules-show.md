@@ -27,6 +27,7 @@ Comparing each module's `function <r>( ... )` in `lib/<r>.js` with its docs, ove
   signatures. They are still published and still read by people, so the
   problem stands; regenerating them from the same JSDoc (or dropping them in
   favour of dist/types/) would resolve it.
+- 2026-12-04 (LAPACK 3.12.1 migration, ticket 0137): `bin/gen_repl_txt.js` (lines 133, 138, 241, 285) writes `Float64Array` for every array and return value, whatever the JSDoc type, so 444 of the 450 complex modules' `repl.txt` list `Float64Array` where the wrapper takes `Complex128Array`. `lib/lapack/zlarf/docs/repl.txt` also listed `offsetTau` and `strideWORK`, which the wrapper does not take; regenerated with `node bin/gen_repl_txt.js lib/lapack/zlarf` (the signature is now right, the types still say `Float64Array`). `lib/lapack/zlarf/docs/types/index.d.ts` still has the stale signature.
 
 ## Reproduce
 

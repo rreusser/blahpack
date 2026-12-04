@@ -131,7 +131,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlarft()` corresponds to the reference LAPACK routine [`DLARFT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarft.f).
+-   `dlarft()` corresponds to the reference LAPACK routine [`DLARFT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarft.f).
 
 </section>
 
@@ -171,7 +171,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARFT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARFT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -218,7 +218,7 @@ $$
 ## See also
 
 -   Other precisions: [`zlarft`](../zlarft)
--   Calls: [`dgemv`](../../blas/dgemv), [`dtrmv`](../../blas/dtrmv)
+-   Calls: [`dgemm`](../../blas/dgemm), [`dlacpy`](../dlacpy), [`dtrmm`](../../blas/dtrmm)
 -   Called by: [`dgelqf`](../dgelqf), [`dgeqlf`](../dgeqlf), [`dgeqrf`](../dgeqrf), [`dgeqrfp`](../dgeqrfp), [`dgerqf`](../dgerqf), [`dorglq`](../dorglq), [`dorgql`](../dorgql), [`dorgqr`](../dorgqr), [`dorgrq`](../dorgrq), [`dormlq`](../dormlq), [`dormql`](../dormql), [`dormqr`](../dormqr), [`dormrq`](../dormrq)
 
 </section>

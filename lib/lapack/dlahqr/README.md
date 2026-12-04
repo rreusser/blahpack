@@ -69,7 +69,7 @@ dlahqr(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -142,6 +142,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `info: integer`: 0 on success, >0 if failed to converge
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlahqrNd from '@rreusser/blahpack/lapack/dlahqr/ndarray';
+
+dlahqrNd( wantt, wantz, ilo, ihi, H, iloz, ihiz, Z, out ) → {info: integer, WR: float64ndarray, WI: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `wantt` | `boolean` | = `true` : the full Schur form T is required; = `false`: only eigenvalues are required. |
+| `wantz` | `boolean` | = `true` : the matrix of Schur vectors Z is required; = `false`: Schur vectors are not required. |
+| `ilo` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns IHI+1:N, and that H(ILO,ILO-1) = 0 (unless ILO = 1). |
+| `ihi` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns IHI+1:N, and that H(ILO,ILO-1) = 0 (unless ILO = 1). |
+| `H` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper Hessenberg matrix H. On exit, if INFO is zero and if WANTT is `true`, H is upper quasi-triangular in rows and columns ILO:IHI, with any 2-by-2 diagonal blocks in standard form. |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
+| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
+| `Z` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · If WANTZ is `true`, on entry Z must contain the current matrix Z of transformations accumulated by DHSEQR, and on exit Z has been updated; transformations are applied only to the submatrix Z(ILOZ:IHIZ,ILO:IHI). |
+| `out` | `{WR: float64ndarray, WI: float64ndarray}` | Output arrays to reuse (`WR`, `WI`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `wantt`: = .TRUE. : the full Schur form T is required; = .FALSE.: only eigenvalues are required.
+- `wantz`: = .TRUE. : the matrix of Schur vectors Z is required; = .FALSE.: Schur vectors are not required.
+- `ihi`: It is assumed that H is already upper quasi-triangular in rows and columns `IHI`+1:N, and that $H(\mathrm{ILO},\mathrm{ILO}-1) = 0$ (unless `ILO = 1`). DLAHQR works primarily with the Hessenberg submatrix in rows and columns `ILO` to `IHI`, but applies transformations to all of H if `WANTT` is .TRUE.. $1 \le \mathrm{ILO} \le \max (1,\mathrm{IHI})$; $\mathrm{IHI} \le N$.
+- `H`: On entry, the upper Hessenberg matrix H. On exit, if `INFO` is zero and if `WANTT` is .TRUE., H is upper quasi-triangular in rows and columns `ILO`:`IHI`, with any 2-by-2 diagonal blocks in standard form. If `INFO` is zero and `WANTT` is .FALSE., the contents of H are unspecified on exit. The output state of H if `INFO` is nonzero is given below under the description of `INFO`.
+- `ihiz`: Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \le \mathrm{ILOZ} \le \mathrm{ILO}$; $\mathrm{IHI} \le \mathrm{IHIZ} \le N$.
+- `Z`: If `WANTZ` is .TRUE., on entry Z must contain the current matrix Z of transformations accumulated by DHSEQR, and on exit Z has been updated; transformations are applied only to the submatrix `Z(ILOZ:IHIZ,ILO:IHI)`. If `WANTZ` is .FALSE., Z is not referenced.
+
+</details>
+
+**Returns** `{info: integer, WR: float64ndarray, WI: float64ndarray}`: `info` (0, or the routine's positive status code), `WR`, `WI`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

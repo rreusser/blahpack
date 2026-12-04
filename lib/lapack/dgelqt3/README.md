@@ -51,7 +51,7 @@ dgelqt3( order, M, N, A, LDA, T, LDT ) → integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` seventh argument must be greater than or equal to `max( 1, M )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -94,6 +94,39 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument is invalid (rejected when `N < M`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgelqt3Nd from '@rreusser/blahpack/lapack/dgelqt3/ndarray';
+
+dgelqt3Nd( A, out ) → {info: integer, T: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix; on exit contains `L` and `V` |
+| `out` | `{T: float64ndarray}` | Output arrays to reuse (`T`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the real M-by-N matrix A. On exit, the elements on and below the diagonal contain the N-by-N lower triangular matrix L; the elements above the diagonal are the rows of V. See below for further details.
+
+</details>
+
+**Returns** `{info: integer, T: float64ndarray}`: `info` (0, or the routine's positive status code), `T`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

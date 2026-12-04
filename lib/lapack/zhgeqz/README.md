@@ -104,7 +104,7 @@ zhgeqz(
 - `RangeError` seventeenth argument is invalid (rejected when `LDQ < 1 \|\| ( ( compq === "initialize" \|\| compq === "update" ) && LDQ < N )`)
 - `RangeError` nineteenth argument is invalid (rejected when `LDZ < 1 \|\| ( ( compz === "initialize" \|\| compz === "update" ) && LDZ < N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -205,6 +205,65 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fifth argument is invalid (rejected when `ilo < 1`)
 - `RangeError` sixth argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
 - `RangeError` `RWORK` must have at least `N` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zhgeqzNd from '@rreusser/blahpack/lapack/zhgeqz/ndarray';
+
+zhgeqzNd( job, compq, compz, ilo, ihi, H, T, Q, Z, out ) → {info: integer, ALPHA: complex128ndarray, BETA: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"eigenvalues" \| "schur"` | `'eigenvalues'` 0 `'schur'` |
+| `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, 0 `'update'` |
+| `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, 0 `'update'` |
+| `ilo` | `integer` | Start of active block (1-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | End of active block (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `H` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `T` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `Q` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `Z` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `out` | `{ALPHA: complex128ndarray, BETA: complex128ndarray}` | Output arrays to reuse (`ALPHA`, `BETA`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`:
+
+  -   `= 'E'`: Compute eigenvalues only;
+  -   `= 'S'`: Computer eigenvalues and the Schur form.
+- `compq`:
+
+  -   `= 'N'`: Left Schur vectors (Q) are not computed;
+  -   `= 'I'`: Q is initialized to the unit matrix and the matrix Q of left Schur vectors of (H,T) is returned;
+  -   `= 'V'`: Q must contain a unitary matrix Q1 on entry and the product $Q_{1} \, Q$ is returned.
+- `compz`:
+
+  -   `= 'N'`: Right Schur vectors (Z) are not computed;
+  -   `= 'I'`: Q is initialized to the unit matrix and the matrix Z of right Schur vectors of (H,T) is returned;
+  -   `= 'V'`: Z must contain a unitary matrix Z1 on entry and the product $Z_{1} \, Z$ is returned.
+- `ihi`: `ILO` and `IHI` mark the rows and columns of H which are in Hessenberg form. It is assumed that A is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N. If $N > 0$, $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$; if $N = 0$, `ILO=1` and `IHI=0`.
+- `H`: On entry, the N-by-N upper Hessenberg matrix H. On exit, if `JOB = 'S'`, H contains the upper triangular matrix S from the generalized Schur factorization. If `JOB = 'E'`, the diagonal of H matches that of S, but the rest of H is unspecified.
+- `T`: On entry, the N-by-N upper triangular matrix T. On exit, if `JOB = 'S'`, T contains the upper triangular matrix P from the generalized Schur factorization. If `JOB = 'E'`, the diagonal of T matches that of P, but the rest of T is unspecified.
+- `Q`: On entry, if `COMPQ = 'V'`, the unitary matrix Q1 used in the reduction of (A,B) to generalized Hessenberg form. On exit, if `COMPQ = 'I'`, the unitary matrix of left Schur vectors of (H,T), and if `COMPQ = 'V'`, the unitary matrix of left Schur vectors of (A,B). Not referenced if `COMPQ = 'N'`.
+- `Z`: On entry, if `COMPZ = 'V'`, the unitary matrix Z1 used in the reduction of (A,B) to generalized Hessenberg form. On exit, if `COMPZ = 'I'`, the unitary matrix of right Schur vectors of (H,T), and if `COMPZ = 'V'`, the unitary matrix of right Schur vectors of (A,B). Not referenced if `COMPZ = 'N'`.
+
+</details>
+
+**Returns** `{info: integer, ALPHA: complex128ndarray, BETA: complex128ndarray}`: `info` (0, or the routine's positive status code), `ALPHA`, `BETA`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

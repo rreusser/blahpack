@@ -61,7 +61,7 @@ dlarft( order, direct, storev, N, K, V, LDV, TAU, strideTAU, T, LDT ) → Float6
 - `TypeError` second argument must be one of the following: "forward", "backward"
 - `TypeError` third argument must be one of the following: "columnwise", "rowwise"
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -122,6 +122,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "columnwise", "rowwise"
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlarftNd from '@rreusser/blahpack/lapack/dlarft/ndarray';
+
+dlarftNd( direct, storev, V, TAU, out ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `direct` | `"forward" \| "backward"` | `'forward'` or `'backward'` |
+| `storev` | `"columnwise" \| "rowwise"` | `'columnwise'` or `'rowwise'` |
+| `V` | `float64ndarray`<br><sub>N × K</sub> | Input matrix |
+| `TAU` | `float64ndarray`<br><sub>length K</sub> | Input array |
+| `out` | `{T: float64ndarray}` | Output arrays to reuse (`T`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `direct`: Specifies the order in which the elementary reflectors are multiplied to form the block reflector:
+
+  -   `= 'F'`: $H = H(1)$ H(2) . . . H(k) (Forward)
+  -   `= 'B'`: $H = H(k)$ . . . H(2) H(1) (Backward)
+- `storev`: Specifies how the vectors which define the elementary reflectors are stored (see also Further Details):
+
+  -   `= 'C'`: columnwise
+  -   `= 'R'`: rowwise
+- `V`: (`LDV`,N) if `STOREV = 'R'` The matrix V. See further details.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i).
+
+</details>
+
+**Returns** `float64ndarray`: `T`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

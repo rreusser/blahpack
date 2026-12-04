@@ -73,7 +73,7 @@ zunm2l( order, side, trans, M, N, K, A, LDA, TAU, strideTAU, C, LDC, WORK ) → 
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -150,6 +150,52 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument is invalid (rejected when `K < 0 \|\| K > ( side === "left" ? M : N )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zunm2lNd from '@rreusser/blahpack/lapack/zunm2l/ndarray';
+
+zunm2lNd( side, trans, A, TAU, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'`: apply Q or Q\*\*H from the Left `'right'`: apply Q or Q\*\*H from the Right. |
+| `trans` | `"no-transpose" \| "conjugate-transpose"` | `'no-transpose'`: apply Q (No transpose) `'conjugate-transpose'`: apply Q\*\*H (Conjugate transpose) |
+| `A` | `complex128ndarray`<br><sub>(side === 'left' ? M : N) × K</sub> | The i-th column must contain the vector which defines the elementary reflector H(i), for i = 1,2,...,k, as returned by ZGEQLF in the last k columns of its array argument A. |
+| `TAU` | `complex128ndarray`<br><sub>length K</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by ZGEQLF. |
+| `C` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · On entry, the m-by-n matrix C. On exit, C is overwritten by Q\*C or Q\*\*H\*C or C\*Q\*\*H or C\*Q. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: apply Q or $Q^H$ from the Left
+  -   `= 'R'`: apply Q or $Q^H$ from the Right
+- `trans`:
+
+  -   `= 'N'`: apply Q  (No transpose)
+  -   `= 'C'`: apply $Q^H$ (Conjugate transpose)
+- `A`: The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by ZGEQLF in the last k columns of its array argument A. A is modified by the routine but restored on exit.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by ZGEQLF.
+- `C`: On entry, the m-by-n matrix C. On exit, C is overwritten by $Q \, C$ or $Q^H \, C$ or $C \, Q^H$ or $C \, Q$.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

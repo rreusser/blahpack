@@ -50,7 +50,7 @@ zgetrf2( order, M, N, A, LDA, IPIV, strideIPIV ) → integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -92,6 +92,39 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgetrf2Nd from '@rreusser/blahpack/lapack/zgetrf2/ndarray';
+
+zgetrf2Nd( A, out ) → {info: integer, IPIV: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `out` | `{IPIV: int32ndarray}` | Output arrays to reuse (`IPIV`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the M-by-N matrix to be factored. On exit, the factors L and U from the factorization $A = P \, L \, U$; the unit diagonal elements of L are not stored.
+
+</details>
+
+**Returns** `{info: integer, IPIV: int32ndarray}`: `info` (0, or the routine's positive status code), `IPIV`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

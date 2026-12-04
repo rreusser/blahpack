@@ -43,7 +43,7 @@ zpttrf( N, d, strideD, e, strideE ) → integer
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -84,6 +84,40 @@ Computes the L_D_L^H factorization of a complex Hermitian positive definite trid
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zpttrfNd from '@rreusser/blahpack/lapack/zpttrf/ndarray';
+
+zpttrfNd( d, e ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | **in/out** · On entry, the n diagonal elements of the tridiagonal matrix A. On exit, the n diagonal elements of the diagonal matrix D from the L\*D\*L\*\*H factorization of A. |
+| `e` | `complex128ndarray`<br><sub>length N - 1</sub> | **in/out** · On entry, the (n-1) subdiagonal elements of the tridiagonal matrix A. On exit, the (n-1) subdiagonal elements of the unit bidiagonal factor L from the L\*D\*L\*\*H factorization of A. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: On entry, the n diagonal elements of the tridiagonal matrix A. On exit, the n diagonal elements of the diagonal matrix D from the $L \, D \, L^H$ factorization of A.
+- `e`: On entry, the (n-1) subdiagonal elements of the tridiagonal matrix A. On exit, the (n-1) subdiagonal elements of the unit bidiagonal factor L from the $L \, D \, L^H$ factorization of A. E can also be regarded as the superdiagonal of the unit bidiagonal factor U from the $U^H \, D \, U$ factorization of A.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

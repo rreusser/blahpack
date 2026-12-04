@@ -120,7 +120,7 @@ buffers for batched use.
 - `RangeError` LDVSL must be >= max(1,N)
 - `RangeError` LDVSR must be >= max(1,N)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -231,6 +231,60 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` WORK must have sufficient elements
 - `RangeError` RWORK must have sufficient elements
 - `RangeError` BWORK must have sufficient elements
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zggesNd from '@rreusser/blahpack/lapack/zgges/ndarray';
+
+zggesNd( jobvsl, jobvsr, sort, selctg, A, B, out ) → {info: integer, sdim: number, ALPHA: complex128ndarray, BETA: complex128ndarray, VSL: complex128ndarray, VSR: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobvsl` | `"no-vectors" \| "compute-vectors"` | `'compute-vectors'` or `'no-vectors'` |
+| `jobvsr` | `"no-vectors" \| "compute-vectors"` | `'compute-vectors'` or `'no-vectors'` |
+| `sort` | `"none" \| "sort"` | `'sort'` or `'none'` |
+| `selctg` | `Function` | Selection function `(alphaRe, alphaIm, betaRe, betaIm) => boolean` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix A (N x N), overwritten on exit |
+| `B` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix B (N x N), overwritten on exit |
+| `out` | `{ALPHA: complex128ndarray, BETA: complex128ndarray, VSL: complex128ndarray, VSR: complex128ndarray}` | Output arrays to reuse (`ALPHA`, `BETA`, `VSL`, `VSR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobvsl`:
+
+  -   `= 'N'`: do not compute the left Schur vectors;
+  -   `= 'V'`: compute the left Schur vectors.
+- `jobvsr`:
+
+  -   `= 'N'`: do not compute the right Schur vectors;
+  -   `= 'V'`: compute the right Schur vectors.
+- `sort`: Specifies whether or not to order the eigenvalues on the diagonal of the generalized Schur form.
+
+  -   `= 'N'`: Eigenvalues are not ordered;
+  -   `= 'S'`: Eigenvalues are ordered (see `SELCTG`).
+- `selctg`: `SELCTG` must be declared EXTERNAL in the calling subroutine. If `SORT = 'N'`, `SELCTG` is not referenced. If `SORT = 'S'`, `SELCTG` is used to select eigenvalues to sort to the top left of the Schur form. An eigenvalue `ALPHA(j)`/`BETA(j)` is selected if `SELCTG(ALPHA(j),BETA(j))` is true.
+
+  Note that a selected complex eigenvalue may no longer satisfy `SELCTG(ALPHA(j),BETA(j))` = .TRUE. after ordering, since ordering may change the value of complex eigenvalues (especially if the eigenvalue is ill-conditioned), in this case `INFO` is set to N+2 (See `INFO` below).
+- `A`: On entry, the first of the pair of matrices. On exit, A has been overwritten by its generalized Schur form S.
+- `B`: On entry, the second of the pair of matrices. On exit, B has been overwritten by its generalized Schur form T.
+
+</details>
+
+**Returns** `{info: integer, sdim: number, ALPHA: complex128ndarray, BETA: complex128ndarray, VSL: complex128ndarray, VSR: complex128ndarray}`: `info` (0, or the routine's positive status code), `sdim`, `ALPHA`, `BETA`, `VSL`, `VSR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

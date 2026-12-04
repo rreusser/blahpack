@@ -38,7 +38,7 @@ dstqrb( N, d, strideD, e, strideE, Z, strideZ, WORK ) → INFO: integer
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` WORK array must have sufficient length
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -74,6 +74,33 @@ dstqrb.strided(
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` WORK array must have sufficient length
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dstqrbNd from '@rreusser/blahpack/arpack/dstqrb/ndarray';
+
+dstqrbNd( d, e, out ) → {info: integer, z: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Diagonal elements of the tridiagonal matrix (length N) |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | **in/out** · Subdiagonal elements of the tridiagonal matrix (length N-1) |
+| `out` | `{z: float64ndarray}` | Output arrays to reuse (`z`); each one absent is allocated<br>Optional. |
+
+**Returns** `{info: integer, z: float64ndarray}`: `info` (0, or the routine's positive status code), `z`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

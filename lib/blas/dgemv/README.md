@@ -74,7 +74,7 @@ dgemv( order, trans, M, N, alpha, A, LDA, x, strideX, beta, y, strideY ) → Flo
 - `RangeError` ninth argument must be non-zero
 - `RangeError` twelfth argument must be non-zero
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -147,6 +147,60 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` tenth argument must be non-zero
 - `RangeError` fourteenth argument must be non-zero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgemvNd from '@rreusser/blahpack/blas/dgemv/ndarray';
+
+dgemvNd( trans, alpha, A, x, beta, y ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | `'no-transpose'` or `'transpose'`<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `alpha` | `number` | Scalar multiplier for A\*x |
+| `A` | `float64ndarray`<br><sub>M × N</sub> | Input matrix |
+| `x` | `float64ndarray`<br><sub>length (trans === 'no-transpose') ? N : M</sub> | Input array |
+| `beta` | `number` | Scalar multiplier for y |
+| `y` | `float64ndarray`<br><sub>length (trans === 'no-transpose') ? M : N</sub> | **in/out** · Input array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: On entry, `TRANS` specifies the operation to be performed as follows:
+
+  $$
+  \mathrm{TRANS} = \text{'N'} \quad\text{or}\quad \text{'n'} y := \alpha \, A \, x + \beta \, y
+  $$
+
+  $$
+  \mathrm{TRANS} = \text{'T'} \quad\text{or}\quad \text{'t'} y := \alpha \, A^T \, x + \beta \, y
+  $$
+
+  $$
+  \mathrm{TRANS} = \text{'C'} \quad\text{or}\quad \text{'c'} y := \alpha \, A^T \, x + \beta \, y
+  $$
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$.
+- `A`: Before entry, the leading m by n part of the array A must contain the matrix of coefficients.
+- `x`: ( 1 + ( n - 1 )\*abs( `INCX` ) ) when `TRANS = 'N'` or 'n' and at least ( 1 + ( m - 1 )\*abs( `INCX` ) ) otherwise. Before entry, the incremented array X must contain the vector x.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$. When `BETA` is supplied as zero then Y need not be set on input.
+- `y`: ( 1 + ( m - 1 )\*abs( `INCY` ) ) when `TRANS = 'N'` or 'n' and at least ( 1 + ( n - 1 )\*abs( `INCY` ) ) otherwise. Before entry with `BETA` non-zero, the incremented array Y must contain the vector y. On exit, Y is overwritten by the updated vector y. If either m or n is zero, then Y not referenced and the function performs a quick return.
+
+</details>
+
+**Returns** `float64ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

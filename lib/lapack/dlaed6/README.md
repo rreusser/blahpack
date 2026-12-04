@@ -47,7 +47,7 @@ dlaed6( kniter, orgati, rho, d, strideD, z, strideZ, finit, tau ) → info: inte
 
 **Returns** `info: integer`: 0 on success, 1 if convergence fails
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -89,6 +89,48 @@ dlaed6.strided(
 </details>
 
 **Returns** `info: integer`: 0 on success, 1 if convergence fails
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaed6Nd from '@rreusser/blahpack/lapack/dlaed6/ndarray';
+
+dlaed6Nd( kniter, orgati, rho, d, z, finit ) → {info: integer, tau: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `kniter` | `integer` | Iteration count hint from dlaed4 |
+| `orgati` | `boolean` | If true, root is between `d[1]` and `d[2]`; otherwise between `d[0]` and `d[1]` |
+| `rho` | `number` | Scalar in the secular equation |
+| `d` | `float64ndarray`<br><sub>length 3</sub> | Input array of length 3 containing the original eigenvalues |
+| `z` | `float64ndarray`<br><sub>length 3</sub> | Input array of length 3 containing the updating vector components |
+| `finit` | `number` | Value of f at 0 |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `kniter`: Refer to DLAED4 for its significance.
+- `orgati`: If `ORGATI` is true, the needed root is between d(2) and d(3); otherwise it is between d(1) and d(2). See DLAED4 for further details.
+- `rho`: Refer to the equation f(x) above.
+- `d`: D satisfies $d(1) < d(2) < d(3)$.
+- `z`: Each of the elements in z must be positive.
+- `finit`: The value of f at 0. It is more accurate than the one evaluated inside this routine (if someone wants to do so).
+
+</details>
+
+**Returns** `{info: integer, tau: number}`: `info` (0, or the routine's positive status code), `tau`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

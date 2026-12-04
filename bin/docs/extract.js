@@ -83,8 +83,15 @@ function parseDoc( comment ) {
 	if ( !comment ) {
 		return { 'description': '', 'tags': [] };
 	}
+	// doctrine reads neither TypeScript's `import('…').T` nor optional record keys
+	// (`{IPIV?: T}`), both of which the generated lib/ndarray.js uses (bin/gen-ndarray.mjs):
+	// `import('@stdlib/types/ndarray').float64ndarray` → `float64ndarray`, `IPIV?:` → `IPIV:`.
+	const value = comment.replace( /^\/\*/, '' ).replace( /\*\/$/, '' )
+		.replace( /import\(\s*['"]@stdlib\/types\/ndarray['"]\s*\)\./g, '' )
+		.replace( /([\w$])\?:/g, '$1:' );
+
 	// Same parser as the lint gate (lint/lib/doc-health.cjs); takes the comment value.
-	return H.parse( comment.replace( /^\/\*/, '' ).replace( /\*\/$/, '' ) );
+	return H.parse( value );
 }
 
 function typeString( t ) {
@@ -92,7 +99,10 @@ function typeString( t ) {
 		return null;
 	}
 	try {
-		return doctrine.type.stringify( t, { 'compact': true } );
+		const s = doctrine.type.stringify( t, { 'compact': true } );
+
+		// Record types (`{info: integer, IPIV: int32ndarray}`) read better spaced:
+		return ( s[ 0 ] === '{' ) ? doctrine.type.stringify( t ) : s;
 	} catch ( err ) {
 		return null;
 	}
@@ -111,6 +121,17 @@ function splitNamed( s ) {
 }
 
 const firstSentence = ( md ) => H.firstSentence( md );
+
+/**
+* The identifier the docs import the ndarray-object form as (`zggev` → `zggevNd`).
+*
+* @private
+* @param {string} name - routine name
+* @returns {string} identifier
+*/
+function ndarrayIdent( name ) {
+	return name.replace( /_(\w)/g, ( _, c ) => c.toUpperCase() ) + 'Nd';
+}
 
 function importedFile( src, ident ) {
 	const m = src.match( new RegExp( 'import\\s+' + ident + '\\s+from\\s+\'\\./([\\w-]+)\\.js\'' ) );
@@ -206,11 +227,11 @@ function fortranSignature( spec ) {
 // MAIN //
 
 /**
-* Builds the IR for one signature (layout wrapper or strided).
+* Builds the IR for one signature (layout wrapper, strided or ndarray).
 *
 * @private
 * @param {Object} ctx - routine context
-* @param {string} kind - `'layout'` or `'strided'`
+* @param {string} kind - `'layout'`, `'strided'` or `'ndarray'`
 * @param {string} file - repo-relative source path
 * @param {string} fname - function name in that file
 * @returns {(Object|null)} signature IR
@@ -301,7 +322,7 @@ function signature( ctx, kind, file, fname ) {
 		} else if ( H.isPlaceholderParam( name, p.description ) ) {
 			ctx.health.push({ 'code': 'param-description-is-name', 'where': file, 'message': '`' + name + '` description just repeats its name' });
 		}
-		if ( sp && type && DTYPE_ARRAY[ sp.dtype ] && ARRAY_ROLES.has( sp.role ) && type.replace( /^\(|\|null\)$/g, '' ) !== DTYPE_ARRAY[ sp.dtype ] ) {
+		if ( kind !== 'ndarray' && sp && type && DTYPE_ARRAY[ sp.dtype ] && ARRAY_ROLES.has( sp.role ) && type.replace( /^\(|\|null\)$/g, '' ) !== DTYPE_ARRAY[ sp.dtype ] ) {
 			ctx.health.push({ 'code': 'param-type-vs-spec', 'where': file, 'message': '`' + name + '` documented as `' + type + '`, spec says ' + sp.dtype + ' ' + sp.role });
 		}
 		return p;
@@ -316,7 +337,7 @@ function signature( ctx, kind, file, fname ) {
 	const rn = splitNamed( ret ? ret.description : '' );
 	return {
 		kind,
-		'call': kind === 'strided' ? ctx.name + '.strided' : ctx.name,
+		'call': { 'strided': ctx.name + '.strided', 'ndarray': ndarrayIdent( ctx.name ) }[ kind ] || ctx.name,
 		file,
 		'description': doc.description || '',
 		params,
@@ -374,6 +395,23 @@ export function extractRoutine( pkg, name ) {
 			ns.call = name;
 		}
 		signatures.push( ns );
+	}
+	// ndarray-object form, where bin/gen-ndarray.mjs generated one (ticket 0111):
+	const ndFile = join( dir, 'lib', 'ndarray.js' );
+	const ndSrc = read( join( ROOT, ndFile ) );
+	if ( ndSrc ) {
+		const nd = signature( ctx, 'ndarray', ndFile, exportedIdent( ndSrc ) || name );
+		if ( nd ) {
+			// The generated first paragraph restates the routine summary (", taking and
+			// returning stdlib ndarrays"); the rest says how the form differs.
+			nd.description = nd.description.replace( /^[^\n]*taking and returning stdlib ndarrays\.\s*(\n\s*\n|$)/, '' ).trim();
+			const key = './' + pkg + '/' + name + '/ndarray';
+			nd.importPath = ( PACKAGE_JSON.exports && PACKAGE_JSON.exports[ key ] ) ? PACKAGE_JSON.name + key.slice( 1 ) : null;
+			if ( !nd.importPath ) {
+				ctx.health.push({ 'code': 'ndarray-unexported', 'where': ndFile, 'message': 'lib/ndarray.js exists but `' + key + '` is not in the package exports' });
+			}
+			signatures.push( nd );
+		}
 	}
 
 	const pkgJson = JSON.parse( read( join( ROOT, dir, 'package.json' ) ) || '{}' );

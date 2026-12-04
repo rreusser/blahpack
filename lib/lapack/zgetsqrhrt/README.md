@@ -74,7 +74,7 @@ zgetsqrhrt( order, M, N, mb1, nb1, nb2, A, LDA, T, LDT, WORK ) → integer
 - `RangeError` `LDA` must satisfy the leading-dimension constraint for `order`
 - `RangeError` `LDT` must satisfy the leading-dimension constraint
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -142,6 +142,54 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument is invalid (rejected when `nb1 < 1`)
 - `RangeError` fifth argument is invalid (rejected when `nb2 < 1`)
 - `RangeError` `WORK` array must have sufficient length
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgetsqrhrtNd from '@rreusser/blahpack/lapack/zgetsqrhrt/ndarray';
+
+zgetsqrhrtNd( mb1, nb1, nb2, A, out ) → {info: integer, T: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `mb1` | `integer` | Row block size for the internal TSQR (`mb1 > N`)<br>Rejects `mb1 <= N` |
+| `nb1` | `integer` | Column block size for the internal TSQR (`nb1 >= 1`)<br>Rejects `nb1 < 1` |
+| `nb2` | `integer` | Block size for the output blocked QR (`nb2 >= 1`)<br>Rejects `nb2 < 1` |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+| `out` | `{T: complex128ndarray}` | Output arrays to reuse (`T`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `mb1`: The row block size to be used in the blocked TSQR. $\mathrm{MB1} > N$.
+- `nb1`: The column block size to be used in the blocked TSQR. $N \ge \mathrm{NB1} \ge 1$.
+- `nb2`: The block size to be used in the blocked QR that is output. $\mathrm{NB2} \ge 1$.
+- `A`: On entry: an M-by-N matrix A.
+
+  On exit: a) the elements on and above the diagonal
+
+  -   of the array contain the N-by-N upper-triangular
+  -   matrix R corresponding to the Householder QR;
+
+  b) the elements below the diagonal represent Q by
+
+  the columns of blocked V (compact WY-representation).
+
+</details>
+
+**Returns** `{info: integer, T: complex128ndarray}`: `info` (0, or the routine's positive status code), `T`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

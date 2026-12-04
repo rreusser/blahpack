@@ -49,7 +49,7 @@ zptcon( N, d, strideD, e, strideE, anorm, rcond, RWORK ) → integer
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` sixth argument is invalid (rejected when `anorm < 0`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -104,6 +104,42 @@ the condition number is computed as RCOND = 1 / (ANORM * norm(inv(A))).
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` eighth argument is invalid (rejected when `anorm < 0`)
 - `RangeError` `RWORK` must have at least `N` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zptconNd from '@rreusser/blahpack/lapack/zptcon/ndarray';
+
+zptconNd( d, e, anorm ) → {info: integer, rcond: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the diagonal matrix D from the factorization of A, as computed by ZPTTRF. |
+| `e` | `complex128ndarray`<br><sub>length N - 1</sub> | The (n-1) off-diagonal elements of the unit bidiagonal factor U or L from the factorization of A, as computed by ZPTTRF. |
+| `anorm` | `number` | The 1-norm of the original matrix A.<br>Rejects `anorm < 0` |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: The n diagonal elements of the diagonal matrix D from the factorization of A, as computed by ZPTTRF.
+- `e`: The (n-1) off-diagonal elements of the unit bidiagonal factor U or L from the factorization of A, as computed by ZPTTRF.
+- `anorm`: The 1-norm of the original matrix A.
+
+</details>
+
+**Returns** `{info: integer, rcond: number}`: `info` (0, or the routine's positive status code), `rcond`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

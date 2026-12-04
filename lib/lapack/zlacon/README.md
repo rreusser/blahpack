@@ -53,7 +53,7 @@ zlacon( N, V, strideV, X, strideX, EST, KASE ) → Complex128Array
 
 **Returns** `Complex128Array`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

@@ -38,7 +38,7 @@ drscl( N, sa, x, strideX ) → Float64Array
 
 **Returns** `Float64Array`: output array
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -68,6 +68,40 @@ drscl.strided( N, sa, x, strideX, offsetX ) → Float64Array
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import drsclNd from '@rreusser/blahpack/lapack/drscl/ndarray';
+
+drsclNd( sa, x ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `sa` | `number` | Scalar divisor |
+| `x` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `sa`: The scalar a which is used to divide each component of x. `SA` must be \>= 0, or the subroutine will divide by zero.
+- `x`: The n-element vector x.
+
+</details>
+
+**Returns** `float64ndarray`: `x`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

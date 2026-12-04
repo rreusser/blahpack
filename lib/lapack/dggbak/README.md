@@ -83,7 +83,7 @@ dggbak(
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, M )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -154,6 +154,57 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fifth argument is invalid (rejected when `N > 0 && ( ihi < ilo \|\| ihi > max( 1, N ) )`)
 - `RangeError` fifth argument is invalid (rejected when `N === 0 && ilo === 1 && ihi !== 0`)
 - `RangeError` twelfth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dggbakNd from '@rreusser/blahpack/lapack/dggbak/ndarray';
+
+dggbakNd( job, side, ilo, ihi, LSCALE, RSCALE, V ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation: `'none'`, `'permute'`, `'scale'`, or `'both'` |
+| `side` | `OperationSide` | `'right'` for right eigenvectors, `'left'` for left eigenvectors |
+| `ilo` | `integer` | Ilo from balancing (1-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
+| `ihi` | `integer` | Ihi from balancing (1-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
+| `LSCALE` | `float64ndarray`<br><sub>length N</sub> | Left scaling/permutation factors from DGGBAL |
+| `RSCALE` | `float64ndarray`<br><sub>length N</sub> | Right scaling/permutation factors from DGGBAL |
+| `V` | `float64ndarray`<br><sub>N × M</sub> | **in/out** · Eigenvector matrix (modified in-place) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies the type of backward transformation required:
+
+  -   `= 'N'`: do nothing, return immediately;
+  -   `= 'P'`: do backward transformation for permutation only;
+  -   `= 'S'`: do backward transformation for scaling only;
+  -   `= 'B'`: do backward transformations for both permutation and scaling. `JOB` must be the same as the argument `JOB` supplied to DGGBAL.
+- `side`:
+
+  -   `= 'R'`: V contains right eigenvectors;
+  -   `= 'L'`: V contains left eigenvectors.
+- `ihi`: The integers `ILO` and `IHI` determined by DGGBAL. $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$, if $N > 0$; `ILO=1` and `IHI=0`, if $N=0$.
+- `LSCALE`: Details of the permutations and/or scaling factors applied to the left side of A and B, as returned by DGGBAL.
+- `RSCALE`: Details of the permutations and/or scaling factors applied to the right side of A and B, as returned by DGGBAL.
+- `V`: On entry, the matrix of right or left eigenvectors to be transformed, as returned by DTGEVC. On exit, V is overwritten by the transformed eigenvectors.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

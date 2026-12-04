@@ -123,7 +123,7 @@ zggsvp3(
 - `RangeError` nineteenth argument is invalid (rejected when `LDV < 1 \|\| ( jobv === "compute-V" && LDV < p )`)
 - `RangeError` twenty-first argument is invalid (rejected when `LDQ < 1 \|\| ( jobq === "compute-Q" && LDQ < N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -247,6 +247,69 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zggsvp3Nd from '@rreusser/blahpack/lapack/zggsvp3/ndarray';
+
+zggsvp3Nd( jobu, jobv, jobq, A, B, tola, tolb, out ) → {info: integer, k: number, l: number, U: complex128ndarray, V: complex128ndarray, Q: complex128ndarray, TAU: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobu` | `"compute-U" \| "none"` | Specifies the operation type<br>One of `'none'`, `'compute-U'`. |
+| `jobv` | `"compute-V" \| "none"` | Specifies the operation type<br>One of `'none'`, `'compute-V'`. |
+| `jobq` | `"compute-Q" \| "none"` | Specifies the operation type<br>One of `'none'`, `'compute-Q'`. |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `B` | `complex128ndarray`<br><sub>P × N</sub> | **in/out** · Input matrix |
+| `tola` | `number` | TOLA and TOLB are the thresholds to determine the effective numerical rank of matrix B and a subblock of A. |
+| `tolb` | `number` | TOLA and TOLB are the thresholds to determine the effective numerical rank of matrix B and a subblock of A. |
+| `out` | `{U: complex128ndarray, V: complex128ndarray, Q: complex128ndarray, TAU: complex128ndarray}` | Output arrays to reuse (`U`, `V`, `Q`, `TAU`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobu`:
+
+  -   `= 'U'`: Unitary matrix U is computed;
+  -   `= 'N'`: U is not computed.
+- `jobv`:
+
+  -   `= 'V'`: Unitary matrix V is computed;
+  -   `= 'N'`: V is not computed.
+- `jobq`:
+
+  -   `= 'Q'`: Unitary matrix Q is computed;
+  -   `= 'N'`: Q is not computed.
+- `A`: On entry, the M-by-N matrix A. On exit, A contains the triangular (or trapezoidal) matrix described in the Purpose section.
+- `B`: On entry, the P-by-N matrix B. On exit, B contains the triangular matrix described in the Purpose section.
+- `tolb`: `TOLA` and `TOLB` are the thresholds to determine the effective numerical rank of matrix B and a subblock of A. Generally, they are set to
+
+  $$
+  \mathrm{TOLA} = \max (M,N) \, \operatorname{norm}(A) \, \mathrm{MAZHEPS}
+  $$
+
+  $$
+  \mathrm{TOLB} = \max (P,N) \, \operatorname{norm}(B) \, \mathrm{MAZHEPS}
+  $$
+
+  The size of `TOLA` and `TOLB` may affect the size of backward errors of the decomposition.
+
+</details>
+
+**Returns** `{info: integer, k: number, l: number, U: complex128ndarray, V: complex128ndarray, Q: complex128ndarray, TAU: complex128ndarray}`: `info` (0, or the routine's positive status code), `k`, `l`, `U`, `V`, `Q`, `TAU`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

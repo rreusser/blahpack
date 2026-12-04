@@ -114,7 +114,7 @@ dsyevx(
 - `RangeError` seventeenth argument is invalid (row-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < max( 1, range === "index" ? iu - il + 1 : N ) )`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -242,6 +242,75 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` tenth argument is invalid (rejected when `range === "value" && ( N > 0 && vu <= vl )`)
 - `RangeError` eleventh argument is invalid (rejected when `range !== "value" && range === "index" && ( il < 1 \|\| il > max( 1, N ) )`)
 - `RangeError` twelfth argument is invalid (rejected when `range !== "value" && range === "index" && ( iu < min( N, il ) \|\| iu > N )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsyevxNd from '@rreusser/blahpack/lapack/dsyevx/ndarray';
+
+dsyevxNd( jobz, range, uplo, A, vl, vu, il, iu, abstol, out ) → {info: integer, m: number, w: float64ndarray, Z: float64ndarray, IFAIL: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobz` | `"no-vectors" \| "compute-vectors"` | `'no-vectors'`: Compute eigenvalues only; `'compute-vectors'`: Compute eigenvalues and eigenvectors. |
+| `range` | `"all" \| "value" \| "index"` | `'all'`: all eigenvalues will be found. `'value'`: all eigenvalues in the half-open interval (VL,VU] will be found. `'index'`: the IL-th through IU-th eigenvalues will be found. |
+| `uplo` | `MatrixTriangle` | `'upper'`: Upper triangle of A is stored; `'lower'`: Lower triangle of A is stored. |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the symmetric matrix A. On exit, the lower triangle (if `uplo === 'lower'`) or the upper triangle (if `uplo === 'upper'`) of A, including the diagonal, is destroyed. |
+| `vl` | `number` | If `range === 'value'`, the lower bound of the interval to be searched for eigenvalues. |
+| `vu` | `number` | If `range === 'value'`, the upper bound of the interval to be searched for eigenvalues.<br>Rejects `range === 'value' && (N > 0 && vu <= vl)` |
+| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
+| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
+| `abstol` | `number` | The absolute error tolerance for the eigenvalues. |
+| `out` | `{w: float64ndarray, Z: float64ndarray, IFAIL: int32ndarray}` | Output arrays to reuse (`w`, `Z`, `IFAIL`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobz`:
+
+  -   `= 'N'`: Compute eigenvalues only;
+  -   `= 'V'`: Compute eigenvalues and eigenvectors.
+- `range`:
+
+  -   `= 'A'`: all eigenvalues will be found.
+  -   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\] will be found.
+  -   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found.
+- `uplo`:
+
+  -   `= 'U'`: Upper triangle of A is stored;
+  -   `= 'L'`: Lower triangle of A is stored.
+- `A`: On entry, the symmetric matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of A contains the upper triangular part of the matrix A. If `UPLO = 'L'`, the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A. On exit, the lower triangle (if `UPLO='L'`) or the upper triangle (if `UPLO='U'`) of A, including the diagonal, is destroyed.
+- `vl`: If `RANGE='V'`, the lower bound of the interval to be searched for eigenvalues. $\mathrm{VL} < \mathrm{VU}$. Not referenced if `RANGE = 'A'` or 'I'.
+- `vu`: If `RANGE='V'`, the upper bound of the interval to be searched for eigenvalues. $\mathrm{VL} < \mathrm{VU}$. Not referenced if `RANGE = 'A'` or 'I'.
+- `il`: If `RANGE='I'`, the index of the smallest eigenvalue to be returned. $1 \le \mathrm{IL} \le \mathrm{IU} \le N$, if $N > 0$; `IL = 1` and `IU = 0` if $N = 0$. Not referenced if `RANGE = 'A'` or 'V'.
+- `iu`: If `RANGE='I'`, the index of the largest eigenvalue to be returned. $1 \le \mathrm{IL} \le \mathrm{IU} \le N$, if $N > 0$; `IL = 1` and `IU = 0` if $N = 0$. Not referenced if `RANGE = 'A'` or 'V'.
+- `abstol`: The absolute error tolerance for the eigenvalues. An approximate eigenvalue is accepted as converged when it is determined to lie in an interval \[a,b\] of width less than or equal to
+
+  $$
+  \mathrm{ABSTOL} + \mathrm{EPS} \, \max ( |a|,|b| )
+  $$
+
+  where EPS is the machine precision. If `ABSTOL` is less than or equal to zero, then EPS\*\|T\| will be used in its place, where \|T\| is the 1-norm of the tridiagonal matrix obtained by reducing A to tridiagonal form.
+
+  Eigenvalues will be computed most accurately when `ABSTOL` is set to twice the underflow threshold $2 \, \mathrm{DLAMCH}(\text{'S'})$, not zero. If this routine returns with $\mathrm{INFO}>0$, indicating that some eigenvectors did not converge, try setting `ABSTOL` to $2 \, \mathrm{DLAMCH}(\text{'S'})$.
+
+  See "Computing Small Singular Values of Bidiagonal Matrices with Guaranteed High Relative Accuracy," by Demmel and Kahan, LAPACK Working Note #3.
+
+</details>
+
+**Returns** `{info: integer, m: number, w: float64ndarray, Z: float64ndarray, IFAIL: int32ndarray}`: `info` (0, or the routine's positive status code), `m`, `w`, `Z`, `IFAIL`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

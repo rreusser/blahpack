@@ -66,7 +66,7 @@ zlahqr(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -125,6 +125,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `info: integer`: 0 on success, >0 if failed to converge
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlahqrNd from '@rreusser/blahpack/lapack/zlahqr/ndarray';
+
+zlahqrNd( wantt, wantz, ilo, ihi, H, iloz, ihiz, Z, out ) → {info: integer, w: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `wantt` | `boolean` | Whether the full Schur form T is required |
+| `wantz` | `boolean` | Whether the Schur vectors Z are required |
+| `ilo` | `integer` | Lower index of the active submatrix (1-based) |
+| `ihi` | `integer` | Upper index of the active submatrix (1-based) |
+| `H` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix; overwritten |
+| `iloz` | `integer` | Lower row index for accumulating Z (1-based) |
+| `ihiz` | `integer` | Upper row index for accumulating Z (1-based) |
+| `Z` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
+| `out` | `{w: complex128ndarray}` | Output arrays to reuse (`w`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `wantt`: = .TRUE. : the full Schur form T is required; = .FALSE.: only eigenvalues are required.
+- `wantz`: = .TRUE. : the matrix of Schur vectors Z is required; = .FALSE.: Schur vectors are not required.
+- `ihi`: It is assumed that H is already upper triangular in rows and columns `IHI`+1:N, and that $H(\mathrm{ILO},\mathrm{ILO}-1) = 0$ (unless `ILO = 1`). ZLAHQR works primarily with the Hessenberg submatrix in rows and columns `ILO` to `IHI`, but applies transformations to all of H if `WANTT` is .TRUE.. $1 \le \mathrm{ILO} \le \max (1,\mathrm{IHI})$; $\mathrm{IHI} \le N$.
+- `H`: On entry, the upper Hessenberg matrix H. On exit, if `INFO` is zero and if `WANTT` is .TRUE., then H is upper triangular in rows and columns `ILO`:`IHI`. If `INFO` is zero and if `WANTT` is .FALSE., then the contents of H are unspecified on exit. The output state of H in case INF is positive is below under the description of `INFO`.
+- `ihiz`: Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \le \mathrm{ILOZ} \le \mathrm{ILO}$; $\mathrm{IHI} \le \mathrm{IHIZ} \le N$.
+- `Z`: If `WANTZ` is .TRUE., on entry Z must contain the current matrix Z of transformations accumulated by CHSEQR, and on exit Z has been updated; transformations are applied only to the submatrix `Z(ILOZ:IHIZ,ILO:IHI)`. If `WANTZ` is .FALSE., Z is not referenced.
+
+</details>
+
+**Returns** `{info: integer, w: complex128ndarray}`: `info` (0, or the routine's positive status code), `w`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -83,7 +83,7 @@ dormr3(
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -157,6 +157,54 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument is invalid (rejected when `K < 0 \|\| K > ( side === "left" ? M : N )`)
 - `RangeError` sixth argument is invalid (rejected when `( l < 0 \|\| ( side === "left" && l > M ) ) \|\| ( side !== "left" && l > N )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dormr3Nd from '@rreusser/blahpack/lapack/dormr3/ndarray';
+
+dormr3Nd( side, trans, L, A, TAU, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | Specifies the operation type<br>One of `'left'`, `'right'`. |
+| `trans` | `"no-transpose" \| "transpose"` | Specifies the operation type<br>One of `'no-transpose'`, `'transpose'`. |
+| `L` | `NonNegativeInteger` | The number of columns of the matrix A containing the meaningful part of the Householder reflectors.<br>Rejects `(L < 0 \|\| (side === 'left' && L > M)) \|\| (side !== 'left' && L > N)` |
+| `A` | `float64ndarray`<br><sub>K × (side === 'left' ? M : N)</sub> | Input matrix |
+| `TAU` | `float64ndarray`<br><sub>length K</sub> | Input array |
+| `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: apply Q or $Q^T$ from the Left
+  -   `= 'R'`: apply Q or $Q^T$ from the Right
+- `trans`:
+
+  -   `= 'N'`: apply Q  (No transpose)
+  -   `= 'T'`: apply $Q^T$ (Transpose)
+- `L`: The number of columns of the matrix A containing the meaningful part of the Householder reflectors. If `SIDE = 'L'`, $M \ge L \ge 0$, if `SIDE = 'R'`, $N \ge L \ge 0$.
+- `A`: (`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DTZRZF in the last k rows of its array argument A. A is modified by the routine but restored on exit.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DTZRZF.
+- `C`: On entry, the m-by-n matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

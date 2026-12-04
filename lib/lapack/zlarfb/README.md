@@ -85,7 +85,7 @@ zlarfb(
 - `TypeError` fourth argument must be one of the following: "forward", "backward"
 - `TypeError` fifth argument must be one of the following: "columnwise", "rowwise"
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

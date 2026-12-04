@@ -50,7 +50,7 @@ zlags2( upper, a1, a2, a3, b1, b2, b3, csu, snu, csv, snv, csq, snq ) → void
 
 **Returns** `void`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

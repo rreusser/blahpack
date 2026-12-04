@@ -53,7 +53,7 @@ dorghr( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK ) → integer
 - `RangeError` fourth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -116,6 +116,43 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
 - `RangeError` third argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dorghrNd from '@rreusser/blahpack/lapack/dorghr/ndarray';
+
+dorghrNd( ilo, ihi, A, TAU ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the vectors which define the elementary reflectors, as returned by DGEHRD. On exit, the N-by-N orthogonal matrix Q. |
+| `TAU` | `float64ndarray`<br><sub>length N - 1</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by DGEHRD. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `ihi`: `ILO` and `IHI` must have the same values as in the previous call of DGEHRD. Q is equal to the unit matrix except in the submatrix Q(ilo+1:ihi,ilo+1:ihi). $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$, if $N > 0$; `ILO=1` and `IHI=0`, if $N=0$.
+- `A`: On entry, the vectors which define the elementary reflectors, as returned by DGEHRD. On exit, the N-by-N orthogonal matrix Q.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGEHRD.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

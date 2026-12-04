@@ -54,7 +54,7 @@ zgesv( order, N, nrhs, A, LDA, IPIV, strideIPIV, B, LDB ) → integer
 - `RangeError` ninth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -111,6 +111,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgesvNd from '@rreusser/blahpack/lapack/zgesv/ndarray';
+
+zgesvNd( A, B, out ) → {info: integer, IPIV: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the N-by-N coefficient matrix A. On exit, the factors L and U from the factorization A = P\*L\*U; the unit diagonal elements of L are not stored. |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the N-by-NRHS matrix of right hand side matrix B. On exit, if INFO = 0, the N-by-NRHS solution matrix X. |
+| `out` | `{IPIV: int32ndarray}` | Output arrays to reuse (`IPIV`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the N-by-N coefficient matrix A. On exit, the factors L and U from the factorization $A = P \, L \, U$; the unit diagonal elements of L are not stored.
+- `B`: On entry, the N-by-`NRHS` matrix of right hand side matrix B. On exit, if `INFO = 0`, the N-by-`NRHS` solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, IPIV: int32ndarray}`: `info` (0, or the routine's positive status code), `IPIV`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

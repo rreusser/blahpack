@@ -95,7 +95,7 @@ dgbbrd(
 - `RangeError` nineteenth argument is invalid (column-major: rejected when `LDC < 1 \|\| ( ncc > 0 && LDC < max( 1, M ) )`)
 - `RangeError` nineteenth argument is invalid (row-major: rejected when `LDC < 1 \|\| ( ncc > 0 && LDC < max( 1, ncc ) )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

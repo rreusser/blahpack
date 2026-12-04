@@ -70,7 +70,7 @@ ztrtrs( order, uplo, trans, diag, N, nrhs, A, LDA, B, LDB ) → integer
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` tenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -135,6 +135,56 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` third argument must be a valid diagonal type
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztrtrsNd from '@rreusser/blahpack/lapack/ztrtrs/ndarray';
+
+ztrtrsNd( uplo, trans, diag, A, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `trans` | `TransposeOperation` | `'no-transpose'`, `'transpose'`, or `'conjugate-transpose'` |
+| `diag` | `DiagonalType` | `'unit'` or `'non-unit'` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`:
+
+  -   `= 'U'`: A is upper triangular;
+  -   `= 'L'`: A is lower triangular.
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$     (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^H \, X = B$  (Conjugate transpose)
+- `diag`:
+
+  -   `= 'N'`: A is non-unit triangular;
+  -   `= 'U'`: A is unit triangular.
+- `A`: The triangular matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of the array A contains the upper triangular matrix, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading N-by-N lower triangular part of the array A contains the lower triangular matrix, and the strictly upper triangular part of A is not referenced. If `DIAG = 'U'`, the diagonal elements of A are also not referenced and are assumed to be 1.
+- `B`: On entry, the right hand side matrix B. On exit, if `INFO = 0`, the solution matrix X.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

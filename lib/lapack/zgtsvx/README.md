@@ -139,7 +139,7 @@ zgtsvx(
 - `RangeError` twenty-fifth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` twenty-fifth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -267,6 +267,76 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be a valid transpose operation
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgtsvxNd from '@rreusser/blahpack/lapack/zgtsvx/ndarray';
+
+zgtsvxNd( fact, trans, DL, d, DU, DLF, DF, DUF, DU2, IPIV, B, out ) → {info: integer, rcond: number, X: complex128ndarray, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `fact` | `"not-factored" \| "factored"` | 'not-factored' or 'factored' |
+| `trans` | `TransposeOperation` | 'no-transpose', 'transpose', or 'conjugate-transpose' |
+| `DL` | `complex128ndarray`<br><sub>length N - 1</sub> | Sub-diagonal of A (length N-1) |
+| `d` | `complex128ndarray`<br><sub>length N</sub> | Diagonal of A (length N) |
+| `DU` | `complex128ndarray`<br><sub>length N - 1</sub> | Super-diagonal of A (length N-1) |
+| `DLF` | `complex128ndarray`<br><sub>length N - 1</sub> | **in/out** · Factored sub-diagonal (length N-1) |
+| `DF` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Factored diagonal (length N) |
+| `DUF` | `complex128ndarray`<br><sub>length N - 1</sub> | **in/out** · Factored super-diagonal (length N-1) |
+| `DU2` | `complex128ndarray`<br><sub>length N - 2</sub> | **in/out** · Second superdiagonal fill-in (length N-2) |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Pivot indices (length N) |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | Right hand side matrix |
+| `out` | `{X: complex128ndarray, FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`X`, `FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `fact`: Specifies whether or not the factored form of A has been supplied on entry.
+
+  -   `= 'F'`: `DLF`, `DF`, `DUF`, `DU2`, and `IPIV` contain the factored form of A; `DL`, D, `DU`, `DLF`, `DF`, `DUF`, `DU2` and `IPIV` will not be modified.
+  -   `= 'N'`: The matrix will be copied to `DLF`, `DF`, and `DUF` and factored.
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$     (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^H \, X = B$  (Conjugate transpose)
+- `DL`: The (n-1) subdiagonal elements of A.
+- `d`: The n diagonal elements of A.
+- `DU`: The (n-1) superdiagonal elements of A.
+- `DLF`: If `FACT = 'F'`, then `DLF` is an input argument and on entry contains the (n-1) multipliers that define the matrix L from the LU factorization of A as computed by ZGTTRF.
+
+  If `FACT = 'N'`, then `DLF` is an output argument and on exit contains the (n-1) multipliers that define the matrix L from the LU factorization of A.
+- `DF`: If `FACT = 'F'`, then `DF` is an input argument and on entry contains the n diagonal elements of the upper triangular matrix U from the LU factorization of A.
+
+  If `FACT = 'N'`, then `DF` is an output argument and on exit contains the n diagonal elements of the upper triangular matrix U from the LU factorization of A.
+- `DUF`: If `FACT = 'F'`, then `DUF` is an input argument and on entry contains the (n-1) elements of the first superdiagonal of U.
+
+  If `FACT = 'N'`, then `DUF` is an output argument and on exit contains the (n-1) elements of the first superdiagonal of U.
+- `DU2`: If `FACT = 'F'`, then `DU2` is an input argument and on entry contains the (n-2) elements of the second superdiagonal of U.
+
+  If `FACT = 'N'`, then `DU2` is an output argument and on exit contains the (n-2) elements of the second superdiagonal of U.
+- `IPIV`: If `FACT = 'F'`, then `IPIV` is an input argument and on entry contains the pivot indices from the LU factorization of A as computed by ZGTTRF.
+
+  If `FACT = 'N'`, then `IPIV` is an output argument and on exit contains the pivot indices from the LU factorization of A; row i of the matrix was interchanged with row `IPIV(i)`. `IPIV(i)` will always be either i or i+1; `IPIV(i) = i` indicates a row interchange was not required.
+- `B`: The N-by-`NRHS` right hand side matrix B.
+
+</details>
+
+**Returns** `{info: integer, rcond: number, X: complex128ndarray, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `rcond`, `X`, `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

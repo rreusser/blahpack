@@ -78,7 +78,7 @@ Overwrites a complex M-by-N matrix C with `op(Q)*C` or `C*op(Q)`, where Q is a c
 - `RangeError` fourth, fifth, and sixth arguments must be nonnegative integers
 - `RangeError` ninth argument (LDV) must be `>= max(1,Q)` where Q is M (side='left') or N (side='right')
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

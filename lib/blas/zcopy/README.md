@@ -37,7 +37,7 @@ zcopy( N, x, strideX, y, strideY ) → Complex128Array
 
 **Returns** `Complex128Array`: output array
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -67,6 +67,32 @@ zcopy.strided( N, x, strideX, offsetX, y, strideY, offsetY ) → Complex128Array
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zcopyNd from '@rreusser/blahpack/blas/zcopy/ndarray';
+
+zcopyNd( x, out ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `complex128ndarray`<br><sub>length N</sub> | Input array |
+| `out` | `{y: complex128ndarray}` | Output arrays to reuse (`y`); each one absent is allocated<br>Optional. |
+
+**Returns** `complex128ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

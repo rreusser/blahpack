@@ -170,7 +170,7 @@ Computes the generalized singular value decomposition of two complex upper trian
 - `RangeError` twenty-fifth argument is invalid (rejected when `LDQ < 1 \|\| ( ( jobq === "initialize" \|\| jobq === "update" ) && LDQ < N )`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -335,6 +335,79 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztgsjaNd from '@rreusser/blahpack/lapack/ztgsja/ndarray';
+
+ztgsjaNd( jobu, jobv, jobq, k, l, A, B, tola, tolb, U, V, Q, out ) → {info: integer, ncycle: number, ALPHA: float64ndarray, BETA: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobu` | `"update" \| "initialize" \| "none"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
+| `jobv` | `"update" \| "initialize" \| "none"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
+| `jobq` | `"update" \| "initialize" \| "none"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
+| `k` | `integer` | Dimension of the first block |
+| `l` | `integer` | Dimension of the second block |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · M-by-N matrix A (overwritten) |
+| `B` | `complex128ndarray`<br><sub>P × N</sub> | **in/out** · P-by-N matrix B (overwritten) |
+| `tola` | `number` | Convergence tolerance for A |
+| `tolb` | `number` | Convergence tolerance for B |
+| `U` | `complex128ndarray`<br><sub>M × M</sub> | **in/out** · M-by-M unitary matrix U |
+| `V` | `complex128ndarray`<br><sub>P × P</sub> | **in/out** · P-by-P unitary matrix V |
+| `Q` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · N-by-N unitary matrix Q |
+| `out` | `{ALPHA: float64ndarray, BETA: float64ndarray}` | Output arrays to reuse (`ALPHA`, `BETA`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobu`:
+
+  -   `= 'U'`: U must contain a unitary matrix U1 on entry, and the product $U_{1} \, U$ is returned;
+  -   `= 'I'`: U is initialized to the unit matrix, and the unitary matrix U is returned;
+  -   `= 'N'`: U is not computed.
+- `jobv`:
+
+  -   `= 'V'`: V must contain a unitary matrix V1 on entry, and the product $V_{1} \, V$ is returned;
+  -   `= 'I'`: V is initialized to the unit matrix, and the unitary matrix V is returned;
+  -   `= 'N'`: V is not computed.
+- `jobq`:
+
+  -   `= 'Q'`: Q must contain a unitary matrix Q1 on entry, and the product $Q_{1} \, Q$ is returned;
+  -   `= 'I'`: Q is initialized to the unit matrix, and the unitary matrix Q is returned;
+  -   `= 'N'`: Q is not computed.
+- `l`: K and L specify the subblocks in the input matrices A and B: $A_{23} = A(K+1:\min (K+L,M),N-L+1:N)$ and $B_{13} = B(1:L,,N-L+1:N)$ of A and B, whose GSVD is going to be computed by ZTGSJA. See Further Details.
+- `A`: On entry, the M-by-N matrix A. On exit, A(N-K+1:N,1:MIN(K+L,M) ) contains the triangular matrix R or part of R. See Purpose for details.
+- `B`: On entry, the P-by-N matrix B. On exit, if necessary, `B(M-K+1:L,N+M-K-L+1:N)` contains a part of R. See Purpose for details.
+- `tolb`: `TOLA` and `TOLB` are the convergence criteria for the Jacobi- Kogbetliantz iteration procedure. Generally, they are the same as used in the preprocessing step, say
+
+  $$
+  \mathrm{TOLA} = \max (M,N) \, \operatorname{norm}(A) \, \mathrm{MAZHEPS}
+  $$
+
+  $$
+  \mathrm{TOLB} = \max (P,N) \, \operatorname{norm}(B) \, \mathrm{MAZHEPS}
+  $$
+- `U`: On entry, if `JOBU = 'U'`, U must contain a matrix U1 (usually the unitary matrix returned by ZGGSVP). On exit, if `JOBU = 'I'`, U contains the unitary matrix U; if `JOBU = 'U'`, U contains the product $U_{1} \, U$. If `JOBU = 'N'`, U is not referenced.
+- `V`: On entry, if `JOBV = 'V'`, V must contain a matrix V1 (usually the unitary matrix returned by ZGGSVP). On exit, if `JOBV = 'I'`, V contains the unitary matrix V; if `JOBV = 'V'`, V contains the product $V_{1} \, V$. If `JOBV = 'N'`, V is not referenced.
+- `Q`: On entry, if `JOBQ = 'Q'`, Q must contain a matrix Q1 (usually the unitary matrix returned by ZGGSVP). On exit, if `JOBQ = 'I'`, Q contains the unitary matrix Q; if `JOBQ = 'Q'`, Q contains the product $Q_{1} \, Q$. If `JOBQ = 'N'`, Q is not referenced.
+
+</details>
+
+**Returns** `{info: integer, ncycle: number, ALPHA: float64ndarray, BETA: float64ndarray}`: `info` (0, or the routine's positive status code), `ncycle`, `ALPHA`, `BETA`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

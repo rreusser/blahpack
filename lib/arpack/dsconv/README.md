@@ -36,7 +36,7 @@ dsconv( N, ritz, strideRITZ, bounds, strideBOUNDS, tol, nconv ) → void
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -67,6 +67,33 @@ dsconv.strided(
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsconvNd from '@rreusser/blahpack/arpack/dsconv/ndarray';
+
+dsconvNd( RITZ, BOUNDS, tol ) → {nconv: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `RITZ` | `float64ndarray`<br><sub>length N</sub> | Ritz values to be checked for convergence |
+| `BOUNDS` | `float64ndarray`<br><sub>length N</sub> | Ritz estimates associated with the Ritz values in `ritz` |
+| `tol` | `number` | Desired relative accuracy for a Ritz value to be considered "converged" |
+
+**Returns** `{nconv: number}`: `nconv`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

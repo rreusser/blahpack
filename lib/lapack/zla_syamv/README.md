@@ -68,7 +68,7 @@ zla_syamv( order, uplo, N, alpha, A, LDA, x, strideX, beta, y, strideY ) → Flo
 - `RangeError` eighth argument must be non-zero
 - `RangeError` eleventh argument must be non-zero
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -134,6 +134,58 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` ninth argument must be non-zero
 - `RangeError` thirteenth argument must be non-zero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlaSyamvNd from '@rreusser/blahpack/lapack/zla_syamv/ndarray';
+
+zlaSyamvNd( uplo, alpha, A, x, beta, y ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangular part of `A` is referenced (`'upper'` or `'lower'`) |
+| `alpha` | `number` | Scalar constant |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `x` | `complex128ndarray`<br><sub>length N</sub> | Input vector |
+| `beta` | `number` | Scalar constant |
+| `y` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input/output vector |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: On entry, `UPLO` specifies whether the upper or lower triangular part of the array A is to be referenced as follows:
+
+  `UPLO = BLAS_UPPER` Only the upper triangular part of A
+
+  is to be referenced.
+
+  `UPLO = BLAS_LOWER` Only the lower triangular part of A
+
+  is to be referenced.
+
+  Unchanged on exit.
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$. Unchanged on exit.
+- `A`: Before entry, the leading m by n part of the array A must contain the matrix of coefficients. Unchanged on exit.
+- `x`: ( 1 + ( n - 1 )\*abs( `INCX` ) ) Before entry, the incremented array X must contain the vector x. Unchanged on exit.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$. When `BETA` is supplied as zero then Y need not be set on input. Unchanged on exit.
+- `y`: Before entry with `BETA` non-zero, the incremented array Y must contain the vector y. On exit, Y is overwritten by the updated vector y.
+
+</details>
+
+**Returns** `float64ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

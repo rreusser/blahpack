@@ -92,7 +92,7 @@ dlatrs(
 - `RangeError` sixth argument must be a nonnegative integer
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -173,6 +173,65 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` third argument must be a valid diagonal type
 - `TypeError` fourth argument must be one of the following: "no", "yes"
 - `RangeError` fifth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlatrsNd from '@rreusser/blahpack/lapack/dlatrs/ndarray';
+
+dlatrsNd( uplo, trans, diag, normin, A, x, CNORM ) → {info: integer, scale: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `trans` | `TransposeOperation` | `'no-transpose'` or `'transpose'`<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `diag` | `DiagonalType` | `'unit'` or `'non-unit'` |
+| `normin` | `"no" \| "yes"` | `'yes'` if CNORM contains column norms on input, `'no'` to compute them |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | Input matrix |
+| `x` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `CNORM` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the matrix A is upper or lower triangular.
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `trans`: Specifies the operation applied to A.
+
+  -   `= 'N'`: Solve $A \, x = s \, b$  (No transpose)
+  -   `= 'T'`: Solve $A^T \, x = s \, b$  (Transpose)
+  -   `= 'C'`: Solve $A^T \, x = s \, b$  (Conjugate transpose = Transpose)
+- `diag`: Specifies whether or not the matrix A is unit triangular.
+
+  -   `= 'N'`: Non-unit triangular
+  -   `= 'U'`: Unit triangular
+- `normin`: Specifies whether `CNORM` has been set or not.
+
+  -   `= 'Y'`: `CNORM` contains the column norms on entry
+  -   `= 'N'`: `CNORM` is not set on entry.  On exit, the norms will be computed and stored in `CNORM`.
+- `A`: The triangular matrix A. If `UPLO = 'U'`, the leading n by n upper triangular part of the array A contains the upper triangular matrix, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading n by n lower triangular part of the array A contains the lower triangular matrix, and the strictly upper triangular part of A is not referenced. If `DIAG = 'U'`, the diagonal elements of A are also not referenced and are assumed to be 1.
+- `x`: On entry, the right hand side b of the triangular system. On exit, X is overwritten by the solution vector x.
+- `CNORM`: If `NORMIN = 'Y'`, `CNORM` is an input argument and `CNORM(j)` contains the norm of the off-diagonal part of the j-th column of A. If `TRANS = 'N'`, `CNORM(j)` must be greater than or equal to the infinity-norm, and if `TRANS = 'T'` or 'C', `CNORM(j)` must be greater than or equal to the 1-norm.
+
+  If `NORMIN = 'N'`, `CNORM` is an output argument and `CNORM(j)` returns the 1-norm of the offdiagonal part of the j-th column of A.
+
+</details>
+
+**Returns** `{info: integer, scale: number}`: `info` (0, or the routine's positive status code), `scale`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

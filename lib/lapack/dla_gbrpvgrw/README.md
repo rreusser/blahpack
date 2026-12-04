@@ -54,7 +54,7 @@ dla_gbrpvgrw( order, N, kl, ku, ncols, AB, LDAB, AFB, LDAFB ) → number
 - `RangeError` ninth argument must be greater than or equal to `max( 1, 2 * kl + ku + 1 )` (column-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -98,6 +98,46 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `number`: result
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaGbrpvgrwNd from '@rreusser/blahpack/lapack/dla_gbrpvgrw/ndarray';
+
+dlaGbrpvgrwNd( kl, ku, ncols, AB, AFB ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `kl` | `NonNegativeInteger` | Number of subdiagonals |
+| `ku` | `NonNegativeInteger` | Number of superdiagonals |
+| `ncols` | `NonNegativeInteger` | Number of columns to process |
+| `AB` | `float64ndarray`<br><sub>(kl + ku + 1) × N</sub> | Original band matrix in band storage |
+| `AFB` | `float64ndarray`<br><sub>(2 * kl + ku + 1) × N</sub> | LU factored band matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `kl`: The number of subdiagonals within the band of A. $\mathrm{KL} \ge 0$.
+- `ku`: The number of superdiagonals within the band of A. $\mathrm{KU} \ge 0$.
+- `ncols`: The number of columns of the matrix A. $\mathrm{NCOLS} \ge 0$.
+- `AB`: On entry, the matrix A in band storage, in rows 1 to `KL`+`KU`+1. The j-th column of A is stored in the j-th column of the array `AB` as follows: `AB(KU+1+i-j,j) = A(i,j)` for $\max (1,j-\mathrm{KU}) \le i \le \min (N,j+\mathrm{kl})$
+- `AFB`: Details of the LU factorization of the band matrix A, as computed by DGBTRF. U is stored as an upper triangular band matrix with `KL`+`KU` superdiagonals in rows 1 to `KL`+`KU`+1, and the multipliers used during the factorization are stored in rows `KL`+`KU`+2 to $2 \, \mathrm{KL}+\mathrm{KU}+1$.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

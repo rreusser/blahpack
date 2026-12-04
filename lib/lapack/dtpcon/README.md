@@ -62,7 +62,7 @@ dtpcon( order, norm, uplo, diag, N, AP, rcond, WORK, IWORK ) → info: integer
 - `TypeError` fourth argument must be a valid diagonal type
 - `RangeError` fifth argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

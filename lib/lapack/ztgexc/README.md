@@ -64,7 +64,7 @@ ztgexc( order, wantq, wantz, N, A, LDA, B, LDB, Q, LDQ, Z, LDZ, ifst, ilst ) →
 - `RangeError` thirteenth argument is invalid (rejected when `( ifst + 1 ) < 1 \|\| ( ifst + 1 ) > N`)
 - `RangeError` fourteenth argument is invalid (rejected when `( ilst[ 0 ] + 1 ) < 1 \|\| ( ilst[ 0 ] + 1 ) > N`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -128,6 +128,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` twentieth argument is invalid (rejected when `( ifst + 1 ) < 1 \|\| ( ifst + 1 ) > N`)
 - `RangeError` twenty-first argument is invalid (rejected when `( ilst[ 0 ] + 1 ) < 1 \|\| ( ilst[ 0 ] + 1 ) > N`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztgexcNd from '@rreusser/blahpack/lapack/ztgexc/ndarray';
+
+ztgexcNd( wantq, wantz, A, B, Q, Z, ifst, ilst ) → {info: integer, ilst: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `wantq` | `boolean` | `true` : update the left transformation matrix Q; `false`: do not update Q. |
+| `wantz` | `boolean` | `true` : update the right transformation matrix Z; `false`: do not update Z. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `B` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `Q` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `Z` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Output matrix |
+| `ifst` | `integer` | Specify the reordering of the diagonal blocks of (A, B) (0-based).<br>Rejects `ifst < 1 \|\| ifst > N` |
+| `ilst` | `number` | **in/out** · On entry, input/output (length-1 array): ilst<br>Rejects `ilst < 1 \|\| ilst > N` |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `wantq`: .TRUE. : update the left transformation matrix Q; .FALSE.: do not update Q.
+- `wantz`: .TRUE. : update the right transformation matrix Z; .FALSE.: do not update Z.
+- `A`: On entry, the upper triangular matrix A in the pair (A, B). On exit, the updated matrix A.
+- `B`: On entry, the upper triangular matrix B in the pair (A, B). On exit, the updated matrix B.
+- `Q`: On entry, if `WANTQ` = .TRUE., the unitary matrix Q. On exit, the updated matrix Q. If `WANTQ` = .FALSE., Q is not referenced.
+- `Z`: On entry, if `WANTZ` = .TRUE., the unitary matrix Z. On exit, the updated matrix Z. If `WANTZ` = .FALSE., Z is not referenced.
+- `ilst`: Specify the reordering of the diagonal blocks of (A, B). The block with row index `IFST` is moved to row `ILST`, by a sequence of swapping between adjacent blocks.
+
+</details>
+
+**Returns** `{info: integer, ilst: number}`: `info` (0, or the routine's positive status code), `ilst`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

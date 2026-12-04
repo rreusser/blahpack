@@ -102,7 +102,7 @@ zggev(
 - `RangeError` fourteenth argument is invalid (rejected when `LDVL < 1 \|\| ( ( jobvl === "compute-vectors" ) && LDVL < N )`)
 - `RangeError` sixteenth argument is invalid (rejected when `LDVR < 1 \|\| ( ( jobvr === "compute-vectors" ) && LDVR < N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -192,6 +192,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` WORK array must have sufficient length
 - `RangeError` RWORK array must have sufficient length
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zggevNd from '@rreusser/blahpack/lapack/zggev/ndarray';
+
+zggevNd( jobvl, jobvr, A, B, out ) → {info: integer, ALPHA: complex128ndarray, BETA: complex128ndarray, VL: complex128ndarray, VR: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobvl` | `"no-vectors" \| "compute-vectors"` | `'no-vectors'` or `'compute-vectors'` |
+| `jobvr` | `"no-vectors" \| "compute-vectors"` | `'no-vectors'` or `'compute-vectors'` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `B` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `out` | `{ALPHA: complex128ndarray, BETA: complex128ndarray, VL: complex128ndarray, VR: complex128ndarray}` | Output arrays to reuse (`ALPHA`, `BETA`, `VL`, `VR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobvl`:
+
+  -   `= 'N'`: do not compute the left generalized eigenvectors;
+  -   `= 'V'`: compute the left generalized eigenvectors.
+- `jobvr`:
+
+  -   `= 'N'`: do not compute the right generalized eigenvectors;
+  -   `= 'V'`: compute the right generalized eigenvectors.
+- `A`: On entry, the matrix A in the pair (A,B). On exit, A has been overwritten.
+- `B`: On entry, the matrix B in the pair (A,B). On exit, B has been overwritten.
+
+</details>
+
+**Returns** `{info: integer, ALPHA: complex128ndarray, BETA: complex128ndarray, VL: complex128ndarray, VR: complex128ndarray}`: `info` (0, or the routine's positive status code), `ALPHA`, `BETA`, `VL`, `VR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

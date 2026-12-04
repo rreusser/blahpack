@@ -76,7 +76,7 @@ dlaein(
 - `RangeError` sixth argument must be greater than or equal to max(1,N)
 - `RangeError` fourteenth argument must be greater than or equal to max(1,N)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -140,6 +140,55 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `integer`: status code (0 = success)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaeinNd from '@rreusser/blahpack/lapack/dlaein/ndarray';
+
+dlaeinNd( rightv, noinit, H, wr, wi, VR, VI, eps3, smlnum, bignum, out ) → {info: integer, B: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `rightv` | `boolean` | = `true` : compute right eigenvector; = `false`: compute left eigenvector. |
+| `noinit` | `boolean` | = `true` : no initial vector supplied in (VR,VI). = `false`: initial vector supplied in (VR,VI). |
+| `H` | `float64ndarray`<br><sub>N × N</sub> | Input matrix |
+| `wr` | `number` | The real and imaginary parts of the eigenvalue of H whose corresponding right or left eigenvector is to be computed. |
+| `wi` | `number` | The real and imaginary parts of the eigenvalue of H whose corresponding right or left eigenvector is to be computed. |
+| `VR` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `VI` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `eps3` | `number` | A small machine-dependent value which is used to perturb close eigenvalues, and to replace zero pivots. |
+| `smlnum` | `number` | A machine-dependent value close to the underflow threshold. |
+| `bignum` | `number` | A machine-dependent value close to the overflow threshold. |
+| `out` | `{B: float64ndarray}` | Output arrays to reuse (`B`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `rightv`: = .TRUE. : compute right eigenvector; = .FALSE.: compute left eigenvector.
+- `noinit`: = .TRUE. : no initial vector supplied in (`VR`,`VI`). = .FALSE.: initial vector supplied in (`VR`,`VI`).
+- `H`: The upper Hessenberg matrix H.
+- `wi`: The real and imaginary parts of the eigenvalue of H whose corresponding right or left eigenvector is to be computed.
+- `VI`: On entry, if `NOINIT` = .FALSE. and `WI = 0.0`, `VR` must contain a real starting vector for inverse iteration using the real eigenvalue `WR`; if `NOINIT` = .FALSE. and $\mathrm{WI} \ne 0.0$, `VR` and `VI` must contain the real and imaginary parts of a complex starting vector for inverse iteration using the complex eigenvalue (`WR`,`WI`); otherwise `VR` and `VI` need not be set. On exit, if `WI = 0.0` (real eigenvalue), `VR` contains the computed real eigenvector; if $\mathrm{WI} \ne 0.0$ (complex eigenvalue), `VR` and `VI` contain the real and imaginary parts of the computed complex eigenvector. The eigenvector is normalized so that the component of largest magnitude has magnitude 1; here the magnitude of a complex number (x,y) is taken to be \|x\| + \|y\|. `VI` is not referenced if `WI = 0.0`.
+- `eps3`: A small machine-dependent value which is used to perturb close eigenvalues, and to replace zero pivots.
+- `smlnum`: A machine-dependent value close to the underflow threshold.
+- `bignum`: A machine-dependent value close to the overflow threshold.
+
+</details>
+
+**Returns** `{info: integer, B: float64ndarray}`: `info` (0, or the routine's positive status code), `B`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

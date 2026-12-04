@@ -55,7 +55,7 @@ dlarfy( order, uplo, N, v, strideV, tau, C, LDC, WORK ) → Float64Array
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` eighth argument must be greater than or equal to max(1,N)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -110,6 +110,47 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlarfyNd from '@rreusser/blahpack/lapack/dlarfy/ndarray';
+
+dlarfyNd( uplo, v, tau, C ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangular part of C is stored (`'upper'` or `'lower'`) |
+| `v` | `float64ndarray`<br><sub>length N</sub> | Reflector vector |
+| `tau` | `number` | Scalar factor |
+| `C` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Symmetric matrix (modified in-place) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the upper or lower triangular part of the symmetric matrix C is stored.
+
+  -   `= 'U'`: Upper triangle
+  -   `= 'L'`: Lower triangle
+- `v`: The vector v as described above.
+- `tau`: The value $\tau$ as described above.
+- `C`: On entry, the matrix C. On exit, C is overwritten by $H \, C \, H$'.
+
+</details>
+
+**Returns** `float64ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

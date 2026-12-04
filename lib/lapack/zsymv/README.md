@@ -69,7 +69,7 @@ zsymv( order, uplo, N, alpha, A, LDA, x, strideX, beta, y, strideY ) → Complex
 - `RangeError` eleventh argument must be non-zero
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -145,6 +145,58 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` ninth argument must be non-zero
 - `RangeError` thirteenth argument must be non-zero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zsymvNd from '@rreusser/blahpack/lapack/zsymv/ndarray';
+
+zsymvNd( uplo, alpha, A, x, beta, y ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Whether the upper or lower triangular part of the array A is to be referenced as follows: `uplo === 'upper'` Only the upper triangular part of A is to be referenced. `uplo === 'lower'` Only the lower triangular part of A is to be referenced. Unchanged on exit. |
+| `alpha` | `Complex128` | The scalar alpha. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Before entry, with `uplo === 'upper'`, the leading n by n upper triangular part of the array A must contain the upper triangular part of the symmetric matrix and the strictly lower triangular part of A is not referenced. |
+| `x` | `complex128ndarray`<br><sub>length N</sub> | Before entry, the incremented array X must contain the N- element vector x. |
+| `beta` | `Complex128` | The scalar beta. |
+| `y` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Before entry, the incremented array Y must contain the n element vector y. On exit, Y is overwritten by the updated vector y. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: On entry, `UPLO` specifies whether the upper or lower triangular part of the array A is to be referenced as follows:
+
+  `UPLO = 'U'` or 'u' Only the upper triangular part of A
+
+  is to be referenced.
+
+  `UPLO = 'L'` or 'l' Only the lower triangular part of A
+
+  is to be referenced.
+
+  Unchanged on exit.
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$. Unchanged on exit.
+- `A`: Before entry, with `UPLO = 'U'` or 'u', the leading n by n upper triangular part of the array A must contain the upper triangular part of the symmetric matrix and the strictly lower triangular part of A is not referenced. Before entry, with `UPLO = 'L'` or 'l', the leading n by n lower triangular part of the array A must contain the lower triangular part of the symmetric matrix and the strictly upper triangular part of A is not referenced. Unchanged on exit.
+- `x`: ( 1 + ( N - 1 )\*abs( `INCX` ) ). Before entry, the incremented array X must contain the N- element vector x. Unchanged on exit.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$. When `BETA` is supplied as zero then Y need not be set on input. Unchanged on exit.
+- `y`: ( 1 + ( N - 1 )\*abs( `INCY` ) ). Before entry, the incremented array Y must contain the n element vector y. On exit, Y is overwritten by the updated vector y.
+
+</details>
+
+**Returns** `complex128ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

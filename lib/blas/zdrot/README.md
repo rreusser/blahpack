@@ -43,7 +43,7 @@ zdrot( N, x, strideX, y, strideY, c, s ) → Complex128Array
 
 **Returns** `Complex128Array`: output array
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -81,6 +81,44 @@ Applies a plane rotation, using alternative indexing semantics.
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zdrotNd from '@rreusser/blahpack/blas/zdrot/ndarray';
+
+zdrotNd( x, y, c, s ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `y` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `c` | `number` | Cosine of rotation (real) |
+| `s` | `number` | Sine of rotation (real) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `x`: ( 1 + ( N - 1 )\*abs( `INCX` ) ). Before entry, the incremented array `ZX` must contain the n element vector cx. On exit, `ZX` is overwritten by the updated vector cx.
+- `y`: ( 1 + ( N - 1 )\*abs( `INCY` ) ). Before entry, the incremented array `ZY` must contain the n element vector cy. On exit, `ZY` is overwritten by the updated vector cy.
+- `c`: On entry, C specifies the cosine, cos.
+- `s`: On entry, S specifies the sine, sin.
+
+</details>
+
+**Returns** `complex128ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

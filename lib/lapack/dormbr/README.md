@@ -86,7 +86,7 @@ dormbr(
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -161,6 +161,59 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dormbrNd from '@rreusser/blahpack/lapack/dormbr/ndarray';
+
+dormbrNd( vect, side, trans, K, A, TAU, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `vect` | `"apply-Q" \| "apply-P"` | `'apply-Q'` to apply Q, `'apply-P'` to apply P^T |
+| `side` | `OperationSide` | `'left'` or `'right'` |
+| `trans` | `"no-transpose" \| "transpose"` | `'no-transpose'` or `'transpose'` |
+| `K` | `NonNegativeInteger` | Number of columns/rows in original matrix for DGEBRD<br>Requires `K ≥ 0` |
+| `A` | `float64ndarray`<br><sub>(side === 'left' ? M : N) × (min(side === 'left' ? M : N, K))</sub> | Matrix containing reflectors from DGEBRD |
+| `TAU` | `float64ndarray`<br><sub>length min(side === 'left' ? M : N, K)</sub> | Scalar factors of reflectors (TAUQ or TAUP) |
+| `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `vect`:
+
+  -   `= 'Q'`: apply Q or $Q^T$;
+  -   `= 'P'`: apply P or $P^T$.
+- `side`:
+
+  -   `= 'L'`: apply Q, $Q^T$, P or $P^T$ from the Left;
+  -   `= 'R'`: apply Q, $Q^T$, P or $P^T$ from the Right.
+- `trans`:
+
+  -   `= 'N'`: No transpose, apply Q  or P;
+  -   `= 'T'`: Transpose, apply $Q^T$ or $P^T$.
+- `K`: If `VECT = 'Q'`, the number of columns in the original matrix reduced by DGEBRD. If `VECT = 'P'`, the number of rows in the original matrix reduced by DGEBRD. $K \ge 0$.
+- `A`: (`LDA`,nq) if `VECT = 'P'` The vectors which define the elementary reflectors H(i) and G(i), whose products determine the matrices Q and P, as returned by DGEBRD.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i) or G(i) which determines Q or P, as returned by DGEBRD in the array argument TAUQ or TAUP.
+- `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$ or $P \, C$ or $P^T \, C$ or $C \, P$ or $C \, P^T$.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

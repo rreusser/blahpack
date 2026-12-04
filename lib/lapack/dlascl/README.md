@@ -65,7 +65,7 @@ dlascl( order, type, kl, ku, cfrom, cto, M, N, A, LDA ) → integer
 - `RangeError` tenth argument is invalid (column-major: rejected when `( type === "general" ? 0 : ( type === "lower" ? 1 : ( type === "upper" ? 2 : ( type === "upper-hessenberg" ? 3 : ( type === "lower-band" ? 4 : ( type === "upper-band" ? 5 : 6 ) ) ) ) ) ) <= 3 && LDA < max( 1, M )`)
 - `RangeError` tenth argument is invalid (row-major: rejected when `( type === "general" ? 0 : ( type === "lower" ? 1 : ( type === "upper" ? 2 : ( type === "upper-hessenberg" ? 3 : ( type === "lower-band" ? 4 : ( type === "upper-band" ? 5 : 6 ) ) ) ) ) ) <= 3 && LDA < max( 1, N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -125,6 +125,55 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument is invalid (rejected when `( type === "general" ? 0 : ( type === "lower" ? 1 : ( type === "upper" ? 2 : ( type === "upper-hessenberg" ? 3 : ( type === "lower-band" ? 4 : ( type === "upper-band" ? 5 : 6 ) ) ) ) ) ) >= 4 && ( kl < 0 \|\| kl > max( M - 1, 0 ) )`)
 - `RangeError` sixth argument must be a nonnegative integer
 - `RangeError` seventh argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlasclNd from '@rreusser/blahpack/lapack/dlascl/ndarray';
+
+dlasclNd( type, kl, ku, cfrom, cto, A ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `type` | `"general" \| "lower" \| "upper" \| "upper-hessenberg" \| "lower-band" \| "upper-band" \| "band"` | `'general'`, `'lower'`, `'upper'`, `'upper-hessenberg'`, `'lower-band'`, `'upper-band'`, or `'band'` |
+| `kl` | `integer` | Lower bandwidth (for banded types)<br>Rejects `(type === 'general' ? 0 : (type === 'lower' ? 1 : (type === 'upper' ? 2 : (type === 'upper-hessenberg' ? 3 : (type === 'lower-band' ? 4 : (type === 'upper-band' ? 5 : 6)))))) >= 4 && (kl < 0 \|\| kl > max(M - 1, 0))` |
+| `ku` | `integer` | Upper bandwidth (for banded types) |
+| `cfrom` | `number` | Scale denominator (must be nonzero) |
+| `cto` | `number` | Scale numerator |
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `type`: `TYPE` indices the storage type of the input matrix.
+
+  -   `= 'G'`: A is a full matrix.
+  -   `= 'L'`: A is a lower triangular matrix.
+  -   `= 'U'`: A is an upper triangular matrix.
+  -   `= 'H'`: A is an upper Hessenberg matrix.
+  -   `= 'B'`: A is a symmetric band matrix with lower bandwidth `KL` and upper bandwidth `KU` and with the only the lower half stored.
+  -   `= 'Q'`: A is a symmetric band matrix with lower bandwidth `KL` and upper bandwidth `KU` and with the only the upper half stored.
+  -   `= 'Z'`: A is a band matrix with lower bandwidth `KL` and upper bandwidth `KU`. See DGBTRF for storage details.
+- `kl`: The lower bandwidth of A. Referenced only if `TYPE = 'B'`, 'Q' or 'Z'.
+- `ku`: The upper bandwidth of A. Referenced only if `TYPE = 'B'`, 'Q' or 'Z'.
+- `cto`: The matrix A is multiplied by `CTO`/`CFROM`. `A(I,J)` is computed without over/underflow if the final result $\mathrm{CTO} \, A(I,J)/\mathrm{CFROM}$ can be represented without over/underflow. `CFROM` must be nonzero.
+- `A`: The matrix to be multiplied by `CTO`/`CFROM`. See `TYPE` for the storage type.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

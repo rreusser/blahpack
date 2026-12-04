@@ -53,7 +53,7 @@ Computes a QR factorization of a real M-by-N matrix using the compact WY represe
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -99,6 +99,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument is invalid (rejected when `M < N`)
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgeqrt2Nd from '@rreusser/blahpack/lapack/dgeqrt2/ndarray';
+
+dgeqrt2Nd( m, A, out ) → {info: integer, T: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `m` | `integer` | Number of rows<br>Rejects `m < N` |
+| `A` | `float64ndarray`<br><sub>m × N</sub> | **in/out** · Input matrix |
+| `out` | `{T: float64ndarray}` | Output arrays to reuse (`T`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `m`: The number of rows of the matrix A. $M \ge N$.
+- `A`: On entry, the real M-by-N matrix A. On exit, the elements on and above the diagonal contain the N-by-N upper triangular matrix R; the elements below the diagonal are the columns of V. See below for further details.
+
+</details>
+
+**Returns** `{info: integer, T: float64ndarray}`: `info` (0, or the routine's positive status code), `T`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -56,7 +56,7 @@ dtzrzf( order, M, N, A, LDA, TAU, strideTAU, WORK ) → integer
 - `RangeError` `N` must be greater than or equal to `M`
 - `RangeError` `LDA` must satisfy the layout constraint
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -106,6 +106,39 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` `M` must be a nonnegative integer
 - `RangeError` `N` must be a nonnegative integer
 - `RangeError` `N` must be greater than or equal to `M`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtzrzfNd from '@rreusser/blahpack/lapack/dtzrzf/ndarray';
+
+dtzrzfNd( A, out ) → {info: integer, TAU: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+| `out` | `{TAU: float64ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the leading M-by-N upper trapezoidal part of the array A must contain the matrix to be factorized. On exit, the leading M-by-M upper triangular part of A contains the upper triangular matrix R, and elements M+1 to N of the first M rows of A, with the array `TAU`, represent the orthogonal matrix Z as a product of M elementary reflectors.
+
+</details>
+
+**Returns** `{info: integer, TAU: float64ndarray}`: `info` (0, or the routine's positive status code), `TAU`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

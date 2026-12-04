@@ -52,7 +52,7 @@ Converts a complex double precision matrix `A` to a complex single precision mat
 - `RangeError` fifth argument must be greater than or equal to max(1,M) (column-major) or max(1,N) (row-major)
 - `RangeError` seventh argument must be greater than or equal to max(1,M) (column-major) or max(1,N) (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -97,6 +97,39 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlag2cNd from '@rreusser/blahpack/lapack/zlag2c/ndarray';
+
+zlag2cNd( A, out ) → {info: integer, SA: complex64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | Input matrix |
+| `out` | `{SA: complex64ndarray}` | Output arrays to reuse (`SA`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the M-by-N coefficient matrix A.
+
+</details>
+
+**Returns** `{info: integer, SA: complex64ndarray}`: `info` (0, or the routine's positive status code), `SA`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

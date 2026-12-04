@@ -109,7 +109,7 @@ dtgsy2(
 - `RangeError` seventeenth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -224,6 +224,65 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument is invalid (rejected when `M <= 0`)
 - `RangeError` fourth argument is invalid (rejected when `N <= 0`)
 - `RangeError` IWORK array must be large enough
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtgsy2Nd from '@rreusser/blahpack/lapack/dtgsy2/ndarray';
+
+dtgsy2Nd( trans, ijob, A, B, C, D, E, F, rdsum, rdscal ) → {info: integer, scale: number, rdsum: number, rdscal: number, pq: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `"no-transpose" \| "transpose"` | `'no-transpose'`: solve the generalized Sylvester equation (1). `'transpose'`: solve the 'transposed' system (3). |
+| `ijob` | `integer` | Specifies what kind of functionality to be performed. = 0: solve (1) only. = 1: A contribution from this subsystem to a Frobenius norm-based estimate of the separation between two matrix pairs is computed.<br>Rejects `trans === 'no-transpose' && (ijob < 0 \|\| ijob > 2)` |
+| `A` | `float64ndarray`<br><sub>M × M</sub> | On entry, A contains an upper quasi triangular matrix. |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | On entry, B contains an upper quasi triangular matrix. |
+| `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · On entry, C contains the right-hand-side of the first matrix equation in (1). On exit, if IJOB = 0, C has been overwritten by the solution R. |
+| `D` | `float64ndarray`<br><sub>M × M</sub> | On entry, D contains an upper triangular matrix. |
+| `E` | `float64ndarray`<br><sub>N × N</sub> | On entry, E contains an upper triangular matrix. |
+| `F` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · On entry, F contains the right-hand-side of the second matrix equation in (1). On exit, if IJOB = 0, F has been overwritten by the solution L. |
+| `rdsum` | `number` | **in/out** · On entry, on entry, the sum of squares of computed contributions to the Dif-estimate under computation by DTGSYL, where the scaling factor RDSCAL (see below) has been factored out. On exit, the corresponding sum of squares updated with the contributions from the current sub-system. |
+| `rdscal` | `number` | **in/out** · On entry, on entry, scaling factor used to prevent overflow in RDSUM. On exit, RDSCAL is updated w.r.t. the current contributions in RDSUM. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`:
+
+  -   `= 'N'`: solve the generalized Sylvester equation (1).
+  -   `= 'T'`: solve the 'transposed' system (3).
+- `ijob`: Specifies what kind of functionality to be performed.
+
+  -   `= 0`: solve (1) only.
+  -   `= 1`: A contribution from this subsystem to a Frobenius norm-based estimate of the separation between two matrix pairs is computed. (look ahead strategy is used).
+  -   `= 2`: A contribution from this subsystem to a Frobenius norm-based estimate of the separation between two matrix pairs is computed. (DGECON on sub-systems is used.) Not referenced if `TRANS = 'T'`.
+- `A`: On entry, A contains an upper quasi triangular matrix.
+- `B`: On entry, B contains an upper quasi triangular matrix.
+- `C`: On entry, C contains the right-hand-side of the first matrix equation in (1). On exit, if `IJOB = 0`, C has been overwritten by the solution R.
+- `D`: On entry, D contains an upper triangular matrix.
+- `E`: On entry, E contains an upper triangular matrix.
+- `F`: On entry, F contains the right-hand-side of the second matrix equation in (1). On exit, if `IJOB = 0`, F has been overwritten by the solution L.
+- `rdsum`: On entry, the sum of squares of computed contributions to the Dif-estimate under computation by DTGSYL, where the scaling factor `RDSCAL` (see below) has been factored out. On exit, the corresponding sum of squares updated with the contributions from the current sub-system. If `TRANS = 'T'` `RDSUM` is not touched. NOTE: `RDSUM` only makes sense when DTGSY2 is called by DTGSYL.
+- `rdscal`: On entry, scaling factor used to prevent overflow in `RDSUM`. On exit, `RDSCAL` is updated w.r.t. the current contributions in `RDSUM`. If `TRANS = 'T'`, `RDSCAL` is not touched. NOTE: `RDSCAL` only makes sense when DTGSY2 is called by
+
+  DTGSYL.
+
+</details>
+
+**Returns** `{info: integer, scale: number, rdsum: number, rdscal: number, pq: number}`: `info` (0, or the routine's positive status code), `scale`, `rdsum`, `rdscal`, `pq`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

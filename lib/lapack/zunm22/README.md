@@ -72,7 +72,7 @@ zunm22( order, side, trans, M, N, n1, n2, Q, LDQ, C, LDC, WORK ) → integer
 - `RangeError` LDQ must be greater than or equal to max(1,N/M)
 - `RangeError` LDC must be greater than or equal to max(1,N/M)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -140,6 +140,53 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument is invalid (rejected when `n1 < 0 \|\| n1 + n2 !== ( side === "left" ? M : N )`)
 - `RangeError` sixth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zunm22Nd from '@rreusser/blahpack/lapack/zunm22/ndarray';
+
+zunm22Nd( side, trans, n1, n2, Q, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | Specifies the operation type<br>One of `'left'`, `'right'`. |
+| `trans` | `"no-transpose" \| "conjugate-transpose"` | Specifies the operation type<br>One of `'conjugate-transpose'`, `'no-transpose'`. |
+| `n1` | `integer` | N2 is INTEGER The dimension of Q12 and Q21, respectively.<br>Rejects `n1 < 0 \|\| n1 + n2 !== (side === 'left' ? M : N)` |
+| `n2` | `NonNegativeInteger` | N2 is INTEGER The dimension of Q12 and Q21, respectively.<br>Requires `n2 ≥ 0` |
+| `Q` | `complex128ndarray`<br><sub>(side === 'left' ? M : N) × (side === 'left' ? M : N)</sub> | Input matrix |
+| `C` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: apply Q or $Q^H$ from the Left;
+  -   `= 'R'`: apply Q or $Q^H$ from the Right.
+- `trans`:
+
+  -   `= 'N'`: apply Q (No transpose);
+  -   `= 'C'`: apply $Q^H$ (Conjugate transpose).
+- `n2`: N1 is INTEGER `N2` is INTEGER The dimension of Q12 and Q21, respectively. N1, $N_{2} \ge 0$. The following requirement must be satisfied: $N_{1} + N_{2} = M$ if `SIDE = 'L'` and $N_{1} + N_{2} = N$ if `SIDE = 'R'`.
+- `Q`: (`LDQ`,N) if `SIDE = 'R'`
+- `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^H \, C$ or $C \, Q^H$ or $C \, Q$.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

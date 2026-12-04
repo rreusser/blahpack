@@ -86,7 +86,7 @@ Computes `y := alpha*|A|*|x| + beta*|y|` (or the transposed variant) using a gen
 - `RangeError` eleventh argument must be non-zero
 - `RangeError` fourteenth argument must be non-zero
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -160,6 +160,59 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fifth argument is invalid (rejected when `ku < 0 \|\| ku > N - 1`)
 - `RangeError` twelfth argument must be non-zero
 - `RangeError` sixteenth argument must be non-zero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaGbamvNd from '@rreusser/blahpack/lapack/dla_gbamv/ndarray';
+
+dlaGbamvNd( trans, kl, ku, alpha, AB, x, beta, y ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | Specifies whether `A` should be transposed (`'no-transpose'` or `'transpose'`) |
+| `kl` | `NonNegativeInteger` | Number of sub-diagonals<br>Rejects `kl < 0 \|\| kl > M - 1` |
+| `ku` | `NonNegativeInteger` | Number of super-diagonals<br>Rejects `ku < 0 \|\| ku > N - 1` |
+| `alpha` | `number` | Scalar constant |
+| `AB` | `float64ndarray`<br><sub>(kl + ku + 1) × N</sub> | Banded input matrix |
+| `x` | `float64ndarray`<br><sub>length (trans === 'no-transpose') ? N : M</sub> | Input vector |
+| `beta` | `number` | Scalar constant |
+| `y` | `float64ndarray`<br><sub>length (trans === 'no-transpose') ? M : N</sub> | **in/out** · Input/output vector |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: On entry, `TRANS` specifies the operation to be performed as follows:
+
+  | BLAS\_NO\_TRANS | y := $\alpha \, \lvert A \rvert \, \lvert x \rvert + \beta \, \lvert y \rvert$ |
+  | --- | --- |
+  | BLAS\_TRANS | y := $\alpha \, \lvert A^T \rvert \, \lvert x \rvert + \beta \, \lvert y \rvert$ |
+  | BLAS\_CONJ\_TRANS | y := $\alpha \, \lvert A^T \rvert \, \lvert x \rvert + \beta \, \lvert y \rvert$ |
+
+  Unchanged on exit.
+- `kl`: The number of subdiagonals within the band of A. $\mathrm{KL} \ge 0$.
+- `ku`: The number of superdiagonals within the band of A. $\mathrm{KU} \ge 0$.
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$. Unchanged on exit.
+- `AB`: Before entry, the leading m by n part of the array `AB` must contain the matrix of coefficients. Unchanged on exit.
+- `x`: and at least ( 1 + ( m - 1 )\*abs( `INCX` ) ) otherwise. Before entry, the incremented array X must contain the vector x. Unchanged on exit.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$. When `BETA` is supplied as zero then Y need not be set on input. Unchanged on exit.
+- `y`: and at least ( 1 + ( n - 1 )\*abs( `INCY` ) ) otherwise. Before entry with `BETA` non-zero, the incremented array Y must contain the vector y. On exit, Y is overwritten by the updated vector y. If either m or n is zero, then Y not referenced and the function performs a quick return.
+
+</details>
+
+**Returns** `float64ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

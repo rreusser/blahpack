@@ -65,7 +65,7 @@ zgttrf(
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -135,6 +135,49 @@ with nonzeros in only the main diagonal and first two superdiagonals.
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgttrfNd from '@rreusser/blahpack/lapack/zgttrf/ndarray';
+
+zgttrfNd( DL, d, DU, out ) → {info: integer, DU2: complex128ndarray, IPIV: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `DL` | `complex128ndarray`<br><sub>length N - 1</sub> | **in/out** · Sub-diagonal elements (length `N-1`); overwritten by the multipliers L |
+| `d` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Diagonal elements (length `N`); overwritten by the diagonal of U |
+| `DU` | `complex128ndarray`<br><sub>length N - 1</sub> | **in/out** · Super-diagonal elements (length `N-1`); overwritten by the first super-diagonal of U |
+| `out` | `{DU2: complex128ndarray, IPIV: int32ndarray}` | Output arrays to reuse (`DU2`, `IPIV`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `DL`: On entry, `DL` must contain the (n-1) sub-diagonal elements of A.
+
+  On exit, `DL` is overwritten by the (n-1) multipliers that define the matrix L from the LU factorization of A.
+- `d`: On entry, D must contain the diagonal elements of A.
+
+  On exit, D is overwritten by the n diagonal elements of the upper triangular matrix U from the LU factorization of A.
+- `DU`: On entry, `DU` must contain the (n-1) super-diagonal elements of A.
+
+  On exit, `DU` is overwritten by the (n-1) elements of the first super-diagonal of U.
+
+</details>
+
+**Returns** `{info: integer, DU2: complex128ndarray, IPIV: int32ndarray}`: `info` (0, or the routine's positive status code), `DU2`, `IPIV`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

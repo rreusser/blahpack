@@ -100,7 +100,7 @@ Applies a complex triangular-pentagonal block reflector to a matrix.
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, K )` (row-major)
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, K )` (column-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

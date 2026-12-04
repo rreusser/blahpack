@@ -82,7 +82,7 @@ dlaqps(
 - `RangeError` twentieth argument must be greater than or equal to `max( 1, nb )` (row-major)
 - `RangeError` twentieth argument must be greater than or equal to `max( 1, N )` (column-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

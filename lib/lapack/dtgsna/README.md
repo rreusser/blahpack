@@ -103,7 +103,7 @@ dtgsna(
 - `RangeError` fourteenth argument is invalid (row-major: rejected when `( job === "eigenvalues" \|\| job === "both" ) && LDVR < max( 1, mm )`)
 - `RangeError` leading dimensions must satisfy LDA, LDB, LDVL, LDVR >= max(1, N)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -204,6 +204,58 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` `howmny` must be one of "all" or "selected"
 - `RangeError` `N` must be a nonnegative integer
 - `RangeError` `IWORK` must have at least `N + 6` elements from `offsetIWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtgsnaNd from '@rreusser/blahpack/lapack/dtgsna/ndarray';
+
+dtgsnaNd( job, howmny, SELECT, A, B, VL, VR, out ) → {info: integer, m: number, s: float64ndarray, DIF: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"eigenvalues" \| "eigenvectors" \| "both"` | Specifies the operation type<br>One of `'both'`, `'eigenvalues'`, `'eigenvectors'`. |
+| `howmny` | `"all" \| "selected"` | Specifies the operation type<br>One of `'all'`, `'selected'`. |
+| `SELECT` | `uint8ndarray`<br><sub>length N</sub> | Input array |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | Input matrix |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | Input matrix |
+| `VL` | `float64ndarray`<br><sub>N × mm</sub> | Input matrix |
+| `VR` | `float64ndarray`<br><sub>N × mm</sub> | Input matrix |
+| `out` | `{s: float64ndarray, DIF: float64ndarray}` | Output arrays to reuse (`s`, `DIF`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies whether condition numbers are required for eigenvalues (S) or eigenvectors (`DIF`):
+
+  -   `= 'E'`: for eigenvalues only (S);
+  -   `= 'V'`: for eigenvectors only (`DIF`);
+  -   `= 'B'`: for both eigenvalues and eigenvectors (S and `DIF`).
+- `howmny`:
+
+  -   `= 'A'`: compute condition numbers for all eigenpairs;
+  -   `= 'S'`: compute condition numbers for selected eigenpairs specified by the array `SELECT`.
+- `SELECT`: If `HOWMNY = 'S'`, `SELECT` specifies the eigenpairs for which condition numbers are required. To select condition numbers for the eigenpair corresponding to a real eigenvalue w(j), `SELECT(j)` must be set to .TRUE.. To select condition numbers corresponding to a complex conjugate pair of eigenvalues w(j) and w(j+1), either `SELECT(j)` or `SELECT(j+1)` or both, must be set to .TRUE.. If `HOWMNY = 'A'`, `SELECT` is not referenced.
+- `A`: The upper quasi-triangular matrix A in the pair (A,B).
+- `B`: The upper triangular matrix B in the pair (A,B).
+- `VL`: If `JOB = 'E'` or 'B', `VL` must contain left eigenvectors of (A, B), corresponding to the eigenpairs specified by `HOWMNY` and `SELECT`. The eigenvectors must be stored in consecutive columns of `VL`, as returned by DTGEVC. If `JOB = 'V'`, `VL` is not referenced.
+- `VR`: If `JOB = 'E'` or 'B', `VR` must contain right eigenvectors of (A, B), corresponding to the eigenpairs specified by `HOWMNY` and `SELECT`. The eigenvectors must be stored in consecutive columns ov `VR`, as returned by DTGEVC. If `JOB = 'V'`, `VR` is not referenced.
+
+</details>
+
+**Returns** `{info: integer, m: number, s: float64ndarray, DIF: float64ndarray}`: `info` (0, or the routine's positive status code), `m`, `s`, `DIF`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

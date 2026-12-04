@@ -54,7 +54,7 @@ Multiplies a complex M-by-N matrix `A` by a real N-by-N matrix `B` and stores th
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -110,6 +110,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` `RWORK` must have at least `2 * M * N` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlacrmNd from '@rreusser/blahpack/lapack/zlacrm/ndarray';
+
+zlacrmNd( A, B, out ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | Input complex matrix |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | Input real matrix |
+| `out` | `{C: complex128ndarray}` | Output arrays to reuse (`C`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, A contains the M by N matrix A.
+- `B`: On entry, B contains the N by N matrix B.
+
+</details>
+
+**Returns** `complex128ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

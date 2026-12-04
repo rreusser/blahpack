@@ -91,7 +91,7 @@ Overwrites a real `M`-by-`N` matrix `C` with `op(Q)*C` or `C*op(Q)`, where `Q` i
 - `RangeError` fourteenth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` `K` must satisfy `K <= N` when `side = 'right'` and `N > 0` (the reference's DGEMQRT rejects it)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

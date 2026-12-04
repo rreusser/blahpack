@@ -96,7 +96,7 @@ zlatbs(
 - `RangeError` ninth argument must be greater than or equal to `kd + 1` (column-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -190,6 +190,67 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` fourth argument must be one of the following: "no", "yes"
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlatbsNd from '@rreusser/blahpack/lapack/zlatbs/ndarray';
+
+zlatbsNd( uplo, trans, diag, normin, kd, AB, x, CNORM ) → {info: integer, scale: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `trans` | `TransposeOperation` | `'no-transpose'`, `'transpose'`, or `'conjugate-transpose'` |
+| `diag` | `DiagonalType` | `'unit'` or `'non-unit'` |
+| `normin` | `"no" \| "yes"` | `'no'` (CNORM is computed)<br>One of `'no'`, `'yes'`. |
+| `kd` | `NonNegativeInteger` | Number of super-/sub-diagonals<br>Requires `kd ≥ 0` |
+| `AB` | `complex128ndarray`<br><sub>(kd + 1) × N</sub> | Triangular band matrix |
+| `x` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Right-hand side; overwritten by the solution |
+| `CNORM` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Workspace/column norms (length `N`) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the matrix A is upper or lower triangular.
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `trans`: Specifies the operation applied to A.
+
+  -   `= 'N'`: Solve $A \, x = s \, b$     (No transpose)
+  -   `= 'T'`: Solve $A^T \, x = s \, b$  (Transpose)
+  -   `= 'C'`: Solve $A^H \, x = s \, b$  (Conjugate transpose)
+- `diag`: Specifies whether or not the matrix A is unit triangular.
+
+  -   `= 'N'`: Non-unit triangular
+  -   `= 'U'`: Unit triangular
+- `normin`: Specifies whether `CNORM` has been set or not.
+
+  -   `= 'Y'`: `CNORM` contains the column norms on entry
+  -   `= 'N'`: `CNORM` is not set on entry.  On exit, the norms will be computed and stored in `CNORM`.
+- `kd`: The number of subdiagonals or superdiagonals in the triangular matrix A. $\mathrm{KD} \ge 0$.
+- `AB`: The upper or lower triangular band matrix A, stored in the first `KD`+1 rows of the array. The j-th column of A is stored in the j-th column of the array `AB` as follows: if `UPLO = 'U'`, `AB(kd+1+i-j,j) = A(i,j)` for $\max (1,j-\mathrm{kd}) \le i \le j$; if `UPLO = 'L'`, `AB(1+i-j,j) = A(i,j)` for $j \le i \le \min (n,j+\mathrm{kd})$.
+- `x`: On entry, the right hand side b of the triangular system. On exit, X is overwritten by the solution vector x.
+- `CNORM`: If `NORMIN = 'Y'`, `CNORM` is an input argument and `CNORM(j)` contains the norm of the off-diagonal part of the j-th column of A. If `TRANS = 'N'`, `CNORM(j)` must be greater than or equal to the infinity-norm, and if `TRANS = 'T'` or 'C', `CNORM(j)` must be greater than or equal to the 1-norm.
+
+  If `NORMIN = 'N'`, `CNORM` is an output argument and `CNORM(j)` returns the 1-norm of the offdiagonal part of the j-th column of A.
+
+</details>
+
+**Returns** `{info: integer, scale: number}`: `info` (0, or the routine's positive status code), `scale`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -84,7 +84,7 @@ Generates an `M`-by-`N` complex matrix `Q` with orthonormal columns from a Tall-
 - `RangeError` `nb` must be a positive integer
 - `RangeError` `LDA` must satisfy `LDA >= max(1, M)` (column-major) or `LDA >= max(1, N)` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

@@ -46,7 +46,7 @@ dsgets(
 
 - `TypeError` second argument must be one of the following: "LM", "SM", "LA", "SA", "BE"
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -82,6 +82,37 @@ dsgets.strided(
 **Throws**
 
 - `TypeError` second argument must be one of the following: "LM", "SM", "LA", "SA", "BE"
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsgetsNd from '@rreusser/blahpack/arpack/dsgets/ndarray';
+
+dsgetsNd( ishift, which, kev, np, RITZ, BOUNDS, out ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ishift` | `integer` | If 1, compute the shifts; if 0, leave `shifts` untouched |
+| `which` | `"LM" \| "SM" \| "LA" \| "SA" \| "BE"` | Ordering: `'LM'`, `'SM'`, `'LA'`, `'SA'`, or `'BE'` |
+| `kev` | `NonNegativeInteger` | Number of wanted Ritz values |
+| `np` | `NonNegativeInteger` | Number of shifts (unwanted Ritz values) |
+| `RITZ` | `float64ndarray`<br><sub>length kev + np</sub> | **in/out** · Ritz values (length kev+np); reordered in place |
+| `BOUNDS` | `float64ndarray`<br><sub>length kev + np</sub> | **in/out** · Ritz estimates (length kev+np); permuted alongside `ritz` |
+| `out` | `{SHIFTS: float64ndarray}` | Output arrays to reuse (`SHIFTS`); each one absent is allocated<br>Optional. |
+
+**Returns** `float64ndarray`: `SHIFTS`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

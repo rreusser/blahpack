@@ -47,7 +47,7 @@ zlarnv( idist, iseed, strideISEED, N, x, strideX ) → Complex128Array
 
 **Returns** `Complex128Array`: `x`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -88,6 +88,49 @@ zlarnv.strided(
 </details>
 
 **Returns** `Complex128Array`: x is modified in place
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlarnvNd from '@rreusser/blahpack/lapack/zlarnv/ndarray';
+
+zlarnvNd( idist, ISEED, N, out ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `idist` | `integer` | Distribution type: 1=uniform(0,1), 2=uniform(-1,1), 3=normal(0,1), 4=uniform disc, 5=uniform circle |
+| `ISEED` | `int32ndarray`<br><sub>length 4</sub> | **in/out** · Seed array of 4 integers |
+| `N` | `NonNegativeInteger` | Number of complex random numbers to generate |
+| `out` | `{x: complex128ndarray}` | Output arrays to reuse (`x`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `idist`: Specifies the distribution of the random numbers:
+
+  -   `= 1`: real and imaginary parts each uniform (0,1)
+  -   `= 2`: real and imaginary parts each uniform (-1,1)
+  -   `= 3`: real and imaginary parts each normal (0,1)
+  -   `= 4`: uniformly distributed on the disc $\lvert z \rvert < 1$
+  -   `= 5`: uniformly distributed on the circle $\lvert z \rvert = 1$
+- `ISEED`: On entry, the seed of the random number generator; the array elements must be between 0 and 4095, and `ISEED(4)` must be odd. On exit, the seed is updated.
+- `N`: The number of random numbers to be generated.
+
+</details>
+
+**Returns** `complex128ndarray`: `x`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

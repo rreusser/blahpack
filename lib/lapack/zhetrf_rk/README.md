@@ -103,7 +103,7 @@ zhetrf_rk( order, uplo, N, A, LDA, e, strideE, IPIV, strideIPIV, WORK ) → info
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -206,6 +206,56 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` WORK must have at least one element from `offsetWork` when `N > 0`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zhetrfRkNd from '@rreusser/blahpack/lapack/zhetrf_rk/ndarray';
+
+zhetrfRkNd( uplo, A, out ) → {info: integer, e: complex128ndarray, IPIV: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input/output Hermitian matrix |
+| `out` | `{e: complex128ndarray, IPIV: int32ndarray}` | Output arrays to reuse (`e`, `IPIV`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the upper or lower triangular part of the Hermitian matrix A is stored:
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `A`: On entry, the Hermitian matrix A.
+
+  -   If `UPLO = 'U'`: the leading N-by-N upper triangular part
+  -   of A contains the upper triangular part of the matrix A,
+  -   and the strictly lower triangular part of A is not
+  -   referenced.
+
+  If `UPLO = 'L'`: the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced.
+
+  On exit, contains:
+
+  -   a) ONLY diagonal elements of the Hermitian block diagonal matrix D on the diagonal of A, i.e. $D(k,k) = A(k,k)$; (superdiagonal (or subdiagonal) elements of D are stored on exit in array E), and
+  -   b) If `UPLO = 'U'`: factor U in the superdiagonal part of A. If `UPLO = 'L'`: factor L in the subdiagonal part of A.
+
+</details>
+
+**Returns** `{info: integer, e: complex128ndarray, IPIV: int32ndarray}`: `info` (0, or the routine's positive status code), `e`, `IPIV`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

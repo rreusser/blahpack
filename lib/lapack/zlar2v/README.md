@@ -48,7 +48,7 @@ zlar2v( N, x, strideX, y, strideY, z, strideZ, c, strideC, s, strideS ) → Comp
 
 **Returns** `Complex128Array`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

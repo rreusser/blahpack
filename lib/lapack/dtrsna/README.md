@@ -98,7 +98,7 @@ dtrsna(
 - `RangeError` twelfth argument is invalid (column-major: rejected when `LDVR < 1 \|\| ( ( job === "eigenvalues" \|\| job === "both" ) && LDVR < N )`)
 - `RangeError` twelfth argument is invalid (row-major: rejected when `LDVR < 1 \|\| ( ( job === "eigenvalues" \|\| job === "both" ) && LDVR < max( 1, mm ) )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

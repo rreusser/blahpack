@@ -56,7 +56,7 @@ zpocon( order, uplo, N, A, LDA, anorm, rcond, WORK, RWORK ) → integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` sixth argument is invalid (rejected when `anorm < 0`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -119,6 +119,45 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` seventh argument is invalid (rejected when `anorm < 0`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zpoconNd from '@rreusser/blahpack/lapack/zpocon/ndarray';
+
+zpoconNd( uplo, A, anorm ) → {info: integer, rcond: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` 0 `'lower'` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix (Cholesky factor from `zpotrf`) |
+| `anorm` | `number` | The 1-norm of the original matrix<br>Rejects `anorm < 0` |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`:
+
+  -   `= 'U'`: Upper triangle of A is stored;
+  -   `= 'L'`: Lower triangle of A is stored.
+- `A`: The triangular factor U or L from the Cholesky factorization $A = U^H \, U$ or $A = L \, L^H$, as computed by ZPOTRF.
+- `anorm`: The 1-norm (or infinity-norm) of the Hermitian matrix A.
+
+</details>
+
+**Returns** `{info: integer, rcond: number}`: `info` (0, or the routine's positive status code), `rcond`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

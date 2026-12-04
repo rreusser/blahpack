@@ -78,7 +78,7 @@ ztrsv( order, uplo, trans, diag, N, A, LDA, x, strideX ) → Complex128Array
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )`
 - `RangeError` ninth argument must be non-zero
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -152,6 +152,68 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` third argument must be a valid diagonal type
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` tenth argument must be non-zero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztrsvNd from '@rreusser/blahpack/blas/ztrsv/ndarray';
+
+ztrsvNd( uplo, trans, diag, A, x ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `trans` | `TransposeOperation` | `'no-transpose'`, `'transpose'`, or `'conjugate-transpose'` |
+| `diag` | `DiagonalType` | `'unit'` or `'non-unit'` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `x` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: On entry, `UPLO` specifies whether the matrix is an upper or lower triangular matrix as follows:
+
+  `UPLO = 'U'` or 'u' A is an upper triangular matrix.
+
+  `UPLO = 'L'` or 'l' A is a lower triangular matrix.
+- `trans`: On entry, `TRANS` specifies the equations to be solved as follows:
+
+  $$
+  \mathrm{TRANS} = \text{'N'} \quad\text{or}\quad \text{'n'} A \, x = b
+  $$
+
+  $$
+  \mathrm{TRANS} = \text{'T'} \quad\text{or}\quad \text{'t'} A^T \, x = b
+  $$
+
+  $$
+  \mathrm{TRANS} = \text{'C'} \quad\text{or}\quad \text{'c'} A^H \, x = b
+  $$
+- `diag`: On entry, `DIAG` specifies whether or not A is unit triangular as follows:
+
+  `DIAG = 'U'` or 'u' A is assumed to be unit triangular.
+
+  `DIAG = 'N'` or 'n' A is not assumed to be unit
+
+  triangular.
+- `A`: Before entry with `UPLO = 'U'` or 'u', the leading n by n upper triangular part of the array A must contain the upper triangular matrix and the strictly lower triangular part of A is not referenced. Before entry with `UPLO = 'L'` or 'l', the leading n by n lower triangular part of the array A must contain the lower triangular matrix and the strictly upper triangular part of A is not referenced. Note that when `DIAG = 'U'` or 'u', the diagonal elements of A are not referenced either, but are assumed to be unity.
+- `x`: ( 1 + ( n - 1 )\*abs( `INCX` ) ). Before entry, the incremented array X must contain the n element right-hand side vector b. On exit, X is overwritten with the solution vector x.
+
+</details>
+
+**Returns** `complex128ndarray`: `x`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

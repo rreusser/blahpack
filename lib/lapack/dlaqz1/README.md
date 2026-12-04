@@ -58,7 +58,7 @@ dlaqz1( order, A, LDA, B, LDB, sr1, sr2, si, beta1, beta2, v, strideV ) → Floa
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

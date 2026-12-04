@@ -67,7 +67,7 @@ zspmv( order, uplo, N, alpha, AP, x, strideX, beta, y, strideY ) → Complex128A
 - `RangeError` tenth argument must be non-zero
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

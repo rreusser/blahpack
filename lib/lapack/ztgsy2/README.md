@@ -102,7 +102,7 @@ ztgsy2(
 - `RangeError` seventeenth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -193,6 +193,63 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument is invalid (rejected when `trans === "no-transpose" && ( ijob < 0 \|\| ijob > 2 )`)
 - `RangeError` third argument is invalid (rejected when `M <= 0`)
 - `RangeError` fourth argument is invalid (rejected when `N <= 0`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztgsy2Nd from '@rreusser/blahpack/lapack/ztgsy2/ndarray';
+
+ztgsy2Nd( trans, ijob, A, B, C, D, E, F, rdsum, rdscal ) → {info: integer, scale: number, rdsum: number, rdscal: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `"no-transpose" \| "conjugate-transpose"` | 'no-transpose' or 'conjugate-transpose' |
+| `ijob` | `integer` | 0: solve only; 2: solve + estimate DIF<br>Rejects `trans === 'no-transpose' && (ijob < 0 \|\| ijob > 2)` |
+| `A` | `complex128ndarray`<br><sub>M × M</sub> | M-by-M upper triangular matrix |
+| `B` | `complex128ndarray`<br><sub>N × N</sub> | N-by-N upper triangular matrix |
+| `C` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · M-by-N right-hand side / solution |
+| `D` | `complex128ndarray`<br><sub>M × M</sub> | M-by-M upper triangular matrix |
+| `E` | `complex128ndarray`<br><sub>N × N</sub> | N-by-N upper triangular matrix |
+| `F` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · M-by-N right-hand side / solution |
+| `rdsum` | `number` | **in/out** · On entry, in/out: rdsum[0] |
+| `rdscal` | `number` | **in/out** · On entry, in/out: rdscal[0] |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`:
+
+  -   `= 'N'`: solve the generalized Sylvester equation (1).
+  -   `= 'T'`: solve the 'transposed' system (3).
+- `ijob`: Specifies what kind of functionality to be performed.
+
+  -   `=0`: solve (1) only.
+  -   `=1`: A contribution from this subsystem to a Frobenius norm-based estimate of the separation between two matrix pairs is computed. (look ahead strategy is used).
+  -   `=2`: A contribution from this subsystem to a Frobenius norm-based estimate of the separation between two matrix pairs is computed. (DGECON on sub-systems is used.) Not referenced if `TRANS = 'T'`.
+- `A`: On entry, A contains an upper triangular matrix.
+- `B`: On entry, B contains an upper triangular matrix.
+- `C`: On entry, C contains the right-hand-side of the first matrix equation in (1). On exit, if `IJOB = 0`, C has been overwritten by the solution R.
+- `D`: On entry, D contains an upper triangular matrix.
+- `E`: On entry, E contains an upper triangular matrix.
+- `F`: On entry, F contains the right-hand-side of the second matrix equation in (1). On exit, if `IJOB = 0`, F has been overwritten by the solution L.
+- `rdsum`: On entry, the sum of squares of computed contributions to the Dif-estimate under computation by ZTGSYL, where the scaling factor `RDSCAL` (see below) has been factored out. On exit, the corresponding sum of squares updated with the contributions from the current sub-system. If `TRANS = 'T'` `RDSUM` is not touched. NOTE: `RDSUM` only makes sense when ZTGSY2 is called by ZTGSYL.
+- `rdscal`: On entry, scaling factor used to prevent overflow in `RDSUM`. On exit, `RDSCAL` is updated w.r.t. the current contributions in `RDSUM`. If `TRANS = 'T'`, `RDSCAL` is not touched. NOTE: `RDSCAL` only makes sense when ZTGSY2 is called by ZTGSYL.
+
+</details>
+
+**Returns** `{info: integer, scale: number, rdsum: number, rdscal: number}`: `info` (0, or the routine's positive status code), `scale`, `rdsum`, `rdscal`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

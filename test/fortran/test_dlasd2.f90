@@ -11,6 +11,8 @@ program test_dlasd2
   double precision :: U2(NMAX, NMAX), VT2(NMAX+1, NMAX+1)
   integer :: IDXP(NMAX), IDX(NMAX), IDXC(NMAX)
   integer :: IDXQ(NMAX+1), COLTYP(NMAX)
+  double precision :: TOLV
+  double precision, external :: DLAMCH
 
   ! Pack arrays for printing 2D matrices
   double precision :: Upk(NMAX*NMAX), VTpk((NMAX+1)*(NMAX+1))
@@ -1017,5 +1019,119 @@ program test_dlasd2
   call print_int_array('IDXQ', IDXQ, N)
   call print_int_array('COLTYP', COLTYP, 4)
   call end_test()
+
+  ! ========================================================
+  ! Test case 10: deflation tests exactly at TOL (ticket 0136)
+  ! ALPHA = BETA = 1 and max|D| < 1, so TOL = 8*DLAMCH('E') = 2^-50.
+  ! Sorted D(2:5) = 0.125, 0.25, 0.25+TOL, 0.875 with
+  ! Z = TOL, 0.5, 0.5, TOL: Z(2) = TOL in the first pass,
+  ! D(4)-D(3) = TOL, Z(5) = TOL in the main loop, and
+  ! Z1 = ALPHA*VT(3,3) = -TOL (|Z1| = TOL, so Z(1) = +TOL).
+  ! ========================================================
+  NL = 2
+  NR = 2
+  SQRE = 0
+  TOLV = 8.0D0*DLAMCH('E')
+  call setup_identity()
+  D(1) = 0.125D0
+  D(2) = 0.25D0
+  D(3) = 0.0D0
+  D(4) = 0.25D0 + TOLV
+  D(5) = 0.875D0
+  ALPHA = 1.0D0
+  BETA = 1.0D0
+  VT(1, 3) = TOLV
+  VT(2, 3) = 0.5D0
+  VT(3, 3) = -TOLV
+  VT(4, 4) = 0.5D0
+  VT(5, 4) = TOLV
+  IDXQ(1) = 1
+  IDXQ(2) = 2
+  IDXQ(3) = 0
+  IDXQ(4) = 1
+  IDXQ(5) = 2
+  call run_and_print('boundary_tol')
+
+  ! ========================================================
+  ! Test case 11: TOL = 0 (ALPHA = BETA = 0, D = -0) (ticket 0136)
+  ! |DSIGMA(2)| = |-0| <= HLFTOL = 0 sets DSIGMA(2) = +0, and
+  ! |Z1| = |0*(-1)| = 0 <= TOL sets Z(1) = TOL = +0.
+  ! ========================================================
+  NL = 1
+  NR = 1
+  SQRE = 0
+  call setup_identity()
+  D(1) = -0.0D0
+  D(2) = -0.0D0
+  D(3) = -0.0D0
+  ALPHA = 0.0D0
+  BETA = 0.0D0
+  VT(2, 2) = -1.0D0
+  IDXQ(1) = 1
+  IDXQ(2) = 0
+  IDXQ(3) = 1
+  call run_and_print('zero_tol_signed_zero')
+
+contains
+
+  subroutine setup_identity()
+    N = NL + NR + 1
+    M = N + SQRE
+    LDU = NMAX
+    LDVT = NMAX+1
+    LDU2 = NMAX
+    LDVT2 = NMAX+1
+    U = 0.0D0
+    VT = 0.0D0
+    U2 = 0.0D0
+    VT2 = 0.0D0
+    do J = 1, N
+      U(J, J) = 1.0D0
+    end do
+    do J = 1, M
+      VT(J, J) = 1.0D0
+    end do
+    Z = 0.0D0
+    DSIGMA = 0.0D0
+    IDXP = 0
+    IDX = 0
+    IDXC = 0
+    COLTYP = 0
+  end subroutine
+
+  subroutine run_and_print(name)
+    character(*), intent(in) :: name
+    call DLASD2( NL, NR, SQRE, K, D, Z, ALPHA, BETA, &
+                 U, LDU, VT, LDVT, DSIGMA, U2, LDU2, VT2, LDVT2, &
+                 IDXP, IDX, IDXC, IDXQ, COLTYP, INFO )
+    do J = 1, N
+      do I = 1, N
+        Upk(I + (J-1)*N) = U(I, J)
+        U2pk(I + (J-1)*N) = U2(I, J)
+      end do
+    end do
+    do J = 1, M
+      do I = 1, M
+        VTpk(I + (J-1)*M) = VT(I, J)
+        VT2pk(I + (J-1)*M) = VT2(I, J)
+      end do
+    end do
+    call begin_test(name)
+    call print_int('info', INFO)
+    call print_int('K', K)
+    call print_array('D', D, N)
+    call print_array('Z', Z, M)
+    call print_array('DSIGMA', DSIGMA, N)
+    call print_array('U', Upk, N*N)
+    call print_array('VT', VTpk, M*M)
+    call print_array('U2', U2pk, N*N)
+    call print_array('VT2', VT2pk, M*M)
+    call print_int_array('IDXP', IDXP, N)
+    call print_int_array('IDX', IDX, N)
+    call print_int_array('IDXC', IDXC, N)
+    call print_int_array('IDXQ', IDXQ, N)
+    call print_int_array('COLTYP', COLTYP, 4)
+    call end_test()
+  end subroutine
 
 end program

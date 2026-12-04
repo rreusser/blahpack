@@ -59,8 +59,15 @@ fi
 INCLUDES=()
 [ "$PACKAGE" = "arpack" ] && INCLUDES=("-I" "$ROOT_DIR/data/arpack-ng-3.9.1")
 
-# Collect Fortran source files needed for linking
-SOURCES=("$UTILS_SRC" "$TEST_SRC")
+# Collect Fortran source files needed for linking. LAPACK's Fortran modules
+# (la_constants, la_xisnan) come first: every source goes to one gfortran
+# call, and a source that USEs a module must follow it. They are compiled
+# whether or not deps_<routine>.txt lists them (listed entries are skipped).
+LA_MODULES=()
+if [ "$PACKAGE" != "blas" ]; then
+  LA_MODULES=("$REF_DIR/SRC/la_constants.f90" "$REF_DIR/SRC/la_xisnan.F90")
+fi
+SOURCES=(${LA_MODULES[@]+"${LA_MODULES[@]}"} "$UTILS_SRC" "$TEST_SRC")
 
 if [ "$PACKAGE" = "blas" ]; then
   BLAS_DIR="$REF_DIR/BLAS/SRC"
@@ -88,6 +95,7 @@ elif [ "$PACKAGE" = "lapack" ]; then
       dep=$(echo "$dep" | xargs)  # trim whitespace
       [ -z "$dep" ] && continue
       [[ "$dep" == \#* ]] && continue
+      [ "$dep" = "la_constants" ] || [ "$dep" = "la_xisnan" ] && continue
       DEP_FILE="$LAPACK_DIR/${dep}.f"
       if [ -n "$SOURCE_OVERRIDE" ] && [ "$dep" = "$ROUTINE" ]; then
         continue
@@ -149,6 +157,7 @@ elif [ "$PACKAGE" = "arpack" ]; then
       dep=$(echo "$dep" | xargs)
       [ -z "$dep" ] && continue
       [[ "$dep" == \#* ]] && continue
+      [ "$dep" = "la_constants" ] || [ "$dep" = "la_xisnan" ] && continue
       if [ "$dep" = "$ROUTINE" ]; then
         continue  # already added as ORIGINAL_SOURCE (or via --source)
       fi

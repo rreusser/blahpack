@@ -24,3 +24,5 @@ zlacrm
 zlaed0
 zlaed7
 zlaed8
+dlasrt
+zlacpy

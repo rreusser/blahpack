@@ -64,11 +64,13 @@ def extract_deps(path):
     with open(path) as f:
         content = f.read()
 
-    # Remove comment lines (lines starting with * or C or !)
+    # Remove comment lines: fixed form marks them in column 1 (*, C, c, !);
+    # free form with a leading ! anywhere. (Testing the first non-blank
+    # character for C dropped every indented CALL statement, so dependencies
+    # came only from EXTERNAL declarations.)
     lines = []
     for line in content.splitlines():
-        stripped = line.lstrip()
-        if stripped and stripped[0] in ('*', 'C', 'c', '!'):
+        if line[:1] in ('*', 'C', 'c', '!') or line.lstrip().startswith('!'):
             continue
         lines.append(line)
     clean = '\n'.join(lines)

@@ -27,3 +27,4 @@ dsteqr
 ieeeck
 ilaenv
 iparmq
+dlasrt

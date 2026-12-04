@@ -1,0 +1,36 @@
+{
+  "name": "@rreusser/blahpack/blas/zgemmtr",
+  "version": "1.0.0",
+  "description": "Performs a matrix-matrix operation C := \u03b1\u00b7op(A)\u00b7op(B) + \u03b2\u00b7C updating only the upper or lower triangular part of C",
+  "license": "MIT",
+  "author": {
+    "name": "Ricky Reusser",
+    "url": "https://github.com/rreusser"
+  },
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./docs/types",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rreusser/blahpack.git"
+  },
+  "homepage": "https://github.com/rreusser/blahpack",
+  "bugs": {
+    "url": "https://github.com/rreusser/blahpack/issues"
+  },
+  "keywords": [
+    "mathematics",
+    "math",
+    "blas",
+    "level 3",
+    "zgemmtr",
+    "linear",
+    "algebra",
+    "subroutines",
+    "array",
+    "strided",
+    "complex128",
+    "complex",
+    "complex128array"
+  ]
+}

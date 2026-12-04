@@ -1,0 +1,119 @@
+{{alias}}( order, side, M, N, v, strideV, tau, C, LDC, WORK )
+    Applies a complex elementary reflector, with an implicit unit first
+    element of v, to a general rectangular matrix.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    side: string
+        specifies the side of the operation.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    v: Complex128Array
+        Reflector vector; its first element is not referenced.
+
+    strideV: integer
+        stride length for `V`.
+
+    tau: Complex128Array
+        `tau`.
+
+    C: Complex128Array
+        `C`.
+
+    LDC: integer
+        leading dimension of `C`.
+
+    WORK: Complex128Array|null
+        Workspace (N elements for 'left', M for 'right'); allocated if null.
+
+    Returns
+    -------
+    out: Complex128Array
+        Result.
+
+    Examples
+    --------
+    > var v = new {{alias:@stdlib/array/complex128}}( [ 9.0, 9.0, 0.5, 0.5 ] );
+    > var tau = new {{alias:@stdlib/array/complex128}}( [ 1.5, 0.3 ] );
+    > var C = new {{alias:@stdlib/array/complex128}}( [ 1.0, 0.0, 3.0, 1.0 ] );
+    > var W = new {{alias:@stdlib/array/complex128}}( 1 );
+    > {{alias}}( 'column-major', 'left', 2, 1, v, 1, tau, C, 2, W )
+    <Complex128Array>
+
+
+{{alias}}.strided( side, M, N, v, strideV, offsetV, tau, offsetTau, C, strideC1, strideC2, offsetC, WORK, strideWORK, offsetWORK )
+    Applies a complex elementary reflector, with an implicit unit first
+    element of v, to a general rectangular matrix, using alternative indexing
+    semantics.
+
+    Parameters
+    ----------
+    side: string
+        specifies the side of the operation.
+
+    M: integer
+        number of rows.
+
+    N: integer
+        number of columns.
+
+    v: Complex128Array
+        Reflector vector; its first element is not referenced.
+
+    strideV: integer
+        stride length for `V`.
+
+    offsetV: integer
+        starting index for `V`.
+
+    tau: Complex128Array
+        `tau`.
+
+    offsetTau: integer
+        starting index for `Tau`.
+
+    C: Complex128Array
+        `C`.
+
+    strideC1: integer
+        stride of dimension 1 of `C`.
+
+    strideC2: integer
+        stride of dimension 2 of `C`.
+
+    offsetC: integer
+        starting index for `C`.
+
+    WORK: Complex128Array
+        `WORK`.
+
+    strideWORK: integer
+        stride length for `WORK`.
+
+    offsetWORK: integer
+        starting index for `WORK`.
+
+    Returns
+    -------
+    out: Complex128Array
+        Result.
+
+    Examples
+    --------
+    > var v = new {{alias:@stdlib/array/complex128}}( [ 9.0, 9.0, 0.5, 0.5 ] );
+    > var tau = new {{alias:@stdlib/array/complex128}}( [ 1.5, 0.3 ] );
+    > var C = new {{alias:@stdlib/array/complex128}}( [ 1.0, 0.0, 3.0, 1.0 ] );
+    > var W = new {{alias:@stdlib/array/complex128}}( 1 );
+    > {{alias}}.strided( 'left', 2, 1, v, 1, 0, tau, 0, C, 1, 2, 0, W, 1, 0 )
+    <Complex128Array>
+
+    See Also
+    --------

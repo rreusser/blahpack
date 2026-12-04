@@ -46,3 +46,13 @@ ilazlr
 zladiv
 zlarf1f
 zlassq
+zung2r
+zungbr
+zungl2
+zunglq
+zungqr
+zunm2r
+zunmbr
+zunml2
+zunmlq
+zunmqr

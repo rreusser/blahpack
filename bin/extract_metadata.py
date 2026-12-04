@@ -140,6 +140,9 @@ def parse_fortran_file(filepath):
                     signature_lines.append(sig_match.group(1).strip())
                 elif collecting_sig:
                     cont = re.match(r'^[*! ]\s+\$\s*(.*)', raw)
+                    if not cont and ')' not in ''.join(signature_lines):
+                        # A wrapped doc signature with no '$' marker (xGEMMTR).
+                        cont = re.match(r'^[*! ]\s+(\S.*)', raw)
                     if cont:
                         signature_lines.append(cont.group(1).strip())
                     else:

@@ -5,3 +5,7 @@ iparmq
 zhetrs
 zla_herfsx_extended
 zlacgv
+dlamch
+zla_heamv
+zla_lin_berr
+zla_wwaddw

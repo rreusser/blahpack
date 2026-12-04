@@ -1,0 +1,152 @@
+
+{{alias}}( order, uplo, transa, transb, N, K, alpha, A, LDA, B, LDB, beta, C, LDC )
+    Performs the matrix-matrix operation `C := α·op(A)·op(B) + β·C`, updating
+    only the upper or lower triangular part of the N-by-N matrix `C`.
+
+    `op(X)` is `X`, `X^T` or `X^H`. The triangle of `C` that `uplo` does not
+    select is neither read nor written.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    uplo: string
+        Triangle of `C` to update: 'upper' or 'lower'.
+
+    transa: string
+        Specifies `op(A)`: 'no-transpose', 'transpose' or
+        'conjugate-transpose'.
+
+    transb: string
+        Specifies `op(B)`: 'no-transpose', 'transpose' or
+        'conjugate-transpose'.
+
+    N: integer
+        Order of `C` (rows of `op(A)`, columns of `op(B)`).
+
+    K: integer
+        Columns of `op(A)` and rows of `op(B)`.
+
+    alpha: Complex128
+        Complex scalar multiplying `op(A)·op(B)`.
+
+    A: Complex128Array
+        Input matrix (N-by-K if `transa` is 'no-transpose', else K-by-N).
+
+    LDA: integer
+        Leading dimension of `A`.
+
+    B: Complex128Array
+        Input matrix (K-by-N if `transb` is 'no-transpose', else N-by-K).
+
+    LDB: integer
+        Leading dimension of `B`.
+
+    beta: Complex128
+        Complex scalar multiplying `C`.
+
+    C: Complex128Array
+        Input/output N-by-N matrix.
+
+    LDC: integer
+        Leading dimension of `C`.
+
+    Returns
+    -------
+    C: Complex128Array
+        Output matrix.
+
+    Examples
+    --------
+    > var A = new {{alias:@stdlib/array/complex128}}( [ 1, 1, 2, 0, 3, 0, 4, -1 ] );
+    > var B = new {{alias:@stdlib/array/complex128}}( [ 1, 0, 0, 1, 0, -1, 1, 0 ] );
+    > var C = new {{alias:@stdlib/array/complex128}}( 4 );
+    > var al = new {{alias:@stdlib/complex/float64/ctor}}( 1.0, 0.0 );
+    > var be = new {{alias:@stdlib/complex/float64/ctor}}( 0.0, 0.0 );
+    > {{alias}}( 'column-major', 'upper', 'no-transpose', 'no-transpose', 2, 2, al, A, 2, B, 2, be, C, 2 );
+
+
+{{alias}}.strided( uplo, transa, transb, N, K, alpha, A, sa1, sa2, oa, B, sb1, sb2, ob, beta, C, sc1, sc2, oc )
+    Performs the matrix-matrix operation `C := α·op(A)·op(B) + β·C`, updating
+    only the upper or lower triangular part of the N-by-N matrix `C`, using
+    alternative indexing semantics.
+
+    Strides and offsets are in complex elements.
+
+    Parameters
+    ----------
+    uplo: string
+        Triangle of `C` to update: 'upper' or 'lower'.
+
+    transa: string
+        Specifies `op(A)`.
+
+    transb: string
+        Specifies `op(B)`.
+
+    N: integer
+        Order of `C`.
+
+    K: integer
+        Columns of `op(A)` and rows of `op(B)`.
+
+    alpha: Complex128
+        Complex scalar multiplying `op(A)·op(B)`.
+
+    A: Complex128Array
+        Input matrix.
+
+    sa1: integer
+        Stride of the first dimension of `A`.
+
+    sa2: integer
+        Stride of the second dimension of `A`.
+
+    oa: integer
+        Starting index for `A`.
+
+    B: Complex128Array
+        Input matrix.
+
+    sb1: integer
+        Stride of the first dimension of `B`.
+
+    sb2: integer
+        Stride of the second dimension of `B`.
+
+    ob: integer
+        Starting index for `B`.
+
+    beta: Complex128
+        Complex scalar multiplying `C`.
+
+    C: Complex128Array
+        Input/output matrix.
+
+    sc1: integer
+        Stride of the first dimension of `C`.
+
+    sc2: integer
+        Stride of the second dimension of `C`.
+
+    oc: integer
+        Starting index for `C`.
+
+    Returns
+    -------
+    C: Complex128Array
+        Output matrix.
+
+    Examples
+    --------
+    > var A = new {{alias:@stdlib/array/complex128}}( [ 1, 1, 2, 0, 3, 0, 4, -1 ] );
+    > var B = new {{alias:@stdlib/array/complex128}}( [ 1, 0, 0, 1, 0, -1, 1, 0 ] );
+    > var C = new {{alias:@stdlib/array/complex128}}( 4 );
+    > var al = new {{alias:@stdlib/complex/float64/ctor}}( 1.0, 0.0 );
+    > var be = new {{alias:@stdlib/complex/float64/ctor}}( 0.0, 0.0 );
+    > {{alias}}.strided( 'lower', 'no-transpose', 'no-transpose', 2, 2, al, A, 1, 2, 0, B, 1, 2, 0, be, C, 1, 2, 0 );
+
+    See Also
+    --------
+

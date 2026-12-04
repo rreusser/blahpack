@@ -444,7 +444,7 @@
 			"C": "(LDC,NCC)",
 			"D": "(N)",
 			"E": "(N-1)",
-			"RWORK": "(4*N)",
+			"RWORK": "(LRWORK)",
 			"U": "(LDU,N)",
 			"VT": "(LDVT,NCVT)"
 		},
@@ -2917,7 +2917,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, M, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -2947,7 +2947,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,M,N)",
+				">= 1",
+				">= MAX(M,N)",
 				">= (M+N)*NB"
 			],
 			"M": [
@@ -2991,6 +2992,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( M, N )"
 				]
 			],
 			"MINMN": [
@@ -3103,6 +3114,39 @@
 		}
 	},
 	"cgedmd": {
+		"args": [
+			"JOBS",
+			"JOBZ",
+			"JOBR",
+			"JOBF",
+			"WHTSVD",
+			"M",
+			"N",
+			"X",
+			"LDX",
+			"Y",
+			"LDY",
+			"NRNK",
+			"TOL",
+			"K",
+			"EIGS",
+			"Z",
+			"LDZ",
+			"RES",
+			"B",
+			"LDB",
+			"W",
+			"LDW",
+			"S",
+			"LDS",
+			"ZWORK",
+			"LZWORK",
+			"RWORK",
+			"LRWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
 		"checks": [
 			{
 				"cond": ".NOT. (SCCOLX .OR. SCCOLY .OR. LSAME(JOBS,'N'))",
@@ -3180,6 +3224,28 @@
 				"info": -26
 			}
 		],
+		"decl": {
+			"B": [
+				"LDB",
+				"*"
+			],
+			"IWORK": [
+				"*"
+			],
+			"S": [
+				"LDS",
+				"*"
+			],
+			"W": [
+				"LDW",
+				"*"
+			],
+			"Y": [
+				"LDY",
+				"*"
+			]
+		},
+		"kind": "subroutine",
 		"locals": {
 			"IMINWR": [
 				[
@@ -3355,9 +3421,72 @@
 			]
 		},
 		"package": "lapack",
-		"quick": []
+		"quick": [],
+		"types": {
+			"B": "COMPLEX",
+			"INFO": "INTEGER",
+			"IWORK": "INTEGER",
+			"JOBF": "CHARACTER",
+			"JOBR": "CHARACTER",
+			"JOBS": "CHARACTER",
+			"JOBZ": "CHARACTER",
+			"K": "INTEGER",
+			"LDB": "INTEGER",
+			"LDS": "INTEGER",
+			"LDW": "INTEGER",
+			"LDX": "INTEGER",
+			"LDY": "INTEGER",
+			"LDZ": "INTEGER",
+			"LIWORK": "INTEGER",
+			"LRWORK": "INTEGER",
+			"LZWORK": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"NRNK": "INTEGER",
+			"S": "COMPLEX",
+			"W": "COMPLEX",
+			"WHTSVD": "INTEGER",
+			"Y": "COMPLEX"
+		}
 	},
 	"cgedmdq": {
+		"args": [
+			"JOBS",
+			"JOBZ",
+			"JOBR",
+			"JOBQ",
+			"JOBT",
+			"JOBF",
+			"WHTSVD",
+			"M",
+			"N",
+			"F",
+			"LDF",
+			"X",
+			"LDX",
+			"Y",
+			"LDY",
+			"NRNK",
+			"TOL",
+			"K",
+			"EIGS",
+			"Z",
+			"LDZ",
+			"RES",
+			"B",
+			"LDB",
+			"V",
+			"LDV",
+			"S",
+			"LDS",
+			"ZWORK",
+			"LZWORK",
+			"WORK",
+			"LWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
 		"checks": [
 			{
 				"cond": ".NOT. (SCCOLX .OR. SCCOLY .OR. LSAME(JOBS,'N'))",
@@ -3447,6 +3576,32 @@
 				"info": -30
 			}
 		],
+		"decl": {
+			"B": [
+				"LDB",
+				"*"
+			],
+			"IWORK": [
+				"*"
+			],
+			"S": [
+				"LDS",
+				"*"
+			],
+			"V": [
+				"LDV",
+				"*"
+			],
+			"Y": [
+				"LDY",
+				"*"
+			],
+			"Z": [
+				"LDZ",
+				"*"
+			]
+		},
+		"kind": "subroutine",
 		"locals": {
 			"IMINWR": [
 				[
@@ -3541,7 +3696,7 @@
 			"MLWQR": [
 				[
 					"?",
-					"MAX(1,N) ! MINIMAL WORKSPACE LENGTH FOR CGEQRF."
+					"MAX(1,N)"
 				]
 			],
 			"SCCOLX": [
@@ -3606,7 +3761,37 @@
 			]
 		},
 		"package": "lapack",
-		"quick": []
+		"quick": [],
+		"types": {
+			"B": "COMPLEX",
+			"INFO": "INTEGER",
+			"IWORK": "INTEGER",
+			"JOBF": "CHARACTER",
+			"JOBQ": "CHARACTER",
+			"JOBR": "CHARACTER",
+			"JOBS": "CHARACTER",
+			"JOBT": "CHARACTER",
+			"JOBZ": "CHARACTER",
+			"K": "INTEGER",
+			"LDB": "INTEGER",
+			"LDF": "INTEGER",
+			"LDS": "INTEGER",
+			"LDV": "INTEGER",
+			"LDX": "INTEGER",
+			"LDY": "INTEGER",
+			"LDZ": "INTEGER",
+			"LIWORK": "INTEGER",
+			"LWORK": "INTEGER",
+			"LZWORK": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"NRNK": "INTEGER",
+			"S": "COMPLEX",
+			"V": "COMPLEX",
+			"WHTSVD": "INTEGER",
+			"Y": "COMPLEX",
+			"Z": "COMPLEX"
+		}
 	},
 	"cgeequ": {
 		"args": [
@@ -4668,7 +4853,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"TAU": "(N-1)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -5197,6 +5382,9 @@
 			"LDA": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -5425,7 +5613,8 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, M ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LE.0 .OR. ( N.GT.0 .AND. LWORK.LT.MAX( 1, M ) )",
+				"guard": ".NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -5446,7 +5635,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,M)",
+				">= 1",
+				">= M",
 				">= M*NB"
 			],
 			"M": [
@@ -6633,7 +6823,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LW ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "( LWORK.LT.LWMIN ) .AND. ( .NOT.LQUERY )",
 				"info": -13
 			}
 		],
@@ -6663,6 +6853,9 @@
 			],
 			"LDC": [
 				">= MAX(1,M)"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				">= 0"
@@ -6700,7 +6893,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -6713,10 +6906,26 @@
 					"M * MB"
 				]
 			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
 			"MB": [
 				[
 					null,
 					"INT( T( 2 ) )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"MN": [
@@ -6752,7 +6961,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN( M, N, K ).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			}
 		],
 		"types": {
@@ -7106,6 +7315,170 @@
 			"TRANSB": "CHARACTER"
 		}
 	},
+	"cgemmtr": {
+		"args": [
+			"UPLO",
+			"TRANSA",
+			"TRANSB",
+			"N",
+			"K",
+			"ALPHA",
+			"A",
+			"LDA",
+			"B",
+			"LDB",
+			"BETA",
+			"C",
+			"LDC"
+		],
+		"checks": [
+			{
+				"cond": "(.NOT. UPPER) .AND. (.NOT. LSAME(UPLO, 'L'))",
+				"info": 1
+			},
+			{
+				"cond": "(.NOT.NOTA) .AND. (.NOT.CONJA) .AND. (.NOT.LSAME(TRANSA,'T'))",
+				"info": 2
+			},
+			{
+				"cond": "(.NOT.NOTB) .AND. (.NOT.CONJB) .AND. (.NOT.LSAME(TRANSB,'T'))",
+				"info": 3
+			},
+			{
+				"cond": "N.LT.0",
+				"info": 4
+			},
+			{
+				"cond": "K.LT.0",
+				"info": 5
+			},
+			{
+				"cond": "LDA.LT.MAX(1,NROWA)",
+				"info": 8
+			},
+			{
+				"cond": "LDB.LT.MAX(1,NROWB)",
+				"info": 10
+			},
+			{
+				"cond": "LDC.LT.MAX(1,N)",
+				"info": 13
+			}
+		],
+		"decl": {
+			"A": [
+				"LDA",
+				"*"
+			],
+			"B": [
+				"LDB",
+				"*"
+			],
+			"C": [
+				"LDC",
+				"*"
+			]
+		},
+		"doc": {
+			"K": [
+				">= 0"
+			],
+			"LDA": [
+				">= MAX(1,N)",
+				">= MAX(1,K)"
+			],
+			"LDB": [
+				">= MAX(1,K)",
+				">= MAX(1,N)"
+			],
+			"LDC": [
+				">= MAX(1,N)"
+			],
+			"N": [
+				">= 0"
+			]
+		},
+		"docDims": {
+			"A": "(LDA,KA)",
+			"B": "(LDB,KB)",
+			"C": "(LDC,N)"
+		},
+		"kind": "subroutine",
+		"locals": {
+			"CONJA": [
+				[
+					null,
+					"LSAME(TRANSA,'C')"
+				]
+			],
+			"CONJB": [
+				[
+					null,
+					"LSAME(TRANSB,'C')"
+				]
+			],
+			"NOTA": [
+				[
+					null,
+					"LSAME(TRANSA,'N')"
+				]
+			],
+			"NOTB": [
+				[
+					null,
+					"LSAME(TRANSB,'N')"
+				]
+			],
+			"NROWA": [
+				[
+					"NOTA",
+					"N"
+				],
+				[
+					"ELSE",
+					"K"
+				]
+			],
+			"NROWB": [
+				[
+					"NOTB",
+					"K"
+				],
+				[
+					"ELSE",
+					"N"
+				]
+			],
+			"UPPER": [
+				[
+					null,
+					"LSAME(UPLO, 'U')"
+				]
+			]
+		},
+		"package": "blas",
+		"quick": [
+			{
+				"body": [],
+				"cond": "N.EQ.0"
+			}
+		],
+		"types": {
+			"A": "COMPLEX",
+			"ALPHA": "COMPLEX",
+			"B": "COMPLEX",
+			"BETA": "COMPLEX",
+			"C": "COMPLEX",
+			"K": "INTEGER",
+			"LDA": "INTEGER",
+			"LDB": "INTEGER",
+			"LDC": "INTEGER",
+			"N": "INTEGER",
+			"TRANSA": "CHARACTER",
+			"TRANSB": "CHARACTER",
+			"UPLO": "CHARACTER"
+		}
+	},
 	"cgemqr": {
 		"args": [
 			"SIDE",
@@ -7189,6 +7562,9 @@
 			"LDC": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -7216,7 +7592,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -7233,6 +7609,12 @@
 				[
 					null,
 					"INT( T( 2 ) )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"MN": [
@@ -7274,7 +7656,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN( M, N, K ).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			}
 		],
 		"types": {
@@ -7662,7 +8044,8 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LE.0 .OR. ( M.GT.0 .AND. LWORK.LT.MAX( 1, N ) )",
+				"guard": ".NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -7683,7 +8066,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,N)",
+				">= 1",
+				">= N",
 				">= N*NB"
 			],
 			"M": [
@@ -7972,6 +8356,11 @@
 			"LDA": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1",
+				">= N+NRHS-1",
+				">= NB*( N+NRHS+1 )"
+			],
 			"M": [
 				">= 0"
 			],
@@ -8042,7 +8431,7 @@
 					"K = 0",
 					"MAXC2NRMK = ZERO",
 					"RELMAXC2NRMK = ZERO",
-					"WORK( 1 ) = CMPLX( LWKOPT )"
+					"WORK( 1 ) = SROUNDUP_LWORK( LWKOPT )"
 				],
 				"cond": "MINMN.EQ.0"
 			}
@@ -8098,7 +8487,7 @@
 				"info": -6
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, N*NB ) ) .AND. ( .NOT.LQUERY ) .AND. ( .NOT.LMINWS )",
+				"cond": "( LWORK.LT.LWREQ ) .AND. ( .NOT.LQUERY ) .AND. ( .NOT.LMINWS )",
 				"info": -8
 			}
 		],
@@ -8117,6 +8506,9 @@
 		"doc": {
 			"LDA": [
 				">= MAX(1,M)"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				">= 0"
@@ -8167,6 +8559,12 @@
 				[
 					null,
 					"( TSIZE.EQ.-1 .OR. TSIZE.EQ.-2 .OR. LWORK.EQ.-1 .OR. LWORK.EQ.-2 )"
+				]
+			],
+			"LWREQ": [
+				[
+					null,
+					"MAX( 1, N*NB )"
 				]
 			],
 			"MB": [
@@ -8522,7 +8920,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -8543,7 +8941,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,N)",
+				">= 1",
+				">= N",
 				">= N*NB"
 			],
 			"M": [
@@ -8590,6 +8989,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"K.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"N"
 				]
 			]
 		},
@@ -10979,7 +11388,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "M.EQ.0 .OR. N.EQ.0"
+				"cond": "MINMN.EQ.0"
 			}
 		],
 		"types": {
@@ -11064,11 +11473,11 @@
 				"info": -12
 			},
 			{
-				"cond": "LWORK.LT.( M+N ) .AND. ( .NOT.LQUERY )",
+				"cond": "LWORK.LT.LWMIN .AND. ( .NOT.LQUERY )",
 				"info": -13
 			},
 			{
-				"cond": "LRWORK.LT.MAX( N, 6 ) .AND. ( .NOT.LQUERY )",
+				"cond": "LRWORK.LT.LRWMIN .AND. ( .NOT.LQUERY )",
 				"info": -15
 			},
 			{
@@ -11105,6 +11514,7 @@
 				">= MAX(1,MV)"
 			],
 			"LRWORK": [
+				">= 1",
 				">= MAX(6,N)"
 			],
 			"M": [
@@ -11144,13 +11554,39 @@
 			"LQUERY": [
 				[
 					null,
-					"( LWORK .EQ. -1 ) .OR. ( LRWORK .EQ. -1 )"
+					"( LWORK.EQ.-1 ) .OR. ( LRWORK.EQ.-1 )"
+				]
+			],
+			"LRWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 6, N )"
 				]
 			],
 			"LSVEC": [
 				[
 					null,
 					"LSAME( JOBU, 'U' ) .OR. LSAME( JOBU, 'F' )"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"M + N"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
 				]
 			],
 			"ONE": "1.0E0",
@@ -12264,6 +12700,9 @@
 			"LDB": [
 				">= MAX(1,M,N)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -12316,6 +12755,10 @@
 				]
 			],
 			"WSIZEM": [
+				[
+					"?",
+					"1"
+				],
 				[
 					"?",
 					"TSZM + LWM"
@@ -12391,7 +12834,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LWORKOPT ) ).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWORKOPT .AND. .NOT.LQUERY",
 				"info": -11
 			}
 		],
@@ -12414,6 +12857,10 @@
 			],
 			"LDT": [
 				">= NB2"
+			],
+			"LWORK": [
+				">= 1",
+				">= MAX( 1, LWT + LW1, MAX( LWT+N*N+LW2, LWT+N*N+N ) )"
 			],
 			"M": [
 				">= 0"
@@ -12441,7 +12888,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW1": [
@@ -12460,6 +12907,10 @@
 				[
 					"?",
 					"MAX( LWT + LW1, MAX( LWT+N*N+LW2, LWT+N*N+N ) )"
+				],
+				[
+					"?",
+					"MAX( 1, LWORKOPT )"
 				]
 			],
 			"LWT": [
@@ -12485,7 +12936,7 @@
 		"quick": [
 			{
 				"body": [
-					"WORK( 1 ) = CMPLX( LWORKOPT )"
+					"WORK( 1 ) = SROUNDUP_LWORK( LWORKOPT )"
 				],
 				"cond": "MIN( M, N ).EQ.0"
 			}
@@ -13053,7 +13504,7 @@
 				"info": -16
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -18
 			}
 		],
@@ -13104,6 +13555,9 @@
 			"LDVSR": [
 				">= 1",
 				">= N"
+			],
+			"LWORK": [
+				">= MAX(1,2*N)"
 			],
 			"N": [
 				">= 0"
@@ -13182,6 +13636,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N )"
 				]
 			],
 			"WANTST": [
@@ -13857,7 +14317,7 @@
 				"info": -13
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -15
 			}
 		],
@@ -13905,6 +14365,9 @@
 			"LDVR": [
 				">= 1",
 				">= N"
+			],
+			"LWORK": [
+				">= MAX(1,2*N)"
 			],
 			"N": [
 				">= 0"
@@ -13982,6 +14445,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N )"
 				]
 			]
 		},
@@ -14633,7 +15102,7 @@
 			"A": "(LDA,N)",
 			"B": "(LDB,N)",
 			"Q": "(LDQ,N)",
-			"WORK": "(LWORK)",
+			"WORK": "(MAX(1,LWORK))",
 			"Z": "(LDZ,N)"
 		},
 		"ilaenv": [
@@ -15466,6 +15935,9 @@
 				">= MAX(1,P)",
 				">= 1"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -15675,6 +16147,9 @@
 			],
 			"LDV": [
 				">= MAX(1,P)",
+				">= 1"
+			],
+			"LWORK": [
 				">= 1"
 			],
 			"M": [
@@ -19645,7 +20120,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"IWORK": "(MAX(1,LIWORK))",
-			"RWORK": "(LRWORK)",
+			"RWORK": "(MAX(1,LRWORK))",
 			"W": "(N)",
 			"WORK": "(MAX(1,LWORK))"
 		},
@@ -20073,13 +20548,16 @@
 				">= MAX(1,N)"
 			],
 			"LIWORK": [
-				">= MAX(1,10*N)"
+				">= 1",
+				">= 10*N"
 			],
 			"LRWORK": [
-				">= MAX(1,24*N)"
+				">= 1",
+				">= 24*N"
 			],
 			"LWORK": [
-				">= MAX(1,2*N)",
+				">= 1",
+				">= 2*N",
 				">= (NB+1)*N"
 			],
 			"M": [
@@ -20134,8 +20612,12 @@
 			],
 			"LIWMIN": [
 				[
-					null,
-					"MAX( 1, 10*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"10*N"
 				]
 			],
 			"LOWER": [
@@ -20152,14 +20634,22 @@
 			],
 			"LRWMIN": [
 				[
-					null,
-					"MAX( 1, 24*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"24*N"
 				]
 			],
 			"LWMIN": [
 				[
-					null,
-					"MAX( 1, 2*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"2*N"
 				]
 			],
 			"VALEIG": [
@@ -20329,10 +20819,15 @@
 				">= MAX(1,N)"
 			],
 			"LIWORK": [
-				">= MAX(1,10*N)"
+				">= 1",
+				">= 10*N"
 			],
 			"LRWORK": [
-				">= MAX(1,24*N)"
+				">= 1",
+				">= 24*N"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				"<= N"
@@ -20392,8 +20887,12 @@
 			],
 			"LIWMIN": [
 				[
-					null,
-					"MAX( 1, 10*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"10*N"
 				]
 			],
 			"LOWER": [
@@ -20410,13 +20909,21 @@
 			],
 			"LRWMIN": [
 				[
-					null,
-					"MAX( 1, 24*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"24*N"
 				]
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
 					"N + LHTRD + LWTRD"
 				]
 			],
@@ -22910,7 +23417,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.MAX( 2*N, 3*N-2 ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -22960,6 +23467,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N, 3*N-2 )"
 				]
 			]
 		},
@@ -23014,7 +23527,7 @@
 				"info": -5
 			},
 			{
-				"cond": "LTB.LT.( 4*N ) .AND. .NOT.TQUERY",
+				"cond": "LTB.LT.MAX( 1, 4*N ) .AND. .NOT.TQUERY",
 				"info": -7
 			},
 			{
@@ -23022,7 +23535,7 @@
 				"info": -11
 			},
 			{
-				"cond": "LWORK.LT.N .AND. .NOT.WQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.WQUERY",
 				"info": -13
 			}
 		],
@@ -23056,11 +23569,11 @@
 				">= MAX(1,N)"
 			],
 			"LTB": [
-				">= 4*N",
+				">= MAX(1,4*N)",
 				">= (3*NB+1)*N"
 			],
 			"LWORK": [
-				">= N",
+				">= MAX(1,N)",
 				">= N*NB"
 			],
 			"N": [
@@ -23075,10 +23588,16 @@
 			"B": "(LDB,NRHS)",
 			"IPIV": "(N)",
 			"IPIV2": "(N)",
-			"TB": "(LTB)"
+			"TB": "(MAX(1,LTB))"
 		},
 		"kind": "subroutine",
 		"locals": {
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, N )"
+				]
+			],
 			"TQUERY": [
 				[
 					null,
@@ -23400,7 +23919,7 @@
 				"info": -13
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -18
 			}
 		],
@@ -23486,6 +24005,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N )"
 				]
 			],
 			"NOFACT": [
@@ -24268,6 +24793,12 @@
 			"LDA": [
 				">= MAX(1,N)"
 			],
+			"LHOUS2": [
+				">= 1"
+			],
+			"LWORK": [
+				">= 1"
+			],
 			"N": [
 				">= 0"
 			]
@@ -24276,9 +24807,9 @@
 			"A": "(LDA,N)",
 			"D": "(N)",
 			"E": "(N-1)",
-			"HOUS2": "(LHOUS2)",
+			"HOUS2": "(MAX(1,LHOUS2))",
 			"TAU": "(N-KD)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -24296,7 +24827,11 @@
 			],
 			"LHMIN": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 3, 'CHETRD_2STAGE', VECT, N, KD, IB, -1 )"
 				]
 			],
@@ -24308,7 +24843,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 4, 'CHETRD_2STAGE', VECT, N, KD, IB, -1 )"
 				]
 			],
@@ -24403,6 +24942,9 @@
 			"LDAB": [
 				">= KD+1"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"N": [
 				">= 0"
 			]
@@ -24411,7 +24953,7 @@
 			"A": "(LDA,N)",
 			"AB": "(LDAB,N)",
 			"TAU": "(N-KD)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -24423,7 +24965,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.LE.KD+1",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 4, 'CHETRD_HE2HB', '', N, KD, -1, -1 )"
 				]
 			],
@@ -24581,7 +25127,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.( 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -24602,6 +25148,7 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
+				">= 1",
 				">= 2*N",
 				">= N*(1+NB)"
 			],
@@ -24628,6 +25175,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"2*N"
 				]
 			],
 			"UPPER": [
@@ -24692,11 +25249,11 @@
 				"info": -4
 			},
 			{
-				"cond": "LTB .LT. 4*N .AND. .NOT.TQUERY",
+				"cond": "LTB.LT.MAX( 1, 4*N ) .AND. .NOT.TQUERY",
 				"info": -6
 			},
 			{
-				"cond": "LWORK .LT. N .AND. .NOT.WQUERY",
+				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.WQUERY",
 				"info": -10
 			}
 		],
@@ -24723,11 +25280,11 @@
 				">= MAX(1,N)"
 			],
 			"LTB": [
-				">= 4*N",
+				">= MAX(1,4*N)",
 				">= (3*NB+1)*N"
 			],
 			"LWORK": [
-				">= N",
+				">= MAX(1,N)",
 				">= N*NB"
 			],
 			"N": [
@@ -24738,7 +25295,7 @@
 			"A": "(LDA,N)",
 			"IPIV": "(N)",
 			"IPIV2": "(N)",
-			"TB": "(LTB)"
+			"TB": "(MAX(1,LTB))"
 		},
 		"ilaenv": [
 			{
@@ -25097,7 +25654,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK .LT. MINSIZE .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.MINSIZE .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -25117,6 +25674,10 @@
 			"LDA": [
 				">= MAX(1,N)"
 			],
+			"LWORK": [
+				">= 1",
+				">= (N+NB+1)*(NB+3)"
+			],
 			"N": [
 				">= 0"
 			]
@@ -25124,7 +25685,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"IPIV": "(N)",
-			"WORK": "(N+NB+1)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -25144,7 +25705,11 @@
 			],
 			"MINSIZE": [
 				[
-					"NBMAX .GE. N",
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"NBMAX.GE.N",
 					"N"
 				],
 				[
@@ -25287,7 +25852,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK .LT. LWKOPT .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKOPT .AND. .NOT.LQUERY",
 				"info": -8
 			}
 		],
@@ -25311,6 +25876,7 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
+				">= 1",
 				">= (N+NB+1)*(NB+3)"
 			],
 			"N": [
@@ -25321,7 +25887,7 @@
 			"A": "(LDA,N)",
 			"E": "(N)",
 			"IPIV": "(N)",
-			"WORK": "(N+NB+1)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -25341,13 +25907,17 @@
 			],
 			"LWKOPT": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"( N+NB+1 ) * ( NB+3 )"
 				]
 			],
 			"NB": [
 				[
-					null,
+					"ELSE",
 					"MAX( 1, ILAENV( 1, 'CHETRI_3', UPLO, N, -1, -1, -1 ) )"
 				]
 			],
@@ -25866,7 +26436,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 3*N-2 ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -25894,7 +26464,8 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
-				">= MAX(1,3*N-2)"
+				">= 1",
+				">= 3*N-2"
 			],
 			"N": [
 				">= 0"
@@ -25917,6 +26488,16 @@
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LWKMIN": [
+				[
+					"MIN( N, NRHS ).EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"3*N-2"
+				]
+			],
 			"UPPER": [
 				[
 					null,
@@ -25928,7 +26509,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "N.EQ.0 .OR. NRHS.EQ.0"
+				"cond": "MIN( N, NRHS ).EQ.0"
 			}
 		],
 		"types": {
@@ -33530,7 +34111,7 @@
 				"info": -9
 			},
 			{
-				"cond": "LDT.LT.MAX( 1, MB)",
+				"cond": "LDT.LT.MAX( 1, MB )",
 				"info": -11
 			},
 			{
@@ -33538,7 +34119,7 @@
 				"info": -13
 			},
 			{
-				"cond": "( LWORK.LT.MAX(1,LW)).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -15
 			}
 		],
@@ -33570,8 +34151,9 @@
 				">= MB"
 			],
 			"LWORK": [
-				">= MAX(1,NB) * MB",
-				">= MAX(1,M) * MB"
+				">= 1",
+				">= MAX(1,NB*MB)",
+				">= MAX(1,M*MB)"
 			],
 			"M": [
 				">= 0"
@@ -33612,7 +34194,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.LT.0"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -33623,6 +34205,22 @@
 				[
 					"ELSE",
 					"M * MB"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"NOTRAN": [
@@ -33648,11 +34246,11 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N,K).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			},
 			{
 				"body": [
-					"CALL CGEMLQT( SIDE, TRANS, M, N, K, MB, A, LDA, T, LDT, C, LDC, WORK, INFO)"
+					"CALL CGEMLQT( SIDE, TRANS, M, N, K, MB, A, LDA, T, LDT, C, LDC, WORK, INFO )"
 				],
 				"cond": "(NB.LE.K).OR.(NB.GE.MAX(M,N,K))"
 			}
@@ -33725,7 +34323,7 @@
 				"info": -9
 			},
 			{
-				"cond": "LDT.LT.MAX( 1, NB)",
+				"cond": "LDT.LT.MAX( 1, NB )",
 				"info": -11
 			},
 			{
@@ -33733,7 +34331,7 @@
 				"info": -13
 			},
 			{
-				"cond": "( LWORK.LT.MAX(1,LW)).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -15
 			}
 		],
@@ -33769,8 +34367,9 @@
 				">= NB"
 			],
 			"LWORK": [
-				">= MAX(1,N)*NB",
-				">= MAX(1,MB)*NB"
+				">= 1",
+				">= MAX(1,N*NB)",
+				">= MAX(1,MB*NB)"
 			],
 			"M": [
 				">= 0"
@@ -33802,7 +34401,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.LT.0"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -33813,6 +34412,22 @@
 				[
 					"ELSE",
 					"M * NB"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"NOTRAN": [
@@ -33848,11 +34463,11 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N,K).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			},
 			{
 				"body": [
-					"CALL CGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO)"
+					"CALL CGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO )"
 				],
 				"cond": "(MB.LE.K).OR.(MB.GE.MAX(M,N,K))"
 			}
@@ -36387,7 +37002,7 @@
 			"ITEMP1": [
 				[
 					null,
-					"INT( NSR/SQRT( 1+2*NSR/( REAL( RCOST )/100*N ) ) )"
+					"INT( REAL( NSR )/SQRT( 1+2*REAL( NSR )/ ( REAL( RCOST )/100*REAL( N ) ) ) )"
 				],
 				[
 					null,
@@ -37186,6 +37801,144 @@
 			"WORK": "COMPLEX"
 		}
 	},
+	"clarf1f": {
+		"args": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"checks": [],
+		"decl": {
+			"C": [
+				"LDC",
+				"*"
+			],
+			"V": [
+				"*"
+			],
+			"WORK": [
+				"*"
+			]
+		},
+		"doc": {
+			"INCV": [
+				"< > 0"
+			],
+			"LDC": [
+				">= MAX(1,M)"
+			]
+		},
+		"docDims": {
+			"C": "(LDC,N)",
+			"V": "(1+(M-1)*ABS(INCV))",
+			"WORK": "(N)"
+		},
+		"docDimsCond": {
+			"V": {
+				"cases": {
+					"L": "(1+(M-1)*abs(INCV))",
+					"R": "(1+(N-1)*abs(INCV))"
+				},
+				"flag": "SIDE"
+			},
+			"WORK": {
+				"cases": {
+					"L": "(N)",
+					"R": "(M)"
+				},
+				"flag": "SIDE"
+			}
+		},
+		"kind": "subroutine",
+		"package": "lapack",
+		"quick": [],
+		"types": {
+			"C": "COMPLEX",
+			"INCV": "INTEGER",
+			"LDC": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"SIDE": "CHARACTER",
+			"TAU": "COMPLEX",
+			"V": "COMPLEX",
+			"WORK": "COMPLEX"
+		}
+	},
+	"clarf1l": {
+		"args": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"checks": [],
+		"decl": {
+			"C": [
+				"LDC",
+				"*"
+			],
+			"V": [
+				"*"
+			],
+			"WORK": [
+				"*"
+			]
+		},
+		"doc": {
+			"INCV": [
+				"> 0"
+			],
+			"LDC": [
+				">= MAX(1,M)"
+			]
+		},
+		"docDims": {
+			"C": "(LDC,N)",
+			"V": "(1+(M-1)*ABS(INCV))",
+			"WORK": "(N)"
+		},
+		"docDimsCond": {
+			"V": {
+				"cases": {
+					"L": "(1+(M-1)*abs(INCV))",
+					"R": "(1+(N-1)*abs(INCV))"
+				},
+				"flag": "SIDE"
+			},
+			"WORK": {
+				"cases": {
+					"L": "(N)",
+					"R": "(M)"
+				},
+				"flag": "SIDE"
+			}
+		},
+		"kind": "subroutine",
+		"package": "lapack",
+		"quick": [],
+		"types": {
+			"C": "COMPLEX",
+			"INCV": "INTEGER",
+			"LDC": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"SIDE": "CHARACTER",
+			"TAU": "COMPLEX",
+			"V": "COMPLEX",
+			"WORK": "COMPLEX"
+		}
+	},
 	"clarfb": {
 		"args": [
 			"SIDE",
@@ -37511,7 +38264,13 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "N.EQ.0"
+				"cond": "N.EQ.0.OR.K.EQ.0"
+			},
+			{
+				"body": [
+					"T(1,1) = TAU(1)"
+				],
+				"cond": "N.EQ.1.OR.K.EQ.1"
 			}
 		],
 		"types": {
@@ -38633,7 +39392,7 @@
 				"info": -8
 			},
 			{
-				"cond": "( LWORK.LT.M*MB) .AND. (.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -10
 			}
 		],
@@ -38658,6 +39417,7 @@
 				">= MB"
 			],
 			"LWORK": [
+				">= 1",
 				">= MB*M"
 			],
 			"M": [
@@ -38685,19 +39445,35 @@
 					null,
 					"( LWORK.EQ.-1 )"
 				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"M*MB"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
+				]
 			]
 		},
 		"package": "lapack",
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N).EQ.0"
+				"cond": "MINMN.EQ.0"
 			},
 			{
 				"body": [
 					"CALL CGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO)"
 				],
-				"cond": "(M.GE.N).OR.(NB.LE.M).OR.(NB.GE.N)"
+				"cond": "(M.GE.N) .OR. (NB.LE.M) .OR. (NB.GE.N)"
 			}
 		],
 		"types": {
@@ -39481,7 +40257,7 @@
 				"info": -10
 			},
 			{
-				"cond": ".NOT.LQUERY .AND. LWORK.LT.WORK( 1 )",
+				"cond": ".NOT.LQUERY .AND. LWORK.LT.LWMIN",
 				"info": -14
 			}
 		],
@@ -39512,6 +40288,7 @@
 				">= MAX (1,N)"
 			],
 			"LWORK": [
+				">= 1",
 				">= MAX"
 			],
 			"N": [
@@ -39525,7 +40302,7 @@
 			"A": "(LDA,N)",
 			"CNORM": "(N)",
 			"SCALE": "(NRHS)",
-			"WORK": "(LWORK)",
+			"WORK": "(MAX(1,LWORK))",
 			"X": "(LDX,NRHS)"
 		},
 		"ilaenv": [
@@ -39538,12 +40315,53 @@
 		],
 		"kind": "subroutine",
 		"locals": {
+			"LANRM": [
+				[
+					null,
+					"NBA * NBA"
+				]
+			],
 			"LQUERY": [
 				[
 					null,
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LSCALE": [
+				[
+					null,
+					"NBA * MAX( NBA, MIN( NRHS, NBRHS ) )"
+				]
+			],
+			"LWMIN": [
+				[
+					"MIN( N, NRHS ).EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"LSCALE + LANRM"
+				]
+			],
+			"NB": [
+				[
+					null,
+					"MAX( NBMIN, ILAENV( 1, 'CLATRS', '', N, N, -1, -1 ) )"
+				],
+				[
+					null,
+					"MIN( NBMAX, NB )"
+				]
+			],
+			"NBA": [
+				[
+					null,
+					"MAX( 1, (N + NB - 1) / NB )"
+				]
+			],
+			"NBMAX": "64",
+			"NBMIN": "8",
+			"NBRHS": "32",
 			"NOTRAN": [
 				[
 					null,
@@ -39678,7 +40496,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.(N*NB) .AND. (.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -10
 			}
 		],
@@ -39703,6 +40521,7 @@
 				">= NB"
 			],
 			"LWORK": [
+				">= 1",
 				">= NB*N"
 			],
 			"M": [
@@ -39730,19 +40549,35 @@
 					null,
 					"( LWORK.EQ.-1 )"
 				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"N*NB"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
+				]
 			]
 		},
 		"package": "lapack",
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N).EQ.0"
+				"cond": "MINMN.EQ.0"
 			},
 			{
 				"body": [
-					"CALL CGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO)"
+					"CALL CGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO )"
 				],
-				"cond": "(MB.LE.N).OR.(MB.GE.M)"
+				"cond": "(MB.LE.N) .OR. (MB.GE.M)"
 			}
 		],
 		"types": {
@@ -50910,7 +51745,7 @@
 			]
 		},
 		"docDims": {
-			"A": "(N*(N+1)/2)",
+			"A": "(NT)",
 			"B": "(LDB,N)"
 		},
 		"kind": "subroutine",
@@ -59922,6 +60757,9 @@
 			"LDT": [
 				">= MAX(1,MIN(NB,N))"
 			],
+			"LWORK": [
+				">= NBLOCAL * MAX(NBLOCAL,(N-NBLOCAL))"
+			],
 			"M": [
 				">= 0"
 			],
@@ -63318,7 +64156,7 @@
 			"E": "(N-1)",
 			"U": "(LDU,N)",
 			"VT": "(LDVT,NCVT)",
-			"WORK": "(4*(N-1))"
+			"WORK": "(LWORK)"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -66115,7 +66953,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, M, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -66145,7 +66983,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,M,N)",
+				">= 1",
+				">= MAX(M,N)",
 				">= (M+N)*NB"
 			],
 			"M": [
@@ -66189,6 +67028,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( M, N )"
 				]
 			],
 			"MINMN": [
@@ -66305,6 +67154,38 @@
 		}
 	},
 	"dgedmd": {
+		"args": [
+			"JOBS",
+			"JOBZ",
+			"JOBR",
+			"JOBF",
+			"WHTSVD",
+			"M",
+			"N",
+			"X",
+			"LDX",
+			"Y",
+			"LDY",
+			"NRNK",
+			"TOL",
+			"K",
+			"REIG",
+			"IMEIG",
+			"Z",
+			"LDZ",
+			"RES",
+			"B",
+			"LDB",
+			"W",
+			"LDW",
+			"S",
+			"LDS",
+			"WORK",
+			"LWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
 		"checks": [
 			{
 				"cond": ".NOT. (SCCOLX .OR. SCCOLY .OR. LSAME(JOBS,'N'))",
@@ -66377,10 +67258,38 @@
 				"info": -27
 			}
 		],
+		"decl": {
+			"B": [
+				"LDB",
+				"*"
+			],
+			"IMEIG": [
+				"*"
+			],
+			"IWORK": [
+				"*"
+			],
+			"RES": [
+				"*"
+			],
+			"S": [
+				"LDS",
+				"*"
+			],
+			"W": [
+				"LDW",
+				"*"
+			],
+			"Y": [
+				"LDY",
+				"*"
+			]
+		},
 		"dlamch": [
 			"O",
 			"S"
 		],
+		"kind": "subroutine",
 		"locals": {
 			"IMINWR": [
 				[
@@ -66530,9 +67439,72 @@
 			]
 		},
 		"package": "lapack",
-		"quick": []
+		"quick": [],
+		"types": {
+			"B": "REAL",
+			"IMEIG": "REAL",
+			"INFO": "INTEGER",
+			"IWORK": "INTEGER",
+			"JOBF": "CHARACTER",
+			"JOBR": "CHARACTER",
+			"JOBS": "CHARACTER",
+			"JOBZ": "CHARACTER",
+			"K": "INTEGER",
+			"LDB": "INTEGER",
+			"LDS": "INTEGER",
+			"LDW": "INTEGER",
+			"LDX": "INTEGER",
+			"LDY": "INTEGER",
+			"LDZ": "INTEGER",
+			"LIWORK": "INTEGER",
+			"LWORK": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"NRNK": "INTEGER",
+			"RES": "REAL",
+			"S": "REAL",
+			"W": "REAL",
+			"WHTSVD": "INTEGER",
+			"Y": "REAL"
+		}
 	},
 	"dgedmdq": {
+		"args": [
+			"JOBS",
+			"JOBZ",
+			"JOBR",
+			"JOBQ",
+			"JOBT",
+			"JOBF",
+			"WHTSVD",
+			"M",
+			"N",
+			"F",
+			"LDF",
+			"X",
+			"LDX",
+			"Y",
+			"LDY",
+			"NRNK",
+			"TOL",
+			"K",
+			"REIG",
+			"IMEIG",
+			"Z",
+			"LDZ",
+			"RES",
+			"B",
+			"LDB",
+			"V",
+			"LDV",
+			"S",
+			"LDS",
+			"WORK",
+			"LWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
 		"checks": [
 			{
 				"cond": ".NOT. (SCCOLX .OR. SCCOLY .OR. LSAME(JOBS,'N'))",
@@ -66617,6 +67589,38 @@
 				"info": -33
 			}
 		],
+		"decl": {
+			"B": [
+				"LDB",
+				"*"
+			],
+			"IMEIG": [
+				"*"
+			],
+			"IWORK": [
+				"*"
+			],
+			"RES": [
+				"*"
+			],
+			"S": [
+				"LDS",
+				"*"
+			],
+			"V": [
+				"LDV",
+				"*"
+			],
+			"Y": [
+				"LDY",
+				"*"
+			],
+			"Z": [
+				"LDZ",
+				"*"
+			]
+		},
+		"kind": "subroutine",
 		"locals": {
 			"IMINWR": [
 				[
@@ -66697,7 +67701,7 @@
 			"MLWQR": [
 				[
 					"?",
-					"MAX(1,N) ! MINIMAL WORKSPACE LENGTH FOR DGEQRF."
+					"MAX(1,N)"
 				]
 			],
 			"SCCOLX": [
@@ -66762,7 +67766,38 @@
 			]
 		},
 		"package": "lapack",
-		"quick": []
+		"quick": [],
+		"types": {
+			"B": "REAL",
+			"IMEIG": "REAL",
+			"INFO": "INTEGER",
+			"IWORK": "INTEGER",
+			"JOBF": "CHARACTER",
+			"JOBQ": "CHARACTER",
+			"JOBR": "CHARACTER",
+			"JOBS": "CHARACTER",
+			"JOBT": "CHARACTER",
+			"JOBZ": "CHARACTER",
+			"K": "INTEGER",
+			"LDB": "INTEGER",
+			"LDF": "INTEGER",
+			"LDS": "INTEGER",
+			"LDV": "INTEGER",
+			"LDX": "INTEGER",
+			"LDY": "INTEGER",
+			"LDZ": "INTEGER",
+			"LIWORK": "INTEGER",
+			"LWORK": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"NRNK": "INTEGER",
+			"RES": "REAL",
+			"S": "REAL",
+			"V": "REAL",
+			"WHTSVD": "INTEGER",
+			"Y": "REAL",
+			"Z": "REAL"
+		}
 	},
 	"dgeequ": {
 		"args": [
@@ -67889,7 +68924,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"TAU": "(N-1)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -68221,6 +69256,9 @@
 			"LDA": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -68449,7 +69487,8 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, M ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LE.0 .OR. ( N.GT.0 .AND. LWORK.LT.MAX( 1, M ) )",
+				"guard": ".NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -68470,7 +69509,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,M)",
+				">= 1",
+				">= M",
 				">= M*NB"
 			],
 			"M": [
@@ -69017,7 +70057,7 @@
 			"MAXWRK": [
 				[
 					null,
-					"0"
+					"1"
 				],
 				[
 					"?",
@@ -69714,7 +70754,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LW ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "LWORK.LT.LWMIN .AND. .NOT.LQUERY",
 				"info": -13
 			}
 		],
@@ -69744,6 +70784,9 @@
 			],
 			"LDC": [
 				">= MAX(1,M)"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				">= 0"
@@ -69781,7 +70824,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -69794,10 +70837,26 @@
 					"M * MB"
 				]
 			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
 			"MB": [
 				[
 					null,
 					"INT( T( 2 ) )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"MN": [
@@ -69833,7 +70892,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN( M, N, K ).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			}
 		],
 		"types": {
@@ -70175,6 +71234,158 @@
 			"TRANSB": "CHARACTER"
 		}
 	},
+	"dgemmtr": {
+		"args": [
+			"UPLO",
+			"TRANSA",
+			"TRANSB",
+			"N",
+			"K",
+			"ALPHA",
+			"A",
+			"LDA",
+			"B",
+			"LDB",
+			"BETA",
+			"C",
+			"LDC"
+		],
+		"checks": [
+			{
+				"cond": "(.NOT. UPPER) .AND. (.NOT. LSAME(UPLO, 'L'))",
+				"info": 1
+			},
+			{
+				"cond": "(.NOT.NOTA) .AND. (.NOT.LSAME(TRANSA,'C')) .AND. (.NOT.LSAME(TRANSA,'T'))",
+				"info": 2
+			},
+			{
+				"cond": "(.NOT.NOTB) .AND. (.NOT.LSAME(TRANSB,'C')) .AND. (.NOT.LSAME(TRANSB,'T'))",
+				"info": 3
+			},
+			{
+				"cond": "N.LT.0",
+				"info": 4
+			},
+			{
+				"cond": "K.LT.0",
+				"info": 5
+			},
+			{
+				"cond": "LDA.LT.MAX(1,NROWA)",
+				"info": 8
+			},
+			{
+				"cond": "LDB.LT.MAX(1,NROWB)",
+				"info": 10
+			},
+			{
+				"cond": "LDC.LT.MAX(1,N)",
+				"info": 13
+			}
+		],
+		"decl": {
+			"A": [
+				"LDA",
+				"*"
+			],
+			"B": [
+				"LDB",
+				"*"
+			],
+			"C": [
+				"LDC",
+				"*"
+			]
+		},
+		"doc": {
+			"K": [
+				">= 0"
+			],
+			"LDA": [
+				">= MAX(1,N)",
+				">= MAX(1,K)"
+			],
+			"LDB": [
+				">= MAX(1,K)",
+				">= MAX(1,N)"
+			],
+			"LDC": [
+				">= MAX(1,N)"
+			],
+			"N": [
+				">= 0"
+			]
+		},
+		"docDims": {
+			"A": "(LDA,KA)",
+			"B": "(LDB,KB)",
+			"C": "(LDC,N)"
+		},
+		"kind": "subroutine",
+		"locals": {
+			"NOTA": [
+				[
+					null,
+					"LSAME(TRANSA,'N')"
+				]
+			],
+			"NOTB": [
+				[
+					null,
+					"LSAME(TRANSB,'N')"
+				]
+			],
+			"NROWA": [
+				[
+					"NOTA",
+					"N"
+				],
+				[
+					"ELSE",
+					"K"
+				]
+			],
+			"NROWB": [
+				[
+					"NOTB",
+					"K"
+				],
+				[
+					"ELSE",
+					"N"
+				]
+			],
+			"UPPER": [
+				[
+					null,
+					"LSAME(UPLO, 'U')"
+				]
+			]
+		},
+		"package": "blas",
+		"quick": [
+			{
+				"body": [],
+				"cond": "N.EQ.0"
+			}
+		],
+		"types": {
+			"A": "DOUBLE PRECISION",
+			"ALPHA": "DOUBLE PRECISION",
+			"B": "DOUBLE PRECISION",
+			"BETA": "DOUBLE PRECISION",
+			"C": "DOUBLE PRECISION",
+			"K": "INTEGER",
+			"LDA": "INTEGER",
+			"LDB": "INTEGER",
+			"LDC": "INTEGER",
+			"N": "INTEGER",
+			"TRANSA": "CHARACTER",
+			"TRANSB": "CHARACTER",
+			"UPLO": "CHARACTER"
+		}
+	},
 	"dgemqr": {
 		"args": [
 			"SIDE",
@@ -70226,7 +71437,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LW ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "LWORK.LT.LWMIN .AND. .NOT.LQUERY",
 				"info": -13
 			}
 		],
@@ -70258,6 +71469,9 @@
 			"LDC": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -70285,7 +71499,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -70298,10 +71512,26 @@
 					"MB * NB"
 				]
 			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
 			"MB": [
 				[
 					null,
 					"INT( T( 2 ) )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"MN": [
@@ -70343,7 +71573,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN( M, N, K ).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			}
 		],
 		"types": {
@@ -70731,7 +71961,8 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LE.0 .OR. ( M.GT.0 .AND. LWORK.LT.MAX( 1, N ) )",
+				"guard": ".NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -70752,7 +71983,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,N)",
+				">= 1",
+				">= N",
 				">= N*NB"
 			],
 			"M": [
@@ -71036,6 +72268,11 @@
 			"LDA": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1",
+				">= (3*N+NRHS-1)",
+				">= (2*N + NB*( N+NRHS+1 ))"
+			],
 			"M": [
 				">= 0"
 			],
@@ -71160,7 +72397,7 @@
 				"info": -6
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, N*NB ) ) .AND. ( .NOT.LQUERY ) .AND. ( .NOT.LMINWS )",
+				"cond": "( LWORK.LT.LWREQ ) .AND. ( .NOT.LQUERY ) .AND. ( .NOT.LMINWS )",
 				"info": -8
 			}
 		],
@@ -71179,6 +72416,9 @@
 		"doc": {
 			"LDA": [
 				">= MAX(1,M)"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				">= 0"
@@ -71229,6 +72469,12 @@
 				[
 					null,
 					"( TSIZE.EQ.-1 .OR. TSIZE.EQ.-2 .OR. LWORK.EQ.-1 .OR. LWORK.EQ.-2 )"
+				]
+			],
+			"LWREQ": [
+				[
+					null,
+					"MAX( 1, N*NB )"
 				]
 			],
 			"MB": [
@@ -71584,7 +72830,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -71605,7 +72851,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,N)",
+				">= 1",
+				">= N",
 				">= N*NB"
 			],
 			"M": [
@@ -71652,6 +72899,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"K.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"N"
 				]
 			]
 		},
@@ -74089,7 +75346,7 @@
 				"info": -12
 			},
 			{
-				"cond": "LWORK.LT.MAX( M+N, 6 )",
+				"cond": "LWORK.LT.LWMIN .AND. ( .NOT.LQUERY )",
 				"info": -13
 			},
 			{
@@ -74127,6 +75384,10 @@
 				">= MAX(1,N)",
 				">= MAX(1,MV)"
 			],
+			"LWORK": [
+				">= 1",
+				">= MAX(6,M+N)"
+			],
 			"M": [
 				">= 0"
 			],
@@ -74138,7 +75399,7 @@
 			"A": "(LDA,N)",
 			"SVA": "(N)",
 			"V": "(LDV,N)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -74160,10 +75421,32 @@
 					"LSAME( JOBA, 'L' )"
 				]
 			],
+			"LQUERY": [
+				[
+					null,
+					"( LWORK.EQ.-1 )"
+				]
+			],
 			"LSVEC": [
 				[
 					null,
 					"LSAME( JOBU, 'U' )"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 6, M+N )"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
 				]
 			],
 			"ONE": "1.0D0",
@@ -75297,6 +76580,9 @@
 			"LDB": [
 				">= MAX(1,M,N)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -75349,6 +76635,10 @@
 				]
 			],
 			"WSIZEM": [
+				[
+					"?",
+					"1"
+				],
 				[
 					"?",
 					"TSZM + LWM"
@@ -75424,7 +76714,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LWORKOPT ) ).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWORKOPT .AND. .NOT.LQUERY",
 				"info": -11
 			}
 		],
@@ -75447,6 +76737,10 @@
 			],
 			"LDT": [
 				">= NB2"
+			],
+			"LWORK": [
+				">= 1",
+				">= MAX( 1, LWT + LW1, MAX( LWT+N*N+LW2, LWT+N*N+N ) )"
 			],
 			"M": [
 				">= 0"
@@ -75474,7 +76768,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW1": [
@@ -75493,6 +76787,10 @@
 				[
 					"?",
 					"MAX( LWT + LW1, MAX( LWT+N*N+LW2, LWT+N*N+N ) )"
+				],
+				[
+					"?",
+					"MAX( 1, LWORKOPT )"
 				]
 			],
 			"LWT": [
@@ -75940,7 +77238,7 @@
 			],
 			"LWORK": [
 				">= 1",
-				">= 8*N+16"
+				">= MAX(8*N,6*N+16)"
 			],
 			"N": [
 				">= 0"
@@ -76149,7 +77447,7 @@
 				"info": -17
 			},
 			{
-				"cond": "LWORK.LT.6*N+16 .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -19
 			}
 		],
@@ -76204,6 +77502,10 @@
 			"LDVSR": [
 				">= 1",
 				">= N"
+			],
+			"LWORK": [
+				">= 1",
+				">= 6*N+16"
 			],
 			"N": [
 				">= 0"
@@ -76282,6 +77584,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"6*N+16"
 				]
 			],
 			"WANTST": [
@@ -76965,7 +78277,7 @@
 				"info": -14
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 8*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -16
 			}
 		],
@@ -77094,6 +78406,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 8*N )"
 				]
 			]
 		},
@@ -77748,7 +79066,7 @@
 			"A": "(LDA,N)",
 			"B": "(LDB,N)",
 			"Q": "(LDQ,N)",
-			"WORK": "(LWORK)",
+			"WORK": "(MAX(1,LWORK))",
 			"Z": "(LDZ,N)"
 		},
 		"ilaenv": [
@@ -78581,6 +79899,9 @@
 				">= MAX(1,P)",
 				">= 1"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -78784,6 +80105,9 @@
 			],
 			"LDV": [
 				">= MAX(1,P)",
+				">= 1"
+			],
+			"LWORK": [
 				">= 1"
 			],
 			"M": [
@@ -85218,7 +86542,7 @@
 				"info": -9
 			},
 			{
-				"cond": "LDT.LT.MAX( 1, MB)",
+				"cond": "LDT.LT.MAX( 1, MB )",
 				"info": -11
 			},
 			{
@@ -85226,7 +86550,7 @@
 				"info": -13
 			},
 			{
-				"cond": "( LWORK.LT.MAX(1,LW)).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -15
 			}
 		],
@@ -85261,8 +86585,9 @@
 				">= MB"
 			],
 			"LWORK": [
-				">= MAX(1,NB) * MB",
-				">= MAX(1,M) * MB"
+				">= 1",
+				">= MAX(1,NB*MB)",
+				">= MAX(1,M*MB)"
 			],
 			"M": [
 				">= 0"
@@ -85303,7 +86628,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.LT.0"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -85314,6 +86639,22 @@
 				[
 					"ELSE",
 					"M * MB"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"NOTRAN": [
@@ -85339,7 +86680,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N,K).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			},
 			{
 				"body": [
@@ -85416,7 +86757,7 @@
 				"info": -9
 			},
 			{
-				"cond": "LDT.LT.MAX( 1, NB)",
+				"cond": "LDT.LT.MAX( 1, NB )",
 				"info": -11
 			},
 			{
@@ -85424,7 +86765,7 @@
 				"info": -13
 			},
 			{
-				"cond": "( LWORK.LT.MAX(1,LW)).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -15
 			}
 		],
@@ -85460,8 +86801,9 @@
 				">= NB"
 			],
 			"LWORK": [
-				">= MAX(1,N)*NB",
-				">= MAX(1,MB)*NB"
+				">= 1",
+				">= MAX(1,N*NB)",
+				">= MAX(1,MB*NB)"
 			],
 			"M": [
 				">= 0"
@@ -85493,7 +86835,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.LT.0"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -85504,6 +86846,22 @@
 				[
 					"ELSE",
 					"MB * NB"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"NOTRAN": [
@@ -85539,11 +86897,11 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N,K).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			},
 			{
 				"body": [
-					"CALL DGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO)"
+					"CALL DGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO )"
 				],
 				"cond": "(MB.LE.K).OR.(MB.GE.MAX(M,N,K))"
 			}
@@ -88982,6 +90340,144 @@
 			"WORK": "DOUBLE PRECISION"
 		}
 	},
+	"dlarf1f": {
+		"args": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"checks": [],
+		"decl": {
+			"C": [
+				"LDC",
+				"*"
+			],
+			"V": [
+				"*"
+			],
+			"WORK": [
+				"*"
+			]
+		},
+		"doc": {
+			"INCV": [
+				"< > 0"
+			],
+			"LDC": [
+				">= MAX(1,M)"
+			]
+		},
+		"docDims": {
+			"C": "(LDC,N)",
+			"V": "(1+(M-1)*ABS(INCV))",
+			"WORK": "(N)"
+		},
+		"docDimsCond": {
+			"V": {
+				"cases": {
+					"L": "(1+(M-1)*abs(INCV))",
+					"R": "(1+(N-1)*abs(INCV))"
+				},
+				"flag": "SIDE"
+			},
+			"WORK": {
+				"cases": {
+					"L": "(N)",
+					"R": "(M)"
+				},
+				"flag": "SIDE"
+			}
+		},
+		"kind": "subroutine",
+		"package": "lapack",
+		"quick": [],
+		"types": {
+			"C": "DOUBLE PRECISION",
+			"INCV": "INTEGER",
+			"LDC": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"SIDE": "CHARACTER",
+			"TAU": "DOUBLE PRECISION",
+			"V": "DOUBLE PRECISION",
+			"WORK": "DOUBLE PRECISION"
+		}
+	},
+	"dlarf1l": {
+		"args": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"checks": [],
+		"decl": {
+			"C": [
+				"LDC",
+				"*"
+			],
+			"V": [
+				"*"
+			],
+			"WORK": [
+				"*"
+			]
+		},
+		"doc": {
+			"INCV": [
+				"< > 0"
+			],
+			"LDC": [
+				">= MAX(1,M)"
+			]
+		},
+		"docDims": {
+			"C": "(LDC,N)",
+			"V": "(1+(M-1)*ABS(INCV))",
+			"WORK": "(N)"
+		},
+		"docDimsCond": {
+			"V": {
+				"cases": {
+					"L": "(1+(M-1)*abs(INCV))",
+					"R": "(1+(N-1)*abs(INCV))"
+				},
+				"flag": "SIDE"
+			},
+			"WORK": {
+				"cases": {
+					"L": "(N)",
+					"R": "(M)"
+				},
+				"flag": "SIDE"
+			}
+		},
+		"kind": "subroutine",
+		"package": "lapack",
+		"quick": [],
+		"types": {
+			"C": "DOUBLE PRECISION",
+			"INCV": "INTEGER",
+			"LDC": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"SIDE": "CHARACTER",
+			"TAU": "DOUBLE PRECISION",
+			"V": "DOUBLE PRECISION",
+			"WORK": "DOUBLE PRECISION"
+		}
+	},
 	"dlarfb": {
 		"args": [
 			"SIDE",
@@ -89316,7 +90812,13 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "N.EQ.0"
+				"cond": "N.EQ.0.OR.K.EQ.0"
+			},
+			{
+				"body": [
+					"T(1,1) = TAU(1)"
+				],
+				"cond": "N.EQ.1.OR.K.EQ.1"
 			}
 		],
 		"types": {
@@ -93221,7 +94723,7 @@
 				"info": -8
 			},
 			{
-				"cond": "( LWORK.LT.M*MB) .AND. (.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -10
 			}
 		],
@@ -93246,6 +94748,7 @@
 				">= MB"
 			],
 			"LWORK": [
+				">= 1",
 				">= MB*M"
 			],
 			"M": [
@@ -93273,19 +94776,35 @@
 					null,
 					"( LWORK.EQ.-1 )"
 				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"M*MB"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
+				]
 			]
 		},
 		"package": "lapack",
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N).EQ.0"
+				"cond": "MINMN.EQ.0"
 			},
 			{
 				"body": [
-					"CALL DGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO)"
+					"CALL DGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO )"
 				],
-				"cond": "(M.GE.N).OR.(NB.LE.M).OR.(NB.GE.N)"
+				"cond": "(M.GE.N) .OR. (NB.LE.M) .OR. (NB.GE.N)"
 			}
 		],
 		"types": {
@@ -94226,7 +95745,7 @@
 				"info": -10
 			},
 			{
-				"cond": ".NOT.LQUERY .AND. LWORK.LT.WORK( 1 )",
+				"cond": ".NOT.LQUERY .AND. LWORK.LT.LWMIN",
 				"info": -14
 			}
 		],
@@ -94261,6 +95780,7 @@
 				">= MAX (1,N)"
 			],
 			"LWORK": [
+				">= 1",
 				">= MAX"
 			],
 			"N": [
@@ -94274,7 +95794,7 @@
 			"A": "(LDA,N)",
 			"CNORM": "(N)",
 			"SCALE": "(NRHS)",
-			"WORK": "(LWORK)",
+			"WORK": "(MAX(1,LWORK))",
 			"X": "(LDX,NRHS)"
 		},
 		"ilaenv": [
@@ -94287,12 +95807,52 @@
 		],
 		"kind": "subroutine",
 		"locals": {
+			"LANRM": [
+				[
+					null,
+					"NBA * NBA"
+				]
+			],
 			"LQUERY": [
 				[
 					null,
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LSCALE": [
+				[
+					null,
+					"NBA * MAX( NBA, MIN( NRHS, NBRHS ) )"
+				]
+			],
+			"LWMIN": [
+				[
+					"MIN( N, NRHS ).EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"LSCALE + LANRM"
+				]
+			],
+			"NB": [
+				[
+					null,
+					"MAX( 8, ILAENV( 1, 'DLATRS', '', N, N, -1, -1 ) )"
+				],
+				[
+					null,
+					"MIN( NBMAX, NB )"
+				]
+			],
+			"NBA": [
+				[
+					null,
+					"MAX( 1, (N + NB - 1) / NB )"
+				]
+			],
+			"NBMAX": "64",
+			"NBRHS": "32",
 			"NOTRAN": [
 				[
 					null,
@@ -94427,7 +95987,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.(N*NB) .AND. (.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -10
 			}
 		],
@@ -94452,6 +96012,7 @@
 				">= NB"
 			],
 			"LWORK": [
+				">= 1",
 				">= NB*N"
 			],
 			"M": [
@@ -94479,19 +96040,35 @@
 					null,
 					"( LWORK.EQ.-1 )"
 				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"N*NB"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
+				]
 			]
 		},
 		"package": "lapack",
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N).EQ.0"
+				"cond": "MINMN.EQ.0"
 			},
 			{
 				"body": [
-					"CALL DGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO)"
+					"CALL DGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO )"
 				],
-				"cond": "(MB.LE.N).OR.(MB.GE.M)"
+				"cond": "(MB.LE.N) .OR. (MB.GE.M)"
 			}
 		],
 		"types": {
@@ -98119,6 +99696,9 @@
 			],
 			"LDT": [
 				">= MAX(1,MIN(NB,N))"
+			],
+			"LWORK": [
+				">= NBLOCAL * MAX(NBLOCAL,(N-NBLOCAL))"
 			],
 			"M": [
 				">= 0"
@@ -112311,7 +113891,8 @@
 		},
 		"docDims": {
 			"A": "(LDA,N)",
-			"W": "(N)"
+			"W": "(N)",
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -112466,7 +114047,7 @@
 			"A": "(LDA,N)",
 			"IWORK": "(MAX(1,LIWORK))",
 			"W": "(N)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -112844,10 +114425,12 @@
 				">= MAX(1,N)"
 			],
 			"LIWORK": [
-				">= MAX(1,10*N)"
+				">= 1",
+				">= 10*N"
 			],
 			"LWORK": [
-				">= MAX(1,26*N)",
+				">= 1",
+				">= 26*N",
 				">= (NB+6)*N"
 			],
 			"M": [
@@ -112901,8 +114484,12 @@
 			],
 			"LIWMIN": [
 				[
-					null,
-					"MAX( 1, 10*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"10*N"
 				]
 			],
 			"LOWER": [
@@ -112919,8 +114506,12 @@
 			],
 			"LWMIN": [
 				[
-					null,
-					"MAX( 1, 26*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"26*N"
 				]
 			],
 			"VALEIG": [
@@ -113083,7 +114674,11 @@
 				">= MAX(1,N)"
 			],
 			"LIWORK": [
-				">= MAX(1,10*N)"
+				">= 1",
+				">= 10*N"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				"<= N"
@@ -113142,8 +114737,12 @@
 			],
 			"LIWMIN": [
 				[
-					null,
-					"MAX( 1, 10*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"10*N"
 				]
 			],
 			"LOWER": [
@@ -113160,7 +114759,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
 					"MAX( 26*N, 5*N + LHTRD + LWTRD )"
 				]
 			],
@@ -115611,7 +117214,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.MAX(2*N, 3*N-2) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -115661,6 +117264,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N, 3*N-2 )"
 				]
 			]
 		},
@@ -115715,7 +117324,7 @@
 				"info": -5
 			},
 			{
-				"cond": "LTB.LT.( 4*N ) .AND. .NOT.TQUERY",
+				"cond": "LTB.LT.MAX( 1, 4*N ) .AND. .NOT.TQUERY",
 				"info": -7
 			},
 			{
@@ -115723,7 +117332,7 @@
 				"info": -11
 			},
 			{
-				"cond": "LWORK.LT.N .AND. .NOT.WQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.WQUERY",
 				"info": -13
 			}
 		],
@@ -115757,11 +117366,11 @@
 				">= MAX(1,N)"
 			],
 			"LTB": [
-				">= 4*N",
+				">= MAX(1,4*N)",
 				">= (3*NB+1)*N"
 			],
 			"LWORK": [
-				">= N",
+				">= MAX(1,N)",
 				">= N*NB"
 			],
 			"N": [
@@ -115776,10 +117385,16 @@
 			"B": "(LDB,NRHS)",
 			"IPIV": "(N)",
 			"IPIV2": "(N)",
-			"TB": "(LTB)"
+			"TB": "(MAX(1,LTB))"
 		},
 		"kind": "subroutine",
 		"locals": {
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, N )"
+				]
+			],
 			"TQUERY": [
 				[
 					null,
@@ -116091,7 +117706,7 @@
 				"info": -13
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 3*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -18
 			}
 		],
@@ -116180,6 +117795,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 3*N )"
 				]
 			],
 			"NOFACT": [
@@ -116972,6 +118593,12 @@
 			"LDA": [
 				">= MAX(1,N)"
 			],
+			"LHOUS2": [
+				">= 1"
+			],
+			"LWORK": [
+				">= 1"
+			],
 			"N": [
 				">= 0"
 			]
@@ -116980,9 +118607,9 @@
 			"A": "(LDA,N)",
 			"D": "(N)",
 			"E": "(N-1)",
-			"HOUS2": "(LHOUS2)",
+			"HOUS2": "(MAX(1,LHOUS2))",
 			"TAU": "(N-KD)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -117000,7 +118627,11 @@
 			],
 			"LHMIN": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 3, 'DSYTRD_2STAGE', VECT, N, KD, IB, -1 )"
 				]
 			],
@@ -117012,7 +118643,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 4, 'DSYTRD_2STAGE', VECT, N, KD, IB, -1 )"
 				]
 			],
@@ -117107,6 +118742,9 @@
 			"LDAB": [
 				">= KD+1"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"N": [
 				">= 0"
 			]
@@ -117115,7 +118753,7 @@
 			"A": "(LDA,N)",
 			"AB": "(LDAB,N)",
 			"TAU": "(N-KD)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -117127,7 +118765,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.LE.KD+1",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 4, 'DSYTRD_SY2SB', ' ', N, KD, -1, -1 )"
 				]
 			],
@@ -117285,7 +118927,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -117306,7 +118948,8 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
-				">= MAX(1,2*N)",
+				">= 1",
+				">= 2*N",
 				">= N*(1+NB)"
 			],
 			"N": [
@@ -117332,6 +118975,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"2*N"
 				]
 			],
 			"UPPER": [
@@ -117394,11 +119047,11 @@
 				"info": -4
 			},
 			{
-				"cond": "LTB .LT. 4*N .AND. .NOT.TQUERY",
+				"cond": "LTB.LT.MAX( 1, 4*N ) .AND. .NOT.TQUERY",
 				"info": -6
 			},
 			{
-				"cond": "LWORK .LT. N .AND. .NOT.WQUERY",
+				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.WQUERY",
 				"info": -10
 			}
 		],
@@ -117425,11 +119078,11 @@
 				">= MAX(1,N)"
 			],
 			"LTB": [
-				">= 4*N",
+				">= MAX(1,4*N)",
 				">= (3*NB+1)*N"
 			],
 			"LWORK": [
-				">= N",
+				">= MAX(1,N)",
 				">= N*NB"
 			],
 			"N": [
@@ -117440,7 +119093,7 @@
 			"A": "(LDA,N)",
 			"IPIV": "(N)",
 			"IPIV2": "(N)",
-			"TB": "(LTB)"
+			"TB": "(MAX(1,LTB))"
 		},
 		"ilaenv": [
 			{
@@ -117799,7 +119452,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK .LT. MINSIZE .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.MINSIZE .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -117819,6 +119472,10 @@
 			"LDA": [
 				">= MAX(1,N)"
 			],
+			"LWORK": [
+				">= 1",
+				">= (N+NB+1)*(NB+3)"
+			],
 			"N": [
 				">= 0"
 			]
@@ -117826,7 +119483,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"IPIV": "(N)",
-			"WORK": "(N+NB+1)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -117846,7 +119503,11 @@
 			],
 			"MINSIZE": [
 				[
-					"NBMAX .GE. N",
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"NBMAX.GE.N",
 					"N"
 				],
 				[
@@ -117989,7 +119650,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK .LT. LWKOPT .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKOPT .AND. .NOT.LQUERY",
 				"info": -8
 			}
 		],
@@ -118013,6 +119674,7 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
+				">= 1",
 				">= (N+NB+1)*(NB+3)"
 			],
 			"N": [
@@ -118023,7 +119685,7 @@
 			"A": "(LDA,N)",
 			"E": "(N)",
 			"IPIV": "(N)",
-			"WORK": "(N+NB+1)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -118043,13 +119705,17 @@
 			],
 			"LWKOPT": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"( N+NB+1 ) * ( NB+3 )"
 				]
 			],
 			"NB": [
 				[
-					null,
+					"ELSE",
 					"MAX( 1, ILAENV( 1, 'DSYTRI_3', UPLO, N, -1, -1, -1 ) )"
 				]
 			],
@@ -118568,7 +120234,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 3*N-2 ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -118596,7 +120262,8 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
-				">= MAX(1,3*N-2)"
+				">= 1",
+				">= 3*N-2"
 			],
 			"N": [
 				">= 0"
@@ -118619,6 +120286,16 @@
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LWKMIN": [
+				[
+					"MIN( N, NRHS ).EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"3*N-2"
+				]
+			],
 			"UPPER": [
 				[
 					null,
@@ -118630,7 +120307,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "N.EQ.0 .OR. NRHS.EQ.0"
+				"cond": "MIN( N, NRHS ).EQ.0"
 			}
 		],
 		"types": {
@@ -126946,7 +128623,7 @@
 			"E": "(N-1)",
 			"U": "(LDU,N)",
 			"VT": "(LDVT,NCVT)",
-			"WORK": "(4*N)"
+			"WORK": "(LWORK)"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -129833,7 +131510,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, M, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -129863,7 +131540,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,M,N)",
+				">= 1",
+				">= MAX(M,N)",
 				">= (M+N)*NB"
 			],
 			"M": [
@@ -129907,6 +131585,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( M, N )"
 				]
 			],
 			"MINMN": [
@@ -130019,6 +131707,38 @@
 		}
 	},
 	"sgedmd": {
+		"args": [
+			"JOBS",
+			"JOBZ",
+			"JOBR",
+			"JOBF",
+			"WHTSVD",
+			"M",
+			"N",
+			"X",
+			"LDX",
+			"Y",
+			"LDY",
+			"NRNK",
+			"TOL",
+			"K",
+			"REIG",
+			"IMEIG",
+			"Z",
+			"LDZ",
+			"RES",
+			"B",
+			"LDB",
+			"W",
+			"LDW",
+			"S",
+			"LDS",
+			"WORK",
+			"LWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
 		"checks": [
 			{
 				"cond": ".NOT. (SCCOLX .OR. SCCOLY .OR. LSAME(JOBS,'N'))",
@@ -130091,6 +131811,34 @@
 				"info": -27
 			}
 		],
+		"decl": {
+			"B": [
+				"LDB",
+				"*"
+			],
+			"IMEIG": [
+				"*"
+			],
+			"IWORK": [
+				"*"
+			],
+			"RES": [
+				"*"
+			],
+			"S": [
+				"LDS",
+				"*"
+			],
+			"W": [
+				"LDW",
+				"*"
+			],
+			"Y": [
+				"LDY",
+				"*"
+			]
+		},
+		"kind": "subroutine",
 		"locals": {
 			"IMINWR": [
 				[
@@ -130240,9 +131988,72 @@
 			]
 		},
 		"package": "lapack",
-		"quick": []
+		"quick": [],
+		"types": {
+			"B": "REAL",
+			"IMEIG": "REAL",
+			"INFO": "INTEGER",
+			"IWORK": "INTEGER",
+			"JOBF": "CHARACTER",
+			"JOBR": "CHARACTER",
+			"JOBS": "CHARACTER",
+			"JOBZ": "CHARACTER",
+			"K": "INTEGER",
+			"LDB": "INTEGER",
+			"LDS": "INTEGER",
+			"LDW": "INTEGER",
+			"LDX": "INTEGER",
+			"LDY": "INTEGER",
+			"LDZ": "INTEGER",
+			"LIWORK": "INTEGER",
+			"LWORK": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"NRNK": "INTEGER",
+			"RES": "REAL",
+			"S": "REAL",
+			"W": "REAL",
+			"WHTSVD": "INTEGER",
+			"Y": "REAL"
+		}
 	},
 	"sgedmdq": {
+		"args": [
+			"JOBS",
+			"JOBZ",
+			"JOBR",
+			"JOBQ",
+			"JOBT",
+			"JOBF",
+			"WHTSVD",
+			"M",
+			"N",
+			"F",
+			"LDF",
+			"X",
+			"LDX",
+			"Y",
+			"LDY",
+			"NRNK",
+			"TOL",
+			"K",
+			"REIG",
+			"IMEIG",
+			"Z",
+			"LDZ",
+			"RES",
+			"B",
+			"LDB",
+			"V",
+			"LDV",
+			"S",
+			"LDS",
+			"WORK",
+			"LWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
 		"checks": [
 			{
 				"cond": ".NOT. (SCCOLX .OR. SCCOLY .OR. LSAME(JOBS,'N'))",
@@ -130327,6 +132138,38 @@
 				"info": -33
 			}
 		],
+		"decl": {
+			"B": [
+				"LDB",
+				"*"
+			],
+			"IMEIG": [
+				"*"
+			],
+			"IWORK": [
+				"*"
+			],
+			"RES": [
+				"*"
+			],
+			"S": [
+				"LDS",
+				"*"
+			],
+			"V": [
+				"LDV",
+				"*"
+			],
+			"Y": [
+				"LDY",
+				"*"
+			],
+			"Z": [
+				"LDZ",
+				"*"
+			]
+		},
+		"kind": "subroutine",
 		"locals": {
 			"IMINWR": [
 				[
@@ -130407,7 +132250,7 @@
 			"MLWQR": [
 				[
 					"?",
-					"MAX(1,N) ! MINIMAL WORKSPACE LENGTH FOR SGEQRF."
+					"MAX(1,N)"
 				]
 			],
 			"SCCOLX": [
@@ -130472,7 +132315,38 @@
 			]
 		},
 		"package": "lapack",
-		"quick": []
+		"quick": [],
+		"types": {
+			"B": "REAL",
+			"IMEIG": "REAL",
+			"INFO": "INTEGER",
+			"IWORK": "INTEGER",
+			"JOBF": "CHARACTER",
+			"JOBQ": "CHARACTER",
+			"JOBR": "CHARACTER",
+			"JOBS": "CHARACTER",
+			"JOBT": "CHARACTER",
+			"JOBZ": "CHARACTER",
+			"K": "INTEGER",
+			"LDB": "INTEGER",
+			"LDF": "INTEGER",
+			"LDS": "INTEGER",
+			"LDV": "INTEGER",
+			"LDX": "INTEGER",
+			"LDY": "INTEGER",
+			"LDZ": "INTEGER",
+			"LIWORK": "INTEGER",
+			"LWORK": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"NRNK": "INTEGER",
+			"RES": "REAL",
+			"S": "REAL",
+			"V": "REAL",
+			"WHTSVD": "INTEGER",
+			"Y": "REAL",
+			"Z": "REAL"
+		}
 	},
 	"sgeequ": {
 		"args": [
@@ -131576,7 +133450,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"TAU": "(N-1)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -131903,6 +133777,9 @@
 			"LDA": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -132131,7 +134008,8 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, M ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LE.0 .OR. ( N.GT.0 .AND. LWORK.LT.MAX( 1, M ) )",
+				"guard": ".NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -132152,7 +134030,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,M)",
+				">= 1",
+				">= M",
 				">= M*NB"
 			],
 			"M": [
@@ -133378,7 +135257,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LW ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "LWORK.LT.LWMIN .AND. .NOT.LQUERY",
 				"info": -13
 			}
 		],
@@ -133408,6 +135287,9 @@
 			],
 			"LDC": [
 				">= MAX(1,M)"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				">= 0"
@@ -133445,7 +135327,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -133458,10 +135340,26 @@
 					"M * MB"
 				]
 			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
 			"MB": [
 				[
 					null,
 					"INT( T( 2 ) )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"MN": [
@@ -133497,7 +135395,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN( M, N, K ).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			}
 		],
 		"types": {
@@ -133839,6 +135737,158 @@
 			"TRANSB": "CHARACTER"
 		}
 	},
+	"sgemmtr": {
+		"args": [
+			"UPLO",
+			"TRANSA",
+			"TRANSB",
+			"N",
+			"K",
+			"ALPHA",
+			"A",
+			"LDA",
+			"B",
+			"LDB",
+			"BETA",
+			"C",
+			"LDC"
+		],
+		"checks": [
+			{
+				"cond": "(.NOT. UPPER) .AND. (.NOT. LSAME(UPLO, 'L'))",
+				"info": 1
+			},
+			{
+				"cond": "(.NOT.NOTA) .AND. (.NOT.LSAME(TRANSA,'C')) .AND. (.NOT.LSAME(TRANSA,'T'))",
+				"info": 2
+			},
+			{
+				"cond": "(.NOT.NOTB) .AND. (.NOT.LSAME(TRANSB,'C')) .AND. (.NOT.LSAME(TRANSB,'T'))",
+				"info": 3
+			},
+			{
+				"cond": "N.LT.0",
+				"info": 4
+			},
+			{
+				"cond": "K.LT.0",
+				"info": 5
+			},
+			{
+				"cond": "LDA.LT.MAX(1,NROWA)",
+				"info": 8
+			},
+			{
+				"cond": "LDB.LT.MAX(1,NROWB)",
+				"info": 10
+			},
+			{
+				"cond": "LDC.LT.MAX(1,N)",
+				"info": 13
+			}
+		],
+		"decl": {
+			"A": [
+				"LDA",
+				"*"
+			],
+			"B": [
+				"LDB",
+				"*"
+			],
+			"C": [
+				"LDC",
+				"*"
+			]
+		},
+		"doc": {
+			"K": [
+				">= 0"
+			],
+			"LDA": [
+				">= MAX(1,N)",
+				">= MAX(1,K)"
+			],
+			"LDB": [
+				">= MAX(1,K)",
+				">= MAX(1,N)"
+			],
+			"LDC": [
+				">= MAX(1,N)"
+			],
+			"N": [
+				">= 0"
+			]
+		},
+		"docDims": {
+			"A": "(LDA,KA)",
+			"B": "(LDB,KB)",
+			"C": "(LDC,N)"
+		},
+		"kind": "subroutine",
+		"locals": {
+			"NOTA": [
+				[
+					null,
+					"LSAME(TRANSA,'N')"
+				]
+			],
+			"NOTB": [
+				[
+					null,
+					"LSAME(TRANSB,'N')"
+				]
+			],
+			"NROWA": [
+				[
+					"NOTA",
+					"N"
+				],
+				[
+					"ELSE",
+					"K"
+				]
+			],
+			"NROWB": [
+				[
+					"NOTB",
+					"K"
+				],
+				[
+					"ELSE",
+					"N"
+				]
+			],
+			"UPPER": [
+				[
+					null,
+					"LSAME(UPLO, 'U')"
+				]
+			]
+		},
+		"package": "blas",
+		"quick": [
+			{
+				"body": [],
+				"cond": "N.EQ.0"
+			}
+		],
+		"types": {
+			"A": "REAL",
+			"ALPHA": "REAL",
+			"B": "REAL",
+			"BETA": "REAL",
+			"C": "REAL",
+			"K": "INTEGER",
+			"LDA": "INTEGER",
+			"LDB": "INTEGER",
+			"LDC": "INTEGER",
+			"N": "INTEGER",
+			"TRANSA": "CHARACTER",
+			"TRANSB": "CHARACTER",
+			"UPLO": "CHARACTER"
+		}
+	},
 	"sgemqr": {
 		"args": [
 			"SIDE",
@@ -133890,7 +135940,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LW ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "LWORK.LT.LWMIN .AND. .NOT.LQUERY",
 				"info": -13
 			}
 		],
@@ -133949,7 +135999,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -133962,10 +136012,26 @@
 					"MB * NB"
 				]
 			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
 			"MB": [
 				[
 					null,
 					"INT( T( 2 ) )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"MN": [
@@ -134007,7 +136073,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN( M, N, K ).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			}
 		],
 		"types": {
@@ -134395,7 +136461,8 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LE.0 .OR. ( M.GT.0 .AND. LWORK.LT.MAX( 1, N ) )",
+				"guard": ".NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -134416,7 +136483,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,N)",
+				">= 1",
+				">= N",
 				">= N*NB"
 			],
 			"M": [
@@ -134695,6 +136763,11 @@
 			"LDA": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1",
+				">= (3*N+NRHS-1)",
+				">= (2*N + NB*( N+NRHS+1 ))"
+			],
 			"M": [
 				">= 0"
 			],
@@ -134764,7 +136837,7 @@
 					"K = 0",
 					"MAXC2NRMK = ZERO",
 					"RELMAXC2NRMK = ZERO",
-					"WORK( 1 ) = REAL( LWKOPT )"
+					"WORK( 1 ) = SROUNDUP_LWORK( LWKOPT )"
 				],
 				"cond": "MINMN.EQ.0"
 			}
@@ -134819,7 +136892,7 @@
 				"info": -6
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, N*NB ) ) .AND. ( .NOT.LQUERY ) .AND. ( .NOT.LMINWS )",
+				"cond": "( LWORK.LT.LWREQ ) .AND. ( .NOT.LQUERY ) .AND. ( .NOT.LMINWS )",
 				"info": -8
 			}
 		],
@@ -134838,6 +136911,9 @@
 		"doc": {
 			"LDA": [
 				">= MAX(1,M)"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				">= 0"
@@ -134888,6 +136964,12 @@
 				[
 					null,
 					"( TSIZE.EQ.-1 .OR. TSIZE.EQ.-2 .OR. LWORK.EQ.-1 .OR. LWORK.EQ.-2 )"
+				]
+			],
+			"LWREQ": [
+				[
+					null,
+					"MAX( 1, N*NB )"
 				]
 			],
 			"MB": [
@@ -135243,7 +137325,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -135264,7 +137346,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,N)",
+				">= 1",
+				">= N",
 				">= N*NB"
 			],
 			"M": [
@@ -135305,12 +137388,26 @@
 				[
 					null,
 					"MIN( M, N )"
+				],
+				[
+					null,
+					"MIN( M, N )"
 				]
 			],
 			"LQUERY": [
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"K.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"N"
 				]
 			]
 		},
@@ -137719,7 +139816,7 @@
 				"info": -12
 			},
 			{
-				"cond": "LWORK.LT.MAX( M+N, 6 )",
+				"cond": "LWORK.LT.LWMIN .AND. ( .NOT.LQUERY )",
 				"info": -13
 			},
 			{
@@ -137752,6 +139849,10 @@
 				">= MAX(1,N)",
 				">= MAX(1,MV)"
 			],
+			"LWORK": [
+				">= 1",
+				">= MAX(6,M+N)"
+			],
 			"M": [
 				">= 0"
 			],
@@ -137763,7 +139864,7 @@
 			"A": "(LDA,N)",
 			"SVA": "(N)",
 			"V": "(LDV,N)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -137785,10 +139886,32 @@
 					"LSAME( JOBA, 'L' )"
 				]
 			],
+			"LQUERY": [
+				[
+					null,
+					"( LWORK.EQ.-1 )"
+				]
+			],
 			"LSVEC": [
 				[
 					null,
 					"LSAME( JOBU, 'U' )"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 6, M+N )"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
 				]
 			],
 			"ONE": "1.0E0",
@@ -138900,6 +141023,9 @@
 			"LDB": [
 				">= MAX(1,M,N)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -138952,6 +141078,10 @@
 				]
 			],
 			"WSIZEM": [
+				[
+					"?",
+					"1"
+				],
 				[
 					"?",
 					"TSZM + LWM"
@@ -139027,7 +141157,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LWORKOPT ) ).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWORKOPT .AND. .NOT.LQUERY",
 				"info": -11
 			}
 		],
@@ -139050,6 +141180,10 @@
 			],
 			"LDT": [
 				">= NB2"
+			],
+			"LWORK": [
+				">= 1",
+				">= MAX( 1, LWT + LW1, MAX( LWT+N*N+LW2, LWT+N*N+N ) )"
 			],
 			"M": [
 				">= 0"
@@ -139077,7 +141211,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW1": [
@@ -139096,6 +141230,10 @@
 				[
 					"?",
 					"MAX( LWT + LW1, MAX( LWT+N*N+LW2, LWT+N*N+N ) )"
+				],
+				[
+					"?",
+					"MAX( 1, LWORKOPT )"
 				]
 			],
 			"LWT": [
@@ -139694,7 +141832,7 @@
 				"info": -17
 			},
 			{
-				"cond": "LWORK.LT.6*N+16 .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -19
 			}
 		],
@@ -139745,6 +141883,10 @@
 			"LDVSR": [
 				">= 1",
 				">= N"
+			],
+			"LWORK": [
+				">= 1",
+				">= 6*N+16"
 			],
 			"N": [
 				">= 0"
@@ -139825,6 +141967,16 @@
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LWKMIN": [
+				[
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"6*N+16"
+				]
+			],
 			"WANTST": [
 				[
 					null,
@@ -139836,7 +141988,8 @@
 		"quick": [
 			{
 				"body": [
-					"SDIM = 0"
+					"SDIM = 0",
+					"WORK( 1 ) = 1"
 				],
 				"cond": "N.EQ.0"
 			}
@@ -140498,7 +142651,7 @@
 				"info": -14
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 8*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -16
 			}
 		],
@@ -140546,6 +142699,9 @@
 			"LDVR": [
 				">= 1",
 				">= N"
+			],
+			"LWORK": [
+				">= MAX(1,8*N)"
 			],
 			"N": [
 				">= 0"
@@ -140623,6 +142779,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 8*N )"
 				]
 			]
 		},
@@ -141279,7 +143441,7 @@
 			"A": "(LDA,N)",
 			"B": "(LDB,N)",
 			"Q": "(LDQ,N)",
-			"WORK": "(LWORK)",
+			"WORK": "(MAX(1,LWORK))",
 			"Z": "(LDZ,N)"
 		},
 		"ilaenv": [
@@ -142108,6 +144270,9 @@
 				">= MAX(1,P)",
 				">= 1"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -142311,6 +144476,9 @@
 			],
 			"LDV": [
 				">= MAX(1,P)",
+				">= 1"
+			],
+			"LWORK": [
 				">= 1"
 			],
 			"M": [
@@ -148654,7 +150822,7 @@
 				"info": -9
 			},
 			{
-				"cond": "LDT.LT.MAX( 1, MB)",
+				"cond": "LDT.LT.MAX( 1, MB )",
 				"info": -11
 			},
 			{
@@ -148662,7 +150830,7 @@
 				"info": -13
 			},
 			{
-				"cond": "( LWORK.LT.MAX(1,LW)).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -15
 			}
 		],
@@ -148697,8 +150865,9 @@
 				">= MB"
 			],
 			"LWORK": [
-				">= MAX(1,NB) * MB",
-				">= MAX(1,M) * MB"
+				">= 1",
+				">= MAX(1,NB*MB)",
+				">= MAX(1,M*MB)"
 			],
 			"M": [
 				">= 0"
@@ -148739,7 +150908,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.LT.0"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -148750,6 +150919,22 @@
 				[
 					"ELSE",
 					"M * MB"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"NOTRAN": [
@@ -148775,7 +150960,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N,K).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			},
 			{
 				"body": [
@@ -148852,7 +151037,7 @@
 				"info": -9
 			},
 			{
-				"cond": "LDT.LT.MAX( 1, NB)",
+				"cond": "LDT.LT.MAX( 1, NB )",
 				"info": -11
 			},
 			{
@@ -148860,7 +151045,7 @@
 				"info": -13
 			},
 			{
-				"cond": "( LWORK.LT.MAX(1,LW)).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN. AND. (.NOT.LQUERY)",
 				"info": -15
 			}
 		],
@@ -148896,8 +151081,9 @@
 				">= NB"
 			],
 			"LWORK": [
-				">= MAX(1,N)*NB",
-				">= MAX(1,MB)*NB"
+				">= 1",
+				">= MAX(1,N*NB)",
+				">= MAX(1,MB*NB)"
 			],
 			"M": [
 				">= 0"
@@ -148929,7 +151115,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.LT.0"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -148940,6 +151126,22 @@
 				[
 					"ELSE",
 					"MB * NB"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"NOTRAN": [
@@ -148975,11 +151177,11 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N,K).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			},
 			{
 				"body": [
-					"CALL SGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO)"
+					"CALL SGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO )"
 				],
 				"cond": "(MB.LE.K).OR.(MB.GE.MAX(M,N,K))"
 			}
@@ -151553,7 +153755,7 @@
 			"ITEMP1": [
 				[
 					null,
-					"INT( NSR/SQRT( 1+2*NSR/( REAL( RCOST )/100*N ) ) )"
+					"INT( REAL( NSR )/SQRT( 1+2*REAL( NSR )/ ( REAL( RCOST )/100*REAL( N ) ) ) )"
 				],
 				[
 					null,
@@ -152340,6 +154542,144 @@
 			"WORK": "REAL"
 		}
 	},
+	"slarf1f": {
+		"args": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"checks": [],
+		"decl": {
+			"C": [
+				"LDC",
+				"*"
+			],
+			"V": [
+				"*"
+			],
+			"WORK": [
+				"*"
+			]
+		},
+		"doc": {
+			"INCV": [
+				"< > 0"
+			],
+			"LDC": [
+				">= MAX(1,M)"
+			]
+		},
+		"docDims": {
+			"C": "(LDC,N)",
+			"V": "(1+(M-1)*ABS(INCV))",
+			"WORK": "(N)"
+		},
+		"docDimsCond": {
+			"V": {
+				"cases": {
+					"L": "(1+(M-1)*abs(INCV))",
+					"R": "(1+(N-1)*abs(INCV))"
+				},
+				"flag": "SIDE"
+			},
+			"WORK": {
+				"cases": {
+					"L": "(N)",
+					"R": "(M)"
+				},
+				"flag": "SIDE"
+			}
+		},
+		"kind": "subroutine",
+		"package": "lapack",
+		"quick": [],
+		"types": {
+			"C": "REAL",
+			"INCV": "INTEGER",
+			"LDC": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"SIDE": "CHARACTER",
+			"TAU": "REAL",
+			"V": "REAL",
+			"WORK": "REAL"
+		}
+	},
+	"slarf1l": {
+		"args": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"checks": [],
+		"decl": {
+			"C": [
+				"LDC",
+				"*"
+			],
+			"V": [
+				"*"
+			],
+			"WORK": [
+				"*"
+			]
+		},
+		"doc": {
+			"INCV": [
+				"> 0"
+			],
+			"LDC": [
+				">= MAX(1,M)"
+			]
+		},
+		"docDims": {
+			"C": "(LDC,N)",
+			"V": "(1+(M-1)*ABS(INCV))",
+			"WORK": "(N)"
+		},
+		"docDimsCond": {
+			"V": {
+				"cases": {
+					"L": "(1+(M-1)*abs(INCV))",
+					"R": "(1+(N-1)*abs(INCV))"
+				},
+				"flag": "SIDE"
+			},
+			"WORK": {
+				"cases": {
+					"L": "(N)",
+					"R": "(M)"
+				},
+				"flag": "SIDE"
+			}
+		},
+		"kind": "subroutine",
+		"package": "lapack",
+		"quick": [],
+		"types": {
+			"C": "REAL",
+			"INCV": "INTEGER",
+			"LDC": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"SIDE": "CHARACTER",
+			"TAU": "REAL",
+			"V": "REAL",
+			"WORK": "REAL"
+		}
+	},
 	"slarfb": {
 		"args": [
 			"SIDE",
@@ -152665,7 +155005,13 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "N.EQ.0"
+				"cond": "N.EQ.0.OR.K.EQ.0"
+			},
+			{
+				"body": [
+					"T(1,1) = TAU(1)"
+				],
+				"cond": "N.EQ.1.OR.K.EQ.1"
 			}
 		],
 		"types": {
@@ -156495,7 +158841,7 @@
 				"info": -8
 			},
 			{
-				"cond": "( LWORK.LT.M*MB) .AND. (.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -10
 			}
 		],
@@ -156520,7 +158866,8 @@
 				">= MB"
 			],
 			"LWORK": [
-				">= MB * M"
+				">= 1",
+				">= MB*M"
 			],
 			"M": [
 				">= 0"
@@ -156547,19 +158894,35 @@
 					null,
 					"( LWORK.EQ.-1 )"
 				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"M*MB"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
+				]
 			]
 		},
 		"package": "lapack",
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N).EQ.0"
+				"cond": "MINMN.EQ.0"
 			},
 			{
 				"body": [
-					"CALL SGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO)"
+					"CALL SGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO )"
 				],
-				"cond": "(M.GE.N).OR.(NB.LE.M).OR.(NB.GE.N)"
+				"cond": "(M.GE.N) .OR. (NB.LE.M) .OR. (NB.GE.N)"
 			}
 		],
 		"types": {
@@ -157427,7 +159790,7 @@
 				"info": -10
 			},
 			{
-				"cond": ".NOT.LQUERY .AND. LWORK.LT.WORK( 1 )",
+				"cond": ".NOT.LQUERY .AND. LWORK.LT.LWMIN",
 				"info": -14
 			}
 		],
@@ -157458,6 +159821,7 @@
 				">= MAX (1,N)"
 			],
 			"LWORK": [
+				">= 1",
 				">= MAX"
 			],
 			"N": [
@@ -157471,7 +159835,7 @@
 			"A": "(LDA,N)",
 			"CNORM": "(N)",
 			"SCALE": "(NRHS)",
-			"WORK": "(LWORK)",
+			"WORK": "(MAX(1,LWORK))",
 			"X": "(LDX,NRHS)"
 		},
 		"ilaenv": [
@@ -157484,12 +159848,52 @@
 		],
 		"kind": "subroutine",
 		"locals": {
+			"LANRM": [
+				[
+					null,
+					"NBA * NBA"
+				]
+			],
 			"LQUERY": [
 				[
 					null,
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LSCALE": [
+				[
+					null,
+					"NBA * MAX( NBA, MIN( NRHS, NBRHS ) )"
+				]
+			],
+			"LWMIN": [
+				[
+					"MIN( N, NRHS ).EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"LSCALE + LANRM"
+				]
+			],
+			"NB": [
+				[
+					null,
+					"MAX( 8, ILAENV( 1, 'SLATRS', '', N, N, -1, -1 ) )"
+				],
+				[
+					null,
+					"MIN( NBMAX, NB )"
+				]
+			],
+			"NBA": [
+				[
+					null,
+					"MAX( 1, (N + NB - 1) / NB )"
+				]
+			],
+			"NBMAX": "64",
+			"NBRHS": "32",
 			"NOTRAN": [
 				[
 					null,
@@ -157624,7 +160028,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.(N*NB) .AND. (.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -10
 			}
 		],
@@ -157649,6 +160053,7 @@
 				">= NB"
 			],
 			"LWORK": [
+				">= 1",
 				">= NB*N"
 			],
 			"M": [
@@ -157676,19 +160081,35 @@
 					null,
 					"( LWORK.EQ.-1 )"
 				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"N*NB"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
+				]
 			]
 		},
 		"package": "lapack",
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N).EQ.0"
+				"cond": "MINMN.EQ.0"
 			},
 			{
 				"body": [
-					"CALL SGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO)"
+					"CALL SGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO )"
 				],
-				"cond": "(MB.LE.N).OR.(MB.GE.M)"
+				"cond": "(MB.LE.N) .OR. (MB.GE.M)"
 			}
 		],
 		"types": {
@@ -161310,6 +163731,9 @@
 			],
 			"LDT": [
 				">= MAX(1,MIN(NB,N))"
+			],
+			"LWORK": [
+				">= NBLOCAL * MAX(NBLOCAL,(N-NBLOCAL))"
 			],
 			"M": [
 				">= 0"
@@ -174645,7 +177069,7 @@
 			"A": "(LDA,N)",
 			"IWORK": "(MAX(1,LIWORK))",
 			"W": "(N)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -175015,10 +177439,12 @@
 				">= MAX(1,N)"
 			],
 			"LIWORK": [
-				">= MAX(1,10*N)"
+				">= 1",
+				">= 10*N"
 			],
 			"LWORK": [
-				">= MAX(1,26*N)",
+				">= 1",
+				">= 26*N",
 				">= (NB+6)*N"
 			],
 			"M": [
@@ -175072,8 +177498,12 @@
 			],
 			"LIWMIN": [
 				[
-					null,
-					"MAX( 1, 10*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"10*N"
 				]
 			],
 			"LOWER": [
@@ -175090,8 +177520,12 @@
 			],
 			"LWMIN": [
 				[
-					null,
-					"MAX( 1, 26*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"26*N"
 				]
 			],
 			"VALEIG": [
@@ -175250,7 +177684,11 @@
 				">= MAX(1,N)"
 			],
 			"LIWORK": [
-				">= MAX(1,10*N)"
+				">= 1",
+				">= 10*N"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				"<= N"
@@ -175309,8 +177747,12 @@
 			],
 			"LIWMIN": [
 				[
-					null,
-					"MAX( 1, 10*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"10*N"
 				]
 			],
 			"LOWER": [
@@ -175327,7 +177769,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
 					"MAX( 26*N, 5*N + LHTRD + LWTRD )"
 				]
 			],
@@ -177762,7 +180208,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.MAX(2*N, 3*N-2) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -177812,6 +180258,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N, 3*N-2 )"
 				]
 			]
 		},
@@ -177866,7 +180318,7 @@
 				"info": -5
 			},
 			{
-				"cond": "LTB.LT.( 4*N ) .AND. .NOT.TQUERY",
+				"cond": "LTB.LT.MAX( 1, 4*N ) .AND. .NOT.TQUERY",
 				"info": -7
 			},
 			{
@@ -177874,7 +180326,7 @@
 				"info": -11
 			},
 			{
-				"cond": "LWORK.LT.N .AND. .NOT.WQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.WQUERY",
 				"info": -13
 			}
 		],
@@ -177908,11 +180360,11 @@
 				">= MAX(1,N)"
 			],
 			"LTB": [
-				">= 4*N",
+				">= MAX(1,4*N)",
 				">= (3*NB+1)*N"
 			],
 			"LWORK": [
-				">= N",
+				">= MAX(1,N)",
 				">= N*NB"
 			],
 			"N": [
@@ -177927,10 +180379,16 @@
 			"B": "(LDB,NRHS)",
 			"IPIV": "(N)",
 			"IPIV2": "(N)",
-			"TB": "(LTB)"
+			"TB": "(MAX(1,LTB))"
 		},
 		"kind": "subroutine",
 		"locals": {
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, N )"
+				]
+			],
 			"TQUERY": [
 				[
 					null,
@@ -178242,7 +180700,7 @@
 				"info": -13
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 3*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -18
 			}
 		],
@@ -178328,6 +180786,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 3*N )"
 				]
 			],
 			"NOFACT": [
@@ -179110,6 +181574,12 @@
 			"LDA": [
 				">= MAX(1,N)"
 			],
+			"LHOUS2": [
+				">= 1"
+			],
+			"LWORK": [
+				">= 1"
+			],
 			"N": [
 				">= 0"
 			]
@@ -179118,7 +181588,7 @@
 			"A": "(LDA,N)",
 			"D": "(N)",
 			"E": "(N-1)",
-			"HOUS2": "(LHOUS2)",
+			"HOUS2": "(MAX(1,LHOUS2))",
 			"TAU": "(N-KD)",
 			"WORK": "(LWORK)"
 		},
@@ -179138,7 +181608,11 @@
 			],
 			"LHMIN": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 3, 'SSYTRD_2STAGE', VECT, N, KD, IB, -1 )"
 				]
 			],
@@ -179150,7 +181624,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 4, 'SSYTRD_2STAGE', VECT, N, KD, IB, -1 )"
 				]
 			],
@@ -179245,6 +181723,9 @@
 			"LDAB": [
 				">= KD+1"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"N": [
 				">= 0"
 			]
@@ -179265,7 +181746,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.LE.KD+1",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 4, 'SSYTRD_SY2SB', '', N, KD, -1, -1 )"
 				]
 			],
@@ -179423,7 +181908,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -179444,7 +181929,8 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
-				">= MAX(1,2*N)",
+				">= 1",
+				">= 2*N",
 				">= N*(1+NB)"
 			],
 			"N": [
@@ -179470,6 +181956,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"2*N"
 				]
 			],
 			"UPPER": [
@@ -179532,11 +182028,11 @@
 				"info": -4
 			},
 			{
-				"cond": "LTB .LT. 4*N .AND. .NOT.TQUERY",
+				"cond": "LTB.LT.MAX( 1, 4*N ) .AND. .NOT.TQUERY",
 				"info": -6
 			},
 			{
-				"cond": "LWORK .LT. N .AND. .NOT.WQUERY",
+				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.WQUERY",
 				"info": -10
 			}
 		],
@@ -179563,11 +182059,11 @@
 				">= MAX(1,N)"
 			],
 			"LTB": [
-				">= 4*N",
+				">= MAX(1,4*N)",
 				">= (3*NB+1)*N"
 			],
 			"LWORK": [
-				">= N",
+				">= MAX(1,N)",
 				">= N*NB"
 			],
 			"N": [
@@ -179937,7 +182433,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK .LT. MINSIZE .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.MINSIZE .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -179957,6 +182453,10 @@
 			"LDA": [
 				">= MAX(1,N)"
 			],
+			"LWORK": [
+				">= 1",
+				">= (N+NB+1)*(NB+3)"
+			],
 			"N": [
 				">= 0"
 			]
@@ -179964,7 +182464,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"IPIV": "(N)",
-			"WORK": "(N+NB+1)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -179984,7 +182484,11 @@
 			],
 			"MINSIZE": [
 				[
-					"NBMAX .GE. N",
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"NBMAX.GE.N",
 					"N"
 				],
 				[
@@ -180127,7 +182631,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK .LT. LWKOPT .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKOPT .AND. .NOT.LQUERY",
 				"info": -8
 			}
 		],
@@ -180151,6 +182655,7 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
+				">= 1",
 				">= (N+NB+1)*(NB+3)"
 			],
 			"N": [
@@ -180161,7 +182666,7 @@
 			"A": "(LDA,N)",
 			"E": "(N)",
 			"IPIV": "(N)",
-			"WORK": "(N+NB+1)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -180181,13 +182686,17 @@
 			],
 			"LWKOPT": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"( N+NB+1 ) * ( NB+3 )"
 				]
 			],
 			"NB": [
 				[
-					null,
+					"ELSE",
 					"MAX( 1, ILAENV( 1, 'SSYTRI_3', UPLO, N, -1, -1, -1 ) )"
 				]
 			],
@@ -180706,7 +183215,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 3*N-2 ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -180734,7 +183243,8 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
-				">= MAX(1,3*N-2)"
+				">= 1",
+				">= 3*N-2"
 			],
 			"N": [
 				">= 0"
@@ -180757,6 +183267,16 @@
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LWKMIN": [
+				[
+					"MIN( N, NRHS ).EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"3*N-2"
+				]
+			],
 			"UPPER": [
 				[
 					null,
@@ -180768,7 +183288,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "N.EQ.0 .OR. NRHS.EQ.0"
+				"cond": "MIN( N, NRHS ).EQ.0"
 			}
 		],
 		"types": {
@@ -182247,7 +184767,7 @@
 			{
 				"body": [
 					"INFO = -16",
-					"WORK( 1 ) = MAX( N*M, M*M*2 )"
+					"WORK( 1 ) = REAL( MAX( N*M, M*M*2 ) )"
 				],
 				"cond": "LWORK.LT.MAX( N*M, M*M*2 )"
 			}
@@ -188025,7 +190545,7 @@
 			"C": "(LDC,NCC)",
 			"D": "(N)",
 			"E": "(N-1)",
-			"RWORK": "(4*N)",
+			"RWORK": "(LRWORK)",
 			"U": "(LDU,N)",
 			"VT": "(LDVT,NCVT)"
 		},
@@ -190886,7 +193406,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, M, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -190916,7 +193436,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,M,N)",
+				">= 1",
+				">= MAX(M,N)",
 				">= (M+N)*NB"
 			],
 			"M": [
@@ -190960,6 +193481,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( M, N )"
 				]
 			],
 			"MINMN": [
@@ -191076,6 +193607,39 @@
 		}
 	},
 	"zgedmd": {
+		"args": [
+			"JOBS",
+			"JOBZ",
+			"JOBR",
+			"JOBF",
+			"WHTSVD",
+			"M",
+			"N",
+			"X",
+			"LDX",
+			"Y",
+			"LDY",
+			"NRNK",
+			"TOL",
+			"K",
+			"EIGS",
+			"Z",
+			"LDZ",
+			"RES",
+			"B",
+			"LDB",
+			"W",
+			"LDW",
+			"S",
+			"LDS",
+			"ZWORK",
+			"LZWORK",
+			"RWORK",
+			"LRWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
 		"checks": [
 			{
 				"cond": ".NOT. (SCCOLX .OR. SCCOLY .OR. LSAME(JOBS,'N'))",
@@ -191153,10 +193717,32 @@
 				"info": -26
 			}
 		],
+		"decl": {
+			"B": [
+				"LDB",
+				"*"
+			],
+			"IWORK": [
+				"*"
+			],
+			"S": [
+				"LDS",
+				"*"
+			],
+			"W": [
+				"LDW",
+				"*"
+			],
+			"Y": [
+				"LDY",
+				"*"
+			]
+		},
 		"dlamch": [
 			"O",
 			"S"
 		],
+		"kind": "subroutine",
 		"locals": {
 			"IMINWR": [
 				[
@@ -191332,9 +193918,72 @@
 			]
 		},
 		"package": "lapack",
-		"quick": []
+		"quick": [],
+		"types": {
+			"B": "COMPLEX",
+			"INFO": "INTEGER",
+			"IWORK": "INTEGER",
+			"JOBF": "CHARACTER",
+			"JOBR": "CHARACTER",
+			"JOBS": "CHARACTER",
+			"JOBZ": "CHARACTER",
+			"K": "INTEGER",
+			"LDB": "INTEGER",
+			"LDS": "INTEGER",
+			"LDW": "INTEGER",
+			"LDX": "INTEGER",
+			"LDY": "INTEGER",
+			"LDZ": "INTEGER",
+			"LIWORK": "INTEGER",
+			"LRWORK": "INTEGER",
+			"LZWORK": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"NRNK": "INTEGER",
+			"S": "COMPLEX",
+			"W": "COMPLEX",
+			"WHTSVD": "INTEGER",
+			"Y": "COMPLEX"
+		}
 	},
 	"zgedmdq": {
+		"args": [
+			"JOBS",
+			"JOBZ",
+			"JOBR",
+			"JOBQ",
+			"JOBT",
+			"JOBF",
+			"WHTSVD",
+			"M",
+			"N",
+			"F",
+			"LDF",
+			"X",
+			"LDX",
+			"Y",
+			"LDY",
+			"NRNK",
+			"TOL",
+			"K",
+			"EIGS",
+			"Z",
+			"LDZ",
+			"RES",
+			"B",
+			"LDB",
+			"V",
+			"LDV",
+			"S",
+			"LDS",
+			"ZWORK",
+			"LZWORK",
+			"WORK",
+			"LWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
 		"checks": [
 			{
 				"cond": ".NOT. (SCCOLX .OR. SCCOLY .OR. LSAME(JOBS,'N'))",
@@ -191424,6 +194073,32 @@
 				"info": -30
 			}
 		],
+		"decl": {
+			"B": [
+				"LDB",
+				"*"
+			],
+			"IWORK": [
+				"*"
+			],
+			"S": [
+				"LDS",
+				"*"
+			],
+			"V": [
+				"LDV",
+				"*"
+			],
+			"Y": [
+				"LDY",
+				"*"
+			],
+			"Z": [
+				"LDZ",
+				"*"
+			]
+		},
+		"kind": "subroutine",
 		"locals": {
 			"IMINWR": [
 				[
@@ -191518,7 +194193,7 @@
 			"MLWQR": [
 				[
 					"?",
-					"MAX(1,N) ! MINIMAL WORKSPACE LENGTH FOR ZGEQRF."
+					"MAX(1,N)"
 				]
 			],
 			"SCCOLX": [
@@ -191583,7 +194258,37 @@
 			]
 		},
 		"package": "lapack",
-		"quick": []
+		"quick": [],
+		"types": {
+			"B": "COMPLEX",
+			"INFO": "INTEGER",
+			"IWORK": "INTEGER",
+			"JOBF": "CHARACTER",
+			"JOBQ": "CHARACTER",
+			"JOBR": "CHARACTER",
+			"JOBS": "CHARACTER",
+			"JOBT": "CHARACTER",
+			"JOBZ": "CHARACTER",
+			"K": "INTEGER",
+			"LDB": "INTEGER",
+			"LDF": "INTEGER",
+			"LDS": "INTEGER",
+			"LDV": "INTEGER",
+			"LDX": "INTEGER",
+			"LDY": "INTEGER",
+			"LDZ": "INTEGER",
+			"LIWORK": "INTEGER",
+			"LWORK": "INTEGER",
+			"LZWORK": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"NRNK": "INTEGER",
+			"S": "COMPLEX",
+			"V": "COMPLEX",
+			"WHTSVD": "INTEGER",
+			"Y": "COMPLEX",
+			"Z": "COMPLEX"
+		}
 	},
 	"zgeequ": {
 		"args": [
@@ -192668,7 +195373,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"TAU": "(N-1)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -193202,6 +195907,9 @@
 			"LDA": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -193430,7 +196138,8 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, M ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LE.0 .OR. ( N.GT.0 .AND. LWORK.LT.MAX( 1, M ) )",
+				"guard": ".NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -193451,7 +196160,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,M)",
+				">= 1",
+				">= M",
 				">= M*NB"
 			],
 			"M": [
@@ -194658,7 +197368,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LW ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "( LWORK.LT.LWMIN ) .AND. ( .NOT.LQUERY )",
 				"info": -13
 			}
 		],
@@ -194688,6 +197398,9 @@
 			],
 			"LDC": [
 				">= MAX(1,M)"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				">= 0"
@@ -194725,7 +197438,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -194738,10 +197451,26 @@
 					"M * MB"
 				]
 			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
 			"MB": [
 				[
 					null,
 					"INT( T( 2 ) )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"MN": [
@@ -194777,7 +197506,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN( M, N, K ).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			}
 		],
 		"types": {
@@ -195131,6 +197860,170 @@
 			"TRANSB": "CHARACTER"
 		}
 	},
+	"zgemmtr": {
+		"args": [
+			"UPLO",
+			"TRANSA",
+			"TRANSB",
+			"N",
+			"K",
+			"ALPHA",
+			"A",
+			"LDA",
+			"B",
+			"LDB",
+			"BETA",
+			"C",
+			"LDC"
+		],
+		"checks": [
+			{
+				"cond": "(.NOT. UPPER) .AND. (.NOT. LSAME(UPLO, 'L'))",
+				"info": 1
+			},
+			{
+				"cond": "(.NOT.NOTA) .AND. (.NOT.CONJA) .AND. (.NOT.LSAME(TRANSA,'T'))",
+				"info": 2
+			},
+			{
+				"cond": "(.NOT.NOTB) .AND. (.NOT.CONJB) .AND. (.NOT.LSAME(TRANSB,'T'))",
+				"info": 3
+			},
+			{
+				"cond": "N.LT.0",
+				"info": 4
+			},
+			{
+				"cond": "K.LT.0",
+				"info": 5
+			},
+			{
+				"cond": "LDA.LT.MAX(1,NROWA)",
+				"info": 8
+			},
+			{
+				"cond": "LDB.LT.MAX(1,NROWB)",
+				"info": 10
+			},
+			{
+				"cond": "LDC.LT.MAX(1,N)",
+				"info": 13
+			}
+		],
+		"decl": {
+			"A": [
+				"LDA",
+				"*"
+			],
+			"B": [
+				"LDB",
+				"*"
+			],
+			"C": [
+				"LDC",
+				"*"
+			]
+		},
+		"doc": {
+			"K": [
+				">= 0"
+			],
+			"LDA": [
+				">= MAX(1,N)",
+				">= MAX(1,K)"
+			],
+			"LDB": [
+				">= MAX(1,K)",
+				">= MAX(1,N)"
+			],
+			"LDC": [
+				">= MAX(1,N)"
+			],
+			"N": [
+				">= 0"
+			]
+		},
+		"docDims": {
+			"A": "(LDA,KA)",
+			"B": "(LDB,KB)",
+			"C": "(LDC,N)"
+		},
+		"kind": "subroutine",
+		"locals": {
+			"CONJA": [
+				[
+					null,
+					"LSAME(TRANSA,'C')"
+				]
+			],
+			"CONJB": [
+				[
+					null,
+					"LSAME(TRANSB,'C')"
+				]
+			],
+			"NOTA": [
+				[
+					null,
+					"LSAME(TRANSA,'N')"
+				]
+			],
+			"NOTB": [
+				[
+					null,
+					"LSAME(TRANSB,'N')"
+				]
+			],
+			"NROWA": [
+				[
+					"NOTA",
+					"N"
+				],
+				[
+					"ELSE",
+					"K"
+				]
+			],
+			"NROWB": [
+				[
+					"NOTB",
+					"K"
+				],
+				[
+					"ELSE",
+					"N"
+				]
+			],
+			"UPPER": [
+				[
+					null,
+					"LSAME(UPLO, 'U')"
+				]
+			]
+		},
+		"package": "blas",
+		"quick": [
+			{
+				"body": [],
+				"cond": "N.EQ.0"
+			}
+		],
+		"types": {
+			"A": "COMPLEX*16",
+			"ALPHA": "COMPLEX*16",
+			"B": "COMPLEX*16",
+			"BETA": "COMPLEX*16",
+			"C": "COMPLEX*16",
+			"K": "INTEGER",
+			"LDA": "INTEGER",
+			"LDB": "INTEGER",
+			"LDC": "INTEGER",
+			"N": "INTEGER",
+			"TRANSA": "CHARACTER",
+			"TRANSB": "CHARACTER",
+			"UPLO": "CHARACTER"
+		}
+	},
 	"zgemqr": {
 		"args": [
 			"SIDE",
@@ -195182,7 +198075,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LW ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "LWORK.LT.LWMIN .AND. .NOT.LQUERY",
 				"info": -13
 			}
 		],
@@ -195214,6 +198107,9 @@
 			"LDC": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -195241,7 +198137,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -195254,10 +198150,26 @@
 					"MB * NB"
 				]
 			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
 			"MB": [
 				[
 					null,
 					"INT( T( 2 ) )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"MN": [
@@ -195299,7 +198211,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN( M, N, K ).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			}
 		],
 		"types": {
@@ -195687,7 +198599,8 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LE.0 .OR. ( M.GT.0 .AND. LWORK.LT.MAX( 1, N ) )",
+				"guard": ".NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -195708,7 +198621,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,N)",
+				">= 1",
+				">= N",
 				">= N*NB"
 			],
 			"M": [
@@ -196002,6 +198916,11 @@
 			"LDA": [
 				">= MAX(1,M)"
 			],
+			"LWORK": [
+				">= 1",
+				">= N+NRHS-1",
+				">= NB*( N+NRHS+1 )"
+			],
 			"M": [
 				">= 0"
 			],
@@ -196128,7 +199047,7 @@
 				"info": -6
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, N*NB ) ) .AND. ( .NOT.LQUERY ) .AND. ( .NOT.LMINWS )",
+				"cond": "( LWORK.LT.LWREQ ) .AND. ( .NOT.LQUERY ) .AND. ( .NOT.LMINWS )",
 				"info": -8
 			}
 		],
@@ -196147,6 +199066,9 @@
 		"doc": {
 			"LDA": [
 				">= MAX(1,M)"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				">= 0"
@@ -196197,6 +199119,12 @@
 				[
 					null,
 					"( TSIZE.EQ.-1 .OR. TSIZE.EQ.-2 .OR. LWORK.EQ.-1 .OR. LWORK.EQ.-2 )"
+				]
+			],
+			"LWREQ": [
+				[
+					null,
+					"MAX( 1, N*NB )"
 				]
 			],
 			"MB": [
@@ -196552,7 +199480,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -196573,7 +199501,8 @@
 				">= MAX(1,M)"
 			],
 			"LWORK": [
-				">= MAX(1,N)",
+				">= 1",
+				">= N",
 				">= N*NB"
 			],
 			"M": [
@@ -196620,6 +199549,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"K.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"N"
 				]
 			]
 		},
@@ -199122,11 +202061,11 @@
 				"info": -12
 			},
 			{
-				"cond": "( LWORK.LT.( M+N ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "LWORK.LT.LWMIN .AND. ( .NOT.LQUERY )",
 				"info": -13
 			},
 			{
-				"cond": "( LRWORK.LT.MAX( N, 6 ) ) .AND. ( .NOT.LQUERY )",
+				"cond": "LRWORK.LT.LRWMIN .AND. ( .NOT.LQUERY )",
 				"info": -15
 			},
 			{
@@ -199168,6 +202107,7 @@
 				">= MAX(1,MV)"
 			],
 			"LRWORK": [
+				">= 1",
 				">= MAX(6,N)"
 			],
 			"M": [
@@ -199207,13 +202147,39 @@
 			"LQUERY": [
 				[
 					null,
-					"( LWORK .EQ. -1 ) .OR. ( LRWORK .EQ. -1 )"
+					"( LWORK.EQ.-1 ) .OR. ( LRWORK.EQ.-1 )"
+				]
+			],
+			"LRWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 6, N )"
 				]
 			],
 			"LSVEC": [
 				[
 					null,
 					"LSAME( JOBU, 'U' ) .OR. LSAME( JOBU, 'F' )"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"M+N"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
 				]
 			],
 			"ONE": "1.0D0",
@@ -200348,6 +203314,9 @@
 			"LDB": [
 				">= MAX(1,M,N)"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -200400,6 +203369,10 @@
 				]
 			],
 			"WSIZEM": [
+				[
+					"?",
+					"1"
+				],
 				[
 					"?",
 					"TSZM + LWM"
@@ -200475,7 +203448,7 @@
 				"info": -11
 			},
 			{
-				"cond": "( LWORK.LT.MAX( 1, LWORKOPT ) ).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWORKOPT .AND. .NOT.LQUERY",
 				"info": -11
 			}
 		],
@@ -200498,6 +203471,10 @@
 			],
 			"LDT": [
 				">= NB2"
+			],
+			"LWORK": [
+				">= 1",
+				">= MAX( 1, LWT + LW1, MAX( LWT+N*N+LW2, LWT+N*N+N ) )"
 			],
 			"M": [
 				">= 0"
@@ -200525,7 +203502,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.EQ.-1"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW1": [
@@ -200544,6 +203521,10 @@
 				[
 					"?",
 					"MAX( LWT + LW1, MAX( LWT+N*N+LW2, LWT+N*N+N ) )"
+				],
+				[
+					"?",
+					"MAX( 1, LWORKOPT )"
 				]
 			],
 			"LWT": [
@@ -201144,7 +204125,7 @@
 				"info": -16
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -18
 			}
 		],
@@ -201199,6 +204180,9 @@
 			"LDVSR": [
 				">= 1",
 				">= N"
+			],
+			"LWORK": [
+				">= MAX(1,2*N)"
 			],
 			"N": [
 				">= 0"
@@ -201277,6 +204261,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N )"
 				]
 			],
 			"WANTST": [
@@ -201961,7 +204951,7 @@
 				"info": -13
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -15
 			}
 		],
@@ -202014,6 +205004,9 @@
 			"LDVR": [
 				">= 1",
 				">= N"
+			],
+			"LWORK": [
+				">= MAX(1,2*N)"
 			],
 			"N": [
 				">= 0"
@@ -202091,6 +205084,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N )"
 				]
 			]
 		},
@@ -202746,7 +205745,7 @@
 			"A": "(LDA,N)",
 			"B": "(LDB,N)",
 			"Q": "(LDQ,N)",
-			"WORK": "(LWORK)",
+			"WORK": "(MAX(1,LWORK))",
 			"Z": "(LDZ,N)"
 		},
 		"ilaenv": [
@@ -203583,6 +206582,9 @@
 				">= MAX(1,P)",
 				">= 1"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"M": [
 				">= 0"
 			],
@@ -203792,6 +206794,9 @@
 			],
 			"LDV": [
 				">= MAX(1,P)",
+				">= 1"
+			],
+			"LWORK": [
 				">= 1"
 			],
 			"M": [
@@ -207809,7 +210814,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"IWORK": "(MAX(1,LIWORK))",
-			"RWORK": "(LRWORK)",
+			"RWORK": "(MAX(1,LRWORK))",
 			"W": "(N)",
 			"WORK": "(MAX(1,LWORK))"
 		},
@@ -208245,13 +211250,16 @@
 				">= MAX(1,N)"
 			],
 			"LIWORK": [
-				">= MAX(1,10*N)"
+				">= 1",
+				">= 10*N"
 			],
 			"LRWORK": [
-				">= MAX(1,24*N)"
+				">= 1",
+				">= 24*N"
 			],
 			"LWORK": [
-				">= MAX(1,2*N)",
+				">= 1",
+				">= 2*N",
 				">= (NB+1)*N"
 			],
 			"M": [
@@ -208306,8 +211314,12 @@
 			],
 			"LIWMIN": [
 				[
-					null,
-					"MAX( 1, 10*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"10*N"
 				]
 			],
 			"LOWER": [
@@ -208324,14 +211336,22 @@
 			],
 			"LRWMIN": [
 				[
-					null,
-					"MAX( 1, 24*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"24*N"
 				]
 			],
 			"LWMIN": [
 				[
-					null,
-					"MAX( 1, 2*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"2*N"
 				]
 			],
 			"VALEIG": [
@@ -208505,10 +211525,15 @@
 				">= MAX(1,N)"
 			],
 			"LIWORK": [
-				">= MAX(1,10*N)"
+				">= 1",
+				">= 10*N"
 			],
 			"LRWORK": [
-				">= MAX(1,24*N)"
+				">= 1",
+				">= 24*N"
+			],
+			"LWORK": [
+				">= 1"
 			],
 			"M": [
 				"<= N"
@@ -208568,8 +211593,12 @@
 			],
 			"LIWMIN": [
 				[
-					null,
-					"MAX( 1, 10*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"10*N"
 				]
 			],
 			"LOWER": [
@@ -208586,13 +211615,21 @@
 			],
 			"LRWMIN": [
 				[
-					null,
-					"MAX( 1, 24*N )"
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"24*N"
 				]
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
 					"N + LHTRD + LWTRD"
 				]
 			],
@@ -211101,7 +214138,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.MAX(2*N, 3*N-2) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -211151,6 +214188,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N, 3*N-2 )"
 				]
 			]
 		},
@@ -211205,7 +214248,7 @@
 				"info": -5
 			},
 			{
-				"cond": "LTB.LT.( 4*N ) .AND. .NOT.TQUERY",
+				"cond": "LTB.LT.MAX( 1, 4*N ) .AND. .NOT.TQUERY",
 				"info": -7
 			},
 			{
@@ -211213,7 +214256,7 @@
 				"info": -11
 			},
 			{
-				"cond": "LWORK.LT.N .AND. .NOT.WQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.WQUERY",
 				"info": -13
 			}
 		],
@@ -211247,11 +214290,11 @@
 				">= MAX(1,N)"
 			],
 			"LTB": [
-				">= 4*N",
+				">= MAX(1,4*N)",
 				">= (3*NB+1)*N"
 			],
 			"LWORK": [
-				">= N",
+				">= MAX(1,N)",
 				">= N*NB"
 			],
 			"N": [
@@ -211266,10 +214309,16 @@
 			"B": "(LDB,NRHS)",
 			"IPIV": "(N)",
 			"IPIV2": "(N)",
-			"TB": "(LTB)"
+			"TB": "(MAX(1,LTB))"
 		},
 		"kind": "subroutine",
 		"locals": {
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, N )"
+				]
+			],
 			"TQUERY": [
 				[
 					null,
@@ -211591,7 +214640,7 @@
 				"info": -13
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -18
 			}
 		],
@@ -211680,6 +214729,12 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					null,
+					"MAX( 1, 2*N )"
 				]
 			],
 			"NOFACT": [
@@ -212471,6 +215526,12 @@
 			"LDA": [
 				">= MAX(1,N)"
 			],
+			"LHOUS2": [
+				">= 1"
+			],
+			"LWORK": [
+				">= 1"
+			],
 			"N": [
 				">= 0"
 			]
@@ -212479,9 +215540,9 @@
 			"A": "(LDA,N)",
 			"D": "(N)",
 			"E": "(N-1)",
-			"HOUS2": "(LHOUS2)",
+			"HOUS2": "(MAX(1,LHOUS2))",
 			"TAU": "(N-KD)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -212499,7 +215560,11 @@
 			],
 			"LHMIN": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 3, 'ZHETRD_2STAGE', VECT, N, KD, IB, -1 )"
 				]
 			],
@@ -212511,7 +215576,11 @@
 			],
 			"LWMIN": [
 				[
-					null,
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
 					"ILAENV2STAGE( 4, 'ZHETRD_2STAGE', VECT, N, KD, IB, -1 )"
 				]
 			],
@@ -212606,6 +215675,9 @@
 			"LDAB": [
 				">= KD+1"
 			],
+			"LWORK": [
+				">= 1"
+			],
 			"N": [
 				">= 0"
 			]
@@ -212614,7 +215686,7 @@
 			"A": "(LDA,N)",
 			"AB": "(LDAB,N)",
 			"TAU": "(N-KD)",
-			"WORK": "(LWORK)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"kind": "subroutine",
 		"locals": {
@@ -212626,8 +215698,12 @@
 			],
 			"LWMIN": [
 				[
-					null,
-					"ILAENV2STAGE( 4, 'ZHETRD_HE2HB', ' ', N, KD, -1, -1 )"
+					"N.LE.KD+1",
+					"1"
+				],
+				[
+					"ELSE",
+					"ILAENV2STAGE( 4, 'ZHETRD_HE2HB', '', N, KD, -1, -1 )"
 				]
 			],
 			"UPPER": [
@@ -212784,7 +215860,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 2*N ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -212805,7 +215881,8 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
-				">= MAX(1,2*N)",
+				">= 1",
+				">= 2*N",
 				">= N*(1+NB)"
 			],
 			"N": [
@@ -212831,6 +215908,16 @@
 				[
 					null,
 					"( LWORK.EQ.-1 )"
+				]
+			],
+			"LWKMIN": [
+				[
+					"N.LE.1",
+					"1"
+				],
+				[
+					"ELSE",
+					"2*N"
 				]
 			],
 			"UPPER": [
@@ -212895,11 +215982,11 @@
 				"info": -4
 			},
 			{
-				"cond": "LTB .LT. 4*N .AND. .NOT.TQUERY",
+				"cond": "LTB.LT.MAX( 1, 4*N ) .AND. .NOT.TQUERY",
 				"info": -6
 			},
 			{
-				"cond": "LWORK .LT. N .AND. .NOT.WQUERY",
+				"cond": "LWORK.LT.MAX( 1, N ) .AND. .NOT.WQUERY",
 				"info": -10
 			}
 		],
@@ -212926,11 +216013,11 @@
 				">= MAX(1,N)"
 			],
 			"LTB": [
-				">= 4*N",
+				">= MAX(1,4*N)",
 				">= (3*NB+1)*N"
 			],
 			"LWORK": [
-				">= N",
+				">= MAX(1,N)",
 				">= N*NB"
 			],
 			"N": [
@@ -212941,7 +216028,7 @@
 			"A": "(LDA,N)",
 			"IPIV": "(N)",
 			"IPIV2": "(N)",
-			"TB": "(LTB)"
+			"TB": "(MAX(1,LTB))"
 		},
 		"ilaenv": [
 			{
@@ -213300,7 +216387,7 @@
 				"info": -4
 			},
 			{
-				"cond": "LWORK .LT. MINSIZE .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.MINSIZE .AND. .NOT.LQUERY",
 				"info": -7
 			}
 		],
@@ -213320,6 +216407,10 @@
 			"LDA": [
 				">= MAX(1,N)"
 			],
+			"LWORK": [
+				">= 1",
+				">= (N+NB+1)*(NB+3)"
+			],
 			"N": [
 				">= 0"
 			]
@@ -213327,7 +216418,7 @@
 		"docDims": {
 			"A": "(LDA,N)",
 			"IPIV": "(N)",
-			"WORK": "(N+NB+1)"
+			"WORK": "(MAX(1,LWORK))"
 		},
 		"ilaenv": [
 			{
@@ -213347,7 +216438,11 @@
 			],
 			"MINSIZE": [
 				[
-					"NBMAX .GE. N",
+					"N.EQ.0",
+					"1"
+				],
+				[
+					"NBMAX.GE.N",
 					"N"
 				],
 				[
@@ -214069,7 +217164,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.MAX( 1, 3*N-2 ) .AND. .NOT.LQUERY",
+				"cond": "LWORK.LT.LWKMIN .AND. .NOT.LQUERY",
 				"info": -10
 			}
 		],
@@ -214097,7 +217192,8 @@
 				">= MAX(1,N)"
 			],
 			"LWORK": [
-				">= MAX(1,3*N-2)"
+				">= 1",
+				">= 3*N-2"
 			],
 			"N": [
 				">= 0"
@@ -214120,6 +217216,16 @@
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LWKMIN": [
+				[
+					"MIN( N, NRHS ).EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"3*N-2"
+				]
+			],
 			"UPPER": [
 				[
 					null,
@@ -214131,7 +217237,7 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "N.EQ.0 .OR. NRHS.EQ.0"
+				"cond": "MIN( N, NRHS ).EQ.0"
 			}
 		],
 		"types": {
@@ -221821,7 +224927,7 @@
 				"info": -9
 			},
 			{
-				"cond": "LDT.LT.MAX( 1, MB)",
+				"cond": "LDT.LT.MAX( 1, MB )",
 				"info": -11
 			},
 			{
@@ -221829,7 +224935,7 @@
 				"info": -13
 			},
 			{
-				"cond": "( LWORK.LT.MAX(1,LW)).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -15
 			}
 		],
@@ -221864,8 +224970,9 @@
 				">= MB"
 			],
 			"LWORK": [
-				">= MAX(1,NB) * MB",
-				">= MAX(1,M) * MB"
+				">= 1",
+				">= MAX(1,NB*MB)",
+				">= MAX(1,M*MB)"
 			],
 			"M": [
 				">= 0"
@@ -221906,7 +225013,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.LT.0"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -221917,6 +225024,22 @@
 				[
 					"ELSE",
 					"M * MB"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"NOTRAN": [
@@ -221942,11 +225065,11 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N,K).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			},
 			{
 				"body": [
-					"CALL ZGEMLQT( SIDE, TRANS, M, N, K, MB, A, LDA, T, LDT, C, LDC, WORK, INFO)"
+					"CALL ZGEMLQT( SIDE, TRANS, M, N, K, MB, A, LDA, T, LDT, C, LDC, WORK, INFO )"
 				],
 				"cond": "(NB.LE.K).OR.(NB.GE.MAX(M,N,K))"
 			}
@@ -222019,7 +225142,7 @@
 				"info": -9
 			},
 			{
-				"cond": "LDT.LT.MAX( 1, NB)",
+				"cond": "LDT.LT.MAX( 1, NB )",
 				"info": -11
 			},
 			{
@@ -222027,7 +225150,7 @@
 				"info": -13
 			},
 			{
-				"cond": "( LWORK.LT.MAX(1,LW)).AND.(.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -15
 			}
 		],
@@ -222063,8 +225186,9 @@
 				">= NB"
 			],
 			"LWORK": [
-				">= MAX(1,N)*NB",
-				">= MAX(1,MB)*NB"
+				">= 1",
+				">= MAX(1,N*NB)",
+				">= MAX(1,MB*NB)"
 			],
 			"M": [
 				">= 0"
@@ -222096,7 +225220,7 @@
 			"LQUERY": [
 				[
 					null,
-					"LWORK.LT.0"
+					"( LWORK.EQ.-1 )"
 				]
 			],
 			"LW": [
@@ -222107,6 +225231,22 @@
 				[
 					"ELSE",
 					"M * NB"
+				]
+			],
+			"LWMIN": [
+				[
+					"MINMNK.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"MAX( 1, LW )"
+				]
+			],
+			"MINMNK": [
+				[
+					null,
+					"MIN( M, N, K )"
 				]
 			],
 			"NOTRAN": [
@@ -222142,11 +225282,11 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N,K).EQ.0"
+				"cond": "MINMNK.EQ.0"
 			},
 			{
 				"body": [
-					"CALL ZGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO)"
+					"CALL ZGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO )"
 				],
 				"cond": "(MB.LE.K).OR.(MB.GE.MAX(M,N,K))"
 			}
@@ -225552,6 +228692,144 @@
 			"WORK": "COMPLEX*16"
 		}
 	},
+	"zlarf1f": {
+		"args": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"checks": [],
+		"decl": {
+			"C": [
+				"LDC",
+				"*"
+			],
+			"V": [
+				"*"
+			],
+			"WORK": [
+				"*"
+			]
+		},
+		"doc": {
+			"INCV": [
+				"< > 0"
+			],
+			"LDC": [
+				">= MAX(1,M)"
+			]
+		},
+		"docDims": {
+			"C": "(LDC,N)",
+			"V": "(1+(M-1)*ABS(INCV))",
+			"WORK": "(N)"
+		},
+		"docDimsCond": {
+			"V": {
+				"cases": {
+					"L": "(1+(M-1)*abs(INCV))",
+					"R": "(1+(N-1)*abs(INCV))"
+				},
+				"flag": "SIDE"
+			},
+			"WORK": {
+				"cases": {
+					"L": "(N)",
+					"R": "(M)"
+				},
+				"flag": "SIDE"
+			}
+		},
+		"kind": "subroutine",
+		"package": "lapack",
+		"quick": [],
+		"types": {
+			"C": "COMPLEX*16",
+			"INCV": "INTEGER",
+			"LDC": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"SIDE": "CHARACTER",
+			"TAU": "COMPLEX*16",
+			"V": "COMPLEX*16",
+			"WORK": "COMPLEX*16"
+		}
+	},
+	"zlarf1l": {
+		"args": [
+			"SIDE",
+			"M",
+			"N",
+			"V",
+			"INCV",
+			"TAU",
+			"C",
+			"LDC",
+			"WORK"
+		],
+		"checks": [],
+		"decl": {
+			"C": [
+				"LDC",
+				"*"
+			],
+			"V": [
+				"*"
+			],
+			"WORK": [
+				"*"
+			]
+		},
+		"doc": {
+			"INCV": [
+				"> 0"
+			],
+			"LDC": [
+				">= MAX(1,M)"
+			]
+		},
+		"docDims": {
+			"C": "(LDC,N)",
+			"V": "(1+(M-1)*ABS(INCV))",
+			"WORK": "(N)"
+		},
+		"docDimsCond": {
+			"V": {
+				"cases": {
+					"L": "(1+(M-1)*abs(INCV))",
+					"R": "(1+(N-1)*abs(INCV))"
+				},
+				"flag": "SIDE"
+			},
+			"WORK": {
+				"cases": {
+					"L": "(N)",
+					"R": "(M)"
+				},
+				"flag": "SIDE"
+			}
+		},
+		"kind": "subroutine",
+		"package": "lapack",
+		"quick": [],
+		"types": {
+			"C": "COMPLEX*16",
+			"INCV": "INTEGER",
+			"LDC": "INTEGER",
+			"M": "INTEGER",
+			"N": "INTEGER",
+			"SIDE": "CHARACTER",
+			"TAU": "COMPLEX*16",
+			"V": "COMPLEX*16",
+			"WORK": "COMPLEX*16"
+		}
+	},
 	"zlarfb": {
 		"args": [
 			"SIDE",
@@ -225886,7 +229164,13 @@
 		"quick": [
 			{
 				"body": [],
-				"cond": "N.EQ.0"
+				"cond": "N.EQ.0.OR.K.EQ.0"
+			},
+			{
+				"body": [
+					"T(1,1) = TAU(1)"
+				],
+				"cond": "N.EQ.1.OR.K.EQ.1"
 			}
 		],
 		"types": {
@@ -227022,7 +230306,7 @@
 				"info": -8
 			},
 			{
-				"cond": "( LWORK.LT.M*MB) .AND. (.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -10
 			}
 		],
@@ -227047,6 +230331,7 @@
 				">= MB"
 			],
 			"LWORK": [
+				">= 1",
 				">= MB*M"
 			],
 			"M": [
@@ -227074,19 +230359,35 @@
 					null,
 					"( LWORK.EQ.-1 )"
 				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"M*MB"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
+				]
 			]
 		},
 		"package": "lapack",
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N).EQ.0"
+				"cond": "MINMN.EQ.0"
 			},
 			{
 				"body": [
-					"CALL ZGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO)"
+					"CALL ZGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO )"
 				],
-				"cond": "(M.GE.N).OR.(NB.LE.M).OR.(NB.GE.N)"
+				"cond": "(M.GE.N) .OR. (NB.LE.M) .OR. (NB.GE.N)"
 			}
 		],
 		"types": {
@@ -227938,7 +231239,7 @@
 				"info": -10
 			},
 			{
-				"cond": ".NOT.LQUERY .AND. LWORK.LT.WORK( 1 )",
+				"cond": ".NOT.LQUERY .AND. LWORK.LT.LWMIN",
 				"info": -14
 			}
 		],
@@ -227973,6 +231274,7 @@
 				">= MAX (1,N)"
 			],
 			"LWORK": [
+				">= 1",
 				">= MAX"
 			],
 			"N": [
@@ -227999,12 +231301,53 @@
 		],
 		"kind": "subroutine",
 		"locals": {
+			"LANRM": [
+				[
+					null,
+					"NBA * NBA"
+				]
+			],
 			"LQUERY": [
 				[
 					null,
 					"( LWORK.EQ.-1 )"
 				]
 			],
+			"LSCALE": [
+				[
+					null,
+					"NBA * MAX( NBA, MIN( NRHS, NBRHS ) )"
+				]
+			],
+			"LWMIN": [
+				[
+					"MIN( N, NRHS ).EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"LSCALE + LANRM"
+				]
+			],
+			"NB": [
+				[
+					null,
+					"MAX( NBMIN, ILAENV( 1, 'ZLATRS', '', N, N, -1, -1 ) )"
+				],
+				[
+					null,
+					"MIN( NBMAX, NB )"
+				]
+			],
+			"NBA": [
+				[
+					null,
+					"MAX( 1, (N + NB - 1) / NB )"
+				]
+			],
+			"NBMAX": "64",
+			"NBMIN": "8",
+			"NBRHS": "32",
 			"NOTRAN": [
 				[
 					null,
@@ -228139,7 +231482,7 @@
 				"info": -8
 			},
 			{
-				"cond": "LWORK.LT.(N*NB) .AND. (.NOT.LQUERY)",
+				"cond": "LWORK.LT.LWMIN .AND. (.NOT.LQUERY)",
 				"info": -10
 			}
 		],
@@ -228164,6 +231507,7 @@
 				">= NB"
 			],
 			"LWORK": [
+				">= 1",
 				">= NB*N"
 			],
 			"M": [
@@ -228191,19 +231535,35 @@
 					null,
 					"( LWORK.EQ.-1 )"
 				]
+			],
+			"LWMIN": [
+				[
+					"MINMN.EQ.0",
+					"1"
+				],
+				[
+					"ELSE",
+					"N*NB"
+				]
+			],
+			"MINMN": [
+				[
+					null,
+					"MIN( M, N )"
+				]
 			]
 		},
 		"package": "lapack",
 		"quick": [
 			{
 				"body": [],
-				"cond": "MIN(M,N).EQ.0"
+				"cond": "MINMN.EQ.0"
 			},
 			{
 				"body": [
-					"CALL ZGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO)"
+					"CALL ZGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO )"
 				],
-				"cond": "(MB.LE.N).OR.(MB.GE.M)"
+				"cond": "(MB.LE.N) .OR. (MB.GE.M)"
 			}
 		],
 		"types": {
@@ -248431,6 +251791,9 @@
 			],
 			"LDT": [
 				">= MAX(1,MIN(NB,N))"
+			],
+			"LWORK": [
+				">= NBLOCAL * MAX(NBLOCAL,(N-NBLOCAL))"
 			],
 			"M": [
 				">= 0"

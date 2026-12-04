@@ -19,3 +19,5 @@ dlaisnan
 dladiv
 ieeeck
 iparmq
+zlacpy
+zlarf1l

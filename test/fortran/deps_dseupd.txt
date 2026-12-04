@@ -47,3 +47,4 @@ iladlc
 iladlr
 dorm2r
 dlacpy
+dlarf1f

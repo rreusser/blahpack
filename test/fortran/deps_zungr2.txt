@@ -18,3 +18,5 @@ dlapy2
 disnan
 dlaisnan
 dladiv
+zlacpy
+zlarf1l

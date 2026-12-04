@@ -15,3 +15,5 @@ zlarft
 zgerq2
 zgerqf
 zunmr2
+zlacpy
+zlarf1l

@@ -11,9 +11,11 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference as ref  # noqa: E402  (data/reference.json; ticket 0137)
 
-BLAS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data', 'BLAS-3.12.0'))
-LAPACK_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data', 'lapack-3.12.0', 'SRC'))
+BLAS_DIR = ref.BLAS
+LAPACK_DIR = ref.SRC
 
 TYPE_PREFIXES = {
     's': {'precision': 'single', 'domain': 'real', 'label': 'single-precision real'},
@@ -126,7 +128,7 @@ def parse_fortran_file(filepath):
             continue
         if in_definition:
             sig_match = re.match(
-                r'^[*! ]\s{6,}((?:SUBROUTINE|FUNCTION|INTEGER\s+FUNCTION|'
+                r'^[*! ]\s{6,}(?:RECURSIVE\s+)?((?:SUBROUTINE|FUNCTION|INTEGER\s+FUNCTION|'
                 r'DOUBLE\s+PRECISION\s+FUNCTION|REAL\s+FUNCTION|'
                 r'COMPLEX\*16\s+FUNCTION|COMPLEX\s+FUNCTION|'
                 r'LOGICAL\s+FUNCTION|CHARACTER\*1\s+FUNCTION)\s+.+)',
@@ -424,8 +426,8 @@ def main():
 
     output = {
         'meta': {
-            'blas_version': '3.12.0',
-            'lapack_version': '3.12.0',
+            'blas_version': ref.VERSION,
+            'lapack_version': ref.VERSION,
             'total_routines': len(routines),
             'total_algorithms': len(grouped),
             'by_type_prefix': dict(sorted(type_counts.items())),

@@ -11,7 +11,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 ---
 
 BLAS and LAPACK routines in this package are translated from the reference
-Fortran implementations (BLAS 3.12.0, LAPACK 3.12.0), which are distributed
+Fortran implementations (BLAS 3.12.1, LAPACK 3.12.1), which are distributed
 under the BSD-3-Clause license. See https://www.netlib.org/lapack/LICENSE.txt
 for the upstream license and attribution.
 

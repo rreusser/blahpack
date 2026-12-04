@@ -50,3 +50,5 @@ iladlr
 ilaenv
 iparmq
 la_xisnan
+dlarf1f
+dlarf1l

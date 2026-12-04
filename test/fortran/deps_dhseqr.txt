@@ -37,3 +37,4 @@ dlartg
 dlassq
 la_constants
 la_xisnan
+dlarf1f

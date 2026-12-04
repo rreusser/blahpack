@@ -2,6 +2,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REF_VERSION=$(sed -n 's/.*"lapack": *"\([^"]*\)".*/\1/p' "$SCRIPT_DIR/../data/reference.json")
+REF_DIR="$SCRIPT_DIR/../data/lapack-${REF_VERSION}"
 
 PASSED=0
 FAILED=0
@@ -14,9 +16,9 @@ for test_file in "$SCRIPT_DIR"/fortran/test_*.f90; do
   routine=$(basename "$test_file" .f90 | sed 's/^test_//')
 
   # Determine package by checking which source directory has the file
-  if [ -f "$SCRIPT_DIR/../data/BLAS-3.12.0/${routine}.f" ]; then
+  if [ -f "$REF_DIR/BLAS/SRC/${routine}.f" ]; then
     package="blas"
-  elif [ -f "$SCRIPT_DIR/../data/lapack-3.12.0/SRC/${routine}.f" ]; then
+  elif [ -f "$REF_DIR/SRC/${routine}.f" ]; then
     package="lapack"
   else
     echo "SKIP: $routine (source not found in BLAS or LAPACK)" >&2

@@ -1,24 +1,24 @@
 {
   "meta": {
-    "blas_version": "3.12.0",
-    "lapack_version": "3.12.0",
-    "total_routines": 2197,
-    "total_algorithms": 424,
+    "blas_version": "3.12.1",
+    "lapack_version": "3.12.1",
+    "total_routines": 2209,
+    "total_algorithms": 427,
     "by_type_prefix": {
-      "c": 547,
-      "d": 540,
+      "c": 550,
+      "d": 543,
       "i": 16,
       "l": 2,
-      "s": 539,
+      "s": 542,
       "x": 4,
-      "z": 549
+      "z": 552
     },
     "by_storage_code": {
       "bb": 4,
       "bd": 8,
       "di": 2,
       "gb": 56,
-      "ge": 270,
+      "ge": 274,
       "gg": 64,
       "gs": 8,
       "gt": 32,
@@ -28,7 +28,7 @@
       "hg": 4,
       "hp": 38,
       "hs": 12,
-      "la": 590,
+      "la": 598,
       "none": 78,
       "op": 4,
       "or": 74,
@@ -703,9 +703,35 @@
           "name": "DSDOT",
           "type": "s",
           "storage": null,
-          "description": "",
-          "signature": "",
-          "arguments": []
+          "description": "Compute the inner product of two vectors with extended precision accumulation and result.",
+          "signature": "DOUBLE PRECISION FUNCTION DSDOT(N,SX,INCX,SY,INCY)",
+          "arguments": [
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "SX",
+              "direction": "in",
+              "type": "REAL array, dimension(N)"
+            },
+            {
+              "name": "INCX",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "SY",
+              "direction": "in",
+              "type": "REAL array, dimension(N)"
+            },
+            {
+              "name": "INCY",
+              "direction": "in",
+              "type": "INTEGER"
+            }
+          ]
         },
         {
           "name": "SDOT",
@@ -1950,6 +1976,308 @@
             },
             {
               "name": "LDB",
+              "direction": "in",
+              "type": "INTEGER"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "algorithm": "mmtr",
+      "library": "BLAS",
+      "variants": [
+        {
+          "name": "CGEMMTR",
+          "type": "c",
+          "storage": "ge",
+          "description": "Performs one of the matrix-matrix operations C := alpha*op( A )*op( B ) + beta*C, where op( X ) is one of op( X ) = X or op( X ) = X**T, alpha and beta are scalars, and A, B and C are matrices, with op( A ) an n by k matrix, op( B ) a k by n matrix and C an n by n matrix.",
+          "signature": "SUBROUTINE CGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA,",
+          "arguments": [
+            {
+              "name": "UPLO",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "TRANSA",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "TRANSB",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "K",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "ALPHA",
+              "direction": "in",
+              "type": "COMPLEX."
+            },
+            {
+              "name": "A",
+              "direction": "in",
+              "type": "COMPLEX array, dimension ( LDA, ka ), where ka is"
+            },
+            {
+              "name": "LDA",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "B",
+              "direction": "in",
+              "type": "COMPLEX array, dimension ( LDB, kb ), where kb is"
+            },
+            {
+              "name": "LDB",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "BETA",
+              "direction": "in",
+              "type": "COMPLEX."
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "COMPLEX array, dimension ( LDC, N )"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            }
+          ]
+        },
+        {
+          "name": "DGEMMTR",
+          "type": "d",
+          "storage": "ge",
+          "description": "Performs one of the matrix-matrix operations C := alpha*op( A )*op( B ) + beta*C, where op( X ) is one of op( X ) = X or op( X ) = X**T, alpha and beta are scalars, and A, B and C are matrices, with op( A ) an n by k matrix, op( B ) a k by n matrix and C an n by n matrix.",
+          "signature": "SUBROUTINE DGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA,",
+          "arguments": [
+            {
+              "name": "UPLO",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "TRANSA",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "TRANSB",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "K",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "ALPHA",
+              "direction": "in",
+              "type": "DOUBLE PRECISION."
+            },
+            {
+              "name": "A",
+              "direction": "in",
+              "type": "DOUBLE PRECISION array, dimension ( LDA, ka ), where ka is"
+            },
+            {
+              "name": "LDA",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "B",
+              "direction": "in",
+              "type": "DOUBLE PRECISION array, dimension ( LDB, kb ), where kb is"
+            },
+            {
+              "name": "LDB",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "BETA",
+              "direction": "in",
+              "type": "DOUBLE PRECISION."
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "DOUBLE PRECISION array, dimension ( LDC, N )"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            }
+          ]
+        },
+        {
+          "name": "SGEMMTR",
+          "type": "s",
+          "storage": "ge",
+          "description": "Performs one of the matrix-matrix operations C := alpha*op( A )*op( B ) + beta*C, where op( X ) is one of op( X ) = X or op( X ) = X**T, alpha and beta are scalars, and A, B and C are matrices, with op( A ) an n by k matrix, op( B ) a k by n matrix and C an n by n matrix.",
+          "signature": "SUBROUTINE SGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA,",
+          "arguments": [
+            {
+              "name": "UPLO",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "TRANSA",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "TRANSB",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "K",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "ALPHA",
+              "direction": "in",
+              "type": "REAL."
+            },
+            {
+              "name": "A",
+              "direction": "in",
+              "type": "REAL array, dimension ( LDA, ka ), where ka is"
+            },
+            {
+              "name": "LDA",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "B",
+              "direction": "in",
+              "type": "REAL array, dimension ( LDB, kb ), where kb is"
+            },
+            {
+              "name": "LDB",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "BETA",
+              "direction": "in",
+              "type": "REAL."
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "REAL array, dimension ( LDC, N )"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            }
+          ]
+        },
+        {
+          "name": "ZGEMMTR",
+          "type": "z",
+          "storage": "ge",
+          "description": "Performs one of the matrix-matrix operations C := alpha*op( A )*op( B ) + beta*C, where op( X ) is one of op( X ) = X or op( X ) = X**T, alpha and beta are scalars, and A, B and C are matrices, with op( A ) an n by k matrix, op( B ) a k by n matrix and C an n by n matrix.",
+          "signature": "SUBROUTINE ZGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA,",
+          "arguments": [
+            {
+              "name": "UPLO",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "TRANSA",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "TRANSB",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "K",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "ALPHA",
+              "direction": "in",
+              "type": "COMPLEX*16."
+            },
+            {
+              "name": "A",
+              "direction": "in",
+              "type": "COMPLEX*16 array, dimension ( LDA, ka ), where ka is"
+            },
+            {
+              "name": "LDA",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "B",
+              "direction": "in",
+              "type": "COMPLEX*16 array, dimension ( LDB, kb ), where kb is"
+            },
+            {
+              "name": "LDB",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "BETA",
+              "direction": "in",
+              "type": "COMPLEX*16."
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "COMPLEX*16 array, dimension ( LDC, N )"
+            },
+            {
+              "name": "LDC",
               "direction": "in",
               "type": "INTEGER"
             }
@@ -25009,7 +25337,7 @@
           "type": "c",
           "storage": "un",
           "description": "Computes the CS decomposition of an M-by-M partitioned unitary matrix X: [ I 0 0 | 0 0 0 ] [ 0 C 0 | 0 -S 0 ] [ X11 | X12 ] [ U1 | ] [ 0 0 0 | 0 0 -I ] [ V1 | ]**H X = [-----------] = [---------] [---------------------] [---------] . [ X21 | X22 ] [ | U2 ] [ 0 0 0 | I 0 0 ] [ | V2 ] [ 0 S 0 | 0 C 0 ] [ 0 0 I | 0 0 0 ] X11 is P-by-Q. The unitary matrices U1, U2, V1, and V2 are P-by-P, (M-P)-by-(M-P), Q-by-Q, and (M-Q)-by-(M-Q), respectively. C and S are R-by-R nonnegative diagonal matrices satisfying C^2 + S^2 = I, in which R = MIN(P,M-P,Q,M-Q).",
-          "signature": "",
+          "signature": "SUBROUTINE CUNCSD( JOBU1, JOBU2, JOBV1T, JOBV2T, TRANS,",
           "arguments": [
             {
               "name": "JOBU1",
@@ -25332,7 +25660,7 @@
           "type": "d",
           "storage": "or",
           "description": "Computes the CS decomposition of an M-by-M partitioned orthogonal matrix X: [ I 0 0 | 0 0 0 ] [ 0 C 0 | 0 -S 0 ] [ X11 | X12 ] [ U1 | ] [ 0 0 0 | 0 0 -I ] [ V1 | ]**T X = [-----------] = [---------] [---------------------] [---------] . [ X21 | X22 ] [ | U2 ] [ 0 0 0 | I 0 0 ] [ | V2 ] [ 0 S 0 | 0 C 0 ] [ 0 0 I | 0 0 0 ] X11 is P-by-Q. The orthogonal matrices U1, U2, V1, and V2 are P-by-P, (M-P)-by-(M-P), Q-by-Q, and (M-Q)-by-(M-Q), respectively. C and S are R-by-R nonnegative diagonal matrices satisfying C^2 + S^2 = I, in which R = MIN(P,M-P,Q,M-Q).",
-          "signature": "",
+          "signature": "SUBROUTINE DORCSD( JOBU1, JOBU2, JOBV1T, JOBV2T, TRANS,",
           "arguments": [
             {
               "name": "JOBU1",
@@ -25645,7 +25973,7 @@
           "type": "s",
           "storage": "or",
           "description": "Computes the CS decomposition of an M-by-M partitioned orthogonal matrix X: [ I 0 0 | 0 0 0 ] [ 0 C 0 | 0 -S 0 ] [ X11 | X12 ] [ U1 | ] [ 0 0 0 | 0 0 -I ] [ V1 | ]**T X = [-----------] = [---------] [---------------------] [---------] . [ X21 | X22 ] [ | U2 ] [ 0 0 0 | I 0 0 ] [ | V2 ] [ 0 S 0 | 0 C 0 ] [ 0 0 I | 0 0 0 ] X11 is P-by-Q. The orthogonal matrices U1, U2, V1, and V2 are P-by-P, (M-P)-by-(M-P), Q-by-Q, and (M-Q)-by-(M-Q), respectively. C and S are R-by-R nonnegative diagonal matrices satisfying C^2 + S^2 = I, in which R = MIN(P,M-P,Q,M-Q).",
-          "signature": "",
+          "signature": "SUBROUTINE SORCSD( JOBU1, JOBU2, JOBV1T, JOBV2T, TRANS,",
           "arguments": [
             {
               "name": "JOBU1",
@@ -25958,7 +26286,7 @@
           "type": "z",
           "storage": "un",
           "description": "Computes the CS decomposition of an M-by-M partitioned unitary matrix X: [ I 0 0 | 0 0 0 ] [ 0 C 0 | 0 -S 0 ] [ X11 | X12 ] [ U1 | ] [ 0 0 0 | 0 0 -I ] [ V1 | ]**H X = [-----------] = [---------] [---------------------] [---------] . [ X21 | X22 ] [ | U2 ] [ 0 0 0 | I 0 0 ] [ | V2 ] [ 0 S 0 | 0 C 0 ] [ 0 0 I | 0 0 0 ] X11 is P-by-Q. The unitary matrices U1, U2, V1, and V2 are P-by-P, (M-P)-by-(M-P), Q-by-Q, and (M-Q)-by-(M-Q), respectively. C and S are R-by-R nonnegative diagonal matrices satisfying C^2 + S^2 = I, in which R = MIN(P,M-P,Q,M-Q).",
-          "signature": "",
+          "signature": "SUBROUTINE ZUNCSD( JOBU1, JOBU2, JOBV1T, JOBV2T, TRANS,",
           "arguments": [
             {
               "name": "JOBU1",
@@ -27341,6 +27669,11 @@
               "type": ""
             },
             {
+              "name": "X",
+              "direction": "in,out",
+              "type": ""
+            },
+            {
               "name": "LDX",
               "direction": "in",
               "type": ""
@@ -27611,7 +27944,7 @@
               "type": ""
             },
             {
-              "name": "LZWORK",
+              "name": "ZWORK",
               "direction": "out",
               "type": "the optimal complex workspace length."
             },
@@ -28048,6 +28381,11 @@
               "type": ""
             },
             {
+              "name": "M",
+              "direction": "in",
+              "type": ""
+            },
+            {
               "name": "N",
               "direction": "in",
               "type": ""
@@ -28148,7 +28486,7 @@
               "type": ""
             },
             {
-              "name": "LZWORK",
+              "name": "ZWORK",
               "direction": "out",
               "type": "the optimal complex workspace length."
             },
@@ -40950,7 +41288,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": "INTEGER"
+              "type": "INTEGER."
             },
             {
               "name": "INFO",
@@ -41395,7 +41733,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension LWORK"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -42870,7 +43208,7 @@
             {
               "name": "RWORK",
               "direction": "out",
-              "type": "REAL array,"
+              "type": "REAL array, dimension (MAX(1,LRWORK))"
             },
             {
               "name": "LRWORK",
@@ -43225,7 +43563,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array,"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -43501,7 +43839,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array,"
+              "type": "REAL array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -43664,7 +44002,7 @@
             {
               "name": "RWORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array,"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LRWORK))"
             },
             {
               "name": "LRWORK",
@@ -51611,7 +51949,7 @@
           "name": "CGGGLM",
           "type": "c",
           "storage": "gg",
-          "description": "Solves a general Gauss-Markov linear model (GLM) problem: minimize || y ||_2 subject to d = A*x + B*y x where A is an N-by-M matrix, B is an N-by-P matrix, and d is a given N-vector. It is assumed that M <= N <= M+P, and rank(A) = M and rank( A B ) = N. Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2-norm solution y, which is obtained using a generalized QR factorization of the matrices (A, B) given by A = Q*(R), B = Q*T*Z. (0) In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B)*(d-A*x) ||_2 x where inv(B) denotes the inverse of B.",
+          "description": "Solves a general Gauss-Markov linear model (GLM) problem: minimize || y ||_2 subject to d = A*x + B*y x where A is an N-by-M matrix, B is an N-by-P matrix, and d is a given N-vector. It is assumed that M <= N <= M+P, and rank(A) = M and rank( A B ) = N. Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2-norm solution y, which is obtained using a generalized QR factorization of the matrices (A, B) given by A = Q*(R), B = Q*T*Z. (0) In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B)*(d-A*x) ||_2 x where inv(B) denotes the inverse of B. Callers of this subroutine should note that the singularity/rank-deficiency checks implemented in this subroutine are rudimentary. The CTRTRS subroutine called by this subroutine only signals a failure due to singularity if the problem is exactly singular. It is conceivable for one (or more) of the factors involved in the generalized QR factorization of the pair (A, B) to be subnormally close to singularity without this subroutine signalling an error. The solutions computed for such almost-rank-deficient problems may be less accurate due to a loss of numerical precision.",
           "signature": "SUBROUTINE CGGGLM( N, M, P, A, LDA, B, LDB, D, X, Y, WORK, LWORK,",
           "arguments": [
             {
@@ -51685,7 +52023,7 @@
           "name": "DGGGLM",
           "type": "d",
           "storage": "gg",
-          "description": "Solves a general Gauss-Markov linear model (GLM) problem: minimize || y ||_2 subject to d = A*x + B*y x where A is an N-by-M matrix, B is an N-by-P matrix, and d is a given N-vector. It is assumed that M <= N <= M+P, and rank(A) = M and rank( A B ) = N. Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2-norm solution y, which is obtained using a generalized QR factorization of the matrices (A, B) given by A = Q*(R), B = Q*T*Z. (0) In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B)*(d-A*x) ||_2 x where inv(B) denotes the inverse of B.",
+          "description": "Solves a general Gauss-Markov linear model (GLM) problem: minimize || y ||_2 subject to d = A*x + B*y x where A is an N-by-M matrix, B is an N-by-P matrix, and d is a given N-vector. It is assumed that M <= N <= M+P, and rank(A) = M and rank( A B ) = N. Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2-norm solution y, which is obtained using a generalized QR factorization of the matrices (A, B) given by A = Q*(R), B = Q*T*Z. (0) In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B)*(d-A*x) ||_2 x where inv(B) denotes the inverse of B. Callers of this subroutine should note that the singularity/rank-deficiency checks implemented in this subroutine are rudimentary. The DTRTRS subroutine called by this subroutine only signals a failure due to singularity if the problem is exactly singular. It is conceivable for one (or more) of the factors involved in the generalized QR factorization of the pair (A, B) to be subnormally close to singularity without this subroutine signalling an error. The solutions computed for such almost-rank-deficient problems may be less accurate due to a loss of numerical precision.",
           "signature": "SUBROUTINE DGGGLM( N, M, P, A, LDA, B, LDB, D, X, Y, WORK, LWORK,",
           "arguments": [
             {
@@ -51759,7 +52097,7 @@
           "name": "SGGGLM",
           "type": "s",
           "storage": "gg",
-          "description": "Solves a general Gauss-Markov linear model (GLM) problem: minimize || y ||_2 subject to d = A*x + B*y x where A is an N-by-M matrix, B is an N-by-P matrix, and d is a given N-vector. It is assumed that M <= N <= M+P, and rank(A) = M and rank( A B ) = N. Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2-norm solution y, which is obtained using a generalized QR factorization of the matrices (A, B) given by A = Q*(R), B = Q*T*Z. (0) In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B)*(d-A*x) ||_2 x where inv(B) denotes the inverse of B.",
+          "description": "Solves a general Gauss-Markov linear model (GLM) problem: minimize || y ||_2 subject to d = A*x + B*y x where A is an N-by-M matrix, B is an N-by-P matrix, and d is a given N-vector. It is assumed that M <= N <= M+P, and rank(A) = M and rank( A B ) = N. Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2-norm solution y, which is obtained using a generalized QR factorization of the matrices (A, B) given by A = Q*(R), B = Q*T*Z. (0) In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B)*(d-A*x) ||_2 x where inv(B) denotes the inverse of B. Callers of this subroutine should note that the singularity/rank-deficiency checks implemented in this subroutine are rudimentary. The STRTRS subroutine called by this subroutine only signals a failure due to singularity if the problem is exactly singular. It is conceivable for one (or more) of the factors involved in the generalized QR factorization of the pair (A, B) to be subnormally close to singularity without this subroutine signalling an error. The solutions computed for such almost-rank-deficient problems may be less accurate due to a loss of numerical precision.",
           "signature": "SUBROUTINE SGGGLM( N, M, P, A, LDA, B, LDB, D, X, Y, WORK, LWORK,",
           "arguments": [
             {
@@ -51833,7 +52171,7 @@
           "name": "ZGGGLM",
           "type": "z",
           "storage": "gg",
-          "description": "Solves a general Gauss-Markov linear model (GLM) problem: minimize || y ||_2 subject to d = A*x + B*y x where A is an N-by-M matrix, B is an N-by-P matrix, and d is a given N-vector. It is assumed that M <= N <= M+P, and rank(A) = M and rank( A B ) = N. Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2-norm solution y, which is obtained using a generalized QR factorization of the matrices (A, B) given by A = Q*(R), B = Q*T*Z. (0) In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B)*(d-A*x) ||_2 x where inv(B) denotes the inverse of B.",
+          "description": "Solves a general Gauss-Markov linear model (GLM) problem: minimize || y ||_2 subject to d = A*x + B*y x where A is an N-by-M matrix, B is an N-by-P matrix, and d is a given N-vector. It is assumed that M <= N <= M+P, and rank(A) = M and rank( A B ) = N. Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2-norm solution y, which is obtained using a generalized QR factorization of the matrices (A, B) given by A = Q*(R), B = Q*T*Z. (0) In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B)*(d-A*x) ||_2 x where inv(B) denotes the inverse of B. Callers of this subroutine should note that the singularity/rank-deficiency checks implemented in this subroutine are rudimentary. The ZTRTRS subroutine called by this subroutine only signals a failure due to singularity if the problem is exactly singular. It is conceivable for one (or more) of the factors involved in the generalized QR factorization of the pair (A, B) to be subnormally close to singularity without this subroutine signalling an error. The solutions computed for such almost-rank-deficient problems may be less accurate due to a loss of numerical precision.",
           "signature": "SUBROUTINE ZGGGLM( N, M, P, A, LDA, B, LDB, D, X, Y, WORK, LWORK,",
           "arguments": [
             {
@@ -55396,7 +55734,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": ""
+              "type": "INTEGER"
             },
             {
               "name": "INFO",
@@ -55460,7 +55798,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": ""
+              "type": "INTEGER"
             },
             {
               "name": "INFO",
@@ -55524,7 +55862,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": ""
+              "type": "INTEGER"
             },
             {
               "name": "INFO",
@@ -55588,7 +55926,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": ""
+              "type": "INTEGER"
             },
             {
               "name": "INFO",
@@ -59768,7 +60106,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX array, dimension (LWORK)"
+              "type": "COMPLEX array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -59857,7 +60195,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (LWORK)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -59946,7 +60284,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array, dimension (LWORK)"
+              "type": "REAL array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -60035,7 +60373,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension (LWORK)"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -61391,7 +61729,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX array, dimension (LWORK)"
+              "type": "COMPLEX array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -61524,7 +61862,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (LWORK)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -61657,7 +61995,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array, dimension (LWORK)"
+              "type": "REAL array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -61790,7 +62128,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension (LWORK)"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -64180,7 +64518,7 @@
           "type": "c",
           "storage": "ge",
           "description": "Recursively computes a LQ factorization of a complex M-by-N matrix A, using the compact WY representation of Q.",
-          "signature": "",
+          "signature": "SUBROUTINE CGELQT3( M, N, A, LDA, T, LDT, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -64224,7 +64562,7 @@
           "type": "d",
           "storage": "ge",
           "description": "Recursively computes a LQ factorization of a general real or complex matrix using the compact WY representation of Q.",
-          "signature": "",
+          "signature": "SUBROUTINE DGELQT3( M, N, A, LDA, T, LDT, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -64268,7 +64606,7 @@
           "type": "s",
           "storage": "ge",
           "description": "Recursively computes a LQ factorization of a real M-by-N matrix A, using the compact WY representation of Q.",
-          "signature": "",
+          "signature": "SUBROUTINE SGELQT3( M, N, A, LDA, T, LDT, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -64312,7 +64650,7 @@
           "type": "z",
           "storage": "ge",
           "description": "Recursively computes a LQ factorization of a general real or complex matrix using the compact WY representation of Q.",
-          "signature": "",
+          "signature": "SUBROUTINE ZGELQT3( M, N, A, LDA, T, LDT, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -77476,7 +77814,7 @@
           "type": "d",
           "storage": "la",
           "description": "Computes the modified LU factorization without pivoting of a real general M-by-N matrix A.",
-          "signature": "",
+          "signature": "SUBROUTINE DLAORHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -77515,7 +77853,7 @@
           "type": "s",
           "storage": "la",
           "description": "Computes the modified LU factorization without pivoting of a real general M-by-N matrix A.",
-          "signature": "",
+          "signature": "SUBROUTINE SLAORHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -80581,6 +80919,11 @@
               "type": "INTEGER"
             },
             {
+              "name": "DONE",
+              "direction": "out",
+              "type": "LOGICAL"
+            },
+            {
               "name": "KB",
               "direction": "out",
               "type": "INTEGER"
@@ -80799,6 +81142,11 @@
               "type": "INTEGER"
             },
             {
+              "name": "DONE",
+              "direction": "out",
+              "type": "LOGICAL"
+            },
+            {
               "name": "KB",
               "direction": "out",
               "type": "INTEGER"
@@ -81015,6 +81363,11 @@
               "name": "LDA",
               "direction": "in",
               "type": "INTEGER"
+            },
+            {
+              "name": "DONE",
+              "direction": "out",
+              "type": "LOGICAL"
             },
             {
               "name": "KB",
@@ -81238,6 +81591,11 @@
               "name": "LDA",
               "direction": "in",
               "type": "INTEGER"
+            },
+            {
+              "name": "DONE",
+              "direction": "out",
+              "type": "LOGICAL"
             },
             {
               "name": "KB",
@@ -86332,7 +86690,7 @@
           "type": "c",
           "storage": "ge",
           "description": "Recursively computes a QR factorization of a general real or complex matrix using the compact WY representation of Q.",
-          "signature": "",
+          "signature": "SUBROUTINE CGEQRT3( M, N, A, LDA, T, LDT, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -86376,7 +86734,7 @@
           "type": "d",
           "storage": "ge",
           "description": "Recursively computes a QR factorization of a general real or complex matrix using the compact WY representation of Q.",
-          "signature": "",
+          "signature": "SUBROUTINE DGEQRT3( M, N, A, LDA, T, LDT, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -86420,7 +86778,7 @@
           "type": "s",
           "storage": "ge",
           "description": "Recursively computes a QR factorization of a general real or complex matrix using the compact WY representation of Q.",
-          "signature": "",
+          "signature": "SUBROUTINE SGEQRT3( M, N, A, LDA, T, LDT, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -86464,7 +86822,7 @@
           "type": "z",
           "storage": "ge",
           "description": "Recursively computes a QR factorization of a general real or complex matrix using the compact WY representation of Q.",
-          "signature": "",
+          "signature": "SUBROUTINE ZGEQRT3( M, N, A, LDA, T, LDT, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -90509,6 +90867,445 @@
           "storage": "la",
           "description": "Applies an elementary reflector to a general rectangular matrix.",
           "signature": "SUBROUTINE ZLARF( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+          "arguments": [
+            {
+              "name": "SIDE",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "M",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "V",
+              "direction": "in",
+              "type": "COMPLEX*16 array, dimension"
+            },
+            {
+              "name": "INCV",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "TAU",
+              "direction": "in",
+              "type": "COMPLEX*16"
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "COMPLEX*16 array, dimension (LDC,N)"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "WORK",
+              "direction": "out",
+              "type": "COMPLEX*16 array, dimension"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "algorithm": "rf1f",
+      "library": "LAPACK",
+      "variants": [
+        {
+          "name": "CLARF1F",
+          "type": "c",
+          "storage": "la",
+          "description": "Applies an elementary reflector to a general rectangular",
+          "signature": "SUBROUTINE CLARF1F( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+          "arguments": [
+            {
+              "name": "SIDE",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "M",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "V",
+              "direction": "in",
+              "type": "COMPLEX array, dimension"
+            },
+            {
+              "name": "INCV",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "TAU",
+              "direction": "in",
+              "type": "COMPLEX"
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "COMPLEX array, dimension (LDC,N)"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "WORK",
+              "direction": "out",
+              "type": "COMPLEX array, dimension"
+            }
+          ]
+        },
+        {
+          "name": "DLARF1F",
+          "type": "d",
+          "storage": "la",
+          "description": "Applies an elementary reflector to a general rectangular",
+          "signature": "SUBROUTINE DLARF1F( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+          "arguments": [
+            {
+              "name": "SIDE",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "M",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "V",
+              "direction": "in",
+              "type": "DOUBLE PRECISION array, dimension"
+            },
+            {
+              "name": "INCV",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "TAU",
+              "direction": "in",
+              "type": "DOUBLE PRECISION"
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "DOUBLE PRECISION array, dimension (LDC,N)"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "WORK",
+              "direction": "out",
+              "type": "DOUBLE PRECISION array, dimension"
+            }
+          ]
+        },
+        {
+          "name": "SLARF1F",
+          "type": "s",
+          "storage": "la",
+          "description": "Applies an elementary reflector to a general rectangular",
+          "signature": "SUBROUTINE SLARF1F( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+          "arguments": [
+            {
+              "name": "SIDE",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "M",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "V",
+              "direction": "in",
+              "type": "REAL array, dimension"
+            },
+            {
+              "name": "INCV",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "TAU",
+              "direction": "in",
+              "type": "REAL"
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "REAL array, dimension (LDC,N)"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "WORK",
+              "direction": "out",
+              "type": "REAL array, dimension"
+            }
+          ]
+        },
+        {
+          "name": "ZLARF1F",
+          "type": "z",
+          "storage": "la",
+          "description": "Applies an elementary reflector to a general rectangular",
+          "signature": "SUBROUTINE ZLARF1F( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+          "arguments": [
+            {
+              "name": "SIDE",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "V",
+              "direction": "in",
+              "type": "COMPLEX*16 array, dimension"
+            },
+            {
+              "name": "INCV",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "TAU",
+              "direction": "in",
+              "type": "COMPLEX*16"
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "COMPLEX*16 array, dimension (LDC,N)"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "WORK",
+              "direction": "out",
+              "type": "COMPLEX*16 array, dimension"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "algorithm": "rf1l",
+      "library": "LAPACK",
+      "variants": [
+        {
+          "name": "CLARF1L",
+          "type": "c",
+          "storage": "la",
+          "description": "Applies an elementary reflector to a general rectangular",
+          "signature": "SUBROUTINE CLARF1L( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+          "arguments": [
+            {
+              "name": "SIDE",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "M",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "V",
+              "direction": "in",
+              "type": "COMPLEX array, dimension"
+            },
+            {
+              "name": "INCV",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "TAU",
+              "direction": "in",
+              "type": "COMPLEX"
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "COMPLEX array, dimension (LDC,N)"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "WORK",
+              "direction": "out",
+              "type": "COMPLEX array, dimension"
+            }
+          ]
+        },
+        {
+          "name": "DLARF1L",
+          "type": "d",
+          "storage": "la",
+          "description": "Applies an elementary reflector to a general rectangular",
+          "signature": "SUBROUTINE DLARF1L( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+          "arguments": [
+            {
+              "name": "SIDE",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "M",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "V",
+              "direction": "in",
+              "type": "DOUBLE PRECISION array, dimension"
+            },
+            {
+              "name": "INCV",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "TAU",
+              "direction": "in",
+              "type": "DOUBLE PRECISION"
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "DOUBLE PRECISION array, dimension (LDC,N)"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "WORK",
+              "direction": "out",
+              "type": "DOUBLE PRECISION array, dimension"
+            }
+          ]
+        },
+        {
+          "name": "SLARF1L",
+          "type": "s",
+          "storage": "la",
+          "description": "Applies an elementary reflector to a general rectangular",
+          "signature": "SUBROUTINE SLARF1L( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+          "arguments": [
+            {
+              "name": "SIDE",
+              "direction": "in",
+              "type": "CHARACTER*1"
+            },
+            {
+              "name": "M",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "N",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "V",
+              "direction": "in",
+              "type": "REAL array, dimension"
+            },
+            {
+              "name": "INCV",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "TAU",
+              "direction": "in",
+              "type": "REAL"
+            },
+            {
+              "name": "C",
+              "direction": "in,out",
+              "type": "REAL array, dimension (LDC,N)"
+            },
+            {
+              "name": "LDC",
+              "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "WORK",
+              "direction": "out",
+              "type": "REAL array, dimension"
+            }
+          ]
+        },
+        {
+          "name": "ZLARF1L",
+          "type": "z",
+          "storage": "la",
+          "description": "Applies an elementary reflector to a general rectangular",
+          "signature": "SUBROUTINE ZLARF1L( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
           "arguments": [
             {
               "name": "SIDE",
@@ -110229,7 +111026,7 @@
             {
               "name": "A",
               "direction": "in",
-              "type": "COMPLEX array, dimension (N*(N+1)/2)"
+              "type": "COMPLEX array, dimension (NT)"
             },
             {
               "name": "B",
@@ -112236,7 +113033,7 @@
             {
               "name": "RWORK",
               "direction": "out",
-              "type": "REAL array, dimension (4*N)"
+              "type": "REAL array, dimension (LRWORK)"
             },
             {
               "name": "INFO",
@@ -112320,7 +113117,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (4*(N-1))"
+              "type": "DOUBLE PRECISION array, dimension (LWORK)"
             },
             {
               "name": "INFO",
@@ -112404,7 +113201,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array, dimension (4*N)"
+              "type": "REAL array, dimension (LWORK)"
             },
             {
               "name": "INFO",
@@ -112488,7 +113285,7 @@
             {
               "name": "RWORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (4*N)"
+              "type": "DOUBLE PRECISION array, dimension (LRWORK)"
             },
             {
               "name": "INFO",
@@ -115762,7 +116559,7 @@
             {
               "name": "TB",
               "direction": "out",
-              "type": "COMPLEX array, dimension (LTB)"
+              "type": "COMPLEX array, dimension (MAX(1,LTB))."
             },
             {
               "name": "LTB",
@@ -115792,7 +116589,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX workspace of size LWORK"
+              "type": "COMPLEX workspace of size (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -115920,7 +116717,7 @@
             {
               "name": "TB",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (LTB)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LTB))"
             },
             {
               "name": "LTB",
@@ -115950,7 +116747,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION workspace of size LWORK"
+              "type": "DOUBLE PRECISION workspace of size (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -115999,7 +116796,7 @@
             {
               "name": "TB",
               "direction": "out",
-              "type": "REAL array, dimension (LTB)"
+              "type": "REAL array, dimension (MAX(1,LTB))"
             },
             {
               "name": "LTB",
@@ -116029,7 +116826,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL workspace of size LWORK"
+              "type": "REAL workspace of size (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -116078,7 +116875,7 @@
             {
               "name": "TB",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension (LTB)"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LTB))."
             },
             {
               "name": "LTB",
@@ -116108,7 +116905,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX*16 workspace of size LWORK"
+              "type": "COMPLEX*16 workspace of size (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -119177,7 +119974,7 @@
             {
               "name": "WORK",
               "direction": "in,out",
-              "type": "DOUBLE PRECISION array, dimension (LWORK)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -119256,7 +120053,7 @@
             {
               "name": "WORK",
               "direction": "in,out",
-              "type": "REAL array, dimension (LWORK)"
+              "type": "REAL array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -119335,7 +120132,7 @@
             {
               "name": "CWORK",
               "direction": "in,out",
-              "type": "COMPLEX*16 array, dimension (max(1,LWORK))"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -129925,8 +130722,8 @@
           "name": "CTRSYL3",
           "type": "c",
           "storage": "tr",
-          "description": "",
-          "signature": "",
+          "description": "Solves the complex Sylvester matrix equation: op(A)*X + X*op(B) = scale*C or op(A)*X - X*op(B) = scale*C, where op(A) = A or A**H, and A and B are both upper triangular.",
+          "signature": "SUBROUTINE CTRSYL3( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB,",
           "arguments": [
             {
               "name": "TRANA",
@@ -130009,8 +130806,8 @@
           "name": "DTRSYL3",
           "type": "d",
           "storage": "tr",
-          "description": "",
-          "signature": "",
+          "description": "Solves the real Sylvester matrix equation: op(A)*X + X*op(B) = scale*C or op(A)*X - X*op(B) = scale*C, where op(A) = A or A**T, and A and B are both upper quasi- triangular.",
+          "signature": "SUBROUTINE DTRSYL3( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB,",
           "arguments": [
             {
               "name": "TRANA",
@@ -130103,8 +130900,8 @@
           "name": "STRSYL3",
           "type": "s",
           "storage": "tr",
-          "description": "",
-          "signature": "",
+          "description": "Solves the real Sylvester matrix equation: op(A)*X + X*op(B) = scale*C or op(A)*X - X*op(B) = scale*C, where op(A) = A or A**T, and A and B are both upper quasi- triangular.",
+          "signature": "SUBROUTINE STRSYL3( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB,",
           "arguments": [
             {
               "name": "TRANA",
@@ -130197,8 +130994,8 @@
           "name": "ZTRSYL3",
           "type": "z",
           "storage": "tr",
-          "description": "",
-          "signature": "",
+          "description": "Solves the complex Sylvester matrix equation: op(A)*X + X*op(B) = scale*C or op(A)*X - X*op(B) = scale*C, where op(A) = A or A**H, and A and B are both upper triangular.",
+          "signature": "SUBROUTINE ZTRSYL3( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB,",
           "arguments": [
             {
               "name": "TRANA",
@@ -134239,7 +135036,7 @@
             {
               "name": "HOUS2",
               "direction": "out",
-              "type": "COMPLEX array, dimension (LHOUS2)"
+              "type": "COMPLEX array, dimension (MAX(1,LHOUS2))"
             },
             {
               "name": "LHOUS2",
@@ -134249,7 +135046,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX array, dimension (LWORK)"
+              "type": "COMPLEX array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -134313,7 +135110,7 @@
             {
               "name": "HOUS2",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (LHOUS2)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LHOUS2))"
             },
             {
               "name": "LHOUS2",
@@ -134323,7 +135120,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (LWORK)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -134387,7 +135184,7 @@
             {
               "name": "HOUS2",
               "direction": "out",
-              "type": "REAL array, dimension (LHOUS2)"
+              "type": "REAL array, dimension (MAX(1,LHOUS2))"
             },
             {
               "name": "LHOUS2",
@@ -134461,7 +135258,7 @@
             {
               "name": "HOUS2",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension (LHOUS2)"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LHOUS2))"
             },
             {
               "name": "LHOUS2",
@@ -134471,7 +135268,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension (LWORK)"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -134541,7 +135338,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX array, dimension (LWORK)"
+              "type": "COMPLEX array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -134605,7 +135402,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension (LWORK)"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -134675,7 +135472,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (LWORK)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -136672,7 +137469,7 @@
           "type": "c",
           "storage": "ge",
           "description": "Computes an LU factorization of a general M-by-N matrix A using partial pivoting with row interchanges.",
-          "signature": "",
+          "signature": "SUBROUTINE CGETRF2( M, N, A, LDA, IPIV, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -136711,7 +137508,7 @@
           "type": "c",
           "storage": "po",
           "description": "Computes the Cholesky factorization of a Hermitian positive definite matrix A using the recursive algorithm.",
-          "signature": "",
+          "signature": "SUBROUTINE CPOTRF2( UPLO, N, A, LDA, INFO )",
           "arguments": [
             {
               "name": "UPLO",
@@ -136745,7 +137542,7 @@
           "type": "d",
           "storage": "ge",
           "description": "Computes an LU factorization of a general M-by-N matrix A using partial pivoting with row interchanges.",
-          "signature": "",
+          "signature": "SUBROUTINE DGETRF2( M, N, A, LDA, IPIV, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -136784,7 +137581,7 @@
           "type": "d",
           "storage": "po",
           "description": "Computes the Cholesky factorization of a real symmetric positive definite matrix A using the recursive algorithm.",
-          "signature": "",
+          "signature": "SUBROUTINE DPOTRF2( UPLO, N, A, LDA, INFO )",
           "arguments": [
             {
               "name": "UPLO",
@@ -136818,7 +137615,7 @@
           "type": "s",
           "storage": "ge",
           "description": "Computes an LU factorization of a general M-by-N matrix A using partial pivoting with row interchanges.",
-          "signature": "",
+          "signature": "SUBROUTINE SGETRF2( M, N, A, LDA, IPIV, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -136857,7 +137654,7 @@
           "type": "s",
           "storage": "po",
           "description": "Computes the Cholesky factorization of a real symmetric positive definite matrix A using the recursive algorithm.",
-          "signature": "",
+          "signature": "SUBROUTINE SPOTRF2( UPLO, N, A, LDA, INFO )",
           "arguments": [
             {
               "name": "UPLO",
@@ -136891,7 +137688,7 @@
           "type": "z",
           "storage": "ge",
           "description": "Computes an LU factorization of a general M-by-N matrix A using partial pivoting with row interchanges.",
-          "signature": "",
+          "signature": "SUBROUTINE ZGETRF2( M, N, A, LDA, IPIV, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -136930,7 +137727,7 @@
           "type": "z",
           "storage": "po",
           "description": "Computes the Cholesky factorization of a Hermitian positive definite matrix A using the recursive algorithm.",
-          "signature": "",
+          "signature": "SUBROUTINE ZPOTRF2( UPLO, N, A, LDA, INFO )",
           "arguments": [
             {
               "name": "UPLO",
@@ -137295,7 +138092,7 @@
             {
               "name": "TB",
               "direction": "out",
-              "type": "COMPLEX array, dimension (LTB)"
+              "type": "COMPLEX array, dimension (MAX(1,LTB))"
             },
             {
               "name": "LTB",
@@ -137315,7 +138112,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX workspace of size LWORK"
+              "type": "COMPLEX workspace of size (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -137423,7 +138220,7 @@
             {
               "name": "TB",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (LTB)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LTB))"
             },
             {
               "name": "LTB",
@@ -137443,7 +138240,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION workspace of size LWORK"
+              "type": "DOUBLE PRECISION workspace of size (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -137507,7 +138304,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL workspace of size LWORK"
+              "type": "REAL workspace of size (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -137551,7 +138348,7 @@
             {
               "name": "TB",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension (LTB)"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LTB))"
             },
             {
               "name": "LTB",
@@ -137571,7 +138368,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX*16 workspace of size LWORK"
+              "type": "COMPLEX*16 workspace of size (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -137695,7 +138492,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX array, dimension ( MAX(1,LWORK) )."
+              "type": "COMPLEX array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -137803,7 +138600,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension ( MAX(1,LWORK) )."
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -137857,7 +138654,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array, dimension ( MAX(1,LWORK) )."
+              "type": "REAL array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -137911,7 +138708,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension ( MAX(1,LWORK) )."
+              "type": "COMPLEX*16 array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -139836,7 +140633,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX array, dimension (N+NB+1)*(NB+3)"
+              "type": "COMPLEX array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -139934,7 +140731,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (N+NB+1)*(NB+3)"
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -139983,7 +140780,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array, dimension (N+NB+1)*(NB+3)"
+              "type": "REAL array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
@@ -140032,7 +140829,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX*16 array, dimension (N+NB+1)*(NB+3)"
+              "type": "COMPLEX*16 array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -140441,7 +141238,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "COMPLEX array, dimension (N+NB+1)*(NB+3)."
+              "type": "COMPLEX array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -140549,7 +141346,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (N+NB+1)*(NB+3)."
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -140603,7 +141400,7 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array, dimension (N+NB+1)*(NB+3)."
+              "type": "REAL array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
@@ -142798,7 +143595,7 @@
           "name": "DTBTRS",
           "type": "d",
           "storage": "tb",
-          "description": "Solves a triangular system of the form A * X = B or A**T * X = B, where A is a triangular band matrix of order N, and B is an N-by NRHS matrix.",
+          "description": "Solves a triangular system of the form A * X = B or A**T * X = B, where A is a triangular band matrix of order N, and B is an N-by-NRHS matrix.",
           "signature": "SUBROUTINE DTBTRS( UPLO, TRANS, DIAG, N, KD, NRHS, AB, LDAB, B,",
           "arguments": [
             {
@@ -143564,7 +144361,7 @@
           "name": "STBTRS",
           "type": "s",
           "storage": "tb",
-          "description": "Solves a triangular system of the form A * X = B or A**T * X = B, where A is a triangular band matrix of order N, and B is an N-by NRHS matrix.",
+          "description": "Solves a triangular system of the form A * X = B or A**T * X = B, where A is a triangular band matrix of order N, and B is an N-by-NRHS matrix.",
           "signature": "SUBROUTINE STBTRS( UPLO, TRANS, DIAG, N, KD, NRHS, AB, LDAB, B,",
           "arguments": [
             {
@@ -145047,11 +145844,16 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array, dimension (LWORK)."
+              "type": "REAL array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
               "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "INFO",
+              "direction": "out",
               "type": "INTEGER"
             }
           ]
@@ -145126,11 +145928,16 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "DOUBLE PRECISION array, dimension (LWORK)."
+              "type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))."
             },
             {
               "name": "LWORK",
               "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "INFO",
+              "direction": "out",
               "type": "INTEGER"
             }
           ]
@@ -145205,11 +146012,16 @@
             {
               "name": "WORK",
               "direction": "out",
-              "type": "REAL array, dimension (LWORK)."
+              "type": "REAL array, dimension (MAX(1,LWORK))"
             },
             {
               "name": "LWORK",
               "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "INFO",
+              "direction": "out",
               "type": "INTEGER"
             }
           ]
@@ -145289,6 +146101,11 @@
             {
               "name": "LWORK",
               "direction": "in",
+              "type": "INTEGER"
+            },
+            {
+              "name": "INFO",
+              "direction": "out",
               "type": "INTEGER"
             }
           ]
@@ -147973,7 +148790,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": ""
+              "type": "INTEGER"
             },
             {
               "name": "INFO",
@@ -148042,7 +148859,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": ""
+              "type": "INTEGER"
             },
             {
               "name": "INFO",
@@ -148111,7 +148928,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": ""
+              "type": "INTEGER"
             },
             {
               "name": "INFO",
@@ -148180,7 +148997,7 @@
             {
               "name": "LWORK",
               "direction": "in",
-              "type": ""
+              "type": "INTEGER"
             },
             {
               "name": "INFO",
@@ -149278,7 +150095,7 @@
           "type": "c",
           "storage": "la",
           "description": "Computes the modified LU factorization without pivoting of a complex general M-by-N matrix A.",
-          "signature": "",
+          "signature": "SUBROUTINE CLAUNHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
           "arguments": [
             {
               "name": "M",
@@ -149317,7 +150134,7 @@
           "type": "z",
           "storage": "la",
           "description": "Computes the modified LU factorization without pivoting of a complex general M-by-N matrix A.",
-          "signature": "",
+          "signature": "SUBROUTINE ZLAUNHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
           "arguments": [
             {
               "name": "M",

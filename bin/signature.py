@@ -5,9 +5,9 @@ Parse a Fortran BLAS/LAPACK source file and emit the expected stdlib-js
 call signature for its base.js implementation.
 
 Usage:
-  python signature.py BLAS-3.12.0/daxpy.f
-  python signature.py lapack-3.12.0/SRC/dpotf2.f
-  python signature.py BLAS-3.12.0/d*.f          # batch mode
+  python signature.py lapack-3.12.1/BLAS/SRC/daxpy.f
+  python signature.py lapack-3.12.1/SRC/dpotf2.f
+  python signature.py lapack-3.12.1/BLAS/SRC/d*.f          # batch mode
 
 Output (JSON):
   {

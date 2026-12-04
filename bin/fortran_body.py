@@ -4,8 +4,8 @@
 Extract just the executable body of a Fortran routine, stripping doc comments.
 
 Usage:
-  python bin/fortran_body.py data/BLAS-3.12.0/daxpy.f
-  python bin/fortran_body.py data/lapack-3.12.0/SRC/dpotf2.f
+  python bin/fortran_body.py data/lapack-3.12.1/BLAS/SRC/daxpy.f
+  python bin/fortran_body.py data/lapack-3.12.1/SRC/dpotf2.f
 
 Outputs only the subroutine/function body: declarations + executable statements.
 Strips the documentation header (everything before the actual SUBROUTINE/FUNCTION

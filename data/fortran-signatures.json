@@ -261,7 +261,7 @@
 			{
 				"name": "RWORK",
 				"intent": "out",
-				"type": "REAL array, dimension (4*N)"
+				"type": "REAL array, dimension (LRWORK)"
 			},
 			{
 				"name": "INFO",
@@ -2062,7 +2062,7 @@
 				"type": null
 			},
 			{
-				"name": "LZWORK",
+				"name": "ZWORK",
 				"intent": "out",
 				"type": "the optimal complex workspace length."
 			},
@@ -2670,7 +2670,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (LWORK)"
+				"type": "COMPLEX array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -2991,8 +2991,8 @@
 	},
 	"cgelqt3": {
 		"name": "CGELQT3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CGELQT3( M, N, A, LDA, T, LDT, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -3604,6 +3604,78 @@
 				"name": "BETA",
 				"intent": "in",
 				"type": "COMPLEX"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "COMPLEX array, dimension ( LDC, N )"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			}
+		]
+	},
+	"cgemmtr": {
+		"name": "CGEMMTR",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA,",
+		"arguments": [
+			{
+				"name": "UPLO",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "TRANSA",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "TRANSB",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "K",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "ALPHA",
+				"intent": "in",
+				"type": "COMPLEX."
+			},
+			{
+				"name": "A",
+				"intent": "in",
+				"type": "COMPLEX array, dimension ( LDA, ka ), where ka is"
+			},
+			{
+				"name": "LDA",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "B",
+				"intent": "in",
+				"type": "COMPLEX array, dimension ( LDB, kb ), where kb is"
+			},
+			{
+				"name": "LDB",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "BETA",
+				"intent": "in",
+				"type": "COMPLEX."
 			},
 			{
 				"name": "C",
@@ -4402,8 +4474,8 @@
 	},
 	"cgeqrt3": {
 		"name": "CGEQRT3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CGEQRT3( M, N, A, LDA, T, LDT, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -5805,8 +5877,8 @@
 	},
 	"cgetrf2": {
 		"name": "CGETRF2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CGETRF2( M, N, A, LDA, IPIV, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -6054,7 +6126,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": null
+				"type": "INTEGER"
 			},
 			{
 				"name": "INFO",
@@ -7034,7 +7106,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (LWORK)"
+				"type": "COMPLEX array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -9829,7 +9901,7 @@
 			{
 				"name": "RWORK",
 				"intent": "out",
-				"type": "REAL array,"
+				"type": "REAL array, dimension (MAX(1,LRWORK))"
 			},
 			{
 				"name": "LRWORK",
@@ -11563,7 +11635,7 @@
 			{
 				"name": "TB",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (LTB)"
+				"type": "COMPLEX array, dimension (MAX(1,LTB))."
 			},
 			{
 				"name": "LTB",
@@ -11593,7 +11665,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX workspace of size LWORK"
+				"type": "COMPLEX workspace of size (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -12285,7 +12357,7 @@
 			{
 				"name": "HOUS2",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (LHOUS2)"
+				"type": "COMPLEX array, dimension (MAX(1,LHOUS2))"
 			},
 			{
 				"name": "LHOUS2",
@@ -12295,7 +12367,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (LWORK)"
+				"type": "COMPLEX array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -12357,7 +12429,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (LWORK)"
+				"type": "COMPLEX array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -12493,7 +12565,7 @@
 			{
 				"name": "TB",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (LTB)"
+				"type": "COMPLEX array, dimension (MAX(1,LTB))"
 			},
 			{
 				"name": "LTB",
@@ -12513,7 +12585,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX workspace of size LWORK"
+				"type": "COMPLEX workspace of size (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -12565,7 +12637,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX array, dimension ( MAX(1,LWORK) )."
+				"type": "COMPLEX array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -12701,7 +12773,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (N+NB+1)*(NB+3)"
+				"type": "COMPLEX array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -12800,7 +12872,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX array, dimension (N+NB+1)*(NB+3)."
+				"type": "COMPLEX array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -19768,6 +19840,11 @@
 				"type": "INTEGER"
 			},
 			{
+				"name": "DONE",
+				"intent": "out",
+				"type": "LOGICAL"
+			},
+			{
 				"name": "KB",
 				"intent": "out",
 				"type": "INTEGER"
@@ -21342,6 +21419,110 @@
 		"name": "CLARF",
 		"kind": "subroutine",
 		"signature": "SUBROUTINE CLARF( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+		"arguments": [
+			{
+				"name": "SIDE",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "M",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "V",
+				"intent": "in",
+				"type": "COMPLEX array, dimension"
+			},
+			{
+				"name": "INCV",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "TAU",
+				"intent": "in",
+				"type": "COMPLEX"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "COMPLEX array, dimension (LDC,N)"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "WORK",
+				"intent": "out",
+				"type": "COMPLEX array, dimension"
+			}
+		]
+	},
+	"clarf1f": {
+		"name": "CLARF1F",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CLARF1F( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+		"arguments": [
+			{
+				"name": "SIDE",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "M",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "V",
+				"intent": "in",
+				"type": "COMPLEX array, dimension"
+			},
+			{
+				"name": "INCV",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "TAU",
+				"intent": "in",
+				"type": "COMPLEX"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "COMPLEX array, dimension (LDC,N)"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "WORK",
+				"intent": "out",
+				"type": "COMPLEX array, dimension"
+			}
+		]
+	},
+	"clarf1l": {
+		"name": "CLARF1L",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CLARF1L( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
 		"arguments": [
 			{
 				"name": "SIDE",
@@ -23167,11 +23348,16 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array, dimension (LWORK)."
+				"type": "REAL array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
 				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "INFO",
+				"intent": "out",
 				"type": "INTEGER"
 			}
 		]
@@ -23319,8 +23505,8 @@
 	},
 	"claunhr_col_getrfnp2": {
 		"name": "CLAUNHR_COL_GETRFNP2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CLAUNHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -24754,8 +24940,8 @@
 	},
 	"cpotrf2": {
 		"name": "CPOTRF2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CPOTRF2( UPLO, N, A, LDA, INFO )",
 		"arguments": [
 			{
 				"name": "UPLO",
@@ -29770,7 +29956,7 @@
 			{
 				"name": "A",
 				"intent": "in",
-				"type": "COMPLEX array, dimension (N*(N+1)/2)"
+				"type": "COMPLEX array, dimension (NT)"
 			},
 			{
 				"name": "B",
@@ -32477,8 +32663,8 @@
 	},
 	"ctrsyl3": {
 		"name": "CTRSYL3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CTRSYL3( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB,",
 		"arguments": [
 			{
 				"name": "TRANA",
@@ -33420,8 +33606,8 @@
 	},
 	"cuncsd": {
 		"name": "CUNCSD",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE CUNCSD( JOBU1, JOBU2, JOBV1T, JOBV2T, TRANS,",
 		"arguments": [
 			{
 				"name": "JOBU1",
@@ -34374,7 +34560,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": null
+				"type": "INTEGER"
 			},
 			{
 				"name": "INFO",
@@ -35904,7 +36090,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (4*(N-1))"
+				"type": "DOUBLE PRECISION array, dimension (LWORK)"
 			},
 			{
 				"name": "INFO",
@@ -38422,7 +38608,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (LWORK)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -38733,8 +38919,8 @@
 	},
 	"dgelqt3": {
 		"name": "DGELQT3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DGELQT3( M, N, A, LDA, T, LDT, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -39291,6 +39477,78 @@
 				"name": "M",
 				"intent": "in",
 				"type": "INTEGER"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "K",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "ALPHA",
+				"intent": "in",
+				"type": "DOUBLE PRECISION."
+			},
+			{
+				"name": "A",
+				"intent": "in",
+				"type": "DOUBLE PRECISION array, dimension ( LDA, ka ), where ka is"
+			},
+			{
+				"name": "LDA",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "B",
+				"intent": "in",
+				"type": "DOUBLE PRECISION array, dimension ( LDB, kb ), where kb is"
+			},
+			{
+				"name": "LDB",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "BETA",
+				"intent": "in",
+				"type": "DOUBLE PRECISION."
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "DOUBLE PRECISION array, dimension ( LDC, N )"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			}
+		]
+	},
+	"dgemmtr": {
+		"name": "DGEMMTR",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA,",
+		"arguments": [
+			{
+				"name": "UPLO",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "TRANSA",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "TRANSB",
+				"intent": "in",
+				"type": "CHARACTER*1"
 			},
 			{
 				"name": "N",
@@ -40119,8 +40377,8 @@
 	},
 	"dgeqrt3": {
 		"name": "DGEQRT3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DGEQRT3( M, N, A, LDA, T, LDT, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -41059,7 +41317,7 @@
 			{
 				"name": "WORK",
 				"intent": "in,out",
-				"type": "DOUBLE PRECISION array, dimension (LWORK)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -41445,8 +41703,8 @@
 	},
 	"dgetrf2": {
 		"name": "DGETRF2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DGETRF2( M, N, A, LDA, IPIV, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -41694,7 +41952,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": null
+				"type": "INTEGER"
 			},
 			{
 				"name": "INFO",
@@ -42440,7 +42698,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": "INTEGER"
+				"type": "INTEGER."
 			},
 			{
 				"name": "INFO",
@@ -42746,7 +43004,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (LWORK)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -48865,8 +49123,8 @@
 	},
 	"dlaorhr_col_getrfnp2": {
 		"name": "DLAORHR_COL_GETRFNP2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DLAORHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -49399,6 +49657,11 @@
 				"name": "LDA",
 				"intent": "in",
 				"type": "INTEGER"
+			},
+			{
+				"name": "DONE",
+				"intent": "out",
+				"type": "LOGICAL"
 			},
 			{
 				"name": "KB",
@@ -51082,6 +51345,110 @@
 		"name": "DLARF",
 		"kind": "subroutine",
 		"signature": "SUBROUTINE DLARF( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+		"arguments": [
+			{
+				"name": "SIDE",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "M",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "V",
+				"intent": "in",
+				"type": "DOUBLE PRECISION array, dimension"
+			},
+			{
+				"name": "INCV",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "TAU",
+				"intent": "in",
+				"type": "DOUBLE PRECISION"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "DOUBLE PRECISION array, dimension (LDC,N)"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "WORK",
+				"intent": "out",
+				"type": "DOUBLE PRECISION array, dimension"
+			}
+		]
+	},
+	"dlarf1f": {
+		"name": "DLARF1F",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DLARF1F( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+		"arguments": [
+			{
+				"name": "SIDE",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "M",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "V",
+				"intent": "in",
+				"type": "DOUBLE PRECISION array, dimension"
+			},
+			{
+				"name": "INCV",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "TAU",
+				"intent": "in",
+				"type": "DOUBLE PRECISION"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "DOUBLE PRECISION array, dimension (LDC,N)"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "WORK",
+				"intent": "out",
+				"type": "DOUBLE PRECISION array, dimension"
+			}
+		]
+	},
+	"dlarf1l": {
+		"name": "DLARF1L",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DLARF1L( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
 		"arguments": [
 			{
 				"name": "SIDE",
@@ -55430,11 +55797,16 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (LWORK)."
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
 				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "INFO",
+				"intent": "out",
 				"type": "INTEGER"
 			}
 		]
@@ -56345,8 +56717,8 @@
 	},
 	"dorcsd": {
 		"name": "DORCSD",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DORCSD( JOBU1, JOBU2, JOBV1T, JOBV2T, TRANS,",
 		"arguments": [
 			{
 				"name": "JOBU1",
@@ -57279,7 +57651,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": null
+				"type": "INTEGER"
 			},
 			{
 				"name": "INFO",
@@ -59674,8 +60046,8 @@
 	},
 	"dpotrf2": {
 		"name": "DPOTRF2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DPOTRF2( UPLO, N, A, LDA, INFO )",
 		"arguments": [
 			{
 				"name": "UPLO",
@@ -65474,7 +65846,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension LWORK"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -65526,7 +65898,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array,"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -67195,7 +67567,7 @@
 			{
 				"name": "TB",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (LTB)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LTB))"
 			},
 			{
 				"name": "LTB",
@@ -67225,7 +67597,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION workspace of size LWORK"
+				"type": "DOUBLE PRECISION workspace of size (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -67917,7 +68289,7 @@
 			{
 				"name": "HOUS2",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (LHOUS2)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LHOUS2))"
 			},
 			{
 				"name": "LHOUS2",
@@ -67927,7 +68299,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (LWORK)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -67989,7 +68361,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (LWORK)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -68125,7 +68497,7 @@
 			{
 				"name": "TB",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (LTB)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LTB))"
 			},
 			{
 				"name": "LTB",
@@ -68145,7 +68517,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION workspace of size LWORK"
+				"type": "DOUBLE PRECISION workspace of size (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -68197,7 +68569,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension ( MAX(1,LWORK) )."
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -68333,7 +68705,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (N+NB+1)*(NB+3)"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -68432,7 +68804,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (N+NB+1)*(NB+3)."
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -72007,8 +72379,8 @@
 	},
 	"dtrsyl3": {
 		"name": "DTRSYL3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE DTRSYL3( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB,",
 		"arguments": [
 			{
 				"name": "TRANA",
@@ -73340,7 +73712,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array, dimension (4*N)"
+				"type": "REAL array, dimension (LWORK)"
 			},
 			{
 				"name": "INFO",
@@ -75965,7 +76337,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array, dimension (LWORK)"
+				"type": "REAL array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -76276,8 +76648,8 @@
 	},
 	"sgelqt3": {
 		"name": "SGELQT3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SGELQT3( M, N, A, LDA, T, LDT, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -76874,6 +77246,78 @@
 				"name": "BETA",
 				"intent": "in",
 				"type": "REAL"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "REAL array, dimension ( LDC, N )"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			}
+		]
+	},
+	"sgemmtr": {
+		"name": "SGEMMTR",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA,",
+		"arguments": [
+			{
+				"name": "UPLO",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "TRANSA",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "TRANSB",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "K",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "ALPHA",
+				"intent": "in",
+				"type": "REAL."
+			},
+			{
+				"name": "A",
+				"intent": "in",
+				"type": "REAL array, dimension ( LDA, ka ), where ka is"
+			},
+			{
+				"name": "LDA",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "B",
+				"intent": "in",
+				"type": "REAL array, dimension ( LDB, kb ), where kb is"
+			},
+			{
+				"name": "LDB",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "BETA",
+				"intent": "in",
+				"type": "REAL."
 			},
 			{
 				"name": "C",
@@ -77662,8 +78106,8 @@
 	},
 	"sgeqrt3": {
 		"name": "SGEQRT3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SGEQRT3( M, N, A, LDA, T, LDT, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -78602,7 +79046,7 @@
 			{
 				"name": "WORK",
 				"intent": "in,out",
-				"type": "REAL array, dimension (LWORK)"
+				"type": "REAL array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -78988,8 +79432,8 @@
 	},
 	"sgetrf2": {
 		"name": "SGETRF2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SGETRF2( M, N, A, LDA, IPIV, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -79237,7 +79681,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": null
+				"type": "INTEGER"
 			},
 			{
 				"name": "INFO",
@@ -80217,7 +80661,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array, dimension (LWORK)"
+				"type": "REAL array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -86323,8 +86767,8 @@
 	},
 	"slaorhr_col_getrfnp2": {
 		"name": "SLAORHR_COL_GETRFNP2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SLAORHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -86857,6 +87301,11 @@
 				"name": "LDA",
 				"intent": "in",
 				"type": "INTEGER"
+			},
+			{
+				"name": "DONE",
+				"intent": "out",
+				"type": "LOGICAL"
 			},
 			{
 				"name": "KB",
@@ -88540,6 +88989,110 @@
 		"name": "SLARF",
 		"kind": "subroutine",
 		"signature": "SUBROUTINE SLARF( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+		"arguments": [
+			{
+				"name": "SIDE",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "M",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "V",
+				"intent": "in",
+				"type": "REAL array, dimension"
+			},
+			{
+				"name": "INCV",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "TAU",
+				"intent": "in",
+				"type": "REAL"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "REAL array, dimension (LDC,N)"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "WORK",
+				"intent": "out",
+				"type": "REAL array, dimension"
+			}
+		]
+	},
+	"slarf1f": {
+		"name": "SLARF1F",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SLARF1F( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+		"arguments": [
+			{
+				"name": "SIDE",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "M",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "V",
+				"intent": "in",
+				"type": "REAL array, dimension"
+			},
+			{
+				"name": "INCV",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "TAU",
+				"intent": "in",
+				"type": "REAL"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "REAL array, dimension (LDC,N)"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "WORK",
+				"intent": "out",
+				"type": "REAL array, dimension"
+			}
+		]
+	},
+	"slarf1l": {
+		"name": "SLARF1L",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SLARF1L( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
 		"arguments": [
 			{
 				"name": "SIDE",
@@ -92846,11 +93399,16 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array, dimension (LWORK)."
+				"type": "REAL array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
 				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "INFO",
+				"intent": "out",
 				"type": "INTEGER"
 			}
 		]
@@ -93761,8 +94319,8 @@
 	},
 	"sorcsd": {
 		"name": "SORCSD",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SORCSD( JOBU1, JOBU2, JOBV1T, JOBV2T, TRANS,",
 		"arguments": [
 			{
 				"name": "JOBU1",
@@ -94695,7 +95253,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": null
+				"type": "INTEGER"
 			},
 			{
 				"name": "INFO",
@@ -97090,8 +97648,8 @@
 	},
 	"spotrf2": {
 		"name": "SPOTRF2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE SPOTRF2( UPLO, N, A, LDA, INFO )",
 		"arguments": [
 			{
 				"name": "UPLO",
@@ -101906,7 +102464,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array,"
+				"type": "REAL array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -103575,7 +104133,7 @@
 			{
 				"name": "TB",
 				"intent": "out",
-				"type": "REAL array, dimension (LTB)"
+				"type": "REAL array, dimension (MAX(1,LTB))"
 			},
 			{
 				"name": "LTB",
@@ -103605,7 +104163,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL workspace of size LWORK"
+				"type": "REAL workspace of size (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -104297,7 +104855,7 @@
 			{
 				"name": "HOUS2",
 				"intent": "out",
-				"type": "REAL array, dimension (LHOUS2)"
+				"type": "REAL array, dimension (MAX(1,LHOUS2))"
 			},
 			{
 				"name": "LHOUS2",
@@ -104525,7 +105083,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL workspace of size LWORK"
+				"type": "REAL workspace of size (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -104577,7 +105135,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array, dimension ( MAX(1,LWORK) )."
+				"type": "REAL array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -104713,7 +105271,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array, dimension (N+NB+1)*(NB+3)"
+				"type": "REAL array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -104812,7 +105370,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "REAL array, dimension (N+NB+1)*(NB+3)."
+				"type": "REAL array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -108387,8 +108945,8 @@
 	},
 	"strsyl3": {
 		"name": "STRSYL3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE STRSYL3( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB,",
 		"arguments": [
 			{
 				"name": "TRANA",
@@ -109035,7 +109593,7 @@
 			{
 				"name": "RWORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array, dimension (4*N)"
+				"type": "DOUBLE PRECISION array, dimension (LRWORK)"
 			},
 			{
 				"name": "INFO",
@@ -110819,6 +111377,11 @@
 				"type": null
 			},
 			{
+				"name": "X",
+				"intent": "in,out",
+				"type": null
+			},
+			{
 				"name": "LDX",
 				"intent": "in",
 				"type": null
@@ -110976,6 +111539,11 @@
 				"type": null
 			},
 			{
+				"name": "M",
+				"intent": "in",
+				"type": null
+			},
+			{
 				"name": "N",
 				"intent": "in",
 				"type": null
@@ -111076,7 +111644,7 @@
 				"type": null
 			},
 			{
-				"name": "LZWORK",
+				"name": "ZWORK",
 				"intent": "out",
 				"type": "the optimal complex workspace length."
 			},
@@ -111684,7 +112252,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension (LWORK)"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -112005,8 +112573,8 @@
 	},
 	"zgelqt3": {
 		"name": "ZGELQT3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZGELQT3( M, N, A, LDA, T, LDT, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -112618,6 +113186,78 @@
 				"name": "BETA",
 				"intent": "in",
 				"type": "COMPLEX*16"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "COMPLEX*16 array, dimension ( LDC, N )"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			}
+		]
+	},
+	"zgemmtr": {
+		"name": "ZGEMMTR",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA,",
+		"arguments": [
+			{
+				"name": "UPLO",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "TRANSA",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "TRANSB",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "K",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "ALPHA",
+				"intent": "in",
+				"type": "COMPLEX*16."
+			},
+			{
+				"name": "A",
+				"intent": "in",
+				"type": "COMPLEX*16 array, dimension ( LDA, ka ), where ka is"
+			},
+			{
+				"name": "LDA",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "B",
+				"intent": "in",
+				"type": "COMPLEX*16 array, dimension ( LDB, kb ), where kb is"
+			},
+			{
+				"name": "LDB",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "BETA",
+				"intent": "in",
+				"type": "COMPLEX*16."
 			},
 			{
 				"name": "C",
@@ -113416,8 +114056,8 @@
 	},
 	"zgeqrt3": {
 		"name": "ZGEQRT3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZGEQRT3( M, N, A, LDA, T, LDT, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -114423,7 +115063,7 @@
 			{
 				"name": "CWORK",
 				"intent": "in,out",
-				"type": "COMPLEX*16 array, dimension (max(1,LWORK))"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -114819,8 +115459,8 @@
 	},
 	"zgetrf2": {
 		"name": "ZGETRF2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZGETRF2( M, N, A, LDA, IPIV, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -115068,7 +115708,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": null
+				"type": "INTEGER"
 			},
 			{
 				"name": "INFO",
@@ -116048,7 +116688,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension (LWORK)"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -118843,7 +119483,7 @@
 			{
 				"name": "RWORK",
 				"intent": "out",
-				"type": "DOUBLE PRECISION array,"
+				"type": "DOUBLE PRECISION array, dimension (MAX(1,LRWORK))"
 			},
 			{
 				"name": "LRWORK",
@@ -120577,7 +121217,7 @@
 			{
 				"name": "TB",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension (LTB)"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LTB))."
 			},
 			{
 				"name": "LTB",
@@ -120607,7 +121247,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX*16 workspace of size LWORK"
+				"type": "COMPLEX*16 workspace of size (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -121299,7 +121939,7 @@
 			{
 				"name": "HOUS2",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension (LHOUS2)"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LHOUS2))"
 			},
 			{
 				"name": "LHOUS2",
@@ -121309,7 +121949,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension (LWORK)"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -121371,7 +122011,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension (LWORK)"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -121507,7 +122147,7 @@
 			{
 				"name": "TB",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension (LTB)"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LTB))"
 			},
 			{
 				"name": "LTB",
@@ -121527,7 +122167,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX*16 workspace of size LWORK"
+				"type": "COMPLEX*16 workspace of size (MAX(1,LWORK))"
 			},
 			{
 				"name": "LWORK",
@@ -121579,7 +122219,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension ( MAX(1,LWORK) )."
+				"type": "COMPLEX*16 array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -121715,7 +122355,7 @@
 			{
 				"name": "WORK",
 				"intent": "out",
-				"type": "COMPLEX*16 array, dimension (N+NB+1)*(NB+3)"
+				"type": "COMPLEX*16 array, dimension (MAX(1,LWORK))."
 			},
 			{
 				"name": "LWORK",
@@ -128820,6 +129460,11 @@
 				"type": "INTEGER"
 			},
 			{
+				"name": "DONE",
+				"intent": "out",
+				"type": "LOGICAL"
+			},
+			{
 				"name": "KB",
 				"intent": "out",
 				"type": "INTEGER"
@@ -130394,6 +131039,105 @@
 		"name": "ZLARF",
 		"kind": "subroutine",
 		"signature": "SUBROUTINE ZLARF( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+		"arguments": [
+			{
+				"name": "SIDE",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "M",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "V",
+				"intent": "in",
+				"type": "COMPLEX*16 array, dimension"
+			},
+			{
+				"name": "INCV",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "TAU",
+				"intent": "in",
+				"type": "COMPLEX*16"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "COMPLEX*16 array, dimension (LDC,N)"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "WORK",
+				"intent": "out",
+				"type": "COMPLEX*16 array, dimension"
+			}
+		]
+	},
+	"zlarf1f": {
+		"name": "ZLARF1F",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZLARF1F( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
+		"arguments": [
+			{
+				"name": "SIDE",
+				"intent": "in",
+				"type": "CHARACTER*1"
+			},
+			{
+				"name": "N",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "V",
+				"intent": "in",
+				"type": "COMPLEX*16 array, dimension"
+			},
+			{
+				"name": "INCV",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "TAU",
+				"intent": "in",
+				"type": "COMPLEX*16"
+			},
+			{
+				"name": "C",
+				"intent": "in,out",
+				"type": "COMPLEX*16 array, dimension (LDC,N)"
+			},
+			{
+				"name": "LDC",
+				"intent": "in",
+				"type": "INTEGER"
+			},
+			{
+				"name": "WORK",
+				"intent": "out",
+				"type": "COMPLEX*16 array, dimension"
+			}
+		]
+	},
+	"zlarf1l": {
+		"name": "ZLARF1L",
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZLARF1L( SIDE, M, N, V, INCV, TAU, C, LDC, WORK )",
 		"arguments": [
 			{
 				"name": "SIDE",
@@ -132267,6 +133011,11 @@
 				"name": "LWORK",
 				"intent": "in",
 				"type": "INTEGER"
+			},
+			{
+				"name": "INFO",
+				"intent": "out",
+				"type": "INTEGER"
 			}
 		]
 	},
@@ -132413,8 +133162,8 @@
 	},
 	"zlaunhr_col_getrfnp2": {
 		"name": "ZLAUNHR_COL_GETRFNP2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZLAUNHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
 		"arguments": [
 			{
 				"name": "M",
@@ -133848,8 +134597,8 @@
 	},
 	"zpotrf2": {
 		"name": "ZPOTRF2",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZPOTRF2( UPLO, N, A, LDA, INFO )",
 		"arguments": [
 			{
 				"name": "UPLO",
@@ -141475,8 +142224,8 @@
 	},
 	"ztrsyl3": {
 		"name": "ZTRSYL3",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZTRSYL3( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB,",
 		"arguments": [
 			{
 				"name": "TRANA",
@@ -142418,8 +143167,8 @@
 	},
 	"zuncsd": {
 		"name": "ZUNCSD",
-		"kind": null,
-		"signature": null,
+		"kind": "subroutine",
+		"signature": "SUBROUTINE ZUNCSD( JOBU1, JOBU2, JOBV1T, JOBV2T, TRANS,",
 		"arguments": [
 			{
 				"name": "JOBU1",
@@ -143372,7 +144121,7 @@
 			{
 				"name": "LWORK",
 				"intent": "in",
-				"type": null
+				"type": "INTEGER"
 			},
 			{
 				"name": "INFO",

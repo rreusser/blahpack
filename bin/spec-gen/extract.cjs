@@ -33,9 +33,10 @@ var path = require( 'path' );
 var fs = require( 'fs' );
 
 var ROOT = path.join( __dirname, '..', '..' );
+var REF = require( './../lib/reference.cjs' );
 var DIRS = [
-	[ 'data/BLAS-3.12.0', 'blas' ],
-	[ 'data/lapack-3.12.0/SRC', 'lapack' ],
+	[ REF.BLAS_REL, 'blas' ],
+	[ REF.SRC_REL, 'lapack' ],
 	[ 'data/arpack-ng-3.9.1/SRC', 'arpack' ],
 	[ 'data/arpack-ng-3.9.1/UTIL', 'arpack' ]
 ];

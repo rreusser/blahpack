@@ -78,3 +78,7 @@ dlasr
 ilazlc
 ilazlr
 zgerc
+dlaset
+dstedc
+zlarf1f
+zlarf1l

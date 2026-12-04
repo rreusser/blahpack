@@ -35,3 +35,4 @@ dlarfx
 dlartg
 dlassq
 la_xisnan
+dlarf1f

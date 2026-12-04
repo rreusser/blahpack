@@ -12,3 +12,6 @@ zunm2r
 zunmql
 zunmqr
 zunmtr
+zlacpy
+zlarf1f
+zlarf1l

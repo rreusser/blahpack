@@ -18,3 +18,5 @@ disnan
 dlaisnan
 iladlc
 iladlr
+dlacpy
+dlarf1f

@@ -15,3 +15,5 @@ dlamch
 dlapy2
 disnan
 dlaisnan
+dlacpy
+dlarf1l

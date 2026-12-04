@@ -21,3 +21,5 @@ zungbr
 zungl2
 zunglq
 zungqr
+zlacpy
+zlarf1f

@@ -63,3 +63,4 @@ zunm2r
 zunmhr
 zunmqr
 zgeevx
+zlarf1f

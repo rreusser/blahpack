@@ -34,3 +34,15 @@ ieeeck
 iparmq
 ilaenv
 xerbla
+disnan
+dladiv
+dlaisnan
+dlasq3
+dlasq4
+dlasq5
+dlasq6
+ilazlc
+ilazlr
+zladiv
+zlarf1f
+zlassq

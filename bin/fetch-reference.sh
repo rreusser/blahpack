@@ -1,13 +1,14 @@
 #!/bin/bash
 #
-# Fetch the reference BLAS and LAPACK Fortran sources into data/.
+# Fetch the reference LAPACK (with its bundled reference BLAS) and ARPACK
+# Fortran sources into data/.
 #
-# These sources are the inputs to fixture generation
-# (test/generate_fixtures.sh) and to the conformance check's workspace-family checks
-# (bin/conformance/util.js expects data/BLAS-3.12.0/*.f and
-# data/lapack-3.12.0/SRC/*.f). They are gitignored because they are large
-# and upstream-owned; run this once after cloning to make fixtures
-# regenerable and the workspace checks active.
+# The LAPACK release is the one data/reference.json names (ticket 0137); its
+# tree holds LAPACK under SRC/ and INSTALL/ and the reference BLAS of the same
+# release under BLAS/SRC/. These sources are the inputs to fixture generation
+# (test/generate_fixtures.sh) and to the data/ caches the checks read. They
+# are gitignored because they are large and upstream-owned; run this once
+# after cloning to make fixtures regenerable.
 #
 # Idempotent: skips a target that already exists. Pass --force to refetch.
 #
@@ -21,10 +22,8 @@ DATA_DIR="${SCRIPT_DIR}/../data"
 FORCE=0
 [ "${1:-}" = "--force" ] && FORCE=1
 
-BLAS_VERSION="3.12.0"
-LAPACK_VERSION="3.12.0"
+LAPACK_VERSION=$(sed -n 's/.*"lapack": *"\([^"]*\)".*/\1/p' "${DATA_DIR}/reference.json")
 ARPACK_VERSION="3.9.1"
-BLAS_URL="https://www.netlib.org/blas/blas-${BLAS_VERSION}.tgz"
 LAPACK_URL="https://github.com/Reference-LAPACK/lapack/archive/refs/tags/v${LAPACK_VERSION}.tar.gz"
 ARPACK_URL="https://github.com/opencollab/arpack-ng/archive/refs/tags/${ARPACK_VERSION}.tar.gz"
 
@@ -45,22 +44,10 @@ fetch() {
 	fi
 }
 
-# --- BLAS -------------------------------------------------------------------
-# The netlib tarball extracts to BLAS-${BLAS_VERSION}/ with the .f sources
-# directly inside (ddot.f, dgemm.f, ...).
-if [ "${FORCE}" -eq 0 ] && [ -d "BLAS-${BLAS_VERSION}" ]; then
-	echo "BLAS-${BLAS_VERSION}/ already present; skipping (use --force to refetch)."
-else
-	rm -rf "BLAS-${BLAS_VERSION}"
-	fetch "${BLAS_URL}" "blas.tgz"
-	tar -xzf "blas.tgz"
-	rm -f "blas.tgz"
-	echo "Extracted BLAS-${BLAS_VERSION}/"
-fi
-
 # --- LAPACK -----------------------------------------------------------------
 # The GitHub tag tarball extracts to lapack-${LAPACK_VERSION}/ with the
-# routine sources under SRC/ (dpotf2.f, dgesvd.f, ...).
+# routine sources under SRC/ (dpotf2.f, dgesvd.f, ...) and the reference BLAS
+# under BLAS/SRC/ (ddot.f, dgemm.f, ...).
 if [ "${FORCE}" -eq 0 ] && [ -d "lapack-${LAPACK_VERSION}/SRC" ]; then
 	echo "lapack-${LAPACK_VERSION}/SRC already present; skipping (use --force to refetch)."
 else
@@ -88,7 +75,7 @@ fi
 
 # --- Verify -----------------------------------------------------------------
 MISSING=0
-[ -f "BLAS-${BLAS_VERSION}/ddot.f" ] || { echo "WARN: BLAS-${BLAS_VERSION}/ddot.f not found — layout may have changed." >&2; MISSING=1; }
+[ -f "lapack-${LAPACK_VERSION}/BLAS/SRC/ddot.f" ] || { echo "WARN: lapack-${LAPACK_VERSION}/BLAS/SRC/ddot.f not found — layout may have changed." >&2; MISSING=1; }
 [ -f "lapack-${LAPACK_VERSION}/SRC/dpotf2.f" ] || { echo "WARN: lapack-${LAPACK_VERSION}/SRC/dpotf2.f not found — layout may have changed." >&2; MISSING=1; }
 [ -f "arpack-ng-${ARPACK_VERSION}/SRC/dsaupd.f" ] || { echo "WARN: arpack-ng-${ARPACK_VERSION}/SRC/dsaupd.f not found — layout may have changed." >&2; MISSING=1; }
 if [ "${MISSING}" -eq 0 ]; then

@@ -18,6 +18,8 @@ import sys
 import json
 import subprocess
 import argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference as ref  # noqa: E402  (data/reference.json; ticket 0137)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, 'bin')
@@ -28,8 +30,8 @@ def find_source(routine, package):
     candidates = []
     if package == 'blas':
         candidates = [
-            os.path.join(ROOT, 'data', 'BLAS-3.12.0', f'{routine}.f'),
-            os.path.join(ROOT, 'data', 'BLAS-3.12.0', f'{routine}.f90'),
+            os.path.join(ref.BLAS, f'{routine}.f'),
+            os.path.join(ref.BLAS, f'{routine}.f90'),
         ]
     elif package == 'arpack':
         candidates = [
@@ -38,9 +40,9 @@ def find_source(routine, package):
         ]
     else:
         candidates = [
-            os.path.join(ROOT, 'data', 'lapack-3.12.0', 'SRC', f'{routine}.f'),
-            os.path.join(ROOT, 'data', 'lapack-3.12.0', 'SRC', f'{routine}.f90'),
-            os.path.join(ROOT, 'data', 'lapack-3.12.0', 'INSTALL', f'{routine}.f'),
+            os.path.join(ref.SRC, f'{routine}.f'),
+            os.path.join(ref.SRC, f'{routine}.f90'),
+            os.path.join(ref.INSTALL, f'{routine}.f'),
         ]
     for p in candidates:
         if os.path.exists(p):

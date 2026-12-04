@@ -2,6 +2,7 @@
 
 var fs = require( 'fs' );
 var path = require( 'path' );
+var REF = require( './../lib/reference.cjs' );
 
 var ROOT = path.resolve( __dirname, '..', '..' );
 
@@ -260,12 +261,12 @@ var LICENSE_HOLDER = 'Ricky Reusser';
 var LICENSE_COPYRIGHT = 'Copyright (c) 2026 ' + LICENSE_HOLDER + '.';
 var LICENSE_DERIVED = {
 	'blas': [
-		'Derived from the BLAS 3.12.0 reference implementation (BSD-3-Clause).',
+		'Derived from the BLAS ' + REF.VERSION + ' reference implementation (BSD-3-Clause).',
 		'See LICENSE.txt in the repository root for the full license text and',
 		'upstream attribution.'
 	],
 	'lapack': [
-		'Derived from the LAPACK 3.12.0 reference implementation (BSD-3-Clause).',
+		'Derived from the LAPACK ' + REF.VERSION + ' reference implementation (BSD-3-Clause).',
 		'See LICENSE.txt in the repository root for the full license text and',
 		'upstream attribution.'
 	],

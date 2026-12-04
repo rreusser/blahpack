@@ -20,3 +20,5 @@ iladlr
 ilaenv
 iparam2stage
 iparmq
+dlacpy
+dlarf1f

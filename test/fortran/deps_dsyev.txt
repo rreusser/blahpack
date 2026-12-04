@@ -34,3 +34,6 @@ iladlr
 ilaenv
 ieeeck
 iparmq
+dlacpy
+dlarf1f
+dlarf1l

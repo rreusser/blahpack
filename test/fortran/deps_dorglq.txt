@@ -15,3 +15,5 @@ dlaisnan
 ilaenv
 iparmq
 ieeeck
+dlacpy
+dlarf1f

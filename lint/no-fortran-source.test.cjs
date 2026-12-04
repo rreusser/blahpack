@@ -2,7 +2,7 @@
 
 // CI-run checks must not read the reference Fortran sources.
 //
-// The sources under data/ (BLAS-3.12.0, lapack-3.12.0, arpack-ng-*) are
+// The sources under data/ (lapack-<version>, arpack-ng-*; data/reference.json) are
 // gitignored and absent in CI. A check that reads them does not fail there; it
 // silently does less, so CI goes green on violations a local run reports.
 // (This happened: no-internal-workspace-alloc and two bin/conformance checks
@@ -25,7 +25,7 @@ var assert = require( 'node:assert' );
 
 var ROOT = path.join( __dirname, '..' );
 var CI_CODE = [ 'lint', path.join( 'bin', 'conformance' ), path.join( 'bin', 'conformance.js' ), path.join( 'bin', 'gen_spec' ), path.join( 'bin', 'spec' ), path.join( 'bin', 'spec-gen', 'build.cjs' ), path.join( 'bin', 'spec-gen', 'fexpr.cjs' ) ];
-var SOURCE_DIR_RE = /BLAS-3\.12\.0|lapack-3\.12\.0|arpack-ng-/;
+var SOURCE_DIR_RE = /BLAS-\d|lapack-\d|arpack-ng-|\bREF\.(SRC|INSTALL|BLAS|LAPACK_DIR|[A-Z]+_REL)\b/;
 
 function files( p, out ) {
 	var full = path.join( ROOT, p );

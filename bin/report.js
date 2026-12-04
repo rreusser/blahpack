@@ -18,6 +18,7 @@ var path = require( 'path' );
 var execSync = require( 'child_process' ).execSync;
 
 var ROOT = path.join( __dirname, '..' );
+var REF = require( './lib/reference.cjs' );
 
 // ---------------------------------------------------------------------------
 // Load the routine database
@@ -240,9 +241,9 @@ var totalTests = allImpl.reduce( function( s, k ) {
 function isSinglePrecision( f ) {
 	return /^[sc]/i.test( f );
 }
-var blasSourceCount = fs.readdirSync( path.join( ROOT, 'data', 'BLAS-3.12.0' ) )
+var blasSourceCount = fs.readdirSync( REF.BLAS )
 	.filter( function( f ) { return /\.(f|f90)$/i.test( f ) && !isSinglePrecision( f ); } ).length;
-var lapackSourceCount = fs.readdirSync( path.join( ROOT, 'data', 'lapack-3.12.0', 'SRC' ) )
+var lapackSourceCount = fs.readdirSync( REF.SRC )
 	.filter( function( f ) { return /\.(f|f90)$/i.test( f ) && !isSinglePrecision( f ); } ).length;
 var blasImplCount = Object.keys( blasImpl ).filter( function( k ) { return blasImpl[ k ].hasImpl; } ).length;
 var lapackImplCount = Object.keys( lapackImpl ).filter( function( k ) { return lapackImpl[ k ].hasImpl; } ).length;

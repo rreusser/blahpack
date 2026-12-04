@@ -7,8 +7,8 @@ npm ci                     # JS dependencies
 npm run fetch-reference    # BLAS/LAPACK reference Fortran sources into data/
 ```
 
-`npm run fetch-reference` downloads the reference BLAS 3.12.0, LAPACK
-3.12.0, and arpack-ng 3.9.1 sources (gitignored, upstream-owned) into
+`npm run fetch-reference` downloads the reference LAPACK release that
+`data/reference.json` names (with its bundled reference BLAS) and the arpack-ng 3.9.1 sources (gitignored, upstream-owned) into
 `data/`. They are required to regenerate test fixtures and the committed
 caches (`data/fortran-signatures.json` etc.). CI and the gates read only those
 caches, never the sources (CONVENTIONS T6).

@@ -19,3 +19,6 @@ ilaenv
 iladlc
 iladlr
 iparmq
+dlacpy
+dlarf1f
+dlarf1l

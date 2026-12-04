@@ -8,6 +8,8 @@
 * @module bin/docs/taxonomy
 */
 
+import REF from '../lib/reference.cjs';
+
 // LAPACK matrix-type codes (characters 2–3 of the routine name).
 export const MATRIX_TYPES = {
 	'bd': 'Bidiagonal',
@@ -60,12 +62,12 @@ export const PACKAGES = {
 	'blas': {
 		'title': 'BLAS',
 		'long': 'Basic Linear Algebra Subprograms',
-		'source': 'Reference BLAS 3.12.0'
+		'source': 'Reference BLAS ' + REF.VERSION
 	},
 	'lapack': {
 		'title': 'LAPACK',
 		'long': 'Linear Algebra PACKage',
-		'source': 'Reference LAPACK 3.12.0'
+		'source': 'Reference LAPACK ' + REF.VERSION
 	},
 	'arpack': {
 		'title': 'ARPACK',

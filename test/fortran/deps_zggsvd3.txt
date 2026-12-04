@@ -41,3 +41,5 @@ zung2r
 zunm2r
 zunmqr
 zunmr2
+zlarf1f
+zlarf1l

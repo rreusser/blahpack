@@ -8,8 +8,8 @@ argument-hint: <routine>
 
 Translate the routine `$ARGUMENTS` with the checklist below, then use the
 judgment reference that follows it. Determine the package (blas or lapack)
-by checking whether the source exists in `data/BLAS-3.12.0/` or
-`data/lapack-3.12.0/SRC/`.
+by checking whether the source exists in `data/lapack-3.12.1/BLAS/SRC/` or
+`data/lapack-3.12.1/SRC/`.
 
 The rules live in [CONVENTIONS.md](../../../CONVENTIONS.md) (IDs S*, D*, W*,
 V*, N*, C*, F*, J*, T*, X*, Appendix A). This skill cites them; it does not
@@ -47,7 +47,7 @@ transform in `bin/transform.py` or script in `bin/`) before continuing.
 ```bash
 python bin/deps.py <routine>            # full dependency tree
 python bin/deps.py <routine> --order    # implementation order (leaves first)
-python bin/signature.py data/lapack-3.12.0/SRC/<routine>.f   # or data/BLAS-3.12.0/<routine>.f
+python bin/signature.py data/lapack-3.12.1/SRC/<routine>.f   # or data/lapack-3.12.1/BLAS/SRC/<routine>.f
 ```
 
 All dependencies must already be implemented; if not, implement the leaves
@@ -476,7 +476,7 @@ reference routine:
 - **Single caller only** → may be a local function in the parent's `base.js`,
   but it still needs targeted tests through the parent.
 
-Check callers with `grep -rl "CALL ZFOO" data/lapack-3.12.0/SRC/`. Never
+Check callers with `grep -rl "CALL ZFOO" data/lapack-3.12.1/SRC/`. Never
 duplicate a module that already exists (e.g. `zunmqr`): import it.
 
 **d vs z APIs differ.** dlacn2 has ISGN; zlacn2 doesn't. zdscal takes a real

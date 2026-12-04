@@ -9,3 +9,5 @@ zlarfb
 zlarft
 zunm2l
 zunmql
+zlacpy
+zlarf1l

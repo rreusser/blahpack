@@ -81,12 +81,8 @@
 			"dtype": "float64",
 			"intent": "out",
 			"dims": [
-				"N+NB+1"
+				"MAX(1,LWORK)"
 			],
-			"length": {
-				"fortran": "N+NB+1",
-				"js": null
-			},
 			"minLength": {
 				"fortran": "MINSIZE",
 				"js": null,
@@ -101,7 +97,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`. `WORK` is size \\>= $(N+\\mathrm{NB}+1) \\, (\\mathrm{NB}+3)$ If `LWORK = -1`, then a workspace query is assumed; the routine calculates:\n\n- the optimal size of the `WORK` array, returns\n\nthis value as the first entry of the `WORK` array,\n\n- and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. If $N = 0$, $\\mathrm{LWORK} \\ge 1$, else $\\mathrm{LWORK} \\ge (N+\\mathrm{NB}+1) \\, (\\mathrm{NB}+3)$. If `LWORK = -1`, then a workspace query is assumed; the routine calculates:\n\n- the optimal size of the `WORK` array, returns\n\nthis value as the first entry of the `WORK` array,\n\n- and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",
@@ -161,7 +157,6 @@
 		}
 	],
 	"untranslated": [
-		"WORK.length: unknown identifier NB",
 		"WORK.minLength: unsupported call ILAENV"
 	]
 }

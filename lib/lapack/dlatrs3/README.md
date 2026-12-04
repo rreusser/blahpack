@@ -67,7 +67,7 @@ Solves a triangular system of equations with the scale factors set to prevent ov
 | ↳ `strideSCALE` | `integer` | Stride length for `SCALE` |
 | `CNORM` | `Float64Array`<br><sub>length N</sub> | **in/out** · In/out column-norm workspace of length `N` |
 | ↳ `strideCNORM` | `integer` | Stride length for `CNORM` |
-| `work` | `Float64Array \| null`<br><sub>length ≥ MAX</sub> | **out** · Workspace of length >= `nba*max(nba, min(nrhs, 32)) + nba*nba` (the reference's LSCALE + LANRM, also its optimum) where `NB = min( 64, max( 8, ILAENV( 1, 'DLATRS', ... ) ) )` (32) and `nba = max( 1, ceil(N/NB) )`; if `null`, that size is allocated |
+| `work` | `Float64Array \| null`<br><sub>length ≥ 1</sub> | **out** · Workspace of length >= `nba*max(nba, min(nrhs, 32)) + nba*nba` (the reference's LSCALE + LANRM, also its optimum) where `NB = min( 64, max( 8, ILAENV( 1, 'DLATRS', ... ) ) )` (32) and `nba = max( 1, ceil(N/NB) )`; if `null`, that size is allocated |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -167,7 +167,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `CNORM` | `Float64Array`<br><sub>length N</sub> | **in/out** · In/out column-norm workspace of length `N` |
 | ↳ `strideCNORM` | `integer` | Stride length for `CNORM` |
 | ↳ `offsetCNORM` | `NonNegativeInteger` | Starting index for `CNORM` |
-| `work` | `Float64Array`<br><sub>length ≥ MAX</sub> | **out** · Workspace of length >= `nba*max(nba, min(nrhs, 32)) + nba*nba` (the reference's LSCALE + LANRM; any length when `N` or `nrhs` is 0) where `NB = min( 64, max( 8, ILAENV( 1, 'DLATRS', ... ) ) )` (32) and `nba = max( 1, ceil(N/NB) )` |
+| `work` | `Float64Array`<br><sub>length ≥ 1</sub> | **out** · Workspace of length >= `nba*max(nba, min(nrhs, 32)) + nba*nba` (the reference's LSCALE + LANRM; any length when `N` or `nrhs` is 0) where `NB = min( 64, max( 8, ILAENV( 1, 'DLATRS', ... ) ) )` (32) and `nba = max( 1, ceil(N/NB) )` |
 | ↳ `strideWork` | `integer` | Stride length for `work` (must be 1) |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `work` |
 
@@ -232,7 +232,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlatrs3()` corresponds to the reference LAPACK routine [`DLATRS3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlatrs3.f).
+-   `dlatrs3()` corresponds to the reference LAPACK routine [`DLATRS3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlatrs3.f).
 -   For `NRHS < 2`, `dlatrs3` falls back to per-RHS calls of `dlatrs`.
 -   If `A` has off-diagonal entries large enough that the worst-case linear-update bound would overflow, `dlatrs3` also falls back to per-RHS calls of `dlatrs` with `normin='no'` to recompute the safe scaling.
 -   If `A` is singular (a diagonal `A(j,j) = 0`), the corresponding output column is set so that `A * X(:,k) = 0` (a non-trivial null vector) and `SCALE(k) = 0`.
@@ -279,7 +279,7 @@ console.log( 'scale: %s', scale ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLATRS3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLATRS3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -172,11 +172,11 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "MAX(1,LW)",
-				"js": "max( 1, side === 'left' ? N * mb : M * mb )",
+				"fortran": "LWMIN",
+				"js": "min( min( M, N ), K ) === 0 ? 1 : max( 1, side === 'left' ? N * mb : M * mb )",
 				"source": "check"
 			},
-			"reference": "```text\n(workspace) DOUBLE PRECISION array, dimension (MAX(1,LWORK))\n```"
+			"reference": "(workspace) DOUBLE PRECISION array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`."
 		},
 		{
 			"name": "lwork",
@@ -186,7 +186,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`. If `SIDE = 'L'`, $\\mathrm{LWORK} \\ge \\max (1,\\mathrm{NB}) \\, \\mathrm{MB}$; if `SIDE = 'R'`, $\\mathrm{LWORK} \\ge \\max (1,M) \\, \\mathrm{MB}$. If `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`.\n\nIf $\\min (M,N,K) = 0$, $\\mathrm{LWORK} \\ge 1$. If `SIDE = 'L'`, $\\mathrm{LWORK} \\ge \\max (1,\\mathrm{NB} \\, \\mathrm{MB})$. If `SIDE = 'R'`, $\\mathrm{LWORK} \\ge \\max (1,M \\, \\mathrm{MB})$. If `LWORK = -1`, then a workspace query is assumed; the routine only calculates the minimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",
@@ -273,7 +273,7 @@
 				"fortran": "MAX(1,MB)",
 				"js": "max( 1, mb )"
 			},
-			"fortran": "LDT.LT.MAX( 1, MB)",
+			"fortran": "LDT.LT.MAX( 1, MB )",
 			"js": "ldt < max( 1, mb )",
 			"rowMajor": null
 		},
@@ -293,7 +293,7 @@
 	],
 	"quickReturn": [
 		{
-			"fortran": "MIN(M,N,K).EQ.0",
+			"fortran": "MINMNK.EQ.0",
 			"js": "min( min( M, N ), K ) === 0"
 		},
 		{

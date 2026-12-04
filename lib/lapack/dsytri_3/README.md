@@ -31,7 +31,7 @@ dsytri_3( order, uplo, N, A, LDA, e, strideE, IPIV, strideIPIV, WORK ) → integ
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ LWKOPT</sub> | **out** · Output array |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ LWKOPT</sub> | **out** · Workspace of length at least `(N+NB+1)*(NB+3)` with `NB = max(1, ILAENV(1, 'DSYTRI_3', ...))` (the reference's minimum, `1` when `N = 0`); if `null`, that size is allocated |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -162,7 +162,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsytri_3()` corresponds to the reference LAPACK routine [`DSYTRI_3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsytri_3.f).
+-   `dsytri_3()` corresponds to the reference LAPACK routine [`DSYTRI_3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytri_3.f).
 
 </section>
 
@@ -194,7 +194,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYTRI_3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYTRI_3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

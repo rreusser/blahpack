@@ -294,4 +294,44 @@ program test_dtgex2
   call print_matrix('Z', Z, MAXN, N, N)
   call end_test()
 
+  ! ============================================
+  ! S(2,2) = 0: SA = 0 < SB, the left rotation must come from T (S(:,1) is zero after IR); |S(1,2)*T(1,1)| > SB
+  ! ============================================
+  N = 2; J1 = 1; N1 = 1; N2 = 1
+  A = 0.0d0; B = 0.0d0; Q = 0.0d0; Z = 0.0d0
+  A(1,1) = 1.0d0; A(1,2) = 4.0d0
+  B(1,1) = 1.0d0; B(1,2) = 0.5d0; B(2,2) = 2.0d0
+  Q(1,1) = 1.0d0; Q(2,2) = 1.0d0
+  Z(1,1) = 1.0d0; Z(2,2) = 1.0d0
+
+  call DTGEX2(.TRUE., .TRUE., N, A, MAXN, B, MAXN, &
+              Q, MAXN, Z, MAXN, J1, N1, N2, WORK, LWORK, INFO)
+  call begin_test('swap_1x1_s22_zero')
+  call print_int('info', INFO)
+  call print_matrix('A', A, MAXN, N, N)
+  call print_matrix('B', B, MAXN, N, N)
+  call print_matrix('Q', Q, MAXN, N, N)
+  call print_matrix('Z', Z, MAXN, N, N)
+  call end_test()
+
+  ! ============================================
+  ! T(2,2) = 0: SB = 0 <= SA, the left rotation must come from S (T(:,1) is zero after IR); |S(1,1)*T(1,2)| > SA
+  ! ============================================
+  N = 2; J1 = 1; N1 = 1; N2 = 1
+  A = 0.0d0; B = 0.0d0; Q = 0.0d0; Z = 0.0d0
+  A(1,1) = 1.0d0; A(1,2) = 0.5d0; A(2,2) = 2.0d0
+  B(1,1) = 1.0d0; B(1,2) = 4.0d0
+  Q(1,1) = 1.0d0; Q(2,2) = 1.0d0
+  Z(1,1) = 1.0d0; Z(2,2) = 1.0d0
+
+  call DTGEX2(.TRUE., .TRUE., N, A, MAXN, B, MAXN, &
+              Q, MAXN, Z, MAXN, J1, N1, N2, WORK, LWORK, INFO)
+  call begin_test('swap_1x1_t22_zero')
+  call print_int('info', INFO)
+  call print_matrix('A', A, MAXN, N, N)
+  call print_matrix('B', B, MAXN, N, N)
+  call print_matrix('Q', Q, MAXN, N, N)
+  call print_matrix('Z', Z, MAXN, N, N)
+  call end_test()
+
 end program

@@ -1,9 +1,10 @@
 ---
 id: 0137
 title: The reference Fortran is LAPACK 3.12.0; 3.12.1 changes 102 translated routines
-status: open
+status: resolved
 area: general
 opened: 2026-11-27
+resolved: 2026-12-04
 ---
 
 ## Problem
@@ -43,3 +44,7 @@ diff lapack-3.12.0/SRC/dorhr_col.f lapack-3.12.1/SRC/dorhr_col.f      # MIN(NB,N
 - Translate `dlarf1f`/`dlarf1l`/`zlarf1f`/`zlarf1l` and `dgemmtr`/`zgemmtr`. Then switch the callers. The `larf1` swap is mechanical enough to script.
 - Rewrite `dlarft`/`zlarft` and regenerate the fixtures of their callers. Expect last-bit (ulp) differences there and in the `gemmtr` callers. Re-run the harness for layout invariance.
 - Re-check the workspace-size changes against the current WORK guards (tickets 0096, 0107).
+
+## Resolution
+
+The reference is LAPACK 3.12.1 (branch lapack-3.12.1). `data/reference.json` holds the version; `bin/lib/reference.cjs` and `bin/reference.py` derive every source path from it, BLAS comes from `lapack-3.12.1/BLAS/SRC`, and `bin/fetch-reference.sh` fetches the one release. New modules: `dlarf1f`, `dlarf1l`, `zlarf1f`, `zlarf1l`, `dgemmtr`, `zgemmtr`. All 102 changed routines are ported: the xLARF callers use xLARF1F/xLARF1L, `dlarft`/`zlarft` are recursive, the xLASYF/xLAHEF family calls xGEMMTR, the workspace changes follow the regenerated specs and LWMIN/LWKOPT tables, and the bug fixes (dbdsqr, zbdsqr, dgetc2, zgetc2, dorhr_col, zunhr_col, zlarfgp) each have a Fortran case that 3.12.0 gets wrong. `dlanv2` needed no change. 209 fixtures were regenerated, built with `-ffp-contract=off` (ticket 0121), and the full suite passes. Deliberate differences from 3.12.1, each in the module's DIFFERENCES.md with a test: `dlarf1l` with `SIDE = 'R'` and `v(1:N-1) = 0` scales column N, where the reference (a typo in DLARF1L only) scales column 1; the xLARF1F/xLARF1L modules address the logical reflector for a negative `strideV` and return early for `M = 0` or `N = 0`. Tests changed by the port: zlaqr0, zlaqr4 and zhseqr accept one neighbour swap in the N = 100 eigenvalue order (the zgehd2 rounding change reorders a near-tied pair; the sets agree to 9e-15); dsyevr's N = 1 ISUPPZ is 0-based; dtgsy2's singular cases take the 3.12.1 pivot.

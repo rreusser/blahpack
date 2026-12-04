@@ -233,4 +233,33 @@ program test_dorbdb5
   call print_array('X2', X2, m2)
   call end_test()
 
+  ! ---------------------------------------------------------------------
+  ! Test 10: NORM exactly equal to N*EPS (ticket 0136). EPS = DLAMCH('P')
+  ! = 2^-52 and N = 2, so X1 = [-2^-51, 0, 0] has NORM = 2^-51 = N*EPS
+  ! exactly (DLASSQ is exact on a single power of two). NORM .GT. N*EPS
+  ! is false: the scaled projection is skipped and the basis search
+  ! returns e_1 = [1, 0, 0]. Taking the scaled branch instead would
+  ! return -e_1. Q has columns e_2, e_3 in X1.
+  ! ---------------------------------------------------------------------
+  m1 = 3
+  m2 = 1
+  n  = 2
+  do j = 1, NMAX
+     do i = 1, NMAX
+        Q1(i,j) = 0.0d0
+        Q2(i,j) = 0.0d0
+     end do
+  end do
+  X1 = 0.0d0
+  X2 = 0.0d0
+  Q1(2,1) = 1.0d0
+  Q1(3,2) = 1.0d0
+  X1(1) = -(2.0d0**(-51))
+  call DORBDB5(m1, m2, n, X1, 1, X2, 1, Q1, NMAX, Q2, NMAX, WORK, NMAX, info)
+  call begin_test('norm_equals_n_eps')
+  call print_int('info', info)
+  call print_array('X1', X1, m1)
+  call print_array('X2', X2, m2)
+  call end_test()
+
 end program

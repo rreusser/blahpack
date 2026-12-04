@@ -11,6 +11,8 @@ program test_dlasd7
   double precision :: ALPHA, BETA, C, S
   double precision :: DSIGMA(NMAX), GIVNUM(NMAX, 2)
   integer :: i
+  double precision :: TOLV
+  double precision, external :: DLAMCH
 
   ! ================================================================
   ! Test 1: basic case with icompq=1, NL=3, NR=3, sqre=0
@@ -554,5 +556,114 @@ program test_dlasd7
   call print_int_array('IDX', IDX, N)
   call print_int_array('IDXP', IDXP, N)
   call end_test()
+
+  ! ================================================================
+  ! Test 8: deflation tests exactly at TOL (ticket 0136)
+  ! ALPHA = BETA = 1 and max|D| < 1, so TOL = 64*DLAMCH('E') = 2^-47.
+  ! Sorted D(2:5) = 0.125, 0.25, 0.25+TOL, 0.875 with
+  ! Z = TOL, 0.5, 0.5, TOL: Z(2) = TOL in the first pass,
+  ! D(4)-D(3) = TOL, Z(5) = TOL in the main loop, and
+  ! Z1 = ALPHA*VL(3) = -TOL (|Z1| = TOL, so Z(1) = +TOL).
+  ! ================================================================
+  NL = 2
+  NR = 2
+  SQRE = 0
+  ICOMPQ = 1
+  TOLV = 64.0D0*DLAMCH('E')
+  ALPHA = 1.0D0
+  BETA = 1.0D0
+  D(1) = 0.125D0
+  D(2) = 0.25D0
+  D(3) = 0.0D0
+  D(4) = 0.25D0 + TOLV
+  D(5) = 0.875D0
+  VL(1) = TOLV
+  VL(2) = 0.5D0
+  VL(3) = -TOLV
+  VL(4) = 0.375D0
+  VL(5) = 0.625D0
+  VF(1) = 0.1D0
+  VF(2) = 0.2D0
+  VF(3) = 0.3D0
+  VF(4) = 0.5D0
+  VF(5) = TOLV
+  IDXQ(1) = 1
+  IDXQ(2) = 2
+  IDXQ(3) = 0
+  IDXQ(4) = 1
+  IDXQ(5) = 2
+  call run_and_print('boundary_tol')
+
+  ! ================================================================
+  ! Test 9: TOL = 0 (ALPHA = BETA = 0, D = -0) (ticket 0136)
+  ! |DSIGMA(2)| = |-0| <= HLFTOL = 0 sets DSIGMA(2) = +0, and
+  ! |Z1| = |0*(-1)| = 0 <= TOL sets Z(1) = TOL = +0.
+  ! ================================================================
+  NL = 1
+  NR = 1
+  SQRE = 0
+  ICOMPQ = 1
+  ALPHA = 0.0D0
+  BETA = 0.0D0
+  D(1) = -0.0D0
+  D(2) = -0.0D0
+  D(3) = -0.0D0
+  VL(1) = 0.5D0
+  VL(2) = -1.0D0
+  VL(3) = 0.25D0
+  VF(1) = 0.75D0
+  VF(2) = 0.125D0
+  VF(3) = 0.5D0
+  IDXQ(1) = 1
+  IDXQ(2) = 0
+  IDXQ(3) = 1
+  call run_and_print('zero_tol_signed_zero')
+
+contains
+
+  subroutine run_and_print(name)
+    character(*), intent(in) :: name
+    N = NL + NR + 1
+    M = N + SQRE
+    Z = 0.0D0
+    ZW = 0.0D0
+    VFW = 0.0D0
+    VLW = 0.0D0
+    DSIGMA = 0.0D0
+    IDX = 0
+    IDXP = 0
+    PERM = 0
+    GIVCOL = 0
+    GIVNUM = 0.0D0
+    C = 0.0D0
+    S = 0.0D0
+    CALL DLASD7(ICOMPQ, NL, NR, SQRE, K, D, Z, ZW, VF, VFW, VL, &
+                VLW, ALPHA, BETA, DSIGMA, IDX, IDXP, IDXQ, &
+                PERM, GIVPTR, GIVCOL, NMAX, GIVNUM, NMAX, &
+                C, S, INFO)
+    call begin_test(name)
+    call print_int('info', INFO)
+    call print_int('K', K)
+    call print_int('givptr', GIVPTR)
+    call print_scalar('c', C)
+    call print_scalar('s', S)
+    call print_array('D', D, N)
+    call print_array('Z', Z, M)
+    call print_array('ZW', ZW, N)
+    call print_array('VF', VF, M)
+    call print_array('VL', VL, M)
+    call print_array('VFW', VFW, N)
+    call print_array('VLW', VLW, N)
+    call print_array('DSIGMA', DSIGMA, N)
+    call print_int_array('IDX', IDX, N)
+    call print_int_array('IDXP', IDXP, N)
+    call print_int_array('IDXQ', IDXQ, N)
+    call print_int_array('PERM', PERM, N)
+    call print_int_array('GIVCOL1', GIVCOL(1:N,1), N)
+    call print_int_array('GIVCOL2', GIVCOL(1:N,2), N)
+    call print_array('GIVNUM1', GIVNUM(1:N,1), N)
+    call print_array('GIVNUM2', GIVNUM(1:N,2), N)
+    call end_test()
+  end subroutine
 
 end program

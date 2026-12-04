@@ -157,4 +157,48 @@ program test_drotmg
   call print_array('dparam', dparam, 5)
   call end_test()
 
+  ! Test 15: dd1 == RGAMSQ after the swap (dd2 in) (dx1 = 0: flag=1 with du = 1 swaps dd1/dd2 exactly)
+  dd1 = 1.0d0; dd2 = 5.9604645d-8; dx1 = 0.0d0; dy1 = 1.0d0
+  dparam = 0.0d0
+  call drotmg(dd1, dd2, dx1, dy1, dparam)
+  call begin_test('rgamsq_dd1')
+  call print_scalar('dd1', dd1)
+  call print_scalar('dd2', dd2)
+  call print_scalar('dx1', dx1)
+  call print_array('dparam', dparam, 5)
+  call end_test()
+
+  ! Test 16: dd1 == GAMSQ after the swap (dx1 = 0: flag=1 with du = 1 swaps dd1/dd2 exactly)
+  dd1 = 1.0d0; dd2 = 16777216.0d0; dx1 = 0.0d0; dy1 = 1.0d0
+  dparam = 0.0d0
+  call drotmg(dd1, dd2, dx1, dy1, dparam)
+  call begin_test('gamsq_dd1')
+  call print_scalar('dd1', dd1)
+  call print_scalar('dd2', dd2)
+  call print_scalar('dx1', dx1)
+  call print_array('dparam', dparam, 5)
+  call end_test()
+
+  ! Test 17: dd2 == RGAMSQ after the swap (dx1 = 0: flag=1 with du = 1 swaps dd1/dd2 exactly)
+  dd1 = 5.9604645d-8; dd2 = 1.0d0; dx1 = 0.0d0; dy1 = 1.0d0
+  dparam = 0.0d0
+  call drotmg(dd1, dd2, dx1, dy1, dparam)
+  call begin_test('rgamsq_dd2')
+  call print_scalar('dd1', dd1)
+  call print_scalar('dd2', dd2)
+  call print_scalar('dx1', dx1)
+  call print_array('dparam', dparam, 5)
+  call end_test()
+
+  ! Test 18: dd2 == GAMSQ after the swap (dx1 = 0: flag=1 with du = 1 swaps dd1/dd2 exactly)
+  dd1 = 16777216.0d0; dd2 = 1.0d0; dx1 = 0.0d0; dy1 = 1.0d0
+  dparam = 0.0d0
+  call drotmg(dd1, dd2, dx1, dy1, dparam)
+  call begin_test('gamsq_dd2')
+  call print_scalar('dd1', dd1)
+  call print_scalar('dd2', dd2)
+  call print_scalar('dx1', dx1)
+  call print_array('dparam', dparam, 5)
+  call end_test()
+
 end program

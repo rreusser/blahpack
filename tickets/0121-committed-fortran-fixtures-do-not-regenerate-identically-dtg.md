@@ -19,6 +19,11 @@ Found while triaging value mutants (ticket 0110), 2026-11-27:
 - **dlarrf:** recompiling `test/fortran/test_dlarrf.f90` changed the last digit of the existing case `tridiag_5x5_subset_cluster`, so the test program reads something uninitialized. The original line was kept.
 - **dgsvj0, zgsvj0:** regenerating the five original lines differs by about 1e-16, presumably a different compiler build than the one that produced them.
 
+### 2026-12-04 (ticket 0136 fixtures)
+
+- Regenerating `test/fixtures/dtgex2.jsonl`, `dorbdb5.jsonl` and `dorbdb6.jsonl` with the current gfortran changes some committed lines in the last one or two digits (e.g. dtgex2 `swap_1x1_no_qz` A(1,2)). Only new lines were appended.
+- `test/fortran/test_dlasd7.f90` test 1 prints C and S without setting them first; the new cases set C = S = 0 before each call.
+
 ## Reproduce
 
 ```bash

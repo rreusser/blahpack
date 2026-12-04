@@ -1,5 +1,5 @@
 {{alias}}( uplo, N, AP, anorm, rcond, WORK, IWORK )
-    @license Apache-2.0.
+    Estimates the reciprocal condition number of a real symmetric positive definite matrix in packed storage.
 
     Parameters
     ----------
@@ -35,7 +35,7 @@
 
 
 {{alias}}.strided( uplo, N, AP, strideAP, offsetAP, anorm, rcond, WORK, strideWORK, offsetWORK, IWORK, strideIWORK, offsetIWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Estimates the reciprocal condition number of a real symmetric positive definite matrix in packed storage using alternative indexing semantics.
 
     Parameters
     ----------

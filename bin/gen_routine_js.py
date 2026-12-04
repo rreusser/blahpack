@@ -140,23 +140,8 @@ def parse_base_js(filepath):
 
 # ─── Code Generation ───────────────────────────────────────────────────────
 
-LICENSE_HEADER = """/**
-* @license Apache-2.0
-*
-* Copyright (c) 2025 The Stdlib Authors.
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*    http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/"""
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scaffold import license_header  # noqa: E402
 
 
 def get_vector_length_expr(param_name, all_params):
@@ -224,7 +209,7 @@ def generate_vector_wrapper(info, pkg, routine):
     base_call = ', '.join(base_args)
 
     lines = [
-        LICENSE_HEADER,
+        license_header(pkg),
         "",
         "'use strict';",
         "",
@@ -322,7 +307,7 @@ def generate_matrix_wrapper(info, pkg, routine):
     base_call = ', '.join(base_args)
 
     lines = [
-        LICENSE_HEADER,
+        license_header(pkg),
         "",
         "'use strict';",
         "",
@@ -430,7 +415,7 @@ def generate_passthrough(info, pkg, routine):
     pub_sig = ', '.join(pub_params)
 
     lines = [
-        LICENSE_HEADER,
+        license_header(pkg),
         "",
         "'use strict';",
         "",

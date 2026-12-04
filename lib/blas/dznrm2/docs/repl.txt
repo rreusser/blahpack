@@ -1,5 +1,5 @@
 {{alias}}( N, zx, strideX, offsetX )
-    @license Apache-2.0.
+    Computes the Euclidean norm of a complex double-precision floating-point vector.
 
     Parameters
     ----------

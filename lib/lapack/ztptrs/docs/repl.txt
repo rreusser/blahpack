@@ -1,5 +1,5 @@
 {{alias}}( order, uplo, trans, diag, N, nrhs, AP, B, LDB )
-    @license Apache-2.0.
+    Solves a triangular system of the form `A*X = B` or `A**H*X = B` where A is a complex triangular matrix stored in packed format.
 
     Parameters
     ----------
@@ -41,7 +41,7 @@
 
 
 {{alias}}.strided( uplo, trans, diag, N, nrhs, AP, strideAP, offsetAP, B, strideB1, strideB2, offsetB )
-    @license Apache-2.0 using alternative indexing semantics.
+    Solves a triangular system of the form `A*X = B` or `A**H*X = B` where A is a complex triangular matrix stored in packed format using alternative indexing semantics.
 
     Parameters
     ----------

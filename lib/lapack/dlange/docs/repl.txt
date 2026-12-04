@@ -1,5 +1,5 @@
 {{alias}}( order, norm, M, N, A, LDA, WORK, strideWORK )
-    @license Apache-2.0.
+    Computes the value of the one norm, Frobenius norm, infinity norm, or largest absolute value of a real matrix.
 
     Parameters
     ----------
@@ -38,7 +38,7 @@
 
 
 {{alias}}.strided( norm, M, N, A, strideA1, strideA2, offsetA, WORK, strideWORK, offsetWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes the value of the one norm, Frobenius norm, infinity norm, or largest absolute value of a real matrix using alternative indexing semantics.
 
     Parameters
     ----------

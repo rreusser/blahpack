@@ -1,5 +1,5 @@
 {{alias}}( order, itype, jobz, uplo, N, AP, BP, w, Z, LDZ, WORK )
-    @license Apache-2.0.
+    Computes all eigenvalues and, optionally, the eigenvectors of a real.
 
     Parameters
     ----------
@@ -47,7 +47,7 @@
 
 
 {{alias}}.strided( itype, jobz, uplo, N, AP, strideAP, offsetAP, BP, strideBP, offsetBP, w, strideW, offsetW, Z, strideZ1, strideZ2, offsetZ, WORK, strideWORK, offsetWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes all eigenvalues and, optionally, the eigenvectors of a real using alternative indexing semantics.
 
     Parameters
     ----------

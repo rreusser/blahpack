@@ -1,5 +1,5 @@
 {{alias}}( N, x, strideX, y, strideY, ssmin )
-    @license Apache-2.0.
+    Measures the linear dependence of two vectors X and Y by computing the.
 
     Parameters
     ----------
@@ -32,7 +32,7 @@
 
 
 {{alias}}.strided( N, x, strideX, offsetX, y, strideY, offsetY, ssmin )
-    @license Apache-2.0 using alternative indexing semantics.
+    Measures the linear dependence of two vectors X and Y by computing the using alternative indexing semantics.
 
     Parameters
     ----------

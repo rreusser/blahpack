@@ -1,5 +1,5 @@
 {{alias}}( order, jobz, uplo, N, ka, kb, AB, LDAB, BB, LDBB, w, strideW, Z, LDZ, WORK, strideWORK )
-    @license Apache-2.0.
+    Computes all eigenvalues and, optionally, eigenvectors of a real generalized symmetric-definite banded eigenproblem A_x = lambda_B_x.
 
     Parameters
     ----------
@@ -62,7 +62,7 @@
 
 
 {{alias}}.strided( jobz, uplo, N, ka, kb, AB, strideAB1, strideAB2, offsetAB, BB, strideBB1, strideBB2, offsetBB, w, strideW, offsetW, Z, strideZ1, strideZ2, offsetZ, WORK, strideWORK, offsetWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes all eigenvalues and, optionally, eigenvectors of a real generalized symmetric-definite banded eigenproblem A_x = lambda_B_x using alternative indexing semantics.
 
     Parameters
     ----------

@@ -1,5 +1,5 @@
 {{alias}}( a, b, c, rt1, rt2 )
-    @license Apache-2.0.
+    Computes the eigenvalues of a 2-by-2 symmetric matrix.
 
     Parameters
     ----------
@@ -23,7 +23,7 @@
 
 
 {{alias}}.strided( a, b, c, rt1, rt2 )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes the eigenvalues of a 2-by-2 symmetric matrix using alternative indexing semantics.
 
     Parameters
     ----------

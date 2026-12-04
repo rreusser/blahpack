@@ -1,5 +1,5 @@
 {{alias}}( order, compq, compz, N, ilo, ihi, A, LDA, B, LDB, Q, LDQ, Z, LDZ )
-    @license Apache-2.0.
+    Reduces a pair of real matrices (A, B) to generalized upper Hessenberg.
 
     Parameters
     ----------
@@ -56,7 +56,7 @@
 
 
 {{alias}}.strided( compq, compz, N, ilo, ihi, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, Q, strideQ1, strideQ2, offsetQ, Z, strideZ1, strideZ2, offsetZ )
-    @license Apache-2.0 using alternative indexing semantics.
+    Reduces a pair of real matrices (A, B) to generalized upper Hessenberg using alternative indexing semantics.
 
     Parameters
     ----------

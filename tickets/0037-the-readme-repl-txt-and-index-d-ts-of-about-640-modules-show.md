@@ -19,7 +19,7 @@ Comparing each module's `function <r>( ... )` in `lib/<r>.js` with its docs, ove
 - Example: `ddot( N, x, strideX, y, strideY )` is documented in all three as `( N, x, strideX, offsetX, y, strideY, offsetY )`, and the `.d.ts` says it returns `Float64Array`.
 - `docs/types/test.ts` (the scaffold's type tests) assert the same wrong signatures, e.g. `ddot( 10 ); // $ExpectType Float64Array`, and nothing compiles them: `tsconfig.json` includes only `lib/*/base/*/lib/*.js`.
 - `README.md` usage sections show the same wrong signatures as `repl.txt`.
-- `docs/repl.txt` files also carry a stray `@license Apache-2.0.` line as the description (e.g. `lib/blas/base/ddot/docs/repl.txt:2`).
+- `docs/repl.txt` files carried a stray `@license Apache-2.0.` line as the description; fixed 2026-12-03 (ticket 0131: it is now the routine's JSDoc summary).
 
 - Since ticket 0134, TypeScript resolves each export's `types` to
   `dist/types/` (emitted from the JSDoc by bin/build-types.mjs), not to

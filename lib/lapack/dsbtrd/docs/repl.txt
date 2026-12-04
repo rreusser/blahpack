@@ -1,5 +1,5 @@
 {{alias}}( order, vect, uplo, N, kd, AB, LDAB, d, e, Q, LDQ, WORK )
-    @license Apache-2.0.
+    Reduces a real symmetric band matrix to tridiagonal form by orthogonal similarity transformation.
 
     Parameters
     ----------
@@ -50,7 +50,7 @@
 
 
 {{alias}}.strided( vect, uplo, N, kd, AB, strideAB1, strideAB2, offsetAB, d, strideD, offsetD, e, strideE, offsetE, Q, strideQ1, strideQ2, offsetQ, WORK, strideWORK, offsetWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Reduces a real symmetric band matrix to tridiagonal form by orthogonal similarity transformation using alternative indexing semantics.
 
     Parameters
     ----------

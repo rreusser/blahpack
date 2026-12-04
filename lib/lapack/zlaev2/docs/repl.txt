@@ -1,5 +1,5 @@
 {{alias}}( a, b, c, rt1, rt2, cs1, sn1 )
-    @license Apache-2.0.
+    Computes the eigendecomposition of a 2-by-2 Hermitian matrix.
 
     Parameters
     ----------
@@ -23,7 +23,7 @@
 
 
 {{alias}}.strided( a, b, c, rt1, rt2, cs1, sn1 )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes the eigendecomposition of a 2-by-2 Hermitian matrix using alternative indexing semantics.
 
     Parameters
     ----------

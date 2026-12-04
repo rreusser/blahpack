@@ -1,5 +1,5 @@
 {{alias}}( order, norm, N, A, LDA, WORK, strideWORK )
-    @license Apache-2.0.
+    Returns the value of the one norm, Frobenius norm, infinity norm, or the largest absolute value of a real upper Hessenberg matrix.
 
     Parameters
     ----------
@@ -35,7 +35,7 @@
 
 
 {{alias}}.strided( norm, N, A, strideA1, strideA2, offsetA, WORK, strideWORK, offsetWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Returns the value of the one norm, Frobenius norm, infinity norm, or the largest absolute value of a real upper Hessenberg matrix using alternative indexing semantics.
 
     Parameters
     ----------

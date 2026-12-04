@@ -1,5 +1,5 @@
 {{alias}}( order, uplo, M, N, A, LDA, B, LDB )
-    @license Apache-2.0.
+    Copies all or part of a real matrix `A` to a complex matrix `B`, setting imaginary parts to zero.
 
     Parameters
     ----------
@@ -38,7 +38,7 @@
 
 
 {{alias}}.strided( uplo, M, N, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB )
-    @license Apache-2.0 using alternative indexing semantics.
+    Copies all or part of a real matrix `A` to a complex matrix `B`, setting imaginary parts to zero using alternative indexing semantics.
 
     Parameters
     ----------

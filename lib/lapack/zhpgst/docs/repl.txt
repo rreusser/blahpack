@@ -1,5 +1,5 @@
 {{alias}}( itype, uplo, N, AP, BP )
-    @license Apache-2.0.
+    Reduces a complex Hermitian-definite generalized eigenproblem to standard form, using packed storage.
 
     Parameters
     ----------
@@ -29,7 +29,7 @@
 
 
 {{alias}}.strided( itype, uplo, N, AP, strideAP, offsetAP, BP, strideBP, offsetBP )
-    @license Apache-2.0 using alternative indexing semantics.
+    Reduces a complex Hermitian-definite generalized eigenproblem to standard form, using packed storage using alternative indexing semantics.
 
     Parameters
     ----------

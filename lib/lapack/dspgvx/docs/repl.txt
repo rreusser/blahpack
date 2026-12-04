@@ -1,5 +1,5 @@
 {{alias}}( order, itype, jobz, range, uplo, N, AP, BP, vl, vu, il, iu, abstol, out, w, Z, LDZ, WORK, IWORK, IFAIL )
-    @license Apache-2.0.
+    Computes selected eigenvalues and, optionally, eigenvectors of a real generalized symmetric-definite eigenproblem in packed storage.
 
     Parameters
     ----------
@@ -74,7 +74,7 @@
 
 
 {{alias}}.strided( itype, jobz, range, uplo, N, AP, strideAP, offsetAP, BP, strideBP, offsetBP, vl, vu, il, iu, abstol, out, w, strideW, offsetW, Z, strideZ1, strideZ2, offsetZ, WORK, strideWORK, offsetWORK, IWORK, strideIWORK, offsetIWORK, IFAIL, strideIFAIL, offsetIFAIL )
-    @license Apache-2.0 using alternative indexing semantics.
+    Computes selected eigenvalues and, optionally, eigenvectors of a real generalized symmetric-definite eigenproblem in packed storage using alternative indexing semantics.
 
     Parameters
     ----------

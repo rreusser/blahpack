@@ -35,9 +35,42 @@ import textwrap
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from signature import generate_signature
 
-YEAR = '2025'
-# License headers are omitted from scaffolded files (no script currently
-# re-adds them; the former bin/add_licenses.sh no longer exists).
+# The license header every file carries (CONVENTIONS F4; ticket 0131): MIT,
+# this project's copyright, and the derived-from notice of the module's
+# reference package. bin/conformance/util.js has the JavaScript copy;
+# `node bin/codemod-license.mjs --check` fails if the two drift apart.
+LICENSE_HOLDER = 'Ricky Reusser'
+LICENSE_DERIVED = {
+    'blas': [
+        'Derived from the BLAS 3.12.0 reference implementation (BSD-3-Clause).',
+        'See LICENSE.txt in the repository root for the full license text and',
+        'upstream attribution.',
+    ],
+    'lapack': [
+        'Derived from the LAPACK 3.12.0 reference implementation (BSD-3-Clause).',
+        'See LICENSE.txt in the repository root for the full license text and',
+        'upstream attribution.',
+    ],
+    'arpack': [
+        'Derived from ARPACK (arpack-ng 3.9.1), Copyright (c) 1996-2008 Rice',
+        'University. Developed by D.C. Sorensen, R.B. Lehoucq, C. Yang, and',
+        'K. Maschhoff, under the BSD-3-Clause license. See LICENSE.txt in the',
+        'repository root for the full license text and upstream attribution.',
+    ],
+}
+
+
+def license_header(package, opener='/**'):
+    """The license header of a file in a module of `package`, as a comment."""
+    paragraphs = [['@license MIT'], [f'Copyright (c) 2026 {LICENSE_HOLDER}.']]
+    if package in LICENSE_DERIVED:
+        paragraphs.append(LICENSE_DERIVED[package])
+    body = '\n*\n'.join('\n'.join('* ' + l for l in p) for p in paragraphs)
+    return f'{opener}\n{body}\n*/'
+
+
+# Each generator below returns a file's text without its header; main() puts
+# license_header() on every .js and .ts file it writes.
 LICENSE_HEADER = ""
 
 STDLIB_VALIDATORS = {
@@ -554,7 +587,7 @@ def gen_package_json(routine, package, description, sig):
     type_kw = get_type_keywords(routine)
     blas_level = get_blas_level(routine, sig)
     keywords = [
-        'stdlib', 'stdmath', 'mathematics', 'math',
+        'mathematics', 'math',
         package, blas_level, routine,
         'linear', 'algebra', 'subroutines',
         'array', 'strided',
@@ -562,47 +595,24 @@ def gen_package_json(routine, package, description, sig):
 
     pkg = {
         "name": f"@rreusser/blahpack/{package}/{routine}",
-        "version": "0.0.0",
+        "version": "1.0.0",
         "description": description,
-        "license": "Apache-2.0",
-        "type": "module",
+        "license": "MIT",
         "author": {
-            "name": "The Stdlib Authors",
-            "url": "https://github.com/stdlib-js/stdlib/graphs/contributors"
+            "name": LICENSE_HOLDER,
+            "url": "https://github.com/rreusser"
         },
-        "contributors": [{
-            "name": "The Stdlib Authors",
-            "url": "https://github.com/stdlib-js/stdlib/graphs/contributors"
-        }],
-        "main": "./lib",
-        "directories": {
-            "doc": "./docs",
-            "example": "./examples",
-            "lib": "./lib",
-            "test": "./test"
-        },
+        "type": "module",
+        "main": "./lib/index.js",
         "types": "./docs/types",
-        "scripts": {
-            "test": f"node --test test/test.js test/test.{routine}.js test/test.strided.js"
-        },
-        "homepage": "https://github.com/stdlib-js/stdlib",
         "repository": {
             "type": "git",
-            "url": "git://github.com/stdlib-js/stdlib.git"
+            "url": "git+https://github.com/rreusser/blahpack.git"
         },
+        "homepage": "https://github.com/rreusser/blahpack",
         "bugs": {
-            "url": "https://github.com/stdlib-js/stdlib/issues"
+            "url": "https://github.com/rreusser/blahpack/issues"
         },
-        "dependencies": {},
-        "devDependencies": {},
-        "engines": {
-            "node": ">=0.10.0",
-            "npm": ">2.7.0"
-        },
-        "os": [
-            "aix", "darwin", "freebsd", "linux", "macos",
-            "openbsd", "sunos", "win32", "windows"
-        ],
         "keywords": keywords,
     }
     return json.dumps(pkg, indent=2) + '\n'
@@ -812,29 +822,7 @@ def gen_readme(routine, package, description, sig):
 
     strided_params_str = '\n'.join(strided_param_lines)
 
-    license_header = """<!--
-
-@license Apache-2.0
-
-Copyright (c) {year} The Stdlib Authors.
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-   http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-
--->""".format(year=YEAR)
-
-    return f"""{license_header}
-
-# {routine}
+    return f"""# {routine}
 
 > {description}
 
@@ -1106,27 +1094,7 @@ def gen_types_dts(routine, package, sig, description):
     if returns_ts != 'void':
         strided_jsdoc_params += '\n\t* @returns result'
 
-    license = """/*
-* @license Apache-2.0
-*
-* Copyright (c) {year} The Stdlib Authors.
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*    http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/""".format(year=YEAR)
-
-    return f"""{license}
-
-// TypeScript Version: 4.1
+    return f"""// TypeScript Version: 4.1
 
 /// <reference types="@stdlib/types"/>
 
@@ -1338,27 +1306,7 @@ def gen_test_ts(routine, package, sig, description):
             strided_dummy_parts.append('2')
     strided_call = ', '.join(strided_dummy_parts)
 
-    license = """/*
-* @license Apache-2.0
-*
-* Copyright (c) {year} The Stdlib Authors.
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*    http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/""".format(year=YEAR)
-
-    return f"""{license}
-
-import {routine} from './index';
+    return f"""import {routine} from './index';
 
 
 // TESTS //
@@ -1488,6 +1436,9 @@ def main():
 
     for rel_path, content in files.items():
         full_path = os.path.join(out_dir, rel_path)
+        if rel_path.endswith(('.js', '.ts')):
+            opener = '/*' if rel_path.endswith('.ts') else '/**'
+            content = license_header(args.package, opener) + '\n\n' + content.lstrip('\n')
         if args.dry_run:
             print(f'=== {rel_path} ===')
             print(content[:200] + ('...' if len(content) > 200 else ''))

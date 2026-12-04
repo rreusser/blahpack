@@ -1,5 +1,5 @@
 {{alias}}( order, job, N, A, LDA, B, LDB, LSCALE, strideLSCALE, RSCALE, strideRSCALE, WORK, strideWORK )
-    @license Apache-2.0.
+    Balances a pair of general real matrices (A, B).
 
     Parameters
     ----------
@@ -53,7 +53,7 @@
 
 
 {{alias}}.strided( job, N, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, LSCALE, strideLSCALE, offsetLSCALE, RSCALE, strideRSCALE, offsetRSCALE, WORK, strideWORK, offsetWORK )
-    @license Apache-2.0 using alternative indexing semantics.
+    Balances a pair of general real matrices (A, B) using alternative indexing semantics.
 
     Parameters
     ----------

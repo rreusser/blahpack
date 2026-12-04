@@ -196,7 +196,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunbdb4()` corresponds to the reference LAPACK routine [`ZUNBDB4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunbdb4.f).
+-   `zunbdb4()` corresponds to the reference LAPACK routine [`ZUNBDB4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunbdb4.f).
 -   `zunbdb4` is the CSD-prep variant where `M-Q` is the minimum dimension, meaning the matrix is "very tall" relative to the number of columns. Variants 1, 2, 3 handle the cases where `P`, `Q`, or `M-P` is the minimum dimension.
 -   The bidiagonal blocks `B11`, `B21` are `(M-Q)`-by-`(M-Q)` and are represented implicitly by the angles `THETA(0..Q-1)` and `PHI(0..Q-2)`. Every entry of the bidiagonal band is a product of a sine or cosine of a `THETA` with a sine or cosine of a `PHI`.
 -   `P1`, `P2`, `Q1` are unitary matrices represented as products of Householder reflectors. See `zuncsd2by1` for details on generating them via `zungqr` and `zunglq`.
@@ -278,7 +278,7 @@ console.log( 'PHI   =', Array.prototype.slice.call( PHI ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNBDB4`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNBDB4`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -315,7 +315,7 @@ Algorithms, 50(1):33-65, 2009.
 ## See also
 
 -   Other precisions: [`dorbdb4`](../dorbdb4)
--   Calls: [`dznrm2`](../../blas/dznrm2), [`zdrot`](../../blas/zdrot), [`zdscal`](../../blas/zdscal), [`zlacgv`](../zlacgv), [`zlarf`](../zlarf), [`zlarfgp`](../zlarfgp), [`zunbdb5`](../zunbdb5)
+-   Calls: [`dznrm2`](../../blas/dznrm2), [`zdrot`](../../blas/zdrot), [`zdscal`](../../blas/zdscal), [`zlacgv`](../zlacgv), [`zlarf1f`](../zlarf1f), [`zlarfgp`](../zlarfgp), [`zunbdb5`](../zunbdb5)
 
 </section>
 

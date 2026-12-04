@@ -130,7 +130,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgehd2()` corresponds to the reference LAPACK routine [`ZGEHD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgehd2.f).
+-   `zgehd2()` corresponds to the reference LAPACK routine [`ZGEHD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgehd2.f).
 
 </section>
 
@@ -172,7 +172,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEHD2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEHD2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -213,7 +213,7 @@ where a denotes an element of the original matrix A, h denotes a modified elemen
 ## See also
 
 -   Other precisions: [`dgehd2`](../dgehd2)
--   Calls: [`zlarf`](../zlarf), [`zlarfg`](../zlarfg)
+-   Calls: [`zlarf1f`](../zlarf1f), [`zlarfg`](../zlarfg)
 -   Called by: [`zgehrd`](../zgehrd)
 
 </section>

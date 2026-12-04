@@ -2,7 +2,7 @@
 	"routine": "zunbdb4",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZUNBDB4( M, P, Q, X11, LDX11, X21, LDX21, THETA, PHI,",
+	"signature": "SUBROUTINE ZUNBDB4( M, P, Q, X11, LDX11, X21, LDX21, THETA, PHI, TAUP1, TAUP2, TAUQ1, PHANTOM, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

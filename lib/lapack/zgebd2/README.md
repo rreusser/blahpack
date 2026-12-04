@@ -184,7 +184,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgebd2()` corresponds to the reference LAPACK routine [`ZGEBD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgebd2.f).
+-   `zgebd2()` corresponds to the reference LAPACK routine [`ZGEBD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgebd2.f).
 
 </section>
 
@@ -231,7 +231,7 @@ console.log( info, d, e, reinterpret( TAUQ, 0 ), reinterpret( TAUP, 0 ) ); // es
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEBD2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEBD2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -286,7 +286,7 @@ where d and e denote diagonal and off-diagonal elements of B, vi denotes an elem
 ## See also
 
 -   Other precisions: [`dgebd2`](../dgebd2)
--   Calls: [`zlacgv`](../zlacgv), [`zlarf`](../zlarf), [`zlarfg`](../zlarfg)
+-   Calls: [`zlacgv`](../zlacgv), [`zlarf1f`](../zlarf1f), [`zlarfg`](../zlarfg)
 -   Called by: [`zgebrd`](../zgebrd)
 
 </section>

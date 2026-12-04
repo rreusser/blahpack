@@ -187,7 +187,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunbdb1()` corresponds to the reference LAPACK routine [`ZUNBDB1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunbdb1.f).
+-   `zunbdb1()` corresponds to the reference LAPACK routine [`ZUNBDB1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunbdb1.f).
 -   `zunbdb1` is one of four sister routines (`zunbdb1`/`zunbdb2`/`zunbdb3`/`zunbdb4`) that handle the four orientations of the input matrix in CS-decomposition reductions. `zunbdb1` is the variant for which `Q <= min(P, M-P, M-Q)` (i.e. the input is "tall enough" in both block directions).
 -   The bidiagonal blocks `B11` and `B21` are stored implicitly via the real angle arrays `THETA` (length `Q`) and `PHI` (length `Q-1`); each entry of the bidiagonal is a product of `sin`/`cos` of a `THETA` and a `PHI`. See [1] or `zuncsd` for details.
 -   `P1`, `P2`, and `Q1` are stored as products of elementary Householder reflectors; the reflector vectors live in the `X11`/`X21` blocks and the complex scalar factors live in `TAUP1`/`TAUP2`/`TAUQ1`.
@@ -246,7 +246,7 @@ console.log( 'TAUQ1 =', Array.prototype.slice.call( reinterpret( TAUQ1, 0 ) ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNBDB1`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNBDB1`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -283,7 +283,7 @@ Algorithms, 50(1):33-65, 2009.
 ## See also
 
 -   Other precisions: [`dorbdb1`](../dorbdb1)
--   Calls: [`dznrm2`](../../blas/dznrm2), [`zdrot`](../../blas/zdrot), [`zlacgv`](../zlacgv), [`zlarf`](../zlarf), [`zlarfgp`](../zlarfgp), [`zunbdb5`](../zunbdb5)
+-   Calls: [`dznrm2`](../../blas/dznrm2), [`zdrot`](../../blas/zdrot), [`zlacgv`](../zlacgv), [`zlarf1f`](../zlarf1f), [`zlarfgp`](../zlarfgp), [`zunbdb5`](../zunbdb5)
 
 </section>
 

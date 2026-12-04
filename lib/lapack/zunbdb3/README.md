@@ -183,7 +183,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunbdb3()` corresponds to the reference LAPACK routine [`ZUNBDB3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunbdb3.f).
+-   `zunbdb3()` corresponds to the reference LAPACK routine [`ZUNBDB3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunbdb3.f).
 -   The bidiagonal blocks `B11`, `B21` are represented implicitly by the angles `THETA(1..M-P)` and `PHI(1..M-P-1)`. Every entry of the bidiagonal band is a product of a sine or cosine of a `THETA` with a sine or cosine of a `PHI`.
 -   `P1`, `P2`, `Q1` are unitary matrices represented as products of Householder reflectors. See `zuncsd2by1` for details on generating them via `zungqr` and `zunglq`.
 -   The diagonal entries of `X11` and `X21` after reduction are real-and-non-negative (a property of `zlarfgp`), enabling `PHI` and `THETA` to be computed from `atan2` of real parts directly.
@@ -250,7 +250,7 @@ console.log( 'PHI   =', Array.prototype.slice.call( PHI ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNBDB3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNBDB3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -287,7 +287,7 @@ Algorithms, 50(1):33-65, 2009.
 ## See also
 
 -   Other precisions: [`dorbdb3`](../dorbdb3)
--   Calls: [`dznrm2`](../../blas/dznrm2), [`zdrot`](../../blas/zdrot), [`zlacgv`](../zlacgv), [`zlarf`](../zlarf), [`zlarfgp`](../zlarfgp), [`zunbdb5`](../zunbdb5)
+-   Calls: [`dznrm2`](../../blas/dznrm2), [`zdrot`](../../blas/zdrot), [`zlacgv`](../zlacgv), [`zlarf1f`](../zlarf1f), [`zlarfgp`](../zlarfgp), [`zunbdb5`](../zunbdb5)
 
 </section>
 

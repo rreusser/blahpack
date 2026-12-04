@@ -18,6 +18,7 @@ In the stdlib ndarray convention, `offsetX` already addresses the first logical 
 - `dlassq` on [3,4] with stride 1 gives scale 1, sumsq 25. The same logical vector stored as [4,3] with stride -1 and offset 1 gives sumsq NaN.
 - This propagates to every Frobenius norm built on *lassq: `dlangt('frobenius', 2, …, [3,4], -1, …)` returns NaN; expected sqrt(27). Reported by a wave-2 agent for ticket 0069.
 - Related: ticket 0044 (negative strides in the scaled triangular solvers).
+- 2026-12-04 (ticket 0137): `dlarf` and `zlarf` started their trailing-zero scan of `v` at `offsetV` (logical element 1) when `strideV < 0`, the BLAS rule, and stepped off the vector; a zero `v(1)` dropped the last element of the reflector. Fixed, with tests that compare `strideV = -1` against `+1`; the `dlarf` layout wrapper also took the length of `v` from M for `side = 'right'`. The new `dlarf1f`/`dlarf1l`/`zlarf1f`/`zlarf1l` test every fixture case at `strideV = -1, -2`.
 
 ## Reproduce
 

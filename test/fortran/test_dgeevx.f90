@@ -14,6 +14,13 @@ program test_dgeevx
 
   LWORK = 8*NMAX*NMAX + 32*NMAX
 
+  ! print_matrix prints NMAX columns at leading dimension N, so the padding
+  ! of VL, VR and ACOPY reaches the fixture: start every array at zero so
+  ! the fixture does not depend on uninitialized memory (ticket 0121).
+  A = 0.0D0; ACOPY = 0.0D0; VL = 0.0D0; VR = 0.0D0
+  WR = 0.0D0; WI = 0.0D0; SCALE = 0.0D0; RCONDE = 0.0D0; RCONDV = 0.0D0
+  WORK = 0.0D0; IWORK = 0
+
   ! ================================================
   ! Test 1: 4x4 diagonal matrix with BALANC='B'
   ! ================================================

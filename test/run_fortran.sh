@@ -191,7 +191,11 @@ BINARY="$BUILD_DIR/test_${ROUTINE}"
 echo "Compiling test_${ROUTINE}..." >&2
 # -J writes (and searches for) Fortran .mod files in the per-routine build
 # directory, keeping parallel builds isolated.
-gfortran -O2 -cpp -ffixed-line-length-none -J "$BUILD_DIR" ${INCLUDES[@]+"${INCLUDES[@]}"} -o "$BINARY" "${SOURCES[@]}" 2>&1 >&2
+# -ffp-contract=off: no fused multiply-add. gfortran contracts a*b+c by
+# default where the CPU has FMA (arm64), so the fixtures depended on the
+# machine; without contraction they match x86-64 and the JS (which never
+# fuses) bit for bit (ticket 0121).
+gfortran -O2 -ffp-contract=off -cpp -ffixed-line-length-none -J "$BUILD_DIR" ${INCLUDES[@]+"${INCLUDES[@]}"} -o "$BINARY" "${SOURCES[@]}" 2>&1 >&2
 
 echo "Running test_${ROUTINE}..." >&2
 "$BINARY" > "$FIXTURE_OUT"

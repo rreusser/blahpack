@@ -1,9 +1,10 @@
 ---
 id: 0026
 title: zgees returns NaN in the Schur form for matrices whose norm is below about 1e-140
-status: open
+status: resolved
 area: base
 opened: 2026-11-20
+resolved: 2026-12-04
 ---
 
 ## Problem
@@ -66,3 +67,7 @@ Found while bringing zgeev to its coverage floor (ticket 0069). A = H·T·Hᴴ, 
 - **An already triangular input of the same norm** stays at about 1e-16 (ztrevc3, zgebak, zlascl are fine). The loss is in the Hessenberg/QR stage, as for zgees.
 
 `lib/lapack/base/zgeev/test/test.ndarray.js` has the general tiny case asserting eigenvalues only, with a comment citing this ticket, and the triangular tiny case asserting both residuals. When this is fixed, the general case should also assert the eigenvector residuals.
+
+## Resolution
+
+Root cause: zlahqr translated Fortran's complex `ABS` as `Math.sqrt( re*re + im*im )`. After a QR sweep, `RTEMP = ABS( H(I,I-1) )` underflowed to 0 once the converging subdiagonal of the SMLNUM-sized (about 6.7e-139) scaled matrix fell below about 1e-154. The division `TEMP / RTEMP` then gave Infinity, and zscal turned it into NaN. Below that threshold the same underflow made the shifts inaccurate, which caused the 1e-12 unitarity loss and the 1e-7 zgeev eigenvector residuals recorded above. Fix: every complex `ABS` in `lib/lapack/zlahqr/lib/base.js` (and the modulus in its private `csqrt`) now uses `@stdlib/math/base/special/hypot`; zlaqr0 and zlaqr4 use it for the same modulus in their shift computation. Regression tests (each fails on the old code): `zlahqr: a tiny-norm Hessenberg matrix …` and `zgees: tiny-norm inputs …` / `zgees: general tiny-norm matrix …` in their `test/test.strided.js`. zgeev's general tiny-norm test now asserts both eigenvector residuals, and `lib/lapack/zgees/test/test.layout.js` adds a scaled-up layout test. N = 3/5/8 at norms 1e-130 to 1e-200 now give unitarity errors of 7e-16 to 3e-15. LEARNINGS.md 2026-12-04. The rest of the corpus's `sqrt( re*re + im*im )` sites are ticket 0142.

@@ -287,7 +287,8 @@ end program
 ! XBLAS stubs (ticket 0144). The reference ZLA_PORFSX_EXTENDED calls the
 ! extended-precision BLAS_ZHEMV_X / BLAS_ZHEMV2_X, which reference LAPACK does
 ! not ship. The JS port computes every residual with plain ZHEMV on Y alone
-! (Y_TAIL is not added), so both stubs do the same.
+! (Y_TAIL is not added: in base precision A*Y_TAIL is below the rounding
+! error of A*Y), so both stubs do the same.
 subroutine BLAS_ZHEMV_X(uplo, n, alpha, a, lda, x, incx, beta, y, incy, prec_type)
   implicit none
   integer :: uplo, n, lda, incx, incy, prec_type

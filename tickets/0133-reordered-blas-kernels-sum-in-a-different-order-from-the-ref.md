@@ -26,6 +26,10 @@ So fixture tests above these kernels need tolerances, and a tolerance cannot tel
 
 - With every fixture rebuilt without fused arithmetic, `dlaqr4: 80x80 multishift` failed: the same spectrum (to 6.5e-15 relative) in a different order. Bisected with hex dumps of H after each DLAQR2 and DLAQR5 call, then of T and V inside the fourth DLAQR2 call (KBOT = 74): the first difference is dnrm2 of six entries in the first DLARFG of DLAQR2's DGEHRD (JS 0x3FC63C9F42F3AD47, reference 0x3FC63C9F42F3AD48). The one-ulp change flips a near-tied deflation and the eigenvalues come out in another order. With `bench/dnrm2-opt/variants/v0-reference.js` swapped in, all 19 tests of the old `test.strided.js` pass, unsorted. The test now compares that case's spectrum and cites this ticket; switching dnrm2 to the reference order would let it compare the order again.
 
+### 2026-12-05 (ticket 0144): zla_porfsx_extended and zla_gerfsx_extended
+
+- Their fixture tests compare with `max(|expected|, 1)` as the denominator, so the backward errors and error bounds (all near 1e-17) are only checked to 1e-12 or 1e-13 absolute: any value that size passes. Made truly relative, zla_gbrfsx_extended and dla_gbrfsx_extended match their fixtures bit for bit (they call zgbmv and dgbmv, which are not reordered). zla_porfsx_extended (zhemv) and zla_gerfsx_extended (zgemv) do not: Y is one ulp off (porfsx `y[1]` −0.18749999999999994 against −0.1875; gerfsx `Y[0]` in three cases), and the backward error then differs by 20% (6.17e-18 against 5.05e-18; 3.34e-17 against 3.84e-17). This was so before ticket 0144's change as well. That fits the reordered zhemv and zgemv, but was not bisected. Their comparators were left as they were (ticket 0145).
+
 ## Reproduce
 
 ```bash

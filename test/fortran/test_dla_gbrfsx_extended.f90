@@ -289,6 +289,8 @@ subroutine BLAS_DGBMV_X(trans, m, n, kl, ku, alpha, ab, ldab, x, incx, &
   call DGBMV(t, m, n, kl, ku, alpha, ab, ldab, x, incx, beta, y, incy)
 end subroutine
 
+! X_TAIL is ignored, as the JS ports do: in base precision A*X_TAIL is below
+! the rounding error of A*X (ticket 0144).
 subroutine BLAS_DGBMV2_X(trans, m, n, kl, ku, alpha, ab, ldab, x, &
      x_tail, incx, beta, y, incy, prec_type)
   implicit none
@@ -304,5 +306,4 @@ subroutine BLAS_DGBMV2_X(trans, m, n, kl, ku, alpha, ab, ldab, x, &
     t = 'C'
   end if
   call DGBMV(t, m, n, kl, ku, alpha, ab, ldab, x, incx, beta, y, incy)
-  call DGBMV(t, m, n, kl, ku, alpha, ab, ldab, x_tail, incx, 1.0d0, y, incy)
 end subroutine

@@ -376,7 +376,8 @@ end program
 ! XBLAS stubs (ticket 0144). The reference ZLA_GBRFSX_EXTENDED calls the
 ! extended-precision BLAS_ZGBMV_X / BLAS_ZGBMV2_X, which reference LAPACK does
 ! not ship. Both stubs compute the residual with plain ZGBMV on Y alone
-! (Y_TAIL is not added), as the JS port does.
+! (Y_TAIL is not added), as the JS port does: in base precision A*Y_TAIL is
+! below the rounding error of A*Y.
 subroutine BLAS_ZGBMV_X(trans_type, m, n, kl, ku, alpha, ab, ldab, x, incx, &
      beta, y, incy, prec_type)
   implicit none

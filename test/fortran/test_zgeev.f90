@@ -13,6 +13,19 @@ program test_zgeev
   equivalence (VR, VR_r)
   integer :: INFO, N, LWORK
 
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+  VL = (0.0d0, 0.0d0)
+  VR = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+  RWORK = 0.0d0
+  A_r = 0.0d0
+  W_r = 0.0d0
+  VL_r = 0.0d0
+  VR_r = 0.0d0
+
   LWORK = 200
 
   ! Test 1: N=0 quick return

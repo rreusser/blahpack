@@ -13,6 +13,11 @@ program test_dlapmt
   ! Column j goes to position K(j):
   !   col 1 -> pos 3, col 2 -> pos 1, col 3 -> pos 4, col 4 -> pos 2
   ! =====================================================
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  X = 0.0d0
+  K = 0
+
   M = 3
   N = 4
 

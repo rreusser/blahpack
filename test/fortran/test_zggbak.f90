@@ -8,6 +8,13 @@ program test_zggbak
   integer :: info, n, m, ilo, ihi
 
   ! Test 1: JOB='N' quick return — no transformation
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  v = (0.0d0, 0.0d0)
+  v_r = 0.0d0
+  lscale = 0.0d0
+  rscale = 0.0d0
+
   n = 3
   m = 2
   ilo = 1

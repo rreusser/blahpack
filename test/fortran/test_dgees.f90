@@ -7,6 +7,15 @@ program test_dgees
   integer :: SDIM, INFO, LWORK
   logical, external :: sel_pos_real
 
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = 0.0d0
+  VS = 0.0d0
+  WR = 0.0d0
+  WI = 0.0d0
+  WORK = 0.0d0
+  BWORK = .false.
+
   LWORK = 200
 
   ! Test 1: JOBVS='N', SORT='N', basic 3x3

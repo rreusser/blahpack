@@ -30,6 +30,19 @@ program test_zungtsqr
   ! Test 1: Basic blocked TSQR with KK > 0 trailing block.
   ! M=12, N=3, MB=5, NB=2: M-N=9, MB-N=2 → NUMBLK=5.
   ! ============================================================
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  T = (0.0d0, 0.0d0)
+  V = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+  Vpk_r = 0.0d0
+  Tpk_r = 0.0d0
+  Qpk_r = 0.0d0
+  Vpk = (0.0d0, 0.0d0)
+  Tpk = (0.0d0, 0.0d0)
+  Qpk = (0.0d0, 0.0d0)
+
   M = 12; N = 3; MB = 5; NB = 2
   call build_panel(M, N, A)
   call ZLATSQR(M, N, MB, NB, A, NMAX, T, NBMAX, WORK, NB*N, INFO)

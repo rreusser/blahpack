@@ -11,6 +11,20 @@ program test_dlaed2
   integer :: INDXP(NMAX), COLTYP(NMAX)
 
   ! ---- Test 1: Basic merge, N=6, N1=3 ----
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  D = 0.0d0
+  Q = 0.0d0
+  Z = 0.0d0
+  DLAMBDA = 0.0d0
+  W = 0.0d0
+  Q2 = 0.0d0
+  INDXQ = 0
+  INDX = 0
+  INDXC = 0
+  INDXP = 0
+  COLTYP = 0
+
   N = 6
   N1 = 3
   LDQ = NMAX

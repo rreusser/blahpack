@@ -1,9 +1,10 @@
 ---
 id: 0121
 title: Committed Fortran fixtures do not regenerate identically: dtgexc signs, a dlarrf uninitialized read, 1e-16 drift
-status: open
+status: resolved
 area: tests
 opened: 2026-11-27
+resolved: 2026-12-05
 ---
 
 ## Problem
@@ -39,3 +40,16 @@ bash test/run_fortran.sh lapack dlarrf && git diff --stat test/fixtures/dlarrf.j
 ## Direction
 
 Initialize every array the test programs print; record the compiler and flags with each fixture file; regenerate in CI and compare.
+
+## Resolution
+
+Branch `fixtures-no-fma`, 2026-12-05. Every fixture is rebuilt with Homebrew GCC 16.1.0 on macOS arm64, `-O2 -ffp-contract=off -march=armv8-a`.
+
+- **A second fused instruction:** `-ffp-contract=off` was not enough. GCC's default `-mcpu=apple-m1` lets the vectorizer use FCMLA, a fused complex multiply-add, in 87 reference sources (all complex: the complex BLAS, zlarf1f, zlascl, ...). zgehrd, zhseqr, zlaqr0 and zlaqr4 failed against fixtures built that way; a hex trace of zgehd2 put the first difference in ZGERC. `test/run_fortran.sh` adds `-march=armv8-a` on arm64; with it the trace matches the JS bit for bit and those tests pass. `test/harness/LEARNINGS.md` has the entry.
+- **Reproducible:** 900 of the 902 programs build (the other two: ticket 0144). Two full passes give byte-identical fixtures. A third, with `FORTRAN_EXTRA_FLAGS="-finit-real=snan -finit-integer=-77777 -finit-logical=true -finit-character=63"`, gives the same bytes too, so no fixture prints uninitialized memory. That check first found 25 programs that did: dgees, dgeev, dlaed2, dlahqr, dlapmr, dlapmt, dlaqps, dlaqr2, dlaqr3, dlarrk, dseupd and 14 complex ones (padding columns, unset outputs, dsaupd's unset `ipntr(8:10)`). Each now zeroes its arrays first; `test_dlasd7.f90` sets C and S; dlarrf needed nothing beyond the flags.
+- **Fixtures changed:** 519 `.jsonl` files, almost all in the last digit or two.
+- **Per-case JSON copies:** `bin/sync-fixtures.mjs` refreshes the numbers in `lib/<pkg>/<r>/test/fixtures/*.json` from the `.jsonl`, keeping the strings and keys a module mapped by hand, the file's layout, and the sign of -0. Before this branch 885 of 6,836 copies had drifted from their `.jsonl`, 117 by more than 1e-10 (the 3.12.1 port regenerated orm*, unm*, laqr* fixtures but not their copies). It updated 2,147 (and dorm2r gained `qr_factor.json`). `node bin/sync-fixtures.mjs --check` is now a CI step.
+- **Tests:** all 24,568 pass. Two changed: dorm2r hard-coded a 3.12.0 QR factor of a rank-2 matrix and now reads the one the Fortran prints (case `qr_factor`); dlaqr4's 80×80 case compares its spectrum, because dnrm2's fast path (ticket 0133) flips a near-tied deflation order.
+- **Faster regeneration:** `test/run_fortran.sh` caches the objects of the reference sources per compiler and flag set (`test/build/_cache/`), so a full `./test/generate_fixtures.sh` takes about 2 minutes instead of about 50; the cached build reproduced every fixture byte for byte. `generate_fixtures.sh` now runs in parallel and covers arpack, INSTALL and the BLAS `.f90` sources.
+
+Not done: the fixtures do not record the compiler and flags, and CI does not regenerate them (it has no gfortran). The flags live in `test/run_fortran.sh`; the toolchain is named above.

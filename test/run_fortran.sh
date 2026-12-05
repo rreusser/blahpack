@@ -188,14 +188,91 @@ fi
 
 BINARY="$BUILD_DIR/test_${ROUTINE}"
 
+# No fused multiply-add, so the fixtures match x86-64 and the JS (which never
+# fuses) bit for bit (ticket 0121):
+# - -ffp-contract=off: gfortran contracts a*b+c by default where the CPU has
+#   FMA (arm64).
+# - -march=armv8-a on arm64: Homebrew GCC defaults to -mcpu=apple-m1, and its
+#   vectorizer turns the complex multiply-accumulate of the complex BLAS
+#   (zgerc, zgemv, zgemm, ...) into FCMLA, a fused complex multiply-add that
+#   -ffp-contract=off does not stop. Armv8.0 has no FCMLA.
+# FORTRAN_EXTRA_FLAGS adds flags, e.g. -finit-real=snan to find a program that
+# prints uninitialized memory.
+ARCH_FLAGS=()
+case "$(uname -m)" in
+  arm64|aarch64) ARCH_FLAGS=("-march=armv8-a") ;;
+esac
+# shellcheck disable=SC2206
+FFLAGS=(-O2 -ffp-contract=off ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"} ${FORTRAN_EXTRA_FLAGS:-} -cpp -ffixed-line-length-none ${INCLUDES[@]+"${INCLUDES[@]}"})
+
+# Object cache for the reference sources (everything under data/). Every
+# program links most of the same BLAS and LAPACK files, so each is compiled
+# once per compiler and flag set instead of once per program. gfortran does
+# no cross-file optimization without -flto, so the objects are the ones a
+# single gfortran call would make (FORTRAN_NO_CACHE=1 compiles everything in
+# one call, as before). Test programs, test_utils and --source overrides are
+# always compiled fresh. An object is rebuilt when its source is newer.
+CACHE_KEY=$( { gfortran --version | head -1; uname -m; printf '%s\n' "${FFLAGS[@]}"; } | cksum | tr -s ' ' '-' )
+CACHE_DIR="$SCRIPT_DIR/build/_cache/$CACHE_KEY"
+DATA_DIR="$ROOT_DIR/data/"
+
+compile_cached() {
+  # $1 = source; sets CACHED_OBJ. Callers check the status: errexit does not
+  # apply inside a function called from a condition.
+  local src="$1" rel obj tmp
+  rel="${src#"$DATA_DIR"}"
+  obj="$CACHE_DIR/obj/${rel//\//__}.o"
+  if [ ! -f "$obj" ] || [ "$src" -nt "$obj" ]; then
+    tmp="$obj.$$.tmp"
+    gfortran "${FFLAGS[@]}" -I "$CACHE_DIR/mod" -J "$BUILD_DIR" -c -o "$tmp" "$src" >&2 || { rm -f "$tmp"; return 1; }
+    mv -f "$tmp" "$obj" || return 1
+  fi
+  CACHED_OBJ="$obj"
+}
+
+FRESH=()
+OBJECTS=()
+if [ -n "${FORTRAN_NO_CACHE:-}" ]; then
+  FRESH=("${SOURCES[@]}")
+else
+  mkdir -p "$CACHE_DIR/obj" "$CACHE_DIR/mod"
+  # LAPACK's Fortran modules: built once under a lock, since their .mod files
+  # are shared by every later compile.
+  if [ ${#LA_MODULES[@]} -gt 0 ] && [ ! -f "$CACHE_DIR/mod/.done" ]; then
+    until mkdir "$CACHE_DIR/mod.lock" 2>/dev/null; do sleep 0.2; done
+    trap 'rmdir "$CACHE_DIR/mod.lock" 2>/dev/null' EXIT
+    if [ ! -f "$CACHE_DIR/mod/.done" ]; then
+      for m in "${LA_MODULES[@]}"; do
+        rel="${m#"$DATA_DIR"}"
+        gfortran "${FFLAGS[@]}" -J "$CACHE_DIR/mod" -c -o "$CACHE_DIR/obj/${rel//\//__}.o" "$m" >&2
+      done
+      touch "$CACHE_DIR/mod/.done"
+    fi
+    rmdir "$CACHE_DIR/mod.lock"
+    trap - EXIT
+  fi
+  for src in "${SOURCES[@]}"; do
+    case "$src" in
+      "$DATA_DIR"*)
+        is_module=0
+        for m in ${LA_MODULES[@]+"${LA_MODULES[@]}"}; do [ "$src" = "$m" ] && is_module=1; done
+        if [ $is_module = 1 ]; then
+          rel="${src#"$DATA_DIR"}"
+          OBJECTS+=("$CACHE_DIR/obj/${rel//\//__}.o")
+        else
+          compile_cached "$src" || { echo "Error: failed to compile $src" >&2; exit 1; }
+          OBJECTS+=("$CACHED_OBJ")
+        fi
+        ;;
+      *) FRESH+=("$src") ;;
+    esac
+  done
+fi
+
 echo "Compiling test_${ROUTINE}..." >&2
 # -J writes (and searches for) Fortran .mod files in the per-routine build
-# directory, keeping parallel builds isolated.
-# -ffp-contract=off: no fused multiply-add. gfortran contracts a*b+c by
-# default where the CPU has FMA (arm64), so the fixtures depended on the
-# machine; without contraction they match x86-64 and the JS (which never
-# fuses) bit for bit (ticket 0121).
-gfortran -O2 -ffp-contract=off -cpp -ffixed-line-length-none -J "$BUILD_DIR" ${INCLUDES[@]+"${INCLUDES[@]}"} -o "$BINARY" "${SOURCES[@]}" 2>&1 >&2
+# directory, keeping parallel builds isolated; -I finds the cached LAPACK modules.
+gfortran "${FFLAGS[@]}" -J "$BUILD_DIR" -I "$CACHE_DIR/mod" -o "$BINARY" "${FRESH[@]}" ${OBJECTS[@]+"${OBJECTS[@]}"} 2>&1 >&2
 
 echo "Running test_${ROUTINE}..." >&2
 "$BINARY" > "$FIXTURE_OUT"

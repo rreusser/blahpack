@@ -9,6 +9,16 @@ program test_dgeev
   double precision :: WORK(8*NMAX)
   integer :: N, INFO, LWORK, i, j
 
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = 0.0d0
+  ACOPY = 0.0d0
+  WR = 0.0d0
+  WI = 0.0d0
+  VL = 0.0d0
+  VR = 0.0d0
+  WORK = 0.0d0
+
   LWORK = 8*NMAX
 
   ! ================================================

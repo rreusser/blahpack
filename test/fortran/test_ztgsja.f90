@@ -18,6 +18,22 @@ program test_ztgsja
   integer :: INFO, NCYCLE, K, L, M, P, N
 
   ! Test 1: Basic 3x3, K=1, L=2 with M-K-L >= 0
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  B = (0.0d0, 0.0d0)
+  U = (0.0d0, 0.0d0)
+  V = (0.0d0, 0.0d0)
+  Q = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+  ALPHA = 0.0d0
+  BETA = 0.0d0
+  A_r = 0.0d0
+  B_r = 0.0d0
+  U_r = 0.0d0
+  V_r = 0.0d0
+  Q_r = 0.0d0
+
   M = 3; P = 2; N = 3; K = 1; L = 2
   A = (0.0d0, 0.0d0); B = (0.0d0, 0.0d0)
   A(1,2) = (3.0d0, 0.5d0); A(1,3) = (1.0d0, 0.25d0)

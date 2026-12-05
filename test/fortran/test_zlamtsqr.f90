@@ -33,6 +33,22 @@ program test_zlamtsqr
   ! Test 1: SIDE='L', TRANS='N': basic blocked TSQR apply with KK > 0.
   ! M=12, K=3, MB=5, NB=2: M-K=9, MB-K=2, mod=1 (KK=1, trailing block).
   ! ============================================================
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  T = (0.0d0, 0.0d0)
+  C = (0.0d0, 0.0d0)
+  C0 = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+  Apk_r = 0.0d0
+  Tpk_r = 0.0d0
+  Cpk_r = 0.0d0
+  C0pk_r = 0.0d0
+  Apk = (0.0d0, 0.0d0)
+  Tpk = (0.0d0, 0.0d0)
+  Cpk = (0.0d0, 0.0d0)
+  C0pk = (0.0d0, 0.0d0)
+
   M = 12; K = 3; MB = 5; NB = 2
   call build_panel(M, K, A)
   call ZLATSQR(M, K, MB, NB, A, NMAX, T, NBMAX, WORK, NB*K, INFO)

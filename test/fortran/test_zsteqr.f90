@@ -18,6 +18,14 @@ program test_zsteqr
   !   [ 0  1  2  1 ]
   !   [ 0  0  1  2 ]
   ! ---------------------------------------------------------------
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  D = 0.0d0
+  E = 0.0d0
+  WORK = 0.0d0
+  Z = (0.0d0, 0.0d0)
+  z_r = 0.0d0
+
   N = 4
   D(1) = 2.0d0; D(2) = 2.0d0; D(3) = 2.0d0; D(4) = 2.0d0
   E(1) = 1.0d0; E(2) = 1.0d0; E(3) = 1.0d0

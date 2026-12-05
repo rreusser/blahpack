@@ -1,11 +1,11 @@
 {"name":"zlanhp_3x3_max_U","result": 7.00000000000000000E+000}
 {"name":"zlanhp_3x3_one_U","result": 1.17434164902525691E+001}
 {"name":"zlanhp_3x3_inf_U","result": 1.17434164902525691E+001}
-{"name":"zlanhp_3x3_frob_U","result": 1.06301458127346500E+001}
+{"name":"zlanhp_3x3_frob_U","result": 1.06301458127346518E+001}
 {"name":"zlanhp_3x3_max_L","result": 7.00000000000000000E+000}
 {"name":"zlanhp_3x3_one_L","result": 1.17434164902525691E+001}
 {"name":"zlanhp_3x3_inf_L","result": 1.17434164902525691E+001}
-{"name":"zlanhp_3x3_frob_L","result": 1.06301458127346500E+001}
+{"name":"zlanhp_3x3_frob_L","result": 1.06301458127346518E+001}
 {"name":"zlanhp_4x4_max_U","result": 8.00000000000000000E+000}
 {"name":"zlanhp_4x4_one_U","result": 2.02455231204901267E+001}
 {"name":"zlanhp_4x4_inf_U","result": 2.02455231204901267E+001}

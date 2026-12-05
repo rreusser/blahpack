@@ -11,6 +11,14 @@ program test_zhptrs
   integer :: IPIV(NMAX), INFO, n, nrhs, nn
 
   ! Test 1: Upper, 3x3, 1 RHS - Hermitian packed
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  AP = (0.0d0, 0.0d0)
+  B = (0.0d0, 0.0d0)
+  AP_r = 0.0d0
+  B_r = 0.0d0
+  IPIV = 0
+
   n = 3
   nrhs = 1
   nn = n*(n+1)/2

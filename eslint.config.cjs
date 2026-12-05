@@ -42,6 +42,10 @@ var SOURCE_RULES = {
 	'no-draft-remnants': 'error',
 	'no-todo-params': 'error',
 	'no-nary-stdlib-minmax': 'error',
+
+	// Fortran's complex ABS / DLAPY2 is a scaled modulus; `sqrt( re*re + im*im )`
+	// underflows and overflows where it does not (tickets 0026, 0142).
+	'no-naive-complex-modulus': 'error',
 	'z-prefix-reinterpret': 'error',
 
 	// Workspace strategy: base.js/strided.js never allocate a problem-sized

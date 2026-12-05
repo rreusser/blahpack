@@ -284,13 +284,9 @@ function generate( m ) {
 	}
 	const ctx = { math: new Set(), helpers: new Set(), values: new Set( [ ...dims, ...flags, ...scalarIn, ...params.filter( ( p ) => p.role === 'scalar' && p.intent === 'inout' ) ].map( ( p ) => p.name ) ) };
 
-	// Shapes, per array: one expression per axis.
-	const shapeOf = ( p ) => {
-		if ( p.role === 'matrix' ) {
-			return [ p.rows && p.rows.js, p.cols && p.cols.js ];
-		}
-		return [ p.length && p.length.js ];
-	};
+	// Shapes, per array: one expression per axis. An output matrix's rows
+	// follow its flags (0 where they leave it unreferenced; spec.cjs ndShape).
+	const shapeOf = ( p ) => specLib.ndShape( spec, p );
 	for ( const p of outArrays ) {
 		if ( shapeOf( p ).some( ( e ) => e === null || e === void 0 ) ) {
 			skip( `output ${p.name} has no shape in the spec, so it cannot be allocated` );

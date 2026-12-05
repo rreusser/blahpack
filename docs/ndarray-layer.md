@@ -187,10 +187,14 @@ routines get no form (above), so dgbsv is not among them.
 - **Return keys are the spec's parameter names** (`IPIV`, `ALPHA`, `w`, `m`),
   the same names the other two forms' parameters have.
 - **Outputs are allocated column-major**, with stdlib's
-  `@stdlib/ndarray/base/ctor`, at the spec's shape. An output a flag leaves
-  unreferenced (zggev's `VL` with `jobvl = 'no-vectors'`) is still allocated
-  at full size, and a run-time count (dstevx's `m`) is returned beside the
-  full-size arrays rather than as a slice of them (ticket 0111).
+  `@stdlib/ndarray/base/ctor`, at the spec's shape. An output matrix whose
+  leading-dimension check is guarded by flags takes its rows from that check
+  (`lint/lib/spec.cjs` `outputRows`): dgesvd's `VT` is N-by-N for
+  `jobvt = 'all-rows'` and min(M,N)-by-N for `'economy'`, and an output the
+  flags leave unreferenced (zggev's `VL` with `jobvl = 'no-vectors'`) has 0
+  rows. A supplied `out` array needs at least those rows. A run-time count
+  (dstevx's `m`) is returned beside the full-size arrays rather than as a
+  slice of them (ticket 0111).
 - **An empty array's strides** may be 0 (stdlib gives `[ 1, 0 ]` for shape
   `[ 0, 3 ]`); the form passes non-zero ones, since `strided.js` rejects 0.
 - **Validation before allocation:** `strided.js` validates; a workspace size

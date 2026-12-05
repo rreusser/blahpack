@@ -283,3 +283,23 @@ program test_zla_porfsx_extended
   call end_test()
 
 end program
+
+! XBLAS stubs (ticket 0144). The reference ZLA_PORFSX_EXTENDED calls the
+! extended-precision BLAS_ZHEMV_X / BLAS_ZHEMV2_X, which reference LAPACK does
+! not ship. The JS port computes every residual with plain ZHEMV on Y alone
+! (Y_TAIL is not added), so both stubs do the same.
+subroutine BLAS_ZHEMV_X(uplo, n, alpha, a, lda, x, incx, beta, y, incy, prec_type)
+  implicit none
+  integer :: uplo, n, lda, incx, incy, prec_type
+  complex*16 :: alpha, beta
+  complex*16 :: a(lda, *), x(*), y(*)
+  call ZHEMV(merge('U', 'L', uplo == 121), n, alpha, a, lda, x, incx, beta, y, incy)
+end subroutine
+
+subroutine BLAS_ZHEMV2_X(uplo, n, alpha, a, lda, x, x_tail, incx, beta, y, incy, prec_type)
+  implicit none
+  integer :: uplo, n, lda, incx, incy, prec_type
+  complex*16 :: alpha, beta
+  complex*16 :: a(lda, *), x(*), x_tail(*), y(*)
+  call ZHEMV(merge('U', 'L', uplo == 121), n, alpha, a, lda, x, incx, beta, y, incy)
+end subroutine

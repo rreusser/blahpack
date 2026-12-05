@@ -180,7 +180,7 @@ for `null`.
 
   -   `= 'N'`: apply Q  (No transpose)
   -   `= 'T'`: apply $Q^T$ (Transpose)
-- `A`: The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQLF in the last k columns of its array argument A. A is modified by the routine but restored on exit.
+- `A`: The i-th column must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGEQLF in the last k columns of its array argument A.
 - `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGEQLF.
 - `C`: On entry, the m by n matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
 

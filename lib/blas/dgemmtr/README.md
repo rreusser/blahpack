@@ -106,7 +106,7 @@ dgemmtr(
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, transb === 'no-transpose' ? N : K )` (row-major)
 - `RangeError` fourteenth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -202,6 +202,80 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` stride arguments must be non-zero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgemmtrNd from '@rreusser/blahpack/blas/dgemmtr/ndarray';
+
+dgemmtrNd( uplo, transa, transb, alpha, A, B, beta, C ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether the upper (`'upper'`) or lower (`'lower'`) triangle of `C` is updated |
+| `transa` | `TransposeOperation` | Specifies op(A): `'no-transpose'` or `'transpose'`<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `transb` | `TransposeOperation` | Specifies op(B): `'no-transpose'` or `'transpose'`<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `alpha` | `number` | Scalar multiplier for op(A)·op(B) |
+| `A` | `float64ndarray`<br><sub>(transa === 'no-transpose' ? N : K) × (transa === 'no-transpose' ? K : N)</sub> | Input matrix |
+| `B` | `float64ndarray`<br><sub>(transb === 'no-transpose' ? K : N) × (transb === 'no-transpose' ? N : K)</sub> | Input matrix |
+| `beta` | `number` | Scalar multiplier for `C` |
+| `C` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix (only the `uplo` triangle is accessed) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: On entry, `UPLO` specifies whether the lower or the upper triangular part of C is access and updated.
+
+  `UPLO = 'L'` or 'l', the lower triangular part of C is used.
+
+  `UPLO = 'U'` or 'u', the upper triangular part of C is used.
+- `transa`: On entry, `TRANSA` specifies the form of op( A ) to be used in the matrix multiplication as follows:
+
+  $$
+  \mathrm{TRANSA} = \text{'N'} \quad\text{or}\quad \text{'n'}, \operatorname{op}( A ) = A
+  $$
+
+  $$
+  \mathrm{TRANSA} = \text{'T'} \quad\text{or}\quad \text{'t'}, \operatorname{op}( A ) = A^T
+  $$
+
+  $$
+  \mathrm{TRANSA} = \text{'C'} \quad\text{or}\quad \text{'c'}, \operatorname{op}( A ) = A^T
+  $$
+- `transb`: On entry, `TRANSB` specifies the form of op( B ) to be used in the matrix multiplication as follows:
+
+  $$
+  \mathrm{TRANSB} = \text{'N'} \quad\text{or}\quad \text{'n'}, \operatorname{op}( B ) = B
+  $$
+
+  $$
+  \mathrm{TRANSB} = \text{'T'} \quad\text{or}\quad \text{'t'}, \operatorname{op}( B ) = B^T
+  $$
+
+  $$
+  \mathrm{TRANSB} = \text{'C'} \quad\text{or}\quad \text{'c'}, \operatorname{op}( B ) = B^T
+  $$
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$.
+- `A`: k when `TRANSA = 'N'` or 'n', and is n otherwise. Before entry with `TRANSA = 'N'` or 'n', the leading n by k part of the array A must contain the matrix A, otherwise the leading k by m part of the array A must contain the matrix A.
+- `B`: n when `TRANSB = 'N'` or 'n', and is k otherwise. Before entry with `TRANSB = 'N'` or 'n', the leading k by n part of the array B must contain the matrix B, otherwise the leading n by k part of the array B must contain the matrix B.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$. When `BETA` is supplied as zero then C need not be set on input.
+- `C`: Before entry, the leading n by n part of the array C must contain the matrix C, except when $\beta$ is zero, in which case C need not be set on entry. On exit, the upper or lower triangular part of the matrix C is overwritten by the n by n matrix ( $\alpha$\*op( A )\*op( B ) + $\beta$\*C ).
+
+</details>
+
+**Returns** `float64ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

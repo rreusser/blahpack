@@ -175,7 +175,7 @@ for `null`.
 
   -   `= 'N'`: apply Q  (No transpose)
   -   `= 'T'`: apply $Q^T$ (Transpose)
-- `A`: (`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGELQF in the first k rows of its array argument A. A is modified by the routine but restored on exit.
+- `A`: (`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGELQF in the first k rows of its array argument A.
 - `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGELQF.
 - `C`: On entry, the m by n matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
 

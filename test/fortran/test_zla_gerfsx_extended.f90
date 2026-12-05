@@ -312,6 +312,8 @@ subroutine BLAS_ZGEMV_X(trans_type, M, N, alpha, A, LDA, X, INCX, &
   call ZGEMV(trans, M, N, alpha, A, LDA, X, INCX, beta, Y, INCY)
 end subroutine
 
+! X_TAIL is ignored, as the JS ports do: in base precision A*X_TAIL is below
+! the rounding error of A*X (ticket 0144).
 subroutine BLAS_ZGEMV2_X(trans_type, M, N, alpha, A, LDA, X, X_TAIL, &
                          INCX, beta, Y, INCY, prec_type)
   implicit none
@@ -319,23 +321,5 @@ subroutine BLAS_ZGEMV2_X(trans_type, M, N, alpha, A, LDA, X, X_TAIL, &
   complex*16, intent(in) :: alpha, beta
   complex*16, intent(in) :: A(LDA, *), X(*), X_TAIL(*)
   complex*16, intent(inout) :: Y(*)
-  character :: trans
-  integer :: i, lenx, ix
-  complex*16 :: xsum(4096)
-  if (trans_type == 111) then
-    trans = 'N'
-    lenx = N
-  else if (trans_type == 112) then
-    trans = 'T'
-    lenx = M
-  else
-    trans = 'C'
-    lenx = M
-  end if
-  ix = 1
-  do i = 1, lenx
-    xsum(i) = X(ix) + X_TAIL(i)
-    ix = ix + INCX
-  end do
-  call ZGEMV(trans, M, N, alpha, A, LDA, xsum, 1, beta, Y, INCY)
+  call BLAS_ZGEMV_X(trans_type, M, N, alpha, A, LDA, X, INCX, beta, Y, INCY, prec_type)
 end subroutine

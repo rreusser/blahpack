@@ -1,5 +1,3 @@
-blas_zhemv_x
-blas_zhemv2_x
 dcabs1
 disnan
 zlacgv

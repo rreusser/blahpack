@@ -1,10 +1,8 @@
 program test_zla_gbrfsx_extended
   use test_utils
   implicit none
-  ! Test uses a modified source (pipeline/zla_gbrfsx_extended/base_only.f)
-  ! which strips the BLAS_ZGBMV_X / BLAS_ZGBMV2_X calls (extended-precision
-  ! reference BLAS not available) and forces Y_PREC_STATE = BASE_RESIDUAL.
-  ! The JS translation matches this reduced behavior.
+  ! Links the reference ZLA_GBRFSX_EXTENDED against the XBLAS stubs at the
+  ! end of this file (plain ZGBMV, no extra precision), as the JS port computes.
 
   ! Workspaces / matrices sized for N_MAX = 4, NRHS_MAX = 2
   double precision :: ab_r(48), afb_r(48), b_r(16), y_r(16)
@@ -374,3 +372,31 @@ program test_zla_gbrfsx_extended
   call end_test()
 
 end program
+
+! XBLAS stubs (ticket 0144). The reference ZLA_GBRFSX_EXTENDED calls the
+! extended-precision BLAS_ZGBMV_X / BLAS_ZGBMV2_X, which reference LAPACK does
+! not ship. Both stubs compute the residual with plain ZGBMV on Y alone
+! (Y_TAIL is not added), as the JS port does: in base precision A*Y_TAIL is
+! below the rounding error of A*Y.
+subroutine BLAS_ZGBMV_X(trans_type, m, n, kl, ku, alpha, ab, ldab, x, incx, &
+     beta, y, incy, prec_type)
+  implicit none
+  integer :: trans_type, m, n, kl, ku, ldab, incx, incy, prec_type
+  complex*16 :: alpha, beta
+  complex*16 :: ab(ldab, *), x(*), y(*)
+  call ZGBMV(blas_trans(trans_type), m, n, kl, ku, alpha, ab, ldab, x, incx, beta, y, incy)
+contains
+  character function blas_trans(t)
+    integer :: t
+    blas_trans = merge('N', merge('T', 'C', t == 112), t == 111)
+  end function
+end subroutine
+
+subroutine BLAS_ZGBMV2_X(trans_type, m, n, kl, ku, alpha, ab, ldab, x, x_tail, &
+     incx, beta, y, incy, prec_type)
+  implicit none
+  integer :: trans_type, m, n, kl, ku, ldab, incx, incy, prec_type
+  complex*16 :: alpha, beta
+  complex*16 :: ab(ldab, *), x(*), x_tail(*), y(*)
+  call BLAS_ZGBMV_X(trans_type, m, n, kl, ku, alpha, ab, ldab, x, incx, beta, y, incy, prec_type)
+end subroutine

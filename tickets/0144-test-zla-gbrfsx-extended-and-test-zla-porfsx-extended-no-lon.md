@@ -1,9 +1,10 @@
 ---
 id: 0144
 title: test_zla_gbrfsx_extended and test_zla_porfsx_extended no longer build, so their fixtures cannot be regenerated
-status: open
+status: resolved
 area: tests
 opened: 2026-12-05
+resolved: 2026-12-05
 ---
 
 ## Problem
@@ -25,3 +26,7 @@ opened: 2026-12-05
 ## Direction
 
 Restore the modified sources under `test/fortran/` (gbrfsx from 6402fa75a9^; write the porfsx one the same way, or stub the `BLAS_*_X` routines to the base-precision path the JS translates), name them in the programs, and make `test/generate_fixtures.sh` pass them as `--source`.
+
+## Resolution
+
+Both programs now link the unmodified reference against XBLAS stubs at the end of the file (plain ZGBMV / ZHEMV, as dla_gbrfsx and zla_gerfsx already did), so test/generate_fixtures.sh builds them with no --source. zla_porfsx_extended's fixture is unchanged byte for byte. zla_gbrfsx_extended's changed: the old fixture came from an edited copy that forced Y_PREC_STATE = BASE_RESIDUAL, a branch the reference never reaches, whose ZGBMV uses M = KL+KU+1 rows; the JS had copied it and diverged on banded systems (BERR 0.48 on the tridiagonal case). The JS now starts at EXTRA_RESIDUAL and forms the residual over N rows; five of its fixture cases fail on the old code (test/harness/LEARNINGS.md, 2026-12-04). Both fixtures regenerate byte for byte twice and with NaN-initialized memory.

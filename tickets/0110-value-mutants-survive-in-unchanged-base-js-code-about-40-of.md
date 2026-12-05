@@ -63,3 +63,24 @@ node bin/value-mutants.mjs dgeqlf          # lists each survivor with its site
   - A padding helper that runs every fixture case with LD > N, offset and strided vectors, and sentinels.
   - Exact-threshold input generators (0, ±1, dyadic values, SMLNUM, BIGNUM, eps).
   - A mutant-explorer script that fuzzes one mutant against the original and emits the first input that tells them apart as a Fortran case.
+
+## Evidence 2026-12-05 (whole corpus)
+
+`node bin/value-mutants.mjs --all --json --jobs 7` at 0769b9f853, whole-module scope, about 2 h on 8 cores. First run over every module; the earlier figures are a 55-module sample.
+
+- 918 modules, 69,006 mutants: 47,930 killed, 296 proven equivalent, **20,780 unexplained survivors (30.1%)**.
+- 834 of the 912 modules with mutants have at least one survivor; in 177, at least half survive.
+- By package: BLAS 444 of 3,421 (13.0%), LAPACK 19,924 of 64,461 (30.9%), ARPACK 412 of 1,124 (36.7%).
+- By operator: boundary 7,929 of 12,595 (63.0%; many are zero-count guards, likely equivalent but unproven), minus-one-dropped 3,063 of 10,192 (30.1%), delete-stmt 6,867 of 29,212 (23.5%), plus-one-dropped 1,210 of 5,914 (20.5%), count-short 1,711 of 11,093 (15.4%).
+- Most survivors: dsbgst 538/931, zlatps 271/381, zlatrs 261/367, zlatbs 257/368, zlanhf 245/531, zlahef_rook 225/480, dlaqtr 224/466, dtrevc 217/470, zlahef_rk 213/456, zsytf2_rk 185/364, dhgeqz 171/490, zhbgst 160/1044, zsytri2x 159/345, zhetf2_rk 158/322, dgsvj1 156/301.
+- Highest rate (≥ 20 mutants): the iterative-refinement family (`*rfs`, `*la_*rfsx_extended`) at 69–80% (ztbrfs 43/54, zporfs 29/37, zgerfs 32/41, zla_porfsx_extended 57/75), dlacon/zlacon 75%, dgees 80/106, dgeev 91/135. The refinement routines' outputs are backward errors and error bounds, which the `max(|expected|, 1)` comparators do not check (ticket 0145); fixing those comparators first should kill many of these.
+- Scaled triangular solvers (z/d latrs, latbs, latps): 56–71%, nearly all deleted statements in the overflow-scaling branches, which no test input reaches (see ticket 0044).
+- User-facing drivers: dgeev 91/135, dgees 80/106, dgges 80/134, dggev 51/111, dsyevr 37/70, zheevr 40/76, dgelss 143/313, dbdsqr 110/318, dlasq2 111/190, dhseqr 24/44, zgeev 35/89, dgels 18/96; dgesv, zgesv and dposv 0.
+- **Not measured:** dgesvd, zgesvd and dlaqr0 (`worker exit null`: the worker died without a result), so the most-called SVD drivers have no figure.
+- At the pilot's cost (about 155k agent tokens a module), closing every gap by hand is out of reach; the tooling list above comes first.
+
+Reproduce: rerun the command above (results are cached per module in `.cache/checks/value-mutants/`), or `node bin/value-mutants.mjs --summary <routine>` for one module.
+
+## Evidence 2026-12-05 (after ticket 0145's comparator fix)
+
+Re-run on the 17 refinement routines (`*rfs`, `*la_*rfsx_extended`), the highest-rate family above: 533 of 820 mutants survive, against 596 before ticket 0145 made their comparisons relative. Only 63 more are killed. The bounds are now compared within a factor of 2 (they are not bit-exact, ticket 0133), and most mutants in these routines move FERR/BERR by less than that or are repaired by the refinement iteration itself. Stricter comparison does not close this family. It needs inputs on which refinement takes several steps and the bounds are well above eps, compared bit for bit where the kernels allow (ticket 0133's reference-order summation mode would make that possible).

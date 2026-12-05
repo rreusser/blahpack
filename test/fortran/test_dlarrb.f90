@@ -232,6 +232,9 @@ program test_dlarrb
   WERR(3) = 0.5d0
   WGAP(1) = 0.8d0
   WGAP(2) = 1.5d0
+  ! Set explicitly: WGAP(3) bounds the last interval's gap. It used to
+  ! inherit 1.5 from the subset case, which the JS test did not mirror.
+  WGAP(3) = 1.5d0
 
   PIVMIN = DLAMCH('S')
   SPDIAM = 3.0d0

@@ -103,7 +103,7 @@ dhgeqz(
 - `RangeError` eleventh argument must be greater than or equal to `N`
 - `RangeError` leading dimension arguments must be valid
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -202,6 +202,65 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1`)
 - `RangeError` sixth argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dhgeqzNd from '@rreusser/blahpack/lapack/dhgeqz/ndarray';
+
+dhgeqzNd( job, compq, compz, ilo, ihi, H, T, Q, Z, out ) → {info: integer, ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"eigenvalues" \| "schur"` | Specifies the operation type<br>One of `'eigenvalues'`, `'schur'`. |
+| `compq` | `"none" \| "initialize" \| "update"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
+| `compz` | `"none" \| "initialize" \| "update"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
+| `ilo` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (0-based).<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (0-based).<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `H` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `T` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `Z` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `out` | `{ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray}` | Output arrays to reuse (`ALPHAR`, `ALPHAI`, `BETA`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`:
+
+  -   `= 'E'`: Compute eigenvalues only;
+  -   `= 'S'`: Compute eigenvalues and the Schur form.
+- `compq`:
+
+  -   `= 'N'`: Left Schur vectors (Q) are not computed;
+  -   `= 'I'`: Q is initialized to the unit matrix and the matrix Q of left Schur vectors of (H,T) is returned;
+  -   `= 'V'`: Q must contain an orthogonal matrix Q1 on entry and the product $Q_{1} \, Q$ is returned.
+- `compz`:
+
+  -   `= 'N'`: Right Schur vectors (Z) are not computed;
+  -   `= 'I'`: Z is initialized to the unit matrix and the matrix Z of right Schur vectors of (H,T) is returned;
+  -   `= 'V'`: Z must contain an orthogonal matrix Z1 on entry and the product $Z_{1} \, Z$ is returned.
+- `ihi`: `ILO` and `IHI` mark the rows and columns of H which are in Hessenberg form. It is assumed that A is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N. If $N > 0$, $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$; if $N = 0$, `ILO=1` and `IHI=0`.
+- `H`: On entry, the N-by-N upper Hessenberg matrix H. On exit, if `JOB = 'S'`, H contains the upper quasi-triangular matrix S from the generalized Schur factorization. If `JOB = 'E'`, the diagonal blocks of H match those of S, but the rest of H is unspecified.
+- `T`: On entry, the N-by-N upper triangular matrix T. On exit, if `JOB = 'S'`, T contains the upper triangular matrix P from the generalized Schur factorization; 2-by-2 diagonal blocks of P corresponding to 2-by-2 blocks of S are reduced to positive diagonal form, i.e., if `H(j+1,j)` is non-zero, then $T(j+1,j) = T(j,j+1) = 0$, $T(j,j) > 0$, and $T(j+1,j+1) > 0$. If `JOB = 'E'`, the diagonal blocks of T match those of P, but the rest of T is unspecified.
+- `Q`: On entry, if `COMPQ = 'V'`, the orthogonal matrix Q1 used in the reduction of (A,B) to generalized Hessenberg form. On exit, if `COMPQ = 'I'`, the orthogonal matrix of left Schur vectors of (H,T), and if `COMPQ = 'V'`, the orthogonal matrix of left Schur vectors of (A,B). Not referenced if `COMPQ = 'N'`.
+- `Z`: On entry, if `COMPZ = 'V'`, the orthogonal matrix Z1 used in the reduction of (A,B) to generalized Hessenberg form. On exit, if `COMPZ = 'I'`, the orthogonal matrix of right Schur vectors of (H,T), and if `COMPZ = 'V'`, the orthogonal matrix of right Schur vectors of (A,B). Not referenced if `COMPZ = 'N'`.
+
+</details>
+
+**Returns** `{info: integer, ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray}`: `info` (0, or the routine's positive status code), `ALPHAR`, `ALPHAI`, `BETA`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

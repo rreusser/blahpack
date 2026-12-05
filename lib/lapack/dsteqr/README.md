@@ -58,7 +58,7 @@ dsteqr( order, compz, N, d, strideD, e, strideE, Z, LDZ, WORK ) → integer
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` ninth argument is invalid (rejected when `LDZ < 1 \|\| ( ( compz === "none" ? 0 : ( compz === "update" ? 1 : 2 ) ) > 0 && LDZ < max( 1, N ) )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -115,6 +115,48 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be one of the following: "initialize", "none", "update"
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsteqrNd from '@rreusser/blahpack/lapack/dsteqr/ndarray';
+
+dsteqrNd( compz, d, e, Z ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `compz` | `"none" \| "initialize" \| "update"` | Specifies whether eigenvectors are computed<br>One of `'initialize'`, `'none'`, `'update'`. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | **in/out** · Input array |
+| `Z` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `compz`:
+
+  -   `= 'N'`: Compute eigenvalues only.
+  -   `= 'V'`: Compute eigenvalues and eigenvectors of the original symmetric matrix.  On entry, Z must contain the orthogonal matrix used to reduce the original matrix to tridiagonal form.
+  -   `= 'I'`: Compute eigenvalues and eigenvectors of the tridiagonal matrix.  Z is initialized to the identity matrix.
+- `d`: On entry, the diagonal elements of the tridiagonal matrix. On exit, if `INFO = 0`, the eigenvalues in ascending order.
+- `e`: On entry, the (n-1) subdiagonal elements of the tridiagonal matrix. On exit, E has been destroyed.
+- `Z`: On entry, if `COMPZ = 'V'`, then Z contains the orthogonal matrix used in the reduction to tridiagonal form. On exit, if `INFO = 0`, then if `COMPZ = 'V'`, Z contains the orthonormal eigenvectors of the original symmetric matrix, and if `COMPZ = 'I'`, Z contains the orthonormal eigenvectors of the symmetric tridiagonal matrix. If `COMPZ = 'N'`, then Z is not referenced.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

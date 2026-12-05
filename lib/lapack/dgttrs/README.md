@@ -80,7 +80,7 @@ dgttrs(
 - `RangeError` sixteenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -159,6 +159,54 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid transpose operation
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgttrsNd from '@rreusser/blahpack/lapack/dgttrs/ndarray';
+
+dgttrsNd( trans, DL, d, DU, DU2, IPIV, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | Specifies the form of the system of equations. `'no-transpose'`: A \* X = B (No transpose) `'transpose'`: A\*\*T\* X = B (Transpose)<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `DL` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) multipliers that define the matrix L from the LU factorization of A. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the upper triangular matrix U from the LU factorization of A. |
+| `DU` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) elements of the first super-diagonal of U. |
+| `DU2` | `float64ndarray`<br><sub>length N - 2</sub> | The (n-2) elements of the second super-diagonal of U. |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | The pivot indices; for 1 <= i <= n, row i of the matrix was interchanged with row IPIV(i) (0-based). |
+| `B` | `float64ndarray`<br><sub>max(N, 1) × nrhs</sub> | **in/out** · On entry, the matrix of right hand side vectors B. On exit, B is overwritten by the solution vectors X. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the form of the system of equations.
+
+  -   `= 'N'`: $A \, X = B$  (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^T \, X = B$  (Conjugate transpose = Transpose)
+- `DL`: The (n-1) multipliers that define the matrix L from the LU factorization of A.
+- `d`: The n diagonal elements of the upper triangular matrix U from the LU factorization of A.
+- `DU`: The (n-1) elements of the first super-diagonal of U.
+- `DU2`: The (n-2) elements of the second super-diagonal of U.
+- `IPIV`: The pivot indices; for $1 \le i \le n$, row i of the matrix was interchanged with row `IPIV(i)`. `IPIV(i)` will always be either i or i+1; `IPIV(i) = i` indicates a row interchange was not required.
+- `B`: On entry, the matrix of right hand side vectors B. On exit, B is overwritten by the solution vectors X.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

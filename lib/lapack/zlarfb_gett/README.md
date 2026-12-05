@@ -91,7 +91,7 @@ zlarfb_gett( order, ident, M, N, K, T, LDT, A, LDA, B, LDB, WORK, LDWORK ) → C
 - `RangeError` ninth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, K )` (column-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

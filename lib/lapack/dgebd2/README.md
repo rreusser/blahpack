@@ -87,7 +87,7 @@ dgebd2(
 - `RangeError` fifth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -166,6 +166,57 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgebd2Nd from '@rreusser/blahpack/lapack/dgebd2/ndarray';
+
+dgebd2Nd( A, out ) → {info: integer, d: float64ndarray, e: float64ndarray, TAUQ: float64ndarray, TAUP: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `out` | `{d: float64ndarray, e: float64ndarray, TAUQ: float64ndarray, TAUP: float64ndarray}` | Output arrays to reuse (`d`, `e`, `TAUQ`, `TAUP`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the m by n general matrix to be reduced. On exit, if $m \ge n$, the diagonal and the first superdiagonal are
+
+  -   overwritten with the upper bidiagonal matrix B; the
+  -   elements below the diagonal, with the array `TAUQ`, represent
+  -   the orthogonal matrix Q as a product of elementary
+  -   reflectors, and the elements above the first superdiagonal,
+  -   with the array `TAUP`, represent the orthogonal matrix P as
+  -   a product of elementary reflectors;
+
+  if $m < n$, the diagonal and the first subdiagonal are
+
+  -   overwritten with the lower bidiagonal matrix B; the
+  -   elements below the first subdiagonal, with the array `TAUQ`,
+  -   represent the orthogonal matrix Q as a product of
+  -   elementary reflectors, and the elements above the diagonal,
+  -   with the array `TAUP`, represent the orthogonal matrix P as
+  -   a product of elementary reflectors.
+
+  See Further Details.
+
+</details>
+
+**Returns** `{info: integer, d: float64ndarray, e: float64ndarray, TAUQ: float64ndarray, TAUP: float64ndarray}`: `info` (0, or the routine's positive status code), `d`, `e`, `TAUQ`, `TAUP`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

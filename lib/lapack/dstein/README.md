@@ -80,7 +80,7 @@ dstein(
 - `RangeError` fifteenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` fifteenth argument must be greater than or equal to `max( 1, M )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -159,6 +159,49 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` eighth argument is invalid (rejected when `M < 0 \|\| M > N`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsteinNd from '@rreusser/blahpack/lapack/dstein/ndarray';
+
+dsteinNd( d, e, M, w, IBLOCK, ISPLIT, out ) → {info: integer, Z: float64ndarray, IFAIL: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the tridiagonal matrix T. |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) subdiagonal elements of the tridiagonal matrix T, in elements 1 to N-1. |
+| `M` | `NonNegativeInteger` | The number of eigenvectors to be found. 0 <= M <= N.<br>Rejects `M < 0 \|\| M > N` |
+| `w` | `float64ndarray`<br><sub>length N</sub> | The first M elements of W contain the eigenvalues for which eigenvectors are to be computed. |
+| `IBLOCK` | `int32ndarray`<br><sub>length N</sub> | The submatrix indices associated with the corresponding eigenvalues in W (0-based). |
+| `ISPLIT` | `int32ndarray`<br><sub>length N</sub> | The splitting points, at which T breaks up into submatrices (0-based). |
+| `out` | `{Z: float64ndarray, IFAIL: int32ndarray}` | Output arrays to reuse (`Z`, `IFAIL`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: The n diagonal elements of the tridiagonal matrix T.
+- `e`: The (n-1) subdiagonal elements of the tridiagonal matrix T, in elements 1 to N-1.
+- `M`: The number of eigenvectors to be found. $0 \le M \le N$.
+- `w`: The first M elements of W contain the eigenvalues for which eigenvectors are to be computed. The eigenvalues should be grouped by split-off block and ordered from smallest to largest within the block. ( The output array W from DSTEBZ with `ORDER = 'B'` is expected here. )
+- `IBLOCK`: The submatrix indices associated with the corresponding eigenvalues in W; `IBLOCK(i)=1` if eigenvalue `W(i)` belongs to the first submatrix from the top, =2 if `W(i)` belongs to the second submatrix, etc. ( The output array `IBLOCK` from DSTEBZ is expected here. )
+- `ISPLIT`: The splitting points, at which T breaks up into submatrices. The first submatrix consists of rows/columns 1 to ISPLIT( 1 ), the second of rows/columns ISPLIT( 1 )+1 through ISPLIT( 2 ), etc. ( The output array `ISPLIT` from DSTEBZ is expected here. )
+
+</details>
+
+**Returns** `{info: integer, Z: float64ndarray, IFAIL: int32ndarray}`: `info` (0, or the routine's positive status code), `Z`, `IFAIL`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

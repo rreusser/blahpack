@@ -63,7 +63,7 @@ zlantb( order, norm, uplo, diag, N, K, AB, LDAB, WORK ) → number
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` eighth argument must be greater than or equal to `max( 1, K + 1 )` (column-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -119,6 +119,52 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "one-norm", "max", "inf-norm", "frobenius"
 - `TypeError` second argument must be a valid matrix triangle
 - `TypeError` third argument must be a valid diagonal type
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlantbNd from '@rreusser/blahpack/lapack/zlantb/ndarray';
+
+zlantbNd( norm, uplo, diag, K, AB ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `norm` | `"one-norm" \| "max" \| "inf-norm" \| "frobenius"` | Norm type |
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `diag` | `DiagonalType` | `'unit'` or `'non-unit'` |
+| `K` | `NonNegativeInteger` | Number of super/sub-diagonals |
+| `AB` | `complex128ndarray`<br><sub>(K + 1) × N</sub> | Band matrix in band storage |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `norm`: Specifies the value to be returned in ZLANTB as described above.
+- `uplo`: Specifies whether the matrix A is upper or lower triangular.
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `diag`: Specifies whether or not the matrix A is unit triangular.
+
+  -   `= 'N'`: Non-unit triangular
+  -   `= 'U'`: Unit triangular
+- `K`: The number of super-diagonals of the matrix A if `UPLO = 'U'`, or the number of sub-diagonals of the matrix A if `UPLO = 'L'`. $K \ge 0$.
+- `AB`: The upper or lower triangular band matrix A, stored in the first k+1 rows of `AB`. The j-th column of A is stored in the j-th column of the array `AB` as follows: if `UPLO = 'U'`, `AB(k+1+i-j,j) = A(i,j)` for $\max (1,j-k) \le i \le j$; if `UPLO = 'L'`, `AB(1+i-j,j) = A(i,j)` for $j \le i \le \min (n,j+k)$. Note that when `DIAG = 'U'`, the elements of the array `AB` corresponding to the diagonal elements of the matrix A are not referenced, but are assumed to be one.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

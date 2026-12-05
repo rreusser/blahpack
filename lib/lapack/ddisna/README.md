@@ -52,7 +52,7 @@ ddisna( job, M, N, d, strideD, SEP, strideSEP ) → integer
 - `TypeError` first argument must be one of the following: "eigenvalues", "left-vectors", "right-vectors"
 - `RangeError` second argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -93,6 +93,49 @@ ddisna.strided( job, M, N, d, strideD, offsetD, SEP, strideSEP, offsetSEP ) → 
 
 - `TypeError` first argument must be one of the following: "eigenvalues", "left-vectors", "right-vectors"
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ddisnaNd from '@rreusser/blahpack/lapack/ddisna/ndarray';
+
+ddisnaNd( job, M, N, d, out ) → {info: integer, SEP: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"eigenvalues" \| "left-vectors" \| "right-vectors"` | Specifies the operation type<br>One of `'eigenvalues'`, `'left-vectors'`, `'right-vectors'`. |
+| `M` | `NonNegativeInteger` | Number of rows<br>Requires `M ≥ 0` |
+| `N` | `NonNegativeInteger` | Number of columns |
+| `d` | `float64ndarray`<br><sub>length (job === 'eigenvalues') ? M : min(M, N)</sub> | Input array |
+| `out` | `{SEP: float64ndarray}` | Output arrays to reuse (`SEP`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies for which problem the reciprocal condition numbers should be computed:
+
+  -   `= 'E'`: the eigenvectors of a symmetric/Hermitian matrix;
+  -   `= 'L'`: the left singular vectors of a general matrix;
+  -   `= 'R'`: the right singular vectors of a general matrix.
+- `M`: The number of rows of the matrix. $M \ge 0$.
+- `N`: If `JOB = 'L'` or 'R', the number of columns of the matrix, in which case $N \ge 0$. Ignored if `JOB = 'E'`.
+- `d`: dimension (min(M,N)) if `JOB = 'L'` or 'R' The eigenvalues (if `JOB = 'E'`) or singular values (if `JOB = 'L'` or 'R') of the matrix, in either increasing or decreasing order. If singular values, they must be non-negative.
+
+</details>
+
+**Returns** `{info: integer, SEP: float64ndarray}`: `info` (0, or the routine's positive status code), `SEP`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

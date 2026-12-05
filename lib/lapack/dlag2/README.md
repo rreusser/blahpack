@@ -54,7 +54,7 @@ dlag2( order, A, LDA, B, LDB, safmin, scale1, scale2, wr1, wr2, wi ) → void
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -111,6 +111,42 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `void`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlag2Nd from '@rreusser/blahpack/lapack/dlag2/ndarray';
+
+dlag2Nd( A, B, safmin ) → {scale1: number, scale2: number, wr1: number, wr2: number, wi: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>2 × 2</sub> | Input 2-by-2 matrix A |
+| `B` | `float64ndarray`<br><sub>2 × 2</sub> | Input 2-by-2 upper triangular matrix B |
+| `safmin` | `number` | Smallest positive number such that `1/safmin` does not overflow |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the 2 x 2 matrix A. It is assumed that its 1-norm is less than 1/`SAFMIN`. Entries less than $\sqrt{\mathrm{SAFMIN}} \, \operatorname{norm}(A)$ are subject to being treated as zero.
+- `B`: On entry, the 2 x 2 upper triangular matrix B. It is assumed that the one-norm of B is less than 1/`SAFMIN`. The diagonals should be at least sqrt(`SAFMIN`) times the largest element of B (in absolute value); if a diagonal is smaller than that, then +/- sqrt(`SAFMIN`) will be used instead of that diagonal.
+- `safmin`: The smallest positive number s.t. 1/`SAFMIN` does not overflow. (This should always be DLAMCH('S') -- it is an argument in order to avoid having to call DLAMCH frequently.)
+
+</details>
+
+**Returns** `{scale1: number, scale2: number, wr1: number, wr2: number, wi: number}`: `scale1`, `scale2`, `wr1`, `wr2`, `wi`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

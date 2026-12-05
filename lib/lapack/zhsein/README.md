@@ -105,7 +105,7 @@ zhsein(
 - `RangeError` fifteenth argument is invalid (column-major: rejected when `LDVR < 1 \|\| ( ( side === "right" \|\| side === "both" ) && LDVR < N )`)
 - `RangeError` fifteenth argument is invalid (row-major: rejected when `LDVR < 1 \|\| ( ( side === "right" \|\| side === "both" ) && LDVR < max( 1, mm ) )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -205,6 +205,63 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "no-source", "qr"
 - `TypeError` third argument must be one of the following: "no-init", "user"
 - `RangeError` seventh argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zhseinNd from '@rreusser/blahpack/lapack/zhsein/ndarray';
+
+zhseinNd( side, eigsrc, initv, SELECT, H, w, VL, VR, out ) → {info: integer, m: number, IFAILL: int32ndarray, IFAILR: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `"left" \| "right" \| "both"` | Specifies the operation type<br>One of `'both'`, `'left'`, `'right'`. |
+| `eigsrc` | `"qr" \| "no-source"` | Specifies the operation type<br>One of `'no-source'`, `'qr'`. |
+| `initv` | `"no-init" \| "user"` | Specifies the operation type<br>One of `'no-init'`, `'user'`. |
+| `SELECT` | `uint8ndarray`<br><sub>length N</sub> | Input array |
+| `H` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `w` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `VL` | `complex128ndarray`<br><sub>N × mm</sub> | **in/out** · Input matrix |
+| `VR` | `complex128ndarray`<br><sub>N × mm</sub> | **in/out** · Input matrix |
+| `out` | `{IFAILL: int32ndarray, IFAILR: int32ndarray}` | Output arrays to reuse (`IFAILL`, `IFAILR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'R'`: compute right eigenvectors only;
+  -   `= 'L'`: compute left eigenvectors only;
+  -   `= 'B'`: compute both right and left eigenvectors.
+- `eigsrc`: Specifies the source of eigenvalues supplied in W:
+
+  -   `= 'Q'`: the eigenvalues were found using ZHSEQR; thus, if H has zero subdiagonal elements, and so is block-triangular, then the j-th eigenvalue can be assumed to be an eigenvalue of the block containing the j-th row/column.  This property allows ZHSEIN to perform inverse iteration on just one diagonal block.
+  -   `= 'N'`: no assumptions are made on the correspondence between eigenvalues and diagonal blocks.  In this case, ZHSEIN must always perform inverse iteration using the whole matrix H.
+- `initv`:
+
+  -   `= 'N'`: no initial vectors are supplied;
+  -   `= 'U'`: user-supplied initial vectors are stored in the arrays `VL` and/or `VR`.
+- `SELECT`: Specifies the eigenvectors to be computed. To select the eigenvector corresponding to the eigenvalue `W(j)`, `SELECT(j)` must be set to .TRUE..
+- `H`: The upper Hessenberg matrix H. If a NaN is detected in H, the routine will return with `INFO=-6`.
+- `w`: On entry, the eigenvalues of H. On exit, the real parts of W may have been altered since close eigenvalues are perturbed slightly in searching for independent eigenvectors.
+- `VL`: On entry, if `INITV = 'U'` and `SIDE = 'L'` or 'B', `VL` must contain starting vectors for the inverse iteration for the left eigenvectors; the starting vector for each eigenvector must be in the same column in which the eigenvector will be stored. On exit, if `SIDE = 'L'` or 'B', the left eigenvectors specified by `SELECT` will be stored consecutively in the columns of `VL`, in the same order as their eigenvalues. If `SIDE = 'R'`, `VL` is not referenced.
+- `VR`: On entry, if `INITV = 'U'` and `SIDE = 'R'` or 'B', `VR` must contain starting vectors for the inverse iteration for the right eigenvectors; the starting vector for each eigenvector must be in the same column in which the eigenvector will be stored. On exit, if `SIDE = 'R'` or 'B', the right eigenvectors specified by `SELECT` will be stored consecutively in the columns of `VR`, in the same order as their eigenvalues. If `SIDE = 'L'`, `VR` is not referenced.
+
+</details>
+
+**Returns** `{info: integer, m: number, IFAILL: int32ndarray, IFAILR: int32ndarray}`: `info` (0, or the routine's positive status code), `m`, `IFAILL`, `IFAILR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

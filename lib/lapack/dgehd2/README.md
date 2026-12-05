@@ -52,7 +52,7 @@ dgehd2( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK ) → integer
 - `RangeError` fourth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -101,6 +101,42 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
 - `RangeError` third argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgehd2Nd from '@rreusser/blahpack/lapack/dgehd2/ndarray';
+
+dgehd2Nd( ilo, ihi, A, out ) → {info: integer, TAU: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ilo` | `integer` | It is assumed that A is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | It is assumed that A is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `out` | `{TAU: float64ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `ihi`: It is assumed that A is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N. `ILO` and `IHI` are normally set by a previous call to DGEBAL; otherwise they should be set to 1 and N respectively. See Further Details. $1 \le \mathrm{ILO} \le \mathrm{IHI} \le \max (1,N)$.
+- `A`: On entry, the n by n general matrix to be reduced. On exit, the upper triangle and the first subdiagonal of A are overwritten with the upper Hessenberg matrix H, and the elements below the first subdiagonal, with the array `TAU`, represent the orthogonal matrix Q as a product of elementary reflectors. See Further Details.
+
+</details>
+
+**Returns** `{info: integer, TAU: float64ndarray}`: `info` (0, or the routine's positive status code), `TAU`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

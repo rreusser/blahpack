@@ -92,7 +92,7 @@ dgerfs(
 - `RangeError` fourteenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -188,6 +188,53 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` WORK array must have at least 3\*N elements from offset
 - `RangeError` IWORK array must have at least N elements from offset
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgerfsNd from '@rreusser/blahpack/lapack/dgerfs/ndarray';
+
+dgerfsNd( trans, A, AF, IPIV, B, X, out ) → {info: integer, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | Specifies the form of the system of equations: `'no-transpose'`: A \* X = B (No transpose) `'transpose'`: A\*\*T \* X = B (Transpose)<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | The original N-by-N matrix A. |
+| `AF` | `float64ndarray`<br><sub>N × N</sub> | The factors L and U from the factorization A = P\*L\*U as computed by DGETRF. |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | The pivot indices from DGETRF; for 1<=i<=N, row i of the matrix was interchanged with row IPIV(i) (0-based). |
+| `B` | `float64ndarray`<br><sub>N × nrhs</sub> | The right hand side matrix B. |
+| `X` | `float64ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the solution matrix X, as computed by DGETRS. On exit, the improved solution matrix X. |
+| `out` | `{FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$     (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^H \, X = B$  (Conjugate transpose = Transpose)
+- `A`: The original N-by-N matrix A.
+- `AF`: The factors L and U from the factorization $A = P \, L \, U$ as computed by DGETRF.
+- `IPIV`: The pivot indices from DGETRF; for $1 \le i \le N$, row i of the matrix was interchanged with row `IPIV(i)`.
+- `B`: The right hand side matrix B.
+- `X`: On entry, the solution matrix X, as computed by DGETRS. On exit, the improved solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

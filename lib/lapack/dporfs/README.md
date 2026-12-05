@@ -87,7 +87,7 @@ dporfs(
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -174,6 +174,50 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dporfsNd from '@rreusser/blahpack/lapack/dporfs/ndarray';
+
+dporfsNd( uplo, A, AF, B, X, out ) → {info: integer, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'`: Upper triangle of A is stored; `'lower'`: Lower triangle of A is stored. |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | The symmetric matrix A. |
+| `AF` | `float64ndarray`<br><sub>N × N</sub> | The triangular factor U or L from the Cholesky factorization A = U\*\*T\*U or A = L\*L\*\*T, as computed by DPOTRF. |
+| `B` | `float64ndarray`<br><sub>N × nrhs</sub> | The right hand side matrix B. |
+| `X` | `float64ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the solution matrix X, as computed by DPOTRS. On exit, the improved solution matrix X. |
+| `out` | `{FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`:
+
+  -   `= 'U'`: Upper triangle of A is stored;
+  -   `= 'L'`: Lower triangle of A is stored.
+- `A`: The symmetric matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced.
+- `AF`: The triangular factor U or L from the Cholesky factorization $A = U^T \, U$ or $A = L \, L^T$, as computed by DPOTRF.
+- `B`: The right hand side matrix B.
+- `X`: On entry, the solution matrix X, as computed by DPOTRS. On exit, the improved solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

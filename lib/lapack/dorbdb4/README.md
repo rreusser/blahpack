@@ -95,7 +95,7 @@ Simultaneously bidiagonalizes the blocks of a tall and skinny matrix `[X11; X21]
 - `RangeError` `LDX11` must satisfy the leading-dimension constraint
 - `RangeError` `LDX21` must satisfy the leading-dimension constraint
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -182,6 +182,45 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` `M` must be a nonnegative integer
 - `RangeError` `P` must satisfy `P >= M-Q && M-P >= M-Q`
 - `RangeError` `Q` must satisfy `0 <= Q <= M && M-Q <= Q`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dorbdb4Nd from '@rreusser/blahpack/lapack/dorbdb4/ndarray';
+
+dorbdb4Nd( M, p, X11, X21, out ) → {info: integer, THETA: float64ndarray, PHI: float64ndarray, TAUP1: float64ndarray, TAUP2: float64ndarray, TAUQ1: float64ndarray, PHANTOM: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `M` | `NonNegativeInteger` | Total number of rows<br>Requires `M ≥ 0` |
+| `p` | `integer` | Number of rows in `X11`<br>Rejects `p < M - Q \|\| M - p < M - Q` |
+| `X11` | `float64ndarray`<br><sub>p × Q</sub> | **in/out** · Top block (`P`-by-`Q`) |
+| `X21` | `float64ndarray`<br><sub>(M - p) × Q</sub> | **in/out** · Bottom block (`(M-P)`-by-`Q`) |
+| `out` | `{THETA: float64ndarray, PHI: float64ndarray, TAUP1: float64ndarray, TAUP2: float64ndarray, TAUQ1: float64ndarray, PHANTOM: float64ndarray}` | Output arrays to reuse (`THETA`, `PHI`, `TAUP1`, `TAUP2`, `TAUQ1`, `PHANTOM`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `M`: The number of rows `X11` plus the number of rows in `X21`.
+- `p`: The number of rows in `X11`. $0 \le P \le M$.
+- `X11`: On entry, the top block of the matrix X to be reduced. On exit, the columns of tril(`X11`) specify reflectors for P1 and the rows of triu(`X11`,1) specify reflectors for Q1.
+- `X21`: On entry, the bottom block of the matrix X to be reduced. On exit, the columns of tril(`X21`) specify reflectors for P2.
+
+</details>
+
+**Returns** `{info: integer, THETA: float64ndarray, PHI: float64ndarray, TAUP1: float64ndarray, TAUP2: float64ndarray, TAUQ1: float64ndarray, PHANTOM: float64ndarray}`: `info` (0, or the routine's positive status code), `THETA`, `PHI`, `TAUP1`, `TAUP2`, `TAUQ1`, `PHANTOM`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

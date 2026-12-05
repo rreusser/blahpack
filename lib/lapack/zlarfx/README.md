@@ -57,7 +57,7 @@ zlarfx( order, side, M, N, v, strideV, tau, C, LDC, WORK ) → Complex128Array
 - `TypeError` second argument must be a valid operation side
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -124,6 +124,47 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `TypeError` first argument must be a valid operation side
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlarfxNd from '@rreusser/blahpack/lapack/zlarfx/ndarray';
+
+zlarfxNd( side, v, tau, C ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'` or `'right'` |
+| `v` | `complex128ndarray`<br><sub>length (side === 'left') ? M : N</sub> | The vector v in the reflector |
+| `tau` | `Complex128` | The complex scalar tau |
+| `C` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · The M-by-N matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: form  $H \, C$
+  -   `= 'R'`: form  $C \, H$
+- `v`: or (N) if `SIDE = 'R'` The vector v in the representation of H.
+- `tau`: The value $\tau$ in the representation of H.
+- `C`: On entry, the m by n matrix C. On exit, C is overwritten by the matrix $H \, C$ if `SIDE = 'L'`, or $C \, H$ if `SIDE = 'R'`.
+
+</details>
+
+**Returns** `complex128ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -103,7 +103,7 @@ ztrrfs(
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -191,6 +191,59 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` `RWORK` must have at least `N` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztrrfsNd from '@rreusser/blahpack/lapack/ztrrfs/ndarray';
+
+ztrrfsNd( uplo, trans, diag, A, B, X, out ) → {info: integer, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'`: A is upper triangular; `'lower'`: A is lower triangular. |
+| `trans` | `TransposeOperation` | Specifies the form of the system of equations: `'no-transpose'`: A \* X = B (No transpose) `'transpose'`: A\*\*T \* X = B (Transpose) `'conjugate-transpose'`: A\*\*H \* X = B (Conjugate transpose) |
+| `diag` | `DiagonalType` | `'non-unit'`: A is non-unit triangular; `'unit'`: A is unit triangular. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | The triangular matrix A. |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | The right hand side matrix B. |
+| `X` | `complex128ndarray`<br><sub>N × nrhs</sub> | The solution matrix X. |
+| `out` | `{FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`:
+
+  -   `= 'U'`: A is upper triangular;
+  -   `= 'L'`: A is lower triangular.
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$     (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^H \, X = B$  (Conjugate transpose)
+- `diag`:
+
+  -   `= 'N'`: A is non-unit triangular;
+  -   `= 'U'`: A is unit triangular.
+- `A`: The triangular matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of the array A contains the upper triangular matrix, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading N-by-N lower triangular part of the array A contains the lower triangular matrix, and the strictly upper triangular part of A is not referenced. If `DIAG = 'U'`, the diagonal elements of A are also not referenced and are assumed to be 1.
+- `B`: The right hand side matrix B.
+- `X`: The solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

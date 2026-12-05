@@ -58,7 +58,7 @@ dlaic1( job, J, x, strideX, sest, w, strideW, gamma, sestpr, s, c ) → void
 
 - `TypeError` first argument must be one of the following: "largest-singular-value", "smallest-singular-value"
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -115,6 +115,49 @@ dlaic1.strided(
 **Throws**
 
 - `TypeError` first argument must be one of the following: "largest-singular-value", "smallest-singular-value"
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaic1Nd from '@rreusser/blahpack/lapack/dlaic1/ndarray';
+
+dlaic1Nd( job, x, sest, w, gamma ) → {sestpr: number, s: number, c: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"largest-singular-value" \| "smallest-singular-value"` | Specifies whether to estimate the largest or smallest singular value (`'largest-singular-value'` or `'smallest-singular-value'`) |
+| `x` | `float64ndarray`<br><sub>length J</sub> | Input vector of length `J` |
+| `sest` | `number` | Estimated singular value of the `j`-by-`j` matrix |
+| `w` | `float64ndarray`<br><sub>length J</sub> | Input vector of length `J` |
+| `gamma` | `number` | Diagonal element |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`:
+
+  -   `= 1`: an estimate for the largest singular value is computed.
+  -   `= 2`: an estimate for the smallest singular value is computed.
+- `x`: The j-vector x.
+- `sest`: Estimated singular value of j by j matrix L
+- `w`: The j-vector w.
+- `gamma`: The diagonal element $\gamma$.
+
+</details>
+
+**Returns** `{sestpr: number, s: number, c: number}`: `sestpr`, `s`, `c`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

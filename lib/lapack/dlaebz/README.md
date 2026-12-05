@@ -122,7 +122,7 @@ dlaebz(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -251,6 +251,97 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `RangeError` `IWORK` must have at least `mmax` elements from `offsetIWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaebzNd from '@rreusser/blahpack/lapack/dlaebz/ndarray';
+
+dlaebzNd(
+    ijob, nitmax, nbmin, abstol, reltol, pivmin,
+    d,
+    e,
+    E2,
+    NVAL,
+    AB,
+    c,
+    NAB
+) → {info: integer, mout: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ijob` | `integer` | Specifies what is to be done: = 1: Compute NAB for the initial intervals. = 2: Perform bisection iteration to find eigenvalues of T. = 3: Perform bisection iteration to invert N(w), i.e., to find a point which has a specified number of eigenvalues of T to its left. |
+| `nitmax` | `integer` | The maximum number of "levels" of bisection to be performed, i.e., an interval of width W will not be made smaller than 2^(-NITMAX) \* W. |
+| `nbmin` | `integer` | The smallest number of intervals that should be processed using a vector loop. |
+| `abstol` | `number` | The minimum (absolute) width of an interval. |
+| `reltol` | `number` | The minimum relative width of an interval. |
+| `pivmin` | `number` | The minimum absolute value of a "pivot" in the Sturm sequence loop. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | The diagonal elements of the tridiagonal matrix T. |
+| `e` | `float64ndarray`<br><sub>length N</sub> | The offdiagonal elements of the tridiagonal matrix T in positions 1 through N-1. |
+| `E2` | `float64ndarray`<br><sub>length N</sub> | The squares of the offdiagonal elements of the tridiagonal matrix T. |
+| `NVAL` | `int32ndarray`<br><sub>length minp</sub> | **in/out** · If IJOB=1 or 2, not referenced (0-based). |
+| `AB` | `float64ndarray`<br><sub>mmax × 2</sub> | **in/out** · The endpoints of the intervals. |
+| `c` | `float64ndarray`<br><sub>length mmax</sub> | **in/out** · If IJOB=1, ignored. |
+| `NAB` | `int32ndarray`<br><sub>mmax × 2</sub> | **in/out** · If IJOB=1, then on output NAB(i,j) will be set to N(AB(i,j)). |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `ijob`: Specifies what is to be done:
+
+  -   `= 1`: Compute `NAB` for the initial intervals.
+  -   `= 2`: Perform bisection iteration to find eigenvalues of T.
+  -   `= 3`: Perform bisection iteration to invert `N(w)`, i.e., to find a point which has a specified number of eigenvalues of T to its left. Other values will cause DLAEBZ to return with `INFO=-1`.
+- `nitmax`: The maximum number of "levels" of bisection to be performed, i.e., an interval of width W will not be made smaller than 2^$(-\mathrm{NITMAX}) \, W$. If not all intervals have converged after `NITMAX` iterations, then `INFO` is set to the number of non-converged intervals.
+- `nbmin`: The smallest number of intervals that should be processed using a vector loop. If zero, then only the scalar loop will be used.
+- `abstol`: The minimum (absolute) width of an interval. When an interval is narrower than `ABSTOL`, or than `RELTOL` times the larger (in magnitude) endpoint, then it is considered to be sufficiently small, i.e., converged. This must be at least zero.
+- `reltol`: The minimum relative width of an interval. When an interval is narrower than `ABSTOL`, or than `RELTOL` times the larger (in magnitude) endpoint, then it is considered to be sufficiently small, i.e., converged. Note: this should always be at least radix\*machine $\epsilon$.
+- `pivmin`: The minimum absolute value of a "pivot" in the Sturm sequence loop. This must be at least max \|$e(j)^2$\|\*safe\_min and at least safe\_min, where safe\_min is at least the smallest number that can divide one without overflow.
+- `d`: The diagonal elements of the tridiagonal matrix T.
+- `e`: The offdiagonal elements of the tridiagonal matrix T in positions 1 through N-1. `E(N)` is arbitrary.
+- `E2`: The squares of the offdiagonal elements of the tridiagonal matrix T. `E2(N)` is ignored.
+- `NVAL`: If `IJOB=1` or 2, not referenced. If `IJOB=3`, the desired values of `N(w)`. The elements of `NVAL` will be reordered to correspond with the intervals in `AB`. Thus, `NVAL(j)` on output will not, in general be the same as `NVAL(j)` on input, but it will correspond with the interval (`AB(j,1)`,`AB(j,2)`\] on output.
+- `AB`: The endpoints of the intervals. `AB(j,1)` is a(j), the left endpoint of the j-th interval, and `AB(j,2)` is b(j), the right endpoint of the j-th interval. The input intervals will, in general, be modified, split, and reordered by the calculation.
+- `c`: If `IJOB=1`, ignored. If `IJOB=2`, workspace. If `IJOB=3`, then on input `C(j)` should be initialized to the first search point in the binary search.
+- `NAB`: If `IJOB=1`, then on output `NAB(i,j)` will be set to `N(AB(i,j))`. If `IJOB=2`, then on input, `NAB(i,j)` should be set. It must
+
+  -   satisfy the condition:
+  -   $N(\mathrm{AB}(i,1)) \le \mathrm{NAB}(i,1) \le \mathrm{NAB}(i,2) \le N(\mathrm{AB}(i,2))$,
+  -   which means that in interval i only eigenvalues
+  -   `NAB(i,1)`+1,...,`NAB(i,2)` will be considered. Usually,
+  -   `NAB(i,j)=N(AB(i,j))`, from a previous call to DLAEBZ with
+  -   `IJOB=1`.
+  -   On output, `NAB(i,j)` will contain
+  -   max(na(k),min(nb(k),`N(AB(i,j))`)), where k is the index of
+  -   the input interval that the output interval
+  -   (`AB(j,1)`,`AB(j,2)`\] came from, and na(k) and nb(k) are the
+  -   the input values of `NAB(k,1)` and `NAB(k,2)`.
+
+  If `IJOB=3`, then on output, `NAB(i,j)` contains `N(AB(i,j))`,
+
+  -   unless $N(w) > \mathrm{NVAL}(i)$ for all search points w , in which
+  -   case `NAB(i,1)` will not be modified, i.e., the output
+  -   value will be the same as the input value (modulo
+  -   reorderings -- see `NVAL` and `AB`), or unless $N(w) < \mathrm{NVAL}(i)$
+  -   for all search points w , in which case `NAB(i,2)` will
+  -   not be modified. Normally, `NAB` should be set to some
+  -   distinctive value(s) before DLAEBZ is called.
+
+</details>
+
+**Returns** `{info: integer, mout: number}`: `info` (0, or the routine's positive status code), `mout`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

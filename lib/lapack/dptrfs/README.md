@@ -83,7 +83,7 @@ dptrfs(
 - `RangeError` fifteenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` fifteenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -164,6 +164,49 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dptrfsNd from '@rreusser/blahpack/lapack/dptrfs/ndarray';
+
+dptrfsNd( d, e, DF, EF, B, X, out ) → {info: integer, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the tridiagonal matrix A. |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) subdiagonal elements of the tridiagonal matrix A. |
+| `DF` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the diagonal matrix D from the factorization computed by DPTTRF. |
+| `EF` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) subdiagonal elements of the unit bidiagonal factor L from the factorization computed by DPTTRF. |
+| `B` | `float64ndarray`<br><sub>N × nrhs</sub> | The right hand side matrix B. |
+| `X` | `float64ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the solution matrix X, as computed by DPTTRS. On exit, the improved solution matrix X. |
+| `out` | `{FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: The n diagonal elements of the tridiagonal matrix A.
+- `e`: The (n-1) subdiagonal elements of the tridiagonal matrix A.
+- `DF`: The n diagonal elements of the diagonal matrix D from the factorization computed by DPTTRF.
+- `EF`: The (n-1) subdiagonal elements of the unit bidiagonal factor L from the factorization computed by DPTTRF.
+- `B`: The right hand side matrix B.
+- `X`: On entry, the solution matrix X, as computed by DPTTRS. On exit, the improved solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

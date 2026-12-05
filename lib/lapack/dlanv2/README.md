@@ -44,7 +44,7 @@ dlanv2( A, B, C, D, rt1r, rt1i, rt2r, rt2i, cs, sn ) → void
 
 **Returns** `void`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

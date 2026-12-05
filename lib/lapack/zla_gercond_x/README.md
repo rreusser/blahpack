@@ -74,7 +74,7 @@ zla_gercond_x(
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -142,6 +142,50 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be a valid transpose operation
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlaGercondXNd from '@rreusser/blahpack/lapack/zla_gercond_x/ndarray';
+
+zlaGercondXNd( trans, A, AF, IPIV, x ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | Specifies the operation type<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `AF` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `x` | `complex128ndarray`<br><sub>length N</sub> | Input array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$     (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^H \, X = B$  (Conjugate Transpose = Transpose)
+- `A`: On entry, the N-by-N matrix A.
+- `AF`: The factors L and U from the factorization $A = P \, L \, U$ as computed by ZGETRF.
+- `IPIV`: The pivot indices from the factorization $A = P \, L \, U$ as computed by ZGETRF; row i of the matrix was interchanged with row `IPIV(i)`.
+- `x`: The vector X in the formula $\operatorname{op}(A) \, \operatorname{diag}(X)$.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

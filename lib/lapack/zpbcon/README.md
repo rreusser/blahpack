@@ -60,7 +60,7 @@ zpbcon( order, uplo, N, kd, AB, LDAB, anorm, rcond, WORK, RWORK ) → integer
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` seventh argument is invalid (rejected when `anorm < 0`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

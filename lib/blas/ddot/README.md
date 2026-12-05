@@ -41,7 +41,7 @@ ddot( N, x, strideX, y, strideY ) → number
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -71,6 +71,32 @@ ddot.strided( N, x, strideX, offsetX, y, strideY, offsetY ) → number
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ddotNd from '@rreusser/blahpack/blas/ddot/ndarray';
+
+ddotNd( x, y ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `float64ndarray`<br><sub>length N</sub> | First input array |
+| `y` | `float64ndarray`<br><sub>length N</sub> | Second input array |
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

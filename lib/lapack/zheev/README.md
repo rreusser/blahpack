@@ -61,7 +61,7 @@ zheev( order, jobz, uplo, N, A, LDA, w, strideW, WORK, RWORK ) → integer
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -123,6 +123,49 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be a valid matrix triangle
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` WORK and RWORK must be sufficiently large
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zheevNd from '@rreusser/blahpack/lapack/zheev/ndarray';
+
+zheevNd( jobz, uplo, A, out ) → {info: integer, w: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobz` | `"no-vectors" \| "compute-vectors"` | `'no-vectors'` or `'compute-vectors'` |
+| `uplo` | `MatrixTriangle` | `'upper'` 0 `'lower'` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `out` | `{w: float64ndarray}` | Output arrays to reuse (`w`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobz`:
+
+  -   `= 'N'`: Compute eigenvalues only;
+  -   `= 'V'`: Compute eigenvalues and eigenvectors.
+- `uplo`:
+
+  -   `= 'U'`: Upper triangle of A is stored;
+  -   `= 'L'`: Lower triangle of A is stored.
+- `A`: On entry, the Hermitian matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of A contains the upper triangular part of the matrix A. If `UPLO = 'L'`, the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A. On exit, if `JOBZ = 'V'`, then if `INFO = 0`, A contains the orthonormal eigenvectors of the matrix A. If `JOBZ = 'N'`, then on exit the lower triangle (if `UPLO='L'`) or the upper triangle (if `UPLO='U'`) of A, including the diagonal, is destroyed.
+
+</details>
+
+**Returns** `{info: integer, w: float64ndarray}`: `info` (0, or the routine's positive status code), `w`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

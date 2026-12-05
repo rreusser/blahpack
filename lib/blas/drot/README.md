@@ -39,7 +39,7 @@ drot( N, x, strideX, y, strideY, c, s ) → Float64Array
 
 **Returns** `Float64Array`: output array
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -71,6 +71,34 @@ drot.strided( N, x, strideX, offsetX, y, strideY, offsetY, c, s ) → Float64Arr
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import drotNd from '@rreusser/blahpack/blas/drot/ndarray';
+
+drotNd( x, y, c, s ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `y` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `c` | `number` | Cosine of the angle of rotation |
+| `s` | `number` | Sine of the angle of rotation |
+
+**Returns** `float64ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

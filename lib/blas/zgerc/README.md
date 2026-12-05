@@ -57,7 +57,7 @@ zgerc( order, M, N, alpha, x, strideX, y, strideY, A, LDA ) → Complex128Array
 - `RangeError` tenth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -109,6 +109,44 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` fifth argument must be non-zero
 - `RangeError` eighth argument must be non-zero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgercNd from '@rreusser/blahpack/blas/zgerc/ndarray';
+
+zgercNd( alpha, x, y, A ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `alpha` | `Complex128` | Complex scalar |
+| `x` | `complex128ndarray`<br><sub>length M</sub> | Input array |
+| `y` | `complex128ndarray`<br><sub>length N</sub> | Input array |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$.
+- `x`: ( 1 + ( m - 1 )\*abs( `INCX` ) ). Before entry, the incremented array X must contain the m element vector x.
+- `y`: ( 1 + ( n - 1 )\*abs( `INCY` ) ). Before entry, the incremented array Y must contain the n element vector y.
+- `A`: Before entry, the leading m by n part of the array A must contain the matrix of coefficients. On exit, A is overwritten by the updated matrix.
+
+</details>
+
+**Returns** `complex128ndarray`: `A`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

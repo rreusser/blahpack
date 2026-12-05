@@ -56,7 +56,7 @@ zgeqp3( order, M, N, A, LDA, JPVT, strideJPVT, TAU, strideTAU, WORK, RWORK ) →
 - `RangeError` fifth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -115,6 +115,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` if WORK or RWORK is too small
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgeqp3Nd from '@rreusser/blahpack/lapack/zgeqp3/ndarray';
+
+zgeqp3Nd( A, JPVT, out ) → {info: integer, TAU: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `JPVT` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `out` | `{TAU: complex128ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the M-by-N matrix A. On exit, the upper triangle of the array contains the min(M,N)-by-N upper trapezoidal matrix R; the elements below the diagonal, together with the array `TAU`, represent the unitary matrix Q as a product of min(M,N) elementary reflectors.
+- `JPVT`: On entry, if $\mathrm{JPVT}(J) \ne 0$, the J-th column of A is permuted to the front of $A \, P$ (a leading column); if `JPVT(J)=0`, the J-th column of A is a free column. On exit, if `JPVT(J)=K`, then the J-th column of $A \, P$ was the the K-th column of A.
+
+</details>
+
+**Returns** `{info: integer, TAU: complex128ndarray}`: `info` (0, or the routine's positive status code), `TAU`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

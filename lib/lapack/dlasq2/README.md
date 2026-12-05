@@ -40,7 +40,7 @@ dlasq2( N, z, strideZ ) → integer
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -68,6 +68,40 @@ dlasq2.strided( N, z, strideZ, offsetZ ) → info: integer
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlasq2Nd from '@rreusser/blahpack/lapack/dlasq2/ndarray';
+
+dlasq2Nd( N, z ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `N` | `NonNegativeInteger` | Number of rows and columns<br>Requires `N ≥ 0` |
+| `z` | `float64ndarray`<br><sub>length 4 * N</sub> | **in/out** · Input array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `N`: The number of rows and columns in the matrix. $N \ge 0$.
+- `z`: On entry Z holds the qd array. On exit, entries 1 to N hold the eigenvalues in decreasing order, Z( 2\*N+1 ) holds the trace, and Z( 2\*N+2 ) holds the sum of the eigenvalues. If $N > 2$, then Z( 2\*N+3 ) holds the iteration count, Z( 2\*N+4 ) holds NDIVS/NIN^2, and Z( 2\*N+5 ) holds the percentage of shifts that failed.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

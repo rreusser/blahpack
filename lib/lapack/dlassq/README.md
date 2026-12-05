@@ -44,7 +44,7 @@ dlassq( N, x, strideX, scale, sumsq ) → void
 
 **Returns** `void`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

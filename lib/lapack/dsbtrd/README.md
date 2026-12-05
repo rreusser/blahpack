@@ -82,7 +82,7 @@ dsbtrd(
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` thirteenth argument is invalid (rejected when `LDQ < max( 1, N ) && ( vect === "initialize" \|\| vect === "update" )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

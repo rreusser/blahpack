@@ -80,7 +80,7 @@ Generates an M-by-N real matrix Q with orthonormal columns from the output of DL
 - `RangeError` ninth argument must be greater than or equal to `max( 1, min( nb, N ) )` (column-major)
 - `RangeError` `LDA` must be greater than or equal to `max(1,M)` for column-major (or `max(1,N)` for row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

@@ -55,7 +55,7 @@ dlarrk( N, iw, gl, gu, d, strideD, E2, strideE2, pivmin, reltol, w, werr ) → i
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -103,6 +103,49 @@ dlarrk.strided(
 </details>
 
 **Returns** `info: integer`: status code (0 = success, -1 = did not converge)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlarrkNd from '@rreusser/blahpack/lapack/dlarrk/ndarray';
+
+dlarrkNd( iw, gl, gu, d, E2, pivmin, reltol ) → {info: integer, w: number, werr: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `iw` | `integer` | The index of the eigenvalues to be returned. |
+| `gl` | `number` | An upper and a lower bound on the eigenvalue. |
+| `gu` | `number` | An upper and a lower bound on the eigenvalue. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | Input array |
+| `E2` | `float64ndarray`<br><sub>length N - 1</sub> | Output array |
+| `pivmin` | `number` | Minimum pivot in the Sturm sequence |
+| `reltol` | `number` | Relative tolerance for convergence |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `iw`: The index of the eigenvalues to be returned.
+- `gu`: An upper and a lower bound on the eigenvalue.
+- `d`: The n diagonal elements of the tridiagonal matrix T.
+- `E2`: The (n-1) squared off-diagonal elements of the tridiagonal matrix T.
+- `pivmin`: The minimum pivot allowed in the Sturm sequence for T.
+- `reltol`: The minimum relative width of an interval. When an interval is narrower than `RELTOL` times the larger (in magnitude) endpoint, then it is considered to be sufficiently small, i.e., converged. Note: this should always be at least radix\*machine $\epsilon$.
+
+</details>
+
+**Returns** `{info: integer, w: number, werr: number}`: `info` (0, or the routine's positive status code), `w`, `werr`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

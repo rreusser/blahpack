@@ -116,7 +116,7 @@ Solves a triangular system of equations with the scale factors set to prevent ov
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -214,6 +214,66 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument must be a nonnegative integer
 - `RangeError` `work` must have at least `nba*max(nba, min(nrhs, 32)) + nba*nba` elements
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlatrs3Nd from '@rreusser/blahpack/lapack/dlatrs3/ndarray';
+
+dlatrs3Nd( uplo, trans, diag, normin, A, X, CNORM, out ) → {info: integer, SCALE: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `trans` | `TransposeOperation` | `'no-transpose'` or `'transpose'`<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `diag` | `DiagonalType` | `'unit'` or `'non-unit'` |
+| `normin` | `"no" \| "yes"` | `'yes'` if `CNORM` already contains column norms, `'no'` to compute them |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | Input N-by-N triangular matrix |
+| `X` | `float64ndarray`<br><sub>N × nrhs</sub> | **in/out** · In/out N-by-NRHS right-hand side matrix, overwritten by solution |
+| `CNORM` | `float64ndarray`<br><sub>length N</sub> | **in/out** · In/out column-norm workspace of length `N` |
+| `out` | `{SCALE: float64ndarray}` | Output arrays to reuse (`SCALE`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the matrix A is upper or lower triangular.
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `trans`: Specifies the operation applied to A.
+
+  -   `= 'N'`: Solve $A \, x = s \, b$  (No transpose)
+  -   `= 'T'`: Solve $A^T \, x = s \, b$  (Transpose)
+  -   `= 'C'`: Solve $A^T \, x = s \, b$  (Conjugate transpose = Transpose)
+- `diag`: Specifies whether or not the matrix A is unit triangular.
+
+  -   `= 'N'`: Non-unit triangular
+  -   `= 'U'`: Unit triangular
+- `normin`: Specifies whether `CNORM` has been set or not.
+
+  -   `= 'Y'`: `CNORM` contains the column norms on entry
+  -   `= 'N'`: `CNORM` is not set on entry.  On exit, the norms will be computed and stored in `CNORM`.
+- `A`: The triangular matrix A. If `UPLO = 'U'`, the leading n by n upper triangular part of the array A contains the upper triangular matrix, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading n by n lower triangular part of the array A contains the lower triangular matrix, and the strictly upper triangular part of A is not referenced. If `DIAG = 'U'`, the diagonal elements of A are also not referenced and are assumed to be 1.
+- `X`: On entry, the right hand side B of the triangular system. On exit, X is overwritten by the solution matrix X.
+- `CNORM`: If `NORMIN = 'Y'`, `CNORM` is an input argument and `CNORM(j)` contains the norm of the off-diagonal part of the j-th column of A. If `TRANS = 'N'`, `CNORM(j)` must be greater than or equal to the infinity-norm, and if `TRANS = 'T'` or 'C', `CNORM(j)` must be greater than or equal to the 1-norm.
+
+  If `NORMIN = 'N'`, `CNORM` is an output argument and `CNORM(j)` returns the 1-norm of the offdiagonal part of the j-th column of A.
+
+</details>
+
+**Returns** `{info: integer, SCALE: float64ndarray}`: `info` (0, or the routine's positive status code), `SCALE`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

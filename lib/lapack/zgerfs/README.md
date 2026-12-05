@@ -91,7 +91,7 @@ zgerfs(
 - `RangeError` fourteenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` fourteenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -194,6 +194,53 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid transpose operation
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgerfsNd from '@rreusser/blahpack/lapack/zgerfs/ndarray';
+
+zgerfsNd( trans, A, AF, IPIV, B, X, out ) → {info: integer, FERR: float64ndarray, BERR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | `'no-transpose'`, `'transpose'`, or `'conjugate-transpose'` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Original matrix |
+| `AF` | `complex128ndarray`<br><sub>N × N</sub> | LU factorization of `A` (from `zgetrf`) |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zgetrf` |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | Right-hand side matrix |
+| `X` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · Solution matrix; refined in place |
+| `out` | `{FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`FERR`, `BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$     (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^H \, X = B$  (Conjugate transpose)
+- `A`: The original N-by-N matrix A.
+- `AF`: The factors L and U from the factorization $A = P \, L \, U$ as computed by ZGETRF.
+- `IPIV`: The pivot indices from ZGETRF; for $1 \le i \le N$, row i of the matrix was interchanged with row `IPIV(i)`.
+- `B`: The right hand side matrix B.
+- `X`: On entry, the solution matrix X, as computed by ZGETRS. On exit, the improved solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, FERR: float64ndarray, BERR: float64ndarray}`: `info` (0, or the routine's positive status code), `FERR`, `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

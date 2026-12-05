@@ -59,7 +59,7 @@ dlahr2( order, N, K, nb, A, LDA, tau, strideTAU, T, LDT, Y, LDY ) → Float64Arr
 - `RangeError` tenth argument must be a valid leading dimension
 - `RangeError` twelfth argument must be a valid leading dimension
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

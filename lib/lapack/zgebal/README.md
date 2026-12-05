@@ -66,7 +66,7 @@ zgebal( order, job, N, A, LDA, ilo, ihi, SCALE, strideSCALE ) → integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -136,6 +136,46 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "both", "none", "permute", "scale"
 - `RangeError` second argument must be a nonnegative integer
 - `TypeError` if a string argument is not a valid option
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgebalNd from '@rreusser/blahpack/lapack/zgebal/ndarray';
+
+zgebalNd( job, A, out ) → {info: integer, ilo: number, ihi: number, SCALE: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"none" \| "permute" \| "scale" \| "both"` | `'none'`, `'permute'`, `'scale'`, or `'both'` |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the input matrix A. On exit, A is overwritten by the balanced matrix. |
+| `out` | `{SCALE: float64ndarray}` | Output arrays to reuse (`SCALE`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies the operations to be performed on A:
+
+  -   `= 'N'`: none:  simply set `ILO = 1`, `IHI = N`, `SCALE(I) = 1.0` for $i = 1$,...,N;
+  -   `= 'P'`: permute only;
+  -   `= 'S'`: scale only;
+  -   `= 'B'`: both permute and scale.
+- `A`: On entry, the input matrix A. On exit, A is overwritten by the balanced matrix. If `JOB = 'N'`, A is not referenced. See Further Details.
+
+</details>
+
+**Returns** `{info: integer, ilo: number, ihi: number, SCALE: float64ndarray}`: `info` (0, or the routine's positive status code), `ilo`, `ihi`, `SCALE`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

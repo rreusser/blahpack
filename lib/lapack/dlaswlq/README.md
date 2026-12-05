@@ -62,7 +62,7 @@ Computes a blocked Tall-Skinny LQ (TSLQ) factorization of a real `M`-by-`N` matr
 - `RangeError` ninth argument must be greater than or equal to `mb` (column-major)
 - `RangeError` `LDA` must be valid for the chosen order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

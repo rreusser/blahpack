@@ -94,7 +94,7 @@ dtrsen(
 - `RangeError` tenth argument is invalid (rejected when `LDQ < 1 \|\| ( compq === "update" && LDQ < N )`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -191,6 +191,55 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "none", "update"
 - `RangeError` sixth argument must be a nonnegative integer
 - `TypeError` if a string argument is not a valid option
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtrsenNd from '@rreusser/blahpack/lapack/dtrsen/ndarray';
+
+dtrsenNd( job, compq, SELECT, T, Q, out ) → {info: integer, m: number, s: number, sep: number, WR: float64ndarray, WI: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"none" \| "eigenvalues" \| "subspace" \| "both"` | Specifies whether condition numbers are required for the cluster of eigenvalues (S) or the invariant subspace (SEP): `'none'`: none; `'eigenvalues'`: for eigenvalues only (S); `'subspace'`: for invariant subspace only (SEP); `'both'`: for both eigenvalues and invariant subspace (S and SEP). |
+| `compq` | `"none" \| "update"` | `'update'`: update the matrix Q of Schur vectors; `'none'`: do not update Q. |
+| `SELECT` | `uint8ndarray`<br><sub>length N</sub> | SELECT specifies the eigenvalues in the selected cluster. |
+| `T` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper quasi-triangular matrix T, in Schur canonical form. On exit, T is overwritten by the reordered matrix T, again in Schur canonical form, with the selected eigenvalues in the leading diagonal blocks. |
+| `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, if `compq === 'update'`, the matrix Q of Schur vectors. On exit, if `compq === 'update'`, Q has been postmultiplied by the orthogonal transformation matrix which reorders T; the leading M columns of Q form an orthonormal basis for the specified invariant subspace. |
+| `out` | `{WR: float64ndarray, WI: float64ndarray}` | Output arrays to reuse (`WR`, `WI`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies whether condition numbers are required for the cluster of eigenvalues (S) or the invariant subspace (`SEP`):
+
+  -   `= 'N'`: none;
+  -   `= 'E'`: for eigenvalues only (S);
+  -   `= 'V'`: for invariant subspace only (`SEP`);
+  -   `= 'B'`: for both eigenvalues and invariant subspace (S and `SEP`).
+- `compq`:
+
+  -   `= 'V'`: update the matrix Q of Schur vectors;
+  -   `= 'N'`: do not update Q.
+- `SELECT`: `SELECT` specifies the eigenvalues in the selected cluster. To select a real eigenvalue w(j), `SELECT(j)` must be set to .TRUE.. To select a complex conjugate pair of eigenvalues w(j) and w(j+1), corresponding to a 2-by-2 diagonal block, either `SELECT(j)` or `SELECT(j+1)` or both must be set to .TRUE.; a complex conjugate pair of eigenvalues must be either both included in the cluster or both excluded.
+- `T`: On entry, the upper quasi-triangular matrix T, in Schur canonical form. On exit, T is overwritten by the reordered matrix T, again in Schur canonical form, with the selected eigenvalues in the leading diagonal blocks.
+- `Q`: On entry, if `COMPQ = 'V'`, the matrix Q of Schur vectors. On exit, if `COMPQ = 'V'`, Q has been postmultiplied by the orthogonal transformation matrix which reorders T; the leading M columns of Q form an orthonormal basis for the specified invariant subspace. If `COMPQ = 'N'`, Q is not referenced.
+
+</details>
+
+**Returns** `{info: integer, m: number, s: number, sep: number, WR: float64ndarray, WI: float64ndarray}`: `info` (0, or the routine's positive status code), `m`, `s`, `sep`, `WR`, `WI`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

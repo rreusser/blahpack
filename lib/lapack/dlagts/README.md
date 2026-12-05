@@ -77,7 +77,7 @@ dlagts(
 - `RangeError` first argument is invalid (rejected when `abs( job ) > 2 \|\| job === 0`)
 - `RangeError` second argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -150,6 +150,59 @@ the LU factorization computed by dlagtf.
 
 - `RangeError` first argument is invalid (rejected when `abs( job ) > 2 \|\| job === 0`)
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlagtsNd from '@rreusser/blahpack/lapack/dlagts/ndarray';
+
+dlagtsNd( job, a, b, c, d, IN, y, tol ) → {info: integer, tol: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `integer` | Specifies the job to be performed by DLAGTS as follows: = 1: The equations (T - lambda\*I)x = y are to be solved, but diagonal elements of U are not to be perturbed. = -1: The equations (T - lambda\*I)x = y are to be solved and, if overflow would otherwise occur, the diagonal elements of U are to be perturbed.<br>Rejects `abs(job) > 2 \|\| job === 0` |
+| `a` | `float64ndarray`<br><sub>length N</sub> | On entry, A must contain the diagonal elements of U as returned from DLAGTF. |
+| `b` | `float64ndarray`<br><sub>length N - 1</sub> | On entry, B must contain the first super-diagonal elements of U as returned from DLAGTF. |
+| `c` | `float64ndarray`<br><sub>length N - 1</sub> | On entry, C must contain the sub-diagonal elements of L as returned from DLAGTF. |
+| `d` | `float64ndarray`<br><sub>length N - 2</sub> | On entry, D must contain the second super-diagonal elements of U as returned from DLAGTF. |
+| `IN` | `int32ndarray`<br><sub>length N</sub> | On entry, IN must contain details of the matrix P as returned from DLAGTF (0-based). |
+| `y` | `float64ndarray`<br><sub>length N</sub> | **in/out** · On entry, the right hand side vector y. On exit, Y is overwritten by the solution vector x. |
+| `tol` | `number` | **in/out** · On entry, input/output (length-1 array): with JOB < 0, TOL should be the minimum perturbation to be made to very small diagonal elements of U |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies the job to be performed by DLAGTS as follows:
+
+  -   `= 1`: The equations  (T - $\lambda$\*I)x = y  are to be solved, but diagonal elements of U are not to be perturbed.
+  -   `= -1`: The equations  (T - $\lambda$\*I)x = y  are to be solved and, if overflow would otherwise occur, the diagonal elements of U are to be perturbed. See argument `TOL` below.
+  -   `= 2`: The equations  $(T - \lambda \, I)^{\mathrm{Tx}} = y$  are to be solved, but diagonal elements of U are not to be perturbed.
+  -   `= -2`: The equations  $(T - \lambda \, I)^{\mathrm{Tx}} = y$  are to be solved and, if overflow would otherwise occur, the diagonal elements of U are to be perturbed. See argument `TOL` below.
+- `a`: On entry, A must contain the diagonal elements of U as returned from DLAGTF.
+- `b`: On entry, B must contain the first super-diagonal elements of U as returned from DLAGTF.
+- `c`: On entry, C must contain the sub-diagonal elements of L as returned from DLAGTF.
+- `d`: On entry, D must contain the second super-diagonal elements of U as returned from DLAGTF.
+- `IN`: On entry, `IN` must contain details of the matrix P as returned from DLAGTF.
+- `y`: On entry, the right hand side vector y. On exit, Y is overwritten by the solution vector x.
+- `tol`: On entry, with $\mathrm{JOB} < 0$, `TOL` should be the minimum perturbation to be made to very small diagonal elements of U. `TOL` should normally be chosen as about $\mathrm{eps} \, \operatorname{norm}(U)$, where eps is the relative machine precision, but if `TOL` is supplied as non-positive, then it is reset to $\mathrm{eps} \, \max ( \lvert u(i,j) \rvert )$. If $\mathrm{JOB} > 0$ then `TOL` is not referenced.
+
+  On exit, `TOL` is changed as described above, only if `TOL` is non-positive on entry. Otherwise `TOL` is unchanged.
+
+</details>
+
+**Returns** `{info: integer, tol: number}`: `info` (0, or the routine's positive status code), `tol`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

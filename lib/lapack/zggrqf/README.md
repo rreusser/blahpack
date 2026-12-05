@@ -71,7 +71,7 @@ zggrqf(
 - `RangeError` tenth argument must be greater than or equal to `max( 1, p )` (column-major)
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -134,6 +134,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zggrqfNd from '@rreusser/blahpack/lapack/zggrqf/ndarray';
+
+zggrqfNd( A, B, out ) → {info: integer, TAUA: complex128ndarray, TAUB: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · M-by-N matrix |
+| `B` | `complex128ndarray`<br><sub>P × N</sub> | **in/out** · P-by-N matrix |
+| `out` | `{TAUA: complex128ndarray, TAUB: complex128ndarray}` | Output arrays to reuse (`TAUA`, `TAUB`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the M-by-N matrix A. On exit, if $M \le N$, the upper triangle of the subarray `A(1:M,N-M+1:N)` contains the M-by-M upper triangular matrix R; if $M > N$, the elements on and above the (M-N)-th subdiagonal contain the M-by-N upper trapezoidal matrix R; the remaining elements, with the array `TAUA`, represent the unitary matrix Q as a product of elementary reflectors (see Further Details).
+- `B`: On entry, the P-by-N matrix B. On exit, the elements on and above the diagonal of the array contain the min(P,N)-by-N upper trapezoidal matrix T (T is upper triangular if $P \ge N$); the elements below the diagonal, with the array `TAUB`, represent the unitary matrix Z as a product of elementary reflectors (see Further Details).
+
+</details>
+
+**Returns** `{info: integer, TAUA: complex128ndarray, TAUB: complex128ndarray}`: `info` (0, or the routine's positive status code), `TAUA`, `TAUB`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

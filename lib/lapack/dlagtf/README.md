@@ -77,7 +77,7 @@ dlagtf(
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -153,6 +153,53 @@ matrix with at most two non-zero super-diagonal elements per column.
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlagtfNd from '@rreusser/blahpack/lapack/dlagtf/ndarray';
+
+dlagtfNd( a, lambda, b, c, tol, out ) → {info: integer, d: float64ndarray, IN: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `a` | `float64ndarray`<br><sub>length N</sub> | **in/out** · On entry, A must contain the diagonal elements of T. On exit, A is overwritten by the n diagonal elements of the upper triangular matrix U of the factorization of T. |
+| `lambda` | `number` | On entry, the scalar lambda. |
+| `b` | `float64ndarray`<br><sub>length N - 1</sub> | **in/out** · On entry, B must contain the (n-1) super-diagonal elements of T. On exit, B is overwritten by the (n-1) super-diagonal elements of the matrix U of the factorization of T. |
+| `c` | `float64ndarray`<br><sub>length N - 1</sub> | **in/out** · On entry, C must contain the (n-1) sub-diagonal elements of T. On exit, C is overwritten by the (n-1) sub-diagonal elements of the matrix L of the factorization of T. |
+| `tol` | `number` | On entry, a relative tolerance used to indicate whether or not the matrix (T - lambda\*I) is nearly singular. |
+| `out` | `{d: float64ndarray, IN: int32ndarray}` | Output arrays to reuse (`d`, `IN`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `a`: On entry, A must contain the diagonal elements of T.
+
+  On exit, A is overwritten by the n diagonal elements of the upper triangular matrix U of the factorization of T.
+- `lambda`: On entry, the scalar $\lambda$.
+- `b`: On entry, B must contain the (n-1) super-diagonal elements of T.
+
+  On exit, B is overwritten by the (n-1) super-diagonal elements of the matrix U of the factorization of T.
+- `c`: On entry, C must contain the (n-1) sub-diagonal elements of T.
+
+  On exit, C is overwritten by the (n-1) sub-diagonal elements of the matrix L of the factorization of T.
+- `tol`: On entry, a relative tolerance used to indicate whether or not the matrix (T - $\lambda$\*I) is nearly singular. `TOL` should normally be chose as approximately the largest relative error in the elements of T. For example, if the elements of T are correct to about 4 significant figures, then `TOL` should be set to about $5 \cdot 10^{-4}$. If `TOL` is supplied as less than eps, where eps is the relative machine precision, then the value eps is used in place of `TOL`.
+
+</details>
+
+**Returns** `{info: integer, d: float64ndarray, IN: int32ndarray}`: `info` (0, or the routine's positive status code), `d`, `IN`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

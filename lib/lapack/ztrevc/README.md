@@ -101,7 +101,7 @@ ztrevc(
 - `RangeError` twelfth argument is invalid (row-major: rejected when `LDVR < 1 \|\| ( ( side === "right" \|\| side === "both" ) && LDVR < max( 1, mm ) )`)
 - `RangeError` fourteenth argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -194,6 +194,68 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "all", "backtransform", "selected"
 - `RangeError` sixth argument must be a nonnegative integer
 - `RangeError` `RWORK` must have at least `N` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztrevcNd from '@rreusser/blahpack/lapack/ztrevc/ndarray';
+
+ztrevcNd( side, howmny, SELECT, T, VL, VR ) → {info: integer, m: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `"left" \| "right" \| "both"` | Specifies the operation type<br>One of `'both'`, `'left'`, `'right'`. |
+| `howmny` | `"all" \| "backtransform" \| "selected"` | Specifies the operation type<br>One of `'all'`, `'backtransform'`, `'selected'`. |
+| `SELECT` | `uint8ndarray`<br><sub>length N</sub> | Input array |
+| `T` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `VL` | `complex128ndarray`<br><sub>N × mm</sub> | **in/out** · Input matrix |
+| `VR` | `complex128ndarray`<br><sub>N × mm</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'R'`: compute right eigenvectors only;
+  -   `= 'L'`: compute left eigenvectors only;
+  -   `= 'B'`: compute both right and left eigenvectors.
+- `howmny`:
+
+  -   `= 'A'`: compute all right and/or left eigenvectors;
+  -   `= 'B'`: compute all right and/or left eigenvectors, backtransformed using the matrices supplied in `VR` and/or `VL`;
+  -   `= 'S'`: compute selected right and/or left eigenvectors, as indicated by the logical array `SELECT`.
+- `SELECT`: If `HOWMNY = 'S'`, `SELECT` specifies the eigenvectors to be computed. The eigenvector corresponding to the j-th eigenvalue is computed if `SELECT(j)` = .TRUE.. Not referenced if `HOWMNY = 'A'` or 'B'.
+- `T`: The upper triangular matrix T. T is modified, but restored on exit.
+- `VL`: On entry, if `SIDE = 'L'` or 'B' and `HOWMNY = 'B'`, `VL` must contain an N-by-N matrix Q (usually the unitary matrix Q of Schur vectors returned by ZHSEQR). On exit, if `SIDE = 'L'` or 'B', `VL` contains: if `HOWMNY = 'A'`, the matrix Y of left eigenvectors of T; if `HOWMNY = 'B'`, the matrix $Q \, Y$; if `HOWMNY = 'S'`, the left eigenvectors of T specified by
+
+  -   `SELECT`, stored consecutively in the columns
+  -   of `VL`, in the same order as their
+  -   eigenvalues.
+
+  Not referenced if `SIDE = 'R'`.
+- `VR`: On entry, if `SIDE = 'R'` or 'B' and `HOWMNY = 'B'`, `VR` must contain an N-by-N matrix Q (usually the unitary matrix Q of Schur vectors returned by ZHSEQR). On exit, if `SIDE = 'R'` or 'B', `VR` contains: if `HOWMNY = 'A'`, the matrix X of right eigenvectors of T; if `HOWMNY = 'B'`, the matrix $Q \, X$; if `HOWMNY = 'S'`, the right eigenvectors of T specified by
+
+  -   `SELECT`, stored consecutively in the columns
+  -   of `VR`, in the same order as their
+  -   eigenvalues.
+
+  Not referenced if `SIDE = 'L'`.
+
+</details>
+
+**Returns** `{info: integer, m: number}`: `info` (0, or the routine's positive status code), `m`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

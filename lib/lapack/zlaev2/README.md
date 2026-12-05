@@ -44,7 +44,7 @@ zlaev2( a, b, c, rt1, rt2, cs1, sn1 ) → void
 
 **Returns** `void`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

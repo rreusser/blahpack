@@ -57,7 +57,7 @@ dlaset( order, uplo, M, N, alpha, beta, A, LDA ) → Float64Array
 - `TypeError` first argument must be a valid order
 - `TypeError` second argument must be one of the following: "upper", "lower", "all"
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -105,6 +105,50 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "upper", "lower", "all"
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlasetNd from '@rreusser/blahpack/lapack/dlaset/ndarray';
+
+dlasetNd( uplo, M, N, alpha, beta, out ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `"upper" \| "lower" \| "all"` | `'upper'` or `'lower'`, otherwise full matrix |
+| `M` | `NonNegativeInteger` | Number of rows |
+| `N` | `NonNegativeInteger` | Number of columns |
+| `alpha` | `number` | Off-diagonal value |
+| `beta` | `number` | Diagonal value |
+| `out` | `{A: float64ndarray}` | Output arrays to reuse (`A`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies the part of the matrix A to be set.
+
+  -   `= 'U'`: Upper triangular part is set; the strictly lower triangular part of A is not changed.
+  -   `= 'L'`: Lower triangular part is set; the strictly upper triangular part of A is not changed. Otherwise:  All of the matrix A is set.
+- `M`: The number of rows of the matrix A. $M \ge 0$.
+- `N`: The number of columns of the matrix A. $N \ge 0$.
+- `alpha`: The constant to which the offdiagonal elements are to be set.
+- `beta`: The constant to which the diagonal elements are to be set.
+
+</details>
+
+**Returns** `float64ndarray`: `A`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

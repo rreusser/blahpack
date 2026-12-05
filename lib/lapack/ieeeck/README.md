@@ -45,7 +45,7 @@ ieeeck( ispec, zero, one ) → integer
 
 **Returns** `integer`: `1` if the arithmetic is safe, `0` otherwise
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

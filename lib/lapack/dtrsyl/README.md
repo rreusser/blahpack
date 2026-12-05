@@ -77,7 +77,7 @@ dtrsyl( order, trana, tranb, isgn, M, N, A, LDA, B, LDB, C, LDC, scale ) → int
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -158,6 +158,58 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
 - `TypeError` if a string argument is not a valid option
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtrsylNd from '@rreusser/blahpack/lapack/dtrsyl/ndarray';
+
+dtrsylNd( trana, tranb, isgn, A, B, C ) → {info: integer, scale: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trana` | `TransposeOperation` | Specifies the option op(A): `'no-transpose'`: op(A) = A (No transpose) `'transpose'`: op(A) = A\*\*T (Transpose)<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `tranb` | `TransposeOperation` | Specifies the option op(B): `'no-transpose'`: op(B) = B (No transpose) `'transpose'`: op(B) = B\*\*T (Transpose)<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `isgn` | `integer` | Specifies the sign in the equation: = +1: solve op(A)\*X + X\*op(B) = scale\*C = -1: solve op(A)\*X - X\*op(B) = scale\*C.<br>Rejects `isgn !== 1 && isgn !== -1` |
+| `A` | `float64ndarray`<br><sub>M × M</sub> | The upper quasi-triangular matrix A, in Schur canonical form. |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | The upper quasi-triangular matrix B, in Schur canonical form. |
+| `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · On entry, the M-by-N right hand side matrix C. On exit, C is overwritten by the solution matrix X. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trana`: Specifies the option op(A):
+
+  -   `= 'N'`: $\operatorname{op}(A) = A$    (No transpose)
+  -   `= 'T'`: $\operatorname{op}(A) = A^T$ (Transpose)
+  -   `= 'C'`: $\operatorname{op}(A) = A^H$ (Conjugate transpose = Transpose)
+- `tranb`: Specifies the option op(B):
+
+  -   `= 'N'`: $\operatorname{op}(B) = B$    (No transpose)
+  -   `= 'T'`: $\operatorname{op}(B) = B^T$ (Transpose)
+  -   `= 'C'`: $\operatorname{op}(B) = B^H$ (Conjugate transpose = Transpose)
+- `isgn`: Specifies the sign in the equation: = +1: solve $\operatorname{op}(A) \, X + X \, \operatorname{op}(B)$ = scale\*C
+
+  -   `= -1`: solve $\operatorname{op}(A) \, X - X \, \operatorname{op}(B)$ = scale\*C
+- `A`: The upper quasi-triangular matrix A, in Schur canonical form.
+- `B`: The upper quasi-triangular matrix B, in Schur canonical form.
+- `C`: On entry, the M-by-N right hand side matrix C. On exit, C is overwritten by the solution matrix X.
+
+</details>
+
+**Returns** `{info: integer, scale: number}`: `info` (0, or the routine's positive status code), `scale`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

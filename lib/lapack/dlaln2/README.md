@@ -79,7 +79,7 @@ dlaln2(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -155,6 +155,55 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `integer`: status code (0 = success)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaln2Nd from '@rreusser/blahpack/lapack/dlaln2/ndarray';
+
+dlaln2Nd( ltrans, smin, ca, A, d1, d2, B, wr, wi, out ) → {info: integer, scale: number, xnorm: number, X: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ltrans` | `boolean` | =`true`: A-transpose will be used. =`false`: A will be used (not transposed.) |
+| `smin` | `number` | The desired lower bound on the singular values of A. |
+| `ca` | `number` | The coefficient c, which A is multiplied by. |
+| `A` | `float64ndarray`<br><sub>na × na</sub> | The NA x NA matrix A. |
+| `d1` | `number` | The 1,1 element in the diagonal matrix D. |
+| `d2` | `number` | The 2,2 element in the diagonal matrix D. |
+| `B` | `float64ndarray`<br><sub>na × nw</sub> | The NA x NW matrix B (right-hand side). |
+| `wr` | `number` | The real part of the scalar "w". |
+| `wi` | `number` | The imaginary part of the scalar "w". |
+| `out` | `{X: float64ndarray}` | Output arrays to reuse (`X`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `ltrans`: =.TRUE.: A-transpose will be used. =.FALSE.: A will be used (not transposed.)
+- `smin`: The desired lower bound on the singular values of A. This should be a safe distance away from underflow or overflow, say, between (underflow/machine precision) and (machine precision \* overflow ). (See BIGNUM and ULP.)
+- `ca`: The coefficient c, which A is multiplied by.
+- `A`: The `NA` x `NA` matrix A.
+- `d1`: The 1,1 element in the diagonal matrix D.
+- `d2`: The 2,2 element in the diagonal matrix D. Not used if `NA=1`.
+- `B`: The `NA` x `NW` matrix B (right-hand side). If `NW=2` ("w" is complex), column 1 contains the real part of B and column 2 contains the imaginary part.
+- `wr`: The real part of the scalar "w".
+- `wi`: The imaginary part of the scalar "w". Not used if `NW=1`.
+
+</details>
+
+**Returns** `{info: integer, scale: number, xnorm: number, X: float64ndarray}`: `info` (0, or the routine's positive status code), `scale`, `xnorm`, `X`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

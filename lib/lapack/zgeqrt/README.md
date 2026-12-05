@@ -58,7 +58,7 @@ zgeqrt( order, M, N, nb, A, LDA, T, LDT, WORK ) → integer
 - `RangeError` `LDA` must be valid for the chosen order
 - `RangeError` `LDT` must be valid for the chosen order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -108,6 +108,41 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument is invalid (rejected when `nb < 1 \|\| ( nb > min( M, N ) && min( M, N ) > 0 )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgeqrtNd from '@rreusser/blahpack/lapack/zgeqrt/ndarray';
+
+zgeqrtNd( nb, A, out ) → {info: integer, T: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `nb` | `NonNegativeInteger` | Block size<br>Rejects `nb < 1 \|\| (nb > min(M, N) && min(M, N) > 0)` |
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+| `out` | `{T: complex128ndarray}` | Output arrays to reuse (`T`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `nb`: The block size to be used in the blocked QR. $\min (M,N) \ge \mathrm{NB} \ge 1$.
+- `A`: On entry, the M-by-N matrix A. On exit, the elements on and above the diagonal of the array contain the min(M,N)-by-N upper trapezoidal matrix R (R is upper triangular if $M \ge N$); the elements below the diagonal are the columns of V.
+
+</details>
+
+**Returns** `{info: integer, T: complex128ndarray}`: `info` (0, or the routine's positive status code), `T`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

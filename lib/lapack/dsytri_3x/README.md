@@ -72,7 +72,7 @@ dsytri_3x( order, uplo, N, A, LDA, e, strideE, IPIV, strideIPIV, WORK, nb ) → 
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -146,6 +146,63 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsytri3xNd from '@rreusser/blahpack/lapack/dsytri_3x/ndarray';
+
+dsytri3xNd( uplo, A, e, IPIV, nb ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'`, must match the factorization |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix (factored form from `dsytrf_rk`) |
+| `e` | `float64ndarray`<br><sub>length N</sub> | Super- or sub-diagonal of the block diagonal matrix `D` |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `dsytrf_rk` |
+| `nb` | `NonNegativeInteger` | Block size |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the details of the factorization are stored as an upper or lower triangular matrix.
+
+  -   `= 'U'`: Upper triangle of A is stored;
+  -   `= 'L'`: Lower triangle of A is stored.
+- `A`: On entry, diagonal of the block diagonal matrix D and factors U or L as computed by DSYTRF\_RK and DSYTRF\_BK:
+
+  -   a) ONLY diagonal elements of the symmetric block diagonal matrix D on the diagonal of A, i.e. $D(k,k) = A(k,k)$; (superdiagonal (or subdiagonal) elements of D should be provided on entry in array E), and
+  -   b) If `UPLO = 'U'`: factor U in the superdiagonal part of A. If `UPLO = 'L'`: factor L in the subdiagonal part of A.
+
+  On exit, if `INFO = 0`, the symmetric inverse of the original matrix.
+
+  -   If `UPLO = 'U'`: the upper triangular part of the inverse
+  -   is formed and the part of A below the diagonal is not
+  -   referenced;
+  -   If `UPLO = 'L'`: the lower triangular part of the inverse
+  -   is formed and the part of A above the diagonal is not
+  -   referenced.
+- `e`: On entry, contains the superdiagonal (or subdiagonal) elements of the symmetric block diagonal matrix D with 1-by-1 or 2-by-2 diagonal blocks, where If `UPLO = 'U'`: $E(i) = D(i-1,i)$, $i=2$:N, `E(1)` not referenced; If `UPLO = 'L'`: $E(i) = D(i+1,i)$, $i=1$:N-1, `E(N)` not referenced.
+
+  NOTE: For 1-by-1 diagonal block D(k), where $1 \le k \le N$, the element `E(k)` is not referenced in both `UPLO = 'U'` or `UPLO = 'L'` cases.
+- `IPIV`: Details of the interchanges and the block structure of D as determined by DSYTRF\_RK or DSYTRF\_BK.
+- `nb`: Block size.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

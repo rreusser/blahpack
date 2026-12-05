@@ -59,7 +59,7 @@ dlarra(
 
 **Returns** `info: integer`: status code (0 = success)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -109,6 +109,47 @@ dlarra.strided(
 </details>
 
 **Returns** `info: integer`: status code (0 = success)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlarraNd from '@rreusser/blahpack/lapack/dlarra/ndarray';
+
+dlarraNd( d, e, E2, spltol, tnrm, out ) → {info: integer, nsplit: number, ISPLIT: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | Diagonal elements of the tridiagonal matrix, length N |
+| `e` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Subdiagonal elements (in/out), length N |
+| `E2` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Squares of subdiagonal elements (in/out), length N |
+| `spltol` | `number` | Splitting threshold |
+| `tnrm` | `number` | Norm of the matrix |
+| `out` | `{ISPLIT: int32ndarray}` | Output arrays to reuse (`ISPLIT`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: On entry, the N diagonal elements of the tridiagonal matrix T.
+- `e`: On entry, the first (N-1) entries contain the subdiagonal elements of the tridiagonal matrix T; `E(N)` need not be set. On exit, the entries E( ISPLIT( I ) ), $1 \le I \le \mathrm{NSPLIT}$, are set to zero, the other entries of E are untouched.
+- `E2`: On entry, the first (N-1) entries contain the SQUARES of the subdiagonal elements of the tridiagonal matrix T; `E2(N)` need not be set. On exit, the entries E2( ISPLIT( I ) ), $1 \le I \le \mathrm{NSPLIT}$, have been set to zero
+- `spltol`: The threshold for splitting. Two criteria can be used: $\mathrm{SPLTOL}<0$ : criterion based on absolute off-diagonal value $\mathrm{SPLTOL}>0$ : criterion that preserves relative accuracy
+- `tnrm`: The norm of the matrix.
+
+</details>
+
+**Returns** `{info: integer, nsplit: number, ISPLIT: int32ndarray}`: `info` (0, or the routine's positive status code), `nsplit`, `ISPLIT`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

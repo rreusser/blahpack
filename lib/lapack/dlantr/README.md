@@ -60,7 +60,7 @@ dlantr( order, norm, uplo, diag, M, N, A, LDA, WORK ) → number
 - `TypeError` third argument must be a valid matrix triangle
 - `TypeError` fourth argument must be a valid diagonal type
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -119,6 +119,52 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "one-norm", "max", "inf-norm", "frobenius"
 - `TypeError` second argument must be a valid matrix triangle
 - `TypeError` third argument must be a valid diagonal type
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlantrNd from '@rreusser/blahpack/lapack/dlantr/ndarray';
+
+dlantrNd( norm, uplo, diag, M, A ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `norm` | `"one-norm" \| "max" \| "inf-norm" \| "frobenius"` | Specifies the norm: `'max'`, `'one-norm'`, `'inf-norm'`, or `'frobenius'` |
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `diag` | `DiagonalType` | `'unit'` or `'non-unit'` |
+| `M` | `NonNegativeInteger` | Number of rows |
+| `A` | `float64ndarray`<br><sub>max(M, 1) × N</sub> | Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `norm`: Specifies the value to be returned in DLANTR as described above.
+- `uplo`: Specifies whether the matrix A is upper or lower trapezoidal.
+
+  -   `= 'U'`: Upper trapezoidal
+  -   `= 'L'`: Lower trapezoidal Note that A is triangular instead of trapezoidal if $M = N$.
+- `diag`: Specifies whether or not the matrix A has unit diagonal.
+
+  -   `= 'N'`: Non-unit diagonal
+  -   `= 'U'`: Unit diagonal
+- `M`: The number of rows of the matrix A. $M \ge 0$, and if `UPLO = 'U'`, $M \le N$. When $M = 0$, DLANTR is set to zero.
+- `A`: The trapezoidal matrix A (A is triangular if $M = N$). If `UPLO = 'U'`, the leading m by n upper trapezoidal part of the array A contains the upper trapezoidal matrix, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading m by n lower trapezoidal part of the array A contains the lower trapezoidal matrix, and the strictly upper triangular part of A is not referenced. Note that when `DIAG = 'U'`, the diagonal elements of A are not referenced and are assumed to be one.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

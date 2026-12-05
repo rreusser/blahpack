@@ -52,7 +52,7 @@ zla_lin_berr( order, N, nz, nrhs, res, LDRES, ayb, LDAYB, berr, strideBERR ) →
 - `TypeError` first argument must be a valid order
 - `RangeError` second argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -99,6 +99,43 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `Float64Array`: `berr`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlaLinBerrNd from '@rreusser/blahpack/lapack/zla_lin_berr/ndarray';
+
+zlaLinBerrNd( nz, RES, AYB, out ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `nz` | `integer` | Sparsity guard parameter |
+| `RES` | `complex128ndarray`<br><sub>N × nrhs</sub> | Residual matrix, dimension `(N, nrhs)` |
+| `AYB` | `float64ndarray`<br><sub>N × nrhs</sub> | Denominator matrix, dimension `(N, nrhs)` |
+| `out` | `{BERR: float64ndarray}` | Output arrays to reuse (`BERR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `nz`: We add (`NZ`+1)\*SLAMCH( 'Safe minimum' ) to R(i) in the numerator to guard against spuriously zero residuals. Default value is N.
+- `RES`: The residual matrix, i.e., the matrix R in the relative backward error formula above.
+- `AYB`: The denominator in the relative backward error formula above, i.e., the matrix abs(op(A\_s))\*abs(Y) + abs(B\_s). The matrices A, Y, and B are from iterative refinement (see zla\_gerfsx\_extended.f).
+
+</details>
+
+**Returns** `float64ndarray`: `BERR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

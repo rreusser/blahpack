@@ -39,7 +39,7 @@ dlarrr( N, d, strideD, e, strideE ) → integer
 
 **Returns** `integer`: status code (0 = success)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -67,6 +67,40 @@ dlarrr.strided( N, d, strideD, offsetD, e, strideE, offsetE ) → integer
 </details>
 
 **Returns** `integer`: status code (0 = success)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlarrrNd from '@rreusser/blahpack/lapack/dlarrr/ndarray';
+
+dlarrrNd( d, e ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | Input array |
+| `e` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Output array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: The N diagonal elements of the tridiagonal matrix T.
+- `e`: On entry, the first (N-1) entries contain the subdiagonal elements of the tridiagonal matrix T; `E(N)` is set to ZERO.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

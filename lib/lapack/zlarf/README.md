@@ -56,7 +56,7 @@ zlarf( order, side, M, N, v, strideV, tau, C, LDC, WORK ) → Complex128Array
 - `TypeError` first argument must be a valid order
 - `TypeError` second argument must be a valid operation side
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -114,6 +114,47 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid operation side
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlarfNd from '@rreusser/blahpack/lapack/zlarf/ndarray';
+
+zlarfNd( side, v, tau, C ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'` or `'right'` |
+| `v` | `complex128ndarray`<br><sub>length (side === 'left') ? M : N</sub> | Input array |
+| `tau` | `Complex128Array` | Complex scalar |
+| `C` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: form  $H \, C$
+  -   `= 'R'`: form  $C \, H$
+- `v`: or (1 + (N-1)\*abs(`INCV`)) if `SIDE = 'R'` The vector v in the representation of H. V is not used if `TAU = 0`.
+- `tau`: The value $\tau$ in the representation of H.
+- `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by the matrix $H \, C$ if `SIDE = 'L'`, or $C \, H$ if `SIDE = 'R'`.
+
+</details>
+
+**Returns** `complex128ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

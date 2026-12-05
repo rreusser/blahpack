@@ -84,7 +84,7 @@ Performs Householder reconstruction: given an M-by-N matrix `Q_in` with orthonor
 - `RangeError` eighth argument must be greater than or equal to `max( 1, min( nb, N ) )` (column-major)
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

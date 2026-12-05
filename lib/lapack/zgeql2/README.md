@@ -51,7 +51,7 @@ zgeql2( order, M, N, A, LDA, TAU, strideTAU, WORK ) → integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -97,6 +97,39 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgeql2Nd from '@rreusser/blahpack/lapack/zgeql2/ndarray';
+
+zgeql2Nd( A, out ) → {info: integer, TAU: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+| `out` | `{TAU: complex128ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the m by n matrix A. On exit, if $m \ge n$, the lower triangle of the subarray `A(m-n+1:m,1:n)` contains the n by n lower triangular matrix L; if $m \le n$, the elements on and below the (n-m)-th superdiagonal contain the m by n lower trapezoidal matrix L; the remaining elements, with the array `TAU`, represent the unitary matrix Q as a product of elementary reflectors (see Further Details).
+
+</details>
+
+**Returns** `{info: integer, TAU: complex128ndarray}`: `info` (0, or the routine's positive status code), `TAU`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

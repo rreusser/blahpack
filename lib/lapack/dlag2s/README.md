@@ -52,7 +52,7 @@ Converts a double precision matrix `A` to a single precision matrix `SA`.
 - `RangeError` fifth argument must be greater than or equal to `max(1,M)` (column-major) or `max(1,N)` (row-major)
 - `RangeError` seventh argument must be greater than or equal to `max(1,M)` (column-major) or `max(1,N)` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -97,6 +97,39 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlag2sNd from '@rreusser/blahpack/lapack/dlag2s/ndarray';
+
+dlag2sNd( A, out ) → {info: integer, SA: float32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `float64ndarray`<br><sub>M × N</sub> | Input double-precision matrix |
+| `out` | `{SA: float32ndarray}` | Output arrays to reuse (`SA`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the M-by-N coefficient matrix A.
+
+</details>
+
+**Returns** `{info: integer, SA: float32ndarray}`: `info` (0, or the routine's positive status code), `SA`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

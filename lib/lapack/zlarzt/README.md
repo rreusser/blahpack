@@ -64,7 +64,7 @@ zlarzt( order, direct, storev, N, K, V, LDV, TAU, strideTAU, T, LDT ) → Comple
 - `RangeError` `K` must be a nonnegative integer
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, K )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -123,6 +123,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be one of the following: "backward"
 - `TypeError` second argument must be one of the following: "rowwise"
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlarztNd from '@rreusser/blahpack/lapack/zlarzt/ndarray';
+
+zlarztNd( direct, storev, V, TAU, out ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `direct` | `("backward")` | Direction of reflector application (`'backward'`) |
+| `storev` | `("rowwise")` | Storage of reflector vectors (`'rowwise'`) |
+| `V` | `complex128ndarray`<br><sub>N × K</sub> | **in/out** · Matrix of reflector vectors |
+| `TAU` | `complex128ndarray`<br><sub>length K</sub> | Array of scalar factors |
+| `out` | `{T: complex128ndarray}` | Output arrays to reuse (`T`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `direct`: Specifies the order in which the elementary reflectors are multiplied to form the block reflector:
+
+  -   `= 'F'`: $H = H(1)$ H(2) . . . H(k) (Forward, not supported yet)
+  -   `= 'B'`: $H = H(k)$ . . . H(2) H(1) (Backward)
+- `storev`: Specifies how the vectors which define the elementary reflectors are stored (see also Further Details):
+
+  -   `= 'C'`: columnwise                        (not supported yet)
+  -   `= 'R'`: rowwise
+- `V`: (`LDV`,N) if `STOREV = 'R'` The matrix V. See further details.
+- `TAU`: `TAU(i)` must contain the scalar factor of the elementary reflector H(i).
+
+</details>
+
+**Returns** `complex128ndarray`: `T`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

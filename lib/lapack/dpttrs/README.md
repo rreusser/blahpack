@@ -53,7 +53,7 @@ dpttrs( order, N, nrhs, d, strideD, e, strideE, B, LDB ) → integer
 - `RangeError` ninth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -103,6 +103,42 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dpttrsNd from '@rreusser/blahpack/lapack/dpttrs/ndarray';
+
+dpttrsNd( d, e, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the diagonal matrix D from the L\*D\*L\*\*T factorization of A. |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) subdiagonal elements of the unit bidiagonal factor L from the L\*D\*L\*\*T factorization of A. |
+| `B` | `float64ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the right hand side vectors B for the system of linear equations. On exit, the solution vectors, X. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: The n diagonal elements of the diagonal matrix D from the $L \, D \, L^T$ factorization of A.
+- `e`: The (n-1) subdiagonal elements of the unit bidiagonal factor L from the $L \, D \, L^T$ factorization of A. E can also be regarded as the superdiagonal of the unit bidiagonal factor U from the factorization $A = U^T \, D \, U$.
+- `B`: On entry, the right hand side vectors B for the system of linear equations. On exit, the solution vectors, X.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -64,7 +64,7 @@ zher2( order, uplo, N, alpha, x, strideX, y, strideY, A, LDA ) → Complex128Arr
 - `RangeError` eighth argument must be non-zero
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -127,6 +127,54 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` fifth argument must be non-zero
 - `RangeError` eighth argument must be non-zero
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zher2Nd from '@rreusser/blahpack/blas/zher2/ndarray';
+
+zher2Nd( uplo, alpha, x, y, A ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether the upper ('upper') or lower ('lower') triangle is stored |
+| `alpha` | `Complex128` | Complex scalar |
+| `x` | `complex128ndarray`<br><sub>length N</sub> | Input array |
+| `y` | `complex128ndarray`<br><sub>length N</sub> | Input array |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: On entry, `UPLO` specifies whether the upper or lower triangular part of the array A is to be referenced as follows:
+
+  `UPLO = 'U'` or 'u' Only the upper triangular part of A
+
+  is to be referenced.
+
+  `UPLO = 'L'` or 'l' Only the lower triangular part of A
+
+  is to be referenced.
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$.
+- `x`: ( 1 + ( n - 1 )\*abs( `INCX` ) ). Before entry, the incremented array X must contain the n element vector x.
+- `y`: ( 1 + ( n - 1 )\*abs( `INCY` ) ). Before entry, the incremented array Y must contain the n element vector y.
+- `A`: Before entry with `UPLO = 'U'` or 'u', the leading n by n upper triangular part of the array A must contain the upper triangular part of the hermitian matrix and the strictly lower triangular part of A is not referenced. On exit, the upper triangular part of the array A is overwritten by the upper triangular part of the updated matrix. Before entry with `UPLO = 'L'` or 'l', the leading n by n lower triangular part of the array A must contain the lower triangular part of the hermitian matrix and the strictly upper triangular part of A is not referenced. On exit, the lower triangular part of the array A is overwritten by the lower triangular part of the updated matrix. Note that the imaginary parts of the diagonal elements need not be set, they are assumed to be zero, and on exit they are set to zero.
+
+</details>
+
+**Returns** `complex128ndarray`: `A`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

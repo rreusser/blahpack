@@ -87,7 +87,7 @@ zbdsqr(
 - `RangeError` sixteenth argument is invalid (column-major: rejected when `( ncc === 0 && LDC < 1 ) \|\| ( ncc > 0 && LDC < max( 1, N ) )`)
 - `RangeError` sixteenth argument is invalid (row-major: rejected when `( ncc === 0 && LDC < 1 ) \|\| ( ncc > 0 && LDC < max( 1, ncc ) )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -167,6 +167,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` `RWORK` must have at least `4 * N` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zbdsqrNd from '@rreusser/blahpack/lapack/zbdsqr/ndarray';
+
+zbdsqrNd( uplo, d, e, VT, U, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'`: B is upper bidiagonal; `'lower'`: B is lower bidiagonal. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | **in/out** · Input array |
+| `VT` | `complex128ndarray`<br><sub>N × ncvt</sub> | **in/out** · Input matrix |
+| `U` | `complex128ndarray`<br><sub>nru × N</sub> | **in/out** · Input matrix |
+| `C` | `complex128ndarray`<br><sub>N × ncc</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`:
+
+  -   `= 'U'`: B is upper bidiagonal;
+  -   `= 'L'`: B is lower bidiagonal.
+- `d`: On entry, the n diagonal elements of the bidiagonal matrix B. On exit, if `INFO=0`, the singular values of B in decreasing order.
+- `e`: On entry, the N-1 offdiagonal elements of the bidiagonal matrix B. On exit, if `INFO = 0`, E is destroyed; if $\mathrm{INFO} > 0$, D and E will contain the diagonal and superdiagonal elements of a bidiagonal matrix orthogonally equivalent to the one given as input.
+- `VT`: On entry, an N-by-`NCVT` matrix `VT`. On exit, `VT` is overwritten by $P^H \, \mathrm{VT}$. Not referenced if `NCVT = 0`.
+- `U`: On entry, an `NRU`-by-N matrix U. On exit, U is overwritten by $U \, Q$. Not referenced if `NRU = 0`.
+- `C`: On entry, an N-by-`NCC` matrix C. On exit, C is overwritten by $Q^H \, C$. Not referenced if `NCC = 0`.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

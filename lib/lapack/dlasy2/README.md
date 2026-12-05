@@ -88,7 +88,7 @@ dlasy2(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -173,6 +173,65 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `integer`: info (0 = success, 1 = TL and TR have too-close eigenvalues)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlasy2Nd from '@rreusser/blahpack/lapack/dlasy2/ndarray';
+
+dlasy2Nd( ltranl, ltranr, isgn, TL, TR, B, out ) → {info: integer, scale: number, xnorm: number, X: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ltranl` | `boolean` | The op(TL): = `false`, op(TL) = TL, = `true`, op(TL) = TL\*\*T. |
+| `ltranr` | `boolean` | The op(TR): = `false`, op(TR) = TR, = `true`, op(TR) = TR\*\*T. |
+| `isgn` | `integer` | The sign of the equation as described before. |
+| `TL` | `float64ndarray`<br><sub>n1 × 2</sub> | On entry, TL contains an N1 by N1 matrix. |
+| `TR` | `float64ndarray`<br><sub>n2 × 2</sub> | On entry, TR contains an N2 by N2 matrix. |
+| `B` | `float64ndarray`<br><sub>n1 × 2</sub> | On entry, the N1 by N2 matrix B contains the right-hand side of the equation. |
+| `out` | `{X: float64ndarray}` | Output arrays to reuse (`X`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `ltranl`: On entry, `LTRANL` specifies the op(`TL`):
+
+  $$
+  = .\mathrm{FALSE}., \operatorname{op}(\mathrm{TL}) = \mathrm{TL}
+  $$
+
+  $$
+  = .\mathrm{TRUE}., \operatorname{op}(\mathrm{TL}) = \mathrm{TL}^T
+  $$
+- `ltranr`: On entry, `LTRANR` specifies the op(`TR`):
+
+  $$
+  = .\mathrm{FALSE}., \operatorname{op}(\mathrm{TR}) = \mathrm{TR}
+  $$
+
+  $$
+  = .\mathrm{TRUE}., \operatorname{op}(\mathrm{TR}) = \mathrm{TR}^T
+  $$
+- `isgn`: On entry, `ISGN` specifies the sign of the equation as described before. `ISGN` may only be 1 or -1.
+- `TL`: On entry, `TL` contains an `N1` by `N1` matrix.
+- `TR`: On entry, `TR` contains an `N2` by `N2` matrix.
+- `B`: On entry, the `N1` by `N2` matrix B contains the right-hand side of the equation.
+
+</details>
+
+**Returns** `{info: integer, scale: number, xnorm: number, X: float64ndarray}`: `info` (0, or the routine's positive status code), `scale`, `xnorm`, `X`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

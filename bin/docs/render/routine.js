@@ -11,12 +11,24 @@ import REF from '../../lib/reference.cjs';
 
 const SIG_TITLES = {
 	'layout': 'Layout API',
-	'strided': 'Strided (strided) API'
+	'strided': 'Strided API',
+	'ndarray': 'ndarray API'
 };
 const SIG_BLURBS = {
 	'layout': 'Takes a storage layout (`order`) and leading dimensions, like CBLAS/LAPACKE.',
-	'strided': 'Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.'
+	'strided': 'Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.',
+	'ndarray': 'Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.'
 };
+// Parameter anchor prefixes, distinct per signature on one page.
+const SIG_PREFIX = {
+	'layout': 'p-',
+	'strided': 'nd-',
+	'ndarray': 'nda-'
+};
+
+function sigImport( sig ) {
+	return sig.importPath ? 'import ' + sig.call + ' from \'' + sig.importPath + '\';' : '';
+}
 const RETURN_KINDS = {
 	'info': 'An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description).',
 	'value': 'The computed value.',
@@ -70,11 +82,14 @@ function norm( s ) {
 
 function signatureSection( sig, routineDescription ) {
 	const id = 'sig-' + sig.kind;
-	const prefix = sig.kind === 'strided' ? 'nd-' : 'p-';
+	const prefix = SIG_PREFIX[ sig.kind ] || 'p-';
 	const rows = groupParams( sig.params ).map( ( g ) => '<tbody class="p-group">' + g.map( ( p ) => paramRow( p, prefix ) ).join( '' ) + '</tbody>' ).join( '' );
 	let html = '<section class="signature" id="' + id + '">';
 	html += '<h2><a class="anchor" href="#' + id + '">' + SIG_TITLES[ sig.kind ] + '</a></h2>';
 	html += '<p class="sig-blurb">' + inline( SIG_BLURBS[ sig.kind ] ) + '</p>';
+	if ( sigImport( sig ) ) {
+		html += codeBlock( sigImport( sig ) );
+	}
 	html += signatureHTML( sig, prefix );
 	if ( sig.description && norm( sig.description ) !== norm( routineDescription ) ) {
 		html += '<div class="sig-desc">' + markdown( sig.description ) + '</div>';
@@ -274,7 +289,7 @@ function markdownParts( r, opts ) {
 		const out = [];
 		out.push( h + ' ' + SIG_TITLES[ s.kind ], '' );
 		out.push( SIG_BLURBS[ s.kind ], '' );
-		out.push( '```js', signatureText( s ), '```', '' );
+		out.push( '```js', ...( sigImport( s ) ? [ sigImport( s ), '' ] : [] ), signatureText( s ), '```', '' );
 		if ( s.description && norm( s.description ) !== norm( r.description ) ) {
 			out.push( s.description.trim(), '' );
 		}

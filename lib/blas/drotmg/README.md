@@ -38,7 +38,7 @@ drotmg( dd1, dd2, dx1, dy1, param, strideParam ) → Float64Array
 
 **Returns** `Float64Array`: `param`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

@@ -78,7 +78,7 @@ zlagtm(
 - `TypeError` second argument must be a valid transpose operation
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -150,6 +150,56 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `TypeError` first argument must be a valid transpose operation
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlagtmNd from '@rreusser/blahpack/lapack/zlagtm/ndarray';
+
+zlagtmNd( trans, alpha, DL, d, DU, X, beta, B ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | Specifies the operation: `'no-transpose'`, `'transpose'`, or `'conjugate-transpose'` |
+| `alpha` | `number` | Real scalar multiplier (must be 0.0, 1.0, or -1.0) |
+| `DL` | `complex128ndarray`<br><sub>length N - 1</sub> | Sub-diagonal of A (length N-1) |
+| `d` | `complex128ndarray`<br><sub>length N</sub> | Diagonal of A (length N) |
+| `DU` | `complex128ndarray`<br><sub>length N - 1</sub> | Super-diagonal of A (length N-1) |
+| `X` | `complex128ndarray`<br><sub>max(N, 1) × nrhs</sub> | Input matrix (N x NRHS) |
+| `beta` | `number` | Real scalar multiplier for B (0.0, 1.0, or -1.0) |
+| `B` | `complex128ndarray`<br><sub>max(N, 1) × nrhs</sub> | **in/out** · Input/output matrix (N x NRHS) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the operation applied to A.
+
+  -   `= 'N'`: No transpose, B := $\alpha \, A \, X + \beta \, B$
+  -   `= 'T'`: Transpose,    B := $\alpha \, A^T \, X + \beta \, B$
+  -   `= 'C'`: Conjugate transpose, B := $\alpha \, A^H \, X + \beta \, B$
+- `alpha`: The scalar $\alpha$. `ALPHA` must be 0., 1., or -1.; otherwise, it is assumed to be 0.
+- `DL`: The (n-1) sub-diagonal elements of T.
+- `d`: The diagonal elements of T.
+- `DU`: The (n-1) super-diagonal elements of T.
+- `X`: The N by `NRHS` matrix X.
+- `beta`: The scalar $\beta$. `BETA` must be 0., 1., or -1.; otherwise, it is assumed to be 1.
+- `B`: On entry, the N by `NRHS` matrix B. On exit, B is overwritten by the matrix expression B := $\alpha \, A \, X + \beta \, B$.
+
+</details>
+
+**Returns** `complex128ndarray`: `B`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

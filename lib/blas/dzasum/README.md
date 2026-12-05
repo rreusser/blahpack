@@ -35,7 +35,7 @@ dzasum( N, x, strideX ) → number
 
 **Returns** `number`: sum of absolute values
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -62,6 +62,31 @@ Computes the sum of the absolute values of the real and imaginary components of 
 </details>
 
 **Returns** `number`: sum of absolute values
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dzasumNd from '@rreusser/blahpack/blas/dzasum/ndarray';
+
+dzasumNd( x ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Zx |
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -156,7 +156,7 @@ dggsvd3(
 - `RangeError` twenty-third argument is invalid (rejected when `LDQ < 1 \|\| ( jobq === "compute-Q" && LDQ < N )`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -314,6 +314,56 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument must be a nonnegative integer
 - `TypeError` if a string argument is not a valid option
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dggsvd3Nd from '@rreusser/blahpack/lapack/dggsvd3/ndarray';
+
+dggsvd3Nd( jobu, jobv, jobq, A, B, out ) → {info: integer, k: number, l: number, ALPHA: float64ndarray, BETA: float64ndarray, U: float64ndarray, V: float64ndarray, Q: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobu` | `"compute-U" \| "none"` | `'compute-U'`: Orthogonal matrix U is computed; `'none'`: U is not computed. |
+| `jobv` | `"compute-V" \| "none"` | `'compute-V'`: Orthogonal matrix V is computed; `'none'`: V is not computed. |
+| `jobq` | `"compute-Q" \| "none"` | `'compute-Q'`: Orthogonal matrix Q is computed; `'none'`: Q is not computed. |
+| `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · On entry, the M-by-N matrix A. On exit, A contains the triangular matrix R, or part of R. |
+| `B` | `float64ndarray`<br><sub>P × N</sub> | **in/out** · On entry, the P-by-N matrix B. On exit, B contains the triangular matrix R if M-K-L < 0. |
+| `out` | `{ALPHA: float64ndarray, BETA: float64ndarray, U: float64ndarray, V: float64ndarray, Q: float64ndarray}` | Output arrays to reuse (`ALPHA`, `BETA`, `U`, `V`, `Q`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobu`:
+
+  -   `= 'U'`: Orthogonal matrix U is computed;
+  -   `= 'N'`: U is not computed.
+- `jobv`:
+
+  -   `= 'V'`: Orthogonal matrix V is computed;
+  -   `= 'N'`: V is not computed.
+- `jobq`:
+
+  -   `= 'Q'`: Orthogonal matrix Q is computed;
+  -   `= 'N'`: Q is not computed.
+- `A`: On entry, the M-by-N matrix A. On exit, A contains the triangular matrix R, or part of R. See Purpose for details.
+- `B`: On entry, the P-by-N matrix B. On exit, B contains the triangular matrix R if $M-K-L < 0$. See Purpose for details.
+
+</details>
+
+**Returns** `{info: integer, k: number, l: number, ALPHA: float64ndarray, BETA: float64ndarray, U: float64ndarray, V: float64ndarray, Q: float64ndarray}`: `info` (0, or the routine's positive status code), `k`, `l`, `ALPHA`, `BETA`, `U`, `V`, `Q`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

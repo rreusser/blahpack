@@ -80,7 +80,7 @@ dgghrd( order, compq, compz, N, ilo, ihi, A, LDA, B, LDB, Q, LDQ, Z, LDZ ) → i
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -153,6 +153,59 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument is invalid (rejected when `ilo < 1`)
 - `RangeError` fifth argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgghrdNd from '@rreusser/blahpack/lapack/dgghrd/ndarray';
+
+dgghrdNd( compq, compz, ilo, ihi, A, B, Q, Z ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
+| `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
+| `ilo` | `integer` | Ilo (1-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | Ihi (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix A |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix B |
+| `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix Q |
+| `Z` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix Z |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `compq`:
+
+  -   `= 'N'`: do not compute Q;
+  -   `= 'I'`: Q is initialized to the unit matrix, and the orthogonal matrix Q is returned;
+  -   `= 'V'`: Q must contain an orthogonal matrix Q1 on entry, and the product $Q_{1} \, Q$ is returned.
+- `compz`:
+
+  -   `= 'N'`: do not compute Z;
+  -   `= 'I'`: Z is initialized to the unit matrix, and the orthogonal matrix Z is returned;
+  -   `= 'V'`: Z must contain an orthogonal matrix Z1 on entry, and the product $Z_{1} \, Z$ is returned.
+- `ihi`: `ILO` and `IHI` mark the rows and columns of A which are to be reduced. It is assumed that A is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N. `ILO` and `IHI` are normally set by a previous call to DGGBAL; otherwise they should be set to 1 and N respectively. $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$, if $N > 0$; `ILO=1` and `IHI=0`, if $N=0$.
+- `A`: On entry, the N-by-N general matrix to be reduced. On exit, the upper triangle and the first subdiagonal of A are overwritten with the upper Hessenberg matrix H, and the rest is set to zero.
+- `B`: On entry, the N-by-N upper triangular matrix B. On exit, the upper triangular matrix $T = Q^T$ B Z. The elements below the diagonal are set to zero.
+- `Q`: On entry, if `COMPQ = 'V'`, the orthogonal matrix Q1, typically from the QR factorization of B. On exit, if `COMPQ='I'`, the orthogonal matrix Q, and if `COMPQ = 'V'`, the product $Q_{1} \, Q$. Not referenced if `COMPQ='N'`.
+- `Z`: On entry, if `COMPZ = 'V'`, the orthogonal matrix Z1. On exit, if `COMPZ='I'`, the orthogonal matrix Z, and if `COMPZ = 'V'`, the product $Z_{1} \, Z$. Not referenced if `COMPZ='N'`.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

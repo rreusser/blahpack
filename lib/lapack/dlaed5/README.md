@@ -59,7 +59,7 @@ dlaed5( i, D, strideD, Z, strideZ, DELTA, strideDELTA, rho, dlam ) → Float64Ar
 
 **Returns** `Float64Array`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

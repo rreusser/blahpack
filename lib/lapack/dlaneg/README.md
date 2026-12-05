@@ -49,7 +49,7 @@ dlaneg( N, d, strideD, LLD, strideLLD, sigma, pivmin, r ) → integer
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -88,6 +88,46 @@ dlaneg.strided(
 </details>
 
 **Returns** `integer`: Sturm count (number of negative pivots)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlanegNd from '@rreusser/blahpack/lapack/dlaneg/ndarray';
+
+dlanegNd( d, LLD, sigma, pivmin, r ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length N</sub> | Diagonal of `D` in the factorization `T = L*D*L^T` |
+| `LLD` | `float64ndarray`<br><sub>length N - 1</sub> | `(N-1)` elements `L(i)*L(i)*D(i)` |
+| `sigma` | `number` | Shift amount in `T - sigma*I = L*D*L^T` |
+| `pivmin` | `number` | Minimum pivot in the Sturm sequence |
+| `r` | `integer` | Twist index for the twisted factorization (1-based) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: The N diagonal elements of the diagonal matrix D.
+- `LLD`: The (N-1) elements $L(i) \, L(i) \, D(i)$.
+- `sigma`: Shift amount in T - $\sigma$ $I = L$ D L^T.
+- `pivmin`: The minimum pivot in the Sturm sequence. May be used when zero pivots are encountered on non-IEEE-754 architectures.
+- `r`: The twist index for the twisted factorization that is used for the negcount.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -77,7 +77,7 @@ zsyrk( order, uplo, trans, N, K, alpha, A, LDA, beta, C, LDC ) → Complex128Arr
 - `RangeError` eighth argument must be greater than or equal to `max( 1, trans === 'no-transpose' ? K : N )` (row-major)
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -157,6 +157,64 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "no-transpose", "transpose"
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zsyrkNd from '@rreusser/blahpack/blas/zsyrk/ndarray';
+
+zsyrkNd( uplo, trans, alpha, A, beta, C ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Whether the upper or lower triangular part of the array C is to be referenced as follows: `uplo === 'upper'` Only the upper triangular part of C is to be referenced. `uplo === 'lower'` Only the lower triangular part of C is to be referenced. |
+| `trans` | `"no-transpose" \| "transpose"` | The operation to be performed as follows: `trans === 'no-transpose'` C := alpha\*A\*A\*\*T + beta\*C. `trans === 'transpose'` C := alpha\*A\*\*T\*A + beta\*C. |
+| `alpha` | `Complex128` | The scalar alpha. |
+| `A` | `complex128ndarray`<br><sub>(trans === 'no-transpose' ? N : K) × (trans === 'no-transpose' ? K : N)</sub> | K when `trans === 'no-transpose'`, and is n otherwise. |
+| `beta` | `Complex128` | The scalar beta. |
+| `C` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Before entry with `uplo === 'upper'`, the leading n by n upper triangular part of the array C must contain the upper triangular part of the symmetric matrix and the strictly lower triangular part of C is not referenced. On exit, the upper triangular part of the array C is overwritten by the upper triangular part of the updated matrix. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: On entry, `UPLO` specifies whether the upper or lower triangular part of the array C is to be referenced as follows:
+
+  `UPLO = 'U'` or 'u' Only the upper triangular part of C
+
+  is to be referenced.
+
+  `UPLO = 'L'` or 'l' Only the lower triangular part of C
+
+  is to be referenced.
+- `trans`: On entry, `TRANS` specifies the operation to be performed as follows:
+
+  $$
+  \mathrm{TRANS} = \text{'N'} \quad\text{or}\quad \text{'n'} C := \alpha \, A \, A^T + \beta \, C
+  $$
+
+  $$
+  \mathrm{TRANS} = \text{'T'} \quad\text{or}\quad \text{'t'} C := \alpha \, A^T \, A + \beta \, C
+  $$
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$.
+- `A`: k when `TRANS = 'N'` or 'n', and is n otherwise. Before entry with `TRANS = 'N'` or 'n', the leading n by k part of the array A must contain the matrix A, otherwise the leading k by n part of the array A must contain the matrix A.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$.
+- `C`: Before entry with `UPLO = 'U'` or 'u', the leading n by n upper triangular part of the array C must contain the upper triangular part of the symmetric matrix and the strictly lower triangular part of C is not referenced. On exit, the upper triangular part of the array C is overwritten by the upper triangular part of the updated matrix. Before entry with `UPLO = 'L'` or 'l', the leading n by n lower triangular part of the array C must contain the lower triangular part of the symmetric matrix and the strictly upper triangular part of C is not referenced. On exit, the lower triangular part of the array C is overwritten by the lower triangular part of the updated matrix.
+
+</details>
+
+**Returns** `complex128ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

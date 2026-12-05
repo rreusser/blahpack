@@ -48,7 +48,7 @@ dlapmr( order, forwrd, M, N, X, LDX, k, strideK ) → Int32Array
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -101,6 +101,42 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `Int32Array`: `k`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlapmrNd from '@rreusser/blahpack/lapack/dlapmr/ndarray';
+
+dlapmrNd( forwrd, X, k ) → int32ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `forwrd` | `boolean` | If true, apply forward permutation; if false, backward |
+| `X` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix (M x N) |
+| `k` | `int32ndarray`<br><sub>length M</sub> | **in/out** · Permutation vector (length M) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `forwrd`: = .TRUE., forward permutation = .FALSE., backward permutation
+- `X`: On entry, the M by N matrix X. On exit, X contains the permuted matrix X.
+- `k`: On entry, K contains the permutation vector. K is used as internal workspace, but reset to its original value on output.
+
+</details>
+
+**Returns** `int32ndarray`: `k`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

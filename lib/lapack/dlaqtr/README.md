@@ -76,7 +76,7 @@ dlaqtr(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -141,6 +141,58 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `integer`: status code (0 = success)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaqtrNd from '@rreusser/blahpack/lapack/dlaqtr/ndarray';
+
+dlaqtrNd( ltran, lreal, T, b, w, x ) → {info: integer, scale: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ltran` | `boolean` | The option of conjugate transpose: = `false`, op(T+i\*B) = T+i\*B, = `true`, op(T+i\*B) = (T+i\*B)\*\*T. |
+| `lreal` | `boolean` | The input matrix structure: = `false`, the input is complex = `true`, the input is real. |
+| `T` | `float64ndarray`<br><sub>N × N</sub> | Input matrix |
+| `b` | `float64ndarray`<br><sub>length N</sub> | Input array |
+| `w` | `number` | On entry, W is the diagonal element of the matrix B. |
+| `x` | `float64ndarray`<br><sub>length 2 * N</sub> | **in/out** · Input array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `ltran`: On entry, `LTRAN` specifies the option of conjugate transpose:
+
+  ```text
+  = .FALSE.,    op(T+i*B) = T+i*B,
+  = .TRUE.,     op(T+i*B) = (T+i*B)**T.
+  ```
+- `lreal`: On entry, `LREAL` specifies the input matrix structure:
+
+  ```text
+  = .FALSE.,    the input is complex
+  = .TRUE.,     the input is real
+  ```
+- `T`: On entry, T contains a matrix in Schur canonical form. If `LREAL` = .FALSE., then the first diagonal block of T $\mu$ be 1 by 1.
+- `b`: On entry, B contains the elements to form the matrix B as described above. If `LREAL` = .TRUE., B is not referenced.
+- `w`: On entry, W is the diagonal element of the matrix B. If `LREAL` = .TRUE., W is not referenced.
+- `x`: On entry, X contains the right hand side of the system. On exit, X is overwritten by the solution.
+
+</details>
+
+**Returns** `{info: integer, scale: number}`: `info` (0, or the routine's positive status code), `scale`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

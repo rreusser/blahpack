@@ -106,7 +106,7 @@ dtgsyl(
 - `RangeError` seventeenth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -219,6 +219,61 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument is invalid (rejected when `N <= 0`)
 - `RangeError` WORK array must be large enough
 - `RangeError` IWORK array must be large enough
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtgsylNd from '@rreusser/blahpack/lapack/dtgsyl/ndarray';
+
+dtgsylNd( trans, ijob, A, B, C, D, E, F ) → {info: integer, scale: number, dif: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `"no-transpose" \| "transpose"` | `'no-transpose'`: solve the generalized Sylvester equation (1). `'transpose'`: solve the 'transposed' system (3). |
+| `ijob` | `integer` | Specifies what kind of functionality to be performed. = 0: solve (1) only. = 1: The functionality of 0 and 3. = 2: The functionality of 0 and 4. = 3: Only an estimate of Dif[(A,D), (B,E)] is computed.<br>Rejects `trans === 'no-transpose' && (ijob < 0 \|\| ijob > 4)` |
+| `A` | `float64ndarray`<br><sub>M × M</sub> | The upper quasi triangular matrix A. |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | The upper quasi triangular matrix B. |
+| `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · On entry, C contains the right-hand-side of the first matrix equation in (1) or (3). On exit, if IJOB = 0, 1 or 2, C has been overwritten by the solution R. |
+| `D` | `float64ndarray`<br><sub>M × M</sub> | The upper triangular matrix D. |
+| `E` | `float64ndarray`<br><sub>N × N</sub> | The upper triangular matrix E. |
+| `F` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · On entry, F contains the right-hand-side of the second matrix equation in (1) or (3). On exit, if IJOB = 0, 1 or 2, F has been overwritten by the solution L. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`:
+
+  -   `= 'N'`: solve the generalized Sylvester equation (1).
+  -   `= 'T'`: solve the 'transposed' system (3).
+- `ijob`: Specifies what kind of functionality to be performed.
+
+  -   `= 0`: solve (1) only.
+  -   `= 1`: The functionality of 0 and 3.
+  -   `= 2`: The functionality of 0 and 4.
+  -   `= 3`: Only an estimate of Dif\[(A,D), (B,E)\] is computed. (look ahead strategy `IJOB  = 1` is used).
+  -   `= 4`: Only an estimate of Dif\[(A,D), (B,E)\] is computed. ( DGECON on sub-systems is used ). Not referenced if `TRANS = 'T'`.
+- `A`: The upper quasi triangular matrix A.
+- `B`: The upper quasi triangular matrix B.
+- `C`: On entry, C contains the right-hand-side of the first matrix equation in (1) or (3). On exit, if `IJOB = 0`, 1 or 2, C has been overwritten by the solution R. If `IJOB = 3` or 4 and `TRANS = 'N'`, C holds R, the solution achieved during the computation of the Dif-estimate.
+- `D`: The upper triangular matrix D.
+- `E`: The upper triangular matrix E.
+- `F`: On entry, F contains the right-hand-side of the second matrix equation in (1) or (3). On exit, if `IJOB = 0`, 1 or 2, F has been overwritten by the solution L. If `IJOB = 3` or 4 and `TRANS = 'N'`, F holds L, the solution achieved during the computation of the Dif-estimate.
+
+</details>
+
+**Returns** `{info: integer, scale: number, dif: number}`: `info` (0, or the routine's positive status code), `scale`, `dif`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

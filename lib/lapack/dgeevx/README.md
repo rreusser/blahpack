@@ -137,7 +137,7 @@ When `work` is `null`, this wrapper allocates the reference's optimum (MAXWRK, w
 - `TypeError` must supply valid `balanc`, `jobvl`, `jobvr`, `sense`
 - `RangeError` `N` must be nonnegative; leading dimensions must be at least `max(1,N)`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -272,6 +272,67 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` `N` must be nonnegative
 - `RangeError` `work` must have at least the reference's minimum number of elements from offset
 - `RangeError` `iwork` must have at least `max(0, 2*N-2)` elements from offset
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgeevxNd from '@rreusser/blahpack/lapack/dgeevx/ndarray';
+
+dgeevxNd( balanc, jobvl, jobvr, sense, A, out ) → {info: integer, ilo: number, ihi: number, abnrm: number, WR: float64ndarray, WI: float64ndarray, VL: float64ndarray, VR: float64ndarray, SCALE: float64ndarray, RCONDE: float64ndarray, RCONDV: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `balanc` | `"none" \| "permute" \| "scale" \| "both"` | `'none'`, `'permute'`, `'scale'`, or `'both'` |
+| `jobvl` | `"no-vectors" \| "compute-vectors"` | `'compute-vectors'` or `'no-vectors'` |
+| `jobvr` | `"no-vectors" \| "compute-vectors"` | `'compute-vectors'` or `'no-vectors'` |
+| `sense` | `"none" \| "eigenvalues" \| "right-vectors" \| "both"` | `'none'`, `'eigenvalues'`, `'right-vectors'`, or `'both'`<br>Rejects `!(((sense === 'none' \|\| sense === 'eigenvalues') \|\| sense === 'both') \|\| sense === 'right-vectors') \|\| ((sense === 'eigenvalues' \|\| sense === 'both') && !(jobvl === 'compute-vectors' && jobvr === 'compute-vectors'))` |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix (column-major, LDA x N) |
+| `out` | `{WR: float64ndarray, WI: float64ndarray, VL: float64ndarray, VR: float64ndarray, SCALE: float64ndarray, RCONDE: float64ndarray, RCONDV: float64ndarray}` | Output arrays to reuse (`WR`, `WI`, `VL`, `VR`, `SCALE`, `RCONDE`, `RCONDV`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `balanc`: Indicates how the input matrix should be diagonally scaled and/or permuted to improve the conditioning of its eigenvalues.
+
+  -   `= 'N'`: Do not diagonally scale or permute;
+  -   `= 'P'`: Perform permutations to make the matrix more nearly upper triangular. Do not diagonally scale;
+  -   `= 'S'`: Diagonally scale the matrix, i.e. replace A by $D \, A \, D^{-1}$, where D is a diagonal matrix chosen to make the rows and columns of A more equal in norm. Do not permute;
+  -   `= 'B'`: Both diagonally scale and permute A.
+
+  Computed reciprocal condition numbers will be for the matrix after balancing and/or permuting. Permuting does not change condition numbers (in exact arithmetic), but balancing does.
+- `jobvl`:
+
+  -   `= 'N'`: left eigenvectors of A are not computed;
+  -   `= 'V'`: left eigenvectors of A are computed. If `SENSE = 'E'` or 'B', `JOBVL` must = 'V'.
+- `jobvr`:
+
+  -   `= 'N'`: right eigenvectors of A are not computed;
+  -   `= 'V'`: right eigenvectors of A are computed. If `SENSE = 'E'` or 'B', `JOBVR` must = 'V'.
+- `sense`: Determines which reciprocal condition numbers are computed.
+
+  -   `= 'N'`: None are computed;
+  -   `= 'E'`: Computed for eigenvalues only;
+  -   `= 'V'`: Computed for right eigenvectors only;
+  -   `= 'B'`: Computed for eigenvalues and right eigenvectors.
+
+  If `SENSE = 'E'` or 'B', both left and right eigenvectors must also be computed (`JOBVL = 'V'` and `JOBVR = 'V'`).
+- `A`: On entry, the N-by-N matrix A. On exit, A has been overwritten. If `JOBVL = 'V'` or `JOBVR = 'V'`, A contains the real Schur form of the balanced version of the input matrix A.
+
+</details>
+
+**Returns** `{info: integer, ilo: number, ihi: number, abnrm: number, WR: float64ndarray, WI: float64ndarray, VL: float64ndarray, VR: float64ndarray, SCALE: float64ndarray, RCONDE: float64ndarray, RCONDV: float64ndarray}`: `info` (0, or the routine's positive status code), `ilo`, `ihi`, `abnrm`, `WR`, `WI`, `VL`, `VR`, `SCALE`, `RCONDE`, `RCONDV`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

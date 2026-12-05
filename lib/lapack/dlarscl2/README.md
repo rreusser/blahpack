@@ -46,7 +46,7 @@ dlarscl2( order, M, N, d, strideD, X, LDX ) → Float64Array
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -83,6 +83,40 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `Float64Array`: `X`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlarscl2Nd from '@rreusser/blahpack/lapack/dlarscl2/ndarray';
+
+dlarscl2Nd( d, X ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `d` | `float64ndarray`<br><sub>length M</sub> | Diagonal scaling vector of length `M` |
+| `X` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `d`: Diagonal matrix D, stored as a vector of length M.
+- `X`: On entry, the matrix X to be scaled by D. On exit, the scaled matrix.
+
+</details>
+
+**Returns** `float64ndarray`: `X`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

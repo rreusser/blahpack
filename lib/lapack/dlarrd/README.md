@@ -126,7 +126,7 @@ Computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy.
 - `TypeError` second argument must be one of the following: "block", "entire"
 - `TypeError` order argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -253,6 +253,83 @@ Computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy.
 - `TypeError` second argument must be one of the following: "block", "entire"
 - `RangeError` WORK must have at least 4\*N elements
 - `RangeError` IWORK must have at least 3\*N elements
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlarrdNd from '@rreusser/blahpack/lapack/dlarrd/ndarray';
+
+dlarrdNd(
+    range, order,
+    vl, vu, il, iu,
+    GERS,
+    reltol,
+    d,
+    e,
+    E2,
+    pivmin, nsplit,
+    ISPLIT,
+    out
+) → {info: integer, m: number, wl: number, wu: number, w: float64ndarray, WERR: float64ndarray, IBLOCK: int32ndarray, INDEXW: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `range` | `"all" \| "value" \| "index"` | `'all'`, `'value'`, or `'index'` |
+| `order` | `"block" \| "entire"` | `'block'` or `'entire'` |
+| `vl` | `number` | Lower bound (range=`'value'`) |
+| `vu` | `number` | Upper bound (range=`'value'`) |
+| `il` | `integer` | Lower index (range=`'index'`) |
+| `iu` | `integer` | Upper index (range=`'index'`) |
+| `GERS` | `float64ndarray`<br><sub>length 2 * N</sub> | Gershgorin intervals, length 2\*N |
+| `reltol` | `number` | Relative tolerance |
+| `d` | `float64ndarray`<br><sub>length N</sub> | Diagonal elements, length N |
+| `e` | `float64ndarray`<br><sub>length N - 1</sub> | Off-diagonal elements, length N-1 |
+| `E2` | `float64ndarray`<br><sub>length N - 1</sub> | Squared off-diagonal elements, length N-1 |
+| `pivmin` | `number` | Minimum pivot |
+| `nsplit` | `integer` | Number of diagonal blocks |
+| `ISPLIT` | `int32ndarray`<br><sub>length N</sub> | Splitting points, length nsplit |
+| `out` | `{w: float64ndarray, WERR: float64ndarray, IBLOCK: int32ndarray, INDEXW: int32ndarray}` | Output arrays to reuse (`w`, `WERR`, `IBLOCK`, `INDEXW`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `range`:
+
+  -   `= 'A'`: ("All")   all eigenvalues will be found.
+  -   `= 'V'`: ("Value") all eigenvalues in the half-open interval (`VL`, `VU`\] will be found.
+  -   `= 'I'`: ("Index") the `IL`-th through `IU`-th eigenvalues (of the entire matrix) will be found.
+- `order`:
+
+  -   `= 'B'`: ("By Block") the eigenvalues will be grouped by split-off block (see `IBLOCK`, `ISPLIT`) and ordered from smallest to largest within the block.
+  -   `= 'E'`: ("Entire matrix") the eigenvalues for the entire matrix will be ordered from smallest to largest.
+- `vl`: If `RANGE='V'`, the lower bound of the interval to be searched for eigenvalues. Eigenvalues less than or equal to `VL`, or greater than `VU`, will not be returned. $\mathrm{VL} < \mathrm{VU}$. Not referenced if `RANGE = 'A'` or 'I'.
+- `vu`: If `RANGE='V'`, the upper bound of the interval to be searched for eigenvalues. Eigenvalues less than or equal to `VL`, or greater than `VU`, will not be returned. $\mathrm{VL} < \mathrm{VU}$. Not referenced if `RANGE = 'A'` or 'I'.
+- `il`: If `RANGE='I'`, the index of the smallest eigenvalue to be returned. $1 \le \mathrm{IL} \le \mathrm{IU} \le N$, if $N > 0$; `IL = 1` and `IU = 0` if $N = 0$. Not referenced if `RANGE = 'A'` or 'V'.
+- `iu`: If `RANGE='I'`, the index of the largest eigenvalue to be returned. $1 \le \mathrm{IL} \le \mathrm{IU} \le N$, if $N > 0$; `IL = 1` and `IU = 0` if $N = 0$. Not referenced if `RANGE = 'A'` or 'V'.
+- `GERS`: The N Gerschgorin intervals (the i-th Gerschgorin interval is (`GERS(2*i-1)`, `GERS(2*i)`).
+- `reltol`: The minimum relative width of an interval. When an interval is narrower than `RELTOL` times the larger (in magnitude) endpoint, then it is considered to be sufficiently small, i.e., converged. Note: this should always be at least radix\*machine $\epsilon$.
+- `d`: The n diagonal elements of the tridiagonal matrix T.
+- `e`: The (n-1) off-diagonal elements of the tridiagonal matrix T.
+- `E2`: The (n-1) squared off-diagonal elements of the tridiagonal matrix T.
+- `pivmin`: The minimum pivot allowed in the Sturm sequence for T.
+- `nsplit`: The number of diagonal blocks in the matrix T. $1 \le \mathrm{NSPLIT} \le N$.
+- `ISPLIT`: The splitting points, at which T breaks up into submatrices. The first submatrix consists of rows/columns 1 to `ISPLIT(1)`, the second of rows/columns `ISPLIT(1)`+1 through `ISPLIT(2)`, etc., and the `NSPLIT`-th consists of rows/columns `ISPLIT(NSPLIT-1)`+1 through `ISPLIT(NSPLIT)=N`. (Only the first `NSPLIT` elements will actually be used, but since the user cannot know a priori what value `NSPLIT` will have, N words must be reserved for `ISPLIT`.)
+
+</details>
+
+**Returns** `{info: integer, m: number, wl: number, wu: number, w: float64ndarray, WERR: float64ndarray, IBLOCK: int32ndarray, INDEXW: int32ndarray}`: `info` (0, or the routine's positive status code), `m`, `wl`, `wu`, `w`, `WERR`, `IBLOCK`, `INDEXW`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

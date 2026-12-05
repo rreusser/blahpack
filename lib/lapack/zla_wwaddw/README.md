@@ -46,7 +46,7 @@ zla_wwaddw( N, x, strideX, y, strideY, w, strideW ) → Complex128Array
 
 - `RangeError` first argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -89,6 +89,42 @@ Adds a complex vector W into a doubled-single accumulation vector (X, Y).
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlaWwaddwNd from '@rreusser/blahpack/lapack/zla_wwaddw/ndarray';
+
+zlaWwaddwNd( x, y, w ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · High-order part of the doubled-single accumulation vector |
+| `y` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Low-order part of the doubled-single accumulation vector |
+| `w` | `complex128ndarray`<br><sub>length N</sub> | Vector to be added |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `x`: The first part of the doubled-single accumulation vector.
+- `y`: The second part of the doubled-single accumulation vector.
+- `w`: The vector to be added.
+
+</details>
+
+**Returns** `complex128ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

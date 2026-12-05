@@ -101,7 +101,7 @@ dtrsm( order, side, uplo, transa, diag, M, N, alpha, A, LDA, B, LDB ) → Float6
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` twelfth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -198,6 +198,86 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` fourth argument must be a valid diagonal type
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dtrsmNd from '@rreusser/blahpack/blas/dtrsm/ndarray';
+
+dtrsmNd( side, uplo, transa, diag, alpha, A, B ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'` or `'right'` |
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` (upper or lower triangular) |
+| `transa` | `TransposeOperation` | `'no-transpose'` or `'transpose'`<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `diag` | `DiagonalType` | `'unit'` or `'non-unit'` |
+| `alpha` | `number` | Scalar multiplier for B |
+| `A` | `float64ndarray`<br><sub>(side === 'left' ? M : N) × (side === 'left' ? M : N)</sub> | Input matrix |
+| `B` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`: On entry, `SIDE` specifies whether op( A ) appears on the left or right of X as follows:
+
+  $$
+  \mathrm{SIDE} = \text{'L'} \quad\text{or}\quad \text{'l'} \operatorname{op}( A ) \, X = \alpha \, B
+  $$
+
+  $$
+  \mathrm{SIDE} = \text{'R'} \quad\text{or}\quad \text{'r'} X \, \operatorname{op}( A ) = \alpha \, B
+  $$
+- `uplo`: On entry, `UPLO` specifies whether the matrix A is an upper or lower triangular matrix as follows:
+
+  `UPLO = 'U'` or 'u' A is an upper triangular matrix.
+
+  `UPLO = 'L'` or 'l' A is a lower triangular matrix.
+- `transa`: On entry, `TRANSA` specifies the form of op( A ) to be used in the matrix multiplication as follows:
+
+  $$
+  \mathrm{TRANSA} = \text{'N'} \quad\text{or}\quad \text{'n'} \operatorname{op}( A ) = A
+  $$
+
+  $$
+  \mathrm{TRANSA} = \text{'T'} \quad\text{or}\quad \text{'t'} \operatorname{op}( A ) = A^T
+  $$
+
+  $$
+  \mathrm{TRANSA} = \text{'C'} \quad\text{or}\quad \text{'c'} \operatorname{op}( A ) = A^T
+  $$
+- `diag`: On entry, `DIAG` specifies whether or not A is unit triangular as follows:
+
+  `DIAG = 'U'` or 'u' A is assumed to be unit triangular.
+
+  `DIAG = 'N'` or 'n' A is not assumed to be unit
+
+  triangular.
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$. When $\alpha$ is zero then A is not referenced and B need not be set before entry.
+- `A`: where k is m when `SIDE = 'L'` or 'l'
+
+  $$
+  \quad\text{and}\quad k \mathrm{is} n \quad\text{when}\quad \mathrm{SIDE} = \text{'R'} \quad\text{or}\quad \text{'r'}
+  $$
+
+  Before entry with `UPLO = 'U'` or 'u', the leading k by k upper triangular part of the array A must contain the upper triangular matrix and the strictly lower triangular part of A is not referenced. Before entry with `UPLO = 'L'` or 'l', the leading k by k lower triangular part of the array A must contain the lower triangular matrix and the strictly upper triangular part of A is not referenced. Note that when `DIAG = 'U'` or 'u', the diagonal elements of A are not referenced either, but are assumed to be unity.
+- `B`: Before entry, the leading m by n part of the array B must contain the right-hand side matrix B, and on exit is overwritten by the solution matrix X.
+
+</details>
+
+**Returns** `float64ndarray`: `B`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

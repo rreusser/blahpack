@@ -70,7 +70,7 @@ dlarrc(
 - `TypeError` first argument must be one of the following: "tridiagonal", "ldl"
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -128,6 +128,51 @@ dlarrc.strided(
 **Throws**
 
 - `TypeError` first argument must be one of the following: "tridiagonal", "ldl"
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlarrcNd from '@rreusser/blahpack/lapack/dlarrc/ndarray';
+
+dlarrcNd( jobt, vl, vu, d, e, pivmin ) → {info: integer, eigcnt: number, lcnt: number, rcnt: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobt` | `"tridiagonal" \| "ldl"` | Specifies the matrix type: `'tridiagonal'` for matrix T, `'ldl'` for matrix `L * D * L^T` |
+| `vl` | `number` | Lower bound for the eigenvalues |
+| `vu` | `number` | Upper bound for the eigenvalues |
+| `d` | `float64ndarray`<br><sub>length N</sub> | Diagonal elements (length N) |
+| `e` | `float64ndarray`<br><sub>length N</sub> | Off-diagonal elements (length N-1) |
+| `pivmin` | `number` | Minimum pivot in the Sturm sequence |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobt`:
+
+  -   `= 'T'`: Compute Sturm count for matrix T.
+  -   `= 'L'`: Compute Sturm count for matrix L D L^T.
+- `vl`: The lower bound for the eigenvalues.
+- `vu`: The upper bound for the eigenvalues.
+- `d`: `JOBT = 'T'`: The N diagonal elements of the tridiagonal matrix T. `JOBT = 'L'`: The N diagonal elements of the diagonal matrix D.
+- `e`: `JOBT = 'T'`: The N-1 offdiagonal elements of the matrix T. `JOBT = 'L'`: The N-1 offdiagonal elements of the matrix L.
+- `pivmin`: The minimum pivot in the Sturm sequence for T.
+
+</details>
+
+**Returns** `{info: integer, eigcnt: number, lcnt: number, rcnt: number}`: `info` (0, or the routine's positive status code), `eigcnt`, `lcnt`, `rcnt`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

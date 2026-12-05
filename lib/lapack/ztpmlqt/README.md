@@ -94,7 +94,7 @@ ztpmlqt(
 - `RangeError` fourth, fifth, sixth, seventh arguments must satisfy nonnegativity constraints
 - `RangeError` fourteenth argument (LDA) must be >= max(1,K) (left) or max(1,M) (right)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

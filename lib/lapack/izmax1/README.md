@@ -36,7 +36,7 @@ izmax1( N, x, strideX ) → integer
 
 **Returns** `integer`: 0-based index of the element with maximum absolute value
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -67,6 +67,38 @@ Returns a 0-based index (Fortran returns 1-based).
 </details>
 
 **Returns** `integer`: 0-based index of the element with maximum absolute value
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import izmax1Nd from '@rreusser/blahpack/lapack/izmax1/ndarray';
+
+izmax1Nd( x ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `complex128ndarray`<br><sub>length N</sub> | ZX |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `x`: The vector `ZX`. The IZMAX1 function returns the index of its first element of maximum absolute value.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

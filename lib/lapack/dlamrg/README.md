@@ -43,7 +43,7 @@ dlamrg( n1, n2, a, strideA, dtrd1, dtrd2, INDEX, strideINDEX ) → Int32Array
 
 **Returns** `Int32Array`: `INDEX`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -92,6 +92,45 @@ internally by the divide-and-conquer eigensolver.
 </details>
 
 **Returns** `Int32Array`: `INDEX`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlamrgNd from '@rreusser/blahpack/lapack/dlamrg/ndarray';
+
+dlamrgNd( n1, n2, a, dtrd1, dtrd2, out ) → int32ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `n1` | `NonNegativeInteger` | These arguments contain the respective lengths of the two sorted lists to be merged. |
+| `n2` | `NonNegativeInteger` | These arguments contain the respective lengths of the two sorted lists to be merged. |
+| `a` | `float64ndarray`<br><sub>length n1 + n2</sub> | The first N1 elements of A contain a list of numbers which are sorted in either ascending or descending order. |
+| `dtrd1` | `integer` | These are the strides to be taken through the array A. |
+| `dtrd2` | `integer` | These are the strides to be taken through the array A. |
+| `out` | `{INDEX: int32ndarray}` | Output arrays to reuse (`INDEX`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `n2`: These arguments contain the respective lengths of the two sorted lists to be merged.
+- `a`: The first `N1` elements of A contain a list of numbers which are sorted in either ascending or descending order. Likewise for the final `N2` elements.
+- `dtrd2`: These are the strides to be taken through the array A. Allowable strides are 1 and -1. They indicate whether a subset of A is sorted in ascending (DTRDx = 1) or descending (DTRDx = -1) order.
+
+</details>
+
+**Returns** `int32ndarray`: `INDEX`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

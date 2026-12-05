@@ -76,7 +76,7 @@ zla_syrcond_c(
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -146,6 +146,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlaSyrcondCNd from '@rreusser/blahpack/lapack/zla_syrcond_c/ndarray';
+
+zlaSyrcondCNd( uplo, A, AF, IPIV, c, capply ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies the operation type<br>One of `'lower'`, `'upper'`. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `AF` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `c` | `float64ndarray`<br><sub>length N</sub> | Input array |
+| `capply` | `boolean` | If `true` then access the vector C in the formula above. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`:
+
+  -   `= 'U'`: Upper triangle of A is stored;
+  -   `= 'L'`: Lower triangle of A is stored.
+- `A`: On entry, the N-by-N matrix A
+- `AF`: The block diagonal matrix D and the multipliers used to obtain the factor U or L as computed by ZSYTRF.
+- `IPIV`: Details of the interchanges and the block structure of D as determined by ZSYTRF.
+- `c`: The vector C in the formula $\operatorname{op}(A) \, \operatorname{inv}(\operatorname{diag}(C))$.
+- `capply`: If .TRUE. then access the vector C in the formula above.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

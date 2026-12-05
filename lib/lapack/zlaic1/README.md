@@ -58,7 +58,7 @@ zlaic1( job, j, x, strideX, sest, w, strideW, gamma, sestpr, s, c ) → void
 
 - `TypeError` first argument must be one of the following: "largest-singular-value", "smallest-singular-value"
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -117,6 +117,49 @@ zlaic1.strided(
 **Throws**
 
 - `TypeError` first argument must be one of the following: "largest-singular-value", "smallest-singular-value"
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlaic1Nd from '@rreusser/blahpack/lapack/zlaic1/ndarray';
+
+zlaic1Nd( job, x, sest, w, gamma ) → {sestpr: number, s: Complex128, c: Complex128}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"largest-singular-value" \| "smallest-singular-value"` | Specifies whether to estimate the largest or smallest singular value (`largest-singular-value` or `smallest-singular-value`) |
+| `x` | `complex128ndarray`<br><sub>length J</sub> | Input vector x |
+| `sest` | `number` | Estimated singular value of L |
+| `w` | `complex128ndarray`<br><sub>length J</sub> | Input vector w |
+| `gamma` | `Complex128` | Diagonal element gamma |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`:
+
+  -   `= 1`: an estimate for the largest singular value is computed.
+  -   `= 2`: an estimate for the smallest singular value is computed.
+- `x`: The j-vector x.
+- `sest`: Estimated singular value of j by j matrix L
+- `w`: The j-vector w.
+- `gamma`: The diagonal element $\gamma$.
+
+</details>
+
+**Returns** `{sestpr: number, s: Complex128, c: Complex128}`: `sestpr`, `s`, `c`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

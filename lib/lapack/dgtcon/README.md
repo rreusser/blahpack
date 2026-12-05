@@ -77,7 +77,7 @@ dgtcon(
 - `RangeError` thirteenth argument is invalid (rejected when `anorm < 0`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -158,6 +158,52 @@ condition number is computed as RCOND = 1 / (ANORM * norm(inv(A))).
 - `RangeError` eighteenth argument is invalid (rejected when `anorm < 0`)
 - `TypeError` if a string argument is not a valid option
 - `RangeError` `IWORK` must have at least `N` elements from `offsetIWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgtconNd from '@rreusser/blahpack/lapack/dgtcon/ndarray';
+
+dgtconNd( norm, DL, d, DU, DU2, IPIV, anorm ) → {info: integer, rcond: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `norm` | `"one-norm" \| "inf-norm"` | Specifies whether the 1-norm condition number or the infinity-norm condition number is required: `'one-norm'`: 1-norm; `'inf-norm'`: Infinity-norm. |
+| `DL` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) multipliers that define the matrix L from the LU factorization of A as computed by DGTTRF. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the upper triangular matrix U from the LU factorization of A. |
+| `DU` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) elements of the first superdiagonal of U. |
+| `DU2` | `float64ndarray`<br><sub>length N - 2</sub> | The (n-2) elements of the second superdiagonal of U. |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | The pivot indices; for 1 <= i <= n, row i of the matrix was interchanged with row IPIV(i) (0-based). |
+| `anorm` | `number` | If `norm === 'one-norm'`, the 1-norm of the original matrix A.<br>Rejects `anorm < 0` |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `norm`: Specifies whether the 1-norm condition number or the infinity-norm condition number is required: = '1' or 'O': 1-norm;
+
+  -   `= 'I'`: Infinity-norm.
+- `DL`: The (n-1) multipliers that define the matrix L from the LU factorization of A as computed by DGTTRF.
+- `d`: The n diagonal elements of the upper triangular matrix U from the LU factorization of A.
+- `DU`: The (n-1) elements of the first superdiagonal of U.
+- `DU2`: The (n-2) elements of the second superdiagonal of U.
+- `IPIV`: The pivot indices; for $1 \le i \le n$, row i of the matrix was interchanged with row `IPIV(i)`. `IPIV(i)` will always be either i or i+1; `IPIV(i) = i` indicates a row interchange was not required.
+- `anorm`: If `NORM = '1'` or 'O', the 1-norm of the original matrix A. If `NORM = 'I'`, the infinity-norm of the original matrix A.
+
+</details>
+
+**Returns** `{info: integer, rcond: number}`: `info` (0, or the routine's positive status code), `rcond`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

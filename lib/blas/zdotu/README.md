@@ -37,7 +37,7 @@ zdotu( N, x, strideX, y, strideY ) → Complex128
 
 **Returns** `Complex128`: unconjugated dot product
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -65,6 +65,32 @@ Forms the dot product of two complex vectors ZDOTU = Xᵀ·Y, using alternative 
 </details>
 
 **Returns** `Complex128`: unconjugated dot product
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zdotuNd from '@rreusser/blahpack/blas/zdotu/ndarray';
+
+zdotuNd( x, y ) → Complex128
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `complex128ndarray`<br><sub>length N</sub> | Storage spacing between elements of ZX. |
+| `y` | `complex128ndarray`<br><sub>length N</sub> | Storage spacing between elements of ZY. |
+
+**Returns** `Complex128`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -37,7 +37,7 @@ dswap( N, x, strideX, y, strideY ) → Float64Array
 
 **Returns** `Float64Array`: output array
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -65,6 +65,32 @@ Interchange two double-precision floating-point vectors.
 </details>
 
 **Returns** `Float64Array`: `y`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dswapNd from '@rreusser/blahpack/blas/dswap/ndarray';
+
+dswapNd( x, y ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `x` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Storage spacing between elements of DX. |
+| `y` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Storage spacing between elements of DY. |
+
+**Returns** `float64ndarray`: `y`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

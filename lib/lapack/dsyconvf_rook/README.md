@@ -95,7 +95,7 @@ dsyconvf_rook( order, uplo, way, N, A, LDA, e, strideE, IPIV, strideIPIV ) → i
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -186,6 +186,86 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid matrix triangle
 - `TypeError` second argument must be one of the following: "convert", "revert"
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsyconvfRookNd from '@rreusser/blahpack/lapack/dsyconvf_rook/ndarray';
+
+dsyconvfRookNd( uplo, way, A, e, IPIV ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies the operation type<br>One of `'lower'`, `'upper'`. |
+| `way` | `"convert" \| "revert"` | Specifies the operation type<br>One of `'convert'`, `'revert'`. |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `e` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Output array |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the details of the factorization are stored as an upper or lower triangular matrix A.
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `way`:
+
+  -   `= 'C'`: Convert
+  -   `= 'R'`: Revert
+- `A`: 1) If `WAY ='C'`:
+
+  On entry, contains factorization details in format used in DSYTRF\_ROOK:
+
+  -   a) all elements of the symmetric block diagonal matrix D on the diagonal of A and on superdiagonal (or subdiagonal) of A, and
+  -   b) If `UPLO = 'U'`: multipliers used to obtain factor U in the superdiagonal part of A. If `UPLO = 'L'`: multipliers used to obtain factor L in the superdiagonal part of A.
+
+  On exit, contains factorization details in format used in DSYTRF\_RK or DSYTRF\_BK:
+
+  -   a) ONLY diagonal elements of the symmetric block diagonal matrix D on the diagonal of A, i.e. $D(k,k) = A(k,k)$; (superdiagonal (or subdiagonal) elements of D are stored on exit in array E), and
+  -   b) If `UPLO = 'U'`: factor U in the superdiagonal part of A. If `UPLO = 'L'`: factor L in the subdiagonal part of A.
+
+  2) If `WAY = 'R'`:
+
+  On entry, contains factorization details in format used in DSYTRF\_RK or DSYTRF\_BK:
+
+  -   a) ONLY diagonal elements of the symmetric block diagonal matrix D on the diagonal of A, i.e. $D(k,k) = A(k,k)$; (superdiagonal (or subdiagonal) elements of D are stored on exit in array E), and
+  -   b) If `UPLO = 'U'`: factor U in the superdiagonal part of A. If `UPLO = 'L'`: factor L in the subdiagonal part of A.
+
+  On exit, contains factorization details in format used in DSYTRF\_ROOK:
+
+  -   a) all elements of the symmetric block diagonal matrix D on the diagonal of A and on superdiagonal (or subdiagonal) of A, and
+  -   b) If `UPLO = 'U'`: multipliers used to obtain factor U in the superdiagonal part of A. If `UPLO = 'L'`: multipliers used to obtain factor L in the superdiagonal part of A.
+- `e`: 1) If `WAY ='C'`:
+
+  On entry, just a workspace.
+
+  On exit, contains the superdiagonal (or subdiagonal) elements of the symmetric block diagonal matrix D with 1-by-1 or 2-by-2 diagonal blocks, where If `UPLO = 'U'`: $E(i) = D(i-1,i)$, $i=2$:N, `E(1)` is set to 0; If `UPLO = 'L'`: $E(i) = D(i+1,i)$, $i=1$:N-1, `E(N)` is set to 0.
+
+  2) If `WAY = 'R'`:
+
+  On entry, contains the superdiagonal (or subdiagonal) elements of the symmetric block diagonal matrix D with 1-by-1 or 2-by-2 diagonal blocks, where If `UPLO = 'U'`: $E(i) = D(i-1,i)$,$i=2$:N, `E(1)` not referenced; If `UPLO = 'L'`: $E(i) = D(i+1,i)$,$i=1$:N-1, `E(N)` not referenced.
+
+  On exit, is not changed
+- `IPIV`: On entry, details of the interchanges and the block structure of D as determined: 1) by DSYTRF\_ROOK, if `WAY ='C'`; 2) by DSYTRF\_RK (or DSYTRF\_BK), if `WAY ='R'`. The `IPIV` format is the same for all these routines.
+
+  On exit, is not changed.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -99,7 +99,7 @@ ztgevc(
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -198,6 +198,68 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "all", "backtransform", "selected"
 - `RangeError` sixth argument must be a nonnegative integer
 - `RangeError` `RWORK` must have at least `2 * N` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztgevcNd from '@rreusser/blahpack/lapack/ztgevc/ndarray';
+
+ztgevcNd( side, howmny, SELECT, S, P, VL, VR ) → {info: integer, m: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `"left" \| "right" \| "both"` | `'right'`: compute right eigenvectors only; `'left'`: compute left eigenvectors only; `'both'`: compute both right and left eigenvectors. |
+| `howmny` | `"all" \| "backtransform" \| "selected"` | `'all'`: compute all right and/or left eigenvectors; `'backtransform'`: compute all right and/or left eigenvectors, backtransformed by the matrices in VR and/or VL; `'selected'`: compute selected right and/or left eigenvectors, specified by the logical array SELECT. |
+| `SELECT` | `uint8ndarray`<br><sub>length N</sub> | Logical array of length N (used when howmny=`'selected'`) |
+| `S` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `P` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
+| `VL` | `complex128ndarray`<br><sub>N × mm</sub> | **in/out** · Input matrix |
+| `VR` | `complex128ndarray`<br><sub>N × mm</sub> | **in/out** · Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'R'`: compute right eigenvectors only;
+  -   `= 'L'`: compute left eigenvectors only;
+  -   `= 'B'`: compute both right and left eigenvectors.
+- `howmny`:
+
+  -   `= 'A'`: compute all right and/or left eigenvectors;
+  -   `= 'B'`: compute all right and/or left eigenvectors, backtransformed by the matrices in `VR` and/or `VL`;
+  -   `= 'S'`: compute selected right and/or left eigenvectors, specified by the logical array `SELECT`.
+- `SELECT`: If `HOWMNY='S'`, `SELECT` specifies the eigenvectors to be computed. The eigenvector corresponding to the j-th eigenvalue is computed if `SELECT(j)` = .TRUE.. Not referenced if `HOWMNY = 'A'` or 'B'.
+- `S`: The upper triangular matrix S from a generalized Schur factorization, as computed by ZHGEQZ.
+- `P`: The upper triangular matrix P from a generalized Schur factorization, as computed by ZHGEQZ. P must have real diagonal elements.
+- `VL`: On entry, if `SIDE = 'L'` or 'B' and `HOWMNY = 'B'`, `VL` must contain an N-by-N matrix Q (usually the unitary matrix Q of left Schur vectors returned by ZHGEQZ). On exit, if `SIDE = 'L'` or 'B', `VL` contains: if `HOWMNY = 'A'`, the matrix Y of left eigenvectors of (S,P); if `HOWMNY = 'B'`, the matrix $Q \, Y$; if `HOWMNY = 'S'`, the left eigenvectors of (S,P) specified by
+
+  -   `SELECT`, stored consecutively in the columns of
+  -   `VL`, in the same order as their eigenvalues.
+
+  Not referenced if `SIDE = 'R'`.
+- `VR`: On entry, if `SIDE = 'R'` or 'B' and `HOWMNY = 'B'`, `VR` must contain an N-by-N matrix Z (usually the unitary matrix Z of right Schur vectors returned by ZHGEQZ). On exit, if `SIDE = 'R'` or 'B', `VR` contains: if `HOWMNY = 'A'`, the matrix X of right eigenvectors of (S,P); if `HOWMNY = 'B'`, the matrix $Z \, X$; if `HOWMNY = 'S'`, the right eigenvectors of (S,P) specified by
+
+  -   `SELECT`, stored consecutively in the columns of
+  -   `VR`, in the same order as their eigenvalues.
+
+  Not referenced if `SIDE = 'L'`.
+
+</details>
+
+**Returns** `{info: integer, m: number}`: `info` (0, or the routine's positive status code), `m`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -70,7 +70,7 @@ dgebak( order, job, side, N, ilo, ihi, SCALE, strideSCALE, M, V, LDV ) → integ
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, M )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -145,6 +145,55 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
 - `RangeError` fifth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
 - `RangeError` ninth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgebakNd from '@rreusser/blahpack/lapack/dgebak/ndarray';
+
+dgebakNd( job, side, ilo, ihi, SCALE, V ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation required: `'none'`: do nothing, return immediately; `'permute'`: do backward transformation for permutation only; `'scale'`: do backward transformation for scaling only; `'both'`: do backward transformations for both permutation and scaling. JOB must be the same as the argument JOB supplied to DGEBAL. |
+| `side` | `OperationSide` | `'right'`: V contains right eigenvectors; `'left'`: V contains left eigenvectors. |
+| `ilo` | `integer` | The integers ILO and IHI determined by DGEBAL. 1 <= ILO <= IHI <= N, if N > 0.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | The integers ILO and IHI determined by DGEBAL. 1 <= ILO <= IHI <= N, if N > 0.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `SCALE` | `float64ndarray`<br><sub>length N</sub> | Details of the permutation and scaling factors, as returned by DGEBAL. |
+| `V` | `float64ndarray`<br><sub>N × M</sub> | **in/out** · On entry, the matrix of right or left eigenvectors to be transformed, as returned by DHSEIN or DTREVC. On exit, V is overwritten by the transformed eigenvectors. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies the type of backward transformation required:
+
+  -   `= 'N'`: do nothing, return immediately;
+  -   `= 'P'`: do backward transformation for permutation only;
+  -   `= 'S'`: do backward transformation for scaling only;
+  -   `= 'B'`: do backward transformations for both permutation and scaling. `JOB` must be the same as the argument `JOB` supplied to DGEBAL.
+- `side`:
+
+  -   `= 'R'`: V contains right eigenvectors;
+  -   `= 'L'`: V contains left eigenvectors.
+- `ihi`: The integers `ILO` and `IHI` determined by DGEBAL. $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$, if $N > 0$; `ILO=1` and `IHI=0`, if $N=0$.
+- `SCALE`: Details of the permutation and scaling factors, as returned by DGEBAL.
+- `V`: On entry, the matrix of right or left eigenvectors to be transformed, as returned by DHSEIN or DTREVC. On exit, V is overwritten by the transformed eigenvectors.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

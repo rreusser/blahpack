@@ -86,7 +86,7 @@ zgees(
 - `RangeError` twelfth argument is invalid (rejected when `LDVS < 1 \|\| ( jobvs === "compute-vectors" && LDVS < N )`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -180,6 +180,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` if a string argument is not a valid option
 - `RangeError` `RWORK` must have at least `N` elements from `offsetRWork`
 - `RangeError` `BWORK` must have at least `N` elements from `offsetBWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgeesNd from '@rreusser/blahpack/lapack/zgees/ndarray';
+
+zgeesNd( jobvs, sort, select, A, out ) → {info: integer, sdim: number, w: complex128ndarray, VS: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobvs` | `"no-vectors" \| "compute-vectors"` | `'no-vectors'`: Schur vectors are not computed; `'compute-vectors'`: Schur vectors are computed. |
+| `sort` | `"none" \| "sort"` | Specifies whether or not to order the eigenvalues on the diagonal of the Schur form. `'none'`: Eigenvalues are not ordered: `'sort'`: Eigenvalues are ordered (see SELECT). |
+| `select` | `Function` | SELECT must be declared EXTERNAL in the calling subroutine. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the N-by-N matrix A. On exit, A has been overwritten by its Schur form T. |
+| `out` | `{w: complex128ndarray, VS: complex128ndarray}` | Output arrays to reuse (`w`, `VS`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobvs`:
+
+  -   `= 'N'`: Schur vectors are not computed;
+  -   `= 'V'`: Schur vectors are computed.
+- `sort`: Specifies whether or not to order the eigenvalues on the diagonal of the Schur form.
+
+  -   `= 'N'`: Eigenvalues are not ordered:
+  -   `= 'S'`: Eigenvalues are ordered (see `SELECT`).
+- `select`: `SELECT` must be declared EXTERNAL in the calling subroutine. If `SORT = 'S'`, `SELECT` is used to select eigenvalues to order to the top left of the Schur form. IF `SORT = 'N'`, `SELECT` is not referenced. The eigenvalue `W(j)` is selected if `SELECT(W(j))` is true.
+- `A`: On entry, the N-by-N matrix A. On exit, A has been overwritten by its Schur form T.
+
+</details>
+
+**Returns** `{info: integer, sdim: number, w: complex128ndarray, VS: complex128ndarray}`: `info` (0, or the routine's positive status code), `sdim`, `w`, `VS`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

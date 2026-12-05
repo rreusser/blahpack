@@ -96,7 +96,7 @@ dlaed2(
 - `RangeError` fourth argument is invalid (rejected when `min( 1, trunc( N / 2 ) ) > n1 \|\| trunc( N / 2 ) < n1`)
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -193,6 +193,49 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument is invalid (rejected when `min( 1, trunc( N / 2 ) ) > n1 \|\| trunc( N / 2 ) < n1`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaed2Nd from '@rreusser/blahpack/lapack/dlaed2/ndarray';
+
+dlaed2Nd( n1, d, Q, INDXQ, rho, z, out ) → {info: integer, k: number, rho: number, DLAMBDA: float64ndarray, w: float64ndarray, Q2: float64ndarray, INDX: int32ndarray, INDXC: int32ndarray, INDXP: int32ndarray, COLTYP: int32ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `n1` | `NonNegativeInteger` | Location of the last eigenvalue in the leading sub-matrix<br>Rejects `min(1, trunc(N / 2)) > n1 \|\| trunc(N / 2) < n1` |
+| `d` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Eigenvalues of the two submatrices (length N) |
+| `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Eigenvectors (N-by-N, column-major with leading dimension LDQ) |
+| `INDXQ` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Permutation sorting each sub-problem (1-based, length N) |
+| `rho` | `number` | **in/out** · On entry, input/output (length-1 array): off-diagonal element associated with the rank-1 cut |
+| `z` | `float64ndarray`<br><sub>length N</sub> | Updating vector (length N) |
+| `out` | `{DLAMBDA: float64ndarray, w: float64ndarray, Q2: float64ndarray, INDX: int32ndarray, INDXC: int32ndarray, INDXP: int32ndarray, COLTYP: int32ndarray}` | Output arrays to reuse (`DLAMBDA`, `w`, `Q2`, `INDX`, `INDXC`, `INDXP`, `COLTYP`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `n1`: The location of the last eigenvalue in the leading sub-matrix. $\min (1,N) \le N_{1} \le N/2$.
+- `d`: On entry, D contains the eigenvalues of the two submatrices to be combined. On exit, D contains the trailing (N-K) updated eigenvalues (those which were deflated) sorted into increasing order.
+- `Q`: On entry, Q contains the eigenvectors of two submatrices in the two square blocks with corners at (1,1), (`N1`,`N1`) and (`N1`+1, `N1`+1), (N,N). On exit, Q contains the trailing (N-K) updated eigenvectors (those which were deflated) in its last N-K columns.
+- `INDXQ`: The permutation which separately sorts the two sub-problems in D into ascending order. Note that elements in the second half of this permutation must first have `N1` added to their values. Destroyed on exit.
+- `rho`: On entry, the off-diagonal element associated with the rank-1 cut which originally split the two submatrices which are now being recombined. On exit, `RHO` has been modified to the value required by DLAED3.
+- `z`: On entry, Z contains the updating vector (the last row of the first sub-eigenvector matrix and the first row of the second sub-eigenvector matrix). On exit, the contents of Z have been destroyed by the updating process.
+
+</details>
+
+**Returns** `{info: integer, k: number, rho: number, DLAMBDA: float64ndarray, w: float64ndarray, Q2: float64ndarray, INDX: int32ndarray, INDXC: int32ndarray, INDXP: int32ndarray, COLTYP: int32ndarray}`: `info` (0, or the routine's positive status code), `k`, `rho`, `DLAMBDA`, `w`, `Q2`, `INDX`, `INDXC`, `INDXP`, `COLTYP`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

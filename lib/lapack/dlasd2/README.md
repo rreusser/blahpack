@@ -116,7 +116,7 @@ dlasd2(
 - `RangeError` twenty-first argument must be greater than or equal to `NL + NR + 1 + SQRE` (column-major)
 - `RangeError` twenty-first argument must be greater than or equal to `max( 1, NL + NR + 1 )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

@@ -58,7 +58,7 @@ Reduces a complex M-by-N (M <= N) upper trapezoidal matrix `A` to upper triangul
 - `RangeError` `N` must be greater than or equal to `M`
 - `RangeError` `LDA` must satisfy the layout constraint
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -110,6 +110,39 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` `M` must be a nonnegative integer
 - `RangeError` `N` must be a nonnegative integer
 - `RangeError` `N` must be greater than or equal to `M`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import ztzrzfNd from '@rreusser/blahpack/lapack/ztzrzf/ndarray';
+
+ztzrzfNd( A, out ) → {info: integer, TAU: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+| `out` | `{TAU: complex128ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `A`: On entry, the leading M-by-N upper trapezoidal part of the array A must contain the matrix to be factorized. On exit, the leading M-by-M upper triangular part of A contains the upper triangular matrix R, and elements M+1 to N of the first M rows of A, with the array `TAU`, represent the unitary matrix Z as a product of M elementary reflectors.
+
+</details>
+
+**Returns** `{info: integer, TAU: complex128ndarray}`: `info` (0, or the routine's positive status code), `TAU`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

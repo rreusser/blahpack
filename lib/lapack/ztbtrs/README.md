@@ -74,7 +74,7 @@ ztbtrs( order, uplo, trans, diag, N, kd, nrhs, AB, LDAB, B, LDB ) → info: inte
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

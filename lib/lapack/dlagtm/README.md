@@ -78,7 +78,7 @@ dlagtm(
 - `TypeError` second argument must be a valid transpose operation
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -160,6 +160,56 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `TypeError` first argument must be a valid transpose operation
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlagtmNd from '@rreusser/blahpack/lapack/dlagtm/ndarray';
+
+dlagtmNd( trans, alpha, DL, d, DU, X, beta, B ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | Specifies the operation applied to A. `'no-transpose'`: No transpose, B := alpha \* A \* X + beta \* B `'transpose'`: Transpose, B := alpha \* A'\* X + beta \* B |
+| `alpha` | `number` | The scalar alpha. |
+| `DL` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) sub-diagonal elements of T. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | The diagonal elements of T. |
+| `DU` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) super-diagonal elements of T. |
+| `X` | `float64ndarray`<br><sub>max(N, 1) × nrhs</sub> | The N by NRHS matrix X. |
+| `beta` | `number` | The scalar beta. |
+| `B` | `float64ndarray`<br><sub>max(N, 1) × nrhs</sub> | **in/out** · On entry, the N by NRHS matrix B. On exit, B is overwritten by the matrix expression B := alpha \* A \* X + beta \* B. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the operation applied to A.
+
+  -   `= 'N'`: No transpose, B := $\alpha \, A \, X + \beta \, B$
+  -   `= 'T'`: Transpose,    B := $\alpha \, A$'\* $X + \beta \, B$
+  -   `= 'C'`: Conjugate transpose = Transpose
+- `alpha`: The scalar $\alpha$. `ALPHA` must be 0., 1., or -1.; otherwise, it is assumed to be 0.
+- `DL`: The (n-1) sub-diagonal elements of T.
+- `d`: The diagonal elements of T.
+- `DU`: The (n-1) super-diagonal elements of T.
+- `X`: The N by `NRHS` matrix X.
+- `beta`: The scalar $\beta$. `BETA` must be 0., 1., or -1.; otherwise, it is assumed to be 1.
+- `B`: On entry, the N by `NRHS` matrix B. On exit, B is overwritten by the matrix expression B := $\alpha \, A \, X + \beta \, B$.
+
+</details>
+
+**Returns** `float64ndarray`: `B`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

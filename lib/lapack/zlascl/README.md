@@ -65,7 +65,7 @@ zlascl( order, type, kl, ku, cfrom, cto, M, N, A, LDA ) → integer
 - `RangeError` tenth argument is invalid (column-major: rejected when `( type === "general" ? 0 : ( type === "lower" ? 1 : ( type === "upper" ? 2 : ( type === "upper-hessenberg" ? 3 : ( type === "lower-band" ? 4 : ( type === "upper-band" ? 5 : 6 ) ) ) ) ) ) <= 3 && LDA < max( 1, M )`)
 - `RangeError` tenth argument is invalid (row-major: rejected when `( type === "general" ? 0 : ( type === "lower" ? 1 : ( type === "upper" ? 2 : ( type === "upper-hessenberg" ? 3 : ( type === "lower-band" ? 4 : ( type === "upper-band" ? 5 : 6 ) ) ) ) ) ) <= 3 && LDA < max( 1, N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

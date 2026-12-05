@@ -87,7 +87,7 @@ zhegv(
 - `RangeError` ninth argument must be greater than or equal to `max( 1, N )`
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -175,6 +175,61 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` third argument must be a valid matrix triangle
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` `RWORK` must have at least `max( 1, 3 * N - 2 )` elements from `offsetRWork`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zhegvNd from '@rreusser/blahpack/lapack/zhegv/ndarray';
+
+zhegvNd( itype, jobz, uplo, A, B, out ) → {info: integer, w: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `itype` | `integer` | Specifies the problem type to be solved: = 1: A\*x = (lambda)\*B\*x = 2: A\*B\*x = (lambda)\*x = 3: B\*A\*x = (lambda)\*x.<br>Rejects `itype < 1 \|\| itype > 3` |
+| `jobz` | `"no-vectors" \| "compute-vectors"` | `'no-vectors'`: Compute eigenvalues only; `'compute-vectors'`: Compute eigenvalues and eigenvectors. |
+| `uplo` | `MatrixTriangle` | `'upper'`: Upper triangles of A and B are stored; `'lower'`: Lower triangles of A and B are stored. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the Hermitian matrix A. On exit, if `jobz === 'compute-vectors'`, then if INFO = 0, A contains the matrix Z of eigenvectors. |
+| `B` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the Hermitian positive definite matrix B. On exit, if INFO <= N, the part of B containing the matrix is overwritten by the triangular factor U or L from the Cholesky factorization B = U\*\*H\*U or B = L\*L\*\*H. |
+| `out` | `{w: float64ndarray}` | Output arrays to reuse (`w`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `itype`: Specifies the problem type to be solved:
+
+  -   `= 1`: $A \, x = (\lambda ) \, B \, x$
+  -   `= 2`: $A \, B \, x = (\lambda ) \, x$
+  -   `= 3`: $B \, A \, x = (\lambda ) \, x$
+- `jobz`:
+
+  -   `= 'N'`: Compute eigenvalues only;
+  -   `= 'V'`: Compute eigenvalues and eigenvectors.
+- `uplo`:
+
+  -   `= 'U'`: Upper triangles of A and B are stored;
+  -   `= 'L'`: Lower triangles of A and B are stored.
+- `A`: On entry, the Hermitian matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of A contains the upper triangular part of the matrix A. If `UPLO = 'L'`, the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A.
+
+  On exit, if `JOBZ = 'V'`, then if `INFO = 0`, A contains the matrix Z of eigenvectors. The eigenvectors are normalized as follows: if `ITYPE = 1` or 2, $Z^H \, B \, Z = I$; if `ITYPE = 3`, $Z^H \, \operatorname{inv}(B) \, Z = I$. If `JOBZ = 'N'`, then on exit the upper triangle (if `UPLO='U'`) or the lower triangle (if `UPLO='L'`) of A, including the diagonal, is destroyed.
+- `B`: On entry, the Hermitian positive definite matrix B. If `UPLO = 'U'`, the leading N-by-N upper triangular part of B contains the upper triangular part of the matrix B. If `UPLO = 'L'`, the leading N-by-N lower triangular part of B contains the lower triangular part of the matrix B.
+
+  On exit, if $\mathrm{INFO} \le N$, the part of B containing the matrix is overwritten by the triangular factor U or L from the Cholesky factorization $B = U^H \, U$ or $B = L \, L^H$.
+
+</details>
+
+**Returns** `{info: integer, w: float64ndarray}`: `info` (0, or the routine's positive status code), `w`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

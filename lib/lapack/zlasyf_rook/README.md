@@ -74,7 +74,7 @@ zlasyf_rook( order, uplo, N, nb, kb, A, LDA, IPIV, strideIPIV, W, LDW ) → inte
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -147,6 +147,46 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlasyfRookNd from '@rreusser/blahpack/lapack/zlasyf_rook/ndarray';
+
+zlasyfRookNd( uplo, nb, A, out ) → {info: integer, kb: number, IPIV: int32ndarray, W: complex128ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | `'upper'` or `'lower'` |
+| `nb` | `NonNegativeInteger` | Maximum number of columns to factor |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input/output complex symmetric matrix |
+| `out` | `{IPIV: int32ndarray, W: complex128ndarray}` | Output arrays to reuse (`IPIV`, `W`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the upper or lower triangular part of the symmetric matrix A is stored:
+
+  -   `= 'U'`: Upper triangular
+  -   `= 'L'`: Lower triangular
+- `nb`: The maximum number of columns of the matrix A that should be factored. `NB` should be at least 2 to allow for 2-by-2 pivot blocks.
+- `A`: On entry, the symmetric matrix A. If `UPLO = 'U'`, the leading n-by-n upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading n-by-n lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced. On exit, A contains details of the partial factorization.
+
+</details>
+
+**Returns** `{info: integer, kb: number, IPIV: int32ndarray, W: complex128ndarray}`: `info` (0, or the routine's positive status code), `kb`, `IPIV`, `W`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

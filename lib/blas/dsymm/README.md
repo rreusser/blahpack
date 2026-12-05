@@ -82,7 +82,7 @@ dsymm( order, side, uplo, M, N, alpha, A, LDA, B, LDB, beta, C, LDC ) → Float6
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -162,6 +162,66 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be a valid matrix triangle
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dsymmNd from '@rreusser/blahpack/blas/dsymm/ndarray';
+
+dsymmNd( side, uplo, alpha, A, B, beta, C ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | Whether the symmetric matrix A appears on the left or right in the operation as follows: `side === 'left'` C := alpha\*A\*B + beta\*C, `side === 'right'` C := alpha\*B\*A + beta\*C. |
+| `uplo` | `MatrixTriangle` | Whether the upper or lower triangular part of the symmetric matrix A is to be referenced as follows: `uplo === 'upper'` Only the upper triangular part of the symmetric matrix is to be referenced. `uplo === 'lower'` Only the lower triangular part of the symmetric matrix is to be referenced. |
+| `alpha` | `number` | The scalar alpha. |
+| `A` | `float64ndarray`<br><sub>(side === 'left' ? M : N) × (side === 'left' ? M : N)</sub> | M when `side === 'left'` and is n otherwise. |
+| `B` | `float64ndarray`<br><sub>M × N</sub> | Before entry, the leading m by n part of the array B must contain the matrix B. |
+| `beta` | `number` | The scalar beta. |
+| `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Before entry, the leading m by n part of the array C must contain the matrix C, except when beta is zero, in which case C need not be set on entry. On exit, the array C is overwritten by the m by n updated matrix. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`: On entry, `SIDE` specifies whether the symmetric matrix A appears on the left or right in the operation as follows:
+
+  $$
+  \mathrm{SIDE} = \text{'L'} \quad\text{or}\quad \text{'l'} C := \alpha \, A \, B + \beta \, C
+  $$
+
+  $$
+  \mathrm{SIDE} = \text{'R'} \quad\text{or}\quad \text{'r'} C := \alpha \, B \, A + \beta \, C
+  $$
+- `uplo`: On entry, `UPLO` specifies whether the upper or lower triangular part of the symmetric matrix A is to be referenced as follows:
+
+  `UPLO = 'U'` or 'u' Only the upper triangular part of the
+
+  symmetric matrix is to be referenced.
+
+  `UPLO = 'L'` or 'l' Only the lower triangular part of the
+
+  symmetric matrix is to be referenced.
+- `alpha`: On entry, `ALPHA` specifies the scalar $\alpha$.
+- `A`: m when `SIDE = 'L'` or 'l' and is n otherwise. Before entry with `SIDE = 'L'` or 'l', the m by m part of the array A must contain the symmetric matrix, such that when `UPLO = 'U'` or 'u', the leading m by m upper triangular part of the array A must contain the upper triangular part of the symmetric matrix and the strictly lower triangular part of A is not referenced, and when `UPLO = 'L'` or 'l', the leading m by m lower triangular part of the array A must contain the lower triangular part of the symmetric matrix and the strictly upper triangular part of A is not referenced. Before entry with `SIDE = 'R'` or 'r', the n by n part of the array A must contain the symmetric matrix, such that when `UPLO = 'U'` or 'u', the leading n by n upper triangular part of the array A must contain the upper triangular part of the symmetric matrix and the strictly lower triangular part of A is not referenced, and when `UPLO = 'L'` or 'l', the leading n by n lower triangular part of the array A must contain the lower triangular part of the symmetric matrix and the strictly upper triangular part of A is not referenced.
+- `B`: Before entry, the leading m by n part of the array B must contain the matrix B.
+- `beta`: On entry, `BETA` specifies the scalar $\beta$. When `BETA` is supplied as zero then C need not be set on input.
+- `C`: Before entry, the leading m by n part of the array C must contain the matrix C, except when $\beta$ is zero, in which case C need not be set on entry. On exit, the array C is overwritten by the m by n updated matrix.
+
+</details>
+
+**Returns** `float64ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

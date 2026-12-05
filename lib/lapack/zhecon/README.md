@@ -59,7 +59,7 @@ zhecon( order, uplo, N, A, LDA, IPIV, strideIPIV, anorm, rcond, WORK ) → integ
 - `RangeError` eighth argument is invalid (rejected when `anorm < 0`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -127,6 +127,47 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` tenth argument is invalid (rejected when `anorm < 0`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zheconNd from '@rreusser/blahpack/lapack/zhecon/ndarray';
+
+zheconNd( uplo, A, IPIV, anorm ) → {info: integer, rcond: number}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether the details of the factorization are stored as an upper or lower triangular matrix. `'upper'`: Upper triangular, form is A = U\*D\*U\*\*H; `'lower'`: Lower triangular, form is A = L\*D\*L\*\*H. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | The block diagonal matrix D and the multipliers used to obtain the factor U or L as computed by ZHETRF. |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Details of the interchanges and the block structure of D as determined by ZHETRF (0-based). |
+| `anorm` | `number` | The 1-norm of the original matrix A.<br>Rejects `anorm < 0` |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the details of the factorization are stored as an upper or lower triangular matrix.
+
+  -   `= 'U'`: Upper triangular, form is $A = U \, D \, U^H$;
+  -   `= 'L'`: Lower triangular, form is $A = L \, D \, L^H$.
+- `A`: The block diagonal matrix D and the multipliers used to obtain the factor U or L as computed by ZHETRF.
+- `IPIV`: Details of the interchanges and the block structure of D as determined by ZHETRF.
+- `anorm`: The 1-norm of the original matrix A.
+
+</details>
+
+**Returns** `{info: integer, rcond: number}`: `info` (0, or the routine's positive status code), `rcond`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

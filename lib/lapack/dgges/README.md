@@ -119,7 +119,7 @@ of size `N` elements. Only used when `sort='sort'`.
 - `RangeError` nineteenth argument is invalid (rejected when `LDVSL < 1 \|\| ( ( jobvsl === "compute-vectors" ) && LDVSL < N )`)
 - `RangeError` twenty-first argument is invalid (rejected when `LDVSR < 1 \|\| ( ( jobvsr === "compute-vectors" ) && LDVSR < N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -229,6 +229,60 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` WORK must have sufficient elements
 - `RangeError` BWORK must have sufficient elements
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dggesNd from '@rreusser/blahpack/lapack/dgges/ndarray';
+
+dggesNd( jobvsl, jobvsr, sort, selctg, A, B, out ) → {info: integer, sdim: number, ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray, VSL: float64ndarray, VSR: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jobvsl` | `"no-vectors" \| "compute-vectors"` | `'compute-vectors'` to compute left Schur vectors, `'no-vectors'` to not |
+| `jobvsr` | `"no-vectors" \| "compute-vectors"` | `'compute-vectors'` to compute right Schur vectors, `'no-vectors'` to not |
+| `sort` | `"none" \| "sort"` | `'sort'` to order eigenvalues, `'none'` to not |
+| `selctg` | `Function` | Selection function `(alphar, alphai, beta) => boolean` |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix A (N x N), overwritten by Schur form S on exit |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix B (N x N), overwritten by triangular form T on exit |
+| `out` | `{ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray, VSL: float64ndarray, VSR: float64ndarray}` | Output arrays to reuse (`ALPHAR`, `ALPHAI`, `BETA`, `VSL`, `VSR`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `jobvsl`:
+
+  -   `= 'N'`: do not compute the left Schur vectors;
+  -   `= 'V'`: compute the left Schur vectors.
+- `jobvsr`:
+
+  -   `= 'N'`: do not compute the right Schur vectors;
+  -   `= 'V'`: compute the right Schur vectors.
+- `sort`: Specifies whether or not to order the eigenvalues on the diagonal of the generalized Schur form.
+
+  -   `= 'N'`: Eigenvalues are not ordered;
+  -   `= 'S'`: Eigenvalues are ordered (see `SELCTG`);
+- `selctg`: `SELCTG` must be declared EXTERNAL in the calling subroutine. If `SORT = 'N'`, `SELCTG` is not referenced. If `SORT = 'S'`, `SELCTG` is used to select eigenvalues to sort to the top left of the Schur form. An eigenvalue (`ALPHAR(j)`+`ALPHAI(j)`)/`BETA(j)` is selected if `SELCTG(ALPHAR(j),ALPHAI(j),BETA(j))` is true; i.e. if either one of a complex conjugate pair of eigenvalues is selected, then both complex eigenvalues are selected.
+
+  Note that in the ill-conditioned case, a selected complex eigenvalue may no longer satisfy SELCTG(`ALPHAR(j)`,`ALPHAI(j)`, `BETA(j)`) = .TRUE. after ordering. `INFO` is to be set to N+2 in this case.
+- `A`: On entry, the first of the pair of matrices. On exit, A has been overwritten by its generalized Schur form S.
+- `B`: On entry, the second of the pair of matrices. On exit, B has been overwritten by its generalized Schur form T.
+
+</details>
+
+**Returns** `{info: integer, sdim: number, ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray, VSL: float64ndarray, VSR: float64ndarray}`: `info` (0, or the routine's positive status code), `sdim`, `ALPHAR`, `ALPHAI`, `BETA`, `VSL`, `VSR`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

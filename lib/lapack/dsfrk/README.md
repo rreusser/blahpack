@@ -87,7 +87,7 @@ dsfrk( order, transr, uplo, trans, N, K, alpha, A, LDA, beta, C, strideC ) → F
 - `RangeError` ninth argument must be greater than or equal to `max( 1, trans === 'no-transpose' ? K : N )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

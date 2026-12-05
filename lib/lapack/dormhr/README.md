@@ -83,7 +83,7 @@ dormhr(
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -167,6 +167,55 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, side === "left" ? M : N )`)
 - `RangeError` sixth argument is invalid (rejected when `ihi < min( ilo, side === "left" ? M : N ) \|\| ihi > ( side === "left" ? M : N )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dormhrNd from '@rreusser/blahpack/lapack/dormhr/ndarray';
+
+dormhrNd( side, trans, ilo, ihi, A, TAU, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'`: apply Q or Q\*\*T from the Left; `'right'`: apply Q or Q\*\*T from the Right. |
+| `trans` | `"no-transpose" \| "transpose"` | `'no-transpose'`: No transpose, apply Q; `'transpose'`: Transpose, apply Q\*\*T. |
+| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD.<br>Rejects `ilo < 1 \|\| ilo > max(1, side === 'left' ? M : N)` |
+| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD.<br>Rejects `ihi < min(ilo, side === 'left' ? M : N) \|\| ihi > (side === 'left' ? M : N)` |
+| `A` | `float64ndarray`<br><sub>(side === 'left' ? M : N) × (side === 'left' ? M : N)</sub> | The vectors which define the elementary reflectors, as returned by DGEHRD. |
+| `TAU` | `float64ndarray`<br><sub>length (side === 'left') ? M - 1 : N - 1</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by DGEHRD. |
+| `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · On entry, the M-by-N matrix C. On exit, C is overwritten by Q\*C or Q\*\*T\*C or C\*Q\*\*T or C\*Q. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: apply Q or $Q^T$ from the Left;
+  -   `= 'R'`: apply Q or $Q^T$ from the Right.
+- `trans`:
+
+  -   `= 'N'`: No transpose, apply Q;
+  -   `= 'T'`: Transpose, apply $Q^T$.
+- `ihi`: `ILO` and `IHI` must have the same values as in the previous call of DGEHRD. Q is equal to the unit matrix except in the submatrix Q(ilo+1:ihi,ilo+1:ihi). If `SIDE = 'L'`, then $1 \le \mathrm{ILO} \le \mathrm{IHI} \le M$, if $M > 0$, and `ILO = 1` and `IHI = 0`, if $M = 0$; if `SIDE = 'R'`, then $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$, if $N > 0$, and `ILO = 1` and `IHI = 0`, if $N = 0$.
+- `A`: (`LDA`,N) if `SIDE = 'R'` The vectors which define the elementary reflectors, as returned by DGEHRD.
+- `TAU`: (N-1) if `SIDE = 'R'` `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by DGEHRD.
+- `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

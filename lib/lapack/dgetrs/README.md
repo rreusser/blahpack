@@ -61,7 +61,7 @@ dgetrs( order, trans, N, nrhs, A, LDA, IPIV, strideIPIV, B, LDB ) → info: inte
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` tenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -119,6 +119,48 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid transpose operation
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dgetrsNd from '@rreusser/blahpack/lapack/dgetrs/ndarray';
+
+dgetrsNd( trans, A, IPIV, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `trans` | `TransposeOperation` | `'no-transpose'` or `'transpose'`<br>One of `'conjugate-transpose'`, `'no-transpose'`, `'transpose'`. |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | LU-factored N-by-N matrix (from dgetrf) |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices (0-based) |
+| `B` | `float64ndarray`<br><sub>N × nrhs</sub> | **in/out** · Right-hand side matrix, overwritten with solution |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `trans`: Specifies the form of the system of equations:
+
+  -   `= 'N'`: $A \, X = B$  (No transpose)
+  -   `= 'T'`: $A^T \, X = B$  (Transpose)
+  -   `= 'C'`: $A^T \, X = B$  (Conjugate transpose = Transpose)
+- `A`: The factors L and U from the factorization $A = P \, L \, U$ as computed by DGETRF.
+- `IPIV`: The pivot indices from DGETRF; for $1 \le i \le N$, row i of the matrix was interchanged with row `IPIV(i)`.
+- `B`: On entry, the right hand side matrix B. On exit, the solution matrix X.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

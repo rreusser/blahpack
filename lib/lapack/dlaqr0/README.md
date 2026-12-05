@@ -75,7 +75,7 @@ dlaqr0(
 
 - `TypeError` first argument must be a valid order
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -152,6 +152,51 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 </details>
 
 **Returns** `integer`: info (0=success, >0=convergence failure at that index)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaqr0Nd from '@rreusser/blahpack/lapack/dlaqr0/ndarray';
+
+dlaqr0Nd( wantt, wantz, ilo, H, iloz, ihiz, Z, out ) → {info: integer, WR: float64ndarray, WI: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `wantt` | `boolean` | = `true` : the full Schur form T is required; = `false`: only eigenvalues are required. |
+| `wantz` | `boolean` | = `true` : the matrix of Schur vectors Z is required; = `false`: Schur vectors are not required. |
+| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N and, if ILO > 1, H(ILO,ILO-1) is zero. |
+| `H` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper Hessenberg matrix H. On exit, if INFO = 0 and WANTT is `true`, then H contains the upper quasi-triangular matrix T from the Schur decomposition (the Schur form); 2-by-2 diagonal blocks (corresponding to complex conjugate pairs of eigenvalues) are returned in standard form, with H(i,i) = H(i+1,i+1) and H(i+1,i)\*H(i,i+1) < 0. |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
+| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
+| `Z` | `float64ndarray`<br><sub>ihiz × ihi</sub> | **in/out** · If WANTZ is `false`, then Z is not referenced. |
+| `out` | `{WR: float64ndarray, WI: float64ndarray}` | Output arrays to reuse (`WR`, `WI`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `wantt`: = .TRUE. : the full Schur form T is required; = .FALSE.: only eigenvalues are required.
+- `wantz`: = .TRUE. : the matrix of Schur vectors Z is required; = .FALSE.: Schur vectors are not required.
+- `H`: On entry, the upper Hessenberg matrix H. On exit, if `INFO = 0` and `WANTT` is .TRUE., then H contains the upper quasi-triangular matrix T from the Schur decomposition (the Schur form); 2-by-2 diagonal blocks (corresponding to complex conjugate pairs of eigenvalues) are returned in standard form, with $H(i,i) = H(i+1,i+1)$ and $H(i+1,i) \, H(i,i+1) < 0$. If `INFO = 0` and `WANTT` is .FALSE., then the contents of H are unspecified on exit. (The output value of H when $\mathrm{INFO} > 0$ is given under the description of `INFO` below.)
+
+  This subroutine may explicitly set $H(i,j) = 0$ for $i > j$ and $j = 1$, 2, ... `ILO`-1 or $j = \mathrm{IHI}+1$, `IHI`+2, ... N.
+- `ihiz`: Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \le \mathrm{ILOZ} \le \mathrm{ILO}$; $\mathrm{IHI} \le \mathrm{IHIZ} \le N$.
+- `Z`: If `WANTZ` is .FALSE., then Z is not referenced. If `WANTZ` is .TRUE., then `Z(ILO:IHI,ILOZ:IHIZ)` is replaced by $Z(\mathrm{ILO}:\mathrm{IHI},\mathrm{ILOZ}:\mathrm{IHIZ}) \, U$ where U is the orthogonal Schur factor of `H(ILO:IHI,ILO:IHI)`. (The output value of Z when $\mathrm{INFO} > 0$ is given under the description of `INFO` below.)
+
+</details>
+
+**Returns** `{info: integer, WR: float64ndarray, WI: float64ndarray}`: `info` (0, or the routine's positive status code), `WR`, `WI`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

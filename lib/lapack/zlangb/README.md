@@ -53,7 +53,7 @@ zlangb( order, norm, N, KL, KU, AB, LDAB, WORK ) → number
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` seventh argument must be greater than or equal to `max( 1, KL + KU + 1 )` (column-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -99,6 +99,44 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `TypeError` first argument must be one of the following: "one-norm", "max", "inf-norm", "frobenius"
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlangbNd from '@rreusser/blahpack/lapack/zlangb/ndarray';
+
+zlangbNd( norm, kl, ku, AB ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `norm` | `"one-norm" \| "max" \| "inf-norm" \| "frobenius"` | Norm type |
+| `kl` | `NonNegativeInteger` | Number of sub-diagonals |
+| `ku` | `NonNegativeInteger` | Number of super-diagonals |
+| `AB` | `complex128ndarray`<br><sub>(kl + ku + 1) × N</sub> | Band matrix in band storage |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `norm`: Specifies the value to be returned in ZLANGB as described above.
+- `kl`: The number of sub-diagonals of the matrix A. $\mathrm{KL} \ge 0$.
+- `ku`: The number of super-diagonals of the matrix A. $\mathrm{KU} \ge 0$.
+- `AB`: The band matrix A, stored in rows 1 to `KL`+`KU`+1. The j-th column of A is stored in the j-th column of the array `AB` as follows: `AB(ku+1+i-j,j) = A(i,j)` for $\max (1,j-\mathrm{ku}) \le i \le \min (n,j+\mathrm{kl})$.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

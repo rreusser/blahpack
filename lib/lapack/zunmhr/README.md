@@ -83,7 +83,7 @@ zunmhr(
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -167,6 +167,55 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, side === "left" ? M : N )`)
 - `RangeError` sixth argument is invalid (rejected when `ihi < min( ilo, side === "left" ? M : N ) \|\| ihi > ( side === "left" ? M : N )`)
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zunmhrNd from '@rreusser/blahpack/lapack/zunmhr/ndarray';
+
+zunmhrNd( side, trans, ilo, ihi, A, TAU, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'`: apply Q or Q\*\*H from the Left; `'right'`: apply Q or Q\*\*H from the Right. |
+| `trans` | `"no-transpose" \| "conjugate-transpose"` | `'no-transpose'`: apply Q (No transpose) `'conjugate-transpose'`: apply Q\*\*H (Conjugate transpose) |
+| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD.<br>Rejects `ilo < 1 \|\| ilo > max(1, side === 'left' ? M : N)` |
+| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD.<br>Rejects `ihi < min(ilo, side === 'left' ? M : N) \|\| ihi > (side === 'left' ? M : N)` |
+| `A` | `complex128ndarray`<br><sub>(side === 'left' ? M : N) × (side === 'left' ? M : N)</sub> | The vectors which define the elementary reflectors, as returned by ZGEHRD. |
+| `TAU` | `complex128ndarray`<br><sub>length (side === 'left') ? M - 1 : N - 1</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by ZGEHRD. |
+| `C` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · On entry, the M-by-N matrix C. On exit, C is overwritten by Q\*C or Q\*\*H\*C or C\*Q\*\*H or C\*Q. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: apply Q or $Q^H$ from the Left;
+  -   `= 'R'`: apply Q or $Q^H$ from the Right.
+- `trans`:
+
+  -   `= 'N'`: apply Q  (No transpose)
+  -   `= 'C'`: apply $Q^H$ (Conjugate transpose)
+- `ihi`: `ILO` and `IHI` must have the same values as in the previous call of ZGEHRD. Q is equal to the unit matrix except in the submatrix Q(ilo+1:ihi,ilo+1:ihi). If `SIDE = 'L'`, then $1 \le \mathrm{ILO} \le \mathrm{IHI} \le M$, if $M > 0$, and `ILO = 1` and `IHI = 0`, if $M = 0$; if `SIDE = 'R'`, then $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$, if $N > 0$, and `ILO = 1` and `IHI = 0`, if $N = 0$.
+- `A`: (`LDA`,N) if `SIDE = 'R'` The vectors which define the elementary reflectors, as returned by ZGEHRD.
+- `TAU`: (N-1) if `SIDE = 'R'` `TAU(i)` must contain the scalar factor of the elementary reflector H(i), as returned by ZGEHRD.
+- `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^H \, C$ or $C \, Q^H$ or $C \, Q$.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -39,7 +39,7 @@ dlaruv( iseed, strideISEED, N, x, strideX ) → Float64Array
 
 **Returns** `Float64Array`: `x`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -73,6 +73,41 @@ with 12 bits per element.
 </details>
 
 **Returns** `Float64Array`: `x`
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dlaruvNd from '@rreusser/blahpack/lapack/dlaruv/ndarray';
+
+dlaruvNd( ISEED, N, out ) → float64ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ISEED` | `int32ndarray`<br><sub>length 4</sub> | **in/out** · On entry, the seed of the random number generator; the array elements must be between 0 and 4095, and ISEED(4) must be odd. On exit, the seed is updated (0-based). |
+| `N` | `NonNegativeInteger` | The number of random numbers to be generated. |
+| `out` | `{x: float64ndarray}` | Output arrays to reuse (`x`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `ISEED`: On entry, the seed of the random number generator; the array elements must be between 0 and 4095, and `ISEED(4)` must be odd. On exit, the seed is updated.
+- `N`: The number of random numbers to be generated. $N \le 128$.
+
+</details>
+
+**Returns** `float64ndarray`: `x`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

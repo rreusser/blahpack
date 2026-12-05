@@ -80,7 +80,7 @@ Overwrites a complex M-by-N matrix C with `op(Q)*C` or `C*op(Q)`, where Q is a c
 - `RangeError` fourth, fifth, and sixth arguments must be nonnegative integers
 - `RangeError` sixth argument (K) must satisfy K <= M when side='left' or K <= N when side='right'
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -156,6 +156,54 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` sixth argument is invalid (rejected when `mb < 1 \|\| ( mb > K && K > 0 )`)
 - `RangeError` third, fourth, fifth, sixth arguments must satisfy positivity/range constraints
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgemlqtNd from '@rreusser/blahpack/lapack/zgemlqt/ndarray';
+
+zgemlqtNd( side, trans, mb, V, T, C ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `side` | `OperationSide` | `'left'` to apply Q from the left, `'right'` from the right |
+| `trans` | `"no-transpose" \| "conjugate-transpose"` | `'no-transpose'` for Q, `'conjugate-transpose'` for Q^H |
+| `mb` | `integer` | Block size used to build T<br>Rejects `mb < 1 \|\| (mb > K && K > 0)` |
+| `V` | `complex128ndarray`<br><sub>K × (side === 'left' ? M : N)</sub> | Reflector vectors from `zgelqt` |
+| `T` | `complex128ndarray`<br><sub>mb × K</sub> | Block triangular factors from `zgelqt` |
+| `C` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `side`:
+
+  -   `= 'L'`: apply Q or $Q^H$ from the Left;
+  -   `= 'R'`: apply Q or $Q^H$ from the Right.
+- `trans`:
+
+  -   `= 'N'`: No transpose, apply Q;
+  -   `= 'C'`: Conjugate transpose, apply $Q^H$.
+- `mb`: The block size used for the storage of T. $K \ge \mathrm{MB} \ge 1$. This must be the same value of `MB` used to generate T in ZGELQT.
+- `V`: (`LDV`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by ZGELQT in the first K rows of its array argument A.
+- `T`: The upper triangular factors of the block reflectors as returned by ZGELQT, stored as a `MB`-by-K matrix.
+- `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by Q C, $Q^H$ C, C $Q^H$ or C Q.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

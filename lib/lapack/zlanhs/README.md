@@ -46,7 +46,7 @@ zlanhs( order, norm, N, A, LDA, WORK ) → number
 - `TypeError` first argument must be a valid order
 - `TypeError` second argument must be one of the following: "one-norm", "max", "inf-norm", "frobenius"
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -89,6 +89,40 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be one of the following: "one-norm", "max", "inf-norm", "frobenius"
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlanhsNd from '@rreusser/blahpack/lapack/zlanhs/ndarray';
+
+zlanhsNd( norm, A ) → number
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `norm` | `"one-norm" \| "max" \| "inf-norm" \| "frobenius"` | `'max'`, `'one-norm'`, `'inf-norm'`, or `'frobenius'` |
+| `A` | `complex128ndarray`<br><sub>max(N, 1) × N</sub> | Input matrix |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `norm`: Specifies the value to be returned in ZLANHS as described above.
+- `A`: The n by n upper Hessenberg matrix A; the part of A below the first sub-diagonal is not referenced.
+
+</details>
+
+**Returns** `number`: the routine's result
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

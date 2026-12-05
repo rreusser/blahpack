@@ -61,7 +61,7 @@ dpbcon( order, uplo, N, kd, AB, LDAB, anorm, rcond, WORK, IWORK ) → integer
 - `RangeError` seventh argument is invalid (rejected when `anorm < 0`)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

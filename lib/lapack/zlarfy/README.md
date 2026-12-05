@@ -57,7 +57,7 @@ Applies an elementary reflector, or Householder matrix, `H`, to an N-by-N Hermit
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` eighth argument must be greater than or equal to `max(1,N)`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -111,6 +111,47 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `TypeError` first argument must be a valid matrix triangle
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zlarfyNd from '@rreusser/blahpack/lapack/zlarfy/ndarray';
+
+zlarfyNd( uplo, v, tau, C ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangular part of `C` is stored (`'upper'` or `'lower'`) |
+| `v` | `complex128ndarray`<br><sub>length N</sub> | Reflector vector |
+| `tau` | `Complex128` | Complex scalar factor |
+| `C` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Hermitian matrix (modified in place) |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the upper or lower triangular part of the Hermitian matrix C is stored.
+
+  -   `= 'U'`: Upper triangle
+  -   `= 'L'`: Lower triangle
+- `v`: The vector v as described above.
+- `tau`: The value $\tau$ as described above.
+- `C`: On entry, the matrix C. On exit, C is overwritten by $H \, C \, H$'.
+
+</details>
+
+**Returns** `complex128ndarray`: `C`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -55,7 +55,7 @@ zheswapr( order, uplo, N, A, LDA, i1, i2 ) → Complex128Array
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fifth argument must be a valid leading dimension
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -98,6 +98,49 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zheswaprNd from '@rreusser/blahpack/lapack/zheswapr/ndarray';
+
+zheswaprNd( uplo, A, i1, i2 ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangle of `A` is stored |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `i1` | `integer` | Zero-based index of the first row/column to swap |
+| `i2` | `integer` | Zero-based index of the second row/column to swap |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies whether the details of the factorization are stored as an upper or lower triangular matrix.
+
+  -   `= 'U'`: Upper triangular, form is $A = U \, D \, U^T$;
+  -   `= 'L'`: Lower triangular, form is $A = L \, D \, L^T$.
+- `A`: On entry, the NB diagonal matrix D and the multipliers used to obtain the factor U or L as computed by CSYTRF.
+
+  On exit, if $\mathrm{INFO} = 0$, the (symmetric) inverse of the original matrix. If `UPLO = 'U'`, the upper triangular part of the inverse is formed and the part of A below the diagonal is not referenced; if `UPLO = 'L'` the lower triangular part of the inverse is formed and the part of A above the diagonal is not referenced.
+- `i1`: Index of the first row to swap
+- `i2`: Index of the second row to swap
+
+</details>
+
+**Returns** `complex128ndarray`: `A`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

@@ -55,7 +55,7 @@ dlacon( N, v, strideV, x, strideX, ISGN, strideISGN, EST, KASE ) → Int32Array
 
 **Returns** `Int32Array`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

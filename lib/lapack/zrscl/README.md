@@ -38,7 +38,7 @@ zrscl( N, a, x, strideX ) → Complex128Array
 
 **Returns** `Complex128Array`: input array
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -64,6 +64,40 @@ zrscl.strided( N, a, x, strideX, offsetX ) → Complex128Array
 </details>
 
 **Returns** `Complex128Array`: input array
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zrsclNd from '@rreusser/blahpack/lapack/zrscl/ndarray';
+
+zrsclNd( a, x ) → complex128ndarray
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `a` | `Complex128` | Complex scalar divisor |
+| `x` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input/output complex vector |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `a`: The scalar a which is used to divide each component of x. A must not be 0, or the subroutine will divide by zero.
+- `x`: The n-element vector x.
+
+</details>
+
+**Returns** `complex128ndarray`: `x`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 </section>
 

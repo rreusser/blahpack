@@ -56,7 +56,7 @@ zgtsv( order, N, nrhs, DL, strideDL, d, strideD, DU, strideDU, B, LDB ) → inte
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -119,6 +119,44 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `RangeError` first argument must be a nonnegative integer
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zgtsvNd from '@rreusser/blahpack/lapack/zgtsv/ndarray';
+
+zgtsvNd( DL, d, DU, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `DL` | `complex128ndarray`<br><sub>length N - 1</sub> | **in/out** · On entry, DL must contain the (n-1) subdiagonal elements of A. On exit, DL is overwritten by the (n-2) elements of the second superdiagonal of the upper triangular matrix U from the LU factorization of A, in DL(1), ..., DL(n-2). |
+| `d` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · On entry, D must contain the diagonal elements of A. On exit, D is overwritten by the n diagonal elements of U. |
+| `DU` | `complex128ndarray`<br><sub>length N - 1</sub> | **in/out** · On entry, DU must contain the (n-1) superdiagonal elements of A. On exit, DU is overwritten by the (n-1) elements of the first superdiagonal of U. |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the N-by-NRHS right hand side matrix B. On exit, if INFO = 0, the N-by-NRHS solution matrix X. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `DL`: On entry, `DL` must contain the (n-1) subdiagonal elements of A. On exit, `DL` is overwritten by the (n-2) elements of the second superdiagonal of the upper triangular matrix U from the LU factorization of A, in `DL(1)`, ..., `DL(n-2)`.
+- `d`: On entry, D must contain the diagonal elements of A. On exit, D is overwritten by the n diagonal elements of U.
+- `DU`: On entry, `DU` must contain the (n-1) superdiagonal elements of A. On exit, `DU` is overwritten by the (n-1) elements of the first superdiagonal of U.
+- `B`: On entry, the N-by-`NRHS` right hand side matrix B. On exit, if `INFO = 0`, the N-by-`NRHS` solution matrix X.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

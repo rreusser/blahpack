@@ -60,7 +60,7 @@ zpttrs( order, uplo, N, nrhs, d, strideD, e, strideE, B, LDB ) → integer
 - `RangeError` tenth argument must be greater than or equal to `max( 1, nrhs )` (row-major)
 - `TypeError` if a string argument is not a valid option
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -121,6 +121,47 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be a valid matrix triangle
 - `RangeError` second argument must be a nonnegative integer
 - `RangeError` third argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zpttrsNd from '@rreusser/blahpack/lapack/zpttrs/ndarray';
+
+zpttrsNd( uplo, d, e, B ) → {info: integer}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `uplo` | `MatrixTriangle` | Specifies the form of the factorization and whether the vector E is the superdiagonal of the upper bidiagonal factor U or the subdiagonal of the lower bidiagonal factor L. `'upper'`: A = U\*\*H \*D\*U, E is the superdiagonal of U `'lower'`: A = L\*D\*L\*\*H, E is the subdiagonal of L. |
+| `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the diagonal matrix D from the factorization A = U\*\*H \*D\*U or A = L\*D\*L\*\*H. |
+| `e` | `complex128ndarray`<br><sub>length N - 1</sub> | If `uplo === 'upper'`, the (n-1) superdiagonal elements of the unit bidiagonal factor U from the factorization A = U\*\*H\*D\*U. |
+| `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · On entry, the right hand side vectors B for the system of linear equations. On exit, the solution vectors, X. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `uplo`: Specifies the form of the factorization and whether the vector E is the superdiagonal of the upper bidiagonal factor U or the subdiagonal of the lower bidiagonal factor L.
+
+  -   `= 'U'`: $A = U^H \, D \, U$, E is the superdiagonal of U
+  -   `= 'L'`: $A = L \, D \, L^H$, E is the subdiagonal of L
+- `d`: The n diagonal elements of the diagonal matrix D from the factorization $A = U^H \, D \, U$ or $A = L \, D \, L^H$.
+- `e`: If `UPLO = 'U'`, the (n-1) superdiagonal elements of the unit bidiagonal factor U from the factorization $A = U^H \, D \, U$. If `UPLO = 'L'`, the (n-1) subdiagonal elements of the unit bidiagonal factor L from the factorization $A = L \, D \, L^H$.
+- `B`: On entry, the right hand side vectors B for the system of linear equations. On exit, the solution vectors, X.
+
+</details>
+
+**Returns** `{info: integer}`: `info` (0, or the routine's positive status code)
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

@@ -90,7 +90,7 @@ dsbmv( order, uplo, N, K, alpha, A, LDA, x, strideX, beta, y, strideY ) → Floa
 - `RangeError` ninth argument must be non-zero
 - `RangeError` twelfth argument must be non-zero
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 

@@ -173,7 +173,7 @@ Prefer passing caller-owned buffers for batched use.
 - `RangeError` eighteenth argument is invalid (rejected when `LDVL < 1 \|\| ( ( jobvl === "compute-vectors" ) && LDVL < N )`)
 - `RangeError` twentieth argument is invalid (rejected when `LDVR < 1 \|\| ( ( jobvr === "compute-vectors" ) && LDVR < N )`)
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -353,6 +353,65 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` work array must be large enough
 - `RangeError` iwork array must be large enough
 - `RangeError` bwork array must be large enough
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import dggevxNd from '@rreusser/blahpack/lapack/dggevx/ndarray';
+
+dggevxNd( balanc, jobvl, jobvr, sense, A, B, out ) → {info: integer, ilo: number, ihi: number, abnrm: number, bbnrm: number, ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray, VL: float64ndarray, VR: float64ndarray, LSCALE: float64ndarray, RSCALE: float64ndarray, RCONDE: float64ndarray, RCONDV: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `balanc` | `"none" \| "permute" \| "scale" \| "both"` | Balancing option (`'none'`, `'permute'`, `'scale'`, or `'both'`) |
+| `jobvl` | `"no-vectors" \| "compute-vectors"` | `'compute-vectors'` or `'no-vectors'` |
+| `jobvr` | `"no-vectors" \| "compute-vectors"` | `'compute-vectors'` or `'no-vectors'` |
+| `sense` | `"none" \| "eigenvalues" \| "right-vectors" \| "both"` | Reciprocal condition numbers to compute (`'none'`, `'eigenvalues'`, `'right-vectors'`, or `'both'`) |
+| `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix A (N x N), overwritten on exit |
+| `B` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix B (N x N), overwritten on exit |
+| `out` | `{ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray, VL: float64ndarray, VR: float64ndarray, LSCALE: float64ndarray, RSCALE: float64ndarray, RCONDE: float64ndarray, RCONDV: float64ndarray}` | Output arrays to reuse (`ALPHAR`, `ALPHAI`, `BETA`, `VL`, `VR`, `LSCALE`, `RSCALE`, `RCONDE`, `RCONDV`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `balanc`: Specifies the balance option to be performed.
+
+  -   `= 'N'`: do not diagonally scale or permute;
+  -   `= 'P'`: permute only;
+  -   `= 'S'`: scale only;
+  -   `= 'B'`: both permute and scale. Computed reciprocal condition numbers will be for the matrices after permuting and/or balancing. Permuting does not change condition numbers (in exact arithmetic), but balancing does.
+- `jobvl`:
+
+  -   `= 'N'`: do not compute the left generalized eigenvectors;
+  -   `= 'V'`: compute the left generalized eigenvectors.
+- `jobvr`:
+
+  -   `= 'N'`: do not compute the right generalized eigenvectors;
+  -   `= 'V'`: compute the right generalized eigenvectors.
+- `sense`: Determines which reciprocal condition numbers are computed.
+
+  -   `= 'N'`: none are computed;
+  -   `= 'E'`: computed for eigenvalues only;
+  -   `= 'V'`: computed for eigenvectors only;
+  -   `= 'B'`: computed for eigenvalues and eigenvectors.
+- `A`: On entry, the matrix A in the pair (A,B). On exit, A has been overwritten. If `JOBVL='V'` or `JOBVR='V'` or both, then A contains the first part of the real Schur form of the "balanced" versions of the input A and B.
+- `B`: On entry, the matrix B in the pair (A,B). On exit, B has been overwritten. If `JOBVL='V'` or `JOBVR='V'` or both, then B contains the second part of the real Schur form of the "balanced" versions of the input A and B.
+
+</details>
+
+**Returns** `{info: integer, ilo: number, ihi: number, abnrm: number, bbnrm: number, ALPHAR: float64ndarray, ALPHAI: float64ndarray, BETA: float64ndarray, VL: float64ndarray, VR: float64ndarray, LSCALE: float64ndarray, RSCALE: float64ndarray, RCONDE: float64ndarray, RCONDV: float64ndarray}`: `info` (0, or the routine's positive status code), `ilo`, `ihi`, `abnrm`, `bbnrm`, `ALPHAR`, `ALPHAI`, `BETA`, `VL`, `VR`, `LSCALE`, `RSCALE`, `RCONDE`, `RCONDV`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

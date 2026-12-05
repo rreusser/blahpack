@@ -93,7 +93,7 @@ zggbal(
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` seventh argument must be greater than or equal to `max( 1, N )`
 
-### Strided (strided) API
+### Strided API
 
 Takes explicit strides and offsets for every array. Use it for views, sub-matrices and non-unit strides.
 
@@ -178,6 +178,48 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be one of the following: "both", "none", "permute", "scale"
 - `RangeError` second argument must be a nonnegative integer
+
+### ndarray API
+
+Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); imported from the `/ndarray` subpath.
+
+```js
+import zggbalNd from '@rreusser/blahpack/lapack/zggbal/ndarray';
+
+zggbalNd( job, A, B, out ) → {info: integer, ilo: number, ihi: number, LSCALE: float64ndarray, RSCALE: float64ndarray}
+```
+
+Dimensions are read from the arrays' shapes, strides and offsets are each
+array's own, and workspace is allocated as the layout wrapper allocates it
+for `null`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the operations to be performed on A and B: `'none'`: none: simply set ILO = 1, IHI = N, LSCALE(I) = 1.0 and RSCALE(I) = 1.0 for i=1,...,N; `'permute'`: permute only; `'scale'`: scale only; `'both'`: both permute and scale. |
+| `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `B` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
+| `out` | `{LSCALE: float64ndarray, RSCALE: float64ndarray}` | Output arrays to reuse (`LSCALE`, `RSCALE`); each one absent is allocated<br>Optional. |
+
+<details>
+<summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
+
+- `job`: Specifies the operations to be performed on A and B:
+
+  -   `= 'N'`: none:  simply set `ILO = 1`, `IHI = N`, `LSCALE(I) = 1.0` and `RSCALE(I) = 1.0` for $i=1$,...,N;
+  -   `= 'P'`: permute only;
+  -   `= 'S'`: scale only;
+  -   `= 'B'`: both permute and scale.
+- `A`: On entry, the input matrix A. On exit, A is overwritten by the balanced matrix. If `JOB = 'N'`, A is not referenced.
+- `B`: On entry, the input matrix B. On exit, B is overwritten by the balanced matrix. If `JOB = 'N'`, B is not referenced.
+
+</details>
+
+**Returns** `{info: integer, ilo: number, ihi: number, LSCALE: float64ndarray, RSCALE: float64ndarray}`: `info` (0, or the routine's positive status code), `ilo`, `ihi`, `LSCALE`, `RSCALE`
+
+**Throws**
+
+- `TypeError` an array argument must be an ndarray of the listed dtype and rank
+- `RangeError` array shapes must agree
 
 ### Status codes
 

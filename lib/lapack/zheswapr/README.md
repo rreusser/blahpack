@@ -150,7 +150,7 @@ for `null`.
 
 ## Notes
 
--   `zheswapr()` corresponds to the reference LAPACK routine [`ZHESWAPR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zheswapr.f).
+-   `zheswapr()` corresponds to the reference LAPACK routine [`ZHESWAPR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zheswapr.f).
 -   Diagonal elements are assumed to be real and remain real after the permutation.
 -   The "middle" swap across the diagonal conjugates each pair to preserve Hermitian structure, and the single corner element `A(i1,i2)` is conjugated once more as a fix-up (mirroring the reference Fortran `DCONJG` step).
 

@@ -139,7 +139,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dopgtr()` corresponds to the reference LAPACK routine [`DOPGTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dopgtr.f).
+-   `dopgtr()` corresponds to the reference LAPACK routine [`DOPGTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dopgtr.f).
 
 </section>
 
@@ -171,7 +171,7 @@ console.log( 'Q:', Q );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DOPGTR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DOPGTR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

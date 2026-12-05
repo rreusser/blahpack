@@ -34,6 +34,8 @@ import textwrap
 # Add bin/ to path so we can import signature
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from signature import generate_signature
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference as ref  # noqa: E402  (data/reference.json; ticket 0137)
 
 # The license header every file carries (CONVENTIONS F4; ticket 0131): MIT,
 # this project's copyright, and the derived-from notice of the module's
@@ -42,12 +44,12 @@ from signature import generate_signature
 LICENSE_HOLDER = 'Ricky Reusser'
 LICENSE_DERIVED = {
     'blas': [
-        'Derived from the BLAS 3.12.0 reference implementation (BSD-3-Clause).',
+        'Derived from the BLAS ' + ref.VERSION + ' reference implementation (BSD-3-Clause).',
         'See LICENSE.txt in the repository root for the full license text and',
         'upstream attribution.',
     ],
     'lapack': [
-        'Derived from the LAPACK 3.12.0 reference implementation (BSD-3-Clause).',
+        'Derived from the LAPACK ' + ref.VERSION + ' reference implementation (BSD-3-Clause).',
         'See LICENSE.txt in the repository root for the full license text and',
         'upstream attribution.',
     ],
@@ -1388,13 +1390,13 @@ def main():
 
     # Locate Fortran source
     if args.package == 'blas':
-        fortran_path = os.path.join(root_dir, 'data', 'BLAS-3.12.0', f'{args.routine}.f')
+        fortran_path = os.path.join(ref.BLAS, f'{args.routine}.f')
     elif args.package == 'arpack':
         fortran_path = os.path.join(root_dir, 'data', 'arpack-ng-3.9.1', 'SRC', f'{args.routine}.f')
         if not os.path.exists(fortran_path):
             fortran_path = os.path.join(root_dir, 'data', 'arpack-ng-3.9.1', 'EXAMPLES', 'BAND', f'{args.routine}.f')
     else:
-        fortran_path = os.path.join(root_dir, 'data', 'lapack-3.12.0', 'SRC', f'{args.routine}.f')
+        fortran_path = os.path.join(ref.SRC, f'{args.routine}.f')
 
     if not os.path.exists(fortran_path):
         # Try .f90 extension

@@ -189,7 +189,7 @@ for `null`.
 
 ## Notes
 
--   `zla_porcond_c()` corresponds to the reference LAPACK routine [`ZLA_PORCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_porcond_c.f).
+-   `zla_porcond_c()` corresponds to the reference LAPACK routine [`ZLA_PORCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_porcond_c.f).
 -   `A` stores the original Hermitian positive-definite N-by-N matrix; only the triangle indicated by `uplo` is referenced.
 -   `AF` holds the Cholesky factorization produced by `zpotrf` (`A = U^H*U` or `A = L*L^H`).
 -   `WORK` must have length at least `2*N` complex elements and `RWORK` at least `N`.
@@ -255,7 +255,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_PORCOND_C`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_PORCOND_C`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

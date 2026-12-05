@@ -210,7 +210,7 @@ for `null`.
 
 ## Notes
 
--   `zgemv()` corresponds to the reference BLAS routine [`ZGEMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zgemv.f).
+-   `zgemv()` corresponds to the reference BLAS routine [`ZGEMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zgemv.f).
 
 </section>
 
@@ -250,7 +250,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZGEMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZGEMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -286,7 +286,7 @@ Level 2 Blas routine. The vector and matrix arguments are not referenced when $N
 ## See also
 
 -   Other precisions: [`dgemv`](../dgemv)
--   Called by: [`zgbtrs`](../../lapack/zgbtrs), [`zgelss`](../../lapack/zgelss), [`zgeqrt2`](../../lapack/zgeqrt2), [`zgerfs`](../../lapack/zgerfs), [`zgetri`](../../lapack/zgetri), [`zhbevx`](../../lapack/zhbevx), [`zhbgvx`](../../lapack/zhbgvx), [`zhetrs`](../../lapack/zhetrs), [`zhetrs_rook`](../../lapack/zhetrs_rook), [`zhptrs`](../../lapack/zhptrs), [`zla_gerfsx_extended`](../../lapack/zla_gerfsx_extended), [`zlabrd`](../../lapack/zlabrd), [`zlahef`](../../lapack/zlahef), [`zlahef_rk`](../../lapack/zlahef_rk), [`zlahef_rook`](../../lapack/zlahef_rook), [`zlahr2`](../../lapack/zlahr2), [`zlaqps`](../../lapack/zlaqps), [`zlarf`](../../lapack/zlarf), [`zlarft`](../../lapack/zlarft), [`zlarz`](../../lapack/zlarz), [`zlarzt`](../../lapack/zlarzt), [`zlasyf`](../../lapack/zlasyf), [`zlasyf_aa`](../../lapack/zlasyf_aa), [`zlasyf_rk`](../../lapack/zlasyf_rk), [`zlasyf_rook`](../../lapack/zlasyf_rook), [`zlatrd`](../../lapack/zlatrd), [`zlauu2`](../../lapack/zlauu2), [`zpotf2`](../../lapack/zpotf2), [`zpstf2`](../../lapack/zpstf2), [`zpstrf`](../../lapack/zpstrf), [`zsptrs`](../../lapack/zsptrs), [`zsytrf_aa`](../../lapack/zsytrf_aa), [`zsytrs`](../../lapack/zsytrs), [`zsytrs_rook`](../../lapack/zsytrs_rook), [`ztgevc`](../../lapack/ztgevc), [`ztgsna`](../../lapack/ztgsna), [`ztplqt2`](../../lapack/ztplqt2), [`ztpqrt2`](../../lapack/ztpqrt2), [`ztrevc`](../../lapack/ztrevc), [`ztrevc3`](../../lapack/ztrevc3), [`zunbdb6`](../../lapack/zunbdb6)
+-   Called by: [`zgbtrs`](../../lapack/zgbtrs), [`zgelss`](../../lapack/zgelss), [`zgeqrt2`](../../lapack/zgeqrt2), [`zgerfs`](../../lapack/zgerfs), [`zgetri`](../../lapack/zgetri), [`zhbevx`](../../lapack/zhbevx), [`zhbgvx`](../../lapack/zhbgvx), [`zhetrs`](../../lapack/zhetrs), [`zhetrs_rook`](../../lapack/zhetrs_rook), [`zhptrs`](../../lapack/zhptrs), [`zla_gerfsx_extended`](../../lapack/zla_gerfsx_extended), [`zlabrd`](../../lapack/zlabrd), [`zlahef`](../../lapack/zlahef), [`zlahef_rk`](../../lapack/zlahef_rk), [`zlahef_rook`](../../lapack/zlahef_rook), [`zlahr2`](../../lapack/zlahr2), [`zlaqps`](../../lapack/zlaqps), [`zlarf`](../../lapack/zlarf), [`zlarf1f`](../../lapack/zlarf1f), [`zlarf1l`](../../lapack/zlarf1l), [`zlarz`](../../lapack/zlarz), [`zlarzt`](../../lapack/zlarzt), [`zlasyf`](../../lapack/zlasyf), [`zlasyf_aa`](../../lapack/zlasyf_aa), [`zlasyf_rk`](../../lapack/zlasyf_rk), [`zlasyf_rook`](../../lapack/zlasyf_rook), [`zlatrd`](../../lapack/zlatrd), [`zlauu2`](../../lapack/zlauu2), [`zpotf2`](../../lapack/zpotf2), [`zpstf2`](../../lapack/zpstf2), [`zpstrf`](../../lapack/zpstrf), [`zsptrs`](../../lapack/zsptrs), [`zsytrf_aa`](../../lapack/zsytrf_aa), [`zsytrs`](../../lapack/zsytrs), [`zsytrs_rook`](../../lapack/zsytrs_rook), [`ztgevc`](../../lapack/ztgevc), [`ztgsna`](../../lapack/ztgsna), [`ztplqt2`](../../lapack/ztplqt2), [`ztpqrt2`](../../lapack/ztpqrt2), [`ztrevc`](../../lapack/ztrevc), [`ztrevc3`](../../lapack/ztrevc3), [`zunbdb6`](../../lapack/zunbdb6)
 
 </section>
 

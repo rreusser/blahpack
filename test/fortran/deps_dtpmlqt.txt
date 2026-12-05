@@ -13,3 +13,4 @@ dnrm2
 ieeeck
 iparmq
 ilaenv
+dlacpy

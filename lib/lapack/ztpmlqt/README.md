@@ -198,7 +198,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztpmlqt()` corresponds to the reference LAPACK routine [`ZTPMLQT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztpmlqt.f).
+-   `ztpmlqt()` corresponds to the reference LAPACK routine [`ZTPMLQT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztpmlqt.f).
 -   The pentagonal `V` is composed of a `K`-by-`(M-L)` (left) or `K`-by-`(N-L)` (right) rectangular block followed by a `K`-by-`L` lower-trapezoidal block (the first `L` rows of a `K`-by-`K` upper-triangular matrix). Reflectors are stored row-wise, so the block kernel `ztprfb` is invoked with `storev='rowwise'`.
 -   The `WORK` buffer should provide at least `N*mb` complex elements (`side='left'`) or `M*mb` complex elements (`side='right'`). If the buffer is too small, an internal scratch array is allocated automatically.
 -   `V` and `T` must come from a prior call to `ztplqt` with the same block size `mb` and the same value of `L`.
@@ -322,7 +322,7 @@ console.log( B ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTPMLQT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTPMLQT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

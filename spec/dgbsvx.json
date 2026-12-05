@@ -2,7 +2,7 @@
 	"routine": "dgbsvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGBSVX( FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB,",
+	"signature": "SUBROUTINE DGBSVX( FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, IPIV, EQUED, R, C, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -246,7 +246,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dspevx()` corresponds to the reference LAPACK routine [`DSPEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dspevx.f).
+-   `dspevx()` corresponds to the reference LAPACK routine [`DSPEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dspevx.f).
 
 </section>
 
@@ -284,7 +284,7 @@ console.log( 'Eigenvectors (column-major):', Z );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSPEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSPEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

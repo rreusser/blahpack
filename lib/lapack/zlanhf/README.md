@@ -129,7 +129,7 @@ zlanhf.strided(
 
 ## Notes
 
--   `zlanhf()` corresponds to the reference LAPACK routine [`ZLANHF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlanhf.f).
+-   `zlanhf()` corresponds to the reference LAPACK routine [`ZLANHF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlanhf.f).
 
 </section>
 
@@ -180,7 +180,7 @@ console.log( 'Frobenius norm: ' + result );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLANHF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLANHF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

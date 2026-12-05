@@ -2,7 +2,7 @@
 	"routine": "zgetrf2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": null,
+	"signature": "SUBROUTINE ZGETRF2( M, N, A, LDA, IPIV, INFO )",
 	"returns": {
 		"kind": "info"
 	},

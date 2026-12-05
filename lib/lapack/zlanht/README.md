@@ -125,7 +125,7 @@ for `null`.
 
 ## Notes
 
--   `zlanht()` corresponds to the reference LAPACK routine [`ZLANHT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlanht.f).
+-   `zlanht()` corresponds to the reference LAPACK routine [`ZLANHT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlanht.f).
 
 </section>
 
@@ -164,7 +164,7 @@ console.log( 'Frobenius norm: %d', frobNorm ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLANHT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLANHT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

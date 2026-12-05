@@ -2,7 +2,7 @@
 	"routine": "zhbgst",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHBGST( VECT, UPLO, N, KA, KB, AB, LDAB, BB, LDBB, X,",
+	"signature": "SUBROUTINE ZHBGST( VECT, UPLO, N, KA, KB, AB, LDAB, BB, LDBB, X, LDX, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

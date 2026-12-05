@@ -2,7 +2,7 @@
 	"routine": "zlatsqr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLATSQR( M, N, MB, NB, A, LDA, T, LDT, WORK,",
+	"signature": "SUBROUTINE ZLATSQR( M, N, MB, NB, A, LDA, T, LDT, WORK, LWORK, INFO)",
 	"returns": {
 		"kind": "info"
 	},
@@ -118,11 +118,11 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "N*NB",
-				"js": "N * nb",
+				"fortran": "LWMIN",
+				"js": "min( M, N ) === 0 ? 1 : N * nb",
 				"source": "check"
 			},
-			"reference": "```text\n(workspace) COMPLEX*16 array, dimension (MAX(1,LWORK))\n```"
+			"reference": "(workspace) COMPLEX\\*16 array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`."
 		},
 		{
 			"name": "lwork",
@@ -132,7 +132,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge \\mathrm{NB} \\, N$. If `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge 1$, if $\\min (M,N) = 0$, and $\\mathrm{LWORK} \\ge \\mathrm{NB} \\, N$, otherwise.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the minimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",
@@ -202,14 +202,14 @@
 	],
 	"quickReturn": [
 		{
-			"fortran": "MIN(M,N).EQ.0",
+			"fortran": "MINMN.EQ.0",
 			"js": "min( M, N ) === 0"
 		},
 		{
-			"fortran": "(MB.LE.N).OR.(MB.GE.M)",
+			"fortran": "(MB.LE.N) .OR. (MB.GE.M)",
 			"js": "mb <= N || mb >= M",
 			"sets": [
-				"CALL ZGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO)"
+				"CALL ZGEQRT( M, N, NB, A, LDA, T, LDT, WORK, INFO )"
 			]
 		}
 	],

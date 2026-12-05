@@ -189,7 +189,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsytf2_rook()` corresponds to the reference LAPACK routine [`DSYTF2_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsytf2_rook.f).
+-   `dsytf2_rook()` corresponds to the reference LAPACK routine [`DSYTF2_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytf2_rook.f).
 
 </section>
 
@@ -240,7 +240,7 @@ console.log( info );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYTF2_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYTF2_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

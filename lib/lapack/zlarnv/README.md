@@ -140,7 +140,7 @@ for `null`.
 
 ## Notes
 
--   `zlarnv()` corresponds to the reference LAPACK routine [`ZLARNV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarnv.f).
+-   `zlarnv()` corresponds to the reference LAPACK routine [`ZLARNV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarnv.f).
 
 </section>
 
@@ -176,7 +176,7 @@ for ( i = 0; i < 5; i += 1 ) {
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARNV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARNV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

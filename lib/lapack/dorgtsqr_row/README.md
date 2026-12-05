@@ -173,7 +173,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorgtsqr_row()` corresponds to the reference LAPACK routine [`DORGTSQR_ROW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorgtsqr_row.f).
+-   `dorgtsqr_row()` corresponds to the reference LAPACK routine [`DORGTSQR_ROW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorgtsqr_row.f).
 -   `dorgtsqr_row` consumes the `V` (Householder vectors) and `T` (block reflectors) produced by `dlatsqr` and reconstructs the leading `N` columns of the orthogonal factor `Q`.
 -   The reconstruction sweeps row blocks of `A` bottom-up — the reverse of the order in which `dlatsqr` produced its output. Each row block is processed by applying its column-block reflectors right-to-left via `dlarfb_gett` (the GETT-form block reflector applier).
 -   `MB` must satisfy `MB > N` (the `MB <= N` case is rejected by both this routine and `dlatsqr`).
@@ -227,7 +227,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORGTSQR_ROW`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORGTSQR_ROW`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

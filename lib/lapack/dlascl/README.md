@@ -191,7 +191,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlascl()` corresponds to the reference LAPACK routine [`DLASCL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlascl.f).
+-   `dlascl()` corresponds to the reference LAPACK routine [`DLASCL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlascl.f).
 
 </section>
 
@@ -229,7 +229,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASCL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASCL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

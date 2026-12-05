@@ -176,7 +176,7 @@ for `null`.
 
 ## Notes
 
--   `zlarft()` corresponds to the reference LAPACK routine [`ZLARFT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarft.f).
+-   `zlarft()` corresponds to the reference LAPACK routine [`ZLARFT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarft.f).
 
 </section>
 
@@ -220,7 +220,7 @@ console.log( reinterpret( T, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARFT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARFT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -267,7 +267,7 @@ $$
 ## See also
 
 -   Other precisions: [`dlarft`](../dlarft)
--   Calls: [`zgemm`](../../blas/zgemm), [`zgemv`](../../blas/zgemv), [`ztrmv`](../../blas/ztrmv)
+-   Calls: [`zgemm`](../../blas/zgemm), [`zlacpy`](../zlacpy), [`ztrmm`](../../blas/ztrmm)
 -   Called by: [`zgelqf`](../zgelqf), [`zgeqlf`](../zgeqlf), [`zgeqrf`](../zgeqrf), [`zgeqrfp`](../zgeqrfp), [`zgerqf`](../zgerqf), [`zhetrd_he2hb`](../zhetrd_he2hb), [`zunglq`](../zunglq), [`zungql`](../zungql), [`zungqr`](../zungqr), [`zungrq`](../zungrq), [`zunmlq`](../zunmlq), [`zunmql`](../zunmql), [`zunmqr`](../zunmqr), [`zunmrq`](../zunmrq)
 
 </section>

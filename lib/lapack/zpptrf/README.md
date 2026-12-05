@@ -105,7 +105,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zpptrf()` corresponds to the reference LAPACK routine [`ZPPTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zpptrf.f).
+-   `zpptrf()` corresponds to the reference LAPACK routine [`ZPPTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpptrf.f).
 
 </section>
 
@@ -137,7 +137,7 @@ console.log( 'U (packed, interleaved re/im):', reinterpret( AP, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPPTRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPPTRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

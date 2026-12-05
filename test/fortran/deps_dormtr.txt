@@ -27,3 +27,6 @@ iladlr
 ilaenv
 iparmq
 disnan
+dlacpy
+dlarf1f
+dlarf1l

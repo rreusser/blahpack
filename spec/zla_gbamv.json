@@ -2,7 +2,7 @@
 	"routine": "zla_gbamv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLA_GBAMV( TRANS, M, N, KL, KU, ALPHA, AB, LDAB, X,",
+	"signature": "SUBROUTINE ZLA_GBAMV( TRANS, M, N, KL, KU, ALPHA, AB, LDAB, X, INCX, BETA, Y, INCY )",
 	"returns": {
 		"kind": "array",
 		"param": "y"

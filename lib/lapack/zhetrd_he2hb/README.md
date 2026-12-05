@@ -32,7 +32,7 @@ zhetrd_he2hb( order, uplo, N, kd, A, LDA, AB, LDAB, TAU, strideTAU, WORK ) → i
 | ↳ `LDAB` | `PositiveInteger` | Leading dimension of `AB`<br>Column-major requires `LDAB ≥ max(1, kd + 1)`<br>Row-major requires `LDAB ≥ max(1, N)` |
 | `TAU` | `Complex128Array`<br><sub>length N - kd</sub> | **out** · Output reflector scalar factors |
 | ↳ `strideTAU` | `integer` | Stride length for `TAU` |
-| `WORK` | `Complex128Array \| null`<br><sub>length ≥ LWMIN</sub> | **out** · Workspace of at least the reference's minimum (and optimum) `max(1, N*kd + N*max(kd,32) + 2*kd*kd)` complex elements; `null` allocates that size |
+| `WORK` | `Complex128Array \| null`<br><sub>length ≥ LWMIN</sub> | **out** · Workspace of at least the reference's minimum (and optimum): `1` when `N <= kd+1`, otherwise `max(1, N*kd + N*max(kd,32) + 2*kd*kd)` complex elements; `null` allocates that size |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -46,7 +46,7 @@ zhetrd_he2hb( order, uplo, N, kd, A, LDA, AB, LDAB, TAU, strideTAU, WORK ) → i
 - `A`: On entry, the Hermitian matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced. On exit, if `UPLO = 'U'`, the diagonal and first superdiagonal of A are overwritten by the corresponding elements of the tridiagonal matrix T, and the elements above the first superdiagonal, with the array `TAU`, represent the unitary matrix Q as a product of elementary reflectors; if `UPLO = 'L'`, the diagonal and first subdiagonal of A are over- written by the corresponding elements of the tridiagonal matrix T, and the elements below the first subdiagonal, with the array `TAU`, represent the unitary matrix Q as a product of elementary reflectors. See Further Details.
 - `AB`: On exit, the upper or lower triangle of the Hermitian band matrix A, stored in the first `KD`+1 rows of the array. The j-th column of A is stored in the j-th column of the array `AB` as follows: if `UPLO = 'U'`, `AB(kd+1+i-j,j) = A(i,j)` for $\max (1,j-\mathrm{kd}) \le i \le j$; if `UPLO = 'L'`, `AB(1+i-j,j) = A(i,j)` for $j \le i \le \min (n,j+\mathrm{kd})$.
 - `TAU`: The scalar factors of the elementary reflectors (see Further Details).
-- `WORK`: On exit, if `INFO = 0`, or if `LWORK=-1`, `WORK(1)` returns the size of `LWORK`.
+- `WORK`: On exit, if `INFO = 0`, or if `LWORK = -1`, `WORK(1)` returns the size of `LWORK`.
 
 </details>
 
@@ -95,7 +95,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `TAU` | `Complex128Array`<br><sub>length N - kd</sub> | **out** · Output array of reflector scalar factors |
 | ↳ `strideTAU` | `integer` | Stride for `TAU` (in complex elements) |
 | ↳ `offsetTAU` | `NonNegativeInteger` | Starting index for `TAU` (in complex elements) |
-| `WORK` | `Complex128Array`<br><sub>length ≥ LWMIN</sub> | **out** · Workspace; length from `offsetWork` at least the reference's minimum (and optimum) `max(1, N*kd + N*max(kd,32) + 2*kd*kd)` complex elements when `N > 0`, including when `N <= kd+1` |
+| `WORK` | `Complex128Array`<br><sub>length ≥ LWMIN</sub> | **out** · Workspace; length from `offsetWork` at least the reference's minimum (and optimum): `1` when `N <= kd+1`, otherwise `max(1, N*kd + N*max(kd,32) + 2*kd*kd)` complex elements |
 | ↳ `strideWork` | `integer` | Stride for `WORK` (in complex elements) |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` (in complex elements) |
 
@@ -111,7 +111,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `A`: On entry, the Hermitian matrix A. If `UPLO = 'U'`, the leading N-by-N upper triangular part of A contains the upper triangular part of the matrix A, and the strictly lower triangular part of A is not referenced. If `UPLO = 'L'`, the leading N-by-N lower triangular part of A contains the lower triangular part of the matrix A, and the strictly upper triangular part of A is not referenced. On exit, if `UPLO = 'U'`, the diagonal and first superdiagonal of A are overwritten by the corresponding elements of the tridiagonal matrix T, and the elements above the first superdiagonal, with the array `TAU`, represent the unitary matrix Q as a product of elementary reflectors; if `UPLO = 'L'`, the diagonal and first subdiagonal of A are over- written by the corresponding elements of the tridiagonal matrix T, and the elements below the first subdiagonal, with the array `TAU`, represent the unitary matrix Q as a product of elementary reflectors. See Further Details.
 - `AB`: On exit, the upper or lower triangle of the Hermitian band matrix A, stored in the first `KD`+1 rows of the array. The j-th column of A is stored in the j-th column of the array `AB` as follows: if `UPLO = 'U'`, `AB(kd+1+i-j,j) = A(i,j)` for $\max (1,j-\mathrm{kd}) \le i \le j$; if `UPLO = 'L'`, `AB(1+i-j,j) = A(i,j)` for $j \le i \le \min (n,j+\mathrm{kd})$.
 - `TAU`: The scalar factors of the elementary reflectors (see Further Details).
-- `WORK`: On exit, if `INFO = 0`, or if `LWORK=-1`, `WORK(1)` returns the size of `LWORK`.
+- `WORK`: On exit, if `INFO = 0`, or if `LWORK = -1`, `WORK(1)` returns the size of `LWORK`.
 
 </details>
 
@@ -181,7 +181,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhetrd_he2hb()` corresponds to the reference LAPACK routine [`ZHETRD_HE2HB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhetrd_he2hb.f).
+-   `zhetrd_he2hb()` corresponds to the reference LAPACK routine [`ZHETRD_HE2HB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetrd_he2hb.f).
 -   On entry, the relevant triangle of `A` (upper or lower) contains the Hermitian input. On exit, that triangle contains the band entries within `kd` of the diagonal, plus the reflectors representing `Q` for the entries further from the diagonal.
 -   The Fortran reference uses an `ILAENV2STAGE` query to size the workspace. This implementation ignores the `WORK` argument and allocates scratch buffers internally (sized for the chosen block factor).
 -   The "quick return" path triggers when `N <= kd+1`, in which case `AB` receives a direct copy of the relevant triangle of `A` and no reflectors are computed.
@@ -242,7 +242,7 @@ console.log( reinterpret( AB, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHETRD_HE2HB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHETRD_HE2HB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

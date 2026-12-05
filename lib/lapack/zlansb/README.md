@@ -158,7 +158,7 @@ for `null`.
 
 ## Notes
 
--   `zlansb()` corresponds to the reference LAPACK routine [`ZLANSB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlansb.f).
+-   `zlansb()` corresponds to the reference LAPACK routine [`ZLANSB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlansb.f).
 
 </section>
 
@@ -206,7 +206,7 @@ console.log( 'Frobenius norm:', zlansb.strided( 'frobenius', 'upper', 4, 1, AB, 
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLANSB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLANSB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

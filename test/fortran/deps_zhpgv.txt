@@ -42,3 +42,5 @@ zswap
 zung2l
 zung2r
 zupgtr
+zlarf1f
+zlarf1l

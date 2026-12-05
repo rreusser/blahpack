@@ -139,7 +139,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlaqp2()` corresponds to the reference LAPACK routine [`DLAQP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqp2.f).
+-   `dlaqp2()` corresponds to the reference LAPACK routine [`DLAQP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqp2.f).
 
 </section>
 
@@ -214,7 +214,7 @@ console.log( JPVT );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAQP2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAQP2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -233,7 +233,7 @@ LAPACK Working Note 176
 ## See also
 
 -   Other precisions: [`zlaqp2`](../zlaqp2)
--   Calls: [`dlamch`](../dlamch), [`dlarf`](../dlarf), [`dlarfg`](../dlarfg), [`dnrm2`](../../blas/dnrm2), [`dswap`](../../blas/dswap), [`idamax`](../../blas/idamax)
+-   Calls: [`dlamch`](../dlamch), [`dlarf1f`](../dlarf1f), [`dlarfg`](../dlarfg), [`dnrm2`](../../blas/dnrm2), [`dswap`](../../blas/dswap), [`idamax`](../../blas/idamax)
 -   Called by: [`dgeqp3`](../dgeqp3)
 
 </section>

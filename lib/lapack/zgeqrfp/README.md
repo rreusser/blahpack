@@ -38,7 +38,7 @@ zgeqrfp( order, M, N, A, LDA, TAU, strideTAU, WORK ) → integer
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
 | `TAU` | `Complex128Array`<br><sub>length min(M, N)</sub> | **out** · Output array of scalar factors |
 | ↳ `strideTAU` | `integer` | `TAU` stride length |
-| `WORK` | `Complex128Array \| null`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace of length at least `max(1,N)` (for optimal performance at least `N*NB`, which enables the blocked path), or `null` to allocate the optimal size |
+| `WORK` | `Complex128Array \| null`<br><sub>length ≥ min(M, N) === 0 ? 1 : N</sub> | **out** · Workspace of length at least `max(1,N)` (for optimal performance at least `N*NB`, which enables the blocked path), or `null` to allocate the optimal size |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -93,7 +93,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `TAU` | `Complex128Array`<br><sub>length min(M, N)</sub> | **out** · Output array of scalar factors |
 | ↳ `strideTAU` | `integer` | Stride length for `TAU` (in complex elements) |
 | ↳ `offsetTAU` | `NonNegativeInteger` | Starting index for `TAU` (in complex elements) |
-| `WORK` | `Complex128Array`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace of length at least `max(1,N)`; for optimal performance at least `N*NB`, which enables the blocked path |
+| `WORK` | `Complex128Array`<br><sub>length ≥ min(M, N) === 0 ? 1 : N</sub> | **out** · Workspace of length at least `max(1,N)`; for optimal performance at least `N*NB`, which enables the blocked path |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` (in complex elements) |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` (in complex elements) |
 
@@ -165,7 +165,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeqrfp()` corresponds to the reference LAPACK routine [`ZGEQRFP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeqrfp.f).
+-   `zgeqrfp()` corresponds to the reference LAPACK routine [`ZGEQRFP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeqrfp.f).
 
 </section>
 
@@ -207,7 +207,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEQRFP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEQRFP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

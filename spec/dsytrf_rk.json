@@ -2,7 +2,7 @@
 	"routine": "dsytrf_rk",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSYTRF_RK( UPLO, N, A, LDA, E, IPIV, WORK, LWORK,",
+	"signature": "SUBROUTINE DSYTRF_RK( UPLO, N, A, LDA, E, IPIV, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

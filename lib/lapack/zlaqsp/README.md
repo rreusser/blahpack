@@ -124,7 +124,7 @@ zlaqsp.strided(
 
 ## Notes
 
--   `zlaqsp()` corresponds to the reference LAPACK routine [`ZLAQSP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaqsp.f).
+-   `zlaqsp()` corresponds to the reference LAPACK routine [`ZLAQSP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqsp.f).
 
 </section>
 

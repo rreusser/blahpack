@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — register-blocked, layout-adaptive rank-1 update
 
-The reference (BLAS 3.12.0 `zgerc.f`) walks `A` one column at a time, updating
+The reference (BLAS 3.12.1 `zgerc.f`) walks `A` one column at a time, updating
 each column with a plain `A(i,j) += x(i) * (alpha*conj(y(j)))` inner loop over
 rows. Our `base.js` register-blocks the update four wide and adapts to `A`'s
 storage:

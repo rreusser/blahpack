@@ -2,7 +2,7 @@
 	"routine": "dlaeda",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAEDA( N, TLVLS, CURLVL, CURPBM, PRMPTR, PERM, GIVPTR,",
+	"signature": "SUBROUTINE DLAEDA( N, TLVLS, CURLVL, CURPBM, PRMPTR, PERM, GIVPTR, GIVCOL, GIVNUM, Q, QPTR, Z, ZTEMP, INFO )",
 	"returns": {
 		"kind": "info"
 	},

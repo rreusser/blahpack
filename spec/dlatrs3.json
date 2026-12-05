@@ -2,7 +2,7 @@
 	"routine": "dlatrs3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLATRS3( UPLO, TRANS, DIAG, NORMIN, N, NRHS, A, LDA,",
+	"signature": "SUBROUTINE DLATRS3( UPLO, TRANS, DIAG, NORMIN, N, NRHS, A, LDA, X, LDX, SCALE, CNORM, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -165,11 +165,11 @@
 			"dtype": "float64",
 			"intent": "out",
 			"dims": [
-				"LWORK"
+				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "MAX",
-				"js": null,
+				"fortran": "1",
+				"js": "1",
 				"source": "doc"
 			},
 			"reference": "On exit, if `INFO = 0`, `WORK(1)` returns the optimal size of `WORK`."
@@ -182,7 +182,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "`LWORK` \\>= MAX(1, $2 \\, \\mathrm{NBA} \\, \\max (\\mathrm{NBA}, \\min (\\mathrm{NRHS}, 32))$, where $\\mathrm{NBA} = (N + \\mathrm{NB} - 1)/\\mathrm{NB}$ and NB is the optimal block size.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal dimensions of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`.\n\nIf $\\min (N,\\mathrm{NRHS}) = 0$, $\\mathrm{LWORK} \\ge 1$, else `LWORK` \\>= MAX(1, $2 \\, \\mathrm{NBA} \\, \\max (\\mathrm{NBA}, \\min (\\mathrm{NRHS}, 32))$, where $\\mathrm{NBA} = (N + \\mathrm{NB} - 1)/\\mathrm{NB}$ and NB is the optimal block size.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal dimensions of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",
@@ -293,11 +293,7 @@
 			"into": "NB"
 		}
 	],
-	"untranslated": [
-		"WORK.minLength: unknown identifier MAX"
-	],
 	"notes": [
-		"argument INFO is not in the doc comment; type from its declaration",
-		"workspace check for LWORK not reducible to a minimum: .NOT.LQUERY .AND. LWORK.LT.WORK( 1 )"
+		"workspace check for LWORK not reducible to a minimum: .NOT.LQUERY .AND. LWORK.LT.LWMIN"
 	]
 }

@@ -731,4 +731,49 @@ program test_zbdsqr
   call print_array('u', u_r, 2*n*n)
   call end_test()
 
+  ! Test 24: N=1 with D(1) = -0 (LAPACK 3.12.1 resets -0 to +0)
+  n = 1
+  ncvt = 1
+  nru = 0
+  ncc = 0
+  ldvt = 1
+  ldu = 1
+  ldc = 1
+  d(1) = sign( 0.0d0, -1.0d0 )
+  vt = (0.0d0, 0.0d0)
+  vt(1) = (1.0d0, 2.0d0)
+  rwork = 0.0d0
+
+  call zbdsqr('U', n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, rwork, info)
+
+  call begin_test('n_1_negzero')
+  call print_int('info', info)
+  call print_array('d', d, n)
+  call print_array('vt', vt_r, 2)
+  call end_test()
+
+  ! Test 25: 2x2 upper, D(2) = -0 and E(1) = 0, with VT (QR path, -0 reaches the sign step)
+  n = 2
+  ncvt = 2
+  nru = 0
+  ncc = 0
+  ldvt = 2
+  ldu = 1
+  ldc = 1
+  d(1) = 2.0d0
+  d(2) = sign( 0.0d0, -1.0d0 )
+  e(1) = 0.0d0
+  vt = (0.0d0, 0.0d0)
+  vt(1) = (1.0d0, 0.0d0)
+  vt(4) = (1.0d0, 0.0d0)
+  rwork = 0.0d0
+
+  call zbdsqr('U', n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, rwork, info)
+
+  call begin_test('upper_2x2_negzero_with_vt')
+  call print_int('info', info)
+  call print_array('d', d, n)
+  call print_array('vt', vt_r, 2*n*n)
+  call end_test()
+
 end program

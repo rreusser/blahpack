@@ -2,7 +2,7 @@
 	"routine": "dsysvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSYSVX( FACT, UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B,",
+	"signature": "SUBROUTINE DSYSVX( FACT, UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, LWORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -239,7 +239,7 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "MAX(1,3*N)",
+				"fortran": "LWKMIN",
 				"js": "max( 1, 3 * N )",
 				"source": "check"
 			},

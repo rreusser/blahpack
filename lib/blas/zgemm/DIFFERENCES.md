@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — 2x2 complex register-tiled kernel
 
-The reference (BLAS 3.12.0 `zgemm.f`) computes each of the nine op combinations
+The reference (BLAS 3.12.1 `zgemm.f`) computes each of the nine op combinations
 (`op(A)`, `op(B)` in {N, T, C}) with a separate hand-written loop nest — an
 axpy form for the `no-transpose`/`no-transpose` products and a scalar
 dot-product form for the transposed variants. Our `base.js` replaces all nine

@@ -115,7 +115,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtpttr()` corresponds to the reference LAPACK routine [`DTPTTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtpttr.f).
+-   `dtpttr()` corresponds to the reference LAPACK routine [`DTPTTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtpttr.f).
 
 </section>
 

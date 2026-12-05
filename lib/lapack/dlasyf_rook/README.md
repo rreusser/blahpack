@@ -205,7 +205,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlasyf_rook()` corresponds to the reference LAPACK routine [`DLASYF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasyf_rook.f).
+-   `dlasyf_rook()` corresponds to the reference LAPACK routine [`DLASYF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasyf_rook.f).
 
 </section>
 
@@ -243,7 +243,7 @@ console.log( IPIV );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASYF_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASYF_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -270,7 +270,7 @@ DLASYF\_ROOK is an auxiliary routine called by DSYTRF\_ROOK. It uses blocked cod
 ## See also
 
 -   Other precisions: [`zlasyf_rook`](../zlasyf_rook)
--   Calls: [`dcopy`](../../blas/dcopy), [`dgemm`](../../blas/dgemm), [`dgemv`](../../blas/dgemv), [`dscal`](../../blas/dscal), [`dswap`](../../blas/dswap), [`idamax`](../../blas/idamax)
+-   Calls: [`dcopy`](../../blas/dcopy), [`dgemmtr`](../../blas/dgemmtr), [`dgemv`](../../blas/dgemv), [`dscal`](../../blas/dscal), [`dswap`](../../blas/dswap), [`idamax`](../../blas/idamax)
 -   Called by: [`dsytrf_rook`](../dsytrf_rook)
 
 </section>

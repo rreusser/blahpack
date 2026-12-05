@@ -2,7 +2,7 @@
 	"routine": "dla_porpvgrw",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION DLA_PORPVGRW( UPLO, NCOLS, A, LDA, AF,",
+	"signature": "DOUBLE PRECISION FUNCTION DLA_PORPVGRW( UPLO, NCOLS, A, LDA, AF, LDAF, WORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

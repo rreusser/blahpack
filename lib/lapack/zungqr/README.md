@@ -157,7 +157,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zungqr()` corresponds to the reference LAPACK routine [`ZUNGQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zungqr.f).
+-   `zungqr()` corresponds to the reference LAPACK routine [`ZUNGQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zungqr.f).
 
 </section>
 
@@ -214,7 +214,7 @@ console.log( reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNGQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNGQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

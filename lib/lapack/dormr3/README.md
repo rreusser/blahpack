@@ -223,7 +223,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dormr3()` corresponds to the reference LAPACK routine [`DORMR3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dormr3.f).
+-   `dormr3()` corresponds to the reference LAPACK routine [`DORMR3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dormr3.f).
 -   `A` contains the meaningful trailing `l`-vectors of the Householder reflectors as returned by `dtzrzf`; entries outside those positions are not accessed.
 
 </section>
@@ -275,7 +275,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORMR3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORMR3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

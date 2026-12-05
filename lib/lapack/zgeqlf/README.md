@@ -35,7 +35,7 @@ prefer passing a reusable caller-provided buffer.
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
 | `TAU` | `Complex128Array`<br><sub>length min(M, N)</sub> | **out** · Output array of scalar factors |
 | ↳ `strideTAU` | `integer` | Stride length for `TAU` |
-| `WORK` | `Complex128Array \| null`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace of length at least `max(1,N)` (for optimal performance at least `N*NB`, which enables the blocked path), or `null` to allocate the optimal size |
+| `WORK` | `Complex128Array \| null`<br><sub>length ≥ 1</sub> | **out** · Workspace of length at least `max(1,N)` (for optimal performance at least `N*NB`, which enables the blocked path), or `null` to allocate the optimal size |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -84,7 +84,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `TAU` | `Complex128Array`<br><sub>length min(M, N)</sub> | **out** · Output array of scalar factors |
 | ↳ `strideTAU` | `integer` | Stride length for `TAU` |
 | ↳ `offsetTAU` | `NonNegativeInteger` | Starting index for `TAU` |
-| `WORK` | `Complex128Array`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace of length at least `max(1,N)`; for optimal performance at least `N*NB`, which enables the blocked path |
+| `WORK` | `Complex128Array`<br><sub>length ≥ 1</sub> | **out** · Workspace of length at least `max(1,N)`; for optimal performance at least `N*NB`, which enables the blocked path |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` |
 
@@ -156,7 +156,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeqlf()` corresponds to the reference LAPACK routine [`ZGEQLF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeqlf.f).
+-   `zgeqlf()` corresponds to the reference LAPACK routine [`ZGEQLF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeqlf.f).
 -   `zgeqlf` computes a QL factorization of a complex M-by-N matrix `A = Q * L` using a blocked Householder algorithm. The lower trapezoidal matrix `L` is written into the lower-left corner of `A`, and the Householder vectors encoding `Q` are stored in the remaining entries.
 -   The workspace size is automatically managed; `lwork` is accepted for API compatibility but ignored.
 
@@ -214,7 +214,7 @@ console.log( info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEQLF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEQLF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

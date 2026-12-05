@@ -136,7 +136,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zppsv()` corresponds to the reference LAPACK routine [`ZPPSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zppsv.f).
+-   `zppsv()` corresponds to the reference LAPACK routine [`ZPPSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zppsv.f).
 
 </section>
 
@@ -173,7 +173,7 @@ console.log( 'Solution X:', B ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPPSV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPPSV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

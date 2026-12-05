@@ -262,7 +262,7 @@ for `null`.
 
 ## Notes
 
--   `dgemm()` corresponds to the reference BLAS routine [`DGEMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dgemm.f).
+-   `dgemm()` corresponds to the reference BLAS routine [`DGEMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dgemm.f).
 
 </section>
 
@@ -292,7 +292,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DGEMM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DGEMM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -330,7 +330,7 @@ Level 3 Blas routine.
 ## See also
 
 -   Other precisions: [`zgemm`](../zgemm)
--   Called by: [`dgbtrf`](../../lapack/dgbtrf), [`dgebrd`](../../lapack/dgebrd), [`dgehrd`](../../lapack/dgehrd), [`dgelqt3`](../../lapack/dgelqt3), [`dgelss`](../../lapack/dgelss), [`dgeqrt3`](../../lapack/dgeqrt3), [`dgesvd`](../../lapack/dgesvd), [`dgetrf`](../../lapack/dgetrf), [`dgetrf2`](../../lapack/dgetrf2), [`dgetri`](../../lapack/dgetri), [`dlahr2`](../../lapack/dlahr2), [`dlaorhr_col_getrfnp`](../../lapack/dlaorhr_col_getrfnp), [`dlaorhr_col_getrfnp2`](../../lapack/dlaorhr_col_getrfnp2), [`dlaqps`](../../lapack/dlaqps), [`dlaqr2`](../../lapack/dlaqr2), [`dlaqr5`](../../lapack/dlaqr5), [`dlaqz4`](../../lapack/dlaqz4), [`dlarfb`](../../lapack/dlarfb), [`dlarfb_gett`](../../lapack/dlarfb_gett), [`dlarzb`](../../lapack/dlarzb), [`dlasyf`](../../lapack/dlasyf), [`dlasyf_rk`](../../lapack/dlasyf_rk), [`dlasyf_rook`](../../lapack/dlasyf_rook), [`dlatrs3`](../../lapack/dlatrs3), [`dlauum`](../../lapack/dlauum), [`dorm22`](../../lapack/dorm22), [`dpbtrf`](../../lapack/dpbtrf), [`dpotrf`](../../lapack/dpotrf), [`dsfrk`](../../lapack/dsfrk), [`dsytrf_aa`](../../lapack/dsytrf_aa), [`dsytri2x`](../../lapack/dsytri2x), [`dsytri_3x`](../../lapack/dsytri_3x), [`dtfsm`](../../lapack/dtfsm), [`dtgex2`](../../lapack/dtgex2), [`dtgsy2`](../../lapack/dtgsy2), [`dtgsyl`](../../lapack/dtgsyl), [`dtprfb`](../../lapack/dtprfb), [`dtrevc3`](../../lapack/dtrevc3), [`zlacrm`](../../lapack/zlacrm), [`zlarcm`](../../lapack/zlarcm)
+-   Called by: [`dgbtrf`](../../lapack/dgbtrf), [`dgebrd`](../../lapack/dgebrd), [`dgehrd`](../../lapack/dgehrd), [`dgelqt3`](../../lapack/dgelqt3), [`dgelss`](../../lapack/dgelss), [`dgeqrt3`](../../lapack/dgeqrt3), [`dgesvd`](../../lapack/dgesvd), [`dgetrf`](../../lapack/dgetrf), [`dgetrf2`](../../lapack/dgetrf2), [`dgetri`](../../lapack/dgetri), [`dlahr2`](../../lapack/dlahr2), [`dlaorhr_col_getrfnp`](../../lapack/dlaorhr_col_getrfnp), [`dlaorhr_col_getrfnp2`](../../lapack/dlaorhr_col_getrfnp2), [`dlaqps`](../../lapack/dlaqps), [`dlaqr2`](../../lapack/dlaqr2), [`dlaqr5`](../../lapack/dlaqr5), [`dlaqz4`](../../lapack/dlaqz4), [`dlarfb`](../../lapack/dlarfb), [`dlarfb_gett`](../../lapack/dlarfb_gett), [`dlarft`](../../lapack/dlarft), [`dlarzb`](../../lapack/dlarzb), [`dlatrs3`](../../lapack/dlatrs3), [`dlauum`](../../lapack/dlauum), [`dorm22`](../../lapack/dorm22), [`dpbtrf`](../../lapack/dpbtrf), [`dpotrf`](../../lapack/dpotrf), [`dsfrk`](../../lapack/dsfrk), [`dsytrf_aa`](../../lapack/dsytrf_aa), [`dsytri2x`](../../lapack/dsytri2x), [`dsytri_3x`](../../lapack/dsytri_3x), [`dtfsm`](../../lapack/dtfsm), [`dtgex2`](../../lapack/dtgex2), [`dtgsy2`](../../lapack/dtgsy2), [`dtgsyl`](../../lapack/dtgsyl), [`dtprfb`](../../lapack/dtprfb), [`dtrevc3`](../../lapack/dtrevc3), [`zlacrm`](../../lapack/zlacrm), [`zlarcm`](../../lapack/zlarcm)
 
 </section>
 

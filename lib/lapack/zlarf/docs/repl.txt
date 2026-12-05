@@ -1,4 +1,4 @@
-{{alias}}( order, side, M, N, v, strideV, tau, offsetTau, C, LDC, WORK, strideWORK )
+{{alias}}( order, side, M, N, v, strideV, tau, C, LDC, WORK )
     Applies an elementary reflector to a general rectangular matrix.
 
     Parameters
@@ -24,9 +24,6 @@
     tau: number
         `tau`.
 
-    offsetTau: integer
-        starting index for `Tau`.
-
     C: Float64Array
         `C`.
 
@@ -35,9 +32,6 @@
 
     WORK: Float64Array
         `WORK`.
-
-    strideWORK: integer
-        stride length for `WORK`.
 
     Returns
     -------
@@ -49,8 +43,8 @@
     // TODO: Add examples
 
 
-{{alias}}.strided( side, M, N, v, strideV, offsetV, tau, offsetTau, C, strideC1, strideC2, offsetC, WORK, strideWORK, offsetWORK )
-    Applies an elementary reflector to a general rectangular matrix, using
+{{alias}}.strided( side, M, N, v, strideV, offsetV, tau, offsetTau, C, strideC1, strideC2, offsetC, WORK, strideWork, offsetWork )
+    Applies an elementary reflector to a general rectangular matrix using
     alternative indexing semantics.
 
     Parameters
@@ -94,11 +88,11 @@
     WORK: Float64Array
         `WORK`.
 
-    strideWORK: integer
-        stride length for `WORK`.
+    strideWork: integer
+        stride length for `Work`.
 
-    offsetWORK: integer
-        starting index for `WORK`.
+    offsetWork: integer
+        starting index for `Work`.
 
     Returns
     -------

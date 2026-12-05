@@ -238,7 +238,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtgsen()` corresponds to the reference LAPACK routine [`DTGSEN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtgsen.f).
+-   `dtgsen()` corresponds to the reference LAPACK routine [`DTGSEN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtgsen.f).
 -   (A,B) must be in generalized real Schur canonical form (as returned by `dgges`).
 
 </section>
@@ -287,7 +287,7 @@ console.log( 'BETA:', BETA ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTGSEN`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTGSEN`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

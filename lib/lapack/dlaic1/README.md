@@ -167,7 +167,7 @@ for `null`.
 
 ## Notes
 
--   `dlaic1()` corresponds to the reference LAPACK routine [`DLAIC1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaic1.f).
+-   `dlaic1()` corresponds to the reference LAPACK routine [`DLAIC1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaic1.f).
 -   The routine computes `sestpr`, `s`, and `c` such that the vector `xhat = [ s*x; c ]` is an approximate singular vector of the extended matrix `Lhat = [ L, 0; w^T, gamma ]`.
 -   When `job` is `'largest-singular-value'`, an estimate for the largest singular value is computed. When `job` is `'smallest-singular-value'`, an estimate for the smallest singular value is computed.
 
@@ -210,7 +210,7 @@ console.log( '  c =', c[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAIC1`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAIC1`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -269,7 +269,7 @@ for `null`.
 
 ## Notes
 
--   `ztrmm()` corresponds to the reference BLAS routine [`ZTRMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/ztrmm.f).
+-   `ztrmm()` corresponds to the reference BLAS routine [`ZTRMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/ztrmm.f).
 
 </section>
 
@@ -308,7 +308,7 @@ console.log( reinterpret( B, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZTRMM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZTRMM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -344,7 +344,7 @@ Level 3 Blas routine.
 ## See also
 
 -   Other precisions: [`dtrmm`](../dtrmm)
--   Called by: [`zgehrd`](../../lapack/zgehrd), [`zgelqt3`](../../lapack/zgelqt3), [`zgeqrt3`](../../lapack/zgeqrt3), [`zhegst`](../../lapack/zhegst), [`zhegv`](../../lapack/zhegv), [`zhegvx`](../../lapack/zhegvx), [`zhetri2x`](../../lapack/zhetri2x), [`zhetri_3x`](../../lapack/zhetri_3x), [`zlahr2`](../../lapack/zlahr2), [`zlarfb`](../../lapack/zlarfb), [`zlarfb_gett`](../../lapack/zlarfb_gett), [`zlarzb`](../../lapack/zlarzb), [`zlauum`](../../lapack/zlauum), [`zpftri`](../../lapack/zpftri), [`zsytri2x`](../../lapack/zsytri2x), [`zsytri_3x`](../../lapack/zsytri_3x), [`ztftri`](../../lapack/ztftri), [`ztprfb`](../../lapack/ztprfb), [`ztrtri`](../../lapack/ztrtri), [`zunm22`](../../lapack/zunm22)
+-   Called by: [`zgehrd`](../../lapack/zgehrd), [`zgelqt3`](../../lapack/zgelqt3), [`zgeqrt3`](../../lapack/zgeqrt3), [`zhegst`](../../lapack/zhegst), [`zhegv`](../../lapack/zhegv), [`zhegvx`](../../lapack/zhegvx), [`zhetri2x`](../../lapack/zhetri2x), [`zhetri_3x`](../../lapack/zhetri_3x), [`zlahr2`](../../lapack/zlahr2), [`zlarfb`](../../lapack/zlarfb), [`zlarfb_gett`](../../lapack/zlarfb_gett), [`zlarft`](../../lapack/zlarft), [`zlarzb`](../../lapack/zlarzb), [`zlauum`](../../lapack/zlauum), [`zpftri`](../../lapack/zpftri), [`zsytri2x`](../../lapack/zsytri2x), [`zsytri_3x`](../../lapack/zsytri_3x), [`ztftri`](../../lapack/ztftri), [`ztprfb`](../../lapack/ztprfb), [`ztrtri`](../../lapack/ztrtri), [`zunm22`](../../lapack/zunm22)
 
 </section>
 

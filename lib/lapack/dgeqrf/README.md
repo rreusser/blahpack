@@ -166,7 +166,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgeqrf()` corresponds to the reference LAPACK routine [`DGEQRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgeqrf.f).
+-   `dgeqrf()` corresponds to the reference LAPACK routine [`DGEQRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqrf.f).
 
 </section>
 
@@ -206,7 +206,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEQRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEQRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

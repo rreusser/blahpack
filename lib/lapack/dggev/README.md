@@ -253,7 +253,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dggev()` corresponds to the reference LAPACK routine [`DGGEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dggev.f).
+-   `dggev()` corresponds to the reference LAPACK routine [`DGGEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggev.f).
 -   The generalized eigenvalues are returned as the pairs (ALPHAR(j)+i*ALPHAI(j), BETA(j)), j=1,...,N. The eigenvalue is ALPHAR(j)/BETA(j) + i*ALPHAI(j)/BETA(j) when BETA(j) is nonzero.
 -   Workspace is allocated internally; there is no LWORK parameter.
 
@@ -295,7 +295,7 @@ console.log( 'eigenvalues (alphar/beta):', ALPHAR[ 0 ] / BETA[ 0 ], ALPHAR[ 1 ] 
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGGEV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGGEV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

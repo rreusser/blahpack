@@ -283,7 +283,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhesvx()` corresponds to the reference LAPACK routine [`ZHESVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhesvx.f).
+-   `zhesvx()` corresponds to the reference LAPACK routine [`ZHESVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhesvx.f).
 
 </section>
 
@@ -340,7 +340,7 @@ console.log( reinterpret( X, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHESVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHESVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

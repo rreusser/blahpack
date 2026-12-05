@@ -105,7 +105,7 @@ zlansp.strided(
 
 ## Notes
 
--   `zlansp()` corresponds to the reference LAPACK routine [`ZLANSP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlansp.f).
+-   `zlansp()` corresponds to the reference LAPACK routine [`ZLANSP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlansp.f).
 
 </section>
 
@@ -147,7 +147,7 @@ console.log( 'frobenius norm: %d', result );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLANSP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLANSP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

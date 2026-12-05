@@ -175,7 +175,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsytrf_aa()` corresponds to the reference LAPACK routine [`ZSYTRF_AA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsytrf_aa.f).
+-   `zsytrf_aa()` corresponds to the reference LAPACK routine [`ZSYTRF_AA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytrf_aa.f).
 -   `IPIV` stores standard 0-based pivot indices. Aasen's algorithm does NOT use
     the Bunch-Kaufman negative-IPIV encoding (unlike `zsytrf`, `zsytrf_rk`, or
     `zsytrf_rook`).
@@ -224,7 +224,7 @@ console.log( 'IPIV: %s', IPIV ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYTRF_AA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYTRF_AA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -135,7 +135,7 @@ for `null`.
 
 ## Notes
 
--   `zlapmt()` corresponds to the reference LAPACK routine [`ZLAPMT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlapmt.f).
+-   `zlapmt()` corresponds to the reference LAPACK routine [`ZLAPMT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlapmt.f).
 
 </section>
 
@@ -173,7 +173,7 @@ console.log( reinterpret( X, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAPMT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAPMT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

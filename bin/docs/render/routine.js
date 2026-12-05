@@ -7,6 +7,7 @@
 import { esc, inline, markdown, markdownMath, codeBlock, signatureHTML, signatureText, groupParams, intentLabel, returnLabel, page } from './common.js';
 import { posix } from 'node:path';
 import { PACKAGES } from '../taxonomy.js';
+import REF from '../../lib/reference.cjs';
 
 const SIG_TITLES = {
 	'layout': 'Layout API',
@@ -397,16 +398,16 @@ export function routineMarkdown( r, ctx ) {
 	return out.join( '\n' );
 }
 
-// The upstream file a reference source path names (data/lapack-3.12.0/SRC/x.f → SRC/x.f).
+// The upstream file a reference source path names (data/lapack-<v>/SRC/x.f → SRC/x.f, data/lapack-<v>/BLAS/SRC/x.f → BLAS/SRC/x.f).
 function upstreamURL( source ) {
 	if ( !source ) {
 		return null;
 	}
-	const m = source.match( /^data\/lapack-3\.12\.0\/(.*)$/ ) || source.match( /^data\/BLAS-3\.12\.0\/(.*)$/ );
-	if ( !m ) {
+	const prefix = REF.LAPACK_REL + '/';
+	if ( source.indexOf( prefix ) !== 0 ) {
 		return null;
 	}
-	return 'https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/' + ( /^data\/BLAS/.test( source ) ? 'BLAS/SRC/' : '' ) + m[ 1 ];
+	return REF.UPSTREAM + source.slice( prefix.length );
 }
 
 /**

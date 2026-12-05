@@ -279,7 +279,7 @@ for `null`.
 
 ## Notes
 
--   `zher2k()` corresponds to the reference BLAS routine [`ZHER2K`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zher2k.f).
+-   `zher2k()` corresponds to the reference BLAS routine [`ZHER2K`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zher2k.f).
 
 </section>
 
@@ -313,7 +313,7 @@ console.log( reinterpret( C, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZHER2K`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZHER2K`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

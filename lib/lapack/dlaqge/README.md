@@ -142,7 +142,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlaqge()` corresponds to the reference LAPACK routine [`DLAQGE`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqge.f).
+-   `dlaqge()` corresponds to the reference LAPACK routine [`DLAQGE`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqge.f).
 
 </section>
 

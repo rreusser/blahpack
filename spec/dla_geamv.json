@@ -2,7 +2,7 @@
 	"routine": "dla_geamv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLA_GEAMV( TRANS, M, N, ALPHA, A, LDA, X, INCX, BETA,",
+	"signature": "SUBROUTINE DLA_GEAMV( TRANS, M, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY )",
 	"returns": {
 		"kind": "array",
 		"param": "y"

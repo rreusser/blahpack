@@ -169,7 +169,7 @@ for `null`.
 
 ## Notes
 
--   `zlaic1()` corresponds to the reference LAPACK routine [`ZLAIC1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaic1.f).
+-   `zlaic1()` corresponds to the reference LAPACK routine [`ZLAIC1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaic1.f).
 -   `zlaic1` computes `sestpr`, `s`, and `c` such that the vector `xhat = [s*x; c]` is an approximate singular vector of `Lhat = [L 0; w^H gamma]`, where `x` is an approximate singular vector of `L` with `twonorm(L*x) = sest`.
 -   When `job` is `largest-singular-value`, an estimate for the largest singular value is computed. When `job` is `smallest-singular-value`, an estimate for the smallest singular value is computed.
 
@@ -208,7 +208,7 @@ console.log( 'c:', c.get( 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAIC1`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAIC1`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

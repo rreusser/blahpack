@@ -2,7 +2,7 @@
 	"routine": "dgeequ",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGEEQU( M, N, A, LDA, R, C, ROWCND, COLCND, AMAX,",
+	"signature": "SUBROUTINE DGEEQU( M, N, A, LDA, R, C, ROWCND, COLCND, AMAX, INFO )",
 	"returns": {
 		"kind": "info"
 	},

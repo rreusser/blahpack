@@ -2,7 +2,7 @@
 	"routine": "zla_geamv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLA_GEAMV( TRANS, M, N, ALPHA, A, LDA, X, INCX, BETA,",
+	"signature": "SUBROUTINE ZLA_GEAMV( TRANS, M, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY )",
 	"returns": {
 		"kind": "array",
 		"param": "y"

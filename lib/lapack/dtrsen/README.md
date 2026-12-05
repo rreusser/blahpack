@@ -259,7 +259,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtrsen()` corresponds to the reference LAPACK routine [`DTRSEN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrsen.f).
+-   `dtrsen()` corresponds to the reference LAPACK routine [`DTRSEN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtrsen.f).
 
 </section>
 
@@ -311,7 +311,7 @@ console.log( info, M[ 0 ], s[ 0 ], sep[ 0 ], WR );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTRSEN`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTRSEN`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

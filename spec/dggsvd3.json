@@ -2,7 +2,7 @@
 	"routine": "dggsvd3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGGSVD3( JOBU, JOBV, JOBQ, M, N, P, K, L, A, LDA, B,",
+	"signature": "SUBROUTINE DGGSVD3( JOBU, JOBV, JOBQ, M, N, P, K, L, A, LDA, B, LDB, ALPHA, BETA, U, LDU, V, LDV, Q, LDQ, WORK, LWORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -294,7 +294,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge 1$.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "IWORK",

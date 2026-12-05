@@ -48,7 +48,7 @@ dbdsqr(
 | ↳ `LDU` | `PositiveInteger` | Leading dimension of `U`<br>Column-major requires `LDU ≥ max(1, nru)`<br>Row-major requires `LDU ≥ max(1, N)` |
 | `C` | `Float64Array`<br><sub>N × ncc</sub> | **in/out** · Input matrix |
 | ↳ `LDC` | `PositiveInteger` | Leading dimension of `C`<br>Rejects `(ncc === 0 && ldc < 1) \|\| (ncc > 0 && ldc < max(1, N))` |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ 4 * (N - 1)</sub> | **out** · Input array |
+| `WORK` | `Float64Array \| null` | **out** · Input array |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -66,6 +66,7 @@ dbdsqr(
 - `VT`: On entry, an N-by-`NCVT` matrix `VT`. On exit, `VT` is overwritten by $P^T \, \mathrm{VT}$. Not referenced if `NCVT = 0`.
 - `U`: On entry, an `NRU`-by-N matrix U. On exit, U is overwritten by $U \, Q$. Not referenced if `NRU = 0`.
 - `C`: On entry, an N-by-`NCC` matrix C. On exit, C is overwritten by $Q^T \, C$. Not referenced if `NCC = 0`.
+- `WORK`: $\mathrm{LWORK} = 4 \, N$, if `NCVT = NRU = NCC = 0`, and $\mathrm{LWORK} = 4 \, (N-1)$, otherwise
 
 </details>
 
@@ -130,7 +131,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideC1` | `integer` | Stride of first dimension of C |
 | ↳ `strideC2` | `integer` | Stride of second dimension of C |
 | ↳ `offsetC` | `NonNegativeInteger` | Starting index for C |
-| `WORK` | `Float64Array`<br><sub>length ≥ 4 * (N - 1)</sub> | **out** · Real workspace array |
+| `WORK` | `Float64Array` | **out** · Real workspace array |
 | ↳ `strideWork` | `integer` | Stride for WORK |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK |
 
@@ -150,6 +151,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `VT`: On entry, an N-by-`NCVT` matrix `VT`. On exit, `VT` is overwritten by $P^T \, \mathrm{VT}$. Not referenced if `NCVT = 0`.
 - `U`: On entry, an `NRU`-by-N matrix U. On exit, U is overwritten by $U \, Q$. Not referenced if `NRU = 0`.
 - `C`: On entry, an N-by-`NCC` matrix C. On exit, C is overwritten by $Q^T \, C$. Not referenced if `NCC = 0`.
+- `WORK`: $\mathrm{LWORK} = 4 \, N$, if `NCVT = NRU = NCC = 0`, and $\mathrm{LWORK} = 4 \, (N-1)$, otherwise
 
 </details>
 
@@ -226,7 +228,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dbdsqr()` corresponds to the reference LAPACK routine [`DBDSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dbdsqr.f).
+-   `dbdsqr()` corresponds to the reference LAPACK routine [`DBDSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dbdsqr.f).
 
 </section>
 
@@ -271,7 +273,7 @@ console.log( info, d, VT, U ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DBDSQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DBDSQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "zpotrf2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": null,
+	"signature": "SUBROUTINE ZPOTRF2( UPLO, N, A, LDA, INFO )",
 	"returns": {
 		"kind": "info"
 	},

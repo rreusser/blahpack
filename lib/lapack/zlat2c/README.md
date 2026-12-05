@@ -116,7 +116,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlat2c()` corresponds to the reference LAPACK routine [`ZLAT2C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlat2c.f).
+-   `zlat2c()` corresponds to the reference LAPACK routine [`ZLAT2C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlat2c.f).
 -   The single-precision overflow threshold is IEEE 754 binary32's `RMAX` (approximately `3.4028e+38`). If any referenced entry of `A` has a real or imaginary part outside `[-RMAX, RMAX]`, the routine returns `1` and leaves the referenced triangle of `SA` in an unspecified state.
 -   Each real and imaginary component is rounded independently via `Math.fround`.
 
@@ -154,7 +154,7 @@ console.log( 'info = %d', info ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAT2C`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAT2C`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -225,7 +225,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dptrfs()` corresponds to the reference LAPACK routine [`DPTRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dptrfs.f).
+-   `dptrfs()` corresponds to the reference LAPACK routine [`DPTRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dptrfs.f).
 
 </section>
 
@@ -277,7 +277,7 @@ console.log( info, X, FERR, BERR );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPTRFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPTRFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

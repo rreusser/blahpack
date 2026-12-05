@@ -127,7 +127,7 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "MAX(1,LWORKOPT)",
+				"fortran": "LWORKOPT",
 				"js": null,
 				"source": "check"
 			},
@@ -141,7 +141,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge \\max ( \\mathrm{LWT} + \\mathrm{LW1}, \\max ( \\mathrm{LWT}+N \\, N+\\mathrm{LW2}, \\mathrm{LWT}+N \\, N+N ) )$, where\n\n$$\n\\mathrm{NUM\\_ALL\\_ROW\\_BLOCKS} = \\mathrm{CEIL}((M-N)/(\\mathrm{MB1}-N))\n$$\n\n$$\n\\mathrm{NB1LOCAL} = \\min (\\mathrm{NB1},N)\n$$\n\n$$\n\\mathrm{LWT} = \\mathrm{NUM\\_ALL\\_ROW\\_BLOCKS} \\, N \\, \\mathrm{NB1LOCAL}\n$$\n\n$$\n\\mathrm{LW1} = \\mathrm{NB1LOCAL} \\, N\n$$\n\n$$\n\\mathrm{LW2} = \\mathrm{NB1LOCAL} \\, \\max ( \\mathrm{NB1LOCAL}, ( N - \\mathrm{NB1LOCAL} ) )\n$$\n\nIf `LWORK = -1`, then a workspace query is assumed. The routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. If $\\min (M,N) = 0$, $\\mathrm{LWORK} \\ge 1$, else $\\mathrm{LWORK} \\ge \\max ( 1, \\mathrm{LWT} + \\mathrm{LW1}, \\max ( \\mathrm{LWT}+N \\, N+\\mathrm{LW2}, \\mathrm{LWT}+N \\, N+N ) )$, where\n\n$$\n\\mathrm{NUM\\_ALL\\_ROW\\_BLOCKS} = \\mathrm{CEIL}((M-N)/(\\mathrm{MB1}-N))\n$$\n\n$$\n\\mathrm{NB1LOCAL} = \\min (\\mathrm{NB1},N)\n$$\n\n$$\n\\mathrm{LWT} = \\mathrm{NUM\\_ALL\\_ROW\\_BLOCKS} \\, N \\, \\mathrm{NB1LOCAL}\n$$\n\n$$\n\\mathrm{LW1} = \\mathrm{NB1LOCAL} \\, N\n$$\n\n$$\n\\mathrm{LW2} = \\mathrm{NB1LOCAL} \\, \\max ( \\mathrm{NB1LOCAL}, ( N - \\mathrm{NB1LOCAL} ) )\n$$\n\nIf `LWORK = -1`, then a workspace query is assumed. The routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",

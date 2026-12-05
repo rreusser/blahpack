@@ -2,7 +2,7 @@
 	"routine": "ztrsyl",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTRSYL( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB, C,",
+	"signature": "SUBROUTINE ZTRSYL( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB, C, LDC, SCALE, INFO )",
 	"returns": {
 		"kind": "info"
 	},

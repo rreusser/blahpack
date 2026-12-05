@@ -207,7 +207,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlaein()` corresponds to the reference LAPACK routine [`DLAEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaein.f).
+-   `dlaein()` corresponds to the reference LAPACK routine [`DLAEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaein.f).
 -   `dlaein` applies one or more steps of inverse iteration on the shifted matrix `H - (wr + i*wi)*I` to refine an eigenvector for a specified eigenvalue. The workspace `B` must have leading dimension at least `N+1` (the complex case uses row `N+1` of `B` for the imaginary part).
 -   If `noinit` is `true`, the initial eigenvector estimate is generated internally; otherwise `VR` (and `VI` for a complex eigenvalue) is used as a starting point.
 -   The routine returns `0` on success, or `1` if inverse iteration failed to converge. The real case uses only `VR`; the complex case populates both `VR` and `VI`.

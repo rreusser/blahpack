@@ -124,7 +124,7 @@ dlaqsp.strided(
 
 ## Notes
 
--   `dlaqsp()` corresponds to the reference LAPACK routine [`DLAQSP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqsp.f).
+-   `dlaqsp()` corresponds to the reference LAPACK routine [`DLAQSP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqsp.f).
 
 </section>
 

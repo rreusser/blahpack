@@ -164,7 +164,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsbgst()` corresponds to the reference LAPACK routine [`DSBGST`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsbgst.f).
+-   `dsbgst()` corresponds to the reference LAPACK routine [`DSBGST`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsbgst.f).
 
 </section>
 
@@ -199,7 +199,7 @@ console.log( 'AB =', AB );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSBGST`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSBGST`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

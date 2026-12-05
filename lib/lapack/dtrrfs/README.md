@@ -262,7 +262,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtrrfs()` corresponds to the reference LAPACK routine [`DTRRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrrfs.f).
+-   `dtrrfs()` corresponds to the reference LAPACK routine [`DTRRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtrrfs.f).
 
 </section>
 
@@ -304,7 +304,7 @@ console.log( info, FERR, BERR );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTRRFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTRRFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

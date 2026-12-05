@@ -2,7 +2,7 @@
 	"routine": "ztpcon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTPCON( NORM, UPLO, DIAG, N, AP, RCOND, WORK, RWORK,",
+	"signature": "SUBROUTINE ZTPCON( NORM, UPLO, DIAG, N, AP, RCOND, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -170,7 +170,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhetd2()` corresponds to the reference LAPACK routine [`ZHETD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhetd2.f).
+-   `zhetd2()` corresponds to the reference LAPACK routine [`ZHETD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetd2.f).
 
 </section>
 
@@ -215,7 +215,7 @@ console.log( d, e );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHETD2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHETD2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -257,7 +257,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zggev()` corresponds to the reference LAPACK routine [`ZGGEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zggev.f).
+-   `zggev()` corresponds to the reference LAPACK routine [`ZGGEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zggev.f).
 
 </section>
 
@@ -306,7 +306,7 @@ console.log( out, reinterpret( ALPHA, 0 ), reinterpret( BETA, 0 ) ); // eslint-d
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGGEV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGGEV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

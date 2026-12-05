@@ -163,7 +163,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zupmtr()` corresponds to the reference LAPACK routine [`ZUPMTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zupmtr.f).
+-   `zupmtr()` corresponds to the reference LAPACK routine [`ZUPMTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zupmtr.f).
 
 </section>
 
@@ -204,7 +204,7 @@ console.log( 'C (interleaved re/im):', reinterpret( C, 0 ) ); // eslint-disable-
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUPMTR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUPMTR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -230,7 +230,7 @@ if `UPLO = 'L'`, $Q = H(1)$ H(2) . . . H(nq-1).
 ## See also
 
 -   Other precisions: [`dopmtr`](../dopmtr)
--   Calls: [`zlarf`](../zlarf)
+-   Calls: [`zlarf1f`](../zlarf1f), [`zlarf1l`](../zlarf1l)
 -   Called by: [`zhpevx`](../zhpevx)
 
 </section>

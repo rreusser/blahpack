@@ -91,7 +91,7 @@ respectively. Values implied by the value of `DPARAM[0]` are not stored.
 
 ## Notes
 
--   `drotmg()` corresponds to the reference BLAS routine [`DROTMG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/drotmg.f).
+-   `drotmg()` corresponds to the reference BLAS routine [`DROTMG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/drotmg.f).
 
 </section>
 
@@ -120,7 +120,7 @@ console.log( param ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DROTMG`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DROTMG`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

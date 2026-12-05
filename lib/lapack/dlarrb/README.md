@@ -181,7 +181,7 @@ Error flag.
 
 ## Notes
 
--   `dlarrb()` corresponds to the reference LAPACK routine [`DLARRB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarrb.f).
+-   `dlarrb()` corresponds to the reference LAPACK routine [`DLARRB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrb.f).
 -   The symmetric tridiagonal matrix `T` is represented by its factorization `T - sigma*I = L*D*L^T`, where `D` is stored in `d` and the off-diagonal terms `L(i)*L(i)*D(i)` are stored in `LLD`.
 -   Given initial eigenvalue approximations in `w` with error bounds `WERR`, the routine refines eigenvalues `ifirst` through `ilast` using bisection driven by `dlaneg` Sturm counts.
 -   `twist` selects a twist index for the factorization; values outside `[1, N]` default to `N`.
@@ -223,7 +223,7 @@ console.log( w ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARRB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARRB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

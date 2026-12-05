@@ -104,7 +104,7 @@ dlar2v.strided(
 
 ## Notes
 
--   `dlar2v()` corresponds to the reference LAPACK routine [`DLAR2V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlar2v.f).
+-   `dlar2v()` corresponds to the reference LAPACK routine [`DLAR2V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlar2v.f).
 
 </section>
 
@@ -146,7 +146,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAR2V`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAR2V`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

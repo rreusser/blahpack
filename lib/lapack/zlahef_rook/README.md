@@ -206,7 +206,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlahef_rook()` corresponds to the reference LAPACK routine [`ZLAHEF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlahef_rook.f).
+-   `zlahef_rook()` corresponds to the reference LAPACK routine [`ZLAHEF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlahef_rook.f).
 -   `zlahef_rook` is an auxiliary routine called by `zhetrf_rook`. It uses blocked code (calling Level-3 BLAS) to factor at most `nb` columns and update the trailing/leading submatrix.
 -   The factorization has the form `A = U*D*U**H` (upper) or `A = L*D*L**H` (lower), where `D` is a block diagonal with `1x1` and `2x2` blocks chosen by the bounded Bunch-Kaufman ("rook") pivoting strategy.
 -   Pivot indices in `IPIV` follow the stdlib bitwise-NOT convention: a `1x1` pivot stores a non-negative `0`-based row index; a `2x2` pivot stores `~p` (bitwise NOT of the `0`-based row index) for both rows of the block.
@@ -282,7 +282,7 @@ console.log( 'IPIV: ' + IPIV.toString() ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAHEF_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAHEF_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

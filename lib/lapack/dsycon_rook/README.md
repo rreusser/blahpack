@@ -199,7 +199,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsycon_rook()` corresponds to the reference LAPACK routine [`DSYCON_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsycon_rook.f).
+-   `dsycon_rook()` corresponds to the reference LAPACK routine [`DSYCON_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsycon_rook.f).
 -   IPIV uses the same Fortran 1-based encoding as `dsytrf_rook`: positive values are 1x1 pivots; negative values encode 2x2 pivots.
 -   The factored matrix `A` and `IPIV` must come from a prior `dsytrf_rook` call on the same triangle (`uplo`).
 
@@ -243,7 +243,7 @@ console.log( rcond[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYCON_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYCON_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

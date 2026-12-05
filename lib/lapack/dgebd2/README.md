@@ -235,7 +235,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgebd2()` corresponds to the reference LAPACK routine [`DGEBD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebd2.f).
+-   `dgebd2()` corresponds to the reference LAPACK routine [`DGEBD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebd2.f).
 
 </section>
 
@@ -280,7 +280,7 @@ console.log( info, d, e, TAUQ, TAUP ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEBD2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEBD2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -335,7 +335,7 @@ where d and e denote diagonal and off-diagonal elements of B, vi denotes an elem
 ## See also
 
 -   Other precisions: [`zgebd2`](../zgebd2)
--   Calls: [`dlarf`](../dlarf), [`dlarfg`](../dlarfg)
+-   Calls: [`dlarf1f`](../dlarf1f), [`dlarfg`](../dlarfg)
 -   Called by: [`dgebrd`](../dgebrd)
 
 </section>

@@ -205,7 +205,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunm22()` corresponds to the reference LAPACK routine [`ZUNM22`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunm22.f).
+-   `zunm22()` corresponds to the reference LAPACK routine [`ZUNM22`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunm22.f).
 -   The unitary matrix `Q` has block form `Q = [[Q11, Q12], [Q21, Q22]]` where `Q11` is `N1 x N2`, `Q12` is `N1 x N1` lower triangular, `Q21` is `N2 x N2` upper triangular, and `Q22` is `N2 x N1`. The routine computes one of `Q*C`, `Q**H*C`, `C*Q`, or `C*Q**H`, overwriting `C`.
 
 </section>
@@ -248,7 +248,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNM22`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNM22`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

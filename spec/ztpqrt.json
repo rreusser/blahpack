@@ -2,7 +2,7 @@
 	"routine": "ztpqrt",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTPQRT( M, N, L, NB, A, LDA, B, LDB, T, LDT, WORK,",
+	"signature": "SUBROUTINE ZTPQRT( M, N, L, NB, A, LDA, B, LDB, T, LDT, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

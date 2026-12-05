@@ -118,7 +118,7 @@ for `null`.
 
 ## Notes
 
--   `drotm()` corresponds to the reference BLAS routine [`DROTM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/drotm.f).
+-   `drotm()` corresponds to the reference BLAS routine [`DROTM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/drotm.f).
 
 </section>
 
@@ -149,7 +149,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DROTM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DROTM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

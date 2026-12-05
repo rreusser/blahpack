@@ -171,7 +171,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlaqz2()` corresponds to the reference LAPACK routine [`DLAQZ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqz2.f).
+-   `dlaqz2()` corresponds to the reference LAPACK routine [`DLAQZ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqz2.f).
 -   On entry, the 2-by-2 bulge is located in the sub-block `(A[k+1:k+3, k:k+2], B[k+1:k+3, k:k+2])`. On exit, the bulge has been chased one position further down the pencil.
 -   Updates to `(A,B)` are restricted to rows `istartm:k+4` and columns `k:istopm+1`. It is assumed without checking that `istartm <= k+1` and `k+2 <= istopm`.
 -   When `k+2 == ihi`, the bulge is at the edge of the active range and is removed instead of chased.
@@ -220,7 +220,7 @@ console.log( B ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAQZ2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAQZ2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

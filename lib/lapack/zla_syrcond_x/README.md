@@ -192,7 +192,7 @@ for `null`.
 
 ## Notes
 
--   `zla_syrcond_x()` corresponds to the reference LAPACK routine [`ZLA_SYRCOND_X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_syrcond_x.f).
+-   `zla_syrcond_x()` corresponds to the reference LAPACK routine [`ZLA_SYRCOND_X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_syrcond_x.f).
 -   `AF` must contain the symmetric indefinite factorization of `A` produced by `zsytrf`, and `IPIV` must contain the corresponding pivot indices.
 -   `WORK` must have length at least `2*N` complex elements and `RWORK` at least `N` double elements.
 -   Because `A` is symmetric (not Hermitian), mirrored off-diagonal entries are used directly without conjugation.
@@ -251,7 +251,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_SYRCOND_X`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_SYRCOND_X`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

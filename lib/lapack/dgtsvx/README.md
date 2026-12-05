@@ -353,7 +353,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgtsvx()` corresponds to the reference LAPACK routine [`DGTSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgtsvx.f).
+-   `dgtsvx()` corresponds to the reference LAPACK routine [`DGTSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgtsvx.f).
 
 </section>
 
@@ -403,7 +403,7 @@ console.log( 'info:', info, 'X:', X, 'rcond:', rcond[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGTSVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGTSVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

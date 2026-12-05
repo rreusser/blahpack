@@ -256,7 +256,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dstevr()` corresponds to the reference LAPACK routine [`DSTEVR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dstevr.f).
+-   `dstevr()` corresponds to the reference LAPACK routine [`DSTEVR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstevr.f).
 
 </section>
 
@@ -300,7 +300,7 @@ console.log( info, M[ 0 ], w, Z );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSTEVR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSTEVR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

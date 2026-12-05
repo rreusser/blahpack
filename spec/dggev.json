@@ -2,7 +2,7 @@
 	"routine": "dggev",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGGEV( JOBVL, JOBVR, N, A, LDA, B, LDB, ALPHAR, ALPHAI,",
+	"signature": "SUBROUTINE DGGEV( JOBVL, JOBVR, N, A, LDA, B, LDB, ALPHAR, ALPHAI, BETA, VL, LDVL, VR, LDVR, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

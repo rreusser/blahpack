@@ -141,7 +141,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlauu2()` corresponds to the reference LAPACK routine [`DLAUU2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlauu2.f).
+-   `dlauu2()` corresponds to the reference LAPACK routine [`DLAUU2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlauu2.f).
 
 </section>
 
@@ -179,7 +179,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAUU2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAUU2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

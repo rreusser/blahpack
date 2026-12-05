@@ -2,7 +2,7 @@
 	"routine": "dtgsja",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTGSJA( JOBU, JOBV, JOBQ, M, P, N, K, L, A, LDA, B,",
+	"signature": "SUBROUTINE DTGSJA( JOBU, JOBV, JOBQ, M, P, N, K, L, A, LDA, B, LDB, TOLA, TOLB, ALPHA, BETA, U, LDU, V, LDV, Q, LDQ, WORK, NCYCLE, INFO )",
 	"returns": {
 		"kind": "info"
 	},

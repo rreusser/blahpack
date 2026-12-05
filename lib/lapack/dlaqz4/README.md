@@ -213,7 +213,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlaqz4()` corresponds to the reference LAPACK routine [`DLAQZ4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqz4.f).
+-   `dlaqz4()` corresponds to the reference LAPACK routine [`DLAQZ4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqz4.f).
 -   The active range is `[ilo, ihi]` using 0-based indices. The pencil `(A, B)` must be in upper Hessenberg / upper triangular form on this range.
 -   `nshifts` is rounded down to an even number internally; if the shifts are not yet paired into complex-conjugate pairs, the routine performs a one-pass shuffle to move unpaired real shifts to the end of the active region before sweeping.
 -   `QC` and `ZC` are workspace square matrices used to accumulate the local Givens rotations before applying them to the trailing pencil via `dgemm`. They are sized `nblockDesired`-by-`nblockDesired`.

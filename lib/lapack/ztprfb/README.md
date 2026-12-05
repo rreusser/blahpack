@@ -199,7 +199,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `ztprfb()` corresponds to the reference LAPACK routine [`ZTPRFB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztprfb.f).
+-   `ztprfb()` corresponds to the reference LAPACK routine [`ZTPRFB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztprfb.f).
 -   `ztprfb` applies a complex triangular-pentagonal block reflector `H` (or `H^H`) to an `M`-by-`N` matrix `C` partitioned as `[A; B]` (for `side = 'left'`) or `[A, B]` (for `side = 'right'`), where `A` holds the "triangular" block and `B` holds the "pentagonal" tail. Used as a building block by block-QR/LQ routines.
 
 </section>
@@ -233,7 +233,7 @@ console.log( B ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTPRFB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTPRFB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

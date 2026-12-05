@@ -148,7 +148,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgeqrt3()` corresponds to the reference LAPACK routine [`DGEQRT3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgeqrt3.f).
+-   `dgeqrt3()` corresponds to the reference LAPACK routine [`DGEQRT3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqrt3.f).
 -   Requires `M >= N`.
 -   On exit, the elements on and above the diagonal of `A` contain the `N`-by-`N` upper triangular matrix `R`; the elements below the diagonal are the columns of `V` defining the elementary reflectors. The implicit `1`s on the diagonal of `V` are not stored.
 -   On exit, the elements on and above the diagonal of `T` contain the `N`-by-`N` upper triangular block reflector factor; the elements below the diagonal are not used.
@@ -192,7 +192,7 @@ console.log( T ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEQRT3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEQRT3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -208,7 +208,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtrsna()` corresponds to the reference LAPACK routine [`DTRSNA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrsna.f).
+-   `dtrsna()` corresponds to the reference LAPACK routine [`DTRSNA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtrsna.f).
 -   `s` receives reciprocal condition numbers of the selected eigenvalues (when
     `job` is `'eigenvalues'` or `'both'`); `SEP` receives reciprocal condition
     numbers of the eigenvectors (when `job` is `'eigenvectors'` or `'both'`).
@@ -257,7 +257,7 @@ console.log( 's: [ %s ]', Array.prototype.slice.call( s, 0, N ).join( ', ' ) ); 
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTRSNA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTRSNA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

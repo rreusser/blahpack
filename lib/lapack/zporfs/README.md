@@ -234,7 +234,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zporfs()` corresponds to the reference LAPACK routine [`ZPORFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zporfs.f).
+-   `zporfs()` corresponds to the reference LAPACK routine [`ZPORFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zporfs.f).
 
 </section>
 
@@ -289,7 +289,7 @@ console.log( info, reinterpret( X, 0 ), FERR, BERR );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPORFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPORFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

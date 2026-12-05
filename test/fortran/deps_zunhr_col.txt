@@ -22,3 +22,6 @@ ilazlr
 dznrm2
 zladiv
 dladiv
+zlacgv
+zlacpy
+zlarf1f

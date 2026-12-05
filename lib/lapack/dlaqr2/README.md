@@ -214,7 +214,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlaqr2()` corresponds to the reference LAPACK routine [`DLAQR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqr2.f).
+-   `dlaqr2()` corresponds to the reference LAPACK routine [`DLAQR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqr2.f).
 
 </section>
 
@@ -297,7 +297,7 @@ console.log( SI );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAQR2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAQR2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -316,7 +316,7 @@ This subroutine accepts as input an upper Hessenberg matrix H and performs an or
 ## See also
 
 -   Other precisions: [`zlaqr2`](../zlaqr2)
--   Calls: [`dcopy`](../../blas/dcopy), [`dgehrd`](../dgehrd), [`dgemm`](../../blas/dgemm), [`dlacpy`](../dlacpy), [`dlahqr`](../dlahqr), [`dlamch`](../dlamch), [`dlanv2`](../dlanv2), [`dlarf`](../dlarf), [`dlarfg`](../dlarfg), [`dlaset`](../dlaset), [`dormhr`](../dormhr), [`dtrexc`](../dtrexc)
+-   Calls: [`dcopy`](../../blas/dcopy), [`dgehrd`](../dgehrd), [`dgemm`](../../blas/dgemm), [`dlacpy`](../dlacpy), [`dlahqr`](../dlahqr), [`dlamch`](../dlamch), [`dlanv2`](../dlanv2), [`dlarf1f`](../dlarf1f), [`dlarfg`](../dlarfg), [`dlaset`](../dlaset), [`dormhr`](../dormhr), [`dtrexc`](../dtrexc)
 -   Called by: [`dlaqr3`](../dlaqr3), [`dlaqr4`](../dlaqr4)
 
 </section>

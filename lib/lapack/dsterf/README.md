@@ -128,7 +128,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsterf()` corresponds to the reference LAPACK routine [`DSTERF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsterf.f).
+-   `dsterf()` corresponds to the reference LAPACK routine [`DSTERF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsterf.f).
 
 </section>
 
@@ -167,7 +167,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSTERF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSTERF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

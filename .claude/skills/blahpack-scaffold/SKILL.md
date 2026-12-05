@@ -12,7 +12,7 @@ python bin/scaffold.py $ARGUMENTS
 
 The first argument is the package (`blas` or `lapack`), the second is the routine name. Add `-d "description"` for the one-line description.
 
-If the user provides just a routine name, determine the package by checking whether the source exists in `data/BLAS-3.12.0/` (blas) or `data/lapack-3.12.0/SRC/` (lapack).
+If the user provides just a routine name, determine the package by checking whether the source exists in `data/lapack-3.12.1/BLAS/SRC/` (blas) or `data/lapack-3.12.1/SRC/` (lapack).
 
 The scaffold generates the full file set (CONVENTIONS F1):
 - `lib/base.js` — stub with correct signature (implement this)

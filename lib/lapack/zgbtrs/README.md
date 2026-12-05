@@ -150,7 +150,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgbtrs()` corresponds to the reference LAPACK routine [`ZGBTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgbtrs.f).
+-   `zgbtrs()` corresponds to the reference LAPACK routine [`ZGBTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgbtrs.f).
 
 </section>
 
@@ -201,7 +201,7 @@ console.log( info, reinterpret( B, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGBTRS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGBTRS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

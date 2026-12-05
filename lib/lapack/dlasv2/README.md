@@ -92,7 +92,7 @@ Computes the singular value decomposition of a 2-by-2 triangular matrix, using a
 
 ## Notes
 
--   `dlasv2()` corresponds to the reference LAPACK routine [`DLASV2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasv2.f).
+-   `dlasv2()` corresponds to the reference LAPACK routine [`DLASV2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasv2.f).
 
 </section>
 
@@ -145,7 +145,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASV2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASV2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

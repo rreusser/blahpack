@@ -213,7 +213,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztrsna()` corresponds to the reference LAPACK routine [`ZTRSNA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztrsna.f).
+-   `ztrsna()` corresponds to the reference LAPACK routine [`ZTRSNA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrsna.f).
 -   `ztrsna` computes only the condition numbers; it does not compute eigenvalues or eigenvectors themselves. Inputs `VL` and `VR` are typically obtained from `ztrevc`.
 
 </section>
@@ -256,7 +256,7 @@ console.log( SEP ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTRSNA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTRSNA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

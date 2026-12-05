@@ -155,7 +155,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorg2l()` corresponds to the reference LAPACK routine [`DORG2L`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorg2l.f).
+-   `dorg2l()` corresponds to the reference LAPACK routine [`DORG2L`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorg2l.f).
 
 </section>
 
@@ -195,7 +195,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORG2L`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORG2L`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -216,7 +216,7 @@ as returned by DGEQLF.
 ## See also
 
 -   Other precisions: [`zung2l`](../zung2l)
--   Calls: [`dlarf`](../dlarf), [`dscal`](../../blas/dscal)
+-   Calls: [`dlarf1l`](../dlarf1l), [`dscal`](../../blas/dscal)
 -   Called by: [`dopgtr`](../dopgtr), [`dorgql`](../dorgql)
 
 </section>

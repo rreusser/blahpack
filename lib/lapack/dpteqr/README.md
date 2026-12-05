@@ -182,7 +182,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dpteqr()` corresponds to the reference LAPACK routine [`DPTEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpteqr.f).
+-   `dpteqr()` corresponds to the reference LAPACK routine [`DPTEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpteqr.f).
 
 </section>
 
@@ -224,7 +224,7 @@ console.log( 'eigenvalues:', d );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPTEQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPTEQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

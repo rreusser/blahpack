@@ -12,3 +12,4 @@ dgemv
 dger
 iladlc
 iladlr
+dlarf1f

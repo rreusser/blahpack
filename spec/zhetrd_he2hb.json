@@ -2,7 +2,7 @@
 	"routine": "zhetrd_he2hb",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHETRD_HE2HB( UPLO, N, KD, A, LDA, AB, LDAB, TAU,",
+	"signature": "SUBROUTINE ZHETRD_HE2HB( UPLO, N, KD, A, LDA, AB, LDAB, TAU, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -122,14 +122,14 @@
 			"dtype": "complex128",
 			"intent": "out",
 			"dims": [
-				"LWORK"
+				"MAX(1,LWORK)"
 			],
 			"minLength": {
 				"fortran": "LWMIN",
 				"js": null,
 				"source": "check"
 			},
-			"reference": "On exit, if `INFO = 0`, or if `LWORK=-1`, `WORK(1)` returns the size of `LWORK`."
+			"reference": "On exit, if `INFO = 0`, or if `LWORK = -1`, `WORK(1)` returns the size of `LWORK`."
 		},
 		{
 			"name": "lwork",
@@ -139,7 +139,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK` which should be calculated by a workspace query. `LWORK = MAX(1, LWORK_QUERY)` If `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA. $\\mathrm{LWORK\\_QUERY} = N \\, \\mathrm{KD} + N \\, \\max (\\mathrm{KD},\\mathrm{FACTOPTNB}) + 2 \\, \\mathrm{KD} \\, \\mathrm{KD}$ where FACTOPTNB is the blocking used by the QR or LQ algorithm, usually $\\mathrm{FACTOPTNB}=128$ is a good choice otherwise putting `LWORK=-1` will provide the size of `WORK`."
+			"reference": "The dimension of the array `WORK` which should be calculated by a workspace query. If $N \\le \\mathrm{KD}+1$, $\\mathrm{LWORK} \\ge 1$, else `LWORK = MAX(1, LWORK_QUERY)`.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA. $\\mathrm{LWORK\\_QUERY} = N \\, \\mathrm{KD} + N \\, \\max (\\mathrm{KD},\\mathrm{FACTOPTNB}) + 2 \\, \\mathrm{KD} \\, \\mathrm{KD}$ where FACTOPTNB is the blocking used by the QR or LQ algorithm, usually $\\mathrm{FACTOPTNB}=128$ is a good choice otherwise putting `LWORK=-1` will provide the size of `WORK`."
 		},
 		{
 			"name": "info",

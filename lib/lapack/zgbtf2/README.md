@@ -127,7 +127,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgbtf2()` corresponds to the reference LAPACK routine [`ZGBTF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgbtf2.f).
+-   `zgbtf2()` corresponds to the reference LAPACK routine [`ZGBTF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgbtf2.f).
 
 </section>
 
@@ -179,7 +179,7 @@ console.log( info, reinterpret( AB, 0 ), IPIV ); // eslint-disable-line no-conso
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGBTF2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGBTF2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

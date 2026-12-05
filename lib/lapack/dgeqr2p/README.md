@@ -148,7 +148,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgeqr2p()` corresponds to the reference LAPACK routine [`DGEQR2P`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgeqr2p.f).
+-   `dgeqr2p()` corresponds to the reference LAPACK routine [`DGEQR2P`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqr2p.f).
 
 </section>
 
@@ -180,7 +180,7 @@ console.log( 'TAU: ' + TAU[ 0 ] + ', ' + TAU[ 1 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEQR2P`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEQR2P`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -221,7 +221,7 @@ See Lapack Working Note 203 for details
 ## See also
 
 -   Other precisions: [`zgeqr2p`](../zgeqr2p)
--   Calls: [`dlarf`](../dlarf), [`dlarfgp`](../dlarfgp)
+-   Calls: [`dlarf1f`](../dlarf1f), [`dlarfgp`](../dlarfgp)
 -   Called by: [`dgeqrfp`](../dgeqrfp)
 
 </section>

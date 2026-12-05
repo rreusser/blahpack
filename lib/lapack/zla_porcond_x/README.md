@@ -172,7 +172,7 @@ for `null`.
 
 ## Notes
 
--   `zla_porcond_x()` corresponds to the reference LAPACK routine [`ZLA_PORCOND_X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_porcond_x.f).
+-   `zla_porcond_x()` corresponds to the reference LAPACK routine [`ZLA_PORCOND_X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_porcond_x.f).
 -   `A` and `AF` are `Complex128Array` matrices storing a Hermitian positive-definite matrix and its Cholesky factor (from `zpotrf`).
 -   `WORK` must have length at least `2*N` complex elements; `RWORK` must have length at least `N`.
 -   `X` is applied as an elementwise diagonal scaling of `A`.
@@ -230,7 +230,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_PORCOND_X`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_PORCOND_X`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

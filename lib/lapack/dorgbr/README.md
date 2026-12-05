@@ -179,7 +179,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorgbr()` corresponds to the reference LAPACK routine [`DORGBR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorgbr.f).
+-   `dorgbr()` corresponds to the reference LAPACK routine [`DORGBR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorgbr.f).
 
 </section>
 
@@ -219,7 +219,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORGBR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORGBR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

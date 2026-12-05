@@ -176,7 +176,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorhr_col()` corresponds to the reference LAPACK routine [`DORHR_COL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorhr_col.f).
+-   `dorhr_col()` corresponds to the reference LAPACK routine [`DORHR_COL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorhr_col.f).
 -   `nb` is the block size used to build `T` and must satisfy `nb >= 1`. `LDT` must be at least `max(1, min(nb, N))`.
 -   On input, `A` must have orthonormal columns (it is typically the `Q` factor of a tall-skinny QR).
 
@@ -226,7 +226,7 @@ console.log( 'D:', d ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORHR_COL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORHR_COL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "zheevr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHEEVR( JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU,",
+	"signature": "SUBROUTINE ZHEEVR( JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU, ABSTOL, M, W, Z, LDZ, ISUPPZ, WORK, LWORK, RWORK, LRWORK, IWORK, LIWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -14,7 +14,7 @@
 			"role": "flag",
 			"dtype": "string",
 			"intent": "in",
-			"reference": "-   `= 'N'`: Compute eigenvalues only;\n-   `= 'V'`: Compute eigenvalues and eigenvectors."
+			"reference": "-   `= 'N'`: Compute eigenvalues only;\n-   `= 'V'`: Compute eigenvalues and eigenvectors.\n\nThis parameter influences the choice of the algorithm and may alter the computed values."
 		},
 		{
 			"name": "range",
@@ -23,7 +23,7 @@
 			"role": "flag",
 			"dtype": "string",
 			"intent": "in",
-			"reference": "-   `= 'A'`: all eigenvalues will be found.\n-   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\\] will be found.\n-   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found. For `RANGE = 'V'` or 'I' and $\\mathrm{IU} - \\mathrm{IL} < N - 1$, DSTEBZ and ZSTEIN are called"
+			"reference": "-   `= 'A'`: all eigenvalues will be found.\n-   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\\] will be found.\n-   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found. For `RANGE = 'V'` or 'I' and $\\mathrm{IU} - \\mathrm{IL} < N - 1$, DSTEBZ and ZSTEIN are called\n\nThis parameter influences the choice of the algorithm and may alter the computed values."
 		},
 		{
 			"name": "uplo",
@@ -165,7 +165,7 @@
 				"fortran": "MAX(1,M)",
 				"js": "range === 'index' ? iu - il + 1 : N"
 			},
-			"reference": "If `JOBZ = 'V'`, then if `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix A corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and an upper bound must be used."
+			"reference": "If `JOBZ = 'V'`, then if `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix A corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and an upper bound must be used. Supplying N columns is always safe."
 		},
 		{
 			"name": "ldz",
@@ -205,7 +205,7 @@
 			],
 			"minLength": {
 				"fortran": "LWMIN",
-				"js": "max( 1, 2 * N )",
+				"js": "N <= 1 ? 1 : 2 * N",
 				"source": "check"
 			},
 			"reference": "On exit, if `INFO = 0`, `WORK(1)` returns the optimal `LWORK`."
@@ -218,7 +218,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The length of the array `WORK`. $\\mathrm{LWORK} \\ge \\max (1,2 \\, N)$. For optimal efficiency, $\\mathrm{LWORK} \\ge (\\mathrm{NB}+1) \\, N$, where NB is the max of the blocksize for ZHETRD and for ZUNMTR as returned by ILAENV.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal sizes of the `WORK`, `RWORK` and `IWORK` arrays, returns these values as the first entries of the `WORK`, `RWORK` and `IWORK` arrays, and no error message related to `LWORK` or `LRWORK` or `LIWORK` is issued by XERBLA."
+			"reference": "The length of the array `WORK`. If $N \\le 1$, $\\mathrm{LWORK} \\ge 1$, else $\\mathrm{LWORK} \\ge 2 \\, N$. For optimal efficiency, $\\mathrm{LWORK} \\ge (\\mathrm{NB}+1) \\, N$, where NB is the max of the blocksize for ZHETRD and for ZUNMTR as returned by ILAENV.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal sizes of the `WORK`, `RWORK` and `IWORK` arrays, returns these values as the first entries of the `WORK`, `RWORK` and `IWORK` arrays, and no error message related to `LWORK` or `LRWORK` or `LIWORK` is issued by XERBLA."
 		},
 		{
 			"name": "RWORK",
@@ -232,7 +232,7 @@
 			],
 			"minLength": {
 				"fortran": "LRWMIN",
-				"js": "max( 1, 24 * N )",
+				"js": "N <= 1 ? 1 : 24 * N",
 				"source": "check"
 			},
 			"reference": "On exit, if `INFO = 0`, `RWORK(1)` returns the optimal (and minimal) `LRWORK`."
@@ -245,7 +245,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "RWORK",
-			"reference": "The length of the array `RWORK`. $\\mathrm{LRWORK} \\ge \\max (1,24 \\, N)$.\n\nIf `LRWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal sizes of the `WORK`, `RWORK` and `IWORK` arrays, returns these values as the first entries of the `WORK`, `RWORK` and `IWORK` arrays, and no error message related to `LWORK` or `LRWORK` or `LIWORK` is issued by XERBLA."
+			"reference": "The length of the array `RWORK`. If $N \\le 1$, $\\mathrm{LRWORK} \\ge 1$, else $\\mathrm{LRWORK} \\ge 24 \\, N$.\n\nIf `LRWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal sizes of the `WORK`, `RWORK` and `IWORK` arrays, returns these values as the first entries of the `WORK`, `RWORK` and `IWORK` arrays, and no error message related to `LWORK` or `LRWORK` or `LIWORK` is issued by XERBLA."
 		},
 		{
 			"name": "IWORK",
@@ -259,7 +259,7 @@
 			],
 			"minLength": {
 				"fortran": "LIWMIN",
-				"js": "max( 1, 10 * N )",
+				"js": "N <= 1 ? 1 : 10 * N",
 				"source": "check"
 			},
 			"reference": "On exit, if `INFO = 0`, `IWORK(1)` returns the optimal (and minimal) `LIWORK`."
@@ -272,7 +272,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "IWORK",
-			"reference": "The dimension of the array `IWORK`. $\\mathrm{LIWORK} \\ge \\max (1,10 \\, N)$.\n\nIf `LIWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal sizes of the `WORK`, `RWORK` and `IWORK` arrays, returns these values as the first entries of the `WORK`, `RWORK` and `IWORK` arrays, and no error message related to `LWORK` or `LRWORK` or `LIWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `IWORK`. If $N \\le 1$, $\\mathrm{LIWORK} \\ge 1$, else $\\mathrm{LIWORK} \\ge 10 \\, N$.\n\nIf `LIWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal sizes of the `WORK`, `RWORK` and `IWORK` arrays, returns these values as the first entries of the `WORK`, `RWORK` and `IWORK` arrays, and no error message related to `LWORK` or `LRWORK` or `LIWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",

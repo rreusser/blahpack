@@ -171,7 +171,7 @@ for `null`.
 
 ## Notes
 
--   `dlarz()` corresponds to the reference LAPACK routine [`DLARZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarz.f).
+-   `dlarz()` corresponds to the reference LAPACK routine [`DLARZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarz.f).
 -   `dlarz` applies the elementary reflector `H = I - tau * v * v**T` produced by an RZ factorization (see `dtzrzf`), where `v` has the implicit structure `v = [ 1; 0; ...; 0; z ]` with only the trailing `l`-vector `z` stored explicitly. When `l = 0`, `H` reduces to a rank-one update on the first row (for `side='left'`) or first column (for `side='right'`) of `C`.
 -   The reflector is applied in-place: `C := H * C` when `side='left'`, or `C := C * H` when `side='right'`. When `tau` is zero, `H` is the identity and `C` is left unchanged.
 
@@ -212,7 +212,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARZ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARZ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

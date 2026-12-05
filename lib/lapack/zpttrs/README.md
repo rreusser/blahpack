@@ -180,7 +180,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zpttrs()` corresponds to the reference LAPACK routine [`ZPTTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zpttrs.f).
+-   `zpttrs()` corresponds to the reference LAPACK routine [`ZPTTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpttrs.f).
 
 </section>
 
@@ -232,7 +232,7 @@ console.log( reinterpret( B, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPTTRS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPTTRS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

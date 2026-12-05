@@ -207,7 +207,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsytrs_3()` corresponds to the reference LAPACK routine [`DSYTRS_3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsytrs_3.f).
+-   `dsytrs_3()` corresponds to the reference LAPACK routine [`DSYTRS_3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytrs_3.f).
 
 </section>
 
@@ -240,7 +240,7 @@ console.log( B ); // => Float64Array [ 1, 2 ]
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYTRS_3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYTRS_3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

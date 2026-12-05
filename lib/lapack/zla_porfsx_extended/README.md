@@ -422,7 +422,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zla_porfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_PORFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_porfsx_extended.f).
+-   `zla_porfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_PORFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_porfsx_extended.f).
 -   This port does not implement the XBLAS extra-precision residual variants (`BLAS_ZHEMV_X`, `BLAS_ZHEMV2_X`). The `prec_type` parameter is accepted for API parity but all residual paths compute the base-precision residual via `zhemv`.
 -   On entry, `Y` must contain the initial solution computed by `zpotrs` from the Cholesky factor stored in `AF`.
 
@@ -494,7 +494,7 @@ console.log( 'berr_out = %s', berr_out ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_PORFSX_EXTENDED`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_PORFSX_EXTENDED`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

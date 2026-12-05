@@ -2,7 +2,7 @@
 	"routine": "dgtsvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGTSVX( FACT, TRANS, N, NRHS, DL, D, DU, DLF, DF, DUF,",
+	"signature": "SUBROUTINE DGTSVX( FACT, TRANS, N, NRHS, DL, D, DU, DLF, DF, DUF, DU2, IPIV, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

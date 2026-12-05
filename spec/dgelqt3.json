@@ -2,7 +2,7 @@
 	"routine": "dgelqt3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": null,
+	"signature": "SUBROUTINE DGELQT3( M, N, A, LDA, T, LDT, INFO )",
 	"returns": {
 		"kind": "info"
 	},

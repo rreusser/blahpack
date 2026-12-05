@@ -113,7 +113,7 @@ Create a tree of subproblems for bidiagonal divide and conquer.
 
 ## Notes
 
--   `dlasdt()` corresponds to the reference LAPACK routine [`DLASDT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasdt.f).
+-   `dlasdt()` corresponds to the reference LAPACK routine [`DLASDT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasdt.f).
 
 </section>
 

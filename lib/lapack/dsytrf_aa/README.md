@@ -31,7 +31,7 @@ Computes the factorization of a real symmetric matrix `A` using Aasen's algorith
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array, length `N` |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ max(1, 2 * N)</sub> | **out** · Caller-provided workspace (length at least `max(1,2*N)`, the reference's minimum; a length of at least `N*(1+NB)` with `NB` from `ilaenv` (64) enables the full block size, and a shorter one a smaller block size); `null` allocates the optimal size `max(1,N*(1+NB))` |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ N &lt;= 1 ? 1 : 2 * N</sub> | **out** · Caller-provided workspace (length at least the reference's minimum, `1` if `N <= 1` and `2*N` otherwise; a length of at least `N*(1+NB)` with `NB` from `ilaenv` (64) enables the full block size, and a shorter one a smaller block size); `null` allocates the reference's optimal size, `1` if `N <= 1` and `N*(1+NB)` otherwise |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -90,7 +90,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array, length `N` |
 | ↳ `strideIPIV` | `integer` | Stride for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for `IPIV` |
-| `WORK` | `Float64Array`<br><sub>length ≥ max(1, 2 * N)</sub> | **out** · Caller-owned workspace (length from `offsetWork` at least `max(1,2*N)`, the reference's minimum, when `N > 0`; a length of at least `N*(1+NB)` with `NB = 64` (from `ilaenv`) enables the full block size, and a shorter one a block size of `floor((length-N)/N)`) |
+| `WORK` | `Float64Array`<br><sub>length ≥ N &lt;= 1 ? 1 : 2 * N</sub> | **out** · Caller-owned workspace (length from `offsetWork` at least the reference's minimum, `1` if `N <= 1` and `2*N` otherwise, when `N > 0`; a length of at least `N*(1+NB)` with `NB = 64` (from `ilaenv`) enables the full block size, and a shorter one a block size of `floor((length-N)/N)`) |
 | ↳ `strideWork` | `integer` | Stride for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Index offset for `WORK` |
 
@@ -175,7 +175,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsytrf_aa()` corresponds to the reference LAPACK routine [`DSYTRF_AA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsytrf_aa.f).
+-   `dsytrf_aa()` corresponds to the reference LAPACK routine [`DSYTRF_AA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytrf_aa.f).
 -   `IPIV` stores standard 0-based pivot indices. Aasen's algorithm does NOT use
     the Bunch-Kaufman negative-IPIV encoding (unlike `dsytrf`, `dsytrf_rk`, or
     `dsytrf_rook`).
@@ -231,7 +231,7 @@ console.log( 'IPIV: %s', IPIV ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYTRF_AA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYTRF_AA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

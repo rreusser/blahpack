@@ -33,7 +33,7 @@ Computes a blocked Tall-Skinny LQ (TSLQ) factorization of a real `M`-by-`N` matr
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
 | `T` | `Float64Array`<br><sub>mb × N*NUMBER_OF_ROW_BLOCKS</sub> | **out** · Output matrix of upper triangular block reflector factors |
 | ↳ `LDT` | `PositiveInteger` | Leading dimension of `T` (`LDT >= mb`)<br>Requires `LDT ≥ mb` |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ M * mb</sub> | **out** · Workspace array of length at least `mb*M` |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ min(M, N) === 0 ? 1 : M * mb</sub> | **out** · Workspace array of length at least `mb*M` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -44,9 +44,7 @@ Computes a blocked Tall-Skinny LQ (TSLQ) factorization of a real `M`-by-`N` matr
 - `nb`: The column block size to be used in the blocked QR. $\mathrm{NB} > 0$.
 - `A`: On entry, the M-by-N matrix A. On exit, the elements on and below the diagonal of the array contain the N-by-N lower triangular matrix L; the elements above the diagonal represent Q by the rows of blocked V (see Further Details).
 - `T`: dimension (`LDT`, N \* Number\_of\_row\_blocks) where Number\_of\_row\_blocks = CEIL((N-M)/(`NB`-M)) The blocked upper triangular block reflectors stored in compact form as a sequence of upper triangular blocks. See Further Details below.
-- `WORK`: ```text
-  (workspace) DOUBLE PRECISION array, dimension (MAX(1,LWORK))
-  ```
+- `WORK`: (workspace) DOUBLE PRECISION array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`.
 
 </details>
 
@@ -97,7 +95,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideT1` | `integer` | Stride of the first dimension of `T` |
 | ↳ `strideT2` | `integer` | Stride of the second dimension of `T` |
 | ↳ `offsetT` | `NonNegativeInteger` | Starting index for `T` |
-| `WORK` | `Float64Array`<br><sub>length ≥ M * mb</sub> | **out** · Workspace array of length at least `mb*M` |
+| `WORK` | `Float64Array`<br><sub>length ≥ min(M, N) === 0 ? 1 : M * mb</sub> | **out** · Workspace array of length at least `mb*M` |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` |
 
@@ -110,9 +108,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `nb`: The column block size to be used in the blocked QR. $\mathrm{NB} > 0$.
 - `A`: On entry, the M-by-N matrix A. On exit, the elements on and below the diagonal of the array contain the N-by-N lower triangular matrix L; the elements above the diagonal represent Q by the rows of blocked V (see Further Details).
 - `T`: dimension (`LDT`, N \* Number\_of\_row\_blocks) where Number\_of\_row\_blocks = CEIL((N-M)/(`NB`-M)) The blocked upper triangular block reflectors stored in compact form as a sequence of upper triangular blocks. See Further Details below.
-- `WORK`: ```text
-  (workspace) DOUBLE PRECISION array, dimension (MAX(1,LWORK))
-  ```
+- `WORK`: (workspace) DOUBLE PRECISION array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`.
 
 </details>
 
@@ -142,7 +138,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlaswlq()` corresponds to the reference LAPACK routine [`DLASWLQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaswlq.f).
+-   `dlaswlq()` corresponds to the reference LAPACK routine [`DLASWLQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaswlq.f).
 -   The factorization is appropriate for short-wide matrices where `N >> M`. The first column block of size `M`-by-`nb` is factored via `dgelqt`; subsequent column blocks are combined into the running `L` factor via `dtplqt`.
 -   `T` has dimensions `mb`-by-`(M * Number_of_row_blocks)` where `Number_of_row_blocks = ceil((N-M)/(nb-M))`. When `M >= N`, `nb <= M`, or `nb >= N`, the routine simply calls `dgelqt` and `T` is `mb`-by-`M`.
 -   The orthogonal factor `Q` is represented implicitly by the Householder reflectors stored above the diagonal of `A` together with `T`.
@@ -207,7 +203,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASWLQ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASWLQ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

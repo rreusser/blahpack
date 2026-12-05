@@ -2,7 +2,7 @@
 	"routine": "zunmr3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZUNMR3( SIDE, TRANS, M, N, K, L, A, LDA, TAU, C, LDC,",
+	"signature": "SUBROUTINE ZUNMR3( SIDE, TRANS, M, N, K, L, A, LDA, TAU, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -128,7 +128,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhpgst()` corresponds to the reference LAPACK routine [`ZHPGST`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhpgst.f).
+-   `zhpgst()` corresponds to the reference LAPACK routine [`ZHPGST`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhpgst.f).
 
 </section>
 
@@ -163,7 +163,7 @@ console.log( 'AP (interleaved):', reinterpret( AP, 0 ) ); // eslint-disable-line
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHPGST`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHPGST`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

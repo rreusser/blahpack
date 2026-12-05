@@ -107,7 +107,7 @@ F and G are unchanged on return.
 
 ## Notes
 
--   `zlartg()` corresponds to the reference LAPACK routine [`ZLARTG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlartg.f90).
+-   `zlartg()` corresponds to the reference LAPACK routine [`ZLARTG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlartg.f90).
 
 </section>
 
@@ -146,7 +146,7 @@ console.log( c[ 0 ], reinterpret( s, 0 ), reinterpret( r, 0 ) ); // eslint-disab
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARTG`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARTG`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

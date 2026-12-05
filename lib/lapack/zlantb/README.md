@@ -174,7 +174,7 @@ for `null`.
 
 ## Notes
 
--   `zlantb()` corresponds to the reference LAPACK routine [`ZLANTB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlantb.f).
+-   `zlantb()` corresponds to the reference LAPACK routine [`ZLANTB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlantb.f).
 
 </section>
 
@@ -209,7 +209,7 @@ console.log( 'frobenius: ' + zlantb.strided( 'frobenius', 'upper', 'non-unit', 3
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLANTB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLANTB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

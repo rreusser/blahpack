@@ -1,0 +1,141 @@
+{{alias}}( order, uplo, transa, transb, N, K, alpha, A, LDA, B, LDB, beta, C, LDC )
+    Performs the matrix-matrix operation C := α·op(A)·op(B) + β·C, updating
+    only the upper or lower triangle of `C`.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    transa: string
+        specifies the operation for matrix `A`.
+
+    transb: string
+        specifies the operation for matrix `B`.
+
+    N: integer
+        number of columns.
+
+    K: integer
+        inner dimension.
+
+    alpha: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    LDA: integer
+        leading dimension of `A`.
+
+    B: Float64Array
+        `B`.
+
+    LDB: integer
+        leading dimension of `B`.
+
+    beta: number
+        scalar constant.
+
+    C: Float64Array
+        `C`.
+
+    LDC: integer
+        leading dimension of `C`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    > var A = new {{alias:@stdlib/array/float64}}( [ 1.0, 2.0, 3.0, 4.0 ] );
+    > var B = new {{alias:@stdlib/array/float64}}( [ 5.0, 6.0, 7.0, 8.0 ] );
+    > var C = new {{alias:@stdlib/array/float64}}( [ 0.0, 99.0, 0.0, 0.0 ] );
+    > {{alias}}( 'column-major', 'upper', 'no-transpose', 'no-transpose', 2, 2, 1.0, A, 2, B, 2, 0.0, C, 2 )
+    <Float64Array>[ 23.0, 99.0, 31.0, 46.0 ]
+
+
+{{alias}}.strided( uplo, transa, transb, N, K, alpha, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, beta, C, strideC1, strideC2, offsetC )
+    Performs the matrix-matrix operation C := α·op(A)·op(B) + β·C, updating
+    only the upper or lower triangle of `C`,
+    using alternative indexing semantics.
+
+    Parameters
+    ----------
+    uplo: string
+        specifies whether the upper or lower triangular part is referenced.
+
+    transa: string
+        specifies the operation for matrix `A`.
+
+    transb: string
+        specifies the operation for matrix `B`.
+
+    N: integer
+        number of columns.
+
+    K: integer
+        inner dimension.
+
+    alpha: number
+        scalar constant.
+
+    A: Float64Array
+        `A`.
+
+    strideA1: integer
+        stride of dimension 1 of `A`.
+
+    strideA2: integer
+        stride of dimension 2 of `A`.
+
+    offsetA: integer
+        starting index for `A`.
+
+    B: Float64Array
+        `B`.
+
+    strideB1: integer
+        stride of dimension 1 of `B`.
+
+    strideB2: integer
+        stride of dimension 2 of `B`.
+
+    offsetB: integer
+        starting index for `B`.
+
+    beta: number
+        scalar constant.
+
+    C: Float64Array
+        `C`.
+
+    strideC1: integer
+        stride of dimension 1 of `C`.
+
+    strideC2: integer
+        stride of dimension 2 of `C`.
+
+    offsetC: integer
+        starting index for `C`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    > var A = new {{alias:@stdlib/array/float64}}( [ 1.0, 2.0, 3.0, 4.0 ] );
+    > var B = new {{alias:@stdlib/array/float64}}( [ 5.0, 6.0, 7.0, 8.0 ] );
+    > var C = new {{alias:@stdlib/array/float64}}( [ 0.0, 99.0, 0.0, 0.0 ] );
+    > {{alias}}.strided( 'upper', 'no-transpose', 'no-transpose', 2, 2, 1.0, A, 1, 2, 0, B, 1, 2, 0, 0.0, C, 1, 2, 0 )
+    <Float64Array>[ 23.0, 99.0, 31.0, 46.0 ]
+
+    See Also
+    --------

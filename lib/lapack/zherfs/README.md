@@ -258,7 +258,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zherfs()` corresponds to the reference LAPACK routine [`ZHERFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zherfs.f).
+-   `zherfs()` corresponds to the reference LAPACK routine [`ZHERFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zherfs.f).
 
 </section>
 
@@ -310,7 +310,7 @@ console.log( 'info:', info, 'X:', reinterpret( X, 0 ), 'FERR:', FERR, 'BERR:', B
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHERFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHERFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

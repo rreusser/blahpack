@@ -2,7 +2,7 @@
 	"routine": "dlagv2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAGV2( A, LDA, B, LDB, ALPHAR, ALPHAI, BETA, CSL, SNL,",
+	"signature": "SUBROUTINE DLAGV2( A, LDA, B, LDB, ALPHAR, ALPHAI, BETA, CSL, SNL, CSR, SNR )",
 	"returns": {
 		"kind": "array",
 		"param": "BETA"

@@ -295,7 +295,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgsvj0()` corresponds to the reference LAPACK routine [`ZGSVJ0`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgsvj0.f).
+-   `zgsvj0()` corresponds to the reference LAPACK routine [`ZGSVJ0`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgsvj0.f).
 -   `D` is a phase accumulator: it is updated *only* via `D(p) <- -D(q)*ompq` after each rotation, and is never read inside any inner computation. `A`, `V`, and `SVA` carry the load-bearing state.
 -   `jobv` strings are long-form: `'compute-v'`, `'apply-v'`, `'no-v'`. Single-character Fortran flags (`'V'`, `'A'`, `'N'`) are rejected by the validator.
 -   The complex sine for each `zrot` call is `conj(ompq)*sn` (or `conj(ompq)*t` in the trivial-rotation branch). This is reused for both the `A` and `V` updates inside a rotation.
@@ -358,7 +358,7 @@ console.log( 'sva: %s', sva.join( ', ' ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGSVJ0`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGSVJ0`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

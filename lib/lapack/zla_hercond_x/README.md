@@ -192,7 +192,7 @@ for `null`.
 
 ## Notes
 
--   `zla_hercond_x()` corresponds to the reference LAPACK routine [`ZLA_HERCOND_X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_hercond_x.f).
+-   `zla_hercond_x()` corresponds to the reference LAPACK routine [`ZLA_HERCOND_X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_hercond_x.f).
 -   `WORK` must have length at least `2*N` complex elements.
 -   `RWORK` must have length at least `N` double elements.
 -   `X` is multiplied elementwise into the columns of `A` (complex vector scaling).
@@ -253,7 +253,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_HERCOND_X`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_HERCOND_X`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

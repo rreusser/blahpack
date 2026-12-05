@@ -156,7 +156,7 @@ for `null`.
 
 ## Notes
 
--   `zgerc()` corresponds to the reference BLAS routine [`ZGERC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zgerc.f).
+-   `zgerc()` corresponds to the reference BLAS routine [`ZGERC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zgerc.f).
 
 </section>
 
@@ -195,7 +195,7 @@ console.log( reinterpret( B, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZGERC`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZGERC`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -226,7 +226,7 @@ Level 2 Blas routine.
 
 ## See also
 
--   Called by: [`zgeqrt2`](../../lapack/zgeqrt2), [`zhbgst`](../../lapack/zhbgst), [`zlarf`](../../lapack/zlarf), [`zlarz`](../../lapack/zlarz), [`ztplqt2`](../../lapack/ztplqt2), [`ztpqrt2`](../../lapack/ztpqrt2)
+-   Called by: [`zgeqrt2`](../../lapack/zgeqrt2), [`zhbgst`](../../lapack/zhbgst), [`zlarf`](../../lapack/zlarf), [`zlarf1f`](../../lapack/zlarf1f), [`zlarf1l`](../../lapack/zlarf1l), [`zlarz`](../../lapack/zlarz), [`ztplqt2`](../../lapack/ztplqt2), [`ztpqrt2`](../../lapack/ztpqrt2)
 
 </section>
 

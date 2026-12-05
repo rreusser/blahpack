@@ -48,7 +48,7 @@ Functionally equivalent but uses a different code structure.
 
 ## [OPTIMIZATION] base.js -- Layout-adaptive four-wide register blocking
 
-The reference (BLAS 3.12.0 `dgemv.f`) always iterates rows in the inner
+The reference (BLAS 3.12.1 `dgemv.f`) always iterates rows in the inner
 loop. Our `base.js` treats `B = op(A)` and selects dot form (four rows per
 pass, four accumulators) or axpy form (four columns per pass, fused `y`
 update) so the inner loop always walks the smaller-stride dimension.

@@ -131,7 +131,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsptrf()` corresponds to the reference LAPACK routine [`DSPTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsptrf.f).
+-   `dsptrf()` corresponds to the reference LAPACK routine [`DSPTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsptrf.f).
 
 </section>
 
@@ -169,7 +169,7 @@ console.log( 'IPIV:', IPIV );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSPTRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSPTRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

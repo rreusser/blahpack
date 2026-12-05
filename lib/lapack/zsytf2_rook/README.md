@@ -189,7 +189,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsytf2_rook()` corresponds to the reference LAPACK routine [`ZSYTF2_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsytf2_rook.f).
+-   `zsytf2_rook()` corresponds to the reference LAPACK routine [`ZSYTF2_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytf2_rook.f).
 
 </section>
 
@@ -241,7 +241,7 @@ console.log( info );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYTF2_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYTF2_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

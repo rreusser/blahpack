@@ -15,3 +15,5 @@ ilaver
 iparam2stage
 ieeeck
 iparmq
+dlacpy
+dlarf1f

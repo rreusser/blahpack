@@ -182,7 +182,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zpteqr()` corresponds to the reference LAPACK routine [`ZPTEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zpteqr.f).
+-   `zpteqr()` corresponds to the reference LAPACK routine [`ZPTEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpteqr.f).
 
 </section>
 
@@ -215,7 +215,7 @@ console.log( 'eigenvalues:', d );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPTEQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPTEQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

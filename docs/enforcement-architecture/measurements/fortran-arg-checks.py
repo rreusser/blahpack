@@ -1,7 +1,7 @@
 import os,re,sys,collections
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../..'))
 src={}
-for d in ['data/BLAS-3.12.0','data/lapack-3.12.0/SRC']:
+for d in ['data/lapack-3.12.1/BLAS/SRC','data/lapack-3.12.1/SRC']:
   for f in os.listdir(os.path.join(R,d)):
     if f.endswith(('.f','.f90')): src.setdefault(f.rsplit('.',1)[0].lower(),os.path.join(R,d,f))
 stats=collections.Counter(); kinds=collections.Counter(); ex=collections.defaultdict(list)

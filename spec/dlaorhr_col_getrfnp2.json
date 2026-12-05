@@ -2,7 +2,7 @@
 	"routine": "dlaorhr_col_getrfnp2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": null,
+	"signature": "SUBROUTINE DLAORHR_COL_GETRFNP2( M, N, A, LDA, D, INFO )",
 	"returns": {
 		"kind": "info"
 	},

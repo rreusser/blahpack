@@ -93,6 +93,20 @@ program test_dsytri_3
   call print_int('info', info)
   call end_test()
 
+  ! Test 6b: N=0 with LWORK = 1, the 3.12.1 minimum (3.12.0 demanded (1+NB)*(NB+3))
+  call dsytri_3('U', 0, a, 1, e, ipiv, work_3, 1, info)
+  call begin_test('n_zero_lwork_one')
+  call print_int('info', info)
+  call end_test()
+
+  ! Test 6c: workspace query at N=0 (3.12.1 LWKOPT = 1)
+  work_3(1) = -1.0d0
+  call dsytri_3('L', 0, a, 1, e, ipiv, work_3, -1, info)
+  call begin_test('lwork_query_n_zero')
+  call print_scalar('work1', work_3(1))
+  call print_int('info', info)
+  call end_test()
+
   ! Test 7: workspace query
   call dsytri_3('L', 5, a, 5, e, ipiv, work_3, -1, info)
   call begin_test('lwork_query')

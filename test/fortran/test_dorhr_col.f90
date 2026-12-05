@@ -90,6 +90,21 @@ program test_dorhr_col
   call print_int('info', info)
   call end_test()
 
+  ! ---------- Test 8: M=6, N=3, NB=5 (NB > N; LDT = MIN(NB,N)) ----------
+  ! LAPACK 3.12.1 bounds the zeroing loop by MIN(NB,N); 3.12.0 ran it to NB,
+  ! writing past row LDT of T into the next column's upper triangle.
+  m = 6; n = 3; nb = 5; lda = m; ldt = min( nb, n )
+  t = 0.0d0; d = 0.0d0
+  call make_q( m, n, a, lda, tau, work, lwmax )
+  call begin_test('6x3_nb5')
+  call print_array('q_in', a, m*n)
+  call dorhr_col( m, n, nb, a, lda, t, ldt, d, info )
+  call print_array('a', a, m*n)
+  call print_array('t', t, ldt*n)
+  call print_array('d', d, n)
+  call print_int('info', info)
+  call end_test()
+
   k = 0  ! silence unused warning if any
 contains
 

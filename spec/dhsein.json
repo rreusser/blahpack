@@ -2,7 +2,7 @@
 	"routine": "dhsein",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DHSEIN( SIDE, EIGSRC, INITV, SELECT, N, H, LDH, WR, WI,",
+	"signature": "SUBROUTINE DHSEIN( SIDE, EIGSRC, INITV, SELECT, N, H, LDH, WR, WI, VL, LDVL, VR, LDVR, MM, M, WORK, IFAILL, IFAILR, INFO )",
 	"returns": {
 		"kind": "info"
 	},

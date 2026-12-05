@@ -160,7 +160,7 @@ upper or lower triangular matrix, supplied in packed form.
 
 ## Notes
 
--   `dtpsv()` corresponds to the reference BLAS routine [`DTPSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dtpsv.f).
+-   `dtpsv()` corresponds to the reference BLAS routine [`DTPSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dtpsv.f).
 
 </section>
 
@@ -189,7 +189,7 @@ console.log( x ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `DTPSV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `DTPSV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

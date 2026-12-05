@@ -141,7 +141,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhptrs()` corresponds to the reference LAPACK routine [`ZHPTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhptrs.f).
+-   `zhptrs()` corresponds to the reference LAPACK routine [`ZHPTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhptrs.f).
 
 </section>
 
@@ -177,7 +177,7 @@ console.log( 'Solution: [(%f, %f), (%f, %f)]', Bv[ 0 ], Bv[ 1 ], Bv[ 2 ], Bv[ 3 
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHPTRS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHPTRS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

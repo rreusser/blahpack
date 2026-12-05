@@ -108,7 +108,7 @@ for `null`.
 
 ## Notes
 
--   `zscal()` corresponds to the reference BLAS routine [`ZSCAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zscal.f).
+-   `zscal()` corresponds to the reference BLAS routine [`ZSCAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zscal.f).
 
 </section>
 
@@ -148,7 +148,7 @@ console.log( reinterpret( x, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZSCAL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZSCAL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -167,7 +167,7 @@ jack dongarra, 3/11/78. modified 3/93 to return if incx .le. 0. modified 12/3/93
 ## See also
 
 -   Other precisions: [`dscal`](../dscal), [`zdscal`](../zdscal)
--   Called by: [`zgbbrd`](../../lapack/zgbbrd), [`zgbtf2`](../../lapack/zgbtf2), [`zgbtrf`](../../lapack/zgbtrf), [`zgeev`](../../lapack/zgeev), [`zgeevx`](../../lapack/zgeevx), [`zgesc2`](../../lapack/zgesc2), [`zgetrf2`](../../lapack/zgetrf2), [`zhbtrd`](../../lapack/zhbtrd), [`zhgeqz`](../../lapack/zhgeqz), [`zlabrd`](../../lapack/zlabrd), [`zlahqr`](../../lapack/zlahqr), [`zlahr2`](../../lapack/zlahr2), [`zlarfg`](../../lapack/zlarfg), [`zlarfgp`](../../lapack/zlarfgp), [`zlasyf`](../../lapack/zlasyf), [`zlasyf_aa`](../../lapack/zlasyf_aa), [`zlasyf_rk`](../../lapack/zlasyf_rk), [`zlasyf_rook`](../../lapack/zlasyf_rook), [`zlatdf`](../../lapack/zlatdf), [`zlatrd`](../../lapack/zlatrd), [`zlaunhr_col_getrfnp2`](../../lapack/zlaunhr_col_getrfnp2), [`zrscl`](../../lapack/zrscl), [`zsptrf`](../../lapack/zsptrf), [`zsptrs`](../../lapack/zsptrs), [`zsytf2`](../../lapack/zsytf2), [`zsytf2_rk`](../../lapack/zsytf2_rk), [`zsytf2_rook`](../../lapack/zsytf2_rook), [`zsytrf_aa`](../../lapack/zsytrf_aa), [`zsytrs`](../../lapack/zsytrs), [`zsytrs2`](../../lapack/zsytrs2), [`zsytrs_3`](../../lapack/zsytrs_3), [`zsytrs_rook`](../../lapack/zsytrs_rook), [`ztgsen`](../../lapack/ztgsen), [`ztgsy2`](../../lapack/ztgsy2), [`ztgsyl`](../../lapack/ztgsyl), [`ztptri`](../../lapack/ztptri), [`ztrti2`](../../lapack/ztrti2), [`zunbdb2`](../../lapack/zunbdb2), [`zunbdb5`](../../lapack/zunbdb5), [`zung2l`](../../lapack/zung2l), [`zung2r`](../../lapack/zung2r), [`zungl2`](../../lapack/zungl2), [`zungr2`](../../lapack/zungr2), [`zunhr_col`](../../lapack/zunhr_col)
+-   Called by: [`zgbbrd`](../../lapack/zgbbrd), [`zgbtf2`](../../lapack/zgbtf2), [`zgbtrf`](../../lapack/zgbtrf), [`zgeev`](../../lapack/zgeev), [`zgeevx`](../../lapack/zgeevx), [`zgesc2`](../../lapack/zgesc2), [`zgetrf2`](../../lapack/zgetrf2), [`zhbtrd`](../../lapack/zhbtrd), [`zhgeqz`](../../lapack/zhgeqz), [`zlabrd`](../../lapack/zlabrd), [`zlahqr`](../../lapack/zlahqr), [`zlahr2`](../../lapack/zlahr2), [`zlarf1f`](../../lapack/zlarf1f), [`zlarf1l`](../../lapack/zlarf1l), [`zlarfg`](../../lapack/zlarfg), [`zlarfgp`](../../lapack/zlarfgp), [`zlasyf`](../../lapack/zlasyf), [`zlasyf_aa`](../../lapack/zlasyf_aa), [`zlasyf_rk`](../../lapack/zlasyf_rk), [`zlasyf_rook`](../../lapack/zlasyf_rook), [`zlatdf`](../../lapack/zlatdf), [`zlatrd`](../../lapack/zlatrd), [`zlaunhr_col_getrfnp2`](../../lapack/zlaunhr_col_getrfnp2), [`zrscl`](../../lapack/zrscl), [`zsptrf`](../../lapack/zsptrf), [`zsptrs`](../../lapack/zsptrs), [`zsytf2`](../../lapack/zsytf2), [`zsytf2_rk`](../../lapack/zsytf2_rk), [`zsytf2_rook`](../../lapack/zsytf2_rook), [`zsytrf_aa`](../../lapack/zsytrf_aa), [`zsytrs`](../../lapack/zsytrs), [`zsytrs2`](../../lapack/zsytrs2), [`zsytrs_3`](../../lapack/zsytrs_3), [`zsytrs_rook`](../../lapack/zsytrs_rook), [`ztgsen`](../../lapack/ztgsen), [`ztgsy2`](../../lapack/ztgsy2), [`ztgsyl`](../../lapack/ztgsyl), [`ztptri`](../../lapack/ztptri), [`ztrti2`](../../lapack/ztrti2), [`zunbdb2`](../../lapack/zunbdb2), [`zunbdb5`](../../lapack/zunbdb5), [`zung2l`](../../lapack/zung2l), [`zung2r`](../../lapack/zung2r), [`zungl2`](../../lapack/zungl2), [`zungr2`](../../lapack/zungr2), [`zunhr_col`](../../lapack/zunhr_col)
 
 </section>
 

@@ -356,7 +356,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgtsvx()` corresponds to the reference LAPACK routine [`ZGTSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgtsvx.f).
+-   `zgtsvx()` corresponds to the reference LAPACK routine [`ZGTSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgtsvx.f).
 
 </section>
 
@@ -403,7 +403,7 @@ console.log( 'rcond:', rcond[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGTSVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGTSVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

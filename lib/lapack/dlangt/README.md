@@ -145,7 +145,7 @@ for `null`.
 
 ## Notes
 
--   `dlangt()` corresponds to the reference LAPACK routine [`DLANGT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlangt.f).
+-   `dlangt()` corresponds to the reference LAPACK routine [`DLANGT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlangt.f).
 
 </section>
 
@@ -185,7 +185,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANGT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANGT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

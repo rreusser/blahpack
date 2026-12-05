@@ -89,7 +89,7 @@
 			"dtype": "float64",
 			"intent": "out",
 			"dims": [
-				"LWORK"
+				"MAX(1,LWORK)"
 			],
 			"minLength": {
 				"fortran": "MAX(1,N)",

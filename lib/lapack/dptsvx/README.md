@@ -246,7 +246,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dptsvx()` corresponds to the reference LAPACK routine [`DPTSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dptsvx.f).
+-   `dptsvx()` corresponds to the reference LAPACK routine [`DPTSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dptsvx.f).
 
 </section>
 
@@ -288,7 +288,7 @@ console.log( 'berr:', berr );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPTSVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPTSVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

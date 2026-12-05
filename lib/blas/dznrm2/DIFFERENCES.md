@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — fast path ahead of Blue's scaled algorithm
 
-The reference (BLAS 3.12.0 `dznrm2.f90`) computes the complex Euclidean norm
+The reference (BLAS 3.12.1 `dznrm2.f90`) computes the complex Euclidean norm
 with Blue's three-accumulator scaled algorithm unconditionally, classifying
 every real and imaginary component by magnitude. Our `base.js` first computes
 the plain (unscaled) sum of squares of the interleaved real/imaginary

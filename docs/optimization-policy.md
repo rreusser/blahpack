@@ -101,8 +101,9 @@ Which upstream package (and version and license) a routine derives from
 determines where it lives — orthogonal to whether its implementation is
 faithful or optimized:
 
-- `data/BLAS-3.12.0`, `data/lapack-3.12.0`, `data/arpack-ng-*` — vendored
-  reference sources, one tree per package.
+- `data/lapack-<version>` (LAPACK, with the reference BLAS under `BLAS/SRC`;
+  the version is `data/reference.json`), `data/arpack-ng-*` — vendored
+  reference sources.
 - `lib/blas/*`, `lib/lapack/*`, `lib/arpack/*` — translations,
   mirroring the reference trees.
 

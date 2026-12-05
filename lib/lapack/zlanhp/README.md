@@ -114,7 +114,7 @@ Returns the value of the one-norm, Frobenius norm, infinity-norm, or the largest
 
 ## Notes
 
--   `zlanhp()` corresponds to the reference LAPACK routine [`ZLANHP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlanhp.f).
+-   `zlanhp()` corresponds to the reference LAPACK routine [`ZLANHP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlanhp.f).
 
 </section>
 
@@ -151,7 +151,7 @@ console.log( 'Frobenius norm (upper):', zlanhp( 'column-major', 'frobenius', 'up
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLANHP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLANHP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

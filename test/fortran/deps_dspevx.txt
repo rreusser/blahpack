@@ -47,3 +47,5 @@ ilaenv
 iparmq
 la_constants
 la_xisnan
+dlarf1f
+dlarf1l

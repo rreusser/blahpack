@@ -2,7 +2,7 @@
 	"routine": "dgbequ",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGBEQU( M, N, KL, KU, AB, LDAB, R, C, ROWCND, COLCND,",
+	"signature": "SUBROUTINE DGBEQU( M, N, KL, KU, AB, LDAB, R, C, ROWCND, COLCND, AMAX, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -21,3 +21,5 @@ zunmbr
 zunml2
 zunmlq
 zunmqr
+zlacpy
+zlarf1f

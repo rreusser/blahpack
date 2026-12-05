@@ -17,3 +17,5 @@ zlarf
 zlarfb
 zlarfgp
 zlarft
+zlacpy
+zlarf1f

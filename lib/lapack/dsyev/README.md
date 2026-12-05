@@ -181,7 +181,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsyev()` corresponds to the reference LAPACK routine [`DSYEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsyev.f).
+-   `dsyev()` corresponds to the reference LAPACK routine [`DSYEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyev.f).
 
 </section>
 

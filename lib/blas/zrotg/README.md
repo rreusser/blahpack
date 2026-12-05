@@ -86,7 +86,7 @@ zrotg.strided( a, offsetA, b, offsetB, c, offsetC, s, offsetS ) → void
 
 ## Notes
 
--   `zrotg()` corresponds to the reference BLAS routine [`ZROTG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/zrotg.f90).
+-   `zrotg()` corresponds to the reference BLAS routine [`ZROTG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zrotg.f90).
 
 </section>
 
@@ -129,7 +129,7 @@ console.log( reinterpret( a, 0 ), c, reinterpret( s, 0 ) ); // eslint-disable-li
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZROTG`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZROTG`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

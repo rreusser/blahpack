@@ -190,7 +190,7 @@ Returns the tuning parameters of the multishift QR algorithm, using alternative 
 
 ## Notes
 
--   `iparmq()` corresponds to the reference LAPACK routine [`IPARMQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/iparmq.f).
+-   `iparmq()` corresponds to the reference LAPACK routine [`IPARMQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/iparmq.f).
 
 </section>
 
@@ -218,7 +218,7 @@ console.log( iparmq.strided( 15, 'DLAQR0', 'SV', 200, 1, 200 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `IPARMQ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `IPARMQ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

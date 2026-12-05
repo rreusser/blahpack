@@ -2,7 +2,7 @@
 	"routine": "zgees",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGEES( JOBVS, SORT, SELECT, N, A, LDA, SDIM, W, VS,",
+	"signature": "SUBROUTINE ZGEES( JOBVS, SORT, SELECT, N, A, LDA, SDIM, W, VS, LDVS, WORK, LWORK, RWORK, BWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

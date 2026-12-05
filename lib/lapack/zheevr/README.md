@@ -54,9 +54,9 @@ zheevr(
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z`<br>Rejects `ldz < 1 \|\| (jobz === 'compute-vectors' && ldz < N)` |
 | `ISUPPZ` | `Int32Array`<br><sub>length 2 * max(1, m)</sub> | **out** · The support of the eigenvectors in Z, i.e., the indices indicating the nonzero elements in Z (0-based). |
 | ↳ `strideISUPPZ` | `integer` | Stride length for `ISUPPZ` |
-| `WORK` | `Complex128Array \| null`<br><sub>length ≥ max(1, 2 * N)</sub> | **out** · Complex workspace of at least `max(1,2*N)` elements; if `null`, a workspace of the reference's optimal size (LWKOPT, with the ZHETRD block size from `ilaenv`) is allocated |
-| `RWORK` | `Float64Array \| null`<br><sub>length ≥ max(1, 24 * N)</sub> | **out** · Real workspace of at least `max(1,24*N)` elements, or `null` to allocate internally |
-| `IWORK` | `Int32Array \| null`<br><sub>length ≥ max(1, 10 * N)</sub> | **out** · Integer workspace of at least `max(1,10*N)` elements, or `null` to allocate internally |
+| `WORK` | `Complex128Array \| null`<br><sub>length ≥ N &lt;= 1 ? 1 : 2 * N</sub> | **out** · Complex workspace of at least `1` if `N <= 1`, else `2*N` elements; if `null`, a workspace of the reference's optimal size (LWKOPT, with the ZHETRD block size from `ilaenv`) is allocated |
+| `RWORK` | `Float64Array \| null`<br><sub>length ≥ N &lt;= 1 ? 1 : 24 * N</sub> | **out** · Real workspace of at least `1` if `N <= 1`, else `24*N` elements, or `null` to allocate internally |
+| `IWORK` | `Int32Array \| null`<br><sub>length ≥ N &lt;= 1 ? 1 : 10 * N</sub> | **out** · Integer workspace of at least `1` if `N <= 1`, else `10*N` elements, or `null` to allocate internally |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -65,11 +65,15 @@ zheevr(
 
   -   `= 'N'`: Compute eigenvalues only;
   -   `= 'V'`: Compute eigenvalues and eigenvectors.
+
+  This parameter influences the choice of the algorithm and may alter the computed values.
 - `range`:
 
   -   `= 'A'`: all eigenvalues will be found.
   -   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\] will be found.
   -   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found. For `RANGE = 'V'` or 'I' and $\mathrm{IU} - \mathrm{IL} < N - 1$, DSTEBZ and ZSTEIN are called
+
+  This parameter influences the choice of the algorithm and may alter the computed values.
 - `uplo`:
 
   -   `= 'U'`: Upper triangle of A is stored;
@@ -93,7 +97,7 @@ zheevr(
   If high relative accuracy is important, set `ABSTOL` to DLAMCH( 'Safe minimum' ). Doing so will guarantee that eigenvalues are computed to high relative accuracy when possible in future releases. The current code does not make any guarantees about high relative accuracy, but future releases will. See J. Barlow and J. Demmel, "Computing Accurate Eigensystems of Scaled Diagonally Dominant Matrices", LAPACK Working Note #7, for a discussion of which matrices define their eigenvalues to high relative accuracy.
 - `m`: The total number of eigenvalues found. $0 \le M \le N$. If `RANGE = 'A'`, $M = N$, and if `RANGE = 'I'`, $M = \mathrm{IU}-\mathrm{IL}+1$.
 - `w`: The first M elements contain the selected eigenvalues in ascending order.
-- `Z`: If `JOBZ = 'V'`, then if `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix A corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and an upper bound must be used.
+- `Z`: If `JOBZ = 'V'`, then if `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix A corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and an upper bound must be used. Supplying N columns is always safe.
 - `ISUPPZ`: The support of the eigenvectors in Z, i.e., the indices indicating the nonzero elements in Z. The i-th eigenvector is nonzero only in elements ISUPPZ( 2\*i-1 ) through ISUPPZ( 2\*i ). This is an output of ZSTEMR (tridiagonal matrix). The support of the eigenvectors of A is typically 1:N because of the unitary transformations applied by ZUNMTR. Implemented only for `RANGE = 'A'` or 'I' and $\mathrm{IU} - \mathrm{IL} = N - 1$
 - `WORK`: On exit, if `INFO = 0`, `WORK(1)` returns the optimal `LWORK`.
 - `RWORK`: On exit, if `INFO = 0`, `RWORK(1)` returns the optimal (and minimal) `LRWORK`.
@@ -184,16 +188,16 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideZ1` | `integer` | Stride of first dimension of Z (complex elements) |
 | ↳ `strideZ2` | `integer` | Stride of second dimension of Z (complex elements) |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for Z (complex elements) |
-| `ISUPPZ` | `Int32Array`<br><sub>length 2 * max(1, m)</sub> | **out** · Support of eigenvectors (length 2\*M) |
+| `ISUPPZ` | `Int32Array`<br><sub>length 2 * max(1, m)</sub> | **out** · Support of eigenvectors, as 0-based indices of the first and last nonzero elements of each eigenvector (length 2\*M) |
 | ↳ `strideISUPPZ` | `integer` | Stride for ISUPPZ |
 | ↳ `offsetISUPPZ` | `NonNegativeInteger` | Starting index for ISUPPZ |
-| `WORK` | `Complex128Array`<br><sub>length ≥ max(1, 2 * N)</sub> | **out** · Caller-provided complex workspace; requires at least `max(1,2*N)` elements from `offsetWork` (never allocated here) |
+| `WORK` | `Complex128Array`<br><sub>length ≥ N &lt;= 1 ? 1 : 2 * N</sub> | **out** · Caller-provided complex workspace; requires at least `1` if `N <= 1`, else `2*N` elements from `offsetWork` (never allocated here) |
 | ↳ `strideWork` | `integer` | Stride for WORK (complex elements) |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK (complex elements) |
-| `RWORK` | `Float64Array`<br><sub>length ≥ max(1, 24 * N)</sub> | **out** · Caller-provided real workspace; requires at least `max(1,24*N)` elements from `offsetRWork` (never allocated here) |
+| `RWORK` | `Float64Array`<br><sub>length ≥ N &lt;= 1 ? 1 : 24 * N</sub> | **out** · Caller-provided real workspace; requires at least `1` if `N <= 1`, else `24*N` elements from `offsetRWork` (never allocated here) |
 | ↳ `strideRWork` | `integer` | Stride for RWORK |
 | ↳ `offsetRWork` | `NonNegativeInteger` | Starting index for RWORK |
-| `IWORK` | `Int32Array`<br><sub>length ≥ max(1, 10 * N)</sub> | **out** · Caller-provided integer workspace; requires at least `max(1,10*N)` elements from `offsetIWork` (never allocated here) |
+| `IWORK` | `Int32Array`<br><sub>length ≥ N &lt;= 1 ? 1 : 10 * N</sub> | **out** · Caller-provided integer workspace; requires at least `1` if `N <= 1`, else `10*N` elements from `offsetIWork` (never allocated here) |
 | ↳ `strideIWork` | `integer` | Stride for IWORK |
 | ↳ `offsetIWork` | `NonNegativeInteger` | Starting index for IWORK |
 
@@ -204,11 +208,15 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
   -   `= 'N'`: Compute eigenvalues only;
   -   `= 'V'`: Compute eigenvalues and eigenvectors.
+
+  This parameter influences the choice of the algorithm and may alter the computed values.
 - `range`:
 
   -   `= 'A'`: all eigenvalues will be found.
   -   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\] will be found.
   -   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found. For `RANGE = 'V'` or 'I' and $\mathrm{IU} - \mathrm{IL} < N - 1$, DSTEBZ and ZSTEIN are called
+
+  This parameter influences the choice of the algorithm and may alter the computed values.
 - `uplo`:
 
   -   `= 'U'`: Upper triangle of A is stored;
@@ -232,7 +240,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
   If high relative accuracy is important, set `ABSTOL` to DLAMCH( 'Safe minimum' ). Doing so will guarantee that eigenvalues are computed to high relative accuracy when possible in future releases. The current code does not make any guarantees about high relative accuracy, but future releases will. See J. Barlow and J. Demmel, "Computing Accurate Eigensystems of Scaled Diagonally Dominant Matrices", LAPACK Working Note #7, for a discussion of which matrices define their eigenvalues to high relative accuracy.
 - `m`: The total number of eigenvalues found. $0 \le M \le N$. If `RANGE = 'A'`, $M = N$, and if `RANGE = 'I'`, $M = \mathrm{IU}-\mathrm{IL}+1$.
 - `w`: The first M elements contain the selected eigenvalues in ascending order.
-- `Z`: If `JOBZ = 'V'`, then if `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix A corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and an upper bound must be used.
+- `Z`: If `JOBZ = 'V'`, then if `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix A corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and an upper bound must be used. Supplying N columns is always safe.
 - `ISUPPZ`: The support of the eigenvectors in Z, i.e., the indices indicating the nonzero elements in Z. The i-th eigenvector is nonzero only in elements ISUPPZ( 2\*i-1 ) through ISUPPZ( 2\*i ). This is an output of ZSTEMR (tridiagonal matrix). The support of the eigenvectors of A is typically 1:N because of the unitary transformations applied by ZUNMTR. Implemented only for `RANGE = 'A'` or 'I' and $\mathrm{IU} - \mathrm{IL} = N - 1$
 - `WORK`: On exit, if `INFO = 0`, `WORK(1)` returns the optimal `LWORK`.
 - `RWORK`: On exit, if `INFO = 0`, `RWORK(1)` returns the optimal (and minimal) `LRWORK`.
@@ -271,7 +279,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zheevr()` corresponds to the reference LAPACK routine [`ZHEEVR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zheevr.f).
+-   `zheevr()` corresponds to the reference LAPACK routine [`ZHEEVR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zheevr.f).
 
 </section>
 
@@ -314,11 +322,11 @@ console.log( 'info:', info, 'm:', m[ 0 ], 'eigenvalues:', w );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHEEVR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHEEVR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
-ZHEEVR computes selected eigenvalues and, optionally, eigenvectors of a complex Hermitian matrix A. Eigenvalues and eigenvectors can be selected by specifying either a range of values or a range of indices for the desired eigenvalues.
+ZHEEVR computes selected eigenvalues and, optionally, eigenvectors of a complex Hermitian matrix A. Eigenvalues and eigenvectors can be selected by specifying either a range of values or a range of indices for the desired eigenvalues. Invocations with different choices for these parameters may result in the computation of slightly different eigenvalues and/or eigenvectors for the same matrix. The reason for this behavior is that there exists a variety of algorithms (each performing best for a particular set of options) with ZHEEVR attempting to select the best based on the various parameters. In all cases, the computed values are accurate within the limits of finite precision arithmetic.
 
 ZHEEVR first reduces the matrix A to tridiagonal form T with a call to ZHETRD. Then, whenever possible, ZHEEVR calls ZSTEMR to compute eigenspectrum using Relatively Robust Representations. ZSTEMR computes eigenvalues by the dqds algorithm, while orthogonal eigenvectors are computed from various "good" L D L^T representations (also known as Relatively Robust Representations). Gram-Schmidt orthogonalization is avoided as far as possible. More specifically, the various steps of the algorithm are as follows.
 

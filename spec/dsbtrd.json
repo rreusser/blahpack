@@ -2,7 +2,7 @@
 	"routine": "dsbtrd",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSBTRD( VECT, UPLO, N, KD, AB, LDAB, D, E, Q, LDQ,",
+	"signature": "SUBROUTINE DSBTRD( VECT, UPLO, N, KD, AB, LDAB, D, E, Q, LDQ, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

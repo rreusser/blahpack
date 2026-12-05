@@ -207,7 +207,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlaqr5()` corresponds to the reference LAPACK routine [`ZLAQR5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaqr5.f).
+-   `zlaqr5()` corresponds to the reference LAPACK routine [`ZLAQR5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqr5.f).
 
 </section>
 
@@ -279,7 +279,7 @@ console.log( reinterpret( H, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAQR5`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAQR5`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

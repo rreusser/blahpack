@@ -186,7 +186,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlabrd()` corresponds to the reference LAPACK routine [`DLABRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlabrd.f).
+-   `dlabrd()` corresponds to the reference LAPACK routine [`DLABRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlabrd.f).
 
 </section>
 
@@ -230,7 +230,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLABRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLABRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

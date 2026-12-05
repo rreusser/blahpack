@@ -195,7 +195,7 @@ for `null`.
 
 ## Notes
 
--   `zla_syamv()` corresponds to the reference LAPACK routine [`ZLA_SYAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_syamv.f).
+-   `zla_syamv()` corresponds to the reference LAPACK routine [`ZLA_SYAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_syamv.f).
 -   `A` and `x` are complex (`Complex128Array`), but `y`, `alpha`, and `beta` are real. The routine uses CABS1 (1-norm: `|Re(z)| + |Im(z)|`) for absolute values of complex entries.
 -   Components in `y` are perturbed away from zero by `(N+1)` times the underflow threshold to protect against underflow, except for "symbolically" zero entries.
 
@@ -236,7 +236,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_SYAMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_SYAMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -29,6 +29,8 @@ import glob
 import shutil
 import argparse
 import subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference as ref  # noqa: E402  (data/reference.json; ticket 0137)
 
 # ---------------------------------------------------------------------------
 # Transform registry
@@ -304,9 +306,9 @@ def cmd_init(pipeline_dir, package, routine):
     os.makedirs(pipeline_dir, exist_ok=True)
 
     if package == 'blas':
-        source = os.path.join(root_dir, 'data', 'BLAS-3.12.0', f'{routine}.f')
+        source = os.path.join(ref.BLAS, f'{routine}.f')
     elif package == 'lapack':
-        source = os.path.join(root_dir, 'data', 'lapack-3.12.0', 'SRC', f'{routine}.f')
+        source = os.path.join(ref.SRC, f'{routine}.f')
     else:
         eprint(f"Unknown package: {package}")
         sys.exit(1)

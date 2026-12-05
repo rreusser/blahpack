@@ -6,14 +6,13 @@ import path from 'node:path';
 import { ROOT } from '../codemod-strided-wrapper/lib.mjs';
 import { arrayType, offsetName } from './plan.mjs';
 import { isComplex } from './forms.mjs';
+import REF from '../lib/reference.cjs';
 
 const DIRS = [
-	'data/lapack-3.12.0/SRC',
-	'data/lapack-3.12.0/BLAS/SRC',
-	'data/BLAS-3.12.0',
-	'data/BLAS-3.12.0/SRC',
+	REF.SRC_REL,
+	REF.BLAS_REL,
 	'data/arpack-ng-3.9.1/SRC',
-	'data/lapack-3.12.0/INSTALL'
+	REF.INSTALL_REL
 ];
 
 function fortranSource( routine ) {

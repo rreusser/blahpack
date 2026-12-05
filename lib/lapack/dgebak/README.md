@@ -212,7 +212,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgebak()` corresponds to the reference LAPACK routine [`DGEBAK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebak.f).
+-   `dgebak()` corresponds to the reference LAPACK routine [`DGEBAK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebak.f).
 
 </section>
 
@@ -251,7 +251,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEBAK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEBAK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

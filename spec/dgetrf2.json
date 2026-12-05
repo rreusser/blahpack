@@ -2,7 +2,7 @@
 	"routine": "dgetrf2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": null,
+	"signature": "SUBROUTINE DGETRF2( M, N, A, LDA, IPIV, INFO )",
 	"returns": {
 		"kind": "info"
 	},

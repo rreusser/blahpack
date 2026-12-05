@@ -2,7 +2,7 @@
 	"routine": "dspcon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSPCON( UPLO, N, AP, IPIV, ANORM, RCOND, WORK, IWORK,",
+	"signature": "SUBROUTINE DSPCON( UPLO, N, AP, IPIV, ANORM, RCOND, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

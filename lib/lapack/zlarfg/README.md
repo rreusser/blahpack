@@ -83,7 +83,7 @@ zlarfg.strided( N, alpha, offsetAlpha, x, strideX, offsetX, tau, offsetTau ) →
 
 ## Notes
 
--   `zlarfg()` corresponds to the reference LAPACK routine [`ZLARFG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlarfg.f).
+-   `zlarfg()` corresponds to the reference LAPACK routine [`ZLARFG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarfg.f).
 
 </section>
 
@@ -124,7 +124,7 @@ console.log( reinterpret( alpha, 0 ), reinterpret( x, 0 ), reinterpret( tau, 0 )
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLARFG`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLARFG`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

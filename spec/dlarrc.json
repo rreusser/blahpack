@@ -2,7 +2,7 @@
 	"routine": "dlarrc",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLARRC( JOBT, N, VL, VU, D, E, PIVMIN,",
+	"signature": "SUBROUTINE DLARRC( JOBT, N, VL, VU, D, E, PIVMIN, EIGCNT, LCNT, RCNT, INFO )",
 	"returns": {
 		"kind": "info"
 	},

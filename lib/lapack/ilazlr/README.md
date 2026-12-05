@@ -120,7 +120,7 @@ for `null`.
 
 ## Notes
 
--   `ilazlr()` corresponds to the reference LAPACK routine [`ILAZLR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ilazlr.f).
+-   `ilazlr()` corresponds to the reference LAPACK routine [`ILAZLR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ilazlr.f).
 
 </section>
 
@@ -157,7 +157,7 @@ console.log( out );
 
 ## See also
 
--   Called by: [`zlarf`](../zlarf)
+-   Called by: [`zlarf`](../zlarf), [`zlarf1f`](../zlarf1f), [`zlarf1l`](../zlarf1l)
 
 </section>
 

@@ -87,7 +87,9 @@ function run( cmd, argv, cwd ) {
 	return r.stdout;
 }
 
-const work = fs.mkdtempSync( path.join( os.tmpdir(), 'check-types-' ) );
+// realpath: on macOS os.tmpdir() is behind the /var -> /private/var link, and
+// tsc then prints paths relative to the real directory, not 'wrongN.ts'.
+const work = fs.realpathSync( fs.mkdtempSync( path.join( os.tmpdir(), 'check-types-' ) ) );
 try {
 	let tarball;
 	if ( at >= 0 ) {

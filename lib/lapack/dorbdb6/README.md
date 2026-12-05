@@ -206,7 +206,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorbdb6()` corresponds to the reference LAPACK routine [`DORBDB6`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorbdb6.f).
+-   `dorbdb6()` corresponds to the reference LAPACK routine [`DORBDB6`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorbdb6.f).
 -   The projection is computed with at most two iterations of classical Gram-Schmidt with reorthogonalization, following Giraud, Langou, & Rozložník (2002). On orthonormal `Q`, the second pass is rarely required and the result is accurate to working precision.
 -   When the projection collapses to a norm at most `N * eps * ||X||`, `X` is truncated to zero.
 -   `dorbdb6` is used as a kernel inside the LAPACK CS Decomposition (CSD) family of routines.
@@ -248,7 +248,7 @@ console.log( 'X2 =', Array.prototype.slice.call( X2 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORBDB6`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORBDB6`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

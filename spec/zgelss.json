@@ -2,7 +2,7 @@
 	"routine": "zgelss",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGELSS( M, N, NRHS, A, LDA, B, LDB, S, RCOND, RANK,",
+	"signature": "SUBROUTINE ZGELSS( M, N, NRHS, A, LDA, B, LDB, S, RCOND, RANK, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

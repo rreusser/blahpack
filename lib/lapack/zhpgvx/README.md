@@ -274,7 +274,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhpgvx()` corresponds to the reference LAPACK routine [`ZHPGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhpgvx.f).
+-   `zhpgvx()` corresponds to the reference LAPACK routine [`ZHPGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhpgvx.f).
 
 </section>
 
@@ -319,7 +319,7 @@ console.log( 'Eigenvectors (Z):', Z ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHPGVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHPGVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

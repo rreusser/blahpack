@@ -2,7 +2,7 @@
 	"routine": "zlarfb",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLARFB( SIDE, TRANS, DIRECT, STOREV, M, N, K, V, LDV,",
+	"signature": "SUBROUTINE ZLARFB( SIDE, TRANS, DIRECT, STOREV, M, N, K, V, LDV, T, LDT, C, LDC, WORK, LDWORK )",
 	"returns": {
 		"kind": "array",
 		"param": "C"

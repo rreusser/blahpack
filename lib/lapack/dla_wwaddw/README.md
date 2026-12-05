@@ -140,7 +140,7 @@ for `null`.
 
 ## Notes
 
--   `dla_wwaddw()` corresponds to the reference LAPACK routine [`DLA_WWADDW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_wwaddw.f).
+-   `dla_wwaddw()` corresponds to the reference LAPACK routine [`DLA_WWADDW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_wwaddw.f).
 -   The `(s + s) - s` rounding step in the inner loop is **not** a no-op in IEEE 754 floating-point arithmetic. It extracts the rounded high-order part of `x[i] + w[i]`, with the truncated low-order bits pushed into the compensation term `y[i]`.
 -   This routine is a leaf LAPACK helper used by iterative refinement extended routines (`dgerfsx`, `dsyrfsx`, `dporfsx`, etc.) for extra-precise accumulation.
 -   Quick return when `N == 0`: all arrays are left untouched.
@@ -182,7 +182,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_WWADDW`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_WWADDW`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

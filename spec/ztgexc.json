@@ -2,7 +2,7 @@
 	"routine": "ztgexc",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTGEXC( WANTQ, WANTZ, N, A, LDA, B, LDB, Q, LDQ, Z,",
+	"signature": "SUBROUTINE ZTGEXC( WANTQ, WANTZ, N, A, LDA, B, LDB, Q, LDQ, Z, LDZ, IFST, ILST, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -222,7 +222,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlagts()` corresponds to the reference LAPACK routine [`DLAGTS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlagts.f).
+-   `dlagts()` corresponds to the reference LAPACK routine [`DLAGTS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlagts.f).
 
 </section>
 
@@ -269,7 +269,7 @@ console.log( y );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAGTS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAGTS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

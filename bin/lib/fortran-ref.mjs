@@ -20,10 +20,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { ROOT } from './corpus.mjs';
+import REF from './reference.cjs';
 
-const SRC = path.join( ROOT, 'data', 'lapack-3.12.0', 'SRC' );
-const INSTALL = path.join( ROOT, 'data', 'lapack-3.12.0', 'INSTALL' );
-const BLAS = path.join( ROOT, 'data', 'BLAS-3.12.0' );
+const { SRC, INSTALL, BLAS } = REF;
 const LIB_DIR = path.join( ROOT, 'test', 'build', 'lwkopt' );
 const LIB = path.join( LIB_DIR, 'libref.a' );
 

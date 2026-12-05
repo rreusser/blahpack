@@ -2,7 +2,7 @@
 	"routine": "zgbequ",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGBEQU( M, N, KL, KU, AB, LDAB, R, C, ROWCND, COLCND,",
+	"signature": "SUBROUTINE ZGBEQU( M, N, KL, KU, AB, LDAB, R, C, ROWCND, COLCND, AMAX, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -8,3 +8,4 @@ dlaisnan
 disnan
 dlamch
 dlapy2
+dlarf1l

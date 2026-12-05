@@ -47,7 +47,7 @@ Overwrites a complex M-by-N matrix C with `op(Q)*C` or `C*op(Q)`, where Q is the
 | ↳ `LDT` | `PositiveInteger` | Leading dimension of T<br>Requires `LDT ≥ max(1, nb)` |
 | `C` | `Complex128Array`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
 | ↳ `LDC` | `PositiveInteger` | Leading dimension of C<br>Column-major requires `LDC ≥ max(1, M)`<br>Row-major requires `LDC ≥ max(1, N)` |
-| `WORK` | `Complex128Array \| null`<br><sub>length ≥ max(1, side === 'left' ? N * nb : M * nb)</sub> | **out** · Workspace buffer (length `>= max(1, N)*nb` when `side='left'`, `>= max(1, M)*nb` when `side='right'`, in complex elements); `null` requests internal allocation |
+| `WORK` | `Complex128Array \| null`<br><sub>length ≥ min(min(M, N), K) === 0 ? 1 : max(1, side === 'left' ? N * nb : M * nb)</sub> | **out** · Workspace buffer (length `>= max(1, N)*nb` when `side='left'`, `>= max(1, M)*nb` when `side='right'`, in complex elements); `null` requests internal allocation |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -67,9 +67,7 @@ Overwrites a complex M-by-N matrix C with `op(Q)*C` or `C*op(Q)`, where Q is the
 - `nb`: The column block size to be used in the blocked QR. $N \ge \mathrm{NB} \ge 1$.
 - `A`: The i-th column must contain the vector which defines the blockedelementary reflector H(i), for $i = 1$,2,...,k, as returned by ZLATSQR in the first k columns of its array argument A.
 - `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^H \, C$ or $C \, Q^H$ or $C \, Q$.
-- `WORK`: ```text
-  (workspace) COMPLEX*16 array, dimension (MAX(1,LWORK))
-  ```
+- `WORK`: (workspace) COMPLEX\*16 array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`.
 
 </details>
 
@@ -132,7 +130,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideC1` | `integer` | Stride of the first dimension of C (in complex elements) |
 | ↳ `strideC2` | `integer` | Stride of the second dimension of C (in complex elements) |
 | ↳ `offsetC` | `NonNegativeInteger` | Starting index for C (in complex elements) |
-| `WORK` | `Complex128Array`<br><sub>length ≥ max(1, side === 'left' ? N * nb : M * nb)</sub> | **out** · Caller-provided workspace (length `>= max(1, N)*nb` when `side='left'`, `>= max(1, M)*nb` when `side='right'`, in complex elements) |
+| `WORK` | `Complex128Array`<br><sub>length ≥ min(min(M, N), K) === 0 ? 1 : max(1, side === 'left' ? N * nb : M * nb)</sub> | **out** · Caller-provided workspace (length `>= max(1, N)*nb` when `side='left'`, `>= max(1, M)*nb` when `side='right'`, in complex elements) |
 | ↳ `strideWork` | `integer` | Element stride for WORK (in complex elements) |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK (in complex elements) |
 
@@ -154,9 +152,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `nb`: The column block size to be used in the blocked QR. $N \ge \mathrm{NB} \ge 1$.
 - `A`: The i-th column must contain the vector which defines the blockedelementary reflector H(i), for $i = 1$,2,...,k, as returned by ZLATSQR in the first k columns of its array argument A.
 - `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^H \, C$ or $C \, Q^H$ or $C \, Q$.
-- `WORK`: ```text
-  (workspace) COMPLEX*16 array, dimension (MAX(1,LWORK))
-  ```
+- `WORK`: (workspace) COMPLEX\*16 array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`.
 
 </details>
 
@@ -188,7 +184,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlamtsqr()` corresponds to the reference LAPACK routine [`ZLAMTSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlamtsqr.f).
+-   `zlamtsqr()` corresponds to the reference LAPACK routine [`ZLAMTSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlamtsqr.f).
 -   The four `(side, trans)` combinations:
 
     ```text
@@ -238,7 +234,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAMTSQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAMTSQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -3,7 +3,7 @@
 
 ## [OPTIMIZATION] base.js -- Blocked substitution with 4x4 register tiles
 
-The reference (BLAS 3.12.0 `dtrsm.f`) solves one unknown at a time with
+The reference (BLAS 3.12.1 `dtrsm.f`) solves one unknown at a time with
 scalar sweeps. Our `base.js` performs **block substitution**: for each 4-row
 block it accumulates the update from already-solved blocks with a dgemm-style
 4x4 register tile K-loop, then solves the 4x4 triangular diagonal corner with

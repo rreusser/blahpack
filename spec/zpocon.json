@@ -2,7 +2,7 @@
 	"routine": "zpocon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZPOCON( UPLO, N, A, LDA, ANORM, RCOND, WORK, RWORK,",
+	"signature": "SUBROUTINE ZPOCON( UPLO, N, A, LDA, ANORM, RCOND, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

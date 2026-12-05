@@ -2,7 +2,7 @@
 	"routine": "dlaexc",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAEXC( WANTQ, N, T, LDT, Q, LDQ, J1, N1, N2, WORK,",
+	"signature": "SUBROUTINE DLAEXC( WANTQ, N, T, LDT, Q, LDQ, J1, N1, N2, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

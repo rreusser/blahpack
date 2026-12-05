@@ -111,7 +111,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dla_porpvgrw()` corresponds to the reference LAPACK routine [`DLA_PORPVGRW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_porpvgrw.f).
+-   `dla_porpvgrw()` corresponds to the reference LAPACK routine [`DLA_PORPVGRW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_porpvgrw.f).
 
 </section>
 
@@ -151,7 +151,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_PORPVGRW`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_PORPVGRW`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

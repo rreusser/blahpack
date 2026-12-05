@@ -139,7 +139,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dppsv()` corresponds to the reference LAPACK routine [`DPPSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dppsv.f).
+-   `dppsv()` corresponds to the reference LAPACK routine [`DPPSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dppsv.f).
 
 </section>
 
@@ -177,7 +177,7 @@ console.log( 'Solution x:', B );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPPSV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPPSV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

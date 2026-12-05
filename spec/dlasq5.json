@@ -2,7 +2,7 @@
 	"routine": "dlasq5",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLASQ5( I0, N0, Z, PP, TAU, SIGMA, DMIN, DMIN1, DMIN2, DN,",
+	"signature": "SUBROUTINE DLASQ5( I0, N0, Z, PP, TAU, SIGMA, DMIN, DMIN1, DMIN2, DN, DNM1, DNM2, IEEE, EPS )",
 	"returns": {
 		"kind": "none"
 	},

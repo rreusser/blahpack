@@ -152,7 +152,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhpev()` corresponds to the reference LAPACK routine [`ZHPEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhpev.f).
+-   `zhpev()` corresponds to the reference LAPACK routine [`ZHPEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhpev.f).
 
 </section>
 

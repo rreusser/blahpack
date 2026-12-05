@@ -205,7 +205,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlasyf_rook()` corresponds to the reference LAPACK routine [`ZLASYF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlasyf_rook.f).
+-   `zlasyf_rook()` corresponds to the reference LAPACK routine [`ZLASYF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlasyf_rook.f).
 -   Pivot indices follow the stdlib bitwise-NOT convention: 1x1 pivots use non-negative indices; 2x2 pivots use `~p` (bitwise NOT) for both rows of the block.
 -   The matrix is treated as complex symmetric (NOT Hermitian); there is no conjugation at mirror reads and the diagonal may be fully complex.
 -   See LAPACK reference documentation for full algorithmic details.
@@ -266,7 +266,7 @@ console.log( result ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLASYF_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLASYF_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -293,7 +293,7 @@ ZLASYF\_ROOK is an auxiliary routine called by ZSYTRF\_ROOK. It uses blocked cod
 ## See also
 
 -   Other precisions: [`dlasyf_rook`](../dlasyf_rook)
--   Calls: [`izamax`](../../blas/izamax), [`zcopy`](../../blas/zcopy), [`zgemm`](../../blas/zgemm), [`zgemv`](../../blas/zgemv), [`zscal`](../../blas/zscal), [`zswap`](../../blas/zswap)
+-   Calls: [`izamax`](../../blas/izamax), [`zcopy`](../../blas/zcopy), [`zgemmtr`](../../blas/zgemmtr), [`zgemv`](../../blas/zgemv), [`zscal`](../../blas/zscal), [`zswap`](../../blas/zswap)
 -   Called by: [`zsytrf_rook`](../zsytrf_rook)
 
 </section>

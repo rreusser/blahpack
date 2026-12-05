@@ -337,7 +337,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zheevx()` corresponds to the reference LAPACK routine [`ZHEEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zheevx.f).
+-   `zheevx()` corresponds to the reference LAPACK routine [`ZHEEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zheevx.f).
 
 </section>
 
@@ -380,7 +380,7 @@ console.log( 'info:', info, 'm:', m[ 0 ], 'eigenvalues:', w );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHEEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHEEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

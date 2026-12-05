@@ -2,7 +2,7 @@
 	"routine": "dgghrd",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGGHRD( COMPQ, COMPZ, N, ILO, IHI, A, LDA, B, LDB, Q,",
+	"signature": "SUBROUTINE DGGHRD( COMPQ, COMPZ, N, ILO, IHI, A, LDA, B, LDB, Q, LDQ, Z, LDZ, INFO )",
 	"returns": {
 		"kind": "info"
 	},

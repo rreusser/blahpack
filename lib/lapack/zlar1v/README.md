@@ -210,7 +210,7 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 
 ## Notes
 
--   `zlar1v()` corresponds to the reference LAPACK routine [`ZLAR1V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlar1v.f).
+-   `zlar1v()` corresponds to the reference LAPACK routine [`ZLAR1V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlar1v.f).
 -   The tridiagonal factors `D`, `L`, `LD`, `LLD` are real; the output
     `Z` is a `Complex128Array` whose imaginary parts are always zero on
     return. The complex container matches the back-transformation step
@@ -277,7 +277,7 @@ console.log( 'r =', r[ 0 ], 'ztz =', ztz[ 0 ] ); // eslint-disable-line no-conso
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAR1V`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAR1V`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

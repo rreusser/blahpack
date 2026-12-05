@@ -2,7 +2,7 @@
 	"routine": "dgebrd",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGEBRD( M, N, A, LDA, D, E, TAUQ, TAUP, WORK, LWORK,",
+	"signature": "SUBROUTINE DGEBRD( M, N, A, LDA, D, E, TAUQ, TAUP, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -132,8 +132,8 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "MAX(1,M,N)",
-				"js": "max( max( 1, M ), N )",
+				"fortran": "LWKMIN",
+				"js": "min( M, N ) === 0 ? 1 : max( M, N )",
 				"source": "check"
 			},
 			"adaptive": true,
@@ -147,7 +147,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The length of the array `WORK`. $\\mathrm{LWORK} \\ge \\max (1,M,N)$. For optimum performance $\\mathrm{LWORK} \\ge (M+N) \\, \\mathrm{NB}$, where NB is the optimal blocksize.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The length of the array `WORK`. $\\mathrm{LWORK} \\ge 1$, if $\\min (M,N) = 0$, and $\\mathrm{LWORK} \\ge \\max (M,N)$, otherwise. For optimum performance $\\mathrm{LWORK} \\ge (M+N) \\, \\mathrm{NB}$, where NB is the optimal blocksize.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",

@@ -2,7 +2,7 @@
 	"routine": "dlatdf",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLATDF( IJOB, N, Z, LDZ, RHS, RDSUM, RDSCAL, IPIV,",
+	"signature": "SUBROUTINE DLATDF( IJOB, N, Z, LDZ, RHS, RDSUM, RDSCAL, IPIV, JPIV )",
 	"returns": {
 		"kind": "array",
 		"param": "RHS"

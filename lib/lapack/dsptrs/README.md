@@ -141,7 +141,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsptrs()` corresponds to the reference LAPACK routine [`DSPTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsptrs.f).
+-   `dsptrs()` corresponds to the reference LAPACK routine [`DSPTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsptrs.f).
 
 </section>
 
@@ -184,7 +184,7 @@ console.log( 'solution:', B );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSPTRS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSPTRS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

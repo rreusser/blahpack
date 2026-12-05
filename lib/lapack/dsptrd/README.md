@@ -129,7 +129,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsptrd()` corresponds to the reference LAPACK routine [`DSPTRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsptrd.f).
+-   `dsptrd()` corresponds to the reference LAPACK routine [`DSPTRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsptrd.f).
 
 </section>
 
@@ -163,7 +163,7 @@ console.log( 'tau (reflector scalars):', tau ); // eslint-disable-line no-consol
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSPTRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSPTRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

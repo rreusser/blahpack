@@ -152,7 +152,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeqrt2()` corresponds to the reference LAPACK routine [`ZGEQRT2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeqrt2.f).
+-   `zgeqrt2()` corresponds to the reference LAPACK routine [`ZGEQRT2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeqrt2.f).
 -   The factorization is computed via Householder reflections (unblocked algorithm) and produces both `V` and the block reflector `T` in a single pass.
 -   `Q` is implicitly represented as `Q = I - V * T * V^H`, where `V^H` denotes the conjugate transpose of `V`. The reflector vectors are stored in the strict lower triangle of `A` with implicit unit diagonals.
 -   The last column of `T` (`T(:, N-1)`) is used internally as workspace during reflector application; it is overwritten before exit.
@@ -199,7 +199,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEQRT2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEQRT2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

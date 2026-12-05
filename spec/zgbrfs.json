@@ -2,7 +2,7 @@
 	"routine": "zgbrfs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGBRFS( TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB,",
+	"signature": "SUBROUTINE ZGBRFS( TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, IPIV, B, LDB, X, LDX, FERR, BERR, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

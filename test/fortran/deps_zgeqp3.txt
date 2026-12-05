@@ -19,3 +19,5 @@ zlarfg
 zlarft
 zunm2r
 zunmqr
+zlacpy
+zlarf1f

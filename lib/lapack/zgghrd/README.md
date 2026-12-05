@@ -216,7 +216,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgghrd()` corresponds to the reference LAPACK routine [`ZGGHRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgghrd.f).
+-   `zgghrd()` corresponds to the reference LAPACK routine [`ZGGHRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgghrd.f).
 
 </section>
 
@@ -266,7 +266,7 @@ console.log( out, reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGGHRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGGHRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

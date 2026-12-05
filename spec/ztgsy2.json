@@ -2,7 +2,7 @@
 	"routine": "ztgsy2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTGSY2( TRANS, IJOB, M, N, A, LDA, B, LDB, C, LDC, D,",
+	"signature": "SUBROUTINE ZTGSY2( TRANS, IJOB, M, N, A, LDA, B, LDB, C, LDC, D, LDD, E, LDE, F, LDF, SCALE, RDSUM, RDSCAL, INFO )",
 	"returns": {
 		"kind": "info"
 	},

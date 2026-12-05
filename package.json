@@ -88,6 +88,14 @@
       "types": "./dist/types/lib/blas/dgemm/lib/ndarray.d.ts",
       "default": "./dist/esm/blas/dgemm/ndarray.js"
     },
+    "./blas/dgemmtr": {
+      "types": "./dist/types/lib/blas/dgemmtr/lib/index.d.ts",
+      "default": "./dist/esm/blas/dgemmtr.js"
+    },
+    "./blas/dgemmtr/ndarray": {
+      "types": "./dist/types/lib/blas/dgemmtr/lib/ndarray.d.ts",
+      "default": "./dist/esm/blas/dgemmtr/ndarray.js"
+    },
     "./blas/dgemv": {
       "types": "./dist/types/lib/blas/dgemv/lib/index.d.ts",
       "default": "./dist/esm/blas/dgemv.js"
@@ -355,6 +363,14 @@
     "./blas/zgemm/ndarray": {
       "types": "./dist/types/lib/blas/zgemm/lib/ndarray.d.ts",
       "default": "./dist/esm/blas/zgemm/ndarray.js"
+    },
+    "./blas/zgemmtr": {
+      "types": "./dist/types/lib/blas/zgemmtr/lib/index.d.ts",
+      "default": "./dist/esm/blas/zgemmtr.js"
+    },
+    "./blas/zgemmtr/ndarray": {
+      "types": "./dist/types/lib/blas/zgemmtr/lib/ndarray.d.ts",
+      "default": "./dist/esm/blas/zgemmtr/ndarray.js"
     },
     "./blas/zgemv": {
       "types": "./dist/types/lib/blas/zgemv/lib/index.d.ts",
@@ -1603,6 +1619,22 @@
     "./lapack/dlarf/ndarray": {
       "types": "./dist/types/lib/lapack/dlarf/lib/ndarray.d.ts",
       "default": "./dist/esm/lapack/dlarf/ndarray.js"
+    },
+    "./lapack/dlarf1f": {
+      "types": "./dist/types/lib/lapack/dlarf1f/lib/index.d.ts",
+      "default": "./dist/esm/lapack/dlarf1f.js"
+    },
+    "./lapack/dlarf1f/ndarray": {
+      "types": "./dist/types/lib/lapack/dlarf1f/lib/ndarray.d.ts",
+      "default": "./dist/esm/lapack/dlarf1f/ndarray.js"
+    },
+    "./lapack/dlarf1l": {
+      "types": "./dist/types/lib/lapack/dlarf1l/lib/index.d.ts",
+      "default": "./dist/esm/lapack/dlarf1l.js"
+    },
+    "./lapack/dlarf1l/ndarray": {
+      "types": "./dist/types/lib/lapack/dlarf1l/lib/ndarray.d.ts",
+      "default": "./dist/esm/lapack/dlarf1l/ndarray.js"
     },
     "./lapack/dlarfb": {
       "types": "./dist/types/lib/lapack/dlarfb/lib/index.d.ts",
@@ -4635,6 +4667,22 @@
     "./lapack/zlarf/ndarray": {
       "types": "./dist/types/lib/lapack/zlarf/lib/ndarray.d.ts",
       "default": "./dist/esm/lapack/zlarf/ndarray.js"
+    },
+    "./lapack/zlarf1f": {
+      "types": "./dist/types/lib/lapack/zlarf1f/lib/index.d.ts",
+      "default": "./dist/esm/lapack/zlarf1f.js"
+    },
+    "./lapack/zlarf1f/ndarray": {
+      "types": "./dist/types/lib/lapack/zlarf1f/lib/ndarray.d.ts",
+      "default": "./dist/esm/lapack/zlarf1f/ndarray.js"
+    },
+    "./lapack/zlarf1l": {
+      "types": "./dist/types/lib/lapack/zlarf1l/lib/index.d.ts",
+      "default": "./dist/esm/lapack/zlarf1l.js"
+    },
+    "./lapack/zlarf1l/ndarray": {
+      "types": "./dist/types/lib/lapack/zlarf1l/lib/ndarray.d.ts",
+      "default": "./dist/esm/lapack/zlarf1l/ndarray.js"
     },
     "./lapack/zlarfb": {
       "types": "./dist/types/lib/lapack/zlarfb/lib/index.d.ts",

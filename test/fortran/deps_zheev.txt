@@ -39,3 +39,6 @@ zung2r
 zungql
 zungqr
 zungtr
+zlacpy
+zlarf1f
+zlarf1l

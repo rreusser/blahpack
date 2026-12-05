@@ -173,7 +173,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorgtsqr()` corresponds to the reference LAPACK routine [`DORGTSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorgtsqr.f).
+-   `dorgtsqr()` corresponds to the reference LAPACK routine [`DORGTSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorgtsqr.f).
 -   `dorgtsqr` consumes the output of `dlatsqr`: the reflectors stored below the diagonal of `A` and the block triangular factors stored in `T`. Calling `dorgtsqr` on inputs that did not come from `dlatsqr` (with the same `mb`, `nb`) will produce undefined results.
 -   The implementation forms `Q` by applying the implicit `Q` to the leading `N` columns of the `M`-by-`M` identity matrix using `dlamtsqr`, then copying the result back into `A`.
 
@@ -244,7 +244,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORGTSQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORGTSQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

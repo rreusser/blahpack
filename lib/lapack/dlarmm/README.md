@@ -70,7 +70,7 @@ dlarmm.strided( anorm, bnorm, cnorm ) → number
 
 ## Notes
 
--   `dlarmm()` corresponds to the reference LAPACK routine [`DLARMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarmm.f).
+-   `dlarmm()` corresponds to the reference LAPACK routine [`DLARMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarmm.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
 </section>
@@ -105,7 +105,7 @@ console.log( s3 );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARMM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARMM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

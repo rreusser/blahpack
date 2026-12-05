@@ -70,7 +70,7 @@ dlamch.strided( cmach ) → number
 
 ## Notes
 
--   `dlamch()` corresponds to the reference LAPACK routine [`DLAMCH`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/INSTALL/dlamch.f).
+-   `dlamch()` corresponds to the reference LAPACK routine [`DLAMCH`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/INSTALL/dlamch.f).
 
 </section>
 

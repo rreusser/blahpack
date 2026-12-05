@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — mode-dispatched: 2x2 fused two-term complex tile for trans=C
 
-The reference (BLAS 3.12.0 `zher2k.f`) computes the Hermitian rank-2k update
+The reference (BLAS 3.12.1 `zher2k.f`) computes the Hermitian rank-2k update
 `C := alpha*A*B^H + conj(alpha)*B*A^H + beta*C` (trans=N) or
 `C := alpha*A^H*B + conj(alpha)*B^H*A + beta*C` (trans=C), beta REAL, over one
 triangle of C, with a beta-scaling pass followed by rank-1 (trans=N) or

@@ -2,7 +2,7 @@
 	"routine": "zhegv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHEGV( ITYPE, JOBZ, UPLO, N, A, LDA, B, LDB, W, WORK,",
+	"signature": "SUBROUTINE ZHEGV( ITYPE, JOBZ, UPLO, N, A, LDA, B, LDB, W, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

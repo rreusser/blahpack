@@ -197,7 +197,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgttrf()` corresponds to the reference LAPACK routine [`DGTTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgttrf.f).
+-   `dgttrf()` corresponds to the reference LAPACK routine [`DGTTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgttrf.f).
 
 </section>
 
@@ -244,7 +244,7 @@ console.log( 'IPIV:', IPIV );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGTTRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGTTRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

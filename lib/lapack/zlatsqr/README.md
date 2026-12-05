@@ -33,7 +33,7 @@ Computes a blocked Tall-Skinny QR (TSQR) factorization of a complex `M`-by-`N` m
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
 | `T` | `Complex128Array`<br><sub>nb × N*NUMBER_OF_ROW_BLOCKS</sub> | **out** · Output matrix of upper triangular block reflector factors |
 | ↳ `LDT` | `PositiveInteger` | Leading dimension of `T`<br>Requires `LDT ≥ nb` |
-| `WORK` | `Complex128Array \| null`<br><sub>length ≥ N * nb</sub> | **out** · Workspace array of length at least `nb*N` |
+| `WORK` | `Complex128Array \| null`<br><sub>length ≥ min(M, N) === 0 ? 1 : N * nb</sub> | **out** · Workspace array of length at least `nb*N` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -44,9 +44,7 @@ Computes a blocked Tall-Skinny QR (TSQR) factorization of a complex `M`-by-`N` m
 - `nb`: The column block size to be used in the blocked QR. $N \ge \mathrm{NB} \ge 1$.
 - `A`: On entry, the M-by-N matrix A. On exit, the elements on and above the diagonal of the array contain the N-by-N upper triangular matrix R; the elements below the diagonal represent Q by the columns of blocked V (see Further Details).
 - `T`: dimension (`LDT`, N \* Number\_of\_row\_blocks) where Number\_of\_row\_blocks = CEIL((M-N)/(`MB`-N)) The blocked upper triangular block reflectors stored in compact form as a sequence of upper triangular blocks. See Further Details below.
-- `WORK`: ```text
-  (workspace) COMPLEX*16 array, dimension (MAX(1,LWORK))
-  ```
+- `WORK`: (workspace) COMPLEX\*16 array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`.
 
 </details>
 
@@ -96,7 +94,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideT1` | `integer` | Stride of the first dimension of `T` |
 | ↳ `strideT2` | `integer` | Stride of the second dimension of `T` |
 | ↳ `offsetT` | `NonNegativeInteger` | Starting index for `T` |
-| `WORK` | `Complex128Array`<br><sub>length ≥ N * nb</sub> | **out** · Workspace array of length at least `nb*N` |
+| `WORK` | `Complex128Array`<br><sub>length ≥ min(M, N) === 0 ? 1 : N * nb</sub> | **out** · Workspace array of length at least `nb*N` |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` |
 
@@ -109,9 +107,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `nb`: The column block size to be used in the blocked QR. $N \ge \mathrm{NB} \ge 1$.
 - `A`: On entry, the M-by-N matrix A. On exit, the elements on and above the diagonal of the array contain the N-by-N upper triangular matrix R; the elements below the diagonal represent Q by the columns of blocked V (see Further Details).
 - `T`: dimension (`LDT`, N \* Number\_of\_row\_blocks) where Number\_of\_row\_blocks = CEIL((M-N)/(`MB`-N)) The blocked upper triangular block reflectors stored in compact form as a sequence of upper triangular blocks. See Further Details below.
-- `WORK`: ```text
-  (workspace) COMPLEX*16 array, dimension (MAX(1,LWORK))
-  ```
+- `WORK`: (workspace) COMPLEX\*16 array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`.
 
 </details>
 
@@ -141,7 +137,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zlatsqr()` corresponds to the reference LAPACK routine [`ZLATSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlatsqr.f).
+-   `zlatsqr()` corresponds to the reference LAPACK routine [`ZLATSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlatsqr.f).
 -   The factorization is appropriate for tall-skinny complex matrices where `M >> N`. The first row block of size `mb`-by-`N` is factored via `zgeqrt`; subsequent row blocks are combined into the running `R` factor via `ztpqrt`.
 -   `T` has dimensions `nb`-by-`(N * Number_of_row_blocks)` where `Number_of_row_blocks = ceil((M-N)/(mb-N))`. When `mb <= N` or `mb >= M`, the routine simply calls `zgeqrt` and `T` is `nb`-by-`N`.
 -   The unitary factor `Q` is represented implicitly by the Householder reflectors stored below the diagonal of `A` together with `T`; use `zgemqrt` (or a future `zlamtsqr`) to apply `Q` or `Q^H`.
@@ -187,7 +183,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLATSQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLATSQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

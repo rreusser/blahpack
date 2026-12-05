@@ -20,3 +20,5 @@ zlarfb
 zlarfg
 zlarft
 zlaset
+zlacpy
+zlarf1f

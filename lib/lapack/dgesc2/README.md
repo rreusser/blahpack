@@ -123,7 +123,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dgesc2()` corresponds to the reference LAPACK routine [`DGESC2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgesc2.f).
+-   `dgesc2()` corresponds to the reference LAPACK routine [`DGESC2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgesc2.f).
 
 </section>
 
@@ -168,7 +168,7 @@ console.log( RHS, scale ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGESC2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGESC2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

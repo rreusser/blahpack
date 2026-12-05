@@ -207,7 +207,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhetrs_3()` corresponds to the reference LAPACK routine [`ZHETRS_3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhetrs_3.f).
+-   `zhetrs_3()` corresponds to the reference LAPACK routine [`ZHETRS_3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetrs_3.f).
 
 </section>
 
@@ -243,7 +243,7 @@ console.log( Bv[ 0 ], Bv[ 2 ] ); // => 1 2
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHETRS_3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHETRS_3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

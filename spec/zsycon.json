@@ -2,7 +2,7 @@
 	"routine": "zsycon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZSYCON( UPLO, N, A, LDA, IPIV, ANORM, RCOND, WORK,",
+	"signature": "SUBROUTINE ZSYCON( UPLO, N, A, LDA, IPIV, ANORM, RCOND, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

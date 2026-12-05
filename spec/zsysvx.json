@@ -2,7 +2,7 @@
 	"routine": "zsysvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZSYSVX( FACT, UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B,",
+	"signature": "SUBROUTINE ZSYSVX( FACT, UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

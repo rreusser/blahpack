@@ -2,7 +2,7 @@
 	"routine": "dsysv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSYSV( UPLO, N, NRHS, A, LDA, IPIV, B, LDB, WORK,",
+	"signature": "SUBROUTINE DSYSV( UPLO, N, NRHS, A, LDA, IPIV, B, LDB, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

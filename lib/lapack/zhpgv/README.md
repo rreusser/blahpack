@@ -189,7 +189,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhpgv()` corresponds to the reference LAPACK routine [`ZHPGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhpgv.f).
+-   `zhpgv()` corresponds to the reference LAPACK routine [`ZHPGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhpgv.f).
 
 </section>
 
@@ -227,7 +227,7 @@ console.log( 'eigenvalues:', W ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHPGV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHPGV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

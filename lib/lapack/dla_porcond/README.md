@@ -205,7 +205,7 @@ for `null`.
 
 ## Notes
 
--   `dla_porcond()` corresponds to the reference LAPACK routine [`DLA_PORCOND`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_porcond.f).
+-   `dla_porcond()` corresponds to the reference LAPACK routine [`DLA_PORCOND`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_porcond.f).
 -   Uses the dlacn2 reverse communication interface to estimate the 1-norm of the inverse.
 -   The matrix `A` is the original symmetric positive-definite matrix, and `AF` is its Cholesky factorization computed by dpotrf.
 -   The `cmode` parameter controls scaling: 1 multiplies by `C`, 0 applies no scaling, -1 divides by `C`.
@@ -257,7 +257,7 @@ console.log( 'Condition number estimate:', result ); // eslint-disable-line no-c
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_PORCOND`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_PORCOND`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

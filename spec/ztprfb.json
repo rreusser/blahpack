@@ -2,7 +2,7 @@
 	"routine": "ztprfb",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTPRFB( SIDE, TRANS, DIRECT, STOREV, M, N, K, L,",
+	"signature": "SUBROUTINE ZTPRFB( SIDE, TRANS, DIRECT, STOREV, M, N, K, L, V, LDV, T, LDT, A, LDA, B, LDB, WORK, LDWORK )",
 	"returns": {
 		"kind": "array",
 		"param": "B"

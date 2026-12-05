@@ -219,7 +219,7 @@ for `null`.
 
 ## Notes
 
--   `dla_gercond()` corresponds to the reference LAPACK routine [`DLA_GERCOND`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_gercond.f).
+-   `dla_gercond()` corresponds to the reference LAPACK routine [`DLA_GERCOND`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_gercond.f).
 -   The routine uses a dlacn2 reverse communication loop to estimate the 1-norm of the inverse of the scaled matrix, then returns the reciprocal as the condition number estimate.
 -   The `cmode` parameter controls column scaling: 1 means multiply columns of A by the corresponding entries of `c`, 0 means no scaling, -1 means divide by `c`.
 -   IPIV must contain 0-based pivot indices (as produced by dgetrf).
@@ -261,7 +261,7 @@ console.log( 'Reciprocal Skeel condition number:', result ); // eslint-disable-l
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_GERCOND`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_GERCOND`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

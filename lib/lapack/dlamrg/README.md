@@ -140,7 +140,7 @@ for `null`.
 
 ## Notes
 
--   `dlamrg()` corresponds to the reference LAPACK routine [`DLAMRG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlamrg.f).
+-   `dlamrg()` corresponds to the reference LAPACK routine [`DLAMRG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlamrg.f).
 
 </section>
 

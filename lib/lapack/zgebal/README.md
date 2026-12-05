@@ -194,7 +194,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgebal()` corresponds to the reference LAPACK routine [`ZGEBAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgebal.f).
+-   `zgebal()` corresponds to the reference LAPACK routine [`ZGEBAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgebal.f).
 
 </section>
 
@@ -235,7 +235,7 @@ console.log( info, ilo[ 0 ], ihi[ 0 ], SCALE, reinterpret( A, 0 ) ); // eslint-d
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEBAL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEBAL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

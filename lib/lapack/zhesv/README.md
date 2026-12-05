@@ -199,7 +199,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhesv()` corresponds to the reference LAPACK routine [`ZHESV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhesv.f).
+-   `zhesv()` corresponds to the reference LAPACK routine [`ZHESV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhesv.f).
 
 </section>
 
@@ -248,7 +248,7 @@ console.log( reinterpret( B, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHESV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHESV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

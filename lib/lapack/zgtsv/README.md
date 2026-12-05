@@ -176,7 +176,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgtsv()` corresponds to the reference LAPACK routine [`ZGTSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgtsv.f).
+-   `zgtsv()` corresponds to the reference LAPACK routine [`ZGTSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgtsv.f).
 
 </section>
 
@@ -222,7 +222,7 @@ console.log( 'X:', reinterpret( B, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGTSV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGTSV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

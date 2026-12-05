@@ -58,3 +58,5 @@ zunm2r
 zunmql
 zunmqr
 zunmtr
+zlarf1f
+zlarf1l

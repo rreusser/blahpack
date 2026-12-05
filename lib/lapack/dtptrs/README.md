@@ -141,7 +141,7 @@ The reference documents `INFO` as:
 
 -   `= 0`: successful exit
 -   `< 0`: if `INFO = -i`, the i-th argument had an illegal value
--   `> 0`: if `INFO = i`, the i-th diagonal element of A is zero, indicating that the matrix is singular and the solutions X have not been computed.
+-   `> 0`: if `INFO = i`, the i-th diagonal element of A is exactly zero, indicating that the matrix is singular and the solutions X have not been computed.
 
 </section>
 
@@ -151,7 +151,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtptrs()` corresponds to the reference LAPACK routine [`DTPTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtptrs.f).
+-   `dtptrs()` corresponds to the reference LAPACK routine [`DTPTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtptrs.f).
 
 </section>
 
@@ -181,7 +181,7 @@ console.log( 'solution:', B ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTPTRS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTPTRS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -191,7 +191,11 @@ $$
 A \, X = B \quad\text{or}\quad A^T \, X = B
 $$
 
-where A is a triangular matrix of order N stored in packed format, and B is an N-by-`NRHS` matrix. A check is made to verify that A is nonsingular.
+where A is a triangular matrix of order N stored in packed format, and B is an N-by-`NRHS` matrix.
+
+This subroutine verifies that A is nonsingular, but callers should note that only exact singularity is detected. It is conceivable for one or more diagonal elements of A to be subnormally tiny numbers without this subroutine signalling an error.
+
+If a possible loss of numerical precision due to near-singular matrices is a concern, the caller should verify that A is nonsingular within some tolerance before calling this subroutine.
 
 </section>
 

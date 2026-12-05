@@ -195,7 +195,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtrexc()` corresponds to the reference LAPACK routine [`DTREXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrexc.f).
+-   `dtrexc()` corresponds to the reference LAPACK routine [`DTREXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtrexc.f).
 
 </section>
 
@@ -250,7 +250,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTREXC`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTREXC`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

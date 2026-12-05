@@ -2,7 +2,7 @@
 	"routine": "dtrevc",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTREVC( SIDE, HOWMNY, SELECT, N, T, LDT, VL, LDVL, VR,",
+	"signature": "SUBROUTINE DTREVC( SIDE, HOWMNY, SELECT, N, T, LDT, VL, LDVL, VR, LDVR, MM, M, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

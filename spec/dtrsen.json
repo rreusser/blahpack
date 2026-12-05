@@ -2,7 +2,7 @@
 	"routine": "dtrsen",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTRSEN( JOB, COMPQ, SELECT, N, T, LDT, Q, LDQ, WR, WI,",
+	"signature": "SUBROUTINE DTRSEN( JOB, COMPQ, SELECT, N, T, LDT, Q, LDQ, WR, WI, M, S, SEP, WORK, LWORK, IWORK, LIWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

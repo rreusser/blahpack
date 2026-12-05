@@ -205,7 +205,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunmlq()` corresponds to the reference LAPACK routine [`ZUNMLQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunmlq.f).
+-   `zunmlq()` corresponds to the reference LAPACK routine [`ZUNMLQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunmlq.f).
 
 </section>
 
@@ -267,7 +267,7 @@ console.log( reinterpret( C, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNMLQ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNMLQ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

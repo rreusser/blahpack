@@ -284,7 +284,7 @@ If $\mathrm{INFO} > 0$ and `COMPZ = 'N'`, then Z is not accessed.
 
 ## Notes
 
--   `dhseqr()` corresponds to the reference LAPACK routine [`DHSEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dhseqr.f).
+-   `dhseqr()` corresponds to the reference LAPACK routine [`DHSEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dhseqr.f).
 
 </section>
 
@@ -332,7 +332,7 @@ console.log( WR, WI );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DHSEQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DHSEQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

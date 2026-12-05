@@ -78,3 +78,13 @@ dlasr
 ilazlc
 ilazlr
 zgerc
+dlaset
+dstedc
+zlarf1f
+zlarf1l
+zlaed0
+zlaed7
+zlaed8
+zlaset
+zlasr
+zsteqr

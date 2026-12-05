@@ -271,7 +271,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgesvd()` corresponds to the reference LAPACK routine [`DGESVD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgesvd.f).
+-   `dgesvd()` corresponds to the reference LAPACK routine [`DGESVD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgesvd.f).
 
 </section>
 
@@ -336,7 +336,7 @@ console.log( 's: %s', s.toString() );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGESVD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGESVD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

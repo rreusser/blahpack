@@ -2,7 +2,7 @@
 
 ## [OPTIMIZATION] base.js — layout-adaptive 4-wide register-blocked kernel
 
-The reference (BLAS 3.12.0 `zgemv.f`) walks `op(A)` with a scalar inner loop:
+The reference (BLAS 3.12.1 `zgemv.f`) walks `op(A)` with a scalar inner loop:
 one axpy column pass for the no-transpose op, one dot column pass for the
 transpose/conjugate-transpose ops. Our `base.js` folds all three ops into a
 single layout-adaptive kernel modeled on the shipped real `dgemv`

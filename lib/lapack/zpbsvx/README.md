@@ -250,7 +250,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zpbsvx()` corresponds to the reference LAPACK routine [`ZPBSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zpbsvx.f).
+-   `zpbsvx()` corresponds to the reference LAPACK routine [`ZPBSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpbsvx.f).
 
 </section>
 
@@ -296,7 +296,7 @@ console.log( 'rcond:', rcond[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPBSVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPBSVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

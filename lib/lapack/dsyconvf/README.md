@@ -294,7 +294,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsyconvf()` corresponds to the reference LAPACK routine [`DSYCONVF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsyconvf.f).
+-   `dsyconvf()` corresponds to the reference LAPACK routine [`DSYCONVF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyconvf.f).
 -   `IPIV` uses 0-based indices. A negative entry `v` encodes the upper (or lower) element of a 2x2 pivot block and represents the 0-based row index `~v` (bitwise NOT).
 -   When `way = 'convert'`, the routine extracts the off-diagonal entries of the block-diagonal factor `D` into `E` and rewrites `IPIV` into the `dsytrf_rk` format. When `way = 'revert'`, it performs the inverse transformation.
 
@@ -328,7 +328,7 @@ console.log( E ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYCONVF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYCONVF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

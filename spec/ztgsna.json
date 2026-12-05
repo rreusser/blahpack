@@ -2,7 +2,7 @@
 	"routine": "ztgsna",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTGSNA( JOB, HOWMNY, SELECT, N, A, LDA, B, LDB, VL,",
+	"signature": "SUBROUTINE ZTGSNA( JOB, HOWMNY, SELECT, N, A, LDA, B, LDB, VL, LDVL, VR, LDVR, S, DIF, MM, M, WORK, LWORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

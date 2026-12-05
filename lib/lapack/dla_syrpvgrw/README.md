@@ -133,7 +133,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dla_syrpvgrw()` corresponds to the reference LAPACK routine [`DLA_SYRPVGRW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_syrpvgrw.f).
+-   `dla_syrpvgrw()` corresponds to the reference LAPACK routine [`DLA_SYRPVGRW`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_syrpvgrw.f).
 
 </section>
 
@@ -174,7 +174,7 @@ console.log( out ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_SYRPVGRW`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_SYRPVGRW`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

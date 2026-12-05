@@ -359,7 +359,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlaebz()` corresponds to the reference LAPACK routine [`DLAEBZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaebz.f).
+-   `dlaebz()` corresponds to the reference LAPACK routine [`DLAEBZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaebz.f).
 
 </section>
 
@@ -418,7 +418,7 @@ console.log( 'eigenvalues in [0, 5]:', NAB[ MMAX + 1 ] - NAB[ 1 ] ); // eslint-d
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAEBZ`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAEBZ`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

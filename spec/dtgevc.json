@@ -2,7 +2,7 @@
 	"routine": "dtgevc",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTGEVC( SIDE, HOWMNY, SELECT, N, S, LDS, P, LDP, VL,",
+	"signature": "SUBROUTINE DTGEVC( SIDE, HOWMNY, SELECT, N, S, LDS, P, LDP, VL, LDVL, VR, LDVR, MM, M, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -2,7 +2,7 @@
 	"routine": "dspgv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSPGV( ITYPE, JOBZ, UPLO, N, AP, BP, W, Z, LDZ, WORK,",
+	"signature": "SUBROUTINE DSPGV( ITYPE, JOBZ, UPLO, N, AP, BP, W, Z, LDZ, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

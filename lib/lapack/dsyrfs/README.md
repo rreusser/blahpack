@@ -250,7 +250,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsyrfs()` corresponds to the reference LAPACK routine [`DSYRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsyrfs.f).
+-   `dsyrfs()` corresponds to the reference LAPACK routine [`DSYRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyrfs.f).
 
 </section>
 
@@ -301,7 +301,7 @@ console.log( info, X, FERR, BERR );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYRFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYRFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

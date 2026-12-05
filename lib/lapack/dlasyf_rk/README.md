@@ -302,7 +302,7 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 
 ## Notes
 
--   `dlasyf_rk()` corresponds to the reference LAPACK routine [`DLASYF_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasyf_rk.f).
+-   `dlasyf_rk()` corresponds to the reference LAPACK routine [`DLASYF_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasyf_rk.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
 </section>
@@ -358,7 +358,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASYF_RK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASYF_RK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -385,7 +385,7 @@ DLASYF\_RK is an auxiliary routine called by DSYTRF\_RK. It uses blocked code (c
 ## See also
 
 -   Other precisions: [`zlasyf_rk`](../zlasyf_rk)
--   Calls: [`dcopy`](../../blas/dcopy), [`dgemm`](../../blas/dgemm), [`dgemv`](../../blas/dgemv), [`dscal`](../../blas/dscal), [`dswap`](../../blas/dswap), [`idamax`](../../blas/idamax)
+-   Calls: [`dcopy`](../../blas/dcopy), [`dgemmtr`](../../blas/dgemmtr), [`dgemv`](../../blas/dgemv), [`dscal`](../../blas/dscal), [`dswap`](../../blas/dswap), [`idamax`](../../blas/idamax)
 -   Called by: [`dsytrf_rk`](../dsytrf_rk)
 
 </section>

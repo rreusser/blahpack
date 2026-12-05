@@ -21,3 +21,5 @@ zlantb
 zlassq
 zlaswp
 zlatbs
+zlacpy
+zlaqgb

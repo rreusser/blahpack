@@ -2,7 +2,7 @@
 	"routine": "zheev",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHEEV( JOBZ, UPLO, N, A, LDA, W, WORK, LWORK, RWORK,",
+	"signature": "SUBROUTINE ZHEEV( JOBZ, UPLO, N, A, LDA, W, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

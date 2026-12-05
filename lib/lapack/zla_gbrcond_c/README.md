@@ -221,7 +221,7 @@ for `null`.
 
 ## Notes
 
--   `zla_gbrcond_c()` corresponds to the reference LAPACK routine [`ZLA_GBRCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_gbrcond_c.f).
+-   `zla_gbrcond_c()` corresponds to the reference LAPACK routine [`ZLA_GBRCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_gbrcond_c.f).
 -   Requires a pre-factored input (`AFB` and `IPIV` from `zgbtrf`).
 -   `WORK` must have at least `2*N` complex elements. `RWORK` must have at least `N` real elements.
 -   `trans` must be `'no-transpose'` or `'conjugate-transpose'`.
@@ -279,7 +279,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_GBRCOND_C`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_GBRCOND_C`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "dlaswlq",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLASWLQ( M, N, MB, NB, A, LDA, T, LDT, WORK,",
+	"signature": "SUBROUTINE DLASWLQ( M, N, MB, NB, A, LDA, T, LDT, WORK, LWORK, INFO)",
 	"returns": {
 		"kind": "info"
 	},
@@ -118,11 +118,11 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "M*MB",
-				"js": "M * mb",
+				"fortran": "LWMIN",
+				"js": "min( M, N ) === 0 ? 1 : M * mb",
 				"source": "check"
 			},
-			"reference": "```text\n(workspace) DOUBLE PRECISION array, dimension (MAX(1,LWORK))\n```"
+			"reference": "(workspace) DOUBLE PRECISION array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`."
 		},
 		{
 			"name": "lwork",
@@ -132,7 +132,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge \\mathrm{MB} \\, M$. If `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge 1$, if $\\min (M,N) = 0$, and $\\mathrm{LWORK} \\ge \\mathrm{MB} \\, M$, otherwise.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the minimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",
@@ -202,14 +202,14 @@
 	],
 	"quickReturn": [
 		{
-			"fortran": "MIN(M,N).EQ.0",
+			"fortran": "MINMN.EQ.0",
 			"js": "min( M, N ) === 0"
 		},
 		{
-			"fortran": "(M.GE.N).OR.(NB.LE.M).OR.(NB.GE.N)",
+			"fortran": "(M.GE.N) .OR. (NB.LE.M) .OR. (NB.GE.N)",
 			"js": "(M >= N || nb <= M) || nb >= N",
 			"sets": [
-				"CALL DGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO)"
+				"CALL DGELQT( M, N, MB, A, LDA, T, LDT, WORK, INFO )"
 			]
 		}
 	],

@@ -18,6 +18,8 @@ import re
 import sys
 import json
 import argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference as ref  # noqa: E402  (data/reference.json; ticket 0137)
 
 # Routines to exclude from the dependency tree (intrinsics, utilities)
 EXCLUDE = {
@@ -37,11 +39,11 @@ INTRINSICS = {
 def find_source(routine, data_dir):
     """Locate the Fortran source file for a routine."""
     candidates = [
-        os.path.join(data_dir, 'BLAS-3.12.0', f'{routine}.f'),
-        os.path.join(data_dir, 'lapack-3.12.0', 'SRC', f'{routine}.f'),
-        os.path.join(data_dir, 'BLAS-3.12.0', f'{routine}.f90'),
-        os.path.join(data_dir, 'lapack-3.12.0', 'SRC', f'{routine}.f90'),
-        os.path.join(data_dir, 'lapack-3.12.0', 'INSTALL', f'{routine}.f'),
+        os.path.join(ref.BLAS, f'{routine}.f'),
+        os.path.join(ref.SRC, f'{routine}.f'),
+        os.path.join(ref.BLAS, f'{routine}.f90'),
+        os.path.join(ref.SRC, f'{routine}.f90'),
+        os.path.join(ref.INSTALL, f'{routine}.f'),
     ]
     for path in candidates:
         if os.path.exists(path):
@@ -62,11 +64,13 @@ def extract_deps(path):
     with open(path) as f:
         content = f.read()
 
-    # Remove comment lines (lines starting with * or C or !)
+    # Remove comment lines: fixed form marks them in column 1 (*, C, c, !);
+    # free form with a leading ! anywhere. (Testing the first non-blank
+    # character for C dropped every indented CALL statement, so dependencies
+    # came only from EXTERNAL declarations.)
     lines = []
     for line in content.splitlines():
-        stripped = line.lstrip()
-        if stripped and stripped[0] in ('*', 'C', 'c', '!'):
+        if line[:1] in ('*', 'C', 'c', '!') or line.lstrip().startswith('!'):
             continue
         lines.append(line)
     clean = '\n'.join(lines)

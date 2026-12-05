@@ -48,7 +48,7 @@ zbdsqr(
 | ↳ `LDU` | `PositiveInteger` | Leading dimension of `U`<br>Column-major requires `LDU ≥ max(1, nru)`<br>Row-major requires `LDU ≥ max(1, N)` |
 | `C` | `Complex128Array`<br><sub>N × ncc</sub> | **in/out** · Input matrix |
 | ↳ `LDC` | `PositiveInteger` | Leading dimension of `C`<br>Rejects `(ncc === 0 && ldc < 1) \|\| (ncc > 0 && ldc < max(1, N))` |
-| `RWORK` | `Float64Array \| null`<br><sub>length ≥ 4 * N</sub> | **out** · Input array |
+| `RWORK` | `Float64Array \| null` | **out** · Input array |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -66,6 +66,7 @@ zbdsqr(
 - `VT`: On entry, an N-by-`NCVT` matrix `VT`. On exit, `VT` is overwritten by $P^H \, \mathrm{VT}$. Not referenced if `NCVT = 0`.
 - `U`: On entry, an `NRU`-by-N matrix U. On exit, U is overwritten by $U \, Q$. Not referenced if `NRU = 0`.
 - `C`: On entry, an N-by-`NCC` matrix C. On exit, C is overwritten by $Q^H \, C$. Not referenced if `NCC = 0`.
+- `RWORK`: $\mathrm{LRWORK} = 4 \, N$, if `NCVT = NRU = NCC = 0`, and $\mathrm{LRWORK} = 4 \, (N-1)$, otherwise
 
 </details>
 
@@ -132,7 +133,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideC1` | `integer` | Stride of first dimension of C (complex elements) |
 | ↳ `strideC2` | `integer` | Stride of second dimension of C (complex elements) |
 | ↳ `offsetC` | `NonNegativeInteger` | Starting index for C (complex elements) |
-| `RWORK` | `Float64Array`<br><sub>length ≥ 4 * N</sub> | **out** · Real workspace array |
+| `RWORK` | `Float64Array` | **out** · Real workspace array |
 | ↳ `strideRWork` | `integer` | Stride for RWORK |
 | ↳ `offsetRWork` | `NonNegativeInteger` | Starting index for RWORK |
 
@@ -152,6 +153,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `VT`: On entry, an N-by-`NCVT` matrix `VT`. On exit, `VT` is overwritten by $P^H \, \mathrm{VT}$. Not referenced if `NCVT = 0`.
 - `U`: On entry, an `NRU`-by-N matrix U. On exit, U is overwritten by $U \, Q$. Not referenced if `NRU = 0`.
 - `C`: On entry, an N-by-`NCC` matrix C. On exit, C is overwritten by $Q^H \, C$. Not referenced if `NCC = 0`.
+- `RWORK`: $\mathrm{LRWORK} = 4 \, N$, if `NCVT = NRU = NCC = 0`, and $\mathrm{LRWORK} = 4 \, (N-1)$, otherwise
 
 </details>
 
@@ -229,7 +231,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zbdsqr()` corresponds to the reference LAPACK routine [`ZBDSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zbdsqr.f).
+-   `zbdsqr()` corresponds to the reference LAPACK routine [`ZBDSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zbdsqr.f).
 
 </section>
 
@@ -276,7 +278,7 @@ console.log( info, d, reinterpret( VT, 0 ), reinterpret( U, 0 ) ); // eslint-dis
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZBDSQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZBDSQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

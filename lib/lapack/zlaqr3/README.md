@@ -202,7 +202,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlaqr3()` corresponds to the reference LAPACK routine [`ZLAQR3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaqr3.f).
+-   `zlaqr3()` corresponds to the reference LAPACK routine [`ZLAQR3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqr3.f).
 
 </section>
 
@@ -282,7 +282,7 @@ console.log( reinterpret( SH, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAQR3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAQR3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -299,7 +299,7 @@ ZLAQR3 accepts as input an upper Hessenberg matrix H and performs an unitary sim
 ## See also
 
 -   Other precisions: [`dlaqr3`](../dlaqr3)
--   Calls: [`dlamch`](../dlamch), [`ilaenv`](../ilaenv), [`zcopy`](../../blas/zcopy), [`zgehrd`](../zgehrd), [`zgemm`](../../blas/zgemm), [`zlacpy`](../zlacpy), [`zlahqr`](../zlahqr), [`zlaqr4`](../zlaqr4), [`zlarf`](../zlarf), [`zlarfg`](../zlarfg), [`zlaset`](../zlaset), [`ztrexc`](../ztrexc), [`zunmhr`](../zunmhr)
+-   Calls: [`dlamch`](../dlamch), [`ilaenv`](../ilaenv), [`zcopy`](../../blas/zcopy), [`zgehrd`](../zgehrd), [`zgemm`](../../blas/zgemm), [`zlacpy`](../zlacpy), [`zlahqr`](../zlahqr), [`zlaqr4`](../zlaqr4), [`zlarf1f`](../zlarf1f), [`zlarfg`](../zlarfg), [`zlaset`](../zlaset), [`ztrexc`](../ztrexc), [`zunmhr`](../zunmhr)
 -   Called by: [`zlaqr0`](../zlaqr0)
 
 </section>

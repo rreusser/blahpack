@@ -139,7 +139,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlaqp2()` corresponds to the reference LAPACK routine [`ZLAQP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaqp2.f).
+-   `zlaqp2()` corresponds to the reference LAPACK routine [`ZLAQP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqp2.f).
 
 </section>
 
@@ -216,7 +216,7 @@ console.log( JPVT );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAQP2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAQP2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -235,7 +235,7 @@ LAPACK Working Note 176
 ## See also
 
 -   Other precisions: [`dlaqp2`](../dlaqp2)
--   Calls: [`dlamch`](../dlamch), [`dznrm2`](../../blas/dznrm2), [`idamax`](../../blas/idamax), [`zlarf`](../zlarf), [`zlarfg`](../zlarfg), [`zswap`](../../blas/zswap)
+-   Calls: [`dlamch`](../dlamch), [`dznrm2`](../../blas/dznrm2), [`idamax`](../../blas/idamax), [`zlarf1f`](../zlarf1f), [`zlarfg`](../zlarfg), [`zswap`](../../blas/zswap)
 -   Called by: [`zgeqp3`](../zgeqp3)
 
 </section>

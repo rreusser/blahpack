@@ -237,7 +237,7 @@ for `null`.
 
 ## Notes
 
--   `dla_gbrcond()` corresponds to the reference LAPACK routine [`DLA_GBRCOND`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_gbrcond.f).
+-   `dla_gbrcond()` corresponds to the reference LAPACK routine [`DLA_GBRCOND`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_gbrcond.f).
 -   The routine requires a pre-factored matrix from `dgbtrf`. Both the original band matrix `AB` and the factored matrix `AFB` with pivot indices `IPIV` must be provided.
 -   `cmode` controls how the scaling vector `c` is applied: `1` for column scaling, `0` for no scaling, `-1` for inverse scaling.
 -   `WORK` must have at least `5*N` elements. `IWORK` must have at least `N` elements.
@@ -286,7 +286,7 @@ console.log( 'Skeel condition number:', result ); // eslint-disable-line no-cons
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_GBRCOND`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_GBRCOND`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

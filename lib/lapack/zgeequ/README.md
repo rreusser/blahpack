@@ -182,7 +182,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeequ()` corresponds to the reference LAPACK routine [`ZGEEQU`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeequ.f).
+-   `zgeequ()` corresponds to the reference LAPACK routine [`ZGEEQU`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeequ.f).
 
 </section>
 
@@ -223,7 +223,7 @@ console.log( info, r, c, rowcnd[ 0 ], colcnd[ 0 ], amax[ 0 ] ); // eslint-disabl
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEEQU`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEEQU`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

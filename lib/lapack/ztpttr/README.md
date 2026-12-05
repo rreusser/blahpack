@@ -115,7 +115,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztpttr()` corresponds to the reference LAPACK routine [`ZTPTTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztpttr.f).
+-   `ztpttr()` corresponds to the reference LAPACK routine [`ZTPTTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztpttr.f).
 
 </section>
 

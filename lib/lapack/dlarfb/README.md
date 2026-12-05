@@ -176,7 +176,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlarfb()` corresponds to the reference LAPACK routine [`DLARFB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarfb.f).
+-   `dlarfb()` corresponds to the reference LAPACK routine [`DLARFB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarfb.f).
 
 </section>
 
@@ -217,7 +217,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARFB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARFB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -225,7 +225,7 @@ DLARFB applies a real block reflector H or its transpose $H^T$ to a real m by n 
 
 ### Further Details
 
-The shape of the matrix V and the storage of the vectors which define the H(i) is best illustrated by the following example with $n = 5$ and $k = 3$. The elements equal to 1 are not stored; the corresponding array elements are modified but restored on exit. The rest of the array is not used.
+The shape of the matrix V and the storage of the vectors which define the H(i) is best illustrated by the following example with $n = 5$ and $k = 3$. The triangular part of V (including its diagonal) is not referenced.
 
 `DIRECT = 'F'` and `STOREV = 'C'`: `DIRECT = 'F'` and `STOREV = 'R'`:
 

@@ -2,7 +2,7 @@
 	"routine": "zla_gerfsx_extended",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLA_GERFSX_EXTENDED( PREC_TYPE, TRANS_TYPE, N, NRHS, A,",
+	"signature": "SUBROUTINE ZLA_GERFSX_EXTENDED( PREC_TYPE, TRANS_TYPE, N, NRHS, A, LDA, AF, LDAF, IPIV, COLEQU, C, B, LDB, Y, LDY, BERR_OUT, N_NORMS, ERRS_N, ERRS_C, RES, AYB, DY, Y_TAIL, RCOND, ITHRESH, RTHRESH, DZ_UB, IGNORE_CWISE, INFO )",
 	"returns": {
 		"kind": "info"
 	},

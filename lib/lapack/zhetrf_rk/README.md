@@ -281,7 +281,7 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 
 ## Notes
 
--   `zhetrf_rk()` corresponds to the reference LAPACK routine [`ZHETRF_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhetrf_rk.f).
+-   `zhetrf_rk()` corresponds to the reference LAPACK routine [`ZHETRF_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetrf_rk.f).
 
 </section>
 
@@ -349,7 +349,7 @@ console.log( 'IPIV = ' + IPIV.toString() ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHETRF_RK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHETRF_RK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

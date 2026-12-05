@@ -2,7 +2,7 @@
 	"routine": "dsytri_3",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSYTRI_3( UPLO, N, A, LDA, E, IPIV, WORK, LWORK,",
+	"signature": "SUBROUTINE DSYTRI_3( UPLO, N, A, LDA, E, IPIV, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -97,12 +97,8 @@
 			"dtype": "float64",
 			"intent": "out",
 			"dims": [
-				"N+NB+1"
+				"MAX(1,LWORK)"
 			],
-			"length": {
-				"fortran": "N+NB+1",
-				"js": null
-			},
 			"minLength": {
 				"fortran": "LWKOPT",
 				"js": null,
@@ -118,7 +114,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The length of `WORK`. $\\mathrm{LWORK} \\ge (N+\\mathrm{NB}+1) \\, (\\mathrm{NB}+3)$.\n\nIf $\\mathrm{LDWORK} = -1$, then a workspace query is assumed; the routine only calculates the optimal size of the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The length of `WORK`. If $N = 0$, $\\mathrm{LWORK} \\ge 1$, else $\\mathrm{LWORK} \\ge (N+\\mathrm{NB}+1) \\, (\\mathrm{NB}+3)$.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",
@@ -178,7 +174,6 @@
 		}
 	],
 	"untranslated": [
-		"WORK.length: unsupported call ILAENV",
 		"WORK.minLength: unsupported call ILAENV"
 	]
 }

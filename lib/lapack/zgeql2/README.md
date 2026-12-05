@@ -148,7 +148,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgeql2()` corresponds to the reference LAPACK routine [`ZGEQL2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgeql2.f).
+-   `zgeql2()` corresponds to the reference LAPACK routine [`ZGEQL2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeql2.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
 </section>
@@ -186,7 +186,7 @@ console.log( reinterpret( TAU, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEQL2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEQL2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -217,7 +217,7 @@ where $\tau$ is a complex scalar, and v is a complex vector with $v(m-k+i+1:m) =
 ## See also
 
 -   Other precisions: [`dgeql2`](../dgeql2)
--   Calls: [`zlarf`](../zlarf), [`zlarfg`](../zlarfg)
+-   Calls: [`zlarf1l`](../zlarf1l), [`zlarfg`](../zlarfg)
 -   Called by: [`zgeqlf`](../zgeqlf)
 
 </section>

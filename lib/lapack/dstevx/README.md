@@ -305,7 +305,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dstevx()` corresponds to the reference LAPACK routine [`DSTEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dstevx.f).
+-   `dstevx()` corresponds to the reference LAPACK routine [`DSTEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstevx.f).
 
 </section>
 
@@ -349,7 +349,7 @@ console.log( info, M[ 0 ], w, Z );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSTEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSTEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

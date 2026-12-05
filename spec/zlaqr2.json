@@ -2,7 +2,7 @@
 	"routine": "zlaqr2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLAQR2( WANTT, WANTZ, N, KTOP, KBOT, NW, H, LDH, ILOZ,",
+	"signature": "SUBROUTINE ZLAQR2( WANTT, WANTZ, N, KTOP, KBOT, NW, H, LDH, ILOZ, IHIZ, Z, LDZ, NS, ND, SH, V, LDV, NH, T, LDT, NV, WV, LDWV, WORK, LWORK )",
 	"returns": {
 		"kind": "array",
 		"param": "WV"

@@ -286,7 +286,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhbgvx()` corresponds to the reference LAPACK routine [`ZHBGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhbgvx.f).
+-   `zhbgvx()` corresponds to the reference LAPACK routine [`ZHBGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhbgvx.f).
 
 </section>
 
@@ -386,7 +386,7 @@ console.log( 'Eigenvalues:', W );   // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHBGVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHBGVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "zhseqr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHSEQR( JOB, COMPZ, N, ILO, IHI, H, LDH, W, Z, LDZ,",
+	"signature": "SUBROUTINE ZHSEQR( JOB, COMPZ, N, ILO, IHI, H, LDH, W, Z, LDZ, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

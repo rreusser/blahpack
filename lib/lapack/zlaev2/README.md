@@ -85,7 +85,7 @@ zlaev2.strided( a, b, c, rt1, rt2, cs1, sn1, offsetSn1 ) → void
 
 ## Notes
 
--   `zlaev2()` corresponds to the reference LAPACK routine [`ZLAEV2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaev2.f).
+-   `zlaev2()` corresponds to the reference LAPACK routine [`ZLAEV2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaev2.f).
 
 </section>
 
@@ -126,7 +126,7 @@ console.log( 'sn1:', sn1v[ 0 ], '+', sn1v[ 1 ], 'i' );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLAEV2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLAEV2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

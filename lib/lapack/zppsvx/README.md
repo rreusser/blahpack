@@ -236,7 +236,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zppsvx()` corresponds to the reference LAPACK routine [`ZPPSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zppsvx.f).
+-   `zppsvx()` corresponds to the reference LAPACK routine [`ZPPSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zppsvx.f).
 
 </section>
 
@@ -283,7 +283,7 @@ console.log( 'BERR:', BERR[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPPSVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPPSVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

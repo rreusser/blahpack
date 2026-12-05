@@ -375,7 +375,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhegvx()` corresponds to the reference LAPACK routine [`ZHEGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhegvx.f).
+-   `zhegvx()` corresponds to the reference LAPACK routine [`ZHEGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhegvx.f).
 
 </section>
 
@@ -421,7 +421,7 @@ console.log( 'info:', info, 'm:', m[ 0 ], 'eigenvalues:', w );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHEGVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHEGVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

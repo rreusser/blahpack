@@ -3,7 +3,7 @@
 
 ## [OPTIMIZATION] base.js -- 4x4 register-tiled in-place triangular multiply
 
-The reference (BLAS 3.12.0 `dtrmm.f`) updates `B` with scalar rank-1 sweeps.
+The reference (BLAS 3.12.1 `dtrmm.f`) updates `B` with scalar rank-1 sweeps.
 Our `base.js` caches the 4x4 diagonal corner of `B` in registers before
 overwriting it, then splits each block's K-loop into that scalar triangular
 corner (honoring `diag`) plus a dense dgemm-style 4x4 register tile for the

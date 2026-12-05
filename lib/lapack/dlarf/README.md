@@ -163,7 +163,7 @@ for `null`.
 
 ## Notes
 
--   `dlarf()` corresponds to the reference LAPACK routine [`DLARF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlarf.f).
+-   `dlarf()` corresponds to the reference LAPACK routine [`DLARF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarf.f).
 
 </section>
 
@@ -203,7 +203,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -227,7 +227,7 @@ If $\tau = 0$, then H is taken to be the unit matrix.
 
 -   Other precisions: [`zlarf`](../zlarf)
 -   Calls: [`dgemv`](../../blas/dgemv), [`dger`](../../blas/dger), [`iladlc`](../iladlc), [`iladlr`](../iladlr)
--   Called by: [`dgebd2`](../dgebd2), [`dgehd2`](../dgehd2), [`dgelq2`](../dgelq2), [`dgeql2`](../dgeql2), [`dgeqr2`](../dgeqr2), [`dgeqr2p`](../dgeqr2p), [`dgerq2`](../dgerq2), [`dlaqp2`](../dlaqp2), [`dlaqr2`](../dlaqr2), [`dlarfx`](../dlarfx), [`dopmtr`](../dopmtr), [`dorbdb1`](../dorbdb1), [`dorbdb2`](../dorbdb2), [`dorbdb3`](../dorbdb3), [`dorbdb4`](../dorbdb4), [`dorg2l`](../dorg2l), [`dorg2r`](../dorg2r), [`dorgl2`](../dorgl2), [`dorgr2`](../dorgr2), [`dorm2l`](../dorm2l), [`dorm2r`](../dorm2r), [`dorml2`](../dorml2), [`dormr2`](../dormr2)
+-   Called by: [`dlarfx`](../dlarfx), [`dopmtr`](../dopmtr), [`dormr2`](../dormr2)
 
 </section>
 

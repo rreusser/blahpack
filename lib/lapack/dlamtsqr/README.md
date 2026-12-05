@@ -47,7 +47,7 @@ Overwrites a real `M`-by-`N` matrix `C` with `op(Q)*C` or `C*op(Q)`, where `Q` i
 | ↳ `LDT` | `PositiveInteger` | Leading dimension of `T` (>= `nb`)<br>Requires `LDT ≥ max(1, nb)` |
 | `C` | `Float64Array`<br><sub>M × N</sub> | **in/out** · Input/output matrix |
 | ↳ `LDC` | `PositiveInteger` | Leading dimension of `C`<br>Column-major requires `LDC ≥ max(1, M)`<br>Row-major requires `LDC ≥ max(1, N)` |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ max(1, side === 'left' ? N * nb : mb * nb)</sub> | **out** · Workspace array |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ min(min(M, N), K) === 0 ? 1 : max(1, side === 'left' ? N * nb : mb * nb)</sub> | **out** · Workspace array |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -67,9 +67,7 @@ Overwrites a real `M`-by-`N` matrix `C` with `op(Q)*C` or `C*op(Q)`, where `Q` i
 - `nb`: The column block size to be used in the blocked QR. $N \ge \mathrm{NB} \ge 1$.
 - `A`: The i-th column must contain the vector which defines the blockedelementary reflector H(i), for $i = 1$,2,...,k, as returned by DLATSQR in the first k columns of its array argument A.
 - `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
-- `WORK`: ```text
-  (workspace) DOUBLE PRECISION array, dimension (MAX(1,LWORK))
-  ```
+- `WORK`: (workspace) DOUBLE PRECISION array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`.
 
 </details>
 
@@ -132,7 +130,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideC1` | `integer` | Stride of the first dimension of `C` |
 | ↳ `strideC2` | `integer` | Stride of the second dimension of `C` |
 | ↳ `offsetC` | `NonNegativeInteger` | Starting index for `C` |
-| `WORK` | `Float64Array`<br><sub>length ≥ max(1, side === 'left' ? N * nb : mb * nb)</sub> | **out** · Workspace array |
+| `WORK` | `Float64Array`<br><sub>length ≥ min(min(M, N), K) === 0 ? 1 : max(1, side === 'left' ? N * nb : mb * nb)</sub> | **out** · Workspace array |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` |
 
@@ -154,9 +152,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `nb`: The column block size to be used in the blocked QR. $N \ge \mathrm{NB} \ge 1$.
 - `A`: The i-th column must contain the vector which defines the blockedelementary reflector H(i), for $i = 1$,2,...,k, as returned by DLATSQR in the first k columns of its array argument A.
 - `C`: On entry, the M-by-N matrix C. On exit, C is overwritten by $Q \, C$ or $Q^T \, C$ or $C \, Q^T$ or $C \, Q$.
-- `WORK`: ```text
-  (workspace) DOUBLE PRECISION array, dimension (MAX(1,LWORK))
-  ```
+- `WORK`: (workspace) DOUBLE PRECISION array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`.
 
 </details>
 
@@ -190,7 +186,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlamtsqr()` corresponds to the reference LAPACK routine [`DLAMTSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlamtsqr.f).
+-   `dlamtsqr()` corresponds to the reference LAPACK routine [`DLAMTSQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlamtsqr.f).
 -   The four supported `(side, trans)` combinations are:
 
     ```text
@@ -242,7 +238,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAMTSQR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAMTSQR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

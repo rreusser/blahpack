@@ -2,7 +2,7 @@
 	"routine": "dorml2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DORML2( SIDE, TRANS, M, N, K, A, LDA, TAU, C, LDC,",
+	"signature": "SUBROUTINE DORML2( SIDE, TRANS, M, N, K, A, LDA, TAU, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -72,7 +72,7 @@
 				"fortran": "M",
 				"js": "side === 'left' ? M : N"
 			},
-			"reference": "(`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGELQF in the first k rows of its array argument A. A is modified by the routine but restored on exit."
+			"reference": "(`LDA`,N) if `SIDE = 'R'` The i-th row must contain the vector which defines the elementary reflector H(i), for $i = 1$,2,...,k, as returned by DGELQF in the first k rows of its array argument A."
 		},
 		{
 			"name": "lda",

@@ -199,7 +199,7 @@ The reference documents `INFO` as:
 
 -   `= 0`: successful exit
 -   `< 0`: if `INFO = -i`, the i-th argument had an illegal value
--   `> 0`: if `INFO =  i`, the i-th diagonal element of the triangular factor of A is zero, so that A does not have full rank; the least squares solution could not be computed.
+-   `> 0`: if `INFO =  i`, the i-th diagonal element of the triangular factor of A is exactly zero, so that A does not have full rank; the least squares solution could not be computed.
 
 </section>
 
@@ -209,7 +209,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgels()` corresponds to the reference LAPACK routine [`ZGELS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgels.f).
+-   `zgels()` corresponds to the reference LAPACK routine [`ZGELS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgels.f).
 
 </section>
 
@@ -256,11 +256,15 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGELS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGELS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
-ZGELS solves overdetermined or underdetermined complex linear systems involving an M-by-N matrix A, or its conjugate-transpose, using a QR or LQ factorization of A. It is assumed that A has full rank.
+ZGELS solves overdetermined or underdetermined complex linear systems involving an M-by-N matrix A, or its conjugate-transpose, using a QR or LQ factorization of A.
+
+It is assumed that A has full rank, and only a rudimentary protection against rank-deficient matrices is provided. This subroutine only detects exact rank-deficiency, where a diagonal element of the triangular factor of A is exactly zero.
+
+It is conceivable for one (or more) of the diagonal elements of the triangular factor of A to be subnormally tiny numbers without this subroutine signalling an error. The solutions computed for such almost-rank-deficient matrices may be less accurate due to a loss of numerical precision.
 
 The following options are provided:
 

@@ -2,7 +2,7 @@
 	"routine": "dsyevr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DSYEVR( JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU,",
+	"signature": "SUBROUTINE DSYEVR( JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU, ABSTOL, M, W, Z, LDZ, ISUPPZ, WORK, LWORK, IWORK, LIWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -14,7 +14,7 @@
 			"role": "flag",
 			"dtype": "string",
 			"intent": "in",
-			"reference": "-   `= 'N'`: Compute eigenvalues only;\n-   `= 'V'`: Compute eigenvalues and eigenvectors."
+			"reference": "-   `= 'N'`: Compute eigenvalues only;\n-   `= 'V'`: Compute eigenvalues and eigenvectors.\n\nThis parameter influences the choice of the algorithm and may alter the computed values."
 		},
 		{
 			"name": "range",
@@ -23,7 +23,7 @@
 			"role": "flag",
 			"dtype": "string",
 			"intent": "in",
-			"reference": "-   `= 'A'`: all eigenvalues will be found.\n-   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\\] will be found.\n-   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found. For `RANGE = 'V'` or 'I' and $\\mathrm{IU} - \\mathrm{IL} < N - 1$, DSTEBZ and DSTEIN are called"
+			"reference": "-   `= 'A'`: all eigenvalues will be found.\n-   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\\] will be found.\n-   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found. For `RANGE = 'V'` or 'I' and $\\mathrm{IU} - \\mathrm{IL} < N - 1$, DSTEBZ and DSTEIN are called\n\nThis parameter influences the choice of the algorithm and may alter the computed values."
 		},
 		{
 			"name": "uplo",
@@ -205,7 +205,7 @@
 			],
 			"minLength": {
 				"fortran": "LWMIN",
-				"js": "max( 1, 26 * N )",
+				"js": "N <= 1 ? 1 : 26 * N",
 				"source": "check"
 			},
 			"reference": "On exit, if `INFO = 0`, `WORK(1)` returns the optimal `LWORK`."
@@ -218,7 +218,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge \\max (1,26 \\, N)$. For optimal efficiency, $\\mathrm{LWORK} \\ge (\\mathrm{NB}+6) \\, N$, where NB is the max of the blocksize for DSYTRD and DORMTR returned by ILAENV.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. If $N \\le 1$, $\\mathrm{LWORK} \\ge 1$, else $\\mathrm{LWORK} \\ge 26 \\, N$. For optimal efficiency, $\\mathrm{LWORK} \\ge (\\mathrm{NB}+6) \\, N$, where NB is the max of the blocksize for DSYTRD and DORMTR returned by ILAENV.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "IWORK",
@@ -232,10 +232,10 @@
 			],
 			"minLength": {
 				"fortran": "LIWMIN",
-				"js": "max( 1, 10 * N )",
+				"js": "N <= 1 ? 1 : 10 * N",
 				"source": "check"
 			},
-			"reference": "On exit, if `INFO = 0`, `IWORK(1)` returns the optimal `LWORK`."
+			"reference": "On exit, if `INFO = 0`, `IWORK(1)` returns the optimal `LIWORK`."
 		},
 		{
 			"name": "liwork",
@@ -245,7 +245,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "IWORK",
-			"reference": "The dimension of the array `IWORK`. $\\mathrm{LIWORK} \\ge \\max (1,10 \\, N)$.\n\nIf `LIWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `IWORK` array, returns this value as the first entry of the `IWORK` array, and no error message related to `LIWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `IWORK`. If $N \\le 1$, $\\mathrm{LIWORK} \\ge 1$, else $\\mathrm{LIWORK} \\ge 10 \\, N$.\n\nIf `LIWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `IWORK` array, returns this value as the first entry of the `IWORK` array, and no error message related to `LIWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",

@@ -2,7 +2,7 @@
 	"routine": "dlarrf",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLARRF( N, D, L, LD, CLSTRT, CLEND,",
+	"signature": "SUBROUTINE DLARRF( N, D, L, LD, CLSTRT, CLEND, W, WGAP, WERR, SPDIAM, CLGAPL, CLGAPR, PIVMIN, SIGMA, DPLUS, LPLUS, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

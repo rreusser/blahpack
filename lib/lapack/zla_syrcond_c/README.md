@@ -200,7 +200,7 @@ for `null`.
 
 ## Notes
 
--   `zla_syrcond_c()` corresponds to the reference LAPACK routine [`ZLA_SYRCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_syrcond_c.f).
+-   `zla_syrcond_c()` corresponds to the reference LAPACK routine [`ZLA_SYRCOND_C`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_syrcond_c.f).
 -   `A` and `AF` are `Complex128Array` views; `c` and `RWORK` are `Float64Array`.
 -   `A` is complex _symmetric_ (not Hermitian): mirror reads are NOT conjugated.
 -   `WORK` must have length at least `2*N` complex elements; `RWORK` must have length at least `N`.
@@ -262,7 +262,7 @@ console.log( rcond ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_SYRCOND_C`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_SYRCOND_C`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

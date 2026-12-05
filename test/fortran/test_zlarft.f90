@@ -145,4 +145,77 @@ program test_zlarft
   call print_array('T', T_real, 12)
   call end_test()
 
+  ! Recursive cases (LAPACK 3.12.1 splits K in halves): K = 5, 8, 13 with
+  ! N > K for every DIRECT/STOREV combination. The unit diagonal and the
+  ! unused triangle of V hold 99+99i so that any read of them shows up in T.
+  call run_case('F', 'C', 9, 5, 'zlarft_rec_fwd_col_9x5')
+  call run_case('F', 'R', 9, 5, 'zlarft_rec_fwd_row_9x5')
+  call run_case('B', 'C', 9, 5, 'zlarft_rec_bwd_col_9x5')
+  call run_case('B', 'R', 9, 5, 'zlarft_rec_bwd_row_9x5')
+  call run_case('F', 'C', 11, 8, 'zlarft_rec_fwd_col_11x8')
+  call run_case('F', 'R', 11, 8, 'zlarft_rec_fwd_row_11x8')
+  call run_case('B', 'C', 11, 8, 'zlarft_rec_bwd_col_11x8')
+  call run_case('B', 'R', 11, 8, 'zlarft_rec_bwd_row_11x8')
+  call run_case('F', 'C', 17, 13, 'zlarft_rec_fwd_col_17x13')
+  call run_case('F', 'R', 17, 13, 'zlarft_rec_fwd_row_17x13')
+  call run_case('B', 'C', 17, 13, 'zlarft_rec_bwd_col_17x13')
+  call run_case('B', 'R', 17, 13, 'zlarft_rec_bwd_row_17x13')
+
+contains
+
+  subroutine run_case(direct, storev, n, k, name)
+    character, intent(in) :: direct, storev
+    integer, intent(in) :: n, k
+    character(*), intent(in) :: name
+    complex*16 :: VV(400), TT(169), TTAU(13)
+    double precision :: VV_r(800), TT_r(338), TTAU_r(26)
+    equivalence (VV, VV_r)
+    equivalence (TT, TT_r)
+    equivalence (TTAU, TTAU_r)
+    integer :: i, j, d, ldv
+    ! Compact storage: LDV = N (STOREV='C', N-by-K) or K (STOREV='R', K-by-N),
+    ! LDT = K, so the printed arrays are exactly the JS column-major arrays.
+    if (storev == 'C') then
+      ldv = n
+    else
+      ldv = k
+    end if
+    VV = (0.0d0, 0.0d0)
+    TT = (0.0d0, 0.0d0)
+    do j = 1, k
+      TTAU(j) = dcmplx(1.0d0 + dble(mod(3*j, 7)) / 8.0d0, dble(mod(2*j, 5)) / 8.0d0 - 0.25d0)
+      if (direct == 'F') then
+        d = j
+      else
+        d = n - k + j
+      end if
+      do i = 1, n
+        if ((direct == 'F' .and. i <= d) .or. (direct == 'B' .and. i >= d)) then
+          call setv(storev, VV, ldv, i, j, dcmplx(99.0d0, 99.0d0))
+        else
+          call setv(storev, VV, ldv, i, j, dcmplx(dble(mod(5*i + 3*j, 11)) / 8.0d0 - 0.625d0, &
+               dble(mod(2*i + 7*j, 9)) / 8.0d0 - 0.5d0))
+        end if
+      end do
+    end do
+    call ZLARFT(direct, storev, n, k, VV, ldv, TTAU, TT, k)
+    call begin_test(name)
+    call print_array('V', VV_r, 2*n*k)
+    call print_array('TAU', TTAU_r, 2*k)
+    call print_array('T', TT_r, 2*k*k)
+    call end_test()
+  end subroutine
+
+  subroutine setv(storev, VV, ldv, i, j, val)
+    character, intent(in) :: storev
+    complex*16, intent(inout) :: VV(*)
+    integer, intent(in) :: ldv, i, j
+    complex*16, intent(in) :: val
+    if (storev == 'C') then
+      VV(i + (j-1)*ldv) = val
+    else
+      VV(j + (i-1)*ldv) = val
+    end if
+  end subroutine
+
 end program

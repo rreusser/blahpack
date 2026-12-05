@@ -158,7 +158,7 @@ for `null`.
 
 ## Notes
 
--   `dlaset()` corresponds to the reference LAPACK routine [`DLASET`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaset.f).
+-   `dlaset()` corresponds to the reference LAPACK routine [`DLASET`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaset.f).
 
 </section>
 

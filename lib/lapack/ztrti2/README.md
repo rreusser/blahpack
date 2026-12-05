@@ -164,7 +164,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztrti2()` corresponds to the reference LAPACK routine [`ZTRTI2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztrti2.f).
+-   `ztrti2()` corresponds to the reference LAPACK routine [`ZTRTI2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrti2.f).
 
 </section>
 
@@ -212,7 +212,7 @@ console.log( info, reinterpret( A, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTRTI2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTRTI2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

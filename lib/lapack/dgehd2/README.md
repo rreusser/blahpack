@@ -155,7 +155,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgehd2()` corresponds to the reference LAPACK routine [`DGEHD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgehd2.f).
+-   `dgehd2()` corresponds to the reference LAPACK routine [`DGEHD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgehd2.f).
 
 </section>
 
@@ -196,7 +196,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEHD2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEHD2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -237,7 +237,7 @@ where a denotes an element of the original matrix A, h denotes a modified elemen
 ## See also
 
 -   Other precisions: [`zgehd2`](../zgehd2)
--   Calls: [`dlarf`](../dlarf), [`dlarfg`](../dlarfg)
+-   Calls: [`dlarf1f`](../dlarf1f), [`dlarfg`](../dlarfg)
 -   Called by: [`dgehrd`](../dgehrd)
 
 </section>

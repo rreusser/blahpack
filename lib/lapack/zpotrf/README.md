@@ -150,7 +150,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zpotrf()` corresponds to the reference LAPACK routine [`ZPOTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zpotrf.f).
+-   `zpotrf()` corresponds to the reference LAPACK routine [`ZPOTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpotrf.f).
 
 </section>
 
@@ -192,7 +192,7 @@ console.log( reinterpret( A, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZPOTRF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZPOTRF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

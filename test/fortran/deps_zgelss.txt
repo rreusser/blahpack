@@ -64,3 +64,4 @@ la_xisnan
 zladiv
 dlapy2
 dladiv
+zlarf1f

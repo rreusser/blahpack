@@ -171,7 +171,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dopmtr()` corresponds to the reference LAPACK routine [`DOPMTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dopmtr.f).
+-   `dopmtr()` corresponds to the reference LAPACK routine [`DOPMTR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dopmtr.f).
 
 </section>
 
@@ -206,7 +206,7 @@ console.log( C );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DOPMTR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DOPMTR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -232,7 +232,7 @@ if `UPLO = 'L'`, $Q = H(1)$ H(2) . . . H(nq-1).
 ## See also
 
 -   Other precisions: [`zupmtr`](../zupmtr)
--   Calls: [`dlarf`](../dlarf)
+-   Calls: [`dlarf`](../dlarf), [`dlarf1l`](../dlarf1l)
 -   Called by: [`dspevx`](../dspevx)
 
 </section>

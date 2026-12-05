@@ -123,7 +123,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dppequ()` corresponds to the reference LAPACK routine [`DPPEQU`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dppequ.f).
+-   `dppequ()` corresponds to the reference LAPACK routine [`DPPEQU`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dppequ.f).
 
 </section>
 
@@ -173,7 +173,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DPPEQU`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DPPEQU`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

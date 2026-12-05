@@ -2,7 +2,7 @@
 	"routine": "dgecon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DGECON( NORM, N, A, LDA, ANORM, RCOND, WORK, IWORK,",
+	"signature": "SUBROUTINE DGECON( NORM, N, A, LDA, ANORM, RCOND, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

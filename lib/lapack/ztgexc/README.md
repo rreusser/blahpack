@@ -192,7 +192,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztgexc()` corresponds to the reference LAPACK routine [`ZTGEXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztgexc.f).
+-   `ztgexc()` corresponds to the reference LAPACK routine [`ZTGEXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztgexc.f).
 -   The function returns an object with `ifst`, `ilst`, and `info` fields. On success, `info` is `0`. If a swap fails partway, `info` is `1` and `ilst` indicates where the process stopped.
 -   `ifst` and `ilst` are 0-based indices.
 -   Complex triangular matrices have only 1x1 diagonal blocks, so no 2x2 block handling is needed.
@@ -239,7 +239,7 @@ console.log( 'A(2,2):', Av[ 8 ], '+', Av[ 9 ], 'i' ); // eslint-disable-line no-
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTGEXC`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTGEXC`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "dtplqt",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTPLQT( M, N, L, MB, A, LDA, B, LDB, T, LDT, WORK,",
+	"signature": "SUBROUTINE DTPLQT( M, N, L, MB, A, LDA, B, LDB, T, LDT, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

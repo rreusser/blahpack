@@ -145,7 +145,7 @@ for `null`.
 
 ## Notes
 
--   `zla_lin_berr()` corresponds to the reference LAPACK routine [`ZLA_LIN_BERR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_lin_berr.f).
+-   `zla_lin_berr()` corresponds to the reference LAPACK routine [`ZLA_LIN_BERR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_lin_berr.f).
 -   Computes `max(i) ( |R(i)| / ( |op(A_s)|*|Y| + |B_s| )(i) )` for each right-hand side.
 -   Uses `CABS1(z) = |Re(z)| + |Im(z)|`, the LAPACK fast 1-norm modulus for error bounds (not the true complex modulus).
 -   A guard term `(nz+1)*safmin` is added to the numerator to avoid spuriously zero residuals; entries where `ayb(i,j) == 0` are skipped.
@@ -199,7 +199,7 @@ console.log( berr ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_LIN_BERR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_LIN_BERR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -234,7 +234,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsygv()` corresponds to the reference LAPACK routine [`DSYGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsygv.f).
+-   `dsygv()` corresponds to the reference LAPACK routine [`DSYGV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsygv.f).
 
 </section>
 
@@ -276,7 +276,7 @@ console.log( info, w, A );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYGV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYGV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "dlaed2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLAED2( K, N, N1, D, Q, LDQ, INDXQ, RHO, Z, DLAMBDA, W,",
+	"signature": "SUBROUTINE DLAED2( K, N, N1, D, Q, LDQ, INDXQ, RHO, Z, DLAMBDA, W, Q2, INDX, INDXC, INDXP, COLTYP, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -44,3 +44,6 @@ zungqr
 zung2l
 ilazlc
 ilazlr
+zlacpy
+zlarf1f
+zlarf1l

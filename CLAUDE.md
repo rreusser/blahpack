@@ -42,8 +42,8 @@ lint/                          # THE rule library: one dir per rule (rule, READM
   verify-corpus.cjs            #   Per-rule violation summary over the whole corpus
   lib/spec.cjs, prologue.cjs   #   Spec projections + generated prologue (rules spec-*)
 data/                          # Reference Fortran source + parsed-Fortran cache (fortran-signatures.json)
-  BLAS-3.12.0/
-  lapack-3.12.0/
+  reference.json               #   THE reference LAPACK release (bin/fetch-reference.sh fetches it)
+  lapack-3.12.1/               #   SRC/, INSTALL/, and the reference BLAS under BLAS/SRC/
 lib/                           # Output: stdlib-js conformant modules
   blas/<routine>/              #   e.g. lib/blas/ddot/
   lapack/<routine>/            #   e.g. lib/lapack/dpotf2/

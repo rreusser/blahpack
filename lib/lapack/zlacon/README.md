@@ -115,7 +115,7 @@ This is a reverse communication interface routine. The caller must:
 
 ## Notes
 
--   `zlacon()` corresponds to the reference LAPACK routine [`ZLACON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlacon.f).
+-   `zlacon()` corresponds to the reference LAPACK routine [`ZLACON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlacon.f).
 
 </section>
 
@@ -150,7 +150,7 @@ console.log( 'After init: KASE =', KASE[ 0 ] ); // 1
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLACON`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLACON`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

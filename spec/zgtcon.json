@@ -2,7 +2,7 @@
 	"routine": "zgtcon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGTCON( NORM, N, DL, D, DU, DU2, IPIV, ANORM, RCOND,",
+	"signature": "SUBROUTINE ZGTCON( NORM, N, DL, D, DU, DU2, IPIV, ANORM, RCOND, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

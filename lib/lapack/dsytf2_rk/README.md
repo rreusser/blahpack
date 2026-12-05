@@ -273,7 +273,7 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 
 ## Notes
 
--   `dsytf2_rk()` corresponds to the reference LAPACK routine [`DSYTF2_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsytf2_rk.f).
+-   `dsytf2_rk()` corresponds to the reference LAPACK routine [`DSYTF2_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytf2_rk.f).
 
 </section>
 
@@ -322,7 +322,7 @@ console.log( 'ipiv: ' + ipiv ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYTF2_RK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYTF2_RK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

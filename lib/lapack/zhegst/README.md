@@ -190,7 +190,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhegst()` corresponds to the reference LAPACK routine [`ZHEGST`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhegst.f).
+-   `zhegst()` corresponds to the reference LAPACK routine [`ZHEGST`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhegst.f).
 
 </section>
 
@@ -233,7 +233,7 @@ console.log( 'info:', info, 'A:', reinterpret( A, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHEGST`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHEGST`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

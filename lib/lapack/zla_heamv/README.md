@@ -199,7 +199,7 @@ for `null`.
 
 ## Notes
 
--   `zla_heamv()` corresponds to the reference LAPACK routine [`ZLA_HEAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_heamv.f).
+-   `zla_heamv()` corresponds to the reference LAPACK routine [`ZLA_HEAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_heamv.f).
 -   A and x are complex arrays (`Complex128Array`), while y is a real array (`Float64Array`).
 -   `CABS1(z) = |Re(z)| + |Im(z)|` is used to compute absolute values for error bounding.
 -   To protect against underflow, non-symbolically-zero components are perturbed by `(N+1)*safmin`.
@@ -239,7 +239,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_HEAMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_HEAMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -172,7 +172,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgemqrt()` corresponds to the reference LAPACK routine [`ZGEMQRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgemqrt.f).
+-   `zgemqrt()` corresponds to the reference LAPACK routine [`ZGEMQRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgemqrt.f).
 -   The `WORK` buffer should provide at least `ldwork * nb` complex elements where `ldwork = max(1,N)` for `side='left'` or `max(1,M)` for `side='right'`. If the buffer is too small, an internal scratch array is allocated.
 -   `V` and `T` must come from a prior call to `zgeqrt` with the same block size `nb`.
 -   Strides and offsets are expressed in complex elements (not in real-valued slots).
@@ -211,7 +211,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGEMQRT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGEMQRT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

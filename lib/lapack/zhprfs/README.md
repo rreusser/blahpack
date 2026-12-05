@@ -200,7 +200,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhprfs()` corresponds to the reference LAPACK routine [`ZHPRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhprfs.f).
+-   `zhprfs()` corresponds to the reference LAPACK routine [`ZHPRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhprfs.f).
 
 </section>
 
@@ -244,7 +244,7 @@ console.log( 'BERR = %f', BERR[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZHPRFS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZHPRFS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

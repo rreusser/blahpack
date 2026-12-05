@@ -284,7 +284,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsyconvf()` corresponds to the reference LAPACK routine [`ZSYCONVF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsyconvf.f).
+-   `zsyconvf()` corresponds to the reference LAPACK routine [`ZSYCONVF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsyconvf.f).
 -   When `way='convert'`, the routine extracts the off-diagonal elements of the 2x2 blocks of `D` from `A` into `E`, zeros them in `A`, and rewrites the second entry of each 2x2 `IPIV` pair to be self-pivoting.
 -   When `way='revert'`, the routine performs the inverse operation, reinserting `E` into `A` and restoring the original `IPIV` encoding.
 -   `A` and `E` are `Complex128Array`s; `IPIV` is an `Int32Array` of 0-based indices where negative values encode 2x2 pivot blocks.
@@ -324,7 +324,7 @@ console.log( out ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYCONVF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYCONVF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

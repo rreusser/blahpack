@@ -121,7 +121,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlasq2()` corresponds to the reference LAPACK routine [`DLASQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasq2.f).
+-   `dlasq2()` corresponds to the reference LAPACK routine [`DLASQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasq2.f).
 
 </section>
 
@@ -167,7 +167,7 @@ console.log( info, z.subarray( 0, N ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASQ2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASQ2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

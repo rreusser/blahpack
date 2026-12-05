@@ -53,8 +53,8 @@ dsyevr(
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z`<br>Rejects `ldz < 1 \|\| (jobz === 'compute-vectors' && ldz < N)` |
 | `ISUPPZ` | `Int32Array`<br><sub>length 2 * max(1, m)</sub> | **out** · The support of the eigenvectors in Z, i.e., the indices indicating the nonzero elements in Z (0-based). |
 | ↳ `strideISUPPZ` | `integer` | Stride length for `ISUPPZ` |
-| `WORK` | `Float64Array \| null`<br><sub>length ≥ max(1, 26 * N)</sub> | **out** · Caller-provided workspace of at least `max( 1, 26 * N )` elements; if `null`, a workspace of the reference's optimal size (LWKOPT, with the DSYTRD block size from `ilaenv`) is allocated |
-| `IWORK` | `Int32Array \| null`<br><sub>length ≥ max(1, 10 * N)</sub> | **out** · Caller-provided workspace of at least `max( 1, 10 * N )` elements |
+| `WORK` | `Float64Array \| null`<br><sub>length ≥ N &lt;= 1 ? 1 : 26 * N</sub> | **out** · Caller-provided workspace of at least `1` element if `N <= 1`, else `26 * N`; if `null`, a workspace of the reference's optimal size (LWKOPT, with the DSYTRD block size from `ilaenv`) is allocated |
+| `IWORK` | `Int32Array \| null`<br><sub>length ≥ N &lt;= 1 ? 1 : 10 * N</sub> | **out** · Caller-provided workspace of at least `1` element if `N <= 1`, else `10 * N` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -63,11 +63,15 @@ dsyevr(
 
   -   `= 'N'`: Compute eigenvalues only;
   -   `= 'V'`: Compute eigenvalues and eigenvectors.
+
+  This parameter influences the choice of the algorithm and may alter the computed values.
 - `range`:
 
   -   `= 'A'`: all eigenvalues will be found.
   -   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\] will be found.
   -   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found. For `RANGE = 'V'` or 'I' and $\mathrm{IU} - \mathrm{IL} < N - 1$, DSTEBZ and DSTEIN are called
+
+  This parameter influences the choice of the algorithm and may alter the computed values.
 - `uplo`:
 
   -   `= 'U'`: Upper triangle of A is stored;
@@ -94,7 +98,7 @@ dsyevr(
 - `Z`: If `JOBZ = 'V'`, then if `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix A corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and an upper bound must be used. Supplying N columns is always safe.
 - `ISUPPZ`: The support of the eigenvectors in Z, i.e., the indices indicating the nonzero elements in Z. The i-th eigenvector is nonzero only in elements ISUPPZ( 2\*i-1 ) through ISUPPZ( 2\*i ). This is an output of DSTEMR (tridiagonal matrix). The support of the eigenvectors of A is typically 1:N because of the orthogonal transformations applied by DORMTR. Implemented only for `RANGE = 'A'` or 'I' and $\mathrm{IU} - \mathrm{IL} = N - 1$
 - `WORK`: On exit, if `INFO = 0`, `WORK(1)` returns the optimal `LWORK`.
-- `IWORK`: On exit, if `INFO = 0`, `IWORK(1)` returns the optimal `LWORK`.
+- `IWORK`: On exit, if `INFO = 0`, `IWORK(1)` returns the optimal `LIWORK`.
 
 </details>
 
@@ -183,10 +187,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `ISUPPZ` | `Int32Array`<br><sub>length 2 * max(1, m)</sub> | **out** · Support of eigenvectors (length 2\*M) |
 | ↳ `strideISUPPZ` | `integer` | Stride for ISUPPZ |
 | ↳ `offsetISUPPZ` | `NonNegativeInteger` | Starting index for ISUPPZ |
-| `WORK` | `Float64Array`<br><sub>length ≥ max(1, 26 * N)</sub> | **out** · Workspace (length >= `max( 1, 26*N )`) |
+| `WORK` | `Float64Array`<br><sub>length ≥ N &lt;= 1 ? 1 : 26 * N</sub> | **out** · Workspace (length >= `1` if `N <= 1`, else `26*N`) |
 | ↳ `strideWork` | `integer` | Stride for WORK |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK |
-| `IWORK` | `Int32Array`<br><sub>length ≥ max(1, 10 * N)</sub> | **out** · Integer workspace (length >= `max( 1, 10*N )`) |
+| `IWORK` | `Int32Array`<br><sub>length ≥ N &lt;= 1 ? 1 : 10 * N</sub> | **out** · Integer workspace (length >= `1` if `N <= 1`, else `10*N`) |
 | ↳ `strideIWork` | `integer` | Stride for IWORK |
 | ↳ `offsetIWork` | `NonNegativeInteger` | Starting index for IWORK |
 
@@ -197,11 +201,15 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
   -   `= 'N'`: Compute eigenvalues only;
   -   `= 'V'`: Compute eigenvalues and eigenvectors.
+
+  This parameter influences the choice of the algorithm and may alter the computed values.
 - `range`:
 
   -   `= 'A'`: all eigenvalues will be found.
   -   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\] will be found.
   -   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found. For `RANGE = 'V'` or 'I' and $\mathrm{IU} - \mathrm{IL} < N - 1$, DSTEBZ and DSTEIN are called
+
+  This parameter influences the choice of the algorithm and may alter the computed values.
 - `uplo`:
 
   -   `= 'U'`: Upper triangle of A is stored;
@@ -228,7 +236,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `Z`: If `JOBZ = 'V'`, then if `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix A corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and an upper bound must be used. Supplying N columns is always safe.
 - `ISUPPZ`: The support of the eigenvectors in Z, i.e., the indices indicating the nonzero elements in Z. The i-th eigenvector is nonzero only in elements ISUPPZ( 2\*i-1 ) through ISUPPZ( 2\*i ). This is an output of DSTEMR (tridiagonal matrix). The support of the eigenvectors of A is typically 1:N because of the orthogonal transformations applied by DORMTR. Implemented only for `RANGE = 'A'` or 'I' and $\mathrm{IU} - \mathrm{IL} = N - 1$
 - `WORK`: On exit, if `INFO = 0`, `WORK(1)` returns the optimal `LWORK`.
-- `IWORK`: On exit, if `INFO = 0`, `IWORK(1)` returns the optimal `LWORK`.
+- `IWORK`: On exit, if `INFO = 0`, `IWORK(1)` returns the optimal `LIWORK`.
 
 </details>
 
@@ -262,7 +270,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsyevr()` corresponds to the reference LAPACK routine [`DSYEVR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsyevr.f).
+-   `dsyevr()` corresponds to the reference LAPACK routine [`DSYEVR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyevr.f).
 
 </section>
 
@@ -304,11 +312,11 @@ console.log( info, m[ 0 ], w, Z );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYEVR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYEVR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
-DSYEVR computes selected eigenvalues and, optionally, eigenvectors of a real symmetric matrix A. Eigenvalues and eigenvectors can be selected by specifying either a range of values or a range of indices for the desired eigenvalues.
+DSYEVR computes selected eigenvalues and, optionally, eigenvectors of a real symmetric matrix A. Eigenvalues and eigenvectors can be selected by specifying either a range of values or a range of indices for the desired eigenvalues. Invocations with different choices for these parameters may result in the computation of slightly different eigenvalues and/or eigenvectors for the same matrix. The reason for this behavior is that there exists a variety of algorithms (each performing best for a particular set of options) with DSYEVR attempting to select the best based on the various parameters. In all cases, the computed values are accurate within the limits of finite precision arithmetic.
 
 DSYEVR first reduces the matrix A to tridiagonal form T with a call to DSYTRD. Then, whenever possible, DSYEVR calls DSTEMR to compute the eigenspectrum using Relatively Robust Representations. DSTEMR computes eigenvalues by the dqds algorithm, while orthogonal eigenvectors are computed from various "good" L D L^T representations (also known as Relatively Robust Representations). Gram-Schmidt orthogonalization is avoided as far as possible. More specifically, the various steps of the algorithm are as follows.
 

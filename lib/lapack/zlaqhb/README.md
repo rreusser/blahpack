@@ -134,7 +134,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `zlaqhb()` corresponds to the reference LAPACK routine [`ZLAQHB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaqhb.f).
+-   `zlaqhb()` corresponds to the reference LAPACK routine [`ZLAQHB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqhb.f).
 
 </section>
 

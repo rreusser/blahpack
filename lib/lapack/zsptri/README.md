@@ -131,7 +131,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsptri()` corresponds to the reference LAPACK routine [`ZSPTRI`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsptri.f).
+-   `zsptri()` corresponds to the reference LAPACK routine [`ZSPTRI`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsptri.f).
 
 </section>
 
@@ -171,7 +171,7 @@ console.log( 'inv(A) packed:', view ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSPTRI`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSPTRI`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

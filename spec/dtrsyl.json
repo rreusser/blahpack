@@ -2,7 +2,7 @@
 	"routine": "dtrsyl",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTRSYL( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB, C,",
+	"signature": "SUBROUTINE DTRSYL( TRANA, TRANB, ISGN, M, N, A, LDA, B, LDB, C, LDC, SCALE, INFO )",
 	"returns": {
 		"kind": "info"
 	},

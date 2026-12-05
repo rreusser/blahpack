@@ -141,7 +141,7 @@ for `null`.
 
 ## Notes
 
--   `zrot()` corresponds to the reference LAPACK routine [`ZROT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zrot.f).
+-   `zrot()` corresponds to the reference LAPACK routine [`ZROT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zrot.f).
 
 </section>
 

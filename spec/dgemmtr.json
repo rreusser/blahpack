@@ -1,0 +1,273 @@
+{
+	"routine": "dgemmtr",
+	"package": "blas",
+	"kind": "subroutine",
+	"signature": "SUBROUTINE DGEMMTR(UPLO,TRANSA,TRANSB,N,K,ALPHA,A,LDA,B,LDB,BETA, C,LDC)",
+	"returns": {
+		"kind": "array",
+		"param": "C"
+	},
+	"params": [
+		{
+			"name": "uplo",
+			"fortran": "UPLO",
+			"position": 1,
+			"role": "flag",
+			"dtype": "string",
+			"intent": "in",
+			"reference": "On entry, `UPLO` specifies whether the lower or the upper triangular part of C is access and updated.\n\n`UPLO = 'L'` or 'l', the lower triangular part of C is used.\n\n`UPLO = 'U'` or 'u', the upper triangular part of C is used."
+		},
+		{
+			"name": "transa",
+			"fortran": "TRANSA",
+			"position": 2,
+			"role": "flag",
+			"dtype": "string",
+			"intent": "in",
+			"reference": "On entry, `TRANSA` specifies the form of op( A ) to be used in the matrix multiplication as follows:\n\n$$\n\\mathrm{TRANSA} = \\text{'N'} \\quad\\text{or}\\quad \\text{'n'}, \\operatorname{op}( A ) = A\n$$\n\n$$\n\\mathrm{TRANSA} = \\text{'T'} \\quad\\text{or}\\quad \\text{'t'}, \\operatorname{op}( A ) = A^T\n$$\n\n$$\n\\mathrm{TRANSA} = \\text{'C'} \\quad\\text{or}\\quad \\text{'c'}, \\operatorname{op}( A ) = A^T\n$$"
+		},
+		{
+			"name": "transb",
+			"fortran": "TRANSB",
+			"position": 3,
+			"role": "flag",
+			"dtype": "string",
+			"intent": "in",
+			"reference": "On entry, `TRANSB` specifies the form of op( B ) to be used in the matrix multiplication as follows:\n\n$$\n\\mathrm{TRANSB} = \\text{'N'} \\quad\\text{or}\\quad \\text{'n'}, \\operatorname{op}( B ) = B\n$$\n\n$$\n\\mathrm{TRANSB} = \\text{'T'} \\quad\\text{or}\\quad \\text{'t'}, \\operatorname{op}( B ) = B^T\n$$\n\n$$\n\\mathrm{TRANSB} = \\text{'C'} \\quad\\text{or}\\quad \\text{'c'}, \\operatorname{op}( B ) = B^T\n$$"
+		},
+		{
+			"name": "N",
+			"fortran": "N",
+			"position": 4,
+			"role": "dim",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "On entry, N specifies the number of rows and columns of the matrix C, the number of columns of op(B) and the number of rows of op(A). N must be at least zero."
+		},
+		{
+			"name": "K",
+			"fortran": "K",
+			"position": 5,
+			"role": "dim",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "On entry, K specifies the number of columns of the matrix op( A ) and the number of rows of the matrix op( B ). K must be at least zero."
+		},
+		{
+			"name": "alpha",
+			"fortran": "ALPHA",
+			"position": 6,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "On entry, `ALPHA` specifies the scalar $\\alpha$."
+		},
+		{
+			"name": "A",
+			"fortran": "A",
+			"position": 7,
+			"role": "matrix",
+			"dtype": "float64",
+			"intent": "in",
+			"dims": [
+				"LDA",
+				"KA"
+			],
+			"ld": "LDA",
+			"rows": {
+				"fortran": "NROWA",
+				"js": "transa === 'no-transpose' ? N : K"
+			},
+			"cols": {
+				"fortran": "KA",
+				"js": "transa === 'no-transpose' ? K : N"
+			},
+			"reference": "k when `TRANSA = 'N'` or 'n', and is n otherwise. Before entry with `TRANSA = 'N'` or 'n', the leading n by k part of the array A must contain the matrix A, otherwise the leading k by m part of the array A must contain the matrix A."
+		},
+		{
+			"name": "lda",
+			"fortran": "LDA",
+			"position": 8,
+			"role": "ld",
+			"dtype": "int32",
+			"intent": "in",
+			"of": "A",
+			"reference": "On entry, `LDA` specifies the first dimension of A as declared in the calling (sub) program. When `TRANSA = 'N'` or 'n' then `LDA` must be at least max( 1, n ), otherwise `LDA` must be at least max( 1, k )."
+		},
+		{
+			"name": "B",
+			"fortran": "B",
+			"position": 9,
+			"role": "matrix",
+			"dtype": "float64",
+			"intent": "in",
+			"dims": [
+				"LDB",
+				"KB"
+			],
+			"ld": "LDB",
+			"rows": {
+				"fortran": "NROWB",
+				"js": "transb === 'no-transpose' ? K : N"
+			},
+			"cols": {
+				"fortran": "KB",
+				"js": "transb === 'no-transpose' ? N : K"
+			},
+			"reference": "n when `TRANSB = 'N'` or 'n', and is k otherwise. Before entry with `TRANSB = 'N'` or 'n', the leading k by n part of the array B must contain the matrix B, otherwise the leading n by k part of the array B must contain the matrix B."
+		},
+		{
+			"name": "ldb",
+			"fortran": "LDB",
+			"position": 10,
+			"role": "ld",
+			"dtype": "int32",
+			"intent": "in",
+			"of": "B",
+			"reference": "On entry, `LDB` specifies the first dimension of B as declared in the calling (sub) program. When `TRANSB = 'N'` or 'n' then `LDB` must be at least max( 1, k ), otherwise `LDB` must be at least max( 1, n )."
+		},
+		{
+			"name": "beta",
+			"fortran": "BETA",
+			"position": 11,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "On entry, `BETA` specifies the scalar $\\beta$. When `BETA` is supplied as zero then C need not be set on input."
+		},
+		{
+			"name": "C",
+			"fortran": "C",
+			"position": 12,
+			"role": "matrix",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"LDC",
+				"N"
+			],
+			"ld": "LDC",
+			"rows": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"cols": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "Before entry, the leading n by n part of the array C must contain the matrix C, except when $\\beta$ is zero, in which case C need not be set on entry. On exit, the upper or lower triangular part of the matrix C is overwritten by the n by n matrix ( $\\alpha$\\*op( A )\\*op( B ) + $\\beta$\\*C )."
+		},
+		{
+			"name": "ldc",
+			"fortran": "LDC",
+			"position": 13,
+			"role": "ld",
+			"dtype": "int32",
+			"intent": "in",
+			"of": "C",
+			"reference": "On entry, `LDC` specifies the first dimension of C as declared in the calling (sub) program. `LDC` must be at least max( 1, n )."
+		}
+	],
+	"checks": [
+		{
+			"info": 1,
+			"param": "UPLO",
+			"kind": "enum",
+			"fortranValues": "LU",
+			"values": [
+				"lower",
+				"upper"
+			],
+			"fortran": "(.NOT. UPPER) .AND. (.NOT. LSAME(UPLO, 'L'))",
+			"js": "uplo !== 'upper' && uplo !== 'lower'"
+		},
+		{
+			"info": 2,
+			"param": "TRANSA",
+			"kind": "enum",
+			"fortranValues": "CNT",
+			"values": [
+				"conjugate-transpose",
+				"no-transpose",
+				"transpose"
+			],
+			"fortran": "(.NOT.NOTA) .AND. (.NOT.LSAME(TRANSA,'C')) .AND. (.NOT.LSAME(TRANSA,'T'))",
+			"js": "transa !== 'no-transpose' && transa !== 'conjugate-transpose' && transa !== 'transpose'"
+		},
+		{
+			"info": 3,
+			"param": "TRANSB",
+			"kind": "enum",
+			"fortranValues": "CNT",
+			"values": [
+				"conjugate-transpose",
+				"no-transpose",
+				"transpose"
+			],
+			"fortran": "(.NOT.NOTB) .AND. (.NOT.LSAME(TRANSB,'C')) .AND. (.NOT.LSAME(TRANSB,'T'))",
+			"js": "transb !== 'no-transpose' && transb !== 'conjugate-transpose' && transb !== 'transpose'"
+		},
+		{
+			"info": 4,
+			"param": "N",
+			"kind": "nonnegative",
+			"fortran": "N.LT.0",
+			"js": "N < 0"
+		},
+		{
+			"info": 5,
+			"param": "K",
+			"kind": "nonnegative",
+			"fortran": "K.LT.0",
+			"js": "K < 0"
+		},
+		{
+			"info": 8,
+			"param": "LDA",
+			"kind": "ld",
+			"matrix": "A",
+			"min": {
+				"fortran": "MAX(1,NROWA)",
+				"js": "max( 1, transa === 'no-transpose' ? N : K )"
+			},
+			"fortran": "LDA.LT.MAX(1,NROWA)",
+			"js": "lda < max( 1, transa === 'no-transpose' ? N : K )",
+			"rowMajor": "lda < max( 1, transa === 'no-transpose' ? K : N )"
+		},
+		{
+			"info": 10,
+			"param": "LDB",
+			"kind": "ld",
+			"matrix": "B",
+			"min": {
+				"fortran": "MAX(1,NROWB)",
+				"js": "max( 1, transb === 'no-transpose' ? K : N )"
+			},
+			"fortran": "LDB.LT.MAX(1,NROWB)",
+			"js": "ldb < max( 1, transb === 'no-transpose' ? K : N )",
+			"rowMajor": "ldb < max( 1, transb === 'no-transpose' ? N : K )"
+		},
+		{
+			"info": 13,
+			"param": "LDC",
+			"kind": "ld",
+			"matrix": "C",
+			"min": {
+				"fortran": "MAX(1,N)",
+				"js": "max( 1, N )"
+			},
+			"fortran": "LDC.LT.MAX(1,N)",
+			"js": "ldc < max( 1, N )"
+		}
+	],
+	"quickReturn": [
+		{
+			"fortran": "N.EQ.0",
+			"js": "N === 0"
+		}
+	],
+	"untranslated": [
+		"A.cols: unknown identifier KA",
+		"B.cols: unknown identifier KB"
+	]
+}

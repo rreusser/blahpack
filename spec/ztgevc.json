@@ -2,7 +2,7 @@
 	"routine": "ztgevc",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZTGEVC( SIDE, HOWMNY, SELECT, N, S, LDS, P, LDP, VL,",
+	"signature": "SUBROUTINE ZTGEVC( SIDE, HOWMNY, SELECT, N, S, LDS, P, LDP, VL, LDVL, VR, LDVR, MM, M, WORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

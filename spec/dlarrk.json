@@ -2,7 +2,7 @@
 	"routine": "dlarrk",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLARRK( N, IW, GL, GU,",
+	"signature": "SUBROUTINE DLARRK( N, IW, GL, GU, D, E2, PIVMIN, RELTOL, W, WERR, INFO)",
 	"returns": {
 		"kind": "info"
 	},

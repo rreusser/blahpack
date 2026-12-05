@@ -2,7 +2,7 @@
 	"routine": "zlabrd",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLABRD( M, N, NB, A, LDA, D, E, TAUQ, TAUP, X, LDX, Y,",
+	"signature": "SUBROUTINE ZLABRD( M, N, NB, A, LDA, D, E, TAUQ, TAUP, X, LDX, Y, LDY )",
 	"returns": {
 		"kind": "array",
 		"param": "Y"

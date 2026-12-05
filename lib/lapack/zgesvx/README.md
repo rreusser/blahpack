@@ -302,7 +302,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgesvx()` corresponds to the reference LAPACK routine [`ZGESVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgesvx.f).
+-   `zgesvx()` corresponds to the reference LAPACK routine [`ZGESVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgesvx.f).
 
 </section>
 
@@ -356,7 +356,7 @@ console.log( info );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGESVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGESVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

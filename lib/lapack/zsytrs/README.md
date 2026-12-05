@@ -176,7 +176,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsytrs()` corresponds to the reference LAPACK routine [`ZSYTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsytrs.f).
+-   `zsytrs()` corresponds to the reference LAPACK routine [`ZSYTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytrs.f).
 
 </section>
 
@@ -221,7 +221,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYTRS`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYTRS`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

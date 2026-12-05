@@ -286,7 +286,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dhsein()` corresponds to the reference LAPACK routine [`DHSEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dhsein.f).
+-   `dhsein()` corresponds to the reference LAPACK routine [`DHSEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dhsein.f).
 -   `SELECT` is a Uint8Array (or Array) of length `N` where `SELECT[i] !== 0` selects the eigenvector corresponding to `wr[i] + i*wi[i]`. For complex conjugate pairs, if either member is selected both are computed and `SELECT` is updated so only the first is marked.
 -   The function returns an object `{ info, m }`, where `m` is the number of eigenvectors actually computed (columns of `VL`/`VR`).
 -   `WORK` must be at least `(N+2)*N` doubles.
@@ -344,7 +344,7 @@ console.log( VR ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DHSEIN`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DHSEIN`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

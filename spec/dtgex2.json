@@ -2,7 +2,7 @@
 	"routine": "dtgex2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTGEX2( WANTQ, WANTZ, N, A, LDA, B, LDB, Q, LDQ, Z,",
+	"signature": "SUBROUTINE DTGEX2( WANTQ, WANTZ, N, A, LDA, B, LDB, Q, LDQ, Z, LDZ, J1, N1, N2, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

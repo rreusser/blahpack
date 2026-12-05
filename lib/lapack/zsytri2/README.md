@@ -177,7 +177,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsytri2()` corresponds to the reference LAPACK routine [`ZSYTRI2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsytri2.f).
+-   `zsytri2()` corresponds to the reference LAPACK routine [`ZSYTRI2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytri2.f).
 
 </section>
 
@@ -211,7 +211,7 @@ console.log( reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYTRI2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYTRI2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "dlasy2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLASY2( LTRANL, LTRANR, ISGN, N1, N2, TL, LDTL, TR,",
+	"signature": "SUBROUTINE DLASY2( LTRANL, LTRANR, ISGN, N1, N2, TL, LDTL, TR, LDTR, B, LDB, SCALE, X, LDX, XNORM, INFO )",
 	"returns": {
 		"kind": "info"
 	},

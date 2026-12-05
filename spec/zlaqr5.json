@@ -2,7 +2,7 @@
 	"routine": "zlaqr5",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLAQR5( WANTT, WANTZ, KACC22, N, KTOP, KBOT, NSHFTS, S,",
+	"signature": "SUBROUTINE ZLAQR5( WANTT, WANTZ, KACC22, N, KTOP, KBOT, NSHFTS, S, H, LDH, ILOZ, IHIZ, Z, LDZ, V, LDV, U, LDU, NV, WV, LDWV, NH, WH, LDWH )",
 	"returns": {
 		"kind": "array",
 		"param": "WH"

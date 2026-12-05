@@ -2,7 +2,7 @@
 	"routine": "zupmtr",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZUPMTR( SIDE, UPLO, TRANS, M, N, AP, TAU, C, LDC, WORK,",
+	"signature": "SUBROUTINE ZUPMTR( SIDE, UPLO, TRANS, M, N, AP, TAU, C, LDC, WORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

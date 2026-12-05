@@ -86,7 +86,7 @@ Generates a plane rotation with non-negative diagonal.
 
 ## Notes
 
--   `dlartgp()` corresponds to the reference LAPACK routine [`DLARTGP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlartgp.f).
+-   `dlartgp()` corresponds to the reference LAPACK routine [`DLARTGP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlartgp.f).
 -   This is a more accurate (and slower) alternative to the Level-1 BLAS routine `drotg`. Unlike `dlartg`, `dlartgp` always returns a non-negative `r`.
 -   If `g = 0`, then `cs = sign(1, f)` and `sn = 0`.
 -   If `f = 0` and `g != 0`, then `cs = 0` and `sn = sign(1, g)`.
@@ -124,7 +124,7 @@ console.log( result ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLARTGP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLARTGP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

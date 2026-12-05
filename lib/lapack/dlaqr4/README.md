@@ -231,7 +231,7 @@ If $\mathrm{INFO} > 0$ and `WANTZ` is .FALSE., then Z is not accessed.
 
 ## Notes
 
--   `dlaqr4()` corresponds to the reference LAPACK routine [`DLAQR4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaqr4.f).
+-   `dlaqr4()` corresponds to the reference LAPACK routine [`DLAQR4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqr4.f).
 
 </section>
 
@@ -295,7 +295,7 @@ console.log( WI );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAQR4`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAQR4`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

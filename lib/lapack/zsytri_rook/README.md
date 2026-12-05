@@ -169,7 +169,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zsytri_rook()` corresponds to the reference LAPACK routine [`ZSYTRI_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zsytri_rook.f).
+-   `zsytri_rook()` corresponds to the reference LAPACK routine [`ZSYTRI_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytri_rook.f).
 
 </section>
 
@@ -202,7 +202,7 @@ console.log( 'A (inverse):', A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSYTRI_ROOK`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSYTRI_ROOK`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

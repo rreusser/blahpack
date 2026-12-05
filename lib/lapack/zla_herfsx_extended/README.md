@@ -437,7 +437,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zla_herfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_HERFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_herfsx_extended.f).
+-   `zla_herfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_HERFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_herfsx_extended.f).
 -   This routine improves the computed solution `Y` to a Hermitian indefinite system `A*X = B` and returns per-right-hand-side backward and forward error bounds.
 -   Extended-precision BLAS calls (`BLAS_ZHEMV_X`, `BLAS_ZHEMV2_X`) from the Fortran reference are substituted with plain `zhemv`, since double-double extended-precision BLAS is not available in the runtime. The `precType` argument is accepted but currently has no effect on residual precision.
 
@@ -493,7 +493,7 @@ console.log( berrOut ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_HERFSX_EXTENDED`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_HERFSX_EXTENDED`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

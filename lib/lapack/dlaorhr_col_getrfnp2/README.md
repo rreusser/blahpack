@@ -114,7 +114,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlaorhr_col_getrfnp2()` corresponds to the reference LAPACK routine [`DLAORHR_COL_GETRFNP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaorhr_col_getrfnp2.f).
+-   `dlaorhr_col_getrfnp2()` corresponds to the reference LAPACK routine [`DLAORHR_COL_GETRFNP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaorhr_col_getrfnp2.f).
 -   The factorization has the form `A - S = L * U` where `S` is an `M`-by-`N` diagonal sign matrix with diagonal `D`, `L` is `M`-by-`N` lower triangular with unit diagonal, and `U` is `M`-by-`N` upper triangular. The diagonal `D[i] = -sign(A[i,i])` is computed at each elimination step so that the pivot is at least one in absolute value, guaranteeing numerical stability without row interchanges.
 -   This routine is used by the Householder reconstruction routine `dorhr_col`.
 
@@ -150,7 +150,7 @@ console.log( D ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAORHR_COL_GETRFNP2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAORHR_COL_GETRFNP2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -2,7 +2,7 @@
 	"routine": "zlasyf_rk",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLASYF_RK( UPLO, N, NB, KB, A, LDA, E, IPIV, W, LDW,",
+	"signature": "SUBROUTINE ZLASYF_RK( UPLO, N, NB, KB, A, LDA, E, IPIV, W, LDW, INFO )",
 	"returns": {
 		"kind": "info"
 	},

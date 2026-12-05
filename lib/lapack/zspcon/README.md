@@ -128,7 +128,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zspcon()` corresponds to the reference LAPACK routine [`ZSPCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zspcon.f).
+-   `zspcon()` corresponds to the reference LAPACK routine [`ZSPCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zspcon.f).
 
 </section>
 
@@ -164,7 +164,7 @@ console.log( 'rcond:', rcond[ 0 ] );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZSPCON`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZSPCON`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

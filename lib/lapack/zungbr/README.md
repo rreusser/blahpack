@@ -177,7 +177,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zungbr()` corresponds to the reference LAPACK routine [`ZUNGBR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zungbr.f).
+-   `zungbr()` corresponds to the reference LAPACK routine [`ZUNGBR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zungbr.f).
 
 </section>
 
@@ -237,7 +237,7 @@ console.log( reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNGBR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNGBR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

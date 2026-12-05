@@ -111,7 +111,7 @@ for `null`.
 
 ## Notes
 
--   `drscl()` corresponds to the reference LAPACK routine [`DRSCL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/drscl.f).
+-   `drscl()` corresponds to the reference LAPACK routine [`DRSCL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/drscl.f).
 
 </section>
 
@@ -149,7 +149,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DRSCL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DRSCL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

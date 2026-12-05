@@ -223,7 +223,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunmr3()` corresponds to the reference LAPACK routine [`ZUNMR3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunmr3.f).
+-   `zunmr3()` corresponds to the reference LAPACK routine [`ZUNMR3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunmr3.f).
 -   `A` contains the meaningful trailing `l`-vectors of the Householder reflectors as returned by `ztzrzf`. When `trans === 'conjugate-transpose'`, the scalar factor `tau(i)` is replaced by its complex conjugate before the reflector is applied.
 
 </section>
@@ -255,7 +255,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNMR3`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNMR3`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

@@ -9,6 +9,11 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 
+# The reference release (data/reference.json; ticket 0137): LAPACK under SRC/
+# and INSTALL/, the reference BLAS of the same release under BLAS/SRC/.
+REF_VERSION=$(sed -n 's/.*"lapack": *"\([^"]*\)".*/\1/p' "$ROOT_DIR/data/reference.json")
+REF_DIR="$ROOT_DIR/data/lapack-${REF_VERSION}"
+
 PACKAGE="$1"; shift
 ROUTINE="$1"; shift
 
@@ -38,9 +43,9 @@ fi
 
 # Determine the original source file for this routine
 if [ "$PACKAGE" = "blas" ]; then
-  ORIGINAL_SOURCE="$ROOT_DIR/data/BLAS-3.12.0/${ROUTINE}.f"
+  ORIGINAL_SOURCE="$REF_DIR/BLAS/SRC/${ROUTINE}.f"
 elif [ "$PACKAGE" = "lapack" ]; then
-  ORIGINAL_SOURCE="$ROOT_DIR/data/lapack-3.12.0/SRC/${ROUTINE}.f"
+  ORIGINAL_SOURCE="$REF_DIR/SRC/${ROUTINE}.f"
 elif [ "$PACKAGE" = "arpack" ]; then
   ORIGINAL_SOURCE="$ROOT_DIR/data/arpack-ng-3.9.1/SRC/${ROUTINE}.f"
   # dsband and the other example drivers live under EXAMPLES/BAND.
@@ -54,11 +59,18 @@ fi
 INCLUDES=()
 [ "$PACKAGE" = "arpack" ] && INCLUDES=("-I" "$ROOT_DIR/data/arpack-ng-3.9.1")
 
-# Collect Fortran source files needed for linking
-SOURCES=("$UTILS_SRC" "$TEST_SRC")
+# Collect Fortran source files needed for linking. LAPACK's Fortran modules
+# (la_constants, la_xisnan) come first: every source goes to one gfortran
+# call, and a source that USEs a module must follow it. They are compiled
+# whether or not deps_<routine>.txt lists them (listed entries are skipped).
+LA_MODULES=()
+if [ "$PACKAGE" != "blas" ]; then
+  LA_MODULES=("$REF_DIR/SRC/la_constants.f90" "$REF_DIR/SRC/la_xisnan.F90")
+fi
+SOURCES=(${LA_MODULES[@]+"${LA_MODULES[@]}"} "$UTILS_SRC" "$TEST_SRC")
 
 if [ "$PACKAGE" = "blas" ]; then
-  BLAS_DIR="$ROOT_DIR/data/BLAS-3.12.0"
+  BLAS_DIR="$REF_DIR/BLAS/SRC"
   for f in "$BLAS_DIR"/*.f "$BLAS_DIR"/*.f90; do
     [ ! -f "$f" ] && continue
     # If source override, skip the original file for this routine
@@ -70,8 +82,8 @@ if [ "$PACKAGE" = "blas" ]; then
     SOURCES+=("$f")
   done
 elif [ "$PACKAGE" = "lapack" ]; then
-  BLAS_DIR="$ROOT_DIR/data/BLAS-3.12.0"
-  LAPACK_DIR="$ROOT_DIR/data/lapack-3.12.0/SRC"
+  BLAS_DIR="$REF_DIR/BLAS/SRC"
+  LAPACK_DIR="$REF_DIR/SRC"
   for f in "$BLAS_DIR"/*.f; do
     SOURCES+=("$f")
   done
@@ -83,6 +95,7 @@ elif [ "$PACKAGE" = "lapack" ]; then
       dep=$(echo "$dep" | xargs)  # trim whitespace
       [ -z "$dep" ] && continue
       [[ "$dep" == \#* ]] && continue
+      [ "$dep" = "la_constants" ] || [ "$dep" = "la_xisnan" ] && continue
       DEP_FILE="$LAPACK_DIR/${dep}.f"
       if [ -n "$SOURCE_OVERRIDE" ] && [ "$dep" = "$ROUTINE" ]; then
         continue
@@ -106,7 +119,7 @@ elif [ "$PACKAGE" = "lapack" ]; then
               SOURCES+=("$DEP_FILE_F90U")
             else
               # Also check INSTALL directory (e.g. dlamch)
-              INSTALL_FILE="$ROOT_DIR/data/lapack-3.12.0/INSTALL/${dep}.f"
+              INSTALL_FILE="$REF_DIR/INSTALL/${dep}.f"
               if [ -f "$INSTALL_FILE" ]; then
                 SOURCES+=("$INSTALL_FILE")
               else
@@ -128,11 +141,11 @@ elif [ "$PACKAGE" = "arpack" ]; then
   # UTIL helpers (arscnd, dvout, ...). Link all of BLAS, then resolve each
   # dependency in deps_<routine>.txt against arpack SRC/UTIL, then lapack
   # SRC/INSTALL. deps_<routine>.txt lists every non-BLAS routine needed.
-  BLAS_DIR="$ROOT_DIR/data/BLAS-3.12.0"
+  BLAS_DIR="$REF_DIR/BLAS/SRC"
   ARPACK_SRC="$ROOT_DIR/data/arpack-ng-3.9.1/SRC"
   ARPACK_UTIL="$ROOT_DIR/data/arpack-ng-3.9.1/UTIL"
-  LAPACK_DIR="$ROOT_DIR/data/lapack-3.12.0/SRC"
-  LAPACK_INSTALL="$ROOT_DIR/data/lapack-3.12.0/INSTALL"
+  LAPACK_DIR="$REF_DIR/SRC"
+  LAPACK_INSTALL="$REF_DIR/INSTALL"
   for f in "$BLAS_DIR"/*.f "$BLAS_DIR"/*.f90; do
     [ -f "$f" ] && SOURCES+=("$f")
   done
@@ -144,6 +157,7 @@ elif [ "$PACKAGE" = "arpack" ]; then
       dep=$(echo "$dep" | xargs)
       [ -z "$dep" ] && continue
       [[ "$dep" == \#* ]] && continue
+      [ "$dep" = "la_constants" ] || [ "$dep" = "la_xisnan" ] && continue
       if [ "$dep" = "$ROUTINE" ]; then
         continue  # already added as ORIGINAL_SOURCE (or via --source)
       fi
@@ -177,7 +191,11 @@ BINARY="$BUILD_DIR/test_${ROUTINE}"
 echo "Compiling test_${ROUTINE}..." >&2
 # -J writes (and searches for) Fortran .mod files in the per-routine build
 # directory, keeping parallel builds isolated.
-gfortran -O2 -cpp -ffixed-line-length-none -J "$BUILD_DIR" ${INCLUDES[@]+"${INCLUDES[@]}"} -o "$BINARY" "${SOURCES[@]}" 2>&1 >&2
+# -ffp-contract=off: no fused multiply-add. gfortran contracts a*b+c by
+# default where the CPU has FMA (arm64), so the fixtures depended on the
+# machine; without contraction they match x86-64 and the JS (which never
+# fuses) bit for bit (ticket 0121).
+gfortran -O2 -ffp-contract=off -cpp -ffixed-line-length-none -J "$BUILD_DIR" ${INCLUDES[@]+"${INCLUDES[@]}"} -o "$BINARY" "${SOURCES[@]}" 2>&1 >&2
 
 echo "Running test_${ROUTINE}..." >&2
 "$BINARY" > "$FIXTURE_OUT"

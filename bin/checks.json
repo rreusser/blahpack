@@ -231,6 +231,10 @@
 			"kind": "ticket",
 			"ticket": "0130"
 		},
+		"bin/reference.py": {
+			"kind": "tool",
+			"why": "the reference LAPACK version and source paths for the Python tools (data/reference.json)"
+		},
 		"bin/remove_goto.py": {
 			"kind": "tool",
 			"why": "translation pipeline: GOTO removal"

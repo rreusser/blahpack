@@ -117,7 +117,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dlat2s()` corresponds to the reference LAPACK routine [`DLAT2S`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlat2s.f).
+-   `dlat2s()` corresponds to the reference LAPACK routine [`DLAT2S`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlat2s.f).
 
 </section>
 
@@ -147,7 +147,7 @@ console.log( SA ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLAT2S`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLAT2S`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

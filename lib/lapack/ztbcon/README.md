@@ -154,7 +154,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztbcon()` corresponds to the reference LAPACK routine [`ZTBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztbcon.f).
+-   `ztbcon()` corresponds to the reference LAPACK routine [`ZTBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztbcon.f).
 
 </section>
 
@@ -188,7 +188,7 @@ console.log( 'info:', info, 'rcond:', RCOND[ 0 ] ); // eslint-disable-line no-co
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTBCON`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTBCON`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

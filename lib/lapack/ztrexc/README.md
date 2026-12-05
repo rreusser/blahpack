@@ -185,7 +185,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `ztrexc()` corresponds to the reference LAPACK routine [`ZTREXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/ztrexc.f).
+-   `ztrexc()` corresponds to the reference LAPACK routine [`ZTREXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrexc.f).
 
 </section>
 
@@ -229,7 +229,7 @@ console.log( info, reinterpret( T, 0 ), reinterpret( Q, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZTREXC`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZTREXC`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

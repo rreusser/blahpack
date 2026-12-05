@@ -172,6 +172,22 @@ program test_dsyevr
   call end_test()
 
   ! =====================================================
+  ! Test 7b: N=1 with LWORK = LIWORK = 1, the 3.12.1 minimum
+  ! (3.12.0 demanded 26 and 10)
+  ! =====================================================
+  N = 1
+  A(1,1) = -3.0d0
+  call DSYEVR('V', 'A', 'U', N, A, NMAX, VL, VU, IL, IU, ABSTOL, &
+              M, W, Z, NMAX, ISUPPZ, WORK, 1, IWORK, 1, INFO)
+  call begin_test('N1_minwork')
+  call print_int('N', N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call print_array('w', W, M)
+  call print_matrix('Z', Z, NMAX, N, M)
+  call end_test()
+
+  ! =====================================================
   ! Test 8: JOBZ='N', RANGE='V', UPLO='U'
   ! Eigenvalues only, value range, upper
   ! =====================================================

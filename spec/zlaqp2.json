@@ -2,7 +2,7 @@
 	"routine": "zlaqp2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLAQP2( M, N, OFFSET, A, LDA, JPVT, TAU, VN1, VN2,",
+	"signature": "SUBROUTINE ZLAQP2( M, N, OFFSET, A, LDA, JPVT, TAU, VN1, VN2, WORK )",
 	"returns": {
 		"kind": "array",
 		"param": "VN2"

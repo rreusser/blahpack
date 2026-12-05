@@ -2,7 +2,7 @@
 	"routine": "dla_gbrpvgrw",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION DLA_GBRPVGRW( N, KL, KU, NCOLS, AB,",
+	"signature": "DOUBLE PRECISION FUNCTION DLA_GBRPVGRW( N, KL, KU, NCOLS, AB, LDAB, AFB, LDAFB )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

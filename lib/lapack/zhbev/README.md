@@ -162,7 +162,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zhbev()` corresponds to the reference LAPACK routine [`ZHBEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zhbev.f).
+-   `zhbev()` corresponds to the reference LAPACK routine [`ZHBEV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhbev.f).
 
 </section>
 

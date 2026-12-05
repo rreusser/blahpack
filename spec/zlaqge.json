@@ -2,7 +2,7 @@
 	"routine": "zlaqge",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZLAQGE( M, N, A, LDA, R, C, ROWCND, COLCND, AMAX,",
+	"signature": "SUBROUTINE ZLAQGE( M, N, A, LDA, R, C, ROWCND, COLCND, AMAX, EQUED )",
 	"returns": {
 		"kind": "array",
 		"param": "A"

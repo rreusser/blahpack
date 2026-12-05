@@ -186,7 +186,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dsytrd()` corresponds to the reference LAPACK routine [`DSYTRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dsytrd.f).
+-   `dsytrd()` corresponds to the reference LAPACK routine [`DSYTRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytrd.f).
 
 </section>
 
@@ -227,7 +227,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DSYTRD`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DSYTRD`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

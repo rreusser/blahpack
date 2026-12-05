@@ -25,13 +25,11 @@ var path = require( 'path' );
 var H = require( '../../lint/lib/doc-health.cjs' );
 
 var ROOT = path.join( __dirname, '..', '..' );
+var REF = require( './../lib/reference.cjs' );
 var FORTRAN_DIRS = [
-	'data/lapack-3.12.0/SRC',
-	'data/lapack-3.12.0/INSTALL',
-	// LAPACK's bundled BLAS carries doxygen docs; some BLAS-3.12.0 copies have none.
-	'data/lapack-3.12.0/BLAS/SRC',
-	'data/BLAS-3.12.0',
-	'data/BLAS-3.12.0/SRC'
+	REF.SRC_REL,
+	REF.INSTALL_REL,
+	REF.BLAS_REL
 ];
 var ORDINAL = { '1': 'first', '2': 'second' };
 var OPTIONS = JSON.parse( fs.readFileSync( path.join( ROOT, 'spec', 'options.json' ), 'utf8' ) ).families;

@@ -274,7 +274,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtgsna()` corresponds to the reference LAPACK routine [`DTGSNA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtgsna.f).
+-   `dtgsna()` corresponds to the reference LAPACK routine [`DTGSNA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtgsna.f).
 -   The routine assumes the matrix pair `(A,B)` is already in generalized real Schur canonical form (upper quasi-triangular `A`, upper triangular `B`).
 -   For `job='eigenvalues'` or `'both'`, the left and right eigenvectors `VL` and `VR` must be provided (e.g. from `dtgevc`).
 -   The workspace must satisfy `lwork >= 2*N*(N+2)+16` when `job='eigenvectors'` or `'both'`; otherwise `lwork >= N` suffices.
@@ -338,7 +338,7 @@ console.log( 'M =', M[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTGSNA`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTGSNA`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

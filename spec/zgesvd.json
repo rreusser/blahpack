@@ -2,7 +2,7 @@
 	"routine": "zgesvd",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGESVD( JOBU, JOBVT, M, N, A, LDA, S, U, LDU, VT, LDVT,",
+	"signature": "SUBROUTINE ZGESVD( JOBU, JOBVT, M, N, A, LDA, S, U, LDU, VT, LDVT, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

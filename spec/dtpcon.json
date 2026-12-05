@@ -2,7 +2,7 @@
 	"routine": "dtpcon",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTPCON( NORM, UPLO, DIAG, N, AP, RCOND, WORK, IWORK,",
+	"signature": "SUBROUTINE DTPCON( NORM, UPLO, DIAG, N, AP, RCOND, WORK, IWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

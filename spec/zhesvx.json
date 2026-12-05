@@ -2,7 +2,7 @@
 	"routine": "zhesvx",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZHESVX( FACT, UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B,",
+	"signature": "SUBROUTINE ZHESVX( FACT, UPLO, N, NRHS, A, LDA, AF, LDAF, IPIV, B, LDB, X, LDX, RCOND, FERR, BERR, WORK, LWORK, RWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},
@@ -239,7 +239,7 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "MAX(1,2*N)",
+				"fortran": "LWKMIN",
 				"js": "max( 1, 2 * N )",
 				"source": "check"
 			},

@@ -26,11 +26,13 @@ import json
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference as ref  # noqa: E402  (data/reference.json; ticket 0137)
 
 ROOT = os.path.join( os.path.dirname( os.path.abspath( __file__ ) ), '..' )
 SOURCES = [
-	( 'lapack', os.path.join( ROOT, 'data', 'lapack-3.12.0', 'SRC' ) ),
-	( 'blas', os.path.join( ROOT, 'data', 'BLAS-3.12.0' ) ),
+	( 'lapack', ref.SRC ),
+	( 'blas', ref.BLAS ),
 	( 'arpack', os.path.join( ROOT, 'data', 'arpack-ng-3.9.1', 'SRC' ) ),
 ]
 

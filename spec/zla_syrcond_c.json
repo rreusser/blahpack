@@ -2,7 +2,7 @@
 	"routine": "zla_syrcond_c",
 	"package": "lapack",
 	"kind": "function",
-	"signature": "DOUBLE PRECISION FUNCTION ZLA_SYRCOND_C( UPLO, N, A, LDA, AF,",
+	"signature": "DOUBLE PRECISION FUNCTION ZLA_SYRCOND_C( UPLO, N, A, LDA, AF, LDAF, IPIV, C, CAPPLY, INFO, WORK, RWORK )",
 	"returns": {
 		"kind": "value",
 		"dtype": "float64"

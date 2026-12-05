@@ -197,7 +197,7 @@ for `null`.
 
 ## Notes
 
--   `dla_geamv()` corresponds to the reference LAPACK routine [`DLA_GEAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dla_geamv.f).
+-   `dla_geamv()` corresponds to the reference LAPACK routine [`DLA_GEAMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dla_geamv.f).
 -   Performs `y := alpha*|A|*|x| + beta*|y|` (or the transposed variant). Because all contributions are nonnegative, `y` is effectively rewritten in place with `|y|` when `beta != 0`.
 -   To protect against underflow, non-symbolic-zero components are perturbed by `(N+1)` times the underflow threshold. An entry is considered "symbolically zero" only when every multiplication contributing to it has a zero operand.
 -   This routine is primarily used in LAPACK error-bound computations (e.g., `dgerfsx`).
@@ -240,7 +240,7 @@ console.log( y ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLA_GEAMV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLA_GEAMV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

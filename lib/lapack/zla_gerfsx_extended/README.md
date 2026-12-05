@@ -440,7 +440,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zla_gerfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_GERFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zla_gerfsx_extended.f).
+-   `zla_gerfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_GERFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_gerfsx_extended.f).
 -   This routine is a private helper called from `zgerfsx` to perform iterative refinement of a complex general system of linear equations.
 -   The `prec_type` argument is accepted for API compatibility but is ignored: the JavaScript build has no XBLAS (extra-precision BLAS), so all residuals are computed at base double precision.
 
@@ -502,7 +502,7 @@ console.log( BERR_OUT ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZLA_GERFSX_EXTENDED`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZLA_GERFSX_EXTENDED`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

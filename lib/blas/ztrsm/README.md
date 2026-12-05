@@ -287,7 +287,7 @@ for `null`.
 
 ## Notes
 
--   `ztrsm()` corresponds to the reference BLAS routine [`ZTRSM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/ztrsm.f).
+-   `ztrsm()` corresponds to the reference BLAS routine [`ZTRSM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/ztrsm.f).
 
 </section>
 
@@ -339,7 +339,7 @@ console.log( reinterpret( out, 0 ) );
 
 ## Reference notes
 
-The mathematical description from the reference BLAS 3.12.0 source of `ZTRSM`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference BLAS 3.12.1 source of `ZTRSM`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

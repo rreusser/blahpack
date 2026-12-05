@@ -76,7 +76,7 @@ Performs complex division in real arithmetic, avoiding unnecessary overflow, usi
 
 ## Notes
 
--   `dladiv()` corresponds to the reference LAPACK routine [`DLADIV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dladiv.f).
+-   `dladiv()` corresponds to the reference LAPACK routine [`DLADIV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dladiv.f).
 
 </section>
 
@@ -111,7 +111,7 @@ console.log( out );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLADIV`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLADIV`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

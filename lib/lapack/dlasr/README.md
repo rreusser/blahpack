@@ -200,7 +200,7 @@ for `null`.
 
 ## Notes
 
--   `dlasr()` corresponds to the reference LAPACK routine [`DLASR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlasr.f).
+-   `dlasr()` corresponds to the reference LAPACK routine [`DLASR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasr.f).
 
 </section>
 
@@ -242,7 +242,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASR`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASR`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

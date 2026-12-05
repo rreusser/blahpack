@@ -2,7 +2,7 @@
 	"routine": "dorbdb2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DORBDB2( M, P, Q, X11, LDX11, X21, LDX21, THETA, PHI,",
+	"signature": "SUBROUTINE DORBDB2( M, P, Q, X11, LDX11, X21, LDX21, THETA, PHI, TAUP1, TAUP2, TAUQ1, WORK, LWORK, INFO )",
 	"returns": {
 		"kind": "info"
 	},

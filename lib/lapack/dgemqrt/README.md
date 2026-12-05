@@ -172,7 +172,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgemqrt()` corresponds to the reference LAPACK routine [`DGEMQRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgemqrt.f).
+-   `dgemqrt()` corresponds to the reference LAPACK routine [`DGEMQRT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgemqrt.f).
 -   The `WORK` buffer should provide at least `ldwork * nb` elements where `ldwork = max(1,N)` for `side='left'` or `max(1,M)` for `side='right'`. If the buffer is too small, an internal scratch array is allocated.
 -   `V` and `T` must come from a prior call to `dgeqrt` with the same block size `nb`.
 
@@ -233,7 +233,7 @@ console.log( C ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGEMQRT`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGEMQRT`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

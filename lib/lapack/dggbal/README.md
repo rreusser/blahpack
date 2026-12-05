@@ -238,7 +238,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dggbal()` corresponds to the reference LAPACK routine [`DGGBAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dggbal.f).
+-   `dggbal()` corresponds to the reference LAPACK routine [`DGGBAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggbal.f).
 
 </section>
 
@@ -275,7 +275,7 @@ console.log( 'ihi:', ihi[ 0 ] );   // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGGBAL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGGBAL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

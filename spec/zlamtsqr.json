@@ -172,11 +172,11 @@
 				"MAX(1,LWORK)"
 			],
 			"minLength": {
-				"fortran": "MAX(1,LW)",
-				"js": "max( 1, side === 'left' ? N * nb : M * nb )",
+				"fortran": "LWMIN",
+				"js": "min( min( M, N ), K ) === 0 ? 1 : max( 1, side === 'left' ? N * nb : M * nb )",
 				"source": "check"
 			},
-			"reference": "```text\n(workspace) COMPLEX*16 array, dimension (MAX(1,LWORK))\n```"
+			"reference": "(workspace) COMPLEX\\*16 array, dimension (MAX(1,`LWORK`)) On exit, if `INFO = 0`, `WORK(1)` returns the minimal `LWORK`."
 		},
 		{
 			"name": "lwork",
@@ -186,7 +186,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"of": "WORK",
-			"reference": "The dimension of the array `WORK`.\n\nIf `SIDE = 'L'`, $\\mathrm{LWORK} \\ge \\max (1,N) \\, \\mathrm{NB}$; if `SIDE = 'R'`, $\\mathrm{LWORK} \\ge \\max (1,\\mathrm{MB}) \\, \\mathrm{NB}$. If `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+			"reference": "The dimension of the array `WORK`. If $\\min (M,N,K) = 0$, $\\mathrm{LWORK} \\ge 1$. If `SIDE = 'L'`, $\\mathrm{LWORK} \\ge \\max (1,N \\, \\mathrm{NB})$. If `SIDE = 'R'`, $\\mathrm{LWORK} \\ge \\max (1,\\mathrm{MB} \\, \\mathrm{NB})$.\n\nIf `LWORK = -1`, then a workspace query is assumed; the routine only calculates the minimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
 		},
 		{
 			"name": "info",
@@ -273,7 +273,7 @@
 				"fortran": "MAX(1,NB)",
 				"js": "max( 1, nb )"
 			},
-			"fortran": "LDT.LT.MAX( 1, NB)",
+			"fortran": "LDT.LT.MAX( 1, NB )",
 			"js": "ldt < max( 1, nb )",
 			"rowMajor": null
 		},
@@ -293,14 +293,14 @@
 	],
 	"quickReturn": [
 		{
-			"fortran": "MIN(M,N,K).EQ.0",
+			"fortran": "MINMNK.EQ.0",
 			"js": "min( min( M, N ), K ) === 0"
 		},
 		{
 			"fortran": "(MB.LE.K).OR.(MB.GE.MAX(M,N,K))",
 			"js": "mb <= K || mb >= max( max( M, N ), K )",
 			"sets": [
-				"CALL ZGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO)"
+				"CALL ZGEMQRT( SIDE, TRANS, M, N, K, NB, A, LDA, T, LDT, C, LDC, WORK, INFO )"
 			]
 		}
 	],

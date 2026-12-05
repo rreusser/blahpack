@@ -283,7 +283,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dgsvj0()` corresponds to the reference LAPACK routine [`DGSVJ0`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgsvj0.f).
+-   `dgsvj0()` corresponds to the reference LAPACK routine [`DGSVJ0`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgsvj0.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
 </section>
@@ -356,7 +356,7 @@ console.log( 'sva =', sva );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGSVJ0`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGSVJ0`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

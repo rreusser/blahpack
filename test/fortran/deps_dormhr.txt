@@ -19,3 +19,4 @@ dlapy2
 ilaenv
 iparmq
 ieeeck
+dlarf1f

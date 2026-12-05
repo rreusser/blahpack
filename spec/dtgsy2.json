@@ -2,7 +2,7 @@
 	"routine": "dtgsy2",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DTGSY2( TRANS, IJOB, M, N, A, LDA, B, LDB, C, LDC, D,",
+	"signature": "SUBROUTINE DTGSY2( TRANS, IJOB, M, N, A, LDA, B, LDB, C, LDC, D, LDD, E, LDE, F, LDF, SCALE, RDSUM, RDSCAL, IWORK, PQ, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -82,6 +82,16 @@ program test_dsytrf_aa
   call print_int('info', info)
   call end_test()
 
+  ! Test 6b: N=1 with LWORK = 1, the 3.12.1 minimum (3.12.0 demanded 2)
+  a(1) = -4.0d0
+  ipiv = 0
+  call dsytrf_aa('U', 1, a, 1, ipiv, work, 1, info)
+  call begin_test('n_one_lwork_one')
+  call print_array('a', a, 1)
+  call print_int_array('ipiv', ipiv, 1)
+  call print_int('info', info)
+  call end_test()
+
   ! Test 7: 5x5 lower
   a = 0.0d0
   a(1) = 1.0d0; a(2) = -2.0d0; a(3) = 0.0d0; a(4) = 3.0d0; a(5) = 1.0d0

@@ -175,7 +175,7 @@ for `null`.
 
 ## Notes
 
--   `dlantb()` corresponds to the reference LAPACK routine [`DLANTB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlantb.f).
+-   `dlantb()` corresponds to the reference LAPACK routine [`DLANTB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlantb.f).
 
 </section>
 
@@ -222,7 +222,7 @@ console.log( 'Frobenius norm:', dlantb.strided( 'frobenius', 'upper', 'non-unit'
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLANTB`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLANTB`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

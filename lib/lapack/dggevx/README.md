@@ -432,7 +432,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dggevx()` corresponds to the reference LAPACK routine [`DGGEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dggevx.f).
+-   `dggevx()` corresponds to the reference LAPACK routine [`DGGEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggevx.f).
 -   Workspace (`WORK`, `IWORK`, `BWORK`) is allocated internally; there is no `LWORK` parameter.
 
 </section>
@@ -484,7 +484,7 @@ console.log( 'eigenvalue 1:', ALPHAR[ 1 ] / BETA[ 1 ] ); // eslint-disable-line 
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DGGEVX`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DGGEVX`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

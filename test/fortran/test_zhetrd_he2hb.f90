@@ -116,6 +116,29 @@ program test_zhetrd_he2hb
   call end_test()
 
   ! ------------------------------------------------------------------
+  ! Test 5b: N <= KD+1 with LWORK = 1 (LAPACK 3.12.1: LWMIN = 1 there;
+  ! 3.12.0 rejected it with INFO = -10). Also the LWORK = -1 query.
+  ! ------------------------------------------------------------------
+  N = 2
+  KD = 1
+  A2(1,1) = dcmplx(4.0d0, 0.0d0)
+  A2(1,2) = dcmplx(1.0d0, 1.0d0)
+  A2(2,1) = dcmplx(1.0d0, -1.0d0)
+  A2(2,2) = dcmplx(5.0d0, 0.0d0)
+  AB2 = dcmplx(0.0d0, 0.0d0)
+  TAU2 = dcmplx(0.0d0, 0.0d0)
+  call ZHETRD_HE2HB('U', N, KD, A2, 2, AB2, KD+1, TAU2, WORK, 1, INFO)
+  call begin_test('upper_n2_kd1_lwork1')
+  call print_int('info', INFO)
+  call print_array('AB', AB2_r, 2*(KD+1)*N)
+  call end_test()
+  call ZHETRD_HE2HB('U', N, KD, A2, 2, AB2, KD+1, TAU2, WORK, -1, INFO)
+  call begin_test('upper_n2_kd1_query')
+  call print_int('info', INFO)
+  call print_int('lwmin', int(dble(WORK(1))))
+  call end_test()
+
+  ! ------------------------------------------------------------------
   ! Test 6: UPLO='U', N=12, KD=4 (multiple panels)
   ! ------------------------------------------------------------------
   N = 12

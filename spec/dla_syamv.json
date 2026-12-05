@@ -2,7 +2,7 @@
 	"routine": "dla_syamv",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE DLA_SYAMV( UPLO, N, ALPHA, A, LDA, X, INCX, BETA, Y,",
+	"signature": "SUBROUTINE DLA_SYAMV( UPLO, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY )",
 	"returns": {
 		"kind": "array",
 		"param": "y"

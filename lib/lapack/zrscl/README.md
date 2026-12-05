@@ -107,7 +107,7 @@ for `null`.
 
 ## Notes
 
--   `zrscl()` corresponds to the reference LAPACK routine [`ZRSCL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zrscl.f).
+-   `zrscl()` corresponds to the reference LAPACK routine [`ZRSCL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zrscl.f).
 
 </section>
 
@@ -141,7 +141,7 @@ console.log( 'Result: [%s]', view.join( ', ' ) ); // eslint-disable-line no-cons
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZRSCL`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZRSCL`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

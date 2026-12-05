@@ -206,7 +206,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dorbdb5()` corresponds to the reference LAPACK routine [`DORBDB5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dorbdb5.f).
+-   `dorbdb5()` corresponds to the reference LAPACK routine [`DORBDB5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorbdb5.f).
 -   `dorbdb5` differs from `dorbdb6` in that, when the orthogonalization collapses to zero, `dorbdb5` searches the standard basis vectors `e_1, ..., e_(m1+m2)` (X1 partition first) and returns the first one that is orthogonal to range(Q).
 -   `dorbdb5` is used as a kernel inside the LAPACK CS Decomposition (CSD) family of routines (notably `dorbdb1`-`dorbdb4`).
 
@@ -247,7 +247,7 @@ console.log( 'X2 =', Array.prototype.slice.call( X2 ) );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DORBDB5`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DORBDB5`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

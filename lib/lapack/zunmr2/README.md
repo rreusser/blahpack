@@ -219,7 +219,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zunmr2()` corresponds to the reference LAPACK routine [`ZUNMR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zunmr2.f).
+-   `zunmr2()` corresponds to the reference LAPACK routine [`ZUNMR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunmr2.f).
 
 </section>
 
@@ -281,7 +281,7 @@ console.log( reinterpret( C, 0 ) ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZUNMR2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZUNMR2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 
@@ -320,7 +320,7 @@ as returned by ZGERQF. Q is of order m if `SIDE = 'L'` and of order n if `SIDE =
 ## See also
 
 -   Other precisions: [`dormr2`](../dormr2)
--   Calls: [`zlacgv`](../zlacgv), [`zlarf`](../zlarf)
+-   Calls: [`zlacgv`](../zlacgv), [`zlarf1l`](../zlarf1l)
 -   Called by: [`zggsvp3`](../zggsvp3), [`zunmrq`](../zunmrq)
 
 </section>

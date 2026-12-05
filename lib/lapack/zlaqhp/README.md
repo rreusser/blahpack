@@ -124,7 +124,7 @@ zlaqhp.strided(
 
 ## Notes
 
--   `zlaqhp()` corresponds to the reference LAPACK routine [`ZLAQHP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zlaqhp.f).
+-   `zlaqhp()` corresponds to the reference LAPACK routine [`ZLAQHP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqhp.f).
 
 </section>
 

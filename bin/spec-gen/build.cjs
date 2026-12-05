@@ -54,6 +54,7 @@ var VECTOR_ALIASES = { 'DX': 'x', 'DY': 'y', 'SX': 'x', 'SY': 'y', 'ZX': 'x', 'Z
 // not established (the row-major bound is then not generated).
 var COLS = {
 	'gemm': { 'LDA': "transa === 'no-transpose' ? K : M", 'LDB': "transb === 'no-transpose' ? N : K" },
+	'gemmtr': { 'LDA': "transa === 'no-transpose' ? K : N", 'LDB': "transb === 'no-transpose' ? N : K" },
 	'symm': { 'LDA': "side === 'left' ? M : N" },
 	'hemm': { 'LDA': "side === 'left' ? M : N" },
 	'trmm': { 'LDA': "side === 'left' ? M : N" },

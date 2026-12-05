@@ -161,7 +161,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `zgbcon()` corresponds to the reference LAPACK routine [`ZGBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/zgbcon.f).
+-   `zgbcon()` corresponds to the reference LAPACK routine [`ZGBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgbcon.f).
 
 </section>
 
@@ -219,7 +219,7 @@ console.log( info, rcond[ 0 ] ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `ZGBCON`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `ZGBCON`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

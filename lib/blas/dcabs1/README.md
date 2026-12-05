@@ -48,7 +48,7 @@ dcabs1.strided( z ) → number
 
 ## Notes
 
--   `dcabs1()` corresponds to the reference BLAS routine [`DCABS1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dcabs1.f).
+-   `dcabs1()` corresponds to the reference BLAS routine [`DCABS1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dcabs1.f).
 
 </section>
 

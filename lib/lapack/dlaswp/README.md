@@ -117,7 +117,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ## Notes
 
--   `dlaswp()` corresponds to the reference LAPACK routine [`DLASWP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaswp.f).
+-   `dlaswp()` corresponds to the reference LAPACK routine [`DLASWP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaswp.f).
 -   The pivot index for row `k` is stored at `IPIV[ o + k*strideIPIV ]`, where `o` is `0` for a positive stride and `k2*|strideIPIV|` for a negative stride.
 -   If `inck < 0`, the pivots are applied in reverse order (from `k2` down to `k1`); otherwise, they are applied in order (from `k1` up to `k2`).
 
@@ -156,7 +156,7 @@ console.log( A ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DLASWP`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DLASWP`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

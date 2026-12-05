@@ -2,7 +2,7 @@
 	"routine": "zgbtrs",
 	"package": "lapack",
 	"kind": "subroutine",
-	"signature": "SUBROUTINE ZGBTRS( TRANS, N, KL, KU, NRHS, AB, LDAB, IPIV, B, LDB,",
+	"signature": "SUBROUTINE ZGBTRS( TRANS, N, KL, KU, NRHS, AB, LDAB, IPIV, B, LDB, INFO )",
 	"returns": {
 		"kind": "info"
 	},

@@ -157,7 +157,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtzrzf()` corresponds to the reference LAPACK routine [`DTZRZF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtzrzf.f).
+-   `dtzrzf()` corresponds to the reference LAPACK routine [`DTZRZF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtzrzf.f).
 
 </section>
 
@@ -217,7 +217,7 @@ console.log( 'A (R || V): ' + A );
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTZRZF`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTZRZF`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

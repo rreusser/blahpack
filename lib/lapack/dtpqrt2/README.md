@@ -170,7 +170,7 @@ The reference documents `INFO` as:
 
 ## Notes
 
--   `dtpqrt2()` corresponds to the reference LAPACK routine [`DTPQRT2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtpqrt2.f).
+-   `dtpqrt2()` corresponds to the reference LAPACK routine [`DTPQRT2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtpqrt2.f).
 -   `A` is an `N`-by-`N` upper triangular matrix; on exit it contains the upper triangular factor `R`.
 -   `B` is an `M`-by-`N` pentagonal matrix whose first `M - l` rows are rectangular and whose last `l` rows form an upper trapezoidal block; on exit it contains the Householder reflector representation `V`.
 -   `T` is the `N`-by-`N` upper triangular factor of the compact-WY block reflector.
@@ -210,7 +210,7 @@ console.log( 'T    =', T ); // eslint-disable-line no-console
 
 ## Reference notes
 
-The mathematical description from the reference LAPACK 3.12.0 source of `DTPQRT2`. Indices are the 1-based Fortran indices of the source.
+The mathematical description from the reference LAPACK 3.12.1 source of `DTPQRT2`. Indices are the 1-based Fortran indices of the source.
 
 ### Purpose
 

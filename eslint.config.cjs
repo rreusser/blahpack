@@ -125,7 +125,11 @@ var TEST_LANGUAGE = {
 var TEST_RULES = {
 	// A failure guarded by a comparison that is false on NaN never fires on a
 	// NaN result (T2a; ticket 0081).
-	'no-nan-blind-comparison': 'error'
+	'no-nan-blind-comparison': 'error',
+
+	// A max(|expected|, 1) denominator is an absolute check below 1, so small
+	// outputs go unchecked (T1; ticket 0145).
+	'no-unit-floor-tolerance': 'error'
 };
 
 module.exports = [

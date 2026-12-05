@@ -1,9 +1,10 @@
 ---
 id: 0145
 title: Fixture comparators divide by max(|expected|, 1), so small outputs such as backward errors go unchecked
-status: open
+status: resolved
 area: tests
 opened: 2026-12-05
+resolved: 2026-12-05
 ---
 
 ## Problem
@@ -25,3 +26,7 @@ grep -rn 'Math.max( Math.abs( expected ), 1' lib/lapack/zla_porfsx_extended/test
 ## Direction
 
 Compare exactly (CONVENTIONS T1) where the module is bit-exact, and relative to `|expected|` elsewhere. Where an output is noise by nature (a backward error at rounding level above a reordered kernel, ticket 0133), compare an invariant instead, such as `berr <= c·eps`, and say why. A lint rule could flag the `max(|expected|, 1)` denominator. Converting 737 files needs a sweep that reports which modules become exact, which need an invariant, and which expose real bugs.
+
+## Resolution
+
+Every max(|x|, 1) denominator in module tests (914 sites, 882 files; plus dormtr and dlaqr4 by hand) now divides by |x|, with 1 only when x is 0. The new lint rule blahpack/no-unit-floor-tolerance (lint/rules/, enabled for test files, named under T1) keeps it out. Of the 810 modules touched, 717 passed the pure relative comparison unchanged. The other 93 failed only on rounding-level values, and each got the strictest check its outputs meet: (1) array outputs whose mathematically zero or small entries differ by rounding (ticket 0133) compare normwise, each error divided by the array's largest |expected|, keeping each test's tol (76 modules); (2) error bounds and backward errors (ferr, berr, err_bnds_*) agree within a factor of 2, and a bound below eps must stay below eps (16 modules, helper assertBoundClose). Two genuine test defects surfaced: dlarrb's twist_set case passed WGAP(3) = 0 where the Fortran test silently inherited 1.5 from an earlier case (JS and Fortran now both set it; fixture unchanged, now bit-exact), and zsprfs's fixture tests never compared the refined solution X (now compared). No library defect was found. All 3,260 test files of the 810 modules pass.

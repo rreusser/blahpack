@@ -25,6 +25,10 @@ program test_dlasd7
   M = N + SQRE
   ALPHA = 0.5D0
   BETA = 0.3D0
+  ! DLASD7 sets C and S only when it applies a rotation; zero them so the printed values do
+  ! not come from uninitialized memory (ticket 0121).
+  C = 0.0D0
+  S = 0.0D0
 
   ! Initialize D (singular values for two subproblems)
   D(1) = 1.0D0

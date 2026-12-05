@@ -73,6 +73,18 @@ contains
     tol = 0.0d0
     info = 0
     ido = 0
+    ! Zero everything printed, so nothing comes from uninitialized memory: the
+    ! first case printed an unset sigma, and dsaupd leaves ipntr(8:10) unset
+    ! (ticket 0121).
+    sigma = 0.0d0
+    ipntr = 0
+    v = 0.0d0
+    workl = 0.0d0
+    workd = 0.0d0
+    resid = 0.0d0
+    d = 0.0d0
+    z = 0.0d0
+    select = .false.
 
     iparam = 0
     iparam(1) = 1     ! exact shifts

@@ -87,6 +87,9 @@
 		"bin/codemod-license.mjs": {
 			"kind": "gate"
 		},
+		"bin/sync-fixtures.mjs": {
+			"kind": "gate"
+		},
 		"bin/codemod-builtin-math.mjs": {
 			"kind": "gate"
 		},

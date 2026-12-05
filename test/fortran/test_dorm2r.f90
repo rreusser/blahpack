@@ -17,6 +17,14 @@ program test_dorm2r
   TAU = 0.0d0
   call dgeqr2(4, 3, A, 4, TAU, WORK, info)
 
+  ! The factor every case applies. A is rank 2, so the third reflector comes
+  ! from rounding noise and depends on the LAPACK release; the JS test reads
+  ! it from here instead of keeping its own copy (ticket 0121).
+  call begin_test('qr_factor')
+  call print_array('A', A, 16)
+  call print_array('TAU', TAU, 3)
+  call end_test()
+
   ! Test 1: Left, No transpose: C := Q * C where C = I_4
   C = 0.0d0
   C(1,1) = 1.0d0; C(2,2) = 1.0d0; C(3,3) = 1.0d0; C(4,4) = 1.0d0

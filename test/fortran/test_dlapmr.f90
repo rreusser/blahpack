@@ -13,6 +13,11 @@ program test_dlapmr
   ! Row i goes to position K(i):
   !   row 1 -> pos 3, row 2 -> pos 1, row 3 -> pos 4, row 4 -> pos 2
   ! =====================================================
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  X = 0.0d0
+  K = 0
+
   M = 4
   N = 3
 

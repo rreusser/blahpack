@@ -10,6 +10,15 @@ program test_zhesv
   integer :: IPIV(NMAX), INFO, n, nrhs
 
   ! Test 1: Upper, 4x4 Hermitian, 1 RHS
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  B = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+  A_r = 0.0d0
+  B_r = 0.0d0
+  IPIV = 0
+
   n = 4
   nrhs = 1
   A = (0.0d0, 0.0d0)

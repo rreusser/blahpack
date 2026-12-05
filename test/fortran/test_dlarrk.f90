@@ -4,6 +4,13 @@ program test_dlarrk
   double precision :: d(10), e2(10), pivmin, reltol, gl, gu, w, werr
   integer :: n, iw, info
 
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  d = 0.0d0
+  e2 = 0.0d0
+  w = 0.0d0
+  werr = 0.0d0
+
   pivmin = 1.0d-300
   reltol = 1.0d-12
 

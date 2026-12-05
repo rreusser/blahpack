@@ -7,4 +7,4 @@
 {"name":"small_values","result": 2.00000000000000005E-300}
 {"name":"large_and_medium","result": 1.41421356237309517E+300}
 {"name":"small_and_medium","result": 1.41421356237309515E+000}
-{"name":"small_dominant","result": 4.50000000000000170E-154}
+{"name":"small_dominant","result": 4.49999999999999839E-154}

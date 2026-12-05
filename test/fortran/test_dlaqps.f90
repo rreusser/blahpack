@@ -10,6 +10,16 @@ program test_dlaqps
   double precision :: DNRM2
 
   ! Test 1: 4x3 matrix, NB=2
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = 0.0d0
+  TAU = 0.0d0
+  AUXV = 0.0d0
+  F = 0.0d0
+  VN1 = 0.0d0
+  VN2 = 0.0d0
+  JPVT = 0
+
   M = 4; N = 3; NB = 2; OFFSET = 0
   A = 0.0d0
   A(1,1) = 1.0d0; A(2,1) = 2.0d0; A(3,1) = 0.0d0; A(4,1) = 1.0d0

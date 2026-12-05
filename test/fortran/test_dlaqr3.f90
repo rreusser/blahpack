@@ -16,6 +16,25 @@ program test_dlaqr3
   integer(8) :: seed
 
   ! ---- Test 1: 6x6 upper Hessenberg, NW=3, expect deflation ----
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  H = 0.0d0
+  Z = 0.0d0
+  SR = 0.0d0
+  SI = 0.0d0
+  V = 0.0d0
+  T = 0.0d0
+  WV = 0.0d0
+  WORK = 0.0d0
+  H6 = 0.0d0
+  Z6 = 0.0d0
+  SR6 = 0.0d0
+  SI6 = 0.0d0
+  V6 = 0.0d0
+  T6 = 0.0d0
+  WV6 = 0.0d0
+  WORK6 = 0.0d0
+
   N = 6
   KTOP = 1
   KBOT = 6

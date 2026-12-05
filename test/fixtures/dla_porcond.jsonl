@@ -1,8 +1,8 @@
 {"name":"uplo_U_cmode_1","result": 4.06105457909343159E-001,"info":0}
 {"name":"uplo_L_cmode_1","result": 4.06105457909343159E-001,"info":0}
-{"name":"uplo_U_cmode_0","result": 5.24492234169653515E-001,"info":0}
+{"name":"uplo_U_cmode_0","result": 5.89086029521395660E-001,"info":0}
 {"name":"uplo_L_cmode_neg1","result": 3.09809456598447386E-001,"info":0}
 {"name":"n_eq_1","result": 1.00000000000000000E+000,"info":0}
 {"name":"n_eq_0","result": 1.00000000000000000E+000,"info":0}
 {"name":"uplo_U_cmode_neg1","result": 3.09809456598447386E-001,"info":0}
-{"name":"uplo_L_cmode_0","result": 5.24492234169653515E-001,"info":0}
+{"name":"uplo_L_cmode_0","result": 5.89086029521395660E-001,"info":0}

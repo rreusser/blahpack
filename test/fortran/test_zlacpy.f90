@@ -9,6 +9,13 @@ program test_zlacpy
   integer :: i, j, m, n
 
   ! ===== Test 1: Full copy 3x3 =====
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  B = (0.0d0, 0.0d0)
+  A_r = 0.0d0
+  B_r = 0.0d0
+
   m = 3
   n = 3
   do j = 1, n

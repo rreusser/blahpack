@@ -22,6 +22,10 @@ So fixture tests above these kernels need tolerances, and a tolerance cannot tel
 - **Ticket 0110's notes** list "rounding-level differences" as the largest class of surviving value mutants, and "a test-only reference-order summation mode for ddot and dnrm2" as tooling that would make the rest cheap.
 - **ddot and dasum were not optimizations but translation slips.** Their unrolled blocks computed `dtemp += ( a + b + ... )`, where the reference evaluates `DTEMP + a + b + ...` from left to right. Both are fixed in the ticket-0120 PR, with Fortran regression cases (`reference_order` in `test/fixtures/ddot.jsonl` and `test/fixtures/dasum.jsonl`).
 
+### 2026-12-04 (ticket 0121): dlaqr4 eigenvalue order
+
+- With every fixture rebuilt without fused arithmetic, `dlaqr4: 80x80 multishift` failed: the same spectrum (to 6.5e-15 relative) in a different order. Bisected with hex dumps of H after each DLAQR2 and DLAQR5 call, then of T and V inside the fourth DLAQR2 call (KBOT = 74): the first difference is dnrm2 of six entries in the first DLARFG of DLAQR2's DGEHRD (JS 0x3FC63C9F42F3AD47, reference 0x3FC63C9F42F3AD48). The one-ulp change flips a near-tied deflation and the eigenvalues come out in another order. With `bench/dnrm2-opt/variants/v0-reference.js` swapped in, all 19 tests of the old `test.strided.js` pass, unsorted. The test now compares that case's spectrum and cites this ticket; switching dnrm2 to the reference order would let it compare the order again.
+
 ## Reproduce
 
 ```bash

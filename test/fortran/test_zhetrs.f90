@@ -10,6 +10,17 @@ program test_zhetrs
   equivalence (B, B_r)
   integer :: IPIV(NMAX), INFO, n, LWORK, nrhs
 
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  Aorig = (0.0d0, 0.0d0)
+  B = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+  A_r = 0.0d0
+  B_r = 0.0d0
+  Ao_r = 0.0d0
+  IPIV = 0
+
   LWORK = NMAX * 32
 
   ! Test 1: Upper, 4x4, 1 RHS - Hermitian

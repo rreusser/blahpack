@@ -33,7 +33,6 @@ dlapy3
 ieeeck
 iparmq
 ilaenv
-xerbla
 disnan
 dladiv
 dlaisnan

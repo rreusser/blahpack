@@ -1,9 +1,9 @@
 {
   "name": "upper_identity",
   "csu": 1,
-  "snu": 0,
+  "snu": -0,
   "csv": 1,
-  "snv": 0,
+  "snv": -0,
   "csq": 1,
   "snq": 0
 }

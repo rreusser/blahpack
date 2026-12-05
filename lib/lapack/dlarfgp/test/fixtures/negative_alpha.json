@@ -1,6 +1,6 @@
 {
   "name": "negative_alpha",
-  "alpha": 5.0,
+  "alpha": 5,
   "tau": 1.6,
   "x": [
     -0.5

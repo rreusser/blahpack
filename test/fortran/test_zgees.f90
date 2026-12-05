@@ -15,6 +15,18 @@ program test_zgees
   ! ----------------------------
   ! Test 1: N=0 (quick return)
   ! ----------------------------
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  VS = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+  RWORK = 0.0d0
+  BWORK = .false.
+  A_r = 0.0d0
+  VS_r = 0.0d0
+  W_r = 0.0d0
+
   N = 0
   call ZGEES('V', 'N', select_none, N, A, NMAX, SDIM, W, VS, NMAX, &
              WORK, 10*NMAX, RWORK, BWORK, INFO)

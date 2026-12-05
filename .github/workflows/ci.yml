@@ -57,6 +57,8 @@ jobs:
         run: node bin/codemod-builtin-math.mjs --check
       - name: "No module imports a stdlib module that lib/util.js or a global replaces (fix: node bin/codemod-local-util.mjs --all)"
         run: node bin/codemod-local-util.mjs --check
+      - name: "Every per-case JSON fixture has its Fortran fixture's numbers (ticket 0121; fix: node bin/sync-fixtures.mjs)"
+        run: node bin/sync-fixtures.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint

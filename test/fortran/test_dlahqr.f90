@@ -17,6 +17,13 @@ program test_dlahqr
   !   [ 0   0   1   4 ]
   ! WANTT=true, WANTZ=true, ILO=1, IHI=4
   ! ---------------------------------------------------------------
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  H = 0.0d0
+  Z = 0.0d0
+  WR = 0.0d0
+  WI = 0.0d0
+
   N = 4
   H = 0.0d0
   H(1,1) = 4.0d0; H(1,2) = 3.0d0; H(1,3) = 2.0d0; H(1,4) = 1.0d0

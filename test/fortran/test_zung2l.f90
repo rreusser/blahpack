@@ -12,6 +12,14 @@ program test_zung2l
   ! =====================================================
   ! Test 1: 3x3 full Q (M=N=K=3), simple reflectors
   ! =====================================================
+  ! Zero every array first, so nothing printed comes from uninitialized
+  ! memory (ticket 0121).
+  A = (0.0d0, 0.0d0)
+  TAU = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+  A_r = 0.0d0
+  TAU_r = 0.0d0
+
   M = 3
   N = 3
   K = 3

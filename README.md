@@ -6,7 +6,7 @@
 
 Idiomatic JavaScript implementations of BLAS and LAPACK routines (hence the portmanteau "BLA"), translated from the Fortran reference implementations via an LLM (hence the resulting "BLAH").
 
-***WARNING:*** this library is *experimental*. It has yielded very good results in all cases I've tried. I have encountered minor bugs and inconsistencies and am working to increase test coverage and validate rigorously against the reference Fortran implementations. You have been warned. You should consider this useful but validate your work.
+***WARNING:*** *this library is **experimental**. It has yielded very good results in all cases I've tried. I have encountered minor bugs and inconsistencies and am working to increase test coverage and validate rigorously against the reference Fortran implementations. You have been warned. You should consider this useful but validate your work.*
 
 ## Install
 

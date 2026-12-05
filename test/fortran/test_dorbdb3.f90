@@ -81,6 +81,40 @@ program test_dorbdb3
   call end_test()
 
   ! ---------------------------------------------------------------------
+  ! Test 2b: M=10, P=7, Q=6. M-P=3 <= min(7,6,4). The second loop runs
+  ! for I=4,5,6 and its reflector applications to X11(I:P,I+1:Q) span
+  ! more than one row and column (the existing cases leave Q-I = 0 there).
+  ! ---------------------------------------------------------------------
+  m = 10
+  p = 7
+  q = 6
+  lwork = NMAX*NMAX
+
+  call zero_outputs(THETA, PHI, TAUP1, TAUP2, TAUQ1, NMAX)
+  call init_orthonormal_columns(X11, X21, p, m - p, q, NMAX, NMAX, 6)
+  call save_inputs(X11, X21, X11in, X21in, NMAX)
+
+  call DORBDB3(m, p, q, X11, NMAX, X21, NMAX, THETA, PHI, &
+               TAUP1, TAUP2, TAUQ1, WORK, lwork, info)
+
+  call begin_test('m10_p7_q6')
+  call print_int('info', info)
+  call print_array('THETA', THETA, q)
+  call print_array('PHI', PHI, m - p - 1)
+  call print_array('TAUP1', TAUP1, p)
+  call print_array('TAUP2', TAUP2, m - p)
+  call print_array('TAUQ1', TAUQ1, q)
+  call pack_matrix(X11in, NMAX, p, q, Apk)
+  call print_array('X11in', Apk, p * q)
+  call pack_matrix(X21in, NMAX, m - p, q, Apk)
+  call print_array('X21in', Apk, (m - p) * q)
+  call pack_matrix(X11, NMAX, p, q, Apk)
+  call print_array('X11', Apk, p * q)
+  call pack_matrix(X21, NMAX, m - p, q, Apk)
+  call print_array('X21', Apk, (m - p) * q)
+  call end_test()
+
+  ! ---------------------------------------------------------------------
   ! Test 3: Q=M-P (second loop empty). M=8, P=5, Q=3. M-P=3.
   ! Constraints: 3 <= min(5,3,5) ✓. Only first loop runs.
   ! ---------------------------------------------------------------------

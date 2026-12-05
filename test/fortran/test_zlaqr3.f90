@@ -170,4 +170,71 @@ program test_zlaqr3
   call print_array('SH', SH_r, 2*n)
   call end_test()
 
+  ! ==================================================================
+  ! Test: 5x5, NW=3, a huge deflated eigenvalue whose Schur vector mixes
+  ! all rows. The window H(3:5,3:5) has one eigenvalue near 1E10 and two
+  ! O(1) ones; with the spike S = H(3,2) = 1E-8 only the huge one deflates,
+  ! so the spike reflection changes every row of V and T(1:NS,1:JW).
+  ! ==================================================================
+  n = 5
+  ktop = 1
+  kbot = 5
+  nw = 3
+  iloz = 1
+  ihiz = 5
+  nh = nw
+  nv = n
+  lwork = n * n
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  SH = (0.0d0, 0.0d0)
+  V = (0.0d0, 0.0d0)
+  T = (0.0d0, 0.0d0)
+  WV = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0)
+
+  H(1,1) = (1.0d0, 0.0d0)
+  H(1,2) = (2.0d0, 1.0d0)
+  H(1,3) = (3.0d0, 0.0d0)
+  H(1,4) = (4.0d0, 0.0d0)
+  H(1,5) = (5.0d0, 0.0d0)
+  H(2,1) = (0.5d0, 0.0d0)
+  H(2,2) = (1.5d0, 0.0d0)
+  H(2,3) = (4.0d0, 0.0d0)
+  H(2,4) = (5.0d0, 0.0d0)
+  H(2,5) = (6.0d0, 0.0d0)
+  H(3,2) = (1.0d-8, 0.0d0)
+  H(3,3) = (3333333335.0d0, 0.0d0)
+  H(3,4) = (4714045207.0d0, 0.0d0)
+  H(3,5) = (0.5d0, 0.25d0)
+  H(4,3) = (4714045207.0d0, 0.0d0)
+  H(4,4) = (6666666667.0d0, 0.0d0)
+  H(4,5) = (0.7d0, 0.0d0)
+  H(5,4) = (1.0d0, 0.0d0)
+  H(5,5) = (3.0d0, 1.0d0)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAQR3(.TRUE., .TRUE., n, ktop, kbot, nw, H, ldh, iloz, ihiz, &
+               Z, ldz, ns, nd, SH, V, ldv, nh, T, ldt, nv, WV, ldwv, &
+               WORK, lwork)
+
+  call begin_test('5x5_nw3_huge_deflated_mixed')
+  call print_int('n', n)
+  call print_int('ns', ns)
+  call print_int('nd', nd)
+  do j = 1, n
+    do i = 1, n
+      Hpk((j-1)*n + i) = H(i,j)
+      Zpk((j-1)*n + i) = Z(i,j)
+    end do
+  end do
+  call print_array('H', Hpk_r, 2*n*n)
+  call print_array('Z', Zpk_r, 2*n*n)
+  call print_array('SH', SH_r, 2*n)
+  call end_test()
+
 end program

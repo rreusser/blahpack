@@ -457,4 +457,47 @@ program test_dlaqr2
   call print_array('SI', SI, N)
   call end_test()
 
+
+  ! ---- Test: a deflated eigenvalue whose Schur vector is not decoupled ----
+  ! The window H(3:5,3:5) has one eigenvalue near 1E10 and two O(1) ones, with
+  ! eigenvectors that mix all three rows. With the spike S = H(3,2) = 1E-8 only
+  ! the huge eigenvalue deflates (|S*V(1,k)| <= ULP*|T(k,k)|), so the
+  ! reflection of the spike (DLARF1F on all JW rows of V) changes V(JW,1:NS).
+  SR = 0.0d0; SI = 0.0d0
+  N = 5
+  KTOP = 1
+  KBOT = 5
+  NW = 3
+  WANTT = .true.
+  WANTZ = .true.
+  ILOZ = 1
+  IHIZ = 5
+  NH = 5
+  NV = 5
+  LWORK = 2000
+
+  H = 0.0d0
+  H(1,1) = 1.0d0; H(1,2) = 2.0d0; H(1,3) = 3.0d0; H(1,4) = 4.0d0; H(1,5) = 5.0d0
+  H(2,1) = 0.5d0; H(2,2) = 1.5d0; H(2,3) = 4.0d0; H(2,4) = 5.0d0; H(2,5) = 6.0d0
+  H(3,2) = 1.0d-8; H(3,3) = 3333333335.0d0; H(3,4) = 4714045207.0d0; H(3,5) = 0.5d0
+  H(4,3) = 4714045207.0d0; H(4,4) = 6666666667.0d0; H(4,5) = 0.7d0
+  H(5,4) = 1.0d0; H(5,5) = 3.0d0
+
+  Z = 0.0d0
+  do i = 1, N
+    Z(i,i) = 1.0d0
+  end do
+
+  call DLAQR2(WANTT, WANTZ, N, KTOP, KBOT, NW, H, MAXN, ILOZ, IHIZ, &
+              Z, MAXN, NS, ND, SR, SI, V, MAXN, NH, T, MAXN, NV, WV, MAXN, WORK, LWORK)
+
+  call begin_test('5x5 NW=3 huge deflated eigenvalue, mixed Schur vectors')
+  call print_int('ns', NS)
+  call print_int('nd', ND)
+  call print_matrix('H', H, MAXN, N, N)
+  call print_matrix('Z', Z, MAXN, N, N)
+  call print_array('SR', SR, N)
+  call print_array('SI', SI, N)
+  call end_test()
+
 end program

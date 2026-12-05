@@ -70,9 +70,10 @@ function evaluate( src, env ) {
 	return Math.max( 0, f( Math.min, Math.max, Math.abs, ...names.map( ( n ) => env[ n ] ) ) );
 }
 
-function shapeOf( p, env ) {
-	const exprs = ( p.role === 'matrix' ) ? [ p.rows.js, p.cols.js ] : [ p.length.js ];
-	return exprs.map( ( e ) => evaluate( logical( e ), env ) );
+// The shape the ndarray form gives an array: an output matrix's rows follow
+// its flags (lint/lib/spec.cjs `ndShape`, as bin/gen-ndarray.mjs sizes it).
+function shapeOf( spec, p, env ) {
+	return specLib.ndShape( spec, p ).map( ( e ) => evaluate( logical( e ), env ) );
 }
 
 // The parameter names of a function, from its source.
@@ -325,7 +326,7 @@ function checkNdarrayForm( test, o ) {
 		} );
 		const arrays = {};
 		for ( const p of [ ...inArrays, ...outArrays ] ) {
-			const shape = shapeOf( p, env );
+			const shape = shapeOf( spec, p, env );
 			const f = ( p.intent === 'out' ) ? Object.assign( fill( p, shape, rng ), { 'vals': new Float64Array( shape.reduce( ( a, b ) => a * b, 1 ) * DTYPE[ p.dtype ][ 2 ] ) } ) : fill( p, shape, rng );
 			// A generous leading dimension: any the wrapper's LD rule allows.
 			const ld = ( shape.length === 2 ) ? Math.max( 1, shape[ 0 ], ...dims.map( ( d ) => env[ d.name ] ) ) + 2 : shape[ 0 ];

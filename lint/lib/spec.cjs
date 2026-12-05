@@ -190,7 +190,122 @@ function optionValues( spec, fortran ) {
 	return ( fam ) ? all : null;
 }
 
+// The rows an output matrix needs for the given flags, as a JS expression,
+// read from its leading-dimension check when that check is guarded by flags
+// (dgesvd's `ldvt < 1 || (jobvt === 'all-rows' && ldvt < N) ||
+// (jobvt === 'economy' && ldvt < min( M, N ))` gives
+// `( jobvt === 'all-rows' ) ? N : ( jobvt === 'economy' ) ? min( M, N ) : 0`).
+// A flag combination no guard covers leaves the array unreferenced: 0 rows.
+// Null when the check is not of that form; the spec's `rows` then stands.
+function outputRows( spec, p ) {
+	var espree = require( 'espree' );
+	var flags = {};
+	var cases = [];
+	var ldp;
+	var chk;
+	var ast;
+	var ok = true;
+	if ( p.role !== 'matrix' || p.intent !== 'out' || !p.ld ) {
+		return null;
+	}
+	spec.params.forEach( function each( q ) {
+		if ( q.role === 'flag' ) {
+			flags[ q.name ] = true;
+		}
+		if ( q.fortran === p.ld ) {
+			ldp = q;
+		}
+	});
+	chk = ( spec.checks || [] ).filter( function f( c ) {
+		return c.param === p.ld && c.kind === 'expr' && c.js;
+	})[ 0 ];
+	if ( !ldp || !chk ) {
+		return null;
+	}
+	function src( n ) {
+		return chk.js.slice( n.range[ 0 ], n.range[ 1 ] );
+	}
+	function isLd( n ) {
+		return n.type === 'Identifier' && n.name === ldp.name;
+	}
+	function bound( n ) {
+		// `ld < X`: X, with Fortran's `max( 1, X )` storage minimum dropped.
+		if ( n.type !== 'BinaryExpression' || n.operator !== '<' || !isLd( n.left ) ) {
+			return null;
+		}
+		n = n.right;
+		if ( n.type === 'CallExpression' && n.callee.name === 'max' && n.arguments.length === 2 && n.arguments[ 0 ].type === 'Literal' && n.arguments[ 0 ].value === 1 ) {
+			n = n.arguments[ 1 ];
+		}
+		return n;
+	}
+	function onlyFlags( n ) {
+		var good = true;
+		( function walk( m ) {
+			var k;
+			if ( !m || typeof m.type !== 'string' ) {
+				return;
+			}
+			if ( m.type === 'Identifier' && !flags[ m.name ] ) {
+				good = false;
+			}
+			for ( k in m ) {
+				if ( k !== 'range' && m[ k ] && typeof m[ k ] === 'object' ) {
+					if ( Array.isArray( m[ k ] ) ) {
+						m[ k ].forEach( walk );
+					} else {
+						walk( m[ k ] );
+					}
+				}
+			}
+		})( n );
+		return good;
+	}
+	function term( n ) {
+		var b;
+		if ( n.type === 'LogicalExpression' && n.operator === '||' ) {
+			term( n.left );
+			term( n.right );
+			return;
+		}
+		// `ld < 1`: storage minimum only.
+		b = bound( n );
+		if ( b && b.type === 'Literal' && b.value === 1 ) {
+			return;
+		}
+		if ( n.type === 'LogicalExpression' && n.operator === '&&' && onlyFlags( n.left ) && ( b = bound( n.right ) ) ) {
+			cases.push( { 'test': src( n.left ), 'rows': src( b ) } );
+			return;
+		}
+		ok = false;
+	}
+	try {
+		ast = espree.parse( chk.js, { 'ecmaVersion': 2022, 'range': true } ).body[ 0 ].expression;
+	} catch ( err ) {
+		return null;
+	}
+	term( ast );
+	if ( !ok || !cases.length ) {
+		return null;
+	}
+	return cases.reduceRight( function f( rest, c ) {
+		return '( ' + c.test + ' ) ? ' + c.rows + ' : ' + rest;
+	}, '0' );
+}
+
+// The shape expressions (JS) of an array as the ndarray form sizes it: an
+// output matrix's rows follow its flags (outputRows); otherwise the spec's
+// rows/cols, or its length.
+function ndShape( spec, p ) {
+	if ( p.role === 'matrix' ) {
+		return [ outputRows( spec, p ) || ( p.rows && p.rows.js ), p.cols && p.cols.js ];
+	}
+	return [ p.length && p.length.js ];
+}
+
 module.exports = {
+	'outputRows': outputRows,
+	'ndShape': ndShape,
 	'optionValues': optionValues,
 	'SPEC_DIR': SPEC_DIR,
 	'load': load,

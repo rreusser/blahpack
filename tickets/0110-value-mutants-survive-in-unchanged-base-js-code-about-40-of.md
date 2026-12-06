@@ -84,3 +84,24 @@ Reproduce: rerun the command above (results are cached per module in `.cache/che
 ## Evidence 2026-12-05 (after ticket 0145's comparator fix)
 
 Re-run on the 17 refinement routines (`*rfs`, `*la_*rfsx_extended`), the highest-rate family above: 533 of 820 mutants survive, against 596 before ticket 0145 made their comparisons relative. Only 63 more are killed. The bounds are now compared within a factor of 2 (they are not bit-exact, ticket 0133), and most mutants in these routines move FERR/BERR by less than that or are repaired by the refinement iteration itself. Stricter comparison does not close this family. It needs inputs on which refinement takes several steps and the bounds are well above eps, compared bit for bit where the kernels allow (ticket 0133's reference-order summation mode would make that possible).
+
+## Evidence 2026-12-05 (wave 2: the scaled triangular solvers)
+
+Each module got dlatbs's reference battery: seeded Fortran cases over every UPLO × TRANS × DIAG × NORMIN across magnitude families that reach the overflow-scaling branches, compared bit for bit (`Object.is`) with x, scale and CNORM in a poisoned unit-stride layout and in a padded, strided, offset layout (row-major too for the full-storage routines), plus `run_given` cases found by fuzzing each surviving mutant against base.js and confirmed against the Fortran. 5 agents, about 1.07M tokens in all.
+
+| Module | Mutants | Survived before | Killed by new tests | Proven equivalent | Left |
+|---|---|---|---|---|---|
+| dlatps | 225 | 144 | 112 | 29 | 3 |
+| dlatrs | 225 | 126 | 94 | 32 | 0 |
+| zlatrs | 367 | 261 | 213 | 45 | 3 |
+| zlatps | 381 | 270 | 223 | 47 | 0 |
+| zlatbs | 370 | 257 | 213 | 43 | 1 |
+
+- **Real defect found and fixed:** zlatbs's lower no-transpose update took xmax from `i = j + izamax( N - j - 1, … x[ j + 1 ] … )`, one entry before the maximum (the reference has `I = J + IZAMAX( N-J, X( J+1 ), 1 )`), so the careful solve skipped rescalings the reference makes: battery case 721 returned scale 0.956 where the reference returns 4.8e-293. Both branches now add the `+ 1`, as dlatbs, zlatrs and zlatps already did (LEARNINGS.md, 2026-12-05).
+- **Rounding, not a defect (ticket 0133):** dlatrs's unscaled path calls the blocked JS dtrsv, which sums in a different order from the reference; about 197 of its 576 family cases take that path, and the test compares x there with JS dtrsv bit for bit and with the reference to 1e-13 normwise. Every scaled-path case of all five modules matches the reference bit for bit. Complex division (ticket 0143) never showed: the careful paths divide with zladiv.
+- **Left (7) are the same two shapes as dlatbs's 3:** deleting `grow = min( 1, … )` in the unit no-transpose growth bound (forces the careful path, which gives the same bits unless a guard fires while grow > SMLNUM, a rounding edge no search reached) and `tjj < 1` → `<=` in the transpose paths (differs only if |x_j| exceeds BIGNUM at a pivot of modulus exactly 1, which the CNORM guard prevents short of rounding). No proof under rounding and no input yet.
+- Two zlatps proofs hold only for finite inputs and say so (a NaN column norm, Inf/Inf), which the JSON fixtures cannot carry. zlatrs encodes an Inf CNORM input as -1 in its fixture for the same reason.
+- The batteries add 3.9 MB of fixtures across the six modules (dlatbs's 0.4 MB included).
+- **Still not measured:** dgesvd, zgesvd and dlaqr0 (`worker exit null`, see above).
+
+Reproduce: `node bin/value-mutants.mjs --summary dlatps dlatrs zlatrs zlatps zlatbs dlatbs` (1,784 mutants, 1,549 killed, 10 unexplained survivors: the 7 above and dlatbs's 3).

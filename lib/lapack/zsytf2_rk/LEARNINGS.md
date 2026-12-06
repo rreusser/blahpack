@@ -10,8 +10,13 @@
 - The SFMIN guard uses `CABS1(A(k,k)) >= SFMIN` — compare magnitude in
   the L1 norm, not the 2-norm.
 - The 2x2 update keeps `D12`, `D22`, `D11`, `T` all complex, and `WK`,
-  `WKM1` are complex. The formulas mirror `dsytf2_rk` structurally with
-  one complex multiply per factor.
+  `WKM1` are complex. Follow the reference expression by expression:
+  `WK = T*(D22*A(j,k) - A(j,k-1))`, then `A(i,j) - (A(i,k)/D12)*WK -
+  (A(i,k-1)/D12)*WKM1` (one complex division per term) and `A(j,k) = WK/D12`.
+  An earlier port folded `T/D12` into one factor first (the `zsytf2` form):
+  mathematically equal, but it rounded differently in 78 of 110 battery
+  cases, and with huge off-diagonals (|D12| ~ 1e300) T/D12 underflowed:
+  an L entry came out 0 where the reference has 4.5e248 (ticket 0110).
 - Diagonal entries of `A` remain fully complex — no imaginary-zeroing
   (that's Hermitian-only).
 

@@ -17,3 +17,7 @@ an entry: [docs/changelog.md](docs/changelog.md).
 - `dtrevc`: its underflow and overflow thresholds were `N` times too small, so
   for a `T` with entries near the underflow threshold (or eigenvectors near
   overflow) the eigenvectors differed from the reference.
+- `zsytf2_rk`, and through it `zsytrf_rk`: after a 2×2 pivot, updated the
+  rest of the matrix in a different order from the reference, so the factors
+  differed in the last bits, and with off-diagonal entries near `1e300` entries
+  of the factor underflowed to zero.

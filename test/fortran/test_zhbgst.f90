@@ -1,6 +1,16 @@
 program test_zhbgst
   use test_utils
+  use, intrinsic :: ieee_arithmetic
   implicit none
+  ! Battery (ticket 0110): every UPLO x VECT over (N, KA, KB) chosen to reach
+  ! both phases, the KA1/KB1 boundaries and the X updates.
+  integer :: iseed, ic, iu, iv, ik, ir, nb, kab, kbb
+  character :: cu, cv
+  double precision :: qnan
+  integer, parameter :: ncases = 22
+  integer, parameter :: cn(ncases) = (/ 1, 2, 2, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 10, 11, 12, 13, 14, 16, 3, 6 /)
+  integer, parameter :: cka(ncases) = (/ 0, 1, 1, 2, 1, 3, 2, 4, 2, 3, 2, 5, 3, 4, 6, 3, 2, 8, 4, 5, 6, 9 /)
+  integer, parameter :: ckb(ncases) = (/ 0, 0, 1, 2, 1, 1, 1, 4, 0, 3, 2, 2, 2, 1, 4, 3, 1, 8, 3, 2, 4, 3 /)
 
   integer :: INFO, N, KA, KB, LDAB, LDBB, LDX, I, J
 
@@ -663,5 +673,174 @@ program test_zhbgst
   call print_array('AB', AB_r, N * LDAB * 2)
   call print_array('X', X_r, N * LDX * 2)
   call end_test()
+
+  ! =====================================================================
+  ! Battery (ticket 0110): random Hermitian band A (complex entries of random
+  ! modulus and phase; the diagonal is given a nonzero imaginary part, which
+  ! the reference zeroes at the scaled diagonal and carries elsewhere), B =
+  ! Hermitian positive definite band factored by ZPBSTF, whose diagonal is
+  ! then given a nonzero imaginary part (the reference reads only DBLE of it).
+  ! The unused triangle and padding rows of AB and BB, the padding rows of X
+  ! and all of WORK and RWORK are NaN, so a read of any of them shows.
+  ! =====================================================================
+  qnan = ieee_value(0.0d0, ieee_quiet_nan)
+  iseed = 20261206
+  ic = 0
+  do iu = 1, 2
+    do iv = 1, 2
+      cu = 'U'; if (iu == 2) cu = 'L'
+      cv = 'N'; if (iv == 2) cv = 'V'
+      do ik = 1, ncases
+        call run_case(cu, cv, cn(ik), cka(ik), ckb(ik), mod(ik, 2), mod(ik / 2, 2), mod(ik / 4, 2))
+      end do
+      do ir = 1, 6
+        nb = 1 + int(18.0d0 * urand())
+        kab = int(dble(min(nb + 2, 9)) * urand())
+        kbb = int(dble(kab + 1) * urand())
+        call run_case(cu, cv, nb, kab, kbb, mod(ir, 2), mod(ir / 2, 2), 1)
+      end do
+    end do
+    ! Large N, VECT = 'N' (X is large).
+    call run_case(cu, 'N', 24, 6, 4, 1, 0, 0)
+    call run_case(cu, 'N', 30, 9, 5, 0, 1, 0)
+    call run_case(cu, 'N', 30, 3, 3, 0, 0, 0)
+    call run_case(cu, 'V', 20, 7, 5, 1, 1, 1)
+    ! N >= 4*KA with KB >= 2: the 1st-set rotations of phase 1 are generated
+    ! during the update (NRT > 0 with J2T > J2).
+    call run_case(cu, 'V', 14, 2, 2, 0, 1, 1)
+    call run_case(cu, 'V', 17, 3, 2, 1, 0, 0)
+    call run_case(cu, 'N', 20, 4, 4, 0, 0, 0)
+    call run_case(cu, 'N', 26, 2, 2, 1, 1, 0)
+  end do
+
+contains
+
+  double precision function urand()
+    ! Park-Miller minimal standard LCG, uniform in (0, 1).
+    iseed = int( mod( int(iseed, 8) * 16807_8, 2147483647_8 ) )
+    urand = dble(iseed) / 2147483647.0d0
+  end function
+
+  complex*16 function crand()
+    ! Random modulus in (0, 1) and phase in (0, 2*pi).
+    double precision :: r, t
+    r = urand()
+    t = 6.283185307179586d0 * urand()
+    crand = dcmplx(r * cos(t), r * sin(t))
+  end function
+
+  subroutine run_case(cu, cv, n, ka, kb, pa, pb, px)
+    ! pa, pb, px: pad LDAB by two, LDBB and LDX by one.
+    character, intent(in) :: cu, cv
+    integer, intent(in) :: n, ka, kb, pa, pb, px
+    complex*16 :: ab(12, 30), bb(12, 30), x(32, 30), ab0(12, 30), wk(30)
+    double precision :: rwk(30)
+    integer :: i, j, ldab, ldbb, ldx, inf, linf
+    character(len=80) :: nm
+    ldab = ka + 1 + 2 * pa
+    ldbb = kb + 1 + pb
+    ldx = 1
+    if (cv == 'V') ldx = n + px
+    ab = dcmplx(qnan, qnan)
+    bb = (0.0d0, 0.0d0)
+    do j = 1, n
+      do i = 1, n
+        if (cu == 'U' .and. i <= j .and. j - i <= ka) then
+          ab(ka + 1 + i - j, j) = crand()
+          if (i == j) ab(ka + 1, j) = dcmplx(2.0d0 * urand() - 1.0d0, 2.0d0 * urand() - 1.0d0)
+        else if (cu == 'L' .and. i >= j .and. i - j <= ka) then
+          ab(1 + i - j, j) = crand()
+          if (i == j) ab(1, j) = dcmplx(2.0d0 * urand() - 1.0d0, 2.0d0 * urand() - 1.0d0)
+        end if
+        if (cu == 'U' .and. i <= j .and. j - i <= kb) then
+          bb(kb + 1 + i - j, j) = crand()
+          if (i == j) bb(kb + 1, j) = dcmplx(dble(2 * kb + 1) + urand(), 0.0d0)
+        else if (cu == 'L' .and. i >= j .and. i - j <= kb) then
+          bb(1 + i - j, j) = crand()
+          if (i == j) bb(1, j) = dcmplx(dble(2 * kb + 1) + urand(), 0.0d0)
+        end if
+      end do
+    end do
+    call zpbstf(cu, n, kb, bb, 12, linf)
+    do j = 1, n
+      if (cu == 'U') bb(kb + 1, j) = dcmplx(dble(bb(kb + 1, j)), 0.25d0 + urand())
+      if (cu == 'L') bb(1, j) = dcmplx(dble(bb(1, j)), 0.25d0 + urand())
+      do i = 1, 12
+        if (i > kb + 1 .or. (cu == 'U' .and. i < kb + 2 - j) .or. &
+            (cu == 'L' .and. i > n + 1 - j)) bb(i, j) = dcmplx(qnan, qnan)
+      end do
+    end do
+    ab0 = ab
+    x = dcmplx(qnan, qnan)
+    wk = dcmplx(qnan, qnan)
+    rwk = qnan
+    call run_zhbgst(cv, cu, n, ka, kb, ab, ldab, bb, ldbb, x, ldx, wk, rwk, inf)
+    ic = ic + 1
+    write(nm, '(A,I0,A,A,A,I0,A,I0,A,I0)') 'battery_', ic, '_', cu, cv, n, '_', ka, '_', kb
+    call begin_test(nm)
+    call print_char('uplo', cu)
+    call print_char('vect', cv)
+    call print_int('N', n)
+    call print_int('ka', ka)
+    call print_int('kb', kb)
+    call print_int('LDAB', ldab)
+    call print_int('LDBB', ldbb)
+    call print_int('LDX', ldx)
+    call print_int('zpbstf_info', linf)
+    call print_packed('AB0', ab0, ldab, n)
+    call print_packed('BB', bb, ldbb, n)
+    call print_packed('AB', ab, ldab, n)
+    if (cv == 'V') call print_packed('X', x, ldx, n)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine
+
+  subroutine run_zhbgst(cv, cu, n, ka, kb, ab, ldab, bb, ldbb, x, ldx, wk, rwk, inf)
+    ! Packs the fixed-size arrays to the given leading dimensions and back.
+    character, intent(in) :: cu, cv
+    integer, intent(in) :: n, ka, kb, ldab, ldbb, ldx
+    complex*16, intent(inout) :: ab(12, 30), bb(12, 30), x(32, 30), wk(30)
+    double precision, intent(inout) :: rwk(30)
+    integer, intent(out) :: inf
+    complex*16 :: abp(12 * 30), bbp(12 * 30), xp(32 * 30)
+    integer :: i, j
+    do j = 1, n
+      do i = 1, ldab
+        abp(i + (j - 1) * ldab) = ab(i, j)
+      end do
+      do i = 1, ldbb
+        bbp(i + (j - 1) * ldbb) = bb(i, j)
+      end do
+      do i = 1, ldx
+        xp(i + (j - 1) * ldx) = x(i, j)
+      end do
+    end do
+    call zhbgst(cv, cu, n, ka, kb, abp, ldab, bbp, ldbb, xp, ldx, wk, rwk, inf)
+    do j = 1, n
+      do i = 1, ldab
+        ab(i, j) = abp(i + (j - 1) * ldab)
+      end do
+      do i = 1, ldx
+        x(i, j) = xp(i + (j - 1) * ldx)
+      end do
+    end do
+  end subroutine
+
+  subroutine print_packed(name, a, ld, n)
+    ! Prints an ld-by-n complex matrix as interleaved (re, im) pairs.
+    character(*), intent(in) :: name
+    integer, intent(in) :: ld, n
+    complex*16, intent(in) :: a(:, :)
+    double precision :: p(2 * 32 * 30)
+    integer :: i, j, k
+    do j = 1, n
+      do i = 1, ld
+        k = i + (j - 1) * ld
+        p(2 * k - 1) = dble(a(i, j))
+        p(2 * k) = dimag(a(i, j))
+      end do
+    end do
+    call print_array(name, p, 2 * ld * n)
+  end subroutine
 
 end program

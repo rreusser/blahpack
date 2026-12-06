@@ -170,3 +170,27 @@ Second wave of reference batteries, same method (seeded Fortran families over ev
 - dsytrf_rk's blocked path only runs for N > 64 (ilaenv NB = 64); its blocked cases use N = 65–70 built from an exact integer formula the test rebuilds.
 
 Reproduce: `node bin/value-mutants.mjs dlaln2 dlasy2 dlanv2 dsbgst dsytf2_rk dlasyf_rk dsytrf_rk`.
+
+## Evidence 2026-12-06 (twins: blocked eigenvectors, complex solvers, zhbgst, complex rk)
+
+Third wave of reference batteries, each built from its twin's.
+
+| Module | Survived before | Killed by new tests | Proven equivalent | Left |
+|---|---|---|---|---|
+| dtrevc3 | 113 | 72 | 41 | 0 |
+| ztrevc | 36 | 27 | 9 | 0 |
+| ztrevc3 | 36 | 22 | 14 | 0 |
+| ztrsyl | 51 | 47 | 4 | 0 |
+| zhbgst | 160 | 90 | 70 | 0 |
+| zsytf2_rk | 185 of 364 | (the fix rewrote the 2×2 update: now 358 mutants, 313 killed) | 45 | 0 |
+| zlasyf_rk | 82 | 52 | 30 | 0 |
+| zsytrf_rk | 15 | 9 | 6 | 0 |
+
+- Defects found and fixed (LEARNINGS 2026-12-06): zsytf2_rk's 2×2 update in zsytf2's folded form, which underflowed at extreme magnitudes; zlasyf_rk's `-CONE` as (-1, +0); zhbgst's rank-2 grouping; zlartv's grouping of c·x + s·y, which every caller (zhbgst, zhbtrd, zgbbrd) inherited.
+- ztrsyl: 7 of 145 cases differ through zlange's modulus (`cmplx.absAt`), ticket 0146; compared normwise until it is fixed.
+- dtrevc3: the unblocked back-transform differs by up to 2 ulps in 40 of 166 HOWMNY = 'B' cases through dgemv (ticket 0133); the blocked dgemm path matches bit for bit.
+- The `(-1, +0)` constant appears in 78 other modules: ticket 0147.
+
+zlartv's own tests killed neither of its 2 mutants; it now has a bit-for-bit reference case with sentinels (1 killed, 1 proven).
+
+Reproduce: `node bin/value-mutants.mjs dtrevc3 ztrevc ztrevc3 ztrsyl zhbgst zsytf2_rk zlasyf_rk zsytrf_rk zlartv`.

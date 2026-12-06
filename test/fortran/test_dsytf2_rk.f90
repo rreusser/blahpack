@@ -4,6 +4,12 @@ program test_dsytf2_rk
   double precision :: a(100)
   double precision :: e(10)
   integer :: ipiv(10), info
+  ! Battery (ticket 0110): every UPLO over input families that reach each
+  ! pivot choice of the rook search.
+  integer :: iseed, fam, ic, iu, ik, irep
+  character :: cu
+  integer, parameter :: ns(4) = (/ 3, 5, 8, 12 /)
+  integer, parameter :: ldx(4) = (/ 0, 1, 0, 2 /)
 
   ! Test 1: 4x4 symmetric tridiagonal, UPLO='L'
   a = 0.0d0
@@ -290,5 +296,239 @@ program test_dsytf2_rk
   call print_int_array('ipiv', ipiv, 5)
   call print_int('info', info)
   call end_test()
+
+  ! ========================================================================
+  ! Battery (ticket 0110): inputs are printed with the outputs; the unused
+  ! triangle and the rows past N are 0 here and poisoned by the JS test.
+  ! Families (entry): 1 diagonally dominant (1x1, no interchange); 2 zero
+  ! diagonal (2x2 pivots); 3 tiny diagonal; 4 log-spread off-diagonals and
+  ! small diagonal (the rook search loops); 5 one row/column of large
+  ! entries (the pivot is the first, middle or last row/column); 6 one zero
+  ! row/column (INFO > 0); 7 log-uniform over 1e-8..1e8; 8 small integers
+  ! (exact ties in |a_ij|); 9 every entry below SFMIN (the divide branch);
+  ! 10 log-uniform around SFMIN; 11 rank one from small integers (a zero
+  ! trailing column after the first step).
+  ! ========================================================================
+  iseed = 20261206
+  ic = 0
+  do fam = 1, 11
+    do iu = 1, 2
+      cu = 'U'; if (iu == 2) cu = 'L'
+      do ik = 1, 4
+        irep = mod(ik - 1, 3) + 1
+        call run_case(fam, irep, cu, ns(ik), ns(ik) + ldx(ik))
+      end do
+    end do
+  end do
+  call run_case(1, 1, 'U', 1, 1)
+  call run_case(1, 1, 'L', 1, 2)
+  call run_case(6, 1, 'U', 1, 1)
+  call run_case(6, 1, 'L', 1, 1)
+  call run_case(2, 1, 'U', 2, 3)
+  call run_case(2, 1, 'L', 2, 2)
+
+  ! Cases found by mutating base.js (ticket 0110): each one separates the
+  ! named mutant from the code. Tags give base.js line, occurrence, mutant.
+  ! ALPHA = (1 + SQRT(17)) / 8 = 0.6403882032022076 makes the exact ties.
+  call run_given('103-1-bnd', 'U', 2, (/ &
+    0.5d0, -1.0d0, -1.0d0, -0.6403882032022076d0 /))
+  call run_given('124-1-bnd', 'U', 4, (/ &
+    0.0d0, 2.0d0, -1.0d0, 0.0d0, &
+      2.0d0, 0.0d0, -2.0d0, -1.0d0, &
+      -1.0d0, -2.0d0, 1.2807764064044151d0, 0.0d0, &
+      0.0d0, -1.0d0, 0.0d0, 0.0d0 /))
+  call run_given('131-1-bnd', 'U', 2, (/ &
+    1.2807764064044151d0, 2.0d0, 2.0d0, 0.5d0 /))
+  call run_given('142-1-del', 'U', 4, (/ &
+    1.0d0, 3.0d0, 3.0d0, 1.0d0, &
+      3.0d0, 1.0d0, 2.0d0, 1.0d0, &
+      3.0d0, 2.0d0, 0.6403882032022076d0, -2.0d0, &
+      1.0d0, 1.0d0, -2.0d0, 1.0d0 /))
+  call run_given('277-1-bnd', 'L', 2, (/ &
+    -1.2807764064044151d0, 2.0d0, 2.0d0, -1.2807764064044151d0 /))
+  call run_given('294-1-bnd', 'L', 4, (/ &
+    0.5d0, 1.0d0, 2.0d0, 2.0d0, &
+      1.0d0, 1.2807764064044151d0, 3.0d0, 2.0d0, &
+      2.0d0, 3.0d0, 0.5d0, 3.0d0, &
+      2.0d0, 2.0d0, 3.0d0, -0.6403882032022076d0 /))
+  call run_given('300-1-bnd', 'L', 2, (/ &
+    0.0d0, 2.0d0, 2.0d0, -1.2807764064044151d0 /))
+  call run_given('303-1-bnd', 'L', 4, (/ &
+    0.0d0, 0.0d0, 2.0d0, 1.0d0, &
+      0.0d0, 0.5d0, 1.0d0, 3.0d0, &
+      2.0d0, 1.0d0, 0.0d0, 3.0d0, &
+      1.0d0, 3.0d0, 3.0d0, 0.0d0 /))
+  call run_given('309-1-del', 'L', 4, (/ &
+    -0.6403882032022076d0, 1.0d0, -2.0d0, 2.0d0, &
+      1.0d0, 0.0d0, -2.0d0, 3.0d0, &
+      -2.0d0, -2.0d0, 0.6403882032022076d0, 3.0d0, &
+      2.0d0, 3.0d0, 3.0d0, 0.0d0 /))
+
+contains
+
+  double precision function urand()
+    ! Park-Miller minimal standard LCG, uniform in (0, 1).
+    iseed = int( mod( int(iseed, 8) * 16807_8, 2147483647_8 ) )
+    urand = dble(iseed) / 2147483647.0d0
+  end function
+
+  double precision function sgnrand(lo, hi)
+    ! Random sign times 10**U(lo, hi).
+    double precision, intent(in) :: lo, hi
+    double precision :: ex
+    ex = lo + (hi - lo) * urand()
+    sgnrand = 10.0d0**ex
+    if (urand() < 0.5d0) sgnrand = -sgnrand
+  end function
+
+  double precision function moder()
+    moder = 2.0d0 * urand() - 1.0d0
+  end function
+
+  double precision function entry(f, isdiag, sp)
+    ! sp: this entry is in the family's special row/column.
+    integer, intent(in) :: f
+    logical, intent(in) :: isdiag, sp
+    entry = moder()
+    select case (f)
+    case (1)
+      if (isdiag) entry = sign(13.0d0 + urand(), urand() - 0.5d0)
+    case (2)
+      if (isdiag) entry = 0.0d0
+    case (3)
+      if (isdiag) entry = 1.0d-3 * moder()
+    case (4)
+      if (isdiag) then
+        entry = sgnrand(-3.0d0, -1.0d0)
+      else
+        entry = sgnrand(-3.0d0, 3.0d0)
+      end if
+    case (5)
+      if (isdiag) then
+        entry = 0.1d0 * moder()
+        if (sp) entry = 0.01d0 * moder()
+      else if (sp) then
+        entry = sgnrand(2.0d0, 3.0d0)
+      end if
+    case (6)
+      if (sp) entry = 0.0d0
+    case (7)
+      entry = sgnrand(-8.0d0, 8.0d0)
+    case (8)
+      entry = dble(nint(5.0d0 * urand() - 2.5d0))
+      if (isdiag) entry = dble(nint(3.0d0 * urand() - 1.5d0))
+    case (9)
+      entry = sgnrand(-312.0d0, -308.0d0)
+    case (10)
+      entry = sgnrand(-312.0d0, -300.0d0)
+    end select
+  end function
+
+  subroutine run_case(f, rep, cu, n, lda)
+    integer, intent(in) :: f, rep, n, lda
+    character, intent(in) :: cu
+    double precision :: s(12, 12), v(12)
+    integer :: i, j, jsp
+    character(len=64) :: nm
+    jsp = 1
+    if (rep == 2) jsp = (n + 1) / 2
+    if (rep == 3) jsp = n
+    s = 0.0d0
+    if (f == 11) then
+      do i = 1, n
+        v(i) = dble(nint(6.0d0 * urand() - 3.0d0))
+      end do
+      do j = 1, n
+        do i = 1, n
+          s(i, j) = v(i) * v(j)
+        end do
+      end do
+    else
+      do j = 1, n
+        do i = 1, j
+          s(i, j) = entry(f, i == j, i == jsp .or. j == jsp)
+          s(j, i) = s(i, j)
+        end do
+      end do
+    end if
+    write(nm, '(A,I0,A,I0,A,A)') '_f', f, 'r', rep, '_', cu
+    call finish(nm, cu, n, lda, s)
+  end subroutine
+
+  subroutine print_vals(name, arr, n)
+    ! print_array, with an infinity written as 1e999 (JSON.parse reads it
+    ! back as Infinity) and a NaN as the string "NaN".
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer :: i
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do i = 1, n
+      if (i > 1) write(*, '(A)', advance='no') ','
+      if (arr(i) /= arr(i)) then
+        write(*, '(A)', advance='no') '"NaN"'
+      else if (arr(i) > huge(arr(i))) then
+        write(*, '(A)', advance='no') '1e999'
+      else if (arr(i) < -huge(arr(i))) then
+        write(*, '(A)', advance='no') '-1e999'
+      else
+        write(*, '(ES25.17E3)', advance='no') arr(i)
+      end if
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
+
+  subroutine finish(tag, cu, n, lda, s)
+    ! Store the UPLO triangle of S with leading dimension LDA, factor, print.
+    character(*), intent(in) :: tag
+    integer, intent(in) :: n, lda
+    character, intent(in) :: cu
+    double precision, intent(in) :: s(12, 12)
+    double precision :: a0(196), af(196), ef(14)
+    integer :: i, j, inf, ip(14)
+    character(len=80) :: nm
+    a0 = 0.0d0
+    do j = 1, n
+      do i = 1, n
+        if ((cu == 'U' .and. i <= j) .or. (cu == 'L' .and. i >= j)) then
+          a0(i + (j - 1) * lda) = s(i, j)
+        end if
+      end do
+    end do
+    af = a0
+    ef = -7.0d0
+    ip = 0
+    call dsytf2_rk(cu, n, af, lda, ef, ip, inf)
+    ic = ic + 1
+    write(nm, '(A,I0,A)') 'battery_', ic, trim(tag)
+    call begin_test(nm)
+    call print_char('uplo', cu)
+    call print_int('N', n)
+    call print_int('lda', lda)
+    call print_vals('A0', a0, lda * n)
+    call print_vals('A', af, lda * n)
+    call print_vals('e', ef, n)
+    call print_int_array('ipiv', ip, n)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine
+
+  subroutine run_given(tag, cu, n, av)
+    ! A case found by mutating base.js (ticket 0110): the symmetric A as N*N,
+    ! column-major (only the UPLO triangle is used; stored with LDA = N + 1).
+    character(*), intent(in) :: tag
+    integer, intent(in) :: n
+    character, intent(in) :: cu
+    double precision, intent(in) :: av(*)
+    double precision :: s(12, 12)
+    integer :: i, j
+    s = 0.0d0
+    do j = 1, n
+      do i = 1, n
+        s(i, j) = av(i + (j - 1) * n)
+      end do
+    end do
+    call finish('_' // tag // '_' // cu, cu, n, n + 1, s)
+  end subroutine
 
 end program test_dsytf2_rk

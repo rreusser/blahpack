@@ -150,3 +150,23 @@ dlaqtr, dtrevc and dtrsyl now have reference batteries in the dlatbs style: real
 - Still to do in this family: dlaln2 (53 of 193 survive) and dlasy2 (23 of 116), the small block solvers all three call.
 
 Reproduce: `node bin/value-mutants.mjs dlaqtr dtrevc dtrsyl dlaln2 dlasy2`.
+
+## Evidence 2026-12-06 (block solvers, dsbgst, rk factorizations)
+
+Second wave of reference batteries, same method (seeded Fortran families over every flag combination, `run_given` cases per mutant, bit-for-bit comparison in a poisoned layout and a strided one).
+
+| Module | Survived before | Killed by new tests | Proven equivalent | Left |
+|---|---|---|---|---|
+| dlaln2 | 53 | 40 | 13 | 0 |
+| dlasy2 | 23 | 18 | 5 | 0 |
+| dlanv2 | 28 | 26 | 2 | 0 |
+| dsbgst | 538 | 468 | 70 | 0 |
+| dsytf2_rk | 102 | 59 | 43 | 0 |
+| dlasyf_rk | 70 | 42 | 28 | 0 |
+| dsytrf_rk | 15 | 9 | 6 | 0 |
+
+- One defect found and fixed (LEARNINGS 2026-12-06): dsbgst's upper phase-1 rotations were generated from the wrong column of AB, so C and X were wrong by O(1) for UPLO = 'U', KB >= 2, N >= about 4·KA. The old tests stopped at N = 8. dsbgv and dsbgvx inherited it.
+- dlasyf_rk (16 of 129 cases, up to 0.58 ulp of the largest entry) and dsytrf_rk (7 blocked cases at N = 65–67, up to 45 ulps through pivot growth) differ from the reference only through dgemv's summation order (ticket 0133); with the reference-order dgemv every case matches. Only those cases are compared to a tolerance, on A and E only.
+- dsytrf_rk's blocked path only runs for N > 64 (ilaenv NB = 64); its blocked cases use N = 65–70 built from an exact integer formula the test rebuilds.
+
+Reproduce: `node bin/value-mutants.mjs dlaln2 dlasy2 dlanv2 dsbgst dsytf2_rk dlasyf_rk dsytrf_rk`.

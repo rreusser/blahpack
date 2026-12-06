@@ -76,7 +76,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as espree from 'espree';
-import { moduleDir, selectRoutines, isWorker, workerMain, runCorpus } from './lib/corpus.mjs';
+import { moduleDir, selectRoutines, isWorker, workerMain, heartbeat, runCorpus } from './lib/corpus.mjs';
 
 const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..' );
 const EQUIV_PATH = path.join( ROOT, 'test', 'value-mutants.equivalent.json' );
@@ -394,6 +394,7 @@ async function runMutants( o ) {
 				'outcome': r.outcome,
 				'by': r.by
 			};
+			heartbeat();
 		}
 	};
 	await Promise.all( Array.from( { 'length': Math.max( 1, Math.min( o.concurrency || 1, o.mutants.length ) ) }, slot ) );

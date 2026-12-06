@@ -76,7 +76,7 @@ node bin/value-mutants.mjs dgeqlf          # lists each survivor with its site
 - Highest rate (≥ 20 mutants): the iterative-refinement family (`*rfs`, `*la_*rfsx_extended`) at 69–80% (ztbrfs 43/54, zporfs 29/37, zgerfs 32/41, zla_porfsx_extended 57/75), dlacon/zlacon 75%, dgees 80/106, dgeev 91/135. The refinement routines' outputs are backward errors and error bounds, which the `max(|expected|, 1)` comparators do not check (ticket 0145); fixing those comparators first should kill many of these.
 - Scaled triangular solvers (z/d latrs, latbs, latps): 56–71%, nearly all deleted statements in the overflow-scaling branches, which no test input reaches (see ticket 0044).
 - User-facing drivers: dgeev 91/135, dgees 80/106, dgges 80/134, dggev 51/111, dsyevr 37/70, zheevr 40/76, dgelss 143/313, dbdsqr 110/318, dlasq2 111/190, dhseqr 24/44, zgeev 35/89, dgels 18/96; dgesv, zgesv and dposv 0.
-- **Not measured:** dgesvd, zgesvd and dlaqr0 (`worker exit null`: the worker died without a result), so the most-called SVD drivers have no figure.
+- **Not measured then:** dgesvd, zgesvd and dlaqr0 (`worker exit null`); measured 2026-12-05 below.
 - At the pilot's cost (about 155k agent tokens a module), closing every gap by hand is out of reach; the tooling list above comes first.
 
 Reproduce: rerun the command above (results are cached per module in `.cache/checks/value-mutants/`), or `node bin/value-mutants.mjs --summary <routine>` for one module.
@@ -102,6 +102,21 @@ Each module got dlatbs's reference battery: seeded Fortran cases over every UPLO
 - **Left (7) are the same two shapes as dlatbs's 3:** deleting `grow = min( 1, … )` in the unit no-transpose growth bound (forces the careful path, which gives the same bits unless a guard fires while grow > SMLNUM, a rounding edge no search reached) and `tjj < 1` → `<=` in the transpose paths (differs only if |x_j| exceeds BIGNUM at a pivot of modulus exactly 1, which the CNORM guard prevents short of rounding). No proof under rounding and no input yet.
 - Two zlatps proofs hold only for finite inputs and say so (a NaN column norm, Inf/Inf), which the JSON fixtures cannot carry. zlatrs encodes an Inf CNORM input as -1 in its fixture for the same reason.
 - The batteries add 3.9 MB of fixtures across the six modules (dlatbs's 0.4 MB included).
-- **Still not measured:** dgesvd, zgesvd and dlaqr0 (`worker exit null`, see above).
+- **Still not measured** at the time: dgesvd, zgesvd and dlaqr0; measured below.
 
 Reproduce: `node bin/value-mutants.mjs --summary dlatps dlatrs zlatrs zlatps zlatbs dlatbs` (1,784 mutants, 1,549 killed, 10 unexplained survivors: the 7 above and dlatbs's 3).
+
+## Evidence 2026-12-05 (the unmeasured drivers)
+
+`worker exit null` on dgesvd, zgesvd and dlaqr0 was the corpus pool's fixed 30-minute limit per module (SIGKILL), not a crash. A corpus run gives each worker one CPU when the pool is full; dgesvd and zgesvd have 1,789 and 1,727 mutants, and dlaqr0's 217 take about 1,440 CPU-seconds (5.1 s tests, 16 per-mutant timeouts). bin/lib/corpus.mjs now kills a worker only after 30 minutes without a heartbeat, value-mutants beats after each mutant, and the error names the cause (no progress, a signal, or the exit code). Measured (26.6 min for the three):
+
+| Module | Mutants | Survived |
+|---|---|---|
+| dgesvd | 1,789 | 514 (29%) |
+| zgesvd | 1,727 | 466 (27%) |
+| dlaqr0 | 217 | 111 (51%) |
+
+- dgesvd and zgesvd: the 20 solve paths have 10–30% survivors each. The setup before them has most: 165 of 200 (dgesvd) and 137 of 178 (zgesvd), in the workspace-size computation (MAXWRK/MINWRK for each path), which no test compares with the reference's LWORK query.
+- dlaqr0 is the worst of the three (51%), like its sibling dlaqr4.
+
+Reproduce: `node bin/value-mutants.mjs --summary dgesvd zgesvd dlaqr0`.

@@ -120,3 +120,17 @@ Reproduce: `node bin/value-mutants.mjs --summary dlatps dlatrs zlatrs zlatps zla
 - dlaqr0 is the worst of the three (51%), like its sibling dlaqr4.
 
 Reproduce: `node bin/value-mutants.mjs --summary dgesvd zgesvd dlaqr0`.
+
+## Evidence 2026-12-05 (SVD driver workspace and scaling)
+
+dgesvd and zgesvd now test `computeWorkSize` and `computeMinWorkSize` against the reference on all 735 recorded calls each (`data/fortran-lwkopt.json`, the LWORK = -1 optimum; `data/fortran-lwmin.json`, the smallest LWORK accepted). The JS already matched every row. A second test runs a matrix scaled by 2^-600 and 2^600 (below SMLNUM, above BIGNUM) and checks that s scales exactly and U, VT do not change; deleting either rescale branch now fails it.
+
+| Module | Survived before | After |
+|---|---|---|
+| dgesvd | 514 | 456 |
+| zgesvd | 466 | 420 |
+
+- **The workspace helpers keep most of the setup survivors** (about 105 in dgesvd, 85 in zgesvd): `lworkOrgbr` and the `max( … )` terms feeding MAXWRK. Each is either a term another always dominates at this port's fixed ILAENV block sizes, or a branch its call sites never reach (`apply-Q` is always called with M >= K). These need equivalence proofs, not tests.
+- The rest (about 350 in dgesvd, 330 in zgesvd) are spread over the 20 solve paths, many of them `count-short` on callee dimensions; not yet triaged.
+
+Reproduce: `node bin/value-mutants.mjs --summary dgesvd zgesvd`.

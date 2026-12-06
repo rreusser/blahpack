@@ -7,6 +7,8 @@ program test_zlaqp2
   equivalence (A, A_r)
   equivalence (TAU, TAU_r)
   integer :: JPVT(6), i, j
+  double precision :: DZNRM2, VN1IN(6)
+  external DZNRM2
 
   ! Test 1: 3x3 matrix with column pivoting, offset=0
   ! A = [1+0i 2+1i 3+0i; 0+1i 1+0i 2+1i; 1+1i 0+0i 1+0i]
@@ -190,6 +192,31 @@ program test_zlaqp2
   call print_array('a', A_r, 48)
   call print_array('tau', TAU_r, 6)
   call print_int_array('jpvt', JPVT, 3)
+  call end_test()
+
+  ! Complex modulus (ticket 0146): the norm update divides ABS( A(OFFPI,J) )
+  ! (libm hypot) by VN1(J); VN1 starts from DZNRM2 and is printed as vn1_in
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (-0.8d0, -0.9d0); A(2,1) = (0.3d0, -0.6d0); A(3,1) = (0.1d0, 0.2d0)
+  A(1,2) = (-0.5d0, -1.0d0); A(2,2) = (-0.2d0, -0.2d0); A(3,2) = (0.3d0, -0.3d0)
+  A(1,3) = (1.0d0, -0.6d0); A(2,3) = (0.5d0, 0.7d0); A(3,3) = (0.0d0, 1.0d0)
+  JPVT = 0
+  do i = 1, 3
+    JPVT(i) = i
+  end do
+  do j = 1, 3
+    VN1(j) = DZNRM2(3, A(1,j), 1)
+    VN2(j) = VN1(j)
+    VN1IN(j) = VN1(j)
+  end do
+  call zlaqp2(3, 3, 0, A, 6, JPVT, TAU, VN1, VN2, WORK)
+  call begin_test('complex_modulus')
+  call print_array('vn1_in', VN1IN, 3)
+  call print_array('a', A_r, 36)
+  call print_array('tau', TAU_r, 6)
+  call print_int_array('jpvt', JPVT, 3)
+  call print_array('vn1', VN1, 3)
+  call print_array('vn2', VN2, 3)
   call end_test()
 
 end program

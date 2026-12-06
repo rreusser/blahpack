@@ -192,4 +192,25 @@ program test_zlatdf
   call print_scalar('rdscal', RDSCAL)
   call end_test()
 
+  ! ========================================
+  ! Complex modulus (ticket 0146): SPLUS and SMINU are sums of ABS of complex
+  ! entries (libm hypot); here they differ in the last bit, deciding RHS
+  ! ========================================
+  N = 2
+  Z(1,1) = (1.0d0, 0.0d0);  Z(1,2) = (0.2d0, -0.6d0)
+  Z(2,1) = (0.0d0, 0.0d0);  Z(2,2) = (1.0d0, 0.0d0)
+  IPIV(1) = 1; IPIV(2) = 2; JPIV(1) = 1; JPIV(2) = 2
+  RHS(1) = (0.5d0, 0.5d0);  RHS(2) = (0.0d0, 0.0d0)
+  RDSUM = 0.0d0; RDSCAL = 1.0d0
+  call ZLATDF(5, N, Z, NMAX, RHS, RDSUM, RDSCAL, IPIV, JPIV)
+
+  do i = 1, N
+    Rpk(i) = RHS(i)
+  end do
+  call begin_test('complex_modulus_lookahead')
+  call print_array('rhs', Rpk_r, 2*N)
+  call print_scalar('rdsum', RDSUM)
+  call print_scalar('rdscal', RDSCAL)
+  call end_test()
+
 end program

@@ -119,6 +119,39 @@ program test_ztrsna
   call print_int('info', INFO)
   call end_test()
 
+  ! ============================================================
+  ! Test 6: complex modulus (ticket 0146): SEP = ABS( T(1,1) ) and
+  ! S = ABS( PROD ) / ( RNRM*LNRM ) are libm hypot, not a scaled sqrt
+  ! ============================================================
+  N = 1
+  T(1,1) = (0.6d0, 0.7d0)
+  VL(1,1) = (1.0d0, 0.0d0)
+  VR(1,1) = (1.0d0, 0.0d0)
+  SELEC(1) = .TRUE.
+  S(1) = 0.0d0; SEP(1) = 0.0d0
+  call ZTRSNA('Both', 'All', SELEC, N, T, MAXN, VL, MAXN, VR, MAXN, S, SEP, MM, M, WORK, MAXN, RWORK, INFO)
+  call begin_test('N=1 complex modulus')
+  call print_array('S', S, 1)
+  call print_array('SEP', SEP, 1)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 2
+  T(1,1) = (0.6d0, 0.7d0); T(1,2) = (0.3d0, 0.1d0)
+  T(2,1) = (0.0d0, 0.0d0); T(2,2) = (2.0d0, -0.3d0)
+  VL(1,1) = (0.1d0, 0.4d0); VL(2,1) = (0.0d0, 0.0d0)
+  VL(1,2) = (0.0d0, 0.0d0); VL(2,2) = (1.0d0, 0.0d0)
+  VR(1,1) = (1.0d0, 0.0d0); VR(2,1) = (0.0d0, 0.0d0)
+  VR(1,2) = (0.0d0, 0.0d0); VR(2,2) = (1.0d0, 0.0d0)
+  S(1:2) = 0.0d0; SEP(1:2) = 0.0d0
+  call ZTRSNA('Eigenvalues', 'All', SELEC, N, T, MAXN, VL, MAXN, VR, MAXN, S, SEP, MM, M, WORK, MAXN, RWORK, INFO)
+  call begin_test('N=2 complex modulus')
+  call print_array('S', S, 2)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
 contains
 
   subroutine init_matrix(T, VL, VR)

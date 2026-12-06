@@ -152,4 +152,27 @@ program test_ztgsna
   call print_int('info', INFO)
   call end_test()
 
+  ! ============================================================
+  ! Test 6: complex modulus (ticket 0146): S and DIF of N=1 are
+  ! DLAPY2( ABS( A11 ), ABS( B11 ) ), complex ABS being libm hypot
+  ! ============================================================
+  N = 1
+  A = (0.0d0, 0.0d0); B = (0.0d0, 0.0d0)
+  VL = (0.0d0, 0.0d0); VR = (0.0d0, 0.0d0)
+  A(1,1) = (0.1d0, 0.1d0)
+  B(1,1) = (0.1d0, 0.4d0)
+  VL(1,1) = (1.0d0, 0.0d0)
+  VR(1,1) = (1.0d0, 0.0d0)
+  S = 0.0d0; DIFF = 0.0d0
+
+  call ZTGSNA('B', 'A', SEL, N, A, MAXN, B, MAXN, VL, MAXN, VR, MAXN, &
+              S, DIFF, MAXN, M, WORK, LWORK, IWORK, INFO)
+
+  call begin_test('N=1 complex modulus')
+  call print_array('S', S, N)
+  call print_array('DIF', DIFF, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
 end program test_ztgsna

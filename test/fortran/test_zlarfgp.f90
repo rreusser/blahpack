@@ -7,6 +7,8 @@ program test_zlarfgp
   equivalence (alpha, alpha_real)
   equivalence (tau, tau_real)
   equivalence (x, x_real)
+  double precision :: DLAMCH
+  external DLAMCH
 
   ! Test 1: basic case, n=3, positive real alpha, real x
   alpha = (3.0d0, 0.0d0)
@@ -182,6 +184,19 @@ program test_zlarfgp
   call print_array('alpha', alpha_real, 2)
   call print_array('tau', tau_real, 2)
   call print_array('x', x_real, 4)
+  call end_test()
+
+  ! Boundary of the tiny-TAU recovery: ABS( TAU ) = SMLNUM exactly (.LE.)
+  ! alpha = (1, SMLNUM), x = (2^-530, 0): TAU = (2^-1061, -SMLNUM), whose
+  ! modulus rounds to SMLNUM, so ZLARFGP takes the recovery branch
+  alpha = DCMPLX(1.0d0, DLAMCH('S') / DLAMCH('E'))
+  x(1) = DCMPLX(2.0d0**(-530), 0.0d0)
+  tau = (0.0d0, 0.0d0)
+  call zlarfgp(2, alpha, x, 1, tau)
+  call begin_test('zlarfgp_tau_at_smlnum')
+  call print_array('alpha', alpha_real, 2)
+  call print_array('tau', tau_real, 2)
+  call print_array('x', x_real, 2)
   call end_test()
 
 end program

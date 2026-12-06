@@ -364,4 +364,47 @@ program test_zlaic1
   call print_array('c', c_r, 2)
   call end_test()
 
+  ! ---- Complex modulus (ticket 0146): ABS( ALPHA ), ABS( GAMMA ), ABS( SINE ) are libm hypot ----
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.1d0, 0.4d0)
+  sest = 0.0d0
+  gamma_val = dcmplx(0.6d0, 0.7d0)
+
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('modulus_job1_sest0')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.6d0, 0.7d0)
+  sest = 2.5d0
+  gamma_val = dcmplx(0.1d0, 0.4d0)
+
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('modulus_job1_normal')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.1d0, 0.4d0)
+  sest = 2.5d0
+  gamma_val = dcmplx(0.6d0, 0.7d0)
+
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('modulus_job2_normal')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
 end program test_zlaic1

@@ -140,4 +140,29 @@ program test_zhetri2x
   call print_int('info', INFO)
   call end_test()
 
+  ! Complex modulus (ticket 0146): the 2x2 pivot block's T = ABS( WORK(K+1,1) )
+  ! (upper) or ABS( WORK(K-1,1) ) (lower) is libm hypot. A hand-made 2x2
+  ! factorization, IPIV marking one 2x2 block
+  n = 2
+  nb = 2
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (2.0d0, 0.0d0); A(1,2) = (0.6d0, 0.7d0); A(2,2) = (1.0d0, 0.0d0)
+  IPIV(1) = -1; IPIV(2) = -1
+  call ZHETRI2X('U', n, A, NMAX, IPIV, WORK_2X, nb, INFO)
+  call begin_test('complex_modulus_upper')
+  call print_int('info', INFO)
+  call print_matrix('a_inv', A_r, 2*NMAX, 2*n, n)
+  call end_test()
+
+  n = 2
+  nb = 2
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (2.0d0, 0.0d0); A(2,1) = (0.6d0, -0.7d0); A(2,2) = (1.0d0, 0.0d0)
+  IPIV(1) = -2; IPIV(2) = -2
+  call ZHETRI2X('L', n, A, NMAX, IPIV, WORK_2X, nb, INFO)
+  call begin_test('complex_modulus_lower')
+  call print_int('info', INFO)
+  call print_matrix('a_inv', A_r, 2*NMAX, 2*n, n)
+  call end_test()
+
 end program

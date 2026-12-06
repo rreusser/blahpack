@@ -17,3 +17,6 @@
 {"name":"one_norm_n2","result": 5.70424445570185057E+000}
 {"name":"inf_norm_n2","result": 5.24113961436755549E+000}
 {"name":"frob_norm_n2","result": 5.80947501931112509E+000}
+{"name":"modulus_M","result": 3.17450221481466980E+057}
+{"name":"modulus_1","result": 9.52350664444400939E+057}
+{"name":"modulus_I","result": 9.52350664444400939E+057}

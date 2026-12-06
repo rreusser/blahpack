@@ -1,6 +1,12 @@
 program test_zlahef
   use test_utils
   implicit none
+  ! Ticket 0147 case
+  complex*16 :: AZ(3, 3), WZ(3, 2), EZ(3)
+  double precision :: AZ_r(18), EZ_r(6)
+  equivalence (AZ, AZ_r)
+  equivalence (EZ, EZ_r)
+  integer :: IPZ(3), infoz, kbz
 
   integer, parameter :: NMAX = 6
   complex*16 :: A(NMAX, NMAX), W(NMAX, 3)
@@ -148,6 +154,26 @@ program test_zlahef
     0.17277548679745547d0, -0.16239339516609602d0, -0.34579255657540287d0, 0.26450163720385245d0, &
     0.47901648514858286d0, -0.1699341077683187d0, 2.59455135049976d0, 0.0d0 /)
   call raw_case('upper_tie_absakk_k2', 'U', rv)
+
+
+  ! Ticket 0147: the trailing update passes -CONE = (-1, -0); the zero update
+  ! of A(3,3), whose real part is -0, leaves +0 there, where ALPHA = (-1, +0)
+  ! would keep -0.
+  AZ = (0.0d0, 0.0d0)
+  AZ(2,2) = (-0.25d0, 0.0d0)
+  AZ(3,2) = (0.1875d0, 0.25d0)
+  AZ(3,3) = dcmplx(-0.0d0, 1.0d0)
+  WZ = (0.0d0, 0.0d0)
+  EZ = (0.0d0, 0.0d0)
+  IPZ = 0
+  call begin_test('negcone_lower_3x3_nb2')
+  call print_array('A0', AZ_r, 18)
+  call zlahef('L', 3, 2, kbz, AZ, 3, IPZ, WZ, 3, infoz)
+  call print_array('A', AZ_r, 18)
+  call print_int_array('ipiv', IPZ, 3)
+  call print_int('info', infoz)
+  call print_int('kb', kbz)
+  call end_test()
 
 contains
 

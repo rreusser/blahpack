@@ -9,6 +9,8 @@ program test_zgetc2
 
   integer :: IPIV(NMAX), JPIV(NMAX), INFO
   integer :: i, j, n
+  double precision :: DLAMCH
+  external DLAMCH
 
   ! Test 1: 2x2 complex matrix
   n = 2
@@ -116,6 +118,79 @@ program test_zgetc2
     end do
   end do
   call begin_test('pivot_tie_3x3')
+  call print_int('info', INFO)
+  call print_array('A', Apk_r, 2*n*n)
+  call print_int_array('ipiv', IPIV, n)
+  call print_int_array('jpiv', JPIV, n)
+  call end_test()
+
+  ! Test 7: complex modulus (ticket 0146): XMAX = ABS( A(IP,JP) ) is libm
+  ! hypot, and SMIN = EPS*XMAX replaces the exactly singular A(2,2)
+  n = 2
+  A(1,1) = (0.6d0, 0.7d0); A(1,2) = (0.6d0, 0.7d0)
+  A(2,1) = (0.6d0, 0.7d0); A(2,2) = (0.6d0, 0.7d0)
+  call ZGETC2(n, A, NMAX, IPIV, JPIV, INFO)
+  do j = 1, n
+    do i = 1, n
+      Apk(i + (j-1)*n) = A(i, j)
+    end do
+  end do
+  call begin_test('complex_modulus_singular')
+  call print_int('info', INFO)
+  call print_array('A', Apk_r, 2*n*n)
+  call print_int_array('ipiv', IPIV, n)
+  call print_int_array('jpiv', JPIV, n)
+  call end_test()
+
+  ! Test 8: ZGERU's alpha is -DCMPLX( ONE ) = (-1, -0) (ticket 0147): the
+  ! sign of the zero imaginary part of the updated A(2,2) follows it
+  n = 2
+  A(1,1) = (2.0d0, 0.0d0); A(1,2) = (2.0d0, 0.0d0)
+  A(2,1) = (0.5d0, -0.0d0); A(2,2) = (-1.0d0, 0.0d0)
+  call ZGETC2(n, A, NMAX, IPIV, JPIV, INFO)
+  do j = 1, n
+    do i = 1, n
+      Apk(i + (j-1)*n) = A(i, j)
+    end do
+  end do
+  call begin_test('negcone_signed_zero')
+  call print_int('info', INFO)
+  call print_array('A', Apk_r, 2*n*n)
+  call print_int_array('ipiv', IPIV, n)
+  call print_int_array('jpiv', JPIV, n)
+  call end_test()
+
+  ! Boundary cases of the pivot thresholds: a modulus exactly equal to the
+  ! threshold is not below it (.LT.), so nothing is perturbed
+  ! N = 1 with ABS( A(1,1) ) = SMLNUM
+  n = 1
+  A(1,1) = DCMPLX(0.0d0, DLAMCH('S') / DLAMCH('P'))
+  Apk(1) = A(1,1)
+  call begin_test('threshold_n1')
+  call print_array('a_in', Apk_r, 2)
+  call ZGETC2(n, A, NMAX, IPIV, JPIV, INFO)
+  Apk(1) = A(1,1)
+  call print_int('info', INFO)
+  call print_array('A', Apk_r, 2)
+  call end_test()
+
+  ! N = 2, diagonal with ABS( A(I,I) ) = SMLNUM = SMIN
+  n = 2
+  A(1,1) = DCMPLX(0.0d0, DLAMCH('S') / DLAMCH('P')); A(1,2) = (0.0d0, 0.0d0)
+  A(2,1) = (0.0d0, 0.0d0); A(2,2) = A(1,1)
+  do j = 1, n
+    do i = 1, n
+      Apk(i + (j-1)*n) = A(i, j)
+    end do
+  end do
+  call begin_test('threshold_smin')
+  call print_array('a_in', Apk_r, 2*n*n)
+  call ZGETC2(n, A, NMAX, IPIV, JPIV, INFO)
+  do j = 1, n
+    do i = 1, n
+      Apk(i + (j-1)*n) = A(i, j)
+    end do
+  end do
   call print_int('info', INFO)
   call print_array('A', Apk_r, 2*n*n)
   call print_int_array('ipiv', IPIV, n)

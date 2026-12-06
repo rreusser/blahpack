@@ -1,6 +1,12 @@
 program test_zlahef_rook
   use test_utils
   implicit none
+  ! Ticket 0147 case
+  complex*16 :: AZ(3, 3), WZ(3, 2), EZ(3)
+  double precision :: AZ_r(18), EZ_r(6)
+  equivalence (AZ, AZ_r)
+  equivalence (EZ, EZ_r)
+  integer :: IPZ(3), infoz, kbz
 
   complex*16 :: A6(6, 6), W6(6, 3)
   double precision :: A6_r(72)
@@ -238,6 +244,26 @@ program test_zlahef_rook
   call print_int('info', INFO)
   call print_array('A', A5_r, 50)
   call print_int_array('ipiv', IPIV, 5)
+  call end_test()
+
+
+  ! Ticket 0147: the trailing update passes -CONE = (-1, -0); the zero update
+  ! of A(3,3), whose real part is -0, leaves +0 there, where ALPHA = (-1, +0)
+  ! would keep -0.
+  AZ = (0.0d0, 0.0d0)
+  AZ(2,2) = (-0.25d0, 0.0d0)
+  AZ(3,2) = (0.1875d0, 0.25d0)
+  AZ(3,3) = dcmplx(-0.0d0, 1.0d0)
+  WZ = (0.0d0, 0.0d0)
+  EZ = (0.0d0, 0.0d0)
+  IPZ = 0
+  call begin_test('negcone_lower_3x3_nb2')
+  call print_array('A0', AZ_r, 18)
+  call zlahef_rook('L', 3, 2, kbz, AZ, 3, IPZ, WZ, 3, infoz)
+  call print_array('A', AZ_r, 18)
+  call print_int_array('ipiv', IPZ, 3)
+  call print_int('info', infoz)
+  call print_int('kb', kbz)
   call end_test()
 
 end program

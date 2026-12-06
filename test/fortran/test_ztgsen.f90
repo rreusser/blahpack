@@ -405,6 +405,33 @@ program test_ztgsen
   call print_int('info', INFO)
   call end_test()
 
+  ! ============================================================
+  ! Complex modulus (ticket 0146): DSCALE = ABS( B(K,K) ) (libm hypot)
+  ! becomes BETA and scales A, B and Q
+  ! ============================================================
+  N = 2
+  A = (0.0d0, 0.0d0); B = (0.0d0, 0.0d0)
+  Q = (0.0d0, 0.0d0); Z = (0.0d0, 0.0d0)
+  A(1,1) = (5.0d0, 3.0d0); A(1,2) = (1.0d0, 0.5d0); A(2,2) = (2.0d0, -1.0d0)
+  B(1,1) = (0.6d0, 0.7d0); B(1,2) = (0.3d0, 0.1d0); B(2,2) = (0.1d0, 0.4d0)
+  Q(1,1) = (1.0d0, 0.0d0); Q(2,2) = (1.0d0, 0.0d0)
+  Z(1,1) = (1.0d0, 0.0d0); Z(2,2) = (1.0d0, 0.0d0)
+  SEL(1) = .TRUE.; SEL(2) = .FALSE.
+
+  call ZTGSEN(0, .TRUE., .TRUE., SEL, N, A, MAXN, B, MAXN, &
+              ALPHA, BETA, Q, MAXN, Z, MAXN, M, PL, PR, DIF, &
+              WORK, LWORK, IWORK, LIWORK, INFO)
+
+  call begin_test('complex modulus N=2')
+  call print_array('ALPHA', ALPHA_r, 2*N)
+  call print_array('BETA', BETA_r, 2*N)
+  call pack_and_print('A', A, MAXN, N, N, PACK, PACK_r)
+  call pack_and_print('B', B, MAXN, N, N, PACK, PACK_r)
+  call pack_and_print('Q', Q, MAXN, N, N, PACK, PACK_r)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
 contains
 
   subroutine pack_and_print(label, MAT, LDM, NROWS, NCOLS, PK, PK_r)

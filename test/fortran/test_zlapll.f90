@@ -120,4 +120,15 @@ program test_zlapll
   call print_scalar('ssmin', SSMIN)
   call end_test()
 
+  ! Complex modulus (ticket 0146): DLAS2( ABS( A11 ), ABS( A12 ), ABS( A22 ) ),
+  ! complex ABS being libm hypot
+  zx(1) = (0.7d0, 0.6d0)
+  zx(2) = (-0.1d0, 0.4d0)
+  zy(1) = (0.6d0, 0.5d0)
+  zy(2) = (-0.7d0, 0.9d0)
+  call ZLAPLL(2, zx, 1, zy, 1, SSMIN)
+  call begin_test('complex_modulus')
+  call print_scalar('ssmin', SSMIN)
+  call end_test()
+
 end program

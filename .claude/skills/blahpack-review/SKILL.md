@@ -118,3 +118,12 @@ and CABS1 (`|re|+|im|`). Division, overflow-safe `abs`, and `sqrt` go through
 
 After fixing, rerun the module's tests (`2>&1 | tail -20`), then
 `bin/test-failures.sh` to check the full suite for regressions.
+
+## 5. Changelog (R1–R3)
+
+A review that fixes behaviour a caller can see (a wrong result, a bad
+index, a misplaced `return`/`break`, a wrong throw, a workspace size) adds a
+`### Fixed` (or `### Changed`) entry under `## [Unreleased]` in
+`CHANGELOG.md`, in a caller's terms. Convention-only fixes with no visible
+effect get no entry; their PR description says `Changelog: none — <reason>`.
+Check with `node bin/changelog.mjs pr`. See `docs/changelog.md`.

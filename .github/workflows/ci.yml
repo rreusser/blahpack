@@ -256,6 +256,8 @@ jobs:
         run: bash bin/check-stubs.sh
       - name: Module LEARNINGS files are filled in
         run: npm run lint:learnings
+      - name: "CHANGELOG.md has the documented shape and only user-facing entries (R2, R3; docs/changelog.md)"
+        run: node bin/changelog.mjs lint
       # Tickets: format, plus coverage (CONVENTIONS P1): every check in bin/,
       # lint/ and package.json is gated here or tracked by an open ticket
       # (bin/checks.json), and every documented gap cites a ticket.

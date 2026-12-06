@@ -17,10 +17,12 @@ stdlib-js reference clone: `/Users/rreusser/gh/stdlib-js/stdlib/`
 ## Project Structure
 
 ```
-CONVENTIONS.md                 # THE rules (IDs S/D/W/V/N/C/F/J/T/X), each with its enforcer
+CONVENTIONS.md                 # THE rules (IDs S/D/W/V/N/C/F/J/T/X/P/R), each with its enforcer
+CHANGELOG.md                   # User-facing changes only; every such PR adds an entry (docs/changelog.md)
 bin/                           # Pipeline scripts
   conformance.js               #   THE conformance check — all checks in one command
   conformance/                 #   Conformance check modules (file-structure, scaffolding, etc.)
+  changelog.mjs                #   CHANGELOG.md gate (lint | pr) and release tool (docs/changelog.md)
   init_routine.py              #   Single command: scaffold + deps + test scaffold
   scaffold.py                  #   Module scaffold generator (stdlib-js structure)
   signature.py                 #   Fortran → stdlib-js signature generator
@@ -63,6 +65,7 @@ docs/                          # Reference documentation
   optimization-policy.md       #   What may change when optimizing; faithfulness & provenance rules
   ndarray-layer.md             #   Proposal: ndarray-object API layer + piecemeal CDN distribution
   arpack-provenance.md         #   Where lib/arpack/ comes from (arpack-ng 3.9.1) and its license
+  changelog.md                 #   What goes in CHANGELOG.md, how to write it, the check and its opt-out
 bench/                         # Performance benchmarks
 ```
 
@@ -211,6 +214,34 @@ never only prose (CONVENTIONS P1–P5). CI enforces most of this:
   where it lives (branch, worktree, uncommitted files).
 
 `node bin/tickets.js check` runs all of the repo-side checks locally.
+
+## Changelog
+
+`CHANGELOG.md` lists changes a user of the package can see; rules R1–R3,
+guidance and examples in `docs/changelog.md`. In every PR:
+
+- **Changed the published package?** (module `lib/` code, `lib/*.js`,
+  `index.js`, the build in `bin/build-*.mjs`, `exports`/`dependencies` in
+  `package.json`.) Add a `- ` entry under `## [Unreleased]`, in the right
+  `### Added | Changed | Deprecated | Removed | Fixed | Performance`
+  subsection: the routine, when it was wrong, and what a caller saw
+  (``- `zhpmv`: with `uplo = 'lower'` and `strideX < 0`, read one element
+  before `x`.``). Fixing an off-by-one, a misplaced `return`/`break`, a
+  wrong workspace size or a wrong throw is a `Fixed` entry; a signature
+  change is `Changed`, marked `**Breaking:**` when callers must change.
+- **Tooling only?** (tests, fixtures, harness, lint rules, conformance, CI,
+  codemods, tickets, `docs/`, other `bin/` scripts.) No entry. Never write
+  one: R3 rejects entries that mention tooling.
+- **Touched module code but no user could notice?** (a comment, JSDoc
+  wording, a refactor that keeps every result bit-identical.) Put
+  `Changelog: none — <reason>` on its own line in the PR description. Use it
+  only when true; a reviewer who can name what a caller would see asks for
+  an entry.
+
+Check before opening the PR:
+`node bin/changelog.mjs pr --body-file <description.md>`. CI runs the same
+check on the PR (job `changelog`) and again when its description is edited.
+A release is `node bin/changelog.mjs release X.Y.Z`, committed as its own PR.
 
 ## Validation Harness (correctness, not just coverage)
 

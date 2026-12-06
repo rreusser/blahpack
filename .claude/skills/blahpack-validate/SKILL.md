@@ -237,6 +237,11 @@ routine, reproducing **seed** + scalar + scheme + flags + dims, **root cause**,
 `convention`), and **generalization** (which sibling routines to check next).
 Then fix. Never fix silently — the learning is the deliverable.
 
+If the bug was in a routine (not the harness), the fix is user-facing: add a
+`### Fixed` entry to `## [Unreleased]` in `CHANGELOG.md` (CONVENTIONS R1) that
+says which arguments gave a wrong result and what it was, in a caller's terms:
+no seed, harness or bug-class jargon there (R3). See `docs/changelog.md`.
+
 ---
 
 ## Consistency rules (apply to every routine, no exceptions)

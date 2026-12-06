@@ -22,7 +22,7 @@ A rule with no named enforcer is a defect in this file.
 | `lint:<rule>` | ESLint rule in `lint/rules/<rule>/`; always `error` | yes (`npm run test:lint`) |
 | `hatch` | `lint/verify-no-escape-hatches.cjs` | yes (`npm run lint:escape-hatches`) |
 | `conf:<id>` | `bin/conformance.js` result at **fail** level | yes (`npm run conformance:fast`), except `tests.coverage-*` (needs `--coverage`) |
-| `ci:<job>` | another CI step (`package`, `tickets`, `pr-body`, `license`, `test:unit`, `test:lint-rules`, `typecheck`) | yes |
+| `ci:<job>` | another CI step (`package`, `tickets`, `pr-body`, `changelog`, `license`, `test:unit`, `test:lint-rules`, `typecheck`) | yes |
 | `harness:<check>` | property-based harness (`test/harness/`) | per-routine tests only; levels are not gated [ticket 0034] |
 | `skill:<file>#<section>` | judgment, applied in review by a skill | no (judgment) |
 
@@ -197,6 +197,19 @@ make an untracked gap fail CI.
 | P3 | Every kind of file in a module (`lib/<pkg>/<r>/...`: `examples/index.js`, `benchmark/*.js`, `docs/repl.txt`, ...) is classified in `bin/checks.json` `artifacts`. It is `gate` (`by` the gated checks that cover it), `ticket` (an open ticket names it) or `unchecked` (`why` required). A new kind of file fails CI until it is classified. | 335 examples and 640 documented signatures went wrong because nothing runs or compares them. | `ci:tickets` (`checkArtifacts`) |
 | P4 | Work delegated to an agent or session for a known problem cites its ticket in the brief. Work that ends unfinished updates the ticket with what is left and where it is (branch, worktree, uncommitted files). | A delegated benchmark regeneration left 431 uncommitted files in a worktree and no record anywhere (ticket 0028). | `skill:CLAUDE.md#known-problems` (judgment) |
 | P5 | A known problem has one ticket: before opening one, read the open tickets most like it (`tickets.js new` lists them and requires `--reviewed`), and add evidence to the existing ticket when it is the same problem. A defect found while doing other work is fixed in that PR, with its regression test, when it is verified and confined to a module or two; it becomes a ticket only when it is a class across modules, needs a decision, or is too large for the PR. | Duplicates split one problem's evidence (0101 duplicated 0049), and ticketing small verified fixes only grows the queue. | `tickets.js new` (similar open tickets, `--reviewed`) |
+
+## R: Release notes
+
+`CHANGELOG.md` is for people who install the package. Each PR that changes
+what they get says so there, in the same PR; a release cuts the accumulated
+`## [Unreleased]` entries into a version. Guidance and examples:
+`docs/changelog.md`.
+
+| ID | Rule | Rationale | Enforcer |
+|---|---|---|---|
+| R1 | A PR that changes the published package (module `lib/` code, `lib/*.js`, `index.js`, the published build, consumer-visible `package.json` fields) adds an entry under `## [Unreleased]` in `CHANGELOG.md`, or cuts a release (`node bin/changelog.mjs release X.Y.Z`). When the change is one no user could notice (a comment, JSDoc wording, a bit-identical refactor), its PR description says `Changelog: none — <reason>` instead; the reason is required, printed in the CI log, and judged in review. | Bug fixes such as an off-by-one or a misplaced `return` change results users already have; without an entry written with the fix, nobody can tell them later what changed. | `ci:changelog` (`node bin/changelog.mjs pr`, `.github/workflows/pr-body.yml`); `skill:CLAUDE.md#changelog` (whether an opt-out is honest) |
+| R2 | `CHANGELOG.md` starts with `# Changelog`; its first section is `## [Unreleased]`, then `## [X.Y.Z] - YYYY-MM-DD`, newest first. Entries are `- ` items under `### Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Performance`, in that order, each at most once, none empty. A breaking change starts `**Breaking:**`. | One shape, so a reader and the release tool can find things. | `ci:changelog` (`node bin/changelog.mjs lint`) |
+| R3 | Entries describe what a user of the package sees: the routine, the arguments for which it was wrong, and what it did. They never describe the project's own tooling: tests, fixtures, the harness, lint, conformance, CI, codemods, tickets, repository paths, `base.js`. | A changelog full of tooling changes hides the fixes that matter to users. | `ci:changelog` (`node bin/changelog.mjs lint`, a word list); `skill:CLAUDE.md#changelog` |
 
 ## Appendix A: canonical option strings
 

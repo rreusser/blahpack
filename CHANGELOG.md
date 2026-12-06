@@ -7,3 +7,13 @@ project is built and checked are not listed. Newest first; versions follow
 an entry: [docs/changelog.md](docs/changelog.md).
 
 ## [Unreleased]
+
+### Fixed
+
+- `dsbgst`, and through it `dsbgv` and `dsbgvx`: with `uplo = 'upper'`,
+  `kb >= 2` and `N` larger than about `4*ka`, rotated against the wrong column
+  of `AB`, so the reduced matrix, `X`, and the eigenvalues and eigenvectors of
+  the drivers were wrong.
+- `dtrevc`: its underflow and overflow thresholds were `N` times too small, so
+  for a `T` with entries near the underflow threshold (or eigenvectors near
+  overflow) the eigenvectors differed from the reference.

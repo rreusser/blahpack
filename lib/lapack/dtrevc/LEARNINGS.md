@@ -8,6 +8,8 @@
 
 - The `!over` condition (Fortran's `.NOT.OVER`) triggers `no-negated-condition` lint errors. Must swap if/else branches to use `if (over)` instead.
 
+- SMLNUM and BIGNUM depend on N (`SMLNUM = UNFL*( N / ULP )`, dtrevc.f:346), so they cannot be hoisted to module scope as constants. The hoisted `UNFL / ULP` made every perturbation and overflow threshold N times too small; only inputs near SMLNUM or BIGNUM show it (ticket 0110 battery, family 4).
+
 - WORK layout uses three N-length sections: `[0..N-1]` for column 1-norms, `[N..2N-1]` for real part, `[2N..3N-1]` for imaginary part. The Fortran uses 1-based `WORK(i+N)` and `WORK(i+N2)` which maps to 0-based `WORK[offsetWORK + N + i]` and `WORK[offsetWORK + n2 + i]`.
 
 ## Dependency interface surprises

@@ -35,3 +35,7 @@ for ( const [ s, o ] of [ [ 1, 0 ], [ -1, 5 ] ] ) {
 # strideAP=1  CNORM= [ 0, 1, 4 ]
 # strideAP=-1 CNORM= [ 0, 0, 0 ]
 ```
+
+## Evidence 2026-12-06 (dlaqtr)
+
+The same class outside the triangular solvers: `lib/lapack/dlaqtr/lib/base.js` passes its `strideX` to `idamax` (three sites), which, like reference BLAS, returns -1 for a stride ≤ 0. With a negative `strideX` the scaled solve reads `x[offsetX - strideX]` as its maximum and the result is wrong. The reference only calls dlaqtr with unit stride, so the ticket 0110 battery (2026-12-06) uses positive strides only. Found by the dlaqtr battery agent; not yet reproduced as a standalone case.

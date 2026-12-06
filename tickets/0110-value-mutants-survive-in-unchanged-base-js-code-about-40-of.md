@@ -134,3 +134,19 @@ dgesvd and zgesvd now test `computeWorkSize` and `computeMinWorkSize` against th
 - The rest (about 350 in dgesvd, 330 in zgesvd) are spread over the 20 solve paths, many of them `count-short` on callee dimensions; not yet triaged.
 
 Reproduce: `node bin/value-mutants.mjs --summary dgesvd zgesvd`.
+
+## Evidence 2026-12-06 (quasi-triangular solvers)
+
+dlaqtr, dtrevc and dtrsyl now have reference batteries in the dlatbs style: real Schur-form T (2×2 blocks first, middle, last, none, several) over every flag combination, input families from well conditioned to entries near SMLNUM and BIGNUM, plus `run_given` cases each aimed at one mutant. Each case is compared with the Fortran bit for bit in a poisoned unit-stride layout and again in a padded strided layout.
+
+| Module | Mutants | Survived before | Killed by new tests | Proven equivalent | Left |
+|---|---|---|---|---|---|
+| dlaqtr | 466 | 224 | 203 | 21 | 0 |
+| dtrevc | 470 | 217 | 184 | 33 | 0 |
+| dtrsyl | 652 | 148 | 44 | 104 | 0 |
+
+- Two defects found and fixed (LEARNINGS 2026-12-06): dtrevc hoisted SMLNUM = UNFL/ULP to module scope where the reference uses UNFL·(N/ULP), so every perturbation and overflow threshold was N times too small; dlaqtr regrouped a three-term sum in the complex no-transpose 2×2 update.
+- dtrevc's HOWMNY = 'B' outputs (back-transformed by dgemv) differ from the reference by up to 1.5 ulps (ticket 0133); only those are compared to 4 ulps, everything else bit for bit.
+- Still to do in this family: dlaln2 (53 of 193 survive) and dlasy2 (23 of 116), the small block solvers all three call.
+
+Reproduce: `node bin/value-mutants.mjs dlaqtr dtrevc dtrsyl dlaln2 dlasy2`.

@@ -17,6 +17,14 @@
 *   worker is a child `node <tool> --corpus-worker <routine>`; the `node
 *   --test` runs it starts get `--test-concurrency` from
 *   `testConcurrency()`, so the pool does not oversubscribe the CPUs.
+* - A worker is killed only after WORKER_IDLE_TIMEOUT without progress, not
+*   after a fixed total: a worker reports progress by calling `heartbeat()`
+*   (value-mutants beats after each mutant), so a large module that keeps
+*   finishing work runs as long as it needs, while a stuck one is still
+*   killed. A worker that never beats gets WORKER_IDLE_TIMEOUT in all.
+*   dgesvd and zgesvd (about 1,750 mutants each) and dlaqr0 (217 slow
+*   mutants) needed more than the old fixed 30 minutes when a corpus run gave
+*   each worker one CPU, and were reported as `worker exit null` (ticket 0110).
 */
 
 import fs from 'node:fs';
@@ -31,7 +39,8 @@ const PKGS = [ 'blas', 'lapack', 'arpack' ];
 const CACHE = path.join( ROOT, '.cache', 'checks' );
 const FIXTURES = path.join( ROOT, 'test', 'fixtures' );
 const WORKER_FLAG = '--corpus-worker';
-const WORKER_TIMEOUT = 30 * 60 * 1000;
+const WORKER_IDLE_TIMEOUT = 30 * 60 * 1000;
+const HEARTBEAT_FD = 3;
 
 // --- module selection ------------------------------------------------------
 
@@ -222,24 +231,58 @@ function testConcurrency() {
 }
 
 function runWorker( entry, r, concurrency, scope ) {
+	// CORPUS_WORKER_IDLE_MS overrides the idle limit (for the tool's tests).
+	const idleMs = Number( process.env.CORPUS_WORKER_IDLE_MS ) || WORKER_IDLE_TIMEOUT;
 	return new Promise( ( resolve ) => {
-		const env = Object.assign( {}, process.env, { 'CORPUS_TEST_CONCURRENCY': String( concurrency ), 'CORPUS_SCOPE': scope } );
+		const env = Object.assign( {}, process.env, { 'CORPUS_TEST_CONCURRENCY': String( concurrency ), 'CORPUS_SCOPE': scope, 'CORPUS_HEARTBEAT': String( HEARTBEAT_FD ) } );
 		delete env.NODE_TEST_CONTEXT;
-		const child = spawn( process.execPath, [ entry, WORKER_FLAG, r ], { 'cwd': ROOT, 'env': env, 'stdio': [ 'ignore', 'pipe', 'pipe' ] } );
+		const child = spawn( process.execPath, [ entry, WORKER_FLAG, r ], { 'cwd': ROOT, 'env': env, 'stdio': [ 'ignore', 'pipe', 'pipe', 'pipe' ] } );
 		const out = [];
 		const err = [];
+		let idle = false;
+		let timer = null;
+		const arm = () => {
+			clearTimeout( timer );
+			timer = setTimeout( () => {
+				idle = true;
+				child.kill( 'SIGKILL' );
+			}, idleMs );
+		};
+		arm();
 		child.stdout.on( 'data', ( b ) => out.push( b ) );
 		child.stderr.on( 'data', ( b ) => err.push( b ) );
-		const timer = setTimeout( () => child.kill( 'SIGKILL' ), WORKER_TIMEOUT );
-		child.on( 'close', ( code ) => {
+		child.stdio[ HEARTBEAT_FD ].on( 'data', arm );
+		child.on( 'close', ( code, signal ) => {
 			clearTimeout( timer );
 			try {
 				resolve( { 'ok': code === 0, 'result': JSON.parse( Buffer.concat( out ).toString( 'utf8' ) ) } );
 			} catch ( e ) {
-				resolve( { 'ok': false, 'result': { 'routine': r, 'error': 'worker exit ' + code + ': ' + Buffer.concat( err ).toString( 'utf8' ).slice( -300 ) } } );
+				let why;
+				if ( idle ) {
+					why = 'worker made no progress for ' + Math.round( idleMs / 1000 ) + ' s and was killed';
+				} else if ( signal ) {
+					why = 'worker killed by ' + signal + ' (out of memory?)';
+				} else {
+					why = 'worker exit ' + code;
+				}
+				resolve( { 'ok': false, 'result': { 'routine': r, 'error': why + ': ' + Buffer.concat( err ).toString( 'utf8' ).slice( -300 ) } } );
 			}
 		});
 	});
+}
+
+/**
+* Tells the pool this worker is making progress, so it is not killed as idle.
+* Does nothing outside a pool worker (a tool run directly).
+*/
+function heartbeat() {
+	if ( process.env.CORPUS_HEARTBEAT ) {
+		try {
+			fs.writeSync( Number( process.env.CORPUS_HEARTBEAT ), '.' );
+		} catch ( e ) {
+			// No heartbeat pipe (the variable leaked into a direct run).
+		}
+	}
 }
 
 /**
@@ -357,4 +400,4 @@ async function runCorpus( o ) {
 	return results;
 }
 
-export { ROOT, PKGS, CACHE, moduleDir, moduleInputs, allRoutines, changedRoutines, selectRoutines, testConcurrency, isWorker, workerMain, runCorpus };
+export { ROOT, PKGS, CACHE, moduleDir, moduleInputs, allRoutines, changedRoutines, selectRoutines, testConcurrency, isWorker, workerMain, heartbeat, runCorpus };

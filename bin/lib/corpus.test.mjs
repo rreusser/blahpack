@@ -79,3 +79,41 @@ test( 'runCorpus: caches results, recomputes on a changed input, never caches er
 		fs.rmSync( path.join( CACHE, tool ), { 'recursive': true, 'force': true } );
 	}
 });
+
+test( 'runCorpus: a worker is killed only after the idle limit without a heartbeat, not after a fixed total (ticket 0110)', async () => {
+	const tool = 'corpus-idle-test-' + process.pid;
+	const tmp = fs.mkdtempSync( path.join( os.tmpdir(), 'corpus-idle-test-' ) );
+	const entry = path.join( tmp, 'tool.mjs' );
+	const saved = process.env.CORPUS_WORKER_IDLE_MS;
+
+	// ddot beats every 50 ms for 600 ms; dlarfg is silent for 600 ms. The idle limit is 300 ms.
+	fs.writeFileSync( entry, [
+		"import { isWorker, workerMain, heartbeat } from " + JSON.stringify( path.join( ROOT, 'bin', 'lib', 'corpus.mjs' ) ) + ';',
+		'const sleep = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );',
+		'if ( isWorker() ) {',
+		'	workerMain( async ( r ) => {',
+		'		for ( let t = 0; t < 600; t += 50 ) {',
+		'			await sleep( 50 );',
+		"			if ( r === 'ddot' ) {",
+		'				heartbeat();',
+		'			}',
+		'		}',
+		"		return { 'routine': r, 'ok': true };",
+		'	});',
+		'}'
+	].join( '\n' ) );
+	process.env.CORPUS_WORKER_IDLE_MS = '300';
+	try {
+		const res = await runCorpus( { 'tool': tool, 'entry': entry, 'routines': [ 'ddot', 'dlarfg' ], 'argv': [ '--no-cache', '--jobs', '2' ] } );
+		assert.deepEqual( res[ 0 ], { 'routine': 'ddot', 'ok': true } );
+		assert.match( res[ 1 ].error, /^worker made no progress for 0 s and was killed/ );
+	} finally {
+		if ( saved === void 0 ) {
+			delete process.env.CORPUS_WORKER_IDLE_MS;
+		} else {
+			process.env.CORPUS_WORKER_IDLE_MS = saved;
+		}
+		fs.rmSync( tmp, { 'recursive': true, 'force': true } );
+		fs.rmSync( path.join( CACHE, tool ), { 'recursive': true, 'force': true } );
+	}
+});

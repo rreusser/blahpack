@@ -240,6 +240,14 @@ each call automatically. If the smoke run still fails, fix the inputs in
 Run `/blahpack-validate <routine>` to raise the routine to L3 (T7). Every bug
 the harness catches gets a `test/harness/LEARNINGS.md` entry (T8).
 
+### Step 8: Changelog entry
+
+A new routine is user-facing: add it under `### Added` in `## [Unreleased]`
+of `CHANGELOG.md` (R1), e.g. ``- `dgesvd`: singular value decomposition of a
+general matrix.`` One entry may list several routines added in the same PR.
+Fixing an existing routine is a `### Fixed` entry that says when it was wrong
+and what a caller saw. No tooling in entries (R3). See `docs/changelog.md`.
+
 ---
 
 ## Faithfulness

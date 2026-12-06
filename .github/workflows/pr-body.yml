@@ -5,6 +5,11 @@ name: PR description
 # "follow-up", ...), and every list item under such a heading, cites a ticket
 # (`ticket NNNN`) that exists on the PR branch. Runs again when the
 # description is edited.
+#
+# CONVENTIONS R1: a PR that changes the published package adds a CHANGELOG.md
+# entry under `## [Unreleased]`, or its description says
+# `Changelog: none — <reason>` (docs/changelog.md). It needs the description,
+# so it runs here, and again when the description is edited.
 
 on:
   pull_request:
@@ -24,3 +29,21 @@ jobs:
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: node bin/tickets.js pr-body
+
+  changelog:
+    name: Changelog entry for user-facing changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Full history: changed files are found by diff against the merge-base
+      # with origin/main.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: "A change to the published package has a changelog entry or a reasoned `Changelog: none` (docs/changelog.md)"
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node bin/changelog.mjs pr

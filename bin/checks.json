@@ -26,6 +26,9 @@
 		"bin/build-types.mjs": {
 			"kind": "gate"
 		},
+		"bin/changelog.mjs": {
+			"kind": "gate"
+		},
 		"bin/changed-modules.mjs": {
 			"kind": "part",
 			"of": "bin/bench-smoke.sh"

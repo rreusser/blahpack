@@ -55,6 +55,10 @@ var SOURCE_RULES = {
 	// Smith, bit for bit, allocation-free); ZLADIV/DLADIV through their modules
 	// (ticket 0143).
 	'no-naive-complex-division': 'error',
+
+	// Every COMPLEX*16 square root goes through cmplx.sqrtTo (libm's csqrt,
+	// bit for bit, signed zeros included; ticket 0149).
+	'no-local-complex-sqrt': 'error',
 	'z-prefix-reinterpret': 'error',
 
 	// Workspace strategy: base.js/strided.js never allocate a problem-sized

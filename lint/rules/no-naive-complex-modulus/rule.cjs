@@ -3,14 +3,13 @@
 // Disallow computing the modulus of a complex number as `Math.sqrt( re*re + im*im )`.
 //
 // Fortran's `ABS( Z )` of a COMPLEX value is a scaled modulus (gfortran calls
-// `cabs`, i.e. `hypot`), as is LAPACK's DLAPY2. The naive form squares first:
-// it returns 0 when both parts are below about 1e-154 and Infinity when either
-// is above about 1e154, where the reference returns the modulus. A routine
-// that then divides by it produces Infinity or NaN, often with info = 0
-// (zlahqr made zgees return NaN for every input of norm below 1e-139; tickets
-// 0026, 0142). Use `hypot( re, im )` from `lib/util.js`, which equals the
-// naive form bit for bit wherever that is safe, at nearly its cost (stdlib's
-// `hypot` and `Math.hypot` cost about twelve times as much).
+// libm's `cabs`). The naive form squares first: it returns 0 when both parts
+// are below about 1e-154 and Infinity when either is above about 1e154, where
+// the reference returns the modulus. A routine that then divides by it
+// produces Infinity or NaN, often with info = 0 (zlahqr made zgees return NaN
+// for every input of norm below 1e-139; tickets 0026, 0142). Use
+// `hypot( re, im )` from `lib/util.js`, which matches gfortran's ABS bit for bit
+// (ticket 0150). LAPACK's DLAPY2 is a different formula: use the dlapy2 module.
 //
 // The rule fires only when the two squared operands are the real and imaginary
 // parts of one complex value, recognized by their shape:
@@ -27,8 +26,8 @@ var rule = {
 			'description': 'disallow `Math.sqrt( re*re + im*im )` as the modulus of a complex number'
 		},
 		'messages': {
-			'mathHypot': '`Math.hypot( {{re}}, {{im}} )` differs from the reference\'s ABS (libm `hypot`) in the last bit for ordinary inputs (ticket 0146) and costs about twelve times as much. Use `hypot( {{re}}, {{im}} )` from lib/util.js.',
-			'naive': '`Math.sqrt( {{re}}*{{re}} + {{im}}*{{im}} )` is the modulus of a complex number computed by squaring, which underflows to 0 below about 1e-154 and overflows above about 1e154 where Fortran\'s ABS (a scaled `cabs`) does not. Use `hypot( {{re}}, {{im}} )` from lib/util.js (fast, and exact where the naive form is safe).'
+			'mathHypot': '`Math.hypot( {{re}}, {{im}} )` differs from the reference\'s ABS (libm `cabs`) in the last bit for ordinary inputs (ticket 0146). Use `hypot( {{re}}, {{im}} )` from lib/util.js, which matches it bit for bit (ticket 0150).',
+			'naive': '`Math.sqrt( {{re}}*{{re}} + {{im}}*{{im}} )` is the modulus of a complex number computed by squaring, which underflows to 0 below about 1e-154 and overflows above about 1e154 where Fortran\'s ABS (a scaled `cabs`) does not. Use `hypot( {{re}}, {{im}} )` from lib/util.js, which matches the reference\'s ABS bit for bit.'
 		},
 		'schema': [],
 		'type': 'problem'

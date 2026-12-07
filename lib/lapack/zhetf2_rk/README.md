@@ -335,7 +335,7 @@ This is the unblocked version of the algorithm, calling Level 2 BLAS. For more i
 ## See also
 
 -   Other precisions: [`dsytf2_rk`](../dsytf2_rk), [`zsytf2_rk`](../zsytf2_rk)
--   Calls: [`izamax`](../../blas/izamax), [`zdscal`](../../blas/zdscal), [`zher`](../../blas/zher), [`zswap`](../../blas/zswap)
+-   Calls: [`dlapy2`](../dlapy2), [`izamax`](../../blas/izamax), [`zdscal`](../../blas/zdscal), [`zher`](../../blas/zher), [`zswap`](../../blas/zswap)
 -   Called by: [`zhetrf_rk`](../zhetrf_rk)
 
 </section>

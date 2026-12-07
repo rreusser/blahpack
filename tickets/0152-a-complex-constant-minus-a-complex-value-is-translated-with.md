@@ -1,0 +1,34 @@
+---
+id: 0152
+title: Mixed real/complex arithmetic is translated componentwise, where gfortran gives +0 in place of -0
+status: open
+area: base
+opened: 2026-12-07
+---
+
+## Problem
+
+gfortran evaluates arithmetic that mixes a DOUBLE PRECISION value with a COMPLEX*16 value as complex arithmetic, with the real operand converted to `(r, +0)`. A complex PARAMETER constant keeps its +0 imaginary part in the same way. Translations write these operations componentwise, which differs in the sign of a zero imaginary part:
+
+| Fortran | gfortran computes | usual translation | differs when |
+|---|---|---|---|
+| `H * Z` or `Z * H` (H real) | `( x*H - y*0, x*0 + y*H )` | `( x*H, y*H )` | `y` is -0 and `x*0` is +0 (or `x*H` is ±0) |
+| `R + Z`, `R - Z` | `( R ± x, 0 ± y )` | `( R ± x, ±y )` | `y` is ∓0 |
+| `CONE - Z` (`CONE = (1, 0)`) | `( 1 - x, 0 - y )` | `( 1 - x, -y )` | `y` is +0 |
+| `Z / D` (D real) | Smith with `( D, +0 )` | `cmplx.divTo( ..., D, 0 )` | already right (ticket 0143) |
+
+Since cmplx.divTo and cmplx.sqrtTo honor signed zeros (tickets 0143 and 0149), a wrong-signed zero now picks a branch: the conjugate square root, and from it the conjugate Schur form. On 300 random real 2x2 pencils with ±0 imaginary parts, zhgeqz with the reference-exact square root but componentwise `ASCALE*H(...)` products took the wrong branch in 129 cases. So every module that uses divTo or sqrtTo on values built by mixed arithmetic needs these sites translated in gfortran's form.
+
+## Evidence
+
+- zlahqr's `TEMP = ONE - T1` was `tempi = -t1i`; fixed to `0.0 - t1i` with the ticket 0149 work (2026-12-07). A gfortran program printing `DIMAG( ONE - DCMPLX( 0.5D0, 0D0 ) )` gives `0000000000000000` (+0).
+- zlaesy (`S = ( A+C )*HALF`, `T = Z*SQRT(...)`, `CONE + SN1*SN1`), zhgeqz and zlahqr were fixed with the ticket 0149 work (2026-12-07), checked against gfortran drivers on random real-stored-as-complex inputs. A gfortran program shows the rules in the table: with `Z = (2, -0)` and `H = 0.5`, `DIMAG( Z*H )`, `DIMAG( H+Z )` and `DIMAG( H-Z )` are all +0, and `DIMAG( Z/H )` is -0.
+- zlartg divides a complex `F` by a real componentwise in `S = DCONJG( G )*( F / SQRT( F2*H2 ) )` and the like, where gfortran divides by `( D, +0 )` (Smith, `cmplx.divTo`): the remaining zhgeqz mismatches against a gfortran driver, a few real 2x2 and 3x3 pencils in 500 that differ in the sign of one zero, all vanish with zlartg patched that way. zrot (`C*CX + S*CY`, `C*CY - DCONJG( S )*CX`) has the same mixed products; it caused no mismatch in those samples. The rule `no-naive-complex-division` does not see a componentwise complex/real division (ticket 0143's known gap).
+- `cmplx.rmulRe( r, x, y )` / `cmplx.rmulIm( r, x, y )` in lib/cmplx.js are the real-times-complex products in gfortran's form; zlaesy, zlahqr and zhgeqz use them.
+- Not yet swept: 45 lines in the z-routines subtract from `ONE`, `CONE`, `ZERO` or `CZERO` (the command below); many are real-valued (zbbcsd's `SQRT( ONE - MU**2 )`), so each needs the operands' declared types.
+
+## Reproduce
+
+```bash
+grep -rnE "(CONE|ONE|CZERO|ZERO) *-[ (]*[A-Z]" data/lapack-3.12.1/SRC/z*.f | grep -v ":\\*"
+```

@@ -395,6 +395,162 @@ program test_zlahqr
   call print_array('Z', Ztmp, 2*n*n)
   call end_test()
 
+  ! ==================================================================
+  ! Test: SQRT of a negative real H(1,2) with a -0 imaginary part in the
+  ! Wilkinson shift: gfortran follows the sign of the zero, SQRT((-3,-0))
+  ! = (0,-sqrt(3)) (ticket 0149)
+  ! ==================================================================
+  n = 2
+  ilo = 1
+  ihi = 2
+  iloz = 1
+  ihiz = 2
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+
+  H(1,1) = dcmplx(0.0d0, -0.0d0)
+  H(2,1) = dcmplx(-2.0d0, 0.0d0)
+  H(1,2) = dcmplx(-3.0d0, -0.0d0)
+  H(2,2) = dcmplx(0.0d0, -0.0d0)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+
+  call begin_test('sqrt_signed_zero')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  ! ==================================================================
+  ! Test: real times complex and real plus complex in the shift
+  ! (X = HALF*(H(I-1,I-1)-T), Y = S*SQRT(...)) keep gfortran's signed
+  ! zeros: (x*h - y*0, x*0 + y*h) (ticket 0152)
+  ! ==================================================================
+  n = 2
+  ilo = 1
+  ihi = 2
+  iloz = 1
+  ihiz = 2
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+
+  H(1,1) = dcmplx(1.0d0, -0.0d0)
+  H(2,1) = dcmplx(1.0d0, 0.0d0)
+  H(1,2) = dcmplx(-1.0d0, -0.0d0)
+  H(2,2) = dcmplx(0.0d0, 0.0d0)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+
+  call begin_test('mixed_real_complex_shift')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  ! ==================================================================
+  ! Test: TEMP = ONE - T1 with T1 = (0,+0) (a reflector with tau = 0 at
+  ! a sweep that starts at M > L, V(2) underflows) has imaginary part
+  ! 0 - 0 = +0, not -0; the iteration stalls, so INFO = 3 (ticket 0152)
+  ! ==================================================================
+  n = 3
+  ilo = 1
+  ihi = 3
+  iloz = 1
+  ihiz = 3
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+
+  H(1,1) = dcmplx(-2.0d299, 0.0d0)
+  H(2,1) = dcmplx(5.0d299, 0.0d0)
+  H(1,2) = dcmplx(-2.0d299, 0.0d0)
+  H(2,2) = dcmplx(1.0d300, 0.0d0)
+  H(3,2) = dcmplx(1.0d-290, -0.0d0)
+  H(1,3) = dcmplx(-2.0d299, 0.0d0)
+  H(2,3) = dcmplx(-1.0d300, 0.0d0)
+  H(3,3) = dcmplx(0.0d0, 0.0d0)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+
+  call begin_test('one_minus_t1_signed_zero')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  ! ==================================================================
+  ! Test: a 3x3 real matrix that takes 20 iterations without deflating,
+  ! so both exceptional shifts are used (KDEFL = 10: T = S + H(L,L);
+  ! KDEFL = 20: T = S + H(I,I)) while H(L,L) and H(I,I) are complex
+  ! ==================================================================
+  n = 3
+  ilo = 1
+  ihi = 3
+  iloz = 1
+  ihiz = 3
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+
+  H(1,1) = dcmplx(1.0d0, 0.0d0)
+  H(2,1) = dcmplx(-1.0d0, 0.0d0)
+  H(1,2) = dcmplx(-1.0d0, 0.0d0)
+  H(2,2) = dcmplx(-1.0d0, 0.0d0)
+  H(3,2) = dcmplx(2.0d0, 0.0d0)
+  H(1,3) = dcmplx(1.0d0, 0.0d0)
+  H(2,3) = dcmplx(-1.0d0, 0.0d0)
+  H(3,3) = dcmplx(0.0d0, 0.0d0)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+
+  call begin_test('exceptional_shifts')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
 contains
 
   subroutine copy_submatrix(A, lda, n, Aflat)

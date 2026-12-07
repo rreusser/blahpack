@@ -140,4 +140,40 @@ program test_zhetf2
   call print_int_array('ipiv', IPIV, n)
   call end_test()
 
+  ! Test: Upper 3x3, a 2x2 pivot whose D is DLAPY2 of A(2,3) = (1, -1.5),
+  ! which differs in the last bit from its modulus (ticket 0150)
+  n = 3
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (9.0d0, 0.0d0)
+  A(2,2) = (0.1d0, 0.0d0)
+  A(3,3) = (0.2d0, 0.0d0)
+  A(1,2) = (1.0d0, 0.5d0)
+  A(1,3) = (0.5d0, -1.0d0)
+  A(2,3) = (1.0d0, -1.5d0)
+  call ZHETF2('U', n, A, NMAX, IPIV, INFO)
+  call begin_test('dlapy2_upper_3x3')
+  call print_int('n', n)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*n)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
+  ! Test: Lower 3x3, a 2x2 pivot whose D is DLAPY2 of A(2,1) = (1, -1.5),
+  ! which differs in the last bit from its modulus (ticket 0150)
+  n = 3
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (0.1d0, 0.0d0)
+  A(2,2) = (0.2d0, 0.0d0)
+  A(3,3) = (9.0d0, 0.0d0)
+  A(2,1) = (1.0d0, -1.5d0)
+  A(3,1) = (1.0d0, 0.5d0)
+  A(3,2) = (0.5d0, -1.0d0)
+  call ZHETF2('L', n, A, NMAX, IPIV, INFO)
+  call begin_test('dlapy2_lower_3x3')
+  call print_int('n', n)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*n)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
 end program

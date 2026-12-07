@@ -1,10 +1,9 @@
 ---
 id: 0156
 title: Triangular solves and multiplies drop the reference's skip of a zero B(K,J): an Inf in A gives NaN
-status: resolved
+status: open
 area: base
 opened: 2026-12-07
-resolved: 2026-12-07
 ---
 
 ## Problem
@@ -23,7 +22,3 @@ Reference ZTRSM, DTRSM, ZTRMM and DTRMM (and the level-2 TRSV/TBSV/TPSV family) 
 ```bash
 grep -n "NE.ZERO" data/lapack-3.12.1/BLAS/SRC/{z,d}tr{s,m}m.f data/lapack-3.12.1/BLAS/SRC/{z,d}t{r,b,p}sv.f
 ```
-
-## Resolution
-
-Fixed in 626ff46fea for dtrmv, dtrsv, dsyrk and dsyr2k (zero skips restored at no measurable cost); the other 21 routines with a skip already had it, and regression tests in all 25 now fail if it is dropped. dtrsm, ztrsm, dtrmm and ztrmm keep their blocked kernels: honoring the skips (a scan for non-finite input plus a reference-order fallback, in 626ff46fea) cost 7-35% at order 8 and 1.5-3% at order 128, so it was reverted in the next commit. Instead each README's 'Known divergence from the reference implementation' (module JSDoc ## Notes) and DIFFERENCES.md [SEMANTICS] say that an Inf or NaN can give NaN where the reference is finite, and the 'zero skips' tests allow exactly that: NaN where the reference is finite, every other entry to rounding.

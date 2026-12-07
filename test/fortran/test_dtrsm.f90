@@ -217,12 +217,15 @@ program test_dtrsm
   ! big_zero_{last,first,corner} (right only): A(i,j) = 1/(4(i+j)) off the
   ! diagonal but one zero at (16,17)/(17,16), (1,2)/(2,1) or (1,17)/(17,1),
   ! and an Inf in row 1 of B in the two columns of that zero.
-  do kind = 1, 7
+  ! big_diag_inf: big_nonfinite's finite A, but an Inf at (9,9) and a -Inf at
+  ! (3,3) on the diagonal (non-unit), which the first block's result need not
+  ! show (x/Inf = 0).
+  do kind = 1, 8
     do is = 1, 2
       do iu = 1, 2
         do it = 1, 2
           if ((kind == 3 .or. kind == 4) .and. is == 2) cycle
-          if (kind >= 5 .and. is == 1) cycle
+          if (kind >= 5 .and. kind <= 7 .and. is == 1) cycle
           call setup_big(kind, ga, gb, pinf, dnan, nz)
           if (is == 1) then
             mm = 17
@@ -246,8 +249,10 @@ program test_dtrsm
             cname = 'big_zero_last_'
           case (6)
             cname = 'big_zero_first_'
-          case default
+          case (7)
             cname = 'big_zero_corner_'
+          case default
+            cname = 'big_diag_inf_'
           end select
           cname = trim(cname) // trim(snames(is)) // '_' // trim(unames(iu)) // '_' // &
             achar(iachar(transs(it)) + 32) // '_n'
@@ -271,7 +276,7 @@ contains
       do i = 1, 17
         if (i == j) then
           a(i, j) = 2.0d0 + dble(mod(i, 3))
-        else if (kind >= 5) then
+        else if (kind >= 5 .and. kind <= 7) then
           a(i, j) = 1.0d0 / dble(4*(i + j))
         else
           a(i, j) = dble(mod(3*min(i, j) + 5*max(i, j), 7) - 3) / 16.0d0
@@ -297,6 +302,10 @@ contains
     if (kind == 5) call zero_edge(a, b, 16, 17, pinf)
     if (kind == 6) call zero_edge(a, b, 1, 2, pinf)
     if (kind == 7) call zero_edge(a, b, 1, 17, pinf)
+    if (kind == 8) then
+      a(9, 9) = pinf
+      a(3, 3) = -pinf
+    end if
   end subroutine
 
   subroutine zero_edge(a, b, i, j, pinf)

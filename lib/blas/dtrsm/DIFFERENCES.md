@@ -40,17 +40,21 @@ leaves `B` finite where the tiled kernel forms `0*Inf = NaN` (or `0/0`).
 
 - A call runs a scalar reference-order path (`referenceOrder`, the preserved
   oracle with the reference's skips) when the skips can matter: a non-finite
-  `alpha`; an Inf or NaN in the triangle of A that is read, or a zero on a
-  non-unit diagonal; on the right, a zero in A's strict triangle together with
-  an Inf or NaN in `B`. Otherwise the tiled path's result equals the
-  reference's up to rounding and the sign of a zero.
-- Detection without a full scan: the first column block the tiled path solves
-  reads the whole triangle, and an Inf, NaN or zero diagonal there always
-  reaches its result. The block's input is saved (`4*MM` values) and its result
-  checked; only a non-finite result scans A, restores the block and, if A is
-  the cause, switches to the reference order. A triangle of order below 16 is
-  scanned up front instead. On the right, the strict triangle is scanned for
-  zeros (reciprocal sums), and only if it has one is `B` scanned.
+  `alpha`; a zero, Inf or NaN on a non-unit diagonal; an Inf or NaN in the
+  strict triangle of A that is read; on the right, a zero in A's strict
+  triangle together with an Inf or NaN in `B`. Otherwise the tiled path's
+  result equals the reference's up to rounding and the sign of a zero.
+- The diagonal is scanned up front (`MM` values: an Inf there need not show in
+  the result, since `x/Inf = 0`). The strict triangle without a full scan: the
+  first column block the tiled path solves reads all of it, and with the
+  diagonal finite and nonzero an Inf or NaN there always reaches the block's
+  result. The block's input is saved (`4*MM` values) and its result checked;
+  only a non-finite result scans A, restores the block and, if A is the cause,
+  switches to the reference order. A triangle of order below 16 is scanned up
+  front instead; both ways send the same calls to the reference order. On the
+  right, the strict triangle is scanned for zeros (a sum of `0/a`, NaN only for
+  a zero or NaN), and only if it has one is `B` scanned (a sum of `0*x`).
+  Both sums are order-independent, so the scan direction is a speed choice only.
 - Not detected: an overflow to Inf inside a right-side solve with finite data
   and a zero in A (the reference would skip the `0*Inf`).
 - Tests: `nonfinite_*`, `zero_diag_*`, `b_inf_*`, `alpha_inf_*` (order 5, every
@@ -60,9 +64,15 @@ leaves `B` finite where the tiled kernel forms `0*Inf = NaN` (or `0/0`).
   `test/test.strided.js`; the `b_inf` left cases take the tiled path and
   compare NaN/Inf positions exactly, finite values to rounding.
   `big_zero_*` (right side, one zero at an edge of the strict triangle next
-  to an Inf in `B`) pin the zero scan's coverage in both orientations.
+  to an Inf in `B`) pin the zero scan's coverage in both orientations;
+  `big_diag_inf_*` (order 17, an Inf and a -Inf on the diagonal) the diagonal
+  scan. A further test wraps A and B in access-logging proxies and checks that
+  the scans and the saved block read only the referenced triangle of A (no
+  diagonal when unit) and the `M`-by-`N` entries of B, never write A, over
+  every `side x uplo x transa x diag`, orders 5 and 17, three layouts.
 - Measured (finite random data, M = N = n, one process per variant, warmed
   up, median of 7): n = 8 +22-30%, n = 16 +13-22% (the up-front scan and the
   extra branches on a call of a few microseconds); n = 128 +0.3-0.5% left,
-  +1.5% right; n = 256 0-1%. With zeros in A's strict triangle the right side
+  +1.5% right; n = 256 0-1%. The up-front diagonal scan of orders 16 and up
+  adds about 1% (some 15 ns) at n = 16 and nothing measurable at n = 128. With zeros in A's strict triangle the right side
   also scans `B`: +3-3.8% at n = 128, +1.8% at n = 256.

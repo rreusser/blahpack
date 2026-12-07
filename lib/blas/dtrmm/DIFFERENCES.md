@@ -51,7 +51,10 @@ result: the reference leaves `B` finite where the tiled kernel forms
   `side x uplo x transa x diag`, four storage layouts with the unread triangle
   NaN-poisoned), bit patterns from the reference, compared bit for bit in
   `test/test.strided.js`; the `b_inf` left cases take the tiled path and
-  compare NaN/Inf positions exactly, finite values to rounding.
+  compare NaN/Inf positions exactly, finite values to rounding. The
+  `finite_b_right_*` fixtures (M = 3, finite B, zeros in A) take the tiled
+  path after the B scan: within rounding of the reference, and bit-identical
+  across four B layouts with NaN or finite padding around B.
 - Measured (finite random data, M = N = n, one process per variant, warmed
   up, median of 7): n = 8 +35%, n = 16 +16%; n = 128 +1.4-1.5% right,
   +2.5-3% left; n = 256 +0.7-2%; n = 512 +1-2.5%. The scan's arithmetic is

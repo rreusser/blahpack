@@ -630,6 +630,8 @@ program test_ztrsm
   !   zero_diag: finite A with (0,0) on the diagonal (non-unit only)
   !   b_inf:     finite A with zeros in both triangles, an Inf in B (non-unit only)
   !   alpha_inf: finite A, alpha = (Inf, 0) (non-unit only)
+  !   diag_inf:  finite A but (Inf, 0) at A(3,3) (non-unit only)
+  !   diag_ninf: finite A but (-Inf, 1) at A(2,2) (non-unit only)
   pinf = huge(1.0d0)
   pinf = pinf * 2.0d0
   dnan = pinf - pinf
@@ -640,7 +642,7 @@ program test_ztrsm
   unames = (/ 'upper', 'lower' /)
   transs = (/ 'N', 'T', 'C' /)
   diags = (/ 'N', 'U' /)
-  do kind = 1, 4
+  do kind = 1, 6
     do is = 1, 2
       do iu = 1, 2
         do it = 1, 3
@@ -665,6 +667,10 @@ program test_ztrsm
               cname = 'zero_diag_'
             case (3)
               cname = 'b_inf_'
+            case (5)
+              cname = 'diag_inf_'
+            case (6)
+              cname = 'diag_ninf_'
             case default
               cname = 'alpha_inf_'
             end select
@@ -689,18 +695,21 @@ program test_ztrsm
   ! v = 1/(4(i+j)) off the diagonal but one zero at (16,17)/(17,16),
   ! (1,2)/(2,1) or (1,17)/(17,1), and (Inf, 0) in row 1 of B in the two
   ! columns of that zero. big_{nonfinite,b_inf}_n1: left only, N=1.
-  do kind = 1, 9
+  ! big_diag_inf / big_diag_ninf: finite A but (Inf, 0) at A(9,9) or (-Inf, 1)
+  ! at A(16,16), every transa.
+  do kind = 1, 11
     do is = 1, 2
       do iu = 1, 2
-        do it = 1, 3, 2
-          if ((kind == 3 .or. kind == 4 .or. kind >= 8) .and. is == 2) cycle
+        do it = 1, 3
+          if (kind <= 9 .and. it == 2) cycle
+          if ((kind == 3 .or. kind == 4 .or. kind == 8 .or. kind == 9) .and. is == 2) cycle
           if ((kind >= 5 .and. kind <= 7) .and. is == 1) cycle
           call setup_big(kind, ga, gfull, pinf, dnan, nz)
           if (is == 1) then
             mm = 17
             nn = 5
             if (kind == 3 .or. kind == 4) nn = 2
-            if (kind >= 8) nn = 1
+            if (kind == 8 .or. kind == 9) nn = 1
             ldg = 17
           else
             mm = 5
@@ -729,6 +738,10 @@ program test_ztrsm
             cname = 'big_zero_first_'
           case (7)
             cname = 'big_zero_corner_'
+          case (10)
+            cname = 'big_diag_inf_'
+          case (11)
+            cname = 'big_diag_ninf_'
           case (8)
             cname = 'big_nonfinite_n1_'
           case default
@@ -792,6 +805,8 @@ contains
       end do
     end do
     if (kind == 3) b(3, 4) = dcmplx(pinf, 0.0d0)
+    if (kind == 5) a(3, 3) = dcmplx(pinf, 0.0d0)
+    if (kind == 6) a(2, 2) = dcmplx(-pinf, 1.0d0)
   end subroutine
 
   subroutine zsym(a, i, j, v)
@@ -841,6 +856,8 @@ contains
     if (kind == 5) call zero_edge(a, b, 16, 17, pinf)
     if (kind == 6) call zero_edge(a, b, 1, 2, pinf)
     if (kind == 7) call zero_edge(a, b, 1, 17, pinf)
+    if (kind == 10) a(9, 9) = dcmplx(pinf, 0.0d0)
+    if (kind == 11) a(16, 16) = dcmplx(-pinf, 1.0d0)
   end subroutine
 
   subroutine zero_edge(a, b, i, j, pinf)

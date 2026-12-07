@@ -7,7 +7,7 @@ program test_dtrmm
   character(1) :: sides(2), uplos(2), transs(2), diags(2)
   character(5) :: snames(2), unames(2)
   character(60) :: cname
-  integer :: is, iu, it, id, kind, mm, nn
+  integer :: is, iu, it, id, kind, mm, nn, zi, zj
 
   ! Test 1: left, upper, no-trans, non-unit, 3x2
   ! A (upper tri 3x3): [2 3 4; 0 5 6; 0 0 7]
@@ -257,6 +257,33 @@ program test_dtrmm
             call end_test()
           end do
         end do
+      end do
+    end do
+  end do
+
+  ! finite_b: the right side with finite A holding zeros in its strict triangle
+  ! (so the reference's IF (A(K,J).NE.ZERO) skips run) and a finite B of
+  ! inexact values and signed zeros, M = 3, N = 5. No Inf or NaN: the JS takes
+  ! its tiled path, which agrees with the reference to rounding.
+  do iu = 1, 2
+    do it = 1, 2
+      do id = 1, 2
+        call setup_zero_skip(5, za, zb, pinf, dnan, nz)
+        do zj = 1, 5
+          do zi = 1, 3
+            zb(zi + 5*(zj-1)) = dble(7*zi + 3*zj) / dble(9 + zi + zj)
+          end do
+        end do
+        zb(2) = nz
+        zb(11) = nz
+        zalpha = 1.0d0
+        if (id == 2) zalpha = -2.0d0
+        call dtrmm('R', uplos(iu), transs(it), diags(id), 3, 5, zalpha, za, 5, zb, 5)
+        cname = 'finite_b_right_' // trim(unames(iu)) // '_' // &
+          achar(iachar(transs(it)) + 32) // '_' // achar(iachar(diags(id)) + 32)
+        call begin_test(trim(cname))
+        call print_bits('B', zb, 25)
+        call end_test()
       end do
     end do
   end do

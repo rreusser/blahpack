@@ -43,6 +43,17 @@ an entry: [docs/changelog.md](docs/changelog.md).
 - `dsyr2k`: with `trans = 'no-transpose'` and an Inf or NaN in `A` or `B` (or
   an infinite `alpha`), returned NaN in entries of `C` where the reference
   skips a zero pair `A(j,l)`, `B(j,l)` and returns a finite value.
+- `dtrsm`, `dtrmm`: an Inf or NaN in `alpha` or in the triangle of `A` that is
+  read, or on the right side an Inf or NaN in `B` next to a zero in `A`'s
+  strict triangle, gave NaN where the reference BLAS skips the zero product
+  and returns a finite result; `dtrsm` with a zero on a non-unit diagonal
+  did the same, and with an Inf there rounded differently from the
+  reference. These inputs now give the reference's result bit for bit.
+- `ztrsm`, `ztrmm`: the same cases as `dtrsm` and `dtrmm`, with a (0,0)
+  entry as the zero. In addition, an `(Inf, 0)` in `B` came back as
+  `(Inf, NaN)` where the reference does not multiply by a complex one:
+  `ztrsm` with `alpha = (1,0)`, and `ztrmm` on the right with a transpose
+  and `alpha*op(A(k,k)) = (1,0)`.
 - Pivoting factorizations given a negative row stride (or, for the packed
   routines, a negative packed stride): `dgetrf`, `zgetrf`, `dgbtrf`,
   `dsytrf`, `zsytrf`, `zhetrf`, `dsptrf`, `zsptrf` and the rest of

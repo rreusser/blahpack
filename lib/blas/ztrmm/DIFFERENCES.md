@@ -63,8 +63,10 @@ promise. With an Inf or NaN it decides the result: `0*Inf = NaN`, and
   oracle with the reference's skips) when the skips can matter: a non-finite
   alpha; an Inf or NaN part in the part of A that is read; on the right, an
   Inf or NaN part in `B` together with a (0,0) in A's strict triangle or (with
-  a transpose) a skipped scaling. A is scanned up front (sums along the
-  contiguous direction, plus sums of `1/(|re|+|im|)` for (0,0) on the right);
+  a transpose) a skipped scaling. A is scanned up front (sums of `0*x`
+  along the contiguous direction, NaN exactly when an entry is Inf or NaN, in
+  any order and without overflow; plus sums of `1/(|re|+|im|)` for (0,0) on
+  the right; the non-unit diagonal is part of the triangle scan);
   `B` is scanned only when the right-side condition on A holds.
 - Tests: `nonfinite_*`, `b_inf_*`, `alpha_inf_*`, `one_skip_*` fixtures (order
   5, every `side x uplo x transa x diag` they apply to, four storage layouts

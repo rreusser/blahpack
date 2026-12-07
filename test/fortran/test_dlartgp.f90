@@ -3,6 +3,8 @@ program test_dlartgp
   implicit none
   double precision :: f, g, cs, sn, r
   double precision :: out(3)
+  double precision :: nz
+  double precision, parameter :: zero = 0.0d0
 
   ! Test 1: basic rotation, f=3, g=4
   f = 3.0d0
@@ -124,5 +126,33 @@ program test_dlartgp
   call begin_test('equal')
   call print_array('out', out, 3)
   call end_test()
+
+  ! Tests 12-13 (ticket 0153): CS = SIGN( ONE, F ) with G = 0 follows the sign bit
+  ! of F, so F = -0 gives CS = -1. Inputs and outputs are printed as hex bit
+  ! patterns so -0 survives; -0 is made at run time so the compiler cannot fold it.
+  nz = -zero
+  call bits_case('g_zero_neg_zero_f', nz, zero)
+  call bits_case('g_neg_zero_neg_zero_f', nz, nz)
+
+contains
+
+  subroutine bits_case(name, ff, gg)
+    character(*), intent(in) :: name
+    double precision, intent(in) :: ff, gg
+    double precision :: c1, s1, r1
+    integer(8) :: bits(5)
+    integer :: k
+    c1 = 12345.0d0
+    s1 = 12345.0d0
+    r1 = 12345.0d0
+    call dlartgp(ff, gg, c1, s1, r1)
+    bits(1) = transfer(ff, bits(1))
+    bits(2) = transfer(gg, bits(1))
+    bits(3) = transfer(c1, bits(1))
+    bits(4) = transfer(s1, bits(1))
+    bits(5) = transfer(r1, bits(1))
+    write(*,'(A,A,A,4(A,Z16.16,A,","),A,Z16.16,A,A)') '{"name":"', trim(name), '","bits":[', &
+      ('"', bits(k), '"', k = 1, 4), '"', bits(5), '"', ']}'
+  end subroutine
 
 end program

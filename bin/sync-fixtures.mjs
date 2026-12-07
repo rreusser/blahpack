@@ -14,6 +14,7 @@
 //   With no module path, every module under lib/ is synced.
 
 import fs from 'node:fs';
+import { merge } from './lib/fixture-merge.mjs';
 import path from 'node:path';
 
 const argv = process.argv.slice( 2 );
@@ -30,31 +31,6 @@ for ( let i = 0; i < argv.length; i++ ) {
 
 function sanitize( name ) {
 	return name.replace( /[^a-zA-Z0-9_-]/g, '_' ).toLowerCase();
-}
-
-// Numbers come from the Fortran; everything else stays as the JSON has it. Some
-// modules map Fortran outputs when they split (EQUED 'N' → 'none', a flag → a
-// boolean) or drop or add keys, so only a number replaces a number. A numeric
-// array whose length changed (the program changed its case) is taken whole.
-function merge( have, fortran ) {
-	if ( typeof have === 'number' && typeof fortran === 'number' ) {
-		return fortran;
-	}
-	if ( Array.isArray( have ) && Array.isArray( fortran ) ) {
-		if ( have.length !== fortran.length ) {
-			const numeric = ( a ) => a.every( ( v ) => typeof v === 'number' );
-			return ( numeric( have ) && numeric( fortran ) ) ? fortran : have;
-		}
-		return have.map( ( v, i ) => merge( v, fortran[ i ] ) );
-	}
-	if ( have && fortran && typeof have === 'object' && typeof fortran === 'object' && !Array.isArray( have ) && !Array.isArray( fortran ) ) {
-		const out = {};
-		for ( const k of Object.keys( have ) ) {
-			out[ k ] = ( k in fortran ) ? merge( have[ k ], fortran[ k ] ) : have[ k ];
-		}
-		return out;
-	}
-	return have;
 }
 
 // JSON.stringify writes -0 as 0; the signed-zero cases need the sign (JSON.parse keeps it).

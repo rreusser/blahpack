@@ -133,4 +133,33 @@ program test_dlagts
   call print_array('y', y, 5)
   call end_test()
 
+  ! Tests 11-12 (ticket 0153): PERT = SIGN( TOL, AK ) follows the sign bit of AK,
+  ! so a diagonal A(K) = -0 is perturbed to -TOL, not +TOL. Printed as hex bit
+  ! patterns: info, then A, Y on entry, then Y, TOL on exit.
+  call neg_zero_case('neg_zero_diag_job_m1', -1)
+  call neg_zero_case('neg_zero_diag_job_m2', -2)
+
+contains
+
+  subroutine neg_zero_case(name, job)
+    character(*), intent(in) :: name
+    integer, intent(in) :: job
+    double precision :: a1(1), b1(1), c1(1), d1(1), y1(1), tl, zero
+    integer :: in1(1), inf, k
+    integer(8) :: bits(4)
+    zero = 0.0d0
+    a1(1) = -zero
+    b1(1) = 0.0d0; c1(1) = 0.0d0; d1(1) = 0.0d0
+    in1(1) = 0
+    y1(1) = 1.0d0
+    tl = 0.25d0
+    bits(1) = transfer(a1(1), bits(1))
+    bits(2) = transfer(y1(1), bits(1))
+    call DLAGTS(job, 1, a1, b1, c1, d1, in1, y1, tl, inf)
+    bits(3) = transfer(y1(1), bits(1))
+    bits(4) = transfer(tl, bits(1))
+    write(*,'(A,A,A,I0,A,3(A,Z16.16,A,","),A,Z16.16,A,A)') '{"name":"', trim(name), '","info":', inf, ',"bits":[', &
+      ('"', bits(k), '"', k = 1, 3), '"', bits(4), '"', ']}'
+  end subroutine
+
 end program

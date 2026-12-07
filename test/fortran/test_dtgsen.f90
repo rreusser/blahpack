@@ -480,4 +480,38 @@ program test_dtgsen
   call print_array('BETA', BETA, N)
   call end_test()
 
+  ! ==========================================================================
+  ! Test (ticket 0153): IF( SIGN( ONE, B( K, K ) ).LT.ZERO ) follows the sign bit,
+  ! so a 1x1 block with B(1,1) = -0 has row 1 of A and B and column 1 of Q negated.
+  ! N = 2, IJOB = 0, SELECT = (T, F). Printed as hex bit patterns, column-major:
+  ! A, B, Q, then ALPHAR, ALPHAI, BETA.
+  ! ==========================================================================
+  call neg_zero_bdiag_case()
+
+contains
+
+  subroutine neg_zero_bdiag_case()
+    double precision :: A2(2,2), B2(2,2), Q2(2,2), Z2(2,2), AR(2), AI(2), BE(2), zero
+    double precision :: DF(2), P1, P2, WK(100)
+    integer :: IWK(100), M2, INF, k
+    logical :: SEL2(2)
+    integer(8) :: bits(18)
+    zero = 0.0d0
+    A2(1,1) = 1.0d0; A2(2,1) = 0.0d0; A2(1,2) = 0.5d0; A2(2,2) = 2.0d0
+    B2(1,1) = -zero; B2(2,1) = 0.0d0; B2(1,2) = 0.3d0; B2(2,2) = 1.0d0
+    Q2 = 0.0d0; Q2(1,1) = 1.0d0; Q2(2,2) = 1.0d0
+    Z2 = Q2
+    SEL2(1) = .true.; SEL2(2) = .false.
+    call DTGSEN(0, .TRUE., .TRUE., SEL2, 2, A2, 2, B2, 2, AR, AI, BE, Q2, 2, Z2, 2, &
+                M2, P1, P2, DF, WK, 100, IWK, 100, INF)
+    bits(1:4) = transfer(reshape(A2, (/ 4 /)), bits(1:4))
+    bits(5:8) = transfer(reshape(B2, (/ 4 /)), bits(1:4))
+    bits(9:12) = transfer(reshape(Q2, (/ 4 /)), bits(1:4))
+    bits(13:14) = transfer(AR, bits(1:2))
+    bits(15:16) = transfer(AI, bits(1:2))
+    bits(17:18) = transfer(BE, bits(1:2))
+    write(*,'(A,I0,A,I0,A,17(A,Z16.16,A,","),A,Z16.16,A,A)') '{"name":"neg_zero_b_diag","info":', INF, ',"M":', M2, &
+      ',"bits":[', ('"', bits(k), '"', k = 1, 17), '"', bits(18), '"', ']}'
+  end subroutine
+
 end program

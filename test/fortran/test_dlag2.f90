@@ -4,6 +4,8 @@ program test_dlag2
 
   double precision :: A(2,2), B(2,2)
   double precision :: SAFMIN, SCALE1, SCALE2, WR1, WR2, WI
+  double precision :: NZ
+  double precision, parameter :: ZERO = 0.0d0
 
   SAFMIN = 2.2250738585072014D-308
 
@@ -283,5 +285,47 @@ program test_dlag2
   call print_scalar('wr2', WR2)
   call print_scalar('wi', WI)
   call end_test()
+
+  ! Tests 23-24 (ticket 0153): B11 = SIGN( BMIN, B11 ) and B22 = SIGN( BMIN, B22 )
+  ! follow the sign bit of a zero diagonal entry of B, so -0 perturbs it to -BMIN.
+  ! Inputs and outputs are printed as hex bit patterns so -0 survives; -0 is made
+  ! at run time so the compiler cannot fold it.
+  NZ = -ZERO
+  call bits_case('b11_neg_zero', (/ 4.0d0, 2.0d0, 1.0d0, 3.0d0 /), (/ NZ, ZERO, 1.0d0, 1.0d0 /))
+  call bits_case('b22_neg_zero', (/ 4.0d0, 2.0d0, 1.0d0, 3.0d0 /), (/ 1.0d0, ZERO, 1.0d0, NZ /))
+
+  ! Test 25 (ticket 0153): SUM = PP + SIGN( R, PP ) and DIFF = PP - SIGN( R, PP ) with
+  ! PP = -0: B = -I makes ABI22 = AS22*BINV22 = (+0)*(-1) = -0 while SHIFT = -0.5, so
+  ! WBIG = SHIFT - R and the WDET branch recomputes WSMALL from it.
+  call bits_case('pp_neg_zero', (/ 2.0d0, 1.0d0, 2.0d0, 2.0d0 /), (/ -1.0d0, ZERO, ZERO, -1.0d0 /))
+
+contains
+
+  subroutine bits_case(name, AV, BV)
+    character(*), intent(in) :: name
+    double precision, intent(in) :: AV(4), BV(4)
+    double precision :: AA(2,2), BB(2,2), S1, S2, R1, R2, W
+    integer(8) :: bits(13)
+    integer :: k
+    AA = reshape(AV, (/ 2, 2 /))
+    BB = reshape(BV, (/ 2, 2 /))
+    S1 = 12345.0d0
+    S2 = S1
+    R1 = S1
+    R2 = S1
+    W = S1
+    call DLAG2(AA, 2, BB, 2, SAFMIN, S1, S2, R1, R2, W)
+    do k = 1, 4
+      bits(k) = transfer(AV(k), bits(1))
+      bits(4+k) = transfer(BV(k), bits(1))
+    end do
+    bits(9) = transfer(S1, bits(1))
+    bits(10) = transfer(S2, bits(1))
+    bits(11) = transfer(R1, bits(1))
+    bits(12) = transfer(R2, bits(1))
+    bits(13) = transfer(W, bits(1))
+    write(*,'(A,A,A,12(A,Z16.16,A,","),A,Z16.16,A,A)') '{"name":"', trim(name), '","bits":[', &
+      ('"', bits(k), '"', k = 1, 12), '"', bits(13), '"', ']}'
+  end subroutine
 
 end program

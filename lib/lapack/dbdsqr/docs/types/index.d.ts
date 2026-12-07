@@ -19,7 +19,7 @@ import { MatrixTriangle, Layout } from '@stdlib/types/blas';
 */
 interface Routine {
 	/**
-	* Returns |a| with the sign of b (Fortran SIGN intrinsic).
+	* Computes the singular values and, optionally, the right and/or left singular vectors from the singular value decomposition (SVD) of a real N-by-N (upper or lower) bidiagonal matrix B using the implicit zero-shift QR algorithm.
 	*
 	* @param order - storage layout
 	* @param uplo - specifies whether the upper or lower triangular part is referenced
@@ -43,7 +43,7 @@ interface Routine {
 	( order: Layout, uplo: MatrixTriangle, N: number, ncvt: number, nru: number, ncc: number, d: Float64Array, strideD: number, e: Float64Array, strideE: number, VT: Float64Array, LDVT: number, U: Float64Array, LDU: number, C: Float64Array, LDC: number, WORK: Float64Array ): Float64Array;
 
 	/**
-	* Returns |a| with the sign of b (Fortran SIGN intrinsic) using alternative indexing semantics.
+	* Computes the singular values and, optionally, the right and/or left singular vectors from the singular value decomposition (SVD) of a real N-by-N (upper or lower) bidiagonal matrix B using the implicit zero-shift QR algorithm using alternative indexing semantics.
 	*
 	* @param uplo - specifies whether the upper or lower triangular part is referenced
 	* @param N - number of columns
@@ -77,7 +77,7 @@ interface Routine {
 }
 
 /**
-* Returns |a| with the sign of b (Fortran SIGN intrinsic).
+* Computes the singular values and, optionally, the right and/or left singular vectors from the singular value decomposition (SVD) of a real N-by-N (upper or lower) bidiagonal matrix B using the implicit zero-shift QR algorithm.
 */
 declare var dbdsqr: Routine;
 

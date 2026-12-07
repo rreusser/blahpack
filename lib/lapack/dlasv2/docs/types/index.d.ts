@@ -15,7 +15,7 @@
 */
 interface Routine {
 	/**
-	* Returns |a| with the sign of b (Fortran SIGN intrinsic).
+	* Computes the singular value decomposition of a 2-by-2 triangular matrix.
 	*
 	* @param f - `f`
 	* @param g - `g`
@@ -25,7 +25,7 @@ interface Routine {
 	( f: number, g: number, h: number ): void;
 
 	/**
-	* Returns |a| with the sign of b (Fortran SIGN intrinsic) using alternative indexing semantics.
+	* Computes the singular value decomposition of a 2-by-2 triangular matrix using alternative indexing semantics.
 	*
 	* @param f - `f`
 	* @param g - `g`
@@ -36,7 +36,7 @@ interface Routine {
 }
 
 /**
-* Returns |a| with the sign of b (Fortran SIGN intrinsic).
+* Computes the singular value decomposition of a 2-by-2 triangular matrix.
 */
 declare var dlasv2: Routine;
 

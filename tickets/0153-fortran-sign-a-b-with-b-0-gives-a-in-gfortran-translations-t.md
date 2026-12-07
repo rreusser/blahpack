@@ -1,9 +1,10 @@
 ---
 id: 0153
 title: Fortran SIGN( A, B ) with B = -0 gives -|A| in gfortran; translations take -0 as positive
-status: open
+status: resolved
 area: base
 opened: 2026-12-07
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -24,3 +25,7 @@ The fix is one `sign( a, b )` helper in `lib/util.js` (copysign semantics, `b < 
 grep -rnE "Math\.sign\( [^)]*\) \|\| 1" lib --include=base.js
 grep -rnE "SIGN\(" data/lapack-3.12.1/SRC/*.f data/lapack-3.12.1/BLAS/SRC/*.f | grep -v ":\*" | wc -l
 ```
+
+## Resolution
+
+Fixed in 95e1308082. `copysign( a, b )` in lib/util.js is gfortran's SIGN (C copysign: the sign bit of b, NaN included), checked against gfortran on every pair of a in {2, -2, 0} and b in {±0, ±1, ±Inf, ±NaN}. All 106 reference SIGN/DSIGN calls in the 34 translated modules call it, one for one. Every site a zero can reach has a bit-exact gfortran regression test that fails on the old code: dsteqr, zsteqr, dsterf, dlarfg, zlarfg, zlarfgp, zlahqr, dlartgp, dlag2, dlagts, dlacon, dtgsen, dlaorhr_col_getrfnp2, zlaunhr_col_getrfnp2 and the seven la_*amv routines. Where no zero can reach a site (dlaic1, dlartg, drotg, the Jacobi kernels, dggbal, zggbal, dbdsqr, zbdsqr, dlasv2, dlanv2, dlarfgp), the change is bit-identical for every non-NaN input. Rule blahpack/fortran-sign-copysign rejects `Math.sign` and local sign helpers, and fails a base.js that calls copysign fewer times than its reference calls SIGN (data/fortran-sign-calls.json). zlasr's componentwise real rotations, found along the way, are ticket 0152. LEARNINGS 2026-12-07.

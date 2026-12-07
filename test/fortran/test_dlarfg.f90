@@ -3,6 +3,7 @@ program test_dlarfg
   implicit none
 
   double precision :: x(10), alpha, tau
+  double precision :: zero, nz
 
   ! Test 1: basic
   alpha = 3.0d0
@@ -64,5 +65,42 @@ program test_dlarfg
   call print_scalar('alpha', alpha)
   call print_scalar('tau', tau)
   call end_test()
+
+  ! ALPHA = -0 with X nonzero: BETA = -SIGN( DLAPY2( ALPHA, XNORM ), ALPHA )
+  ! follows the sign bit of ALPHA, so BETA = +XNORM (ticket 0153).
+  ! Bits: alpha, tau, x(1), x(2)
+  zero = 0.0d0
+  nz = -zero
+  alpha = nz
+  x(1) = 3.0d0; x(2) = 4.0d0
+  tau = 0.0d0
+  call DLARFG(3, alpha, x, 1, tau)
+  call bits_line('alpha_neg_zero', [alpha, tau, x(1), x(2)], 4)
+
+  ! The same with X subnormal, so BETA is recomputed after rescaling (second
+  ! SIGN) and the recomputed value differs from the rescaled first one
+  alpha = nz
+  x(1) = 1.0d-310; x(2) = 3.0d-310
+  tau = 0.0d0
+  call DLARFG(3, alpha, x, 1, tau)
+  call bits_line('alpha_neg_zero_rescaled', [alpha, tau, x(1), x(2)], 4)
+
+contains
+
+  ! Prints the bit patterns of V(1:N) as hex, so signed zeros survive.
+  subroutine bits_line(name, v, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: v(n)
+    integer(8) :: b
+    integer :: k
+    write(*,'(A,A,A)',advance='no') '{"name":"', trim(name), '","bits":['
+    do k = 1, n
+      b = transfer(v(k), b)
+      if (k > 1) write(*,'(A)',advance='no') ','
+      write(*,'(A,Z16.16,A)',advance='no') '"', b, '"'
+    end do
+    write(*,'(A)') ']}'
+  end subroutine
 
 end program

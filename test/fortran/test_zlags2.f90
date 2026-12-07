@@ -3,6 +3,7 @@ program test_zlags2
   implicit none
   double precision :: csu, csv, csq
   complex*16 :: snu, snv, snq
+  double precision :: nz
 
   ! For printing complex scalars via EQUIVALENCE
   double precision :: snu_r(2), snv_r(2), snq_r(2)
@@ -219,5 +220,207 @@ program test_zlags2
   call print_scalar('csq', csq)
   call print_array('snq', snq_r, 2)
   call end_test()
+
+
+
+  ! Signed zeros at every mixed real/complex site, printed as bits (ticket 0152).
+  ! nz is assigned at run time so gfortran cannot fold the signed zero away.
+  nz = -0.0d0
+  call ZLAGS2(.TRUE., 4.0d0, dcmplx(2.0d0, nz), 3.0d0, &
+              1.0d0, dcmplx(0.5d0, nz), 2.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_upper_basic')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.TRUE., -4.0d0, dcmplx(-2.0d0, nz), 3.0d0, &
+              1.0d0, dcmplx(0.5d0, 0.0d0), -2.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_upper_negative')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.FALSE., 4.0d0, dcmplx(2.0d0, nz), 3.0d0, &
+              1.0d0, dcmplx(0.5d0, nz), 2.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_lower_basic')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.FALSE., -3.0d0, dcmplx(4.0d0, nz), -2.0d0, &
+              1.0d0, dcmplx(-0.5d0, nz), 3.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_lower_negative')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.TRUE., 73.99d0, dcmplx(90.035d0, nz), 99.59d0, &
+              1.0d0, dcmplx(0.5d0, nz), 1.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_upper_else')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.FALSE., 73.99d0, dcmplx(102.835d0, nz), 99.59d0, &
+              1.0d0, dcmplx(0.5d0, nz), 1.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_lower_else')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.TRUE., -54.5637d0, dcmplx(-12.628d0, nz), 111.0266d0, &
+              90.743d0, dcmplx(83.6416d0, nz), 48.053d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_upper_else_vb')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.FALSE., -19.992d0, dcmplx(-17.6713d0, nz), -59.3108d0, &
+              96.5235d0, dcmplx(-54.6987d0, nz), 74.2924d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_lower_else_vb')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.TRUE., 4.0d0, dcmplx(nz, 1.0d0), 3.0d0, &
+              1.0d0, dcmplx(nz, nz), 2.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_upper_imag')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.FALSE., 4.0d0, dcmplx(nz, -1.0d0), 3.0d0, &
+              1.0d0, dcmplx(nz, nz), 2.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_lower_imag')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.TRUE., nz, dcmplx(-1.0d0, -1.0d0), -2.0d0, &
+              0.5d0, dcmplx(2.0d0, 0.5d0), -2.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_upper_else_ua_zero')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.FALSE., nz, dcmplx(-1.0d0, -1.0d0), nz, &
+              2.0d0, dcmplx(0.5d0, 1.0d0), nz, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_lower_ua_zero')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.FALSE., 3.0d0, dcmplx(-1.0d0, -2.0d0), -1.0d0, &
+              -2.0d0, dcmplx(1.0d0, -1.0d0), nz, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_lower_else_vb_small')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.TRUE., 4.0d0, dcmplx(4.0d0, -0.5d0), 2.0d0, &
+              -2.0d0, dcmplx(-2.0d0, 0.5d0), nz, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_upper_else_ua_chosen')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+  call ZLAGS2(.TRUE., 0.5d0, dcmplx(-1.0d0, nz), -2.0d0, &
+              -1.0d0, dcmplx(3.0d0, 0.5d0), 1.0d0, &
+              csu, snu, csv, snv, csq, snq)
+  call begin_test('signed_zero_upper_else_ua_chosen_2')
+  call print_bits('csu', [csu], 1)
+  call print_bits('snu', snu_r, 2)
+  call print_bits('csv', [csv], 1)
+  call print_bits('snv', snv_r, 2)
+  call print_bits('csq', [csq], 1)
+  call print_bits('snq', snq_r, 2)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

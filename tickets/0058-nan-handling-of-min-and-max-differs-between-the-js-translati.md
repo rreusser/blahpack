@@ -14,6 +14,7 @@ Fortran's MIN and MAX with a NaN argument are processor-dependent, and gfortran,
 
 - `dlasq5` computes DMIN with `Math.min`. `dlasq3`'s branch choice (labels 80 vs 90) then depends on whether NaN propagates, so the NaN-input test added for `dlasq3` (2026-11-20, ticket 0045) relies on JS's propagation and says so. A proof in `test/break-mutants.equivalent.json` also relies on it (ticket 0057).
 - Likely widespread: `Math.min`/`Math.max` replace MIN/MAX throughout the corpus.
+- 2026-12-07 (ticket 0152 sweep, ztgevc): at the fixture flags (`-O2 -ffp-contract=off`, arm64, GCC 16.1) gfortran compiles `MAX` to `fmaxnm`, which returns the non-NaN operand of a quiet NaN in either order (also at -O0). ztgevc( SIDE = 'L', HOWMNY = 'A' ) with S = [[1, NaN+1i],[0, 2]], P = [[1, 0.5],[0, 1]] returns VL(:,1) = [(1,0), (NaN,NaN)] in the reference; the JS `XMAX = Math.max( XMAX, ABS1( WORK ) )` propagates NaN, `xmax > safmin` is false, and the column is zeroed ([0, 0]). Caveat: GCC drops a `MAX` it can prove has a non-negative operand (`MAX( 0.0D0, ABS( X )+ABS( Y ) )` returned NaN at -O2), so the behavior depends on the call site.
 
 ## Reproduce
 

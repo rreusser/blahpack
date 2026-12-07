@@ -8,6 +8,7 @@ program test_zptts2
   equivalence (e, e_r)
   equivalence (b, b_r)
   integer :: i
+  double precision :: nz
 
   ! ---------------------------------------------------------------
   ! Test 1: IUPLO=0 (lower, L*D*L^H), N=4, NRHS=1
@@ -204,5 +205,42 @@ program test_zptts2
   call begin_test('upper_n4_nrhs2')
   call print_array('b', b_r, 16)
   call end_test()
+
+  ! Signed zeros: B(I,J) / D(I) divides by ( D(I), +0 )
+  nz = -0.0d0
+  d(1) = -4.0d0; d(2) = 2.0d0
+  e(1) = dcmplx(0.0d0, 0.0d0)
+  b(1) = dcmplx(nz, nz)
+  b(2) = dcmplx(2.0d0, 2.0d0)
+  call zptts2(1, 2, 1, d, e, b, 2)
+  call begin_test('upper_signed_zeros')
+  call print_bits('b', b_r, 4)
+  call end_test()
+
+  do i = 0, 2
+    b(2*i+1) = dcmplx(nz, nz)
+    b(2*i+2) = dcmplx(2.0d0, 2.0d0)
+  end do
+  call zptts2(0, 2, 3, d, e, b, 2)
+  call begin_test('lower_signed_zeros_nrhs3')
+  call print_bits('b', b_r, 12)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

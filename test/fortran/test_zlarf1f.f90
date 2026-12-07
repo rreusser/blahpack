@@ -1,6 +1,8 @@
 program test_zlarf1f
   use test_utils
   implicit none
+  double precision :: nz
+  double precision :: bits_r(32)
 
   ! Each V holds 999+999i in the implicit-unit slot (V(1)) to show the
   ! routine never reads it. C(i,j) = (0.7i - 0.3j + 0.11s, 0.2i + 0.5j - 0.07s)
@@ -324,5 +326,47 @@ program test_zlarf1f
   call begin_test('right_lastc')
   call print_array('C', C_real, 24)
   call end_test()
+
+  ! Signed zeros (ticket 0152): with an order-1 reflector, C := ( ONE - TAU )*C keeps ONE's +0 imaginary part
+  nz = -0.0d0
+  v = (0.0d0, 0.0d0)
+  v(1) = (999.0d0, 999.0d0)
+  tau = dcmplx(0.5d0, 0.0d0)
+  C = (0.0d0, 0.0d0)
+  C(1) = dcmplx(nz, 2.0d0)
+  C(2) = dcmplx(3.0d0, nz)
+  C(3) = dcmplx(nz, -2.0d0)
+  call zlarf1f('L', 1, 3, v, 1, tau, C, 1, work)
+  call begin_test('zlarf1f_signed_zeros_left')
+  bits_r(1:6) = C_real(1:6)
+  call print_bits('C', bits_r, 6)
+  call end_test()
+
+  C = (0.0d0, 0.0d0)
+  C(1) = dcmplx(nz, 2.0d0)
+  C(2) = dcmplx(3.0d0, nz)
+  C(3) = dcmplx(nz, -2.0d0)
+  call zlarf1f('R', 3, 1, v, 1, tau, C, 3, work)
+  call begin_test('zlarf1f_signed_zeros_right')
+  bits_r(1:6) = C_real(1:6)
+  call print_bits('C', bits_r, 6)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program test_zlarf1f

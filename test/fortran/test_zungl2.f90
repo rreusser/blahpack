@@ -1,6 +1,8 @@
 program test_zungl2
   use test_utils
   implicit none
+  double precision :: nz
+  double precision :: bits_r(32)
 
   integer :: info
   complex*16 :: A(16), TAU(4), WORK(4)
@@ -143,5 +145,34 @@ program test_zungl2
   call print_int('info', info)
   call print_array('A', A_r, 2*4*4)
   call end_test()
+
+  ! Signed zeros (ticket 0152): A(I,I) = ONE - DCONJG(TAU(I)) keeps ONE's +0 imaginary part
+  nz = -0.0d0
+  A(1:4) = (0.0d0, 0.0d0)
+  A(3) = dcmplx(0.5d0, nz)
+  TAU(1) = dcmplx(0.5d0, nz)
+  TAU(2) = dcmplx(1.25d0, nz)
+  call zungl2(2, 2, 2, A, 2, TAU, WORK, info)
+  call begin_test('zungl2_signed_zeros')
+  bits_r(1:8) = A_r(1:8)
+  call print_bits('A', bits_r, 8)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

@@ -1,6 +1,8 @@
 program test_zhemv
   use test_utils
   implicit none
+  double precision :: nz, zalp, zbet
+  complex*16 :: zca, zcb
   complex*16 :: A(25), x(10), y(10)
   double precision :: A_r(50), x_r(20), y_r(20)
   equivalence (A, A_r)
@@ -167,5 +169,72 @@ program test_zhemv
   call begin_test('beta_zero')
   call print_array('y', y_r, 4)
   call end_test()
+
+  ! Signed zeros at the mixed real/complex sites (ticket 0152): inputs set at
+  ! run time so gfortran cannot fold them; outputs printed as raw bits.
+  nz = -0.0d0
+
+  A_r(1) = 0.0d0
+  A_r(2) = nz
+  A_r(3) = 0.0d0
+  A_r(4) = nz
+  A_r(5) = nz
+  A_r(6) = -1.0d0
+  A_r(7) = nz
+  A_r(8) = -1.0d0
+  x_r(1) = nz
+  x_r(2) = 1.0d0
+  x_r(3) = nz
+  x_r(4) = -1.0d0
+  y_r(1) = -1.0d0
+  y_r(2) = -1.0d0
+  y_r(3) = nz
+  y_r(4) = nz
+  zca = dcmplx(-1.0d0, 0.0d0)
+  zcb = dcmplx(1.0d0, 0.0d0)
+  call zhemv('U', 2, zca, A, 2, x, 1, zcb, y, 1)
+  call begin_test('signed_zeros_upper')
+  call print_bits('y', y_r, 4)
+  call end_test()
+
+  A_r(1) = nz
+  A_r(2) = -1.0d0
+  A_r(3) = 0.0d0
+  A_r(4) = nz
+  A_r(5) = 0.0d0
+  A_r(6) = nz
+  A_r(7) = 0.0d0
+  A_r(8) = -1.0d0
+  x_r(1) = nz
+  x_r(2) = 0.0d0
+  x_r(3) = -1.0d0
+  x_r(4) = 0.0d0
+  y_r(1) = 0.0d0
+  y_r(2) = nz
+  y_r(3) = 0.0d0
+  y_r(4) = nz
+  zca = dcmplx(-1.0d0, nz)
+  zcb = dcmplx(1.0d0, 0.0d0)
+  call zhemv('L', 2, zca, A, 2, x, 1, zcb, y, 1)
+  call begin_test('signed_zeros_lower')
+  call print_bits('y', y_r, 4)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

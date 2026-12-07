@@ -12,6 +12,7 @@ program test_zhbtrd
   equivalence (WORK, WORK_r)
 
   double precision :: D(10), E(10)
+  double precision :: nz
 
   ! =====================================================================
   ! Test 1: UPLO='U', KD=2, N=5, VECT='N' (no Q)
@@ -354,5 +355,57 @@ program test_zhbtrd
   call print_array('e', E, 3)
   call print_array('Q', Q_r, 2*N*N)
   call end_test()
+
+  ! =====================================================================
+  ! Tests 14/15: KD=1, N=3, VECT='V', off-diagonals ( -0, 2 ) and ( 2, -3 ) with the
+  ! -0 assigned at run time: T = T / ABST divides a complex value by the real ABST,
+  ! which gfortran evaluates as the complex division by ( ABST, +0 ); the sign of
+  ! the zero reaches Q. Outputs are printed as IEEE bits.
+  ! =====================================================================
+  nz = -0.0d0
+  N = 3; KD = 1; LDAB = 2; LDQ = 3
+  AB = (0.0d0, 0.0d0); D = 0.0d0; E = 0.0d0; Q = (0.0d0, 0.0d0); WORK = (0.0d0, 0.0d0)
+  AB(2) = (4.0d0, 0.0d0); AB(3) = dcmplx(nz, 2.0d0)
+  AB(4) = (5.0d0, 0.0d0); AB(5) = (2.0d0, -3.0d0)
+  AB(6) = (6.0d0, 0.0d0)
+  call ZHBTRD('V', 'U', N, KD, AB, LDAB, D, E, Q, LDQ, WORK, INFO)
+  call begin_test('upper_kd1_n3_signed_zero')
+  call print_int('info', INFO)
+  call print_bits('AB', AB_r, 2*LDAB*N)
+  call print_bits('d', D, N)
+  call print_bits('e', E, N-1)
+  call print_bits('Q', Q_r, 2*N*N)
+  call end_test()
+
+  N = 3; KD = 1; LDAB = 2; LDQ = 3
+  AB = (0.0d0, 0.0d0); D = 0.0d0; E = 0.0d0; Q = (0.0d0, 0.0d0); WORK = (0.0d0, 0.0d0)
+  AB(1) = (4.0d0, 0.0d0); AB(2) = dcmplx(nz, 2.0d0)
+  AB(3) = (5.0d0, 0.0d0); AB(4) = (2.0d0, -3.0d0)
+  AB(5) = (6.0d0, 0.0d0)
+  call ZHBTRD('V', 'L', N, KD, AB, LDAB, D, E, Q, LDQ, WORK, INFO)
+  call begin_test('lower_kd1_n3_signed_zero')
+  call print_int('info', INFO)
+  call print_bits('AB', AB_r, 2*LDAB*N)
+  call print_bits('d', D, N)
+  call print_bits('e', E, N-1)
+  call print_bits('Q', Q_r, 2*N*N)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

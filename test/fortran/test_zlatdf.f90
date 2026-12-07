@@ -1,6 +1,8 @@
 program test_zlatdf
   use test_utils
   implicit none
+  double precision :: nz
+  double precision :: bits_r(32)
 
   integer, parameter :: NMAX = 4
   complex*16 :: Z(NMAX,NMAX), RHS(NMAX)
@@ -285,5 +287,51 @@ program test_zlatdf
   call print_scalar('rdsum', RDSUM)
   call print_scalar('rdscal', RDSCAL)
   call end_test()
+
+  ! Signed zeros (ticket 0152): WORK(N) = RHS(N) + CONE and BP = RHS(J) + CONE keep CONE's +0 imaginary part
+  nz = -0.0d0
+  N = 1
+  Z(1,1) = dcmplx(-1.0d0, 0.0d0)
+  IPIV(1) = 1; JPIV(1) = 1
+  RHS(1) = dcmplx(0.5d0, nz)
+  RDSUM = 0.0d0; RDSCAL = 1.0d0
+  call ZLATDF(5, N, Z, NMAX, RHS, RDSUM, RDSCAL, IPIV, JPIV)
+  call begin_test('zlatdf_signed_zeros_1x1')
+  bits_r(1) = dble(RHS(1)); bits_r(2) = dimag(RHS(1))
+  call print_bits('rhs', bits_r, 2)
+  call end_test()
+
+  N = 2
+  Z(1,1) = (4.0d0, 1.0d0);  Z(1,2) = (3.0d0, -1.0d0)
+  Z(2,1) = (2.0d0, 0.5d0);  Z(2,2) = (1.0d0, 2.0d0)
+  call ZGETC2(N, Z, NMAX, IPIV, JPIV, INFO)
+  RHS(1) = dcmplx(1.0d0, nz);  RHS(2) = dcmplx(-1.0d0, nz)
+  RDSUM = 0.0d0; RDSCAL = 1.0d0
+  call ZLATDF(5, N, Z, NMAX, RHS, RDSUM, RDSCAL, IPIV, JPIV)
+  call begin_test('zlatdf_signed_zeros_2x2')
+  do i = 1, N
+    bits_r(2*i-1) = dble(RHS(i)); bits_r(2*i) = dimag(RHS(i))
+  end do
+  call print_bits('rhs', bits_r, 4)
+  call print_bits('rdsum', (/ RDSUM /), 1)
+  call print_bits('rdscal', (/ RDSCAL /), 1)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

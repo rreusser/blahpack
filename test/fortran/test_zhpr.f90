@@ -1,6 +1,8 @@
 program test_zhpr
   use test_utils
   implicit none
+  double precision :: nz, zalp, zbet
+  complex*16 :: zca, zcb
   complex*16 :: ap(15), x(8)
   double precision :: ap_r(30), x_r(16)
   equivalence (ap, ap_r)
@@ -87,5 +89,42 @@ program test_zhpr
   call begin_test('lower_stride_2')
   call print_array('AP', ap_r, 12)
   call end_test()
+
+  ! Signed zeros at the mixed real/complex sites (ticket 0152): inputs set at
+  ! run time so gfortran cannot fold them; outputs printed as raw bits.
+  nz = -0.0d0
+
+  ap_r(1) = 0.5d0
+  ap_r(2) = 0.5d0
+  ap_r(3) = nz
+  ap_r(4) = 0.5d0
+  ap_r(5) = 0.5d0
+  ap_r(6) = 2.0d0
+  x_r(1) = 1.0d0
+  x_r(2) = 0.0d0
+  x_r(3) = nz
+  x_r(4) = 1.0d0
+  zalp = 0.5d0
+  call zhpr('L', 2, zalp, x, 1, ap)
+  call begin_test('signed_zeros_lower')
+  call print_bits('A', ap_r, 6)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

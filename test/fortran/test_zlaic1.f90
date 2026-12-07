@@ -10,6 +10,7 @@ program test_zlaic1
   equivalence (s_val, s_r)
   equivalence (c_val, c_r)
   integer :: j
+  double precision :: nz
 
   ! ---- Test 1: JOB=1, N=3, normal case ----
   j = 3
@@ -506,5 +507,182 @@ program test_zlaic1
   call print_array('s', s_r, 2)
   call print_array('c', c_r, 2)
   call end_test()
+
+
+  ! ---- Signed zeros at every complex / real site, printed as bits (ticket 0152) ----
+  ! nz is assigned at run time so gfortran cannot fold the signed zero away.
+  nz = -0.0d0
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 0.0d0
+  gamma_val = dcmplx(nz, 1.0d0)
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job1_sest0')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(3.0d0, 0.0d0)
+  sest = 1.0d-20
+  gamma_val = dcmplx(-1.0d0, nz)
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job1_tiny_s1_le_s2')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 1.0d-20
+  gamma_val = dcmplx(nz, 3.0d0)
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job1_tiny_s1_gt_s2')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 2.5d0
+  gamma_val = dcmplx(nz, 0.4d0)
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job1_normal_b_pos')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(1.0d0, 0.0d0)
+  sest = 1.0d0
+  gamma_val = dcmplx(nz, 0.5d0)
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job1_normal_b_neg')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 0.0d0
+  gamma_val = dcmplx(0.0d0, 1.0d0)
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job2_sest0')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(3.0d0, 0.0d0)
+  sest = 1.0d-20
+  gamma_val = dcmplx(nz, -0.5d0)
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job2_tiny_s1_le_s2')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 1.0d-20
+  gamma_val = dcmplx(nz, -3.0d0)
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job2_tiny_s1_gt_s2')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 2.5d0
+  gamma_val = dcmplx(nz, 0.7d0)
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job2_normal_test_pos')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 1.0d0
+  gamma_val = dcmplx(nz, 2.0d0)
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job2_normal_b_pos')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.1d0, 0.0d0)
+  sest = 1.0d0
+  gamma_val = dcmplx(nz, 0.8d0)
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job2_normal_b_neg')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.2d0)
+  sest = 1.0d-20
+  gamma_val = dcmplx(nz, 3.0d0)
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job1_tiny_complex_alpha')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.2d0)
+  sest = 1.0d-20
+  gamma_val = dcmplx(nz, -3.0d0)
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+  call begin_test('signed_zero_hex_job2_tiny_complex_alpha')
+  call print_bits('sestpr', [sestpr], 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('c', c_r, 2)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program test_zlaic1

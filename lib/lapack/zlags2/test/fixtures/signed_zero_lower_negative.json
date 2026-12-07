@@ -1,0 +1,24 @@
+{
+  "name": "signed_zero_lower_negative",
+  "csu": [
+    "3FE405F57475F66F"
+  ],
+  "snu": [
+    "3FE8F61A3F288A78",
+    "8000000000000000"
+  ],
+  "csv": [
+    "3FEFCF15C6A2E67D"
+  ],
+  "snv": [
+    "3FBBEF13A6B81876",
+    "8000000000000000"
+  ],
+  "csq": [
+    "3FEFBB905ED1EB2A"
+  ],
+  "snq": [
+    "BFC082B86826DCA5",
+    "0000000000000000"
+  ]
+}

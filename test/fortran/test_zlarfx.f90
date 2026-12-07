@@ -1,6 +1,8 @@
 program test_zlarfx
   use test_utils
   implicit none
+  double precision :: nz
+  double precision :: bits_r(32)
 
   integer, parameter :: NMAX = 12
   complex*16 :: C(NMAX, NMAX), V(NMAX), WORK(NMAX), TAU
@@ -579,5 +581,69 @@ program test_zlarfx
   call print_int('N', N)
   call print_array('C', Cpk_r, 2*M*N)
   call end_test()
+
+  ! Signed zeros (ticket 0152): T1 = ONE - TAU*V(1)*DCONJG(V(1)) keeps ONE's +0 imaginary part
+  nz = -0.0d0
+  C = (0.0d0, 0.0d0); V = (0.0d0, 0.0d0); WORK = (0.0d0, 0.0d0)
+  V(1) = (1.0d0, 0.0d0)
+  TAU = (1.0d0, 0.0d0)
+  C(1,1) = dcmplx(-2.0d0, 1.0d0); C(1,2) = dcmplx(3.0d0, -1.0d0); C(1,3) = dcmplx(nz, nz)
+  call ZLARFX('L', 1, 3, V, TAU, C, NMAX, WORK)
+  call begin_test('zlarfx_signed_zeros_left')
+  bits_r(1) = dble(C(1,1)); bits_r(2) = dimag(C(1,1))
+  bits_r(3) = dble(C(1,2)); bits_r(4) = dimag(C(1,2))
+  bits_r(5) = dble(C(1,3)); bits_r(6) = dimag(C(1,3))
+  call print_bits('C', bits_r, 6)
+  call end_test()
+
+  C = (0.0d0, 0.0d0)
+  C(1,1) = dcmplx(-2.0d0, 1.0d0); C(2,1) = dcmplx(3.0d0, -1.0d0); C(3,1) = dcmplx(nz, nz)
+  call ZLARFX('R', 3, 1, V, TAU, C, NMAX, WORK)
+  call begin_test('zlarfx_signed_zeros_right')
+  bits_r(1) = dble(C(1,1)); bits_r(2) = dimag(C(1,1))
+  bits_r(3) = dble(C(2,1)); bits_r(4) = dimag(C(2,1))
+  bits_r(5) = dble(C(3,1)); bits_r(6) = dimag(C(3,1))
+  call print_bits('C', bits_r, 6)
+  call end_test()
+
+  ! Order 1 with a general V(1): T1 is ( TAU*V(1) )*DCONJG( V(1) ), not TAU*|V(1)|**2
+  V(1) = (0.1d0, 0.1d0)
+  TAU = (1.1d0, 0.1d0)
+  C = (0.0d0, 0.0d0)
+  C(1,1) = dcmplx(0.0d0, 1.0d0); C(1,2) = dcmplx(3.0d0, -1.0d0); C(1,3) = dcmplx(4.0d0, 0.5d0)
+  call ZLARFX('L', 1, 3, V, TAU, C, NMAX, WORK)
+  call begin_test('zlarfx_order1_general_v_left')
+  bits_r(1) = dble(C(1,1)); bits_r(2) = dimag(C(1,1))
+  bits_r(3) = dble(C(1,2)); bits_r(4) = dimag(C(1,2))
+  bits_r(5) = dble(C(1,3)); bits_r(6) = dimag(C(1,3))
+  call print_bits('C', bits_r, 6)
+  call end_test()
+
+  C = (0.0d0, 0.0d0)
+  C(1,1) = dcmplx(0.0d0, 1.0d0); C(2,1) = dcmplx(3.0d0, -1.0d0); C(3,1) = dcmplx(4.0d0, 0.5d0)
+  call ZLARFX('R', 3, 1, V, TAU, C, NMAX, WORK)
+  call begin_test('zlarfx_order1_general_v_right')
+  bits_r(1) = dble(C(1,1)); bits_r(2) = dimag(C(1,1))
+  bits_r(3) = dble(C(2,1)); bits_r(4) = dimag(C(2,1))
+  bits_r(5) = dble(C(3,1)); bits_r(6) = dimag(C(3,1))
+  call print_bits('C', bits_r, 6)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

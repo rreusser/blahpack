@@ -1,0 +1,24 @@
+{
+  "name": "signed_zero_upper_else_ua_zero",
+  "csu": [
+    "3FEA20BD700C2C3F"
+  ],
+  "snu": [
+    "3FDA20BD700C2C3E",
+    "3FDA20BD700C2C3E"
+  ],
+  "csv": [
+    "3FF0000000000001"
+  ],
+  "snv": [
+    "0000000000000000",
+    "8000000000000000"
+  ],
+  "csq": [
+    "3FCE2B7DDDFEFA66"
+  ],
+  "snq": [
+    "BFEE2B7DDDFEFA66",
+    "BFCE2B7DDDFEFA66"
+  ]
+}

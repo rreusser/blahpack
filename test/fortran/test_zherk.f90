@@ -1,6 +1,8 @@
 program test_zherk
   use test_utils
   implicit none
+  double precision :: nz, zalp, zbet
+  complex*16 :: zca, zcb
   complex*16 :: a(100), c(100)
   double precision :: a_r(200), c_r(200)
   equivalence (a, a_r)
@@ -155,5 +157,118 @@ program test_zherk
   call begin_test('lower_C_beta_zero')
   call print_array('c', c_r, 18)
   call end_test()
+
+  ! Signed zeros at the mixed real/complex sites (ticket 0152): inputs set at
+  ! run time so gfortran cannot fold them; outputs printed as raw bits.
+  nz = -0.0d0
+
+  a_r(1) = 2.0d0
+  a_r(2) = 0.5d0
+  a_r(3) = 0.0d0
+  a_r(4) = -1.0d0
+  a_r(5) = 0.5d0
+  a_r(6) = 2.0d0
+  a_r(7) = 2.0d0
+  a_r(8) = nz
+  c_r(1) = 1.0d0
+  c_r(2) = 1.0d0
+  c_r(3) = 1.0d0
+  c_r(4) = 1.0d0
+  c_r(5) = 0.5d0
+  c_r(6) = 0.0d0
+  c_r(7) = 0.5d0
+  c_r(8) = nz
+  zalp = 0.0d0
+  zbet = -1.0d0
+  call zherk('U', 'C', 2, 2, zalp, a, 2, zbet, c, 2)
+  call begin_test('signed_zeros_upper_c')
+  call print_bits('C', c_r, 8)
+  call end_test()
+
+  a_r(1) = 1.0d0
+  a_r(2) = nz
+  a_r(3) = 0.0d0
+  a_r(4) = nz
+  a_r(5) = 0.0d0
+  a_r(6) = 1.0d0
+  a_r(7) = nz
+  a_r(8) = nz
+  c_r(1) = 2.0d0
+  c_r(2) = 2.0d0
+  c_r(3) = 2.0d0
+  c_r(4) = 2.0d0
+  c_r(5) = 0.0d0
+  c_r(6) = -1.0d0
+  c_r(7) = 0.5d0
+  c_r(8) = nz
+  zalp = -1.0d0
+  zbet = 0.0d0
+  call zherk('L', 'C', 2, 2, zalp, a, 2, zbet, c, 2)
+  call begin_test('signed_zeros_lower_c')
+  call print_bits('C', c_r, 8)
+  call end_test()
+
+  a_r(1) = 0.5d0
+  a_r(2) = 0.0d0
+  a_r(3) = nz
+  a_r(4) = 0.0d0
+  a_r(5) = nz
+  a_r(6) = -1.0d0
+  a_r(7) = 0.0d0
+  a_r(8) = -1.0d0
+  c_r(1) = 2.0d0
+  c_r(2) = -1.0d0
+  c_r(3) = 0.0d0
+  c_r(4) = 0.0d0
+  c_r(5) = nz
+  c_r(6) = nz
+  c_r(7) = 0.5d0
+  c_r(8) = 0.0d0
+  zalp = -1.0d0
+  zbet = -1.0d0
+  call zherk('L', 'N', 2, 2, zalp, a, 2, zbet, c, 2)
+  call begin_test('signed_zeros_lower_n')
+  call print_bits('C', c_r, 8)
+  call end_test()
+
+  a_r(1) = 1.0d0
+  a_r(2) = 2.0d0
+  a_r(3) = 0.0d0
+  a_r(4) = 1.0d0
+  a_r(5) = -1.0d0
+  a_r(6) = 1.0d0
+  a_r(7) = 2.0d0
+  a_r(8) = 2.0d0
+  c_r(1) = 2.0d0
+  c_r(2) = 2.0d0
+  c_r(3) = 2.0d0
+  c_r(4) = 0.0d0
+  c_r(5) = 0.5d0
+  c_r(6) = 0.0d0
+  c_r(7) = 0.0d0
+  c_r(8) = 2.0d0
+  zalp = 0.0d0
+  zbet = -1.0d0
+  call zherk('U', 'N', 2, 2, zalp, a, 2, zbet, c, 2)
+  call begin_test('signed_zeros_upper_n')
+  call print_bits('C', c_r, 8)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

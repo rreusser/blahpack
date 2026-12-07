@@ -1,6 +1,14 @@
 program test_zpbsvx
   use test_utils
   implicit none
+  ! Signed-zero case (ticket 0152)
+  complex*16 :: sz_a(9), sz_af(9), sz_b(6), sz_x(6), sz_z(6), sz_work(20)
+  double precision :: sz_br(12), sz_xr(12), sz_r(3), sz_c(3), sz_ferr(2), sz_berr(2)
+  double precision :: sz_rwork(20), sz_rcond, sz_nz
+  equivalence (sz_b, sz_br)
+  equivalence (sz_x, sz_xr)
+  character :: sz_eq
+  integer :: sz_ipiv(3), sz_k, sz_info
 
   complex*16 :: ab(200), afb(200), b(200), x(200), work(200)
   double precision :: ab_r(400), afb_r(400), b_r(400), x_r(400)
@@ -267,5 +275,53 @@ program test_zpbsvx
   call print_array('ferr', ferr, 1)
   call print_array('berr', berr, 1)
   call end_test()
+
+  ! Signed zeros (ticket 0152): gfortran forms S(I)*B(I,J) and S(I)*X(I,J)
+  ! with a real S(I) as complex products ( S(I), +0 )*B(I,J). A = I with the
+  ! factor -I, already equilibrated and factored (FACT = 'F'), so the solve
+  ! leaves signed zeros in X and refinement makes no correction. Inputs are set at
+  ! run time and outputs printed as IEEE bit patterns.
+  sz_nz = -0.0d0
+  sz_z(1) = dcmplx(1.0d0, sz_nz)
+  sz_z(2) = dcmplx(sz_nz, -1.0d0)
+  sz_z(3) = dcmplx(sz_nz, 1.0d0)
+  sz_z(4) = dcmplx(-1.0d0, sz_nz)
+  sz_z(5) = dcmplx(2.0d0, -3.0d0)
+  sz_z(6) = dcmplx(sz_nz, -2.0d0)
+  sz_r(1) = 0.5d0; sz_r(2) = 4.0d0; sz_r(3) = 2.0d0
+  sz_c(1) = 2.0d0; sz_c(2) = 0.25d0; sz_c(3) = 3.0d0
+  sz_ipiv(1) = 1; sz_ipiv(2) = 2; sz_ipiv(3) = 3
+  call begin_test('signed_zeros')
+  sz_a = (0.0d0, 0.0d0)
+  sz_a(1) = (1.0d0, 0.0d0); sz_a(2) = (1.0d0, 0.0d0); sz_a(3) = (1.0d0, 0.0d0)
+  sz_af = -sz_a
+  do sz_k = 1, 6
+    sz_b(sz_k) = sz_z(sz_k)
+  end do
+  sz_x = (0.0d0, 0.0d0)
+  sz_eq = 'Y'
+  call zpbsvx('F', 'U', 3, 0, 2, sz_a, 1, sz_af, 1, sz_eq, sz_r, &
+              sz_b, 3, sz_x, 3, sz_rcond, sz_ferr, sz_berr, sz_work, sz_rwork, sz_info)
+  call print_int('info', sz_info)
+  call print_bits('b', sz_br, 12)
+  call print_bits('x', sz_xr, 12)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

@@ -214,7 +214,8 @@ program test_zlarfgp
   call end_test()
 
   ! TAU = -ALPHA / BETA (BETA < 0 branch) with DIMAG( ALPHA ) = -0:
-  ! -( ALPHA / BETA ) gives a different signed zero than ( -ALPHA ) / BETA
+  ! ALPHA + BETA adds ( BETA, +0 ), so DIMAG( ALPHA ) becomes +0 and
+  ! TAU's imaginary part is -0
   alpha = DCMPLX(-4.0d0, SIGN(0.0d0, -1.0d0))
   x(1) = (3.0d0, 0.0d0)
   tau = (0.0d0, 0.0d0)

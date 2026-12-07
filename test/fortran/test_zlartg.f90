@@ -6,7 +6,7 @@ program test_zlartg
   double precision :: s_r(2), r_r(2)
   equivalence (s, s_r)
   equivalence (r, r_r)
-  double precision :: nz, fr(7), fi(7), gr(7), gi(7)
+  double precision :: nz, pinf, fr(7), fi(7), gr(7), gi(7)
   integer :: k
   character(len=24) :: tname
 
@@ -255,6 +255,19 @@ program test_zlartg
     call print_bits('r', r_r, 2)
     call end_test()
   end do
+
+  ! An infinite g reaches the scaled c < safmin branch (r = fs*( h2/d ) with
+  ! h2 = d = Inf): the only input that does. pinf is formed at run time.
+  pinf = huge(1.0d0)
+  pinf = pinf * 2.0d0
+  f = dcmplx(1.0d0, nz)
+  g = dcmplx(pinf, 0.0d0)
+  call zlartg(f, g, c, s, r)
+  call begin_test('zlartg_scaled_g_inf')
+  call print_bits('c', (/ c /), 1)
+  call print_bits('s', s_r, 2)
+  call print_bits('r', r_r, 2)
+  call end_test()
 
 contains
 

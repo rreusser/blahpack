@@ -3440,6 +3440,43 @@ Keep entries short. Newest first.
   - the site scanner (`bin/gen-fortran-mixed-arith.mjs`) missed declarations after `2.LT.`, `.AND .`, `#if` lines and `(/ /)` constructors at first; its `--check` mode keeps `data/fortran-mixed-arith.json` current.
 - **Where else**: `data/fortran-mixed-arith.json` lists 647 mixed sites in 117 routines; four kernels are routed through lib/mixed.js, the rest are ticket 0152. The published bundles have no exact build (ticket 0155).
 
+## 2026-12-07 — zrotg computed S = CONJG( G )*( F/D ) as ( CONJG( G )*F )/D, one ulp off in s; and an equivalence proof called a branch "unreachable" that an infinite input reaches; found by the ticket 0152 sweep
+
+- **Found by**: the ticket 0152 sweep (routing mixed real/complex arithmetic through lib/mixed.js), which gave zrotg its first gfortran test (`test/fortran/test_zrotg.f90`, 29 cases, hex bits). Not the harness.
+- **Reproduce**: complex scalar, no storage scheme. f = (1.5, -2.5), g = (-0.7, 0.3): the reference's imaginary part of s is 0.1479758915251444, and the old code gave 0.14797589152514443. f = (3, 4), g = (5, 12) behaves the same way. The `unscaled_h2_large` and `scaled_general` fixtures fail on the old code in both modes. With f = 0 and g = (2, +0), the old code wrote s = (1, +0) and the reference gives (1, -0): `S = CONJG( G )/R` is a complex division there, and the port hard-coded the quotient.
+- **Root cause**: reassociation. `( conj(g)*f )/d` and `conj(g)*( f/d )` round differently; the port multiplied first (rule X1). Fixed to the reference order, with each division routed through lib/mixed.js.
+- **Second finding, a wrong proof**: the value-mutant equivalence entries for zlartg's scaled `c < SAFMIN` branch (`r = fs*( h2/d )`) said it was unreachable. An infinite g reaches it: h2 = d = Inf gives c = 0 in the default mode, and in the reference (and the reference-exact mode) gs = g/u has the NaN imaginary part ( 0 - Inf*0 )/u, so every output is NaN. The mutants are still equivalent, for another reason: deleting the assignment leaves r undefined, which becomes the same default NaN (7FF8000000000000) as Inf/Inf on arm64. The entries now say so, zrotg's same branch has entries with the same proof, and new `EXACT_ONLY` cases (`scaled_g_inf`, `zlartg_scaled_g_inf`) reach the branch.
+- **Bug class**: operation-order fidelity (X1); and an equivalence proof that reasoned only about finite inputs.
+- **What allowed it**: zrotg had no Fortran fixtures, only value checks at 1e-14. The proof was checked numerically on finite edge inputs only.
+- **Where else**: any `conj( g )*( f/d )` folded into one expression; any equivalence proof of an "unreachable" branch that does not consider Inf and NaN inputs (the sweep brief now asks for this).
+
+## 2026-12-07 — zhpgst (ITYPE = 1, UPLO = 'U') kept only the real part of AP(JJ) = ( AP(JJ) - ZDOTC(...) ) / BJJ and set the diagonal's imaginary part to 0, where the reference keeps a rounding-level value; found by the ticket 0152 sweep
+
+- **Found by**: the ticket 0152 sweep (routing `/ BJJ` through lib/mixed.js), reading the Fortran statement against the JS. Not the harness.
+- **Reproduce**: complex, packed Hermitian, unit strides. The `itype1_upper_3` fixture: the reference gives Im( A(2,2) ) = -2.533725810203382e-18, the old code 0. Regression test `zhpgst: itype1_upper_3: AP(JJ) = ( AP(JJ)-ZDOTC )/BJJ is a complex value` compares `AP[5]` exactly.
+- **Root cause**: the port assumed the diagonal of a Hermitian matrix stays real and wrote `real( AP(JJ) - ZDOTC )/BJJ`, skipping ZDOTC for the first column. The reference computes the full complex value; ZDOTC of a column with its own conjugate weights has a rounding-level imaginary part, which the reference keeps (zhpgst never resets it). Fixed: ZDOTC is always called (it returns (0, 0) for N = 0) and the complex difference is divided by BJJ.
+- **Bug class**: a complex Fortran expression narrowed to its real part on a mathematical assumption (Hermitian diagonal is real) that floating point does not keep.
+- **What allowed it**: the tests compared at an absolute 1e-13, under which 2.5e-18 is 0.
+- **Where else**: any translation writing `real( zdotc(...) )` or a forced `0.0` into a complex diagonal where the reference stores the complex value. zhegst, zhegs2 and the Hermitian packed routines are the first places to look; the reference resets the diagonal explicitly (`DBLE( A(J,J) )`) only where it says so.
+
+## 2026-12-07 — zla_lin_berr computed SAFE1 + CABS1( RES ) as ( SAFE1 + |re| ) + |im|, one ulp off the reference's SAFE1 + ( |re| + |im| ) near the underflow threshold; found by the ticket 0152 sweep
+
+- **Found by**: the ticket 0152 sweep (zla_lin_berr's `TMP = ( SAFE1 + CABS1( RES(I,J) ) )/AYB(I,J)` is a real-plus-complex site, since CABS1 is declared COMPLEX*16 there). Not the harness.
+- **Reproduce**: complex, dense, unit strides. NZ = 1 (SAFE1 = 2^-1021), RES = ( 2^-968, -3*2^-1022 ), AYB = 1: the reference gives BERR = `0370000000000002`, the old code `0370000000000001`. Case `safe1_order` (hex bits, `assertReference`).
+- **Root cause**: the port inlined CABS1 into a flat three-term sum. Adding SAFE1 to |re| first lands on a tie that rounds to even, and adding |im| afterwards rounds differently from adding |re| + |im| first (rule X1). Fixed: `safe1 + ( re + im )`.
+- **Bug class**: an inlined function call whose result the reference uses as one operand, flattened into the surrounding sum, changing the association.
+- **What allowed it**: no test fed residuals near the underflow threshold, where SAFE1 is not negligible.
+- **Where else**: any translation inlining `CABS1( Z )` (or `ABS( DBLE( Z ) ) + ABS( DIMAG( Z ) )`) into a larger sum without parentheses. dla_lin_berr has one term and is not affected.
+
+## 2026-12-07 — zlarfx (M = 1 or N = 1) computed T1 = ONE - TAU*V(1)*DCONJG( V(1) ) as 1 - tau*|v(1)|^2, which rounds differently; found by the ticket 0152 sweep
+
+- **Found by**: the ticket 0152 sweep (`ONE - X` with a complex PARAMETER is a `ksub` site), writing the site in gfortran's form and comparing with new reference cases. Not the harness.
+- **Reproduce**: complex, dense, order-1 reflector. v(1) = (0.1, 0.1), tau = (1.1, 0.1): the imaginary part of T1 was -0.0020000000000000005, the reference's -0.0020000000000000018; with C(1,1) = (0, 1) the result differs by value in both modes. Cases `zlarfx_order1_general_v_{left,right}`.
+- **Root cause**: the port simplified `( TAU*V(1) )*DCONJG( V(1) )` to `tau*|v(1)|^2` (algebraically equal, rounded differently: rule X1). Fixed to the reference's two complex products, with the imaginary part `0.0 - ( ... )` as gfortran computes `ONE - Z`.
+- **Bug class**: an algebraic identity (`z*conj( z ) = |z|^2`) substituted at a complex product.
+- **What allowed it**: tolerance comparisons on order-1 cases with real v.
+- **Where else**: any `TAU*V*DCONJG( V )` or `Z*DCONJG( Z )` translated as a squared modulus; zlar1v also used `Math.abs( re )` for `ABS( Z )` and `zr*zr` for `DBLE( Z*Z )`, identical only while the imaginary parts are ±0 (ticket 0152).
+
 ## 2026-12-06 — dasum, dzasum, idamax and izamax returned 0 / -1 for any stride <= 0, so every LAPACK routine run over a negative-stride row or column computed zero norms or found no pivot and returned garbage with info = 0; dlassq and zlassq applied the negative-stride offset twice; tickets 0017, 0044, 0078
 
 - **Found by**: the ticket triage of open correctness problems, reproduced by comparing each routine on a logical matrix stored with row stride +1 and the same matrix stored reversed with row stride -1. Not the harness: its layout fuzz excluded negative strides for exactly these kernels (the 2026-07-17 asum-family entry pinned "returns 0" as the faithful contract).

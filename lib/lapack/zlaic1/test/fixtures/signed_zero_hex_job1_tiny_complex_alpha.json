@@ -1,0 +1,14 @@
+{
+  "name": "signed_zero_hex_job1_tiny_complex_alpha",
+  "sestpr": [
+    "40086233AD9DE152"
+  ],
+  "s": [
+    "3FC4FF6A811DDD50",
+    "3FB0CC553417E440"
+  ],
+  "c": [
+    "0000000000000000",
+    "3FEF7F1FC1ACCBF9"
+  ]
+}

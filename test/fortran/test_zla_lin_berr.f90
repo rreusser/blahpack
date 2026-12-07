@@ -35,6 +35,12 @@ program test_zla_lin_berr
   double precision :: ayb5(3, 1)
   double precision :: berr5(1)
 
+  ! Case 6 storage: summation order of SAFE1 + CABS1, n=1, nrhs=1
+  complex*16 :: res6(1, 1)
+  double precision :: ayb6(1, 1)
+  double precision :: berr6(1)
+  double precision :: re6, im6
+
   integer :: n, nz, nrhs
 
   ! Test 1: nominal complex, n=4, nrhs=2
@@ -116,5 +122,37 @@ program test_zla_lin_berr
   call begin_test('nrhs_zero')
   call print_array('berr', berr5, 1)
   call end_test()
+
+  ! Test 6: SAFE1 + CABS1(RES) adds SAFE1 = 2**-1021 to |re|+|im| (rounded first);
+  ! with re = 2**-968 and im = 3*2**-1022, ( SAFE1 + |re| ) + |im| rounds differently
+  n = 1
+  nz = 1
+  nrhs = 1
+  re6 = 2.0d0**(-968)
+  im6 = 3.0d0 * 2.0d0**(-1022)
+  res6(1, 1) = dcmplx(re6, -im6)
+  ayb6(1, 1) = 1.0d0
+  berr6 = -1.0d0
+  call ZLA_LIN_BERR(n, nz, nrhs, res6, ayb6, berr6)
+  call begin_test('safe1_order')
+  call print_bits('berr', berr6, 1)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

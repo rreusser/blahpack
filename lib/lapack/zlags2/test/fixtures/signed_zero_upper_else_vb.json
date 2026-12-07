@@ -1,0 +1,24 @@
+{
+  "name": "signed_zero_upper_else_vb",
+  "csu": [
+    "3FEE1935EBA56B5B"
+  ],
+  "snu": [
+    "3FD5BBAA5837D8CF",
+    "0000000000000000"
+  ],
+  "csv": [
+    "3FEFE3737BFC6E1A"
+  ],
+  "snv": [
+    "BFB55A94F7B6420A",
+    "0000000000000000"
+  ],
+  "csq": [
+    "3FE703B745C77461"
+  ],
+  "snq": [
+    "BFE63BCBE8E6192A",
+    "0000000000000000"
+  ]
+}

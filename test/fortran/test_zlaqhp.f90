@@ -1,6 +1,12 @@
 program test_zlaqhp
   use test_utils
   implicit none
+  ! Signed-zero case (ticket 0152)
+  complex*16 :: sz_a(30), sz_z(6)
+  double precision :: sz_ar(60), sz_s(3), sz_c(3), sz_nz
+  equivalence (sz_a, sz_ar)
+  character :: sz_eq
+  integer :: sz_k
   integer, parameter :: MAXN = 10
   complex*16 :: ap(MAXN*(MAXN+1)/2)
   double precision :: ap_r(2*MAXN*(MAXN+1)/2)
@@ -145,5 +151,47 @@ program test_zlaqhp
   call print_array('ap', ap_r, 2*nap)
   call print_char('equed', equed)
   call end_test()
+
+  ! Signed zeros (ticket 0152): gfortran forms S(I)*A(I,J) with a real S(I)
+  ! as the complex product ( S(I), +0 )*A(I,J). Inputs are set at run time
+  ! and outputs printed as IEEE bit patterns.
+  sz_nz = -0.0d0
+  sz_z(1) = dcmplx(1.0d0, sz_nz)
+  sz_z(2) = dcmplx(sz_nz, sz_nz)
+  sz_z(3) = dcmplx(sz_nz, 1.0d0)
+  sz_z(4) = dcmplx(-1.0d0, sz_nz)
+  sz_z(5) = dcmplx(2.0d0, -3.0d0)
+  sz_z(6) = dcmplx(sz_nz, -2.0d0)
+  sz_s(1) = 0.5d0; sz_s(2) = 4.0d0; sz_s(3) = 2.0d0
+  sz_c(1) = 2.0d0; sz_c(2) = 0.25d0; sz_c(3) = 3.0d0
+  call begin_test('signed_zeros')
+  do sz_k = 1, 6
+    sz_a(sz_k) = sz_z(mod(sz_k - 1, 6) + 1)
+  end do
+  call zlaqhp('U', 3, sz_a, sz_s, 0.01d0, 5.0d0, sz_eq)
+  call print_bits('ap_upper', sz_ar, 12)
+  do sz_k = 1, 6
+    sz_a(sz_k) = sz_z(mod(sz_k - 1, 6) + 1)
+  end do
+  call zlaqhp('L', 3, sz_a, sz_s, 0.01d0, 5.0d0, sz_eq)
+  call print_bits('ap_lower', sz_ar, 12)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

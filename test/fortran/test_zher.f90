@@ -1,6 +1,8 @@
 program test_zher
   use test_utils
   implicit none
+  double precision :: nz, zalp, zbet
+  complex*16 :: zca, zcb
   complex*16 :: A(25), x(10)
   double precision :: A_r(50), x_r(20)
   equivalence (A, A_r)
@@ -154,5 +156,62 @@ program test_zher
   call begin_test('negative_stride')
   call print_array('A', A_r, 8)
   call end_test()
+
+  ! Signed zeros at the mixed real/complex sites (ticket 0152): inputs set at
+  ! run time so gfortran cannot fold them; outputs printed as raw bits.
+  nz = -0.0d0
+
+  A_r(1) = 0.5d0
+  A_r(2) = 0.5d0
+  A_r(3) = nz
+  A_r(4) = 0.5d0
+  A_r(5) = 0.5d0
+  A_r(6) = 2.0d0
+  A_r(7) = 0.0d0
+  A_r(8) = -1.0d0
+  x_r(1) = 1.0d0
+  x_r(2) = 0.0d0
+  x_r(3) = nz
+  x_r(4) = 1.0d0
+  zalp = 0.5d0
+  call zher('L', 2, zalp, x, 1, A, 2)
+  call begin_test('signed_zeros_lower')
+  call print_bits('A', A_r, 8)
+  call end_test()
+
+  A_r(1) = 0.0d0
+  A_r(2) = nz
+  A_r(3) = 1.0d0
+  A_r(4) = -1.0d0
+  A_r(5) = nz
+  A_r(6) = 0.0d0
+  A_r(7) = 0.5d0
+  A_r(8) = 0.0d0
+  x_r(1) = 0.0d0
+  x_r(2) = nz
+  x_r(3) = nz
+  x_r(4) = 0.5d0
+  zalp = 0.5d0
+  call zher('U', 2, zalp, x, 1, A, 2)
+  call begin_test('signed_zeros_upper')
+  call print_bits('A', A_r, 8)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

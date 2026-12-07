@@ -29,11 +29,14 @@ Since cmplx.divTo and cmplx.sqrtTo honor signed zeros (tickets 0143 and 0149), a
 - 2026-12-07 (ticket 0153 work): zlasr applies a real rotation to complex vectors componentwise (e.g. lines 204-207 and 221-224), where gfortran multiplies REAL*COMPLEX as a full complex product with ( c, +0 ): `c = -0.5`, `t = (1, +0)`, `a = (2, +0)` gives `c*t - s*a` an imaginary part of +0 in gfortran (-O0 and -O2) and -0 componentwise. zsteqr( 'initialize', N = 4, d = [4, 3, 2, 2], e = [1, 1, 1] ) then returns Z with the sign of zero imaginary parts flipped at interleaved indices 17, 25, 27, 29 and 31; d and the real parts match bit for bit. zsteqr's ticket 0153 tests compare those imaginary parts by value until this is fixed. zdrot and every z-routine applying real rotations likely share it.
 - 2026-12-07 (decision): exact mixed arithmetic costs zdrot 6.5%, zlasr 17% and zrot 27%, for results that agree in every nonzero bit. So it is a tier, not a fix (CONVENTIONS C6): every mixed site calls `lib/mixed.js` (`rmulRe`/`rmulIm`/`rdivRe`/`rdivIm`), componentwise by default; `npm run test:exact` (`node --import ./bin/exact-mode.mjs`) swaps in `lib/mixed-exact.js`, gfortran's form, and CI runs the suite both ways (`unit-exact`). zdrot, zrot, zlasr and zlartg are routed; the `rmul*` helpers moved from lib/cmplx.js to lib/mixed.js, which zlaesy, zlahqr and zhgeqz use too. Tests whose bits depend on the tier use `assertReference` / `EXACT_ONLY` (test/harness/exact.js).
 
+- 2026-12-07 (sweep): every translated routine in `data/fortran-mixed-arith.json` is routed through lib/mixed.js, or writes its `K ± Z` / `R ± Z` sites inline in gfortran's form (`0.0 - y`), in three agent waves; each wave added gfortran signed-zero cases that pass bit for bit in the reference-exact mode. Exceptions: zhemm builds the real diagonal as a complex value and multiplies fully (already gfortran's form); zlaqr0 and zlaqr4's two-shift fallback stays componentwise until an input reaches it (ticket 0151). The sweep found value bugs in zrotg, ztgevc, zhpgst, zla_lin_berr and zlarfx (test/harness/LEARNINGS.md).
+
 ## Remaining
 
-- Route the other mixed sites (C6): `data/fortran-mixed-arith.json` (`npm run gen:fortran-mixed-arith`, `--print <routine>`) lists 647 sites in 117 routines; four kernels are done. Each routine gets gfortran cases with signed zeros that pass in exact mode.
+- Routines in the site list with no translation yet: zgejsv, zgesvj, zggev3, zheequb, zhetrd_hb2st, zlaqz0, zlaqz3, zsyequb. Their translations must follow C6.
+- The scanner (`bin/gen-fortran-mixed-arith.mjs`) misses a real promoted with `DCMPLX( R )` and used as a factor (`VEC*DCMPLX( SCALOC )`, ztrsyl lines 282, 330, 382, 432; routed by hand).
 - A lint rule enforcing C6 (a componentwise complex × real or complex / real written inline in a z-routine).
-- The `ONE - Z` / `CONE - Z` lines (the command below), which are complex-constant arithmetic rather than real promotion.
+- zlar1v uses `Math.abs( re )` for `ABS( Z )` and `zr*zr` for `DBLE( Z*Z )`, equal only while the imaginary parts are ±0.
 - The published bundles' exact build is ticket 0155.
 
 ## Reproduce

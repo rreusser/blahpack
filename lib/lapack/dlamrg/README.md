@@ -28,7 +28,7 @@ dlamrg( n1, n2, a, strideA, dtrd1, dtrd2, INDEX, strideINDEX ) → Int32Array
 | ↳ `strideA` | `integer` | Stride length for `a` |
 | `dtrd1` | `integer` | These are the strides to be taken through the array A. |
 | `dtrd2` | `integer` | These are the strides to be taken through the array A. |
-| `INDEX` | `Int32Array`<br><sub>length n1 + n2</sub> | **out** · On exit this array will contain a permutation such that if B( I ) = A( INDEX( I ) ) for I=1,N1+N2, then B will be sorted in ascending order (0-based). |
+| `INDEX` | `Int32Array`<br><sub>length n1 + n2</sub> | **out** · On exit, a permutation of the 0-based indices `0, ..., n1+n2-1` such that `a[ INDEX[ i ] ]` (in the logical, stride-free numbering of `a`) is ascending in `i` |
 | ↳ `strideINDEX` | `integer` | Stride length for `INDEX` |
 
 <details>
@@ -65,8 +65,8 @@ A(N1:N1+N2-1) in 0-based indexing (Fortran: A(1:N1) and A(N1+1:N1+N2)).
 The parameter DTRD1/DTRD2 controls whether each sublist is traversed
 forward (+1) or backward (-1).
 
-NOTE: INDEX values are 1-based (Fortran convention) as they are used
-internally by the divide-and-conquer eigensolver.
+INDEX values are 0-based indices into the sublists' combined array
+(the reference's are 1-based).
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -77,7 +77,7 @@ internally by the divide-and-conquer eigensolver.
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for a |
 | `dtrd1` | `integer` | Direction for first sublist (+1 forward, -1 backward) |
 | `dtrd2` | `integer` | Direction for second sublist (+1 forward, -1 backward) |
-| `INDEX` | `Int32Array`<br><sub>length n1 + n2</sub> | **out** · Output merged index list (1-based values) |
+| `INDEX` | `Int32Array`<br><sub>length n1 + n2</sub> | **out** · Output merged index list (0-based values) |
 | ↳ `strideINDEX` | `integer` | Stride for INDEX |
 | ↳ `offsetINDEX` | `NonNegativeInteger` | Starting index for INDEX |
 

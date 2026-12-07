@@ -10,6 +10,18 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
+- **Breaking:** `zlaswp` takes the same arguments as `dlaswp`, in the
+  same order and with the same meaning: `zlaswp( order, N, A, LDA, k1, k2,
+  inck, IPIV, strideIPIV )` and `zlaswp.strided( N, A, strideA1, strideA2,
+  offsetA, k1, k2, inck, IPIV, strideIPIV, offsetIPIV )`, with the direction
+  `inck` before `IPIV` (it was last, named `incx`). As in `dlaswp`,
+  `k1 <= k2` for both directions, the pivot for row `k` is at
+  `IPIV[ offsetIPIV + k*strideIPIV ]`, and `inck = 0` applies the pivots
+  in order where it was a no-op.
+- **Breaking:** `dlamrg` returns 0-based indices in `INDEX`, as its
+  documentation said; it returned the reference's 1-based ones. The
+  `IDX` workspace of `dlasd2` and `dlasd7`, which holds `dlamrg`'s output,
+  is one lower in entries 2 to N accordingly; their results are unchanged.
 - `dasum`, `dzasum`, `idamax` and `izamax`: a negative stride now walks
   the vector, as in stdlib, instead of returning `0` (`dasum`, `dzasum`) or
   `-1` (`idamax`, `izamax`) as reference BLAS does; a zero stride uses the

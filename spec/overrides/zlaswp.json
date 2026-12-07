@@ -9,12 +9,18 @@
 			}
 		},
 		{
-			"reason": "The Fortran length K1+(K2-K1)*ABS(INCX) counts IPIV from absolute 1-based K1 with INCX as its stride. The JS takes IPIV's stride separately (strideIPIV) and reads it relative to offsetIPIV, entry 0 for row k1, so it reads |k2-k1|+1 entries (ticket 0068).",
+			"reason": "The direction comes before IPIV as `inck`, matching dlaswp (and stdlib's lapack/dlaswp): `( N, A, strideA1, strideA2, offsetA, k1, k2, inck, IPIV, strideIPIV, offsetIPIV )`; the JS keeps that order and name.",
 			"set": {
-				"params.IPIV.length": {
-					"fortran": "ABS(K2-K1)+1",
-					"js": "abs( k2 - k1 ) + 1"
-				}
+				"params.INCX.name": "inck",
+				"jsOrder": [
+					"N",
+					"A",
+					"LDA",
+					"K1",
+					"K2",
+					"INCX",
+					"IPIV"
+				]
 			}
 		}
 	]

@@ -1,0 +1,13 @@
+{
+  "name": "lookahead_row_interchange",
+  "rhs": [
+    1.5,
+    0.25,
+    -4,
+    0.5,
+    3,
+    -1
+  ],
+  "rdsum": 28.5625,
+  "rdscal": 1
+}

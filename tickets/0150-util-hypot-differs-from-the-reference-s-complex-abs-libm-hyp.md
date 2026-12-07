@@ -1,9 +1,10 @@
 ---
 id: 0150
 title: util.hypot differs from the reference's complex ABS (libm hypot) in the last bit for about 5% of ordinary inputs
-status: open
+status: resolved
 area: base
 opened: 2026-12-07
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -27,3 +28,7 @@ The fix is a `hypot` in `lib/util.js` that matches libm's, for example a correct
 printf "1\n0.66666666666666663 0.33333333333333331\n" | ./habs   # 3FE7D9F4CF754634
 node -e "import('./lib/util.js').then(m=>{const b=new DataView(new ArrayBuffer(8));b.setFloat64(0,m.hypot(2/3,1/3));console.log(b.getBigUint64(0).toString(16))})"   # 3fe7d9f4cf754635
 ```
+
+## Resolution
+
+Fixed in 963bb8ea57. util.hypot now computes macOS libm's cabs, sqrt(fma(b, b, a*a)) with a = max and b = min of the magnitudes, emulating the fma with util.fmaSquare (Dekker product, TwoSum and a rounding-tie fix), with 2^±600 scaling outside [2^-450, 2^500]. It matches gfortran's ABS bit for bit on 3681 cases, including 600 constructed ties; fmaSquare is checked against an exact BigInt fma. Routines whose reference calls DLAPY2 (zhetf2, zhetf2_rk, zhetf2_rook) now call the dlapy2 module instead. LEARNINGS 2026-12-07.

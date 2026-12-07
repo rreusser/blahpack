@@ -148,4 +148,24 @@ program test_zhetri_3x
   call print_int('info', INFO)
   call end_test()
 
+  ! Test 9: 4x4 lower, 1x1 pivots then a 2x2 pivot in rows 3:4 (nonzero D diagonal,
+  ! complex E), nb=2: the 2x2 block of inv(D) multiplies L21 of the first block.
+  n = 4
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (10.0d0, 0.0d0)
+  A(2,1) = (1.0d0, 1.0d0);  A(2,2) = (9.0d0, 0.0d0)
+  A(3,1) = (0.5d0, -1.0d0); A(3,2) = (1.0d0, 0.5d0); A(3,3) = (0.3d0, 0.0d0)
+  A(4,1) = (1.0d0, 2.0d0);  A(4,2) = (0.5d0, 0.5d0); A(4,3) = (4.0d0, -3.0d0); A(4,4) = (-0.2d0, 0.0d0)
+  call ZHETRF_RK('L', n, A, NMAX, E, IPIV, WORK_RK, LWORK_RK, INFO)
+  call begin_test('4x4_lower_tail2x2_nb2')
+  call print_int('info_trf', INFO)
+  call print_array('a_factored', A_r, 2*NMAX*n)
+  call print_array('e', E_r, 2*n)
+  call print_int_array('ipiv', IPIV, n)
+  nb = 2
+  call ZHETRI_3X('L', n, A, NMAX, E, IPIV, WORK_3X, nb, INFO)
+  call print_int('info', INFO)
+  call print_array('a_inv', A_r, 2*NMAX*n)
+  call end_test()
+
 end program

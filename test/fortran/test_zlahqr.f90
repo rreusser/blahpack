@@ -313,6 +313,88 @@ program test_zlahqr
   call print_array('Z', Ztmp, 2*n*n)
   call end_test()
 
+  ! ==================================================================
+  ! Test: 2x2 whose Wilkinson shift has Re(conj(X/SX)*Y) exactly zero
+  ! (X = 1, U = 2i, Y = i*sqrt(3)): the sign of Y must NOT be flipped
+  ! ==================================================================
+  n = 2
+  ilo = 1
+  ihi = 2
+  iloz = 1
+  ihiz = 2
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+
+  H(1,1) = (2.0d0, 0.0d0)
+  H(1,2) = (-4.0d0, 0.0d0)
+  H(2,1) = (1.0d0, 0.0d0)
+  H(2,2) = (0.0d0, 0.0d0)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+
+  call begin_test('wilkinson_sign_tie')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  ! ==================================================================
+  ! Test: 4x4 whose tiny H(3,2) times H(4,3) passes the two-small-
+  ! subdiagonals test, so a QR sweep starts at M > L with a reflector
+  ! far from the identity (|1 - T1| differs from 1 by about 0.26)
+  ! ==================================================================
+  n = 4
+  ilo = 1
+  ihi = 4
+  iloz = 1
+  ihiz = 4
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+
+  H(1,1) = (100.0d0, 0.0d0)
+  H(1,2) = (1.0d0, 0.5d0)
+  H(1,3) = (0.5d0, 0.0d0)
+  H(1,4) = (0.3d0, 0.1d0)
+  H(2,1) = (1.0d0, 0.0d0)
+  H(2,2) = (100.1d0, 0.2d0)
+  H(2,3) = (1.0d0, 0.0d0)
+  H(2,4) = (0.2d0, 0.0d0)
+  H(3,2) = (3.0d-14, 0.0d0)
+  H(3,3) = (100.2d0, -0.1d0)
+  H(3,4) = (1.0d0, 0.3d0)
+  H(4,3) = (1.0d0, 0.0d0)
+  H(4,4) = (100.3d0, 0.1d0)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+
+  call begin_test('sweep_starts_below_l')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
 contains
 
   subroutine copy_submatrix(A, lda, n, Aflat)

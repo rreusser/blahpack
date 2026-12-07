@@ -10,6 +10,34 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `zgttrf`, `zgtts2`, `zlatdf`, `zlahef`, `zlahef_rk` and `zlahef_rook`, and
+  through them `zgttrs`, `zgtsvx`, `zgtcon`, `zgtrfs`, `ztgsy2`, `ztgsyl`,
+  `ztgsna`, `zhetrf`, `zhetrf_rk`, `zhetrf_rook`, `zhesv` and `zhesvx`: divided
+  complex numbers by squaring the divisor, so for matrices with entries near
+  `1e160` they returned NaN, and near `1e-160` results that were wrong in the
+  fourth digit, where the reference returns the solution. Complex divisions now
+  match the reference bit for bit.
+- `zhetrs`, `zhetrs2`, `zhetrs_3`, `zhetrs_rook` and `zhptrs`: ignored the
+  imaginary part of the diagonal of a 2×2 pivot block, so with a factor whose
+  diagonal is not exactly real the solution differed from the reference.
+  Factors from `zhetrf` and `zhptrf` are unaffected.
+- `zgtsv`: when no rows were interchanged at the last step, overwrote
+  `DL(N-1)`, which the reference leaves as given.
+- `ztrsm`: with `side = 'right'`, a non-unit diagonal and odd `M`, divided the
+  last row of `B` by the diagonal where the reference multiplies by its
+  reciprocal, so it differed in the last bit.
+- `zlarfg`, `zlarfgp` and `zlaein`, and every routine that builds Householder
+  reflectors with them (the complex QR, LQ, Hessenberg, bidiagonal and
+  tridiagonal reductions): divided with a different algorithm from the
+  reference's `ZLADIV`, so reflectors and eigenvectors could differ in the
+  last bit.
+- `zsptri`, `zsytri2x` and `zsytri_3x`, and through them `zsytri2` and
+  `zsytri_3`: took a complex number divided by itself as exactly 1, so the
+  inverse could differ from the reference in the last bit.
+- `zlatdf`: with `ijob = 2` and a `Z` whose entries are near `1e200` or
+  larger, returned finite `RHS` and `RDSUM` where the reference returns NaN.
+- `zlarscl2`: dividing by a zero entry of `D` gave infinities where the
+  reference gives NaN.
 - `dsbgst`, and through it `dsbgv` and `dsbgvx`: with `uplo = 'upper'`,
   `kb >= 2` and `N` larger than about `4*ka`, rotated against the wrong column
   of `AB`, so the reduced matrix, `X`, and the eigenvalues and eigenvectors of

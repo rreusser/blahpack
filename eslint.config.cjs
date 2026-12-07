@@ -46,6 +46,15 @@ var SOURCE_RULES = {
 	// Fortran's complex ABS / DLAPY2 is a scaled modulus; `sqrt( re*re + im*im )`
 	// underflows and overflows where it does not (tickets 0026, 0142).
 	'no-naive-complex-modulus': 'error',
+
+	// The reference's -CONE is (-1, -0); a (-1, +0) constant must cite the
+	// reference form it translates (tickets 0147, 0148).
+	'complex-minus-one-sign': 'error',
+
+	// Every COMPLEX*16 division goes through cmplx.divTo / divAt (gfortran's
+	// Smith, bit for bit, allocation-free); ZLADIV/DLADIV through their modules
+	// (ticket 0143).
+	'no-naive-complex-division': 'error',
 	'z-prefix-reinterpret': 'error',
 
 	// Workspace strategy: base.js/strided.js never allocate a problem-sized

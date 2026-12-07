@@ -155,7 +155,7 @@ Otherwise $1 \le \operatorname{real}(\tau ) \le 2$ and $\lvert \tau -1 \rvert \l
 ## See also
 
 -   Other precisions: [`dlarfg`](../dlarfg)
--   Calls: [`dlamch`](../dlamch), [`dlapy3`](../dlapy3), [`dznrm2`](../../blas/dznrm2), [`zdscal`](../../blas/zdscal), [`zscal`](../../blas/zscal)
+-   Calls: [`dlamch`](../dlamch), [`dlapy3`](../dlapy3), [`dznrm2`](../../blas/dznrm2), [`zdscal`](../../blas/zdscal), [`zladiv`](../zladiv), [`zscal`](../../blas/zscal)
 -   Called by: [`zgebd2`](../zgebd2), [`zgehd2`](../zgehd2), [`zgelq2`](../zgelq2), [`zgelqt3`](../zgelqt3), [`zgeql2`](../zgeql2), [`zgeqr2`](../zgeqr2), [`zgeqrt2`](../zgeqrt2), [`zgeqrt3`](../zgeqrt3), [`zgerq2`](../zgerq2), [`zhetd2`](../zhetd2), [`zhptrd`](../zhptrd), [`zlabrd`](../zlabrd), [`zlahqr`](../zlahqr), [`zlahr2`](../zlahr2), [`zlapll`](../zlapll), [`zlaqp2`](../zlaqp2), [`zlaqps`](../zlaqps), [`zlaqr2`](../zlaqr2), [`zlaqr3`](../zlaqr3), [`zlaqr5`](../zlaqr5), [`zlatrd`](../zlatrd), [`zlatrz`](../zlatrz), [`ztplqt2`](../ztplqt2), [`ztpqrt2`](../ztpqrt2)
 
 </section>

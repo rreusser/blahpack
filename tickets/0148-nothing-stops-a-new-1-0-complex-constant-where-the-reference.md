@@ -1,9 +1,10 @@
 ---
 id: 0148
 title: Nothing stops a new (-1, +0) complex constant where the reference means -CONE
-status: open
+status: resolved
 area: lint
 opened: 2026-12-06
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -23,3 +24,7 @@ grep -rnE "new Complex128\( -1(\.0)?, 0(\.0)? \)" lib/*/*/lib/*.js
 ```
 
 A lint rule could flag `new Complex128( -1.0, 0.0 )` (and `-1, 0`) unless an allow-comment cites the reference form, the way `no-naive-complex-modulus` handles faithful sites (ticket 0142).
+
+## Resolution
+
+Fixed in 0d1fdcc43c. Rule blahpack/complex-minus-one-sign rejects `new Complex128( -1, +0 )` unless a comment on that line or the line above names the reference form (containing "reference"). The 8 legitimate sites (zla_gbrfsx_extended, zla_gerfsx_extended, zla_herfsx_extended, zla_porfsx_extended, zlarft, ztgsyl, zunbdb2, zunbdb6) carry such a comment.

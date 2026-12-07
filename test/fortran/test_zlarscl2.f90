@@ -113,4 +113,14 @@ program test_zlarscl2
   call print_array('x', xr, 24)
   call end_test()
 
+  ! Test 9: signed zeros: a complex divided by a real is divided by ( D(i), +0 )
+  x(1) = dcmplx(-0.0d0, 1.0d0)
+  x(2) = dcmplx(-2.0d0, -0.0d0)
+  d(1) = 2.0d0
+  d(2) = 3.0d0
+  call zlarscl2(2, 1, d, x, 2)
+  call begin_test('signed_zeros')
+  call print_array('x', xr, 4)
+  call end_test()
+
 end program

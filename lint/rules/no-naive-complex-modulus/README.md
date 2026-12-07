@@ -29,9 +29,14 @@ A real `SQRT( A*A + B*B )` that the reference itself writes (dlaic1's
 faithful translation and does not match, nor does a sum of more than two
 squares or a quadratic-formula root.
 
+The rule also rejects a two-argument `Math.hypot( re, im )`: it differs from
+the reference's ABS (libm `hypot`, as `util.hypot` computes it) in the last bit
+for ordinary inputs (ticket 0146), at about twelve times the cost.
+
 **Not covered:** a squared modulus stored in a variable and passed to
-`Math.sqrt` on a later line, and complex division written as
-`( a*c + b*d ) / ( c*c + d*d )` (ticket 0143).
+`Math.sqrt` on a later line. Complex division written as
+`( a*c + b*d ) / ( c*c + d*d )` is the rule `no-naive-complex-division`'s
+(ticket 0143).
 
 Examples of accepted and rejected code are in [`fixtures/pass`](fixtures/pass) and
 [`fixtures/fail`](fixtures/fail). Run `node --test lint/rules/no-naive-complex-modulus/test.cjs`.

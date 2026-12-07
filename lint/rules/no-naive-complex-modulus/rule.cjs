@@ -27,6 +27,7 @@ var rule = {
 			'description': 'disallow `Math.sqrt( re*re + im*im )` as the modulus of a complex number'
 		},
 		'messages': {
+			'mathHypot': '`Math.hypot( {{re}}, {{im}} )` differs from the reference\'s ABS (libm `hypot`) in the last bit for ordinary inputs (ticket 0146) and costs about twelve times as much. Use `hypot( {{re}}, {{im}} )` from lib/util.js.',
 			'naive': '`Math.sqrt( {{re}}*{{re}} + {{im}}*{{im}} )` is the modulus of a complex number computed by squaring, which underflows to 0 below about 1e-154 and overflows above about 1e154 where Fortran\'s ABS (a scaled `cabs`) does not. Use `hypot( {{re}}, {{im}} )` from lib/util.js (fast, and exact where the naive form is safe).'
 		},
 		'schema': [],
@@ -101,6 +102,14 @@ var rule = {
 				var x;
 				var y;
 				var c = node.callee;
+				if ( c.type === 'MemberExpression' && !c.computed && c.object.type === 'Identifier' && c.object.name === 'Math' && c.property.name === 'hypot' && node.arguments.length === 2 ) {
+					context.report({
+						'node': node,
+						'messageId': 'mathHypot',
+						'data': { 're': text( node.arguments[ 0 ] ), 'im': text( node.arguments[ 1 ] ) }
+					});
+					return;
+				}
 				if ( c.type !== 'MemberExpression' || c.computed || c.object.type !== 'Identifier' || c.object.name !== 'Math' || c.property.name !== 'sqrt' || node.arguments.length !== 1 ) {
 					return;
 				}

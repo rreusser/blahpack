@@ -213,4 +213,82 @@ program test_zsptri
   call print_int('info', info)
   call end_test()
 
+  ! Real 1x1 pivot: ONE / (4, 0) is (0.25, +0)
+  n = 1
+  nap = 1
+  ap(1) = (4.0d0, 0.0d0)
+  ipiv(1) = 1
+  call zsptri('U', n, ap, ipiv, work, info)
+  call begin_test('real_n1_upper')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  ! Real 2x2 pivot block: -AKKP1 / D is the negated quotient, (-0.2, -0)
+  n = 2
+  nap = 3
+  ap(1) = (2.0d0, 0.0d0)
+  ap(2) = (1.0d0, 0.0d0)
+  ap(3) = (3.0d0, 0.0d0)
+  ipiv(1) = -1
+  ipiv(2) = -1
+  call zsptri('U', n, ap, ipiv, work, info)
+  call begin_test('real_2x2_pivot_upper')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  ! Complex 2x2 pivot block whose T / T is not exactly (1, 0)
+  n = 2
+  nap = 3
+  ap(1) = (0.3d0, 0.1d0)
+  ap(2) = (-0.8714525376724471d0, 0.4445995924658721d0)
+  ap(3) = (-0.2d0, 0.5d0)
+  ipiv(1) = -1
+  ipiv(2) = -1
+  call zsptri('U', n, ap, ipiv, work, info)
+  call begin_test('complex_2x2_pivot_upper')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  ! Real 1x1 pivot: ONE / (4, 0) is (0.25, +0)
+  n = 1
+  nap = 1
+  ap(1) = (4.0d0, 0.0d0)
+  ipiv(1) = 1
+  call zsptri('L', n, ap, ipiv, work, info)
+  call begin_test('real_n1_lower')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  ! Real 2x2 pivot block: -AKKP1 / D is the negated quotient, (-0.2, -0)
+  n = 2
+  nap = 3
+  ap(1) = (2.0d0, 0.0d0)
+  ap(2) = (1.0d0, 0.0d0)
+  ap(3) = (3.0d0, 0.0d0)
+  ipiv(1) = -2
+  ipiv(2) = -2
+  call zsptri('L', n, ap, ipiv, work, info)
+  call begin_test('real_2x2_pivot_lower')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  ! Complex 2x2 pivot block whose T / T is not exactly (1, 0)
+  n = 2
+  nap = 3
+  ap(1) = (0.3d0, 0.1d0)
+  ap(2) = (-0.8714525376724471d0, 0.4445995924658721d0)
+  ap(3) = (-0.2d0, 0.5d0)
+  ipiv(1) = -2
+  ipiv(2) = -2
+  call zsptri('L', n, ap, ipiv, work, info)
+  call begin_test('complex_2x2_pivot_lower')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
 end program

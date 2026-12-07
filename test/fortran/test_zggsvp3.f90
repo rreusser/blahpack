@@ -173,4 +173,22 @@ program test_zggsvp3
   call print_array('q', Q_r, 2*MAXN*3)
   call end_test()
 
+  ! Test 9: TOLA = TOLB = 0 with exactly-zero diagonals in the triangular
+  ! factors: |B(2,2)| = 0 and |A(i,i)| = 0 must NOT count toward L and K
+  ! (the reference's test is strict: ABS(.).GT.TOL).
+  A = (0.0d0, 0.0d0); B = (0.0d0, 0.0d0)
+  U = (0.0d0, 0.0d0); V = (0.0d0, 0.0d0); Q = (0.0d0, 0.0d0)
+  A(1,1) = (2.0d0, 1.0d0); A(2,1) = (1.0d0, 0.5d0); A(3,1) = (0.5d0, -1.0d0)
+  A(1,3) = (1.0d0, 0.0d0); A(2,3) = (0.5d0, -0.5d0); A(3,3) = (4.0d0, 0.0d0)
+  B(1,1) = (1.0d0, 1.0d0)
+  call ZGGSVP3('U', 'V', 'Q', 3, 2, 3, A, MAXN, B, MAXN, 0.0d0, 0.0d0, &
+               K, L, U, MAXN, V, MAXN, Q, MAXN, IWORK, RWORK, TAU, WORK, lwork, info)
+  call begin_test('zero_tol_exact_zero_diag')
+  call print_int('info', info)
+  call print_int('K', K)
+  call print_int('L', L)
+  call print_array('a', A_r, 2*MAXN*3)
+  call print_array('b', B_r, 2*MAXN*3)
+  call end_test()
+
 end program

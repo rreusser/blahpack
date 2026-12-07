@@ -138,4 +138,31 @@ program test_zgesc2
   call print_array('rhs', RHS_r, 2*N)
   call end_test()
 
+  ! Signed zeros of TEMP = DCMPLX( ONE, ZERO ) / A( I, I ) (ticket 0143):
+  ! a real A(1,1) gives TEMP = ( 0.5, +0 ), an imaginary one ( +0, -0.5 ),
+  ! visible in RHS*TEMP with RHS = ( 1, -0 )
+  N = 1
+  A = (0.0d0, 0.0d0)
+  A(1,1) = dcmplx(2.0d0, 0.0d0)
+  RHS(1) = dcmplx(1.0d0, -0.0d0)
+  IPIV(1) = 1; JPIV(1) = 1
+  call ZGESC2(N, A, NMAX, RHS, IPIV, JPIV, SCALE)
+  RHSpk(1) = RHS(1)
+  call begin_test('signed_zero_real_pivot')
+  call print_scalar('scale', SCALE)
+  call print_array('rhs', RHS_r, 2*N)
+  call end_test()
+
+  N = 1
+  A = (0.0d0, 0.0d0)
+  A(1,1) = dcmplx(-0.0d0, 2.0d0)
+  RHS(1) = dcmplx(1.0d0, -0.0d0)
+  IPIV(1) = 1; JPIV(1) = 1
+  call ZGESC2(N, A, NMAX, RHS, IPIV, JPIV, SCALE)
+  RHSpk(1) = RHS(1)
+  call begin_test('signed_zero_imag_pivot')
+  call print_scalar('scale', SCALE)
+  call print_array('rhs', RHS_r, 2*N)
+  call end_test()
+
 end program

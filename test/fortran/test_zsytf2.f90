@@ -115,4 +115,40 @@ program test_zsytf2
   call print_int_array('ipiv', IPIV, n)
   call end_test()
 
+  ! Test 7: Lower, 3x3 real-valued symmetric with signed-zero entries. R1 = CONE / A(K,K)
+  ! of a real pivot has imaginary part +0 in gfortran ((0 - 1*r)/d with r = +0); the signed
+  ! zeros of the factor show it.
+  n = 3
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (0.5d0, 0.0d0)
+  A(2,1) = (-0.0d0, 0.0d0)
+  A(3,1) = (-0.0d0, 0.0d0)
+  A(2,2) = (-1.0d0, 0.0d0)
+  A(3,2) = (-1.0d0, 0.0d0)
+  A(3,3) = (-3.0d0, 0.0d0)
+  call ZSYTF2('L', n, A, NMAX, IPIV, INFO)
+  call begin_test('lower_3x3_real_signed_zeros')
+  call print_int('n', n)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*n)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
+  ! Test 8: Upper, 3x3 real-valued symmetric with signed-zero entries (see test 7).
+  n = 3
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (2.0d0, 0.0d0)
+  A(1,2) = (0.0d0, 0.0d0)
+  A(2,2) = (-0.0d0, 0.0d0)
+  A(1,3) = (0.5d0, 0.0d0)
+  A(2,3) = (-0.0d0, 0.0d0)
+  A(3,3) = (0.5d0, 0.0d0)
+  call ZSYTF2('U', n, A, NMAX, IPIV, INFO)
+  call begin_test('upper_3x3_real_signed_zeros')
+  call print_int('n', n)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*n)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
 end program

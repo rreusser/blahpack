@@ -22,7 +22,8 @@ program test_zlatdf
   double precision :: Rpk_r(2*NMAX)
   equivalence (Rpk, Rpk_r)
 
-  integer :: i
+  integer :: i, is
+  double precision :: sc
 
   CONE = (1.0d0, 0.0d0)
 
@@ -208,6 +209,56 @@ program test_zlatdf
     Rpk(i) = RHS(i)
   end do
   call begin_test('complex_modulus_lookahead')
+  call print_array('rhs', Rpk_r, 2*N)
+  call print_scalar('rdsum', RDSUM)
+  call print_scalar('rdscal', RDSCAL)
+  call end_test()
+
+  ! ========================================
+  ! U part scaled by 1e-160 (|Z(I,I)|**2 underflows) and by 1e160
+  ! (|Z(I,I)|**2 overflows): TEMP = CONE / Z(I,I) (ticket 0143)
+  ! ========================================
+  do is = 1, 2
+    if ( is == 1 ) then
+      sc = 1.0d-160
+    else
+      sc = 1.0d160
+    end if
+    N = 2
+    Z(1,1) = sc*(1.0d0, 0.5d0);  Z(1,2) = sc*(0.2d0, -0.6d0)
+    Z(2,1) = (0.3d0, 0.1d0);     Z(2,2) = sc*(0.7d0, -0.4d0)
+    IPIV(1) = 1; IPIV(2) = 2; JPIV(1) = 1; JPIV(2) = 2
+    RHS(1) = (0.5d0, 0.5d0);  RHS(2) = (0.25d0, -1.0d0)
+    RDSUM = 0.0d0; RDSCAL = 1.0d0
+    call ZLATDF(5, N, Z, NMAX, RHS, RDSUM, RDSCAL, IPIV, JPIV)
+    do i = 1, N
+      Rpk(i) = RHS(i)
+    end do
+    if ( is == 1 ) then
+      call begin_test('tiny_diagonal')
+    else
+      call begin_test('huge_diagonal')
+    end if
+    call print_array('rhs', Rpk_r, 2*N)
+    call print_scalar('rdsum', RDSUM)
+    call print_scalar('rdscal', RDSCAL)
+    call end_test()
+  end do
+  ! ========================================
+  ! IJOB=2 with Z near 1e200: every |XM(I)|**2 underflows, so
+  ! TEMP = CONE / SQRT( ZDOTC( N, XM, 1, XM, 1 ) ) divides by zero
+  ! ========================================
+  N = 2
+  Z(1,1) = (1.0d200, 0.0d0);  Z(1,2) = (0.0d0, 0.0d0)
+  Z(2,1) = (0.0d0, 0.0d0);    Z(2,2) = (1.0d200, 0.0d0)
+  IPIV(1) = 1; IPIV(2) = 2; JPIV(1) = 1; JPIV(2) = 2
+  RHS(1) = (0.5d0, 0.5d0);  RHS(2) = (0.25d0, -1.0d0)
+  RDSUM = 0.0d0; RDSCAL = 1.0d0
+  call ZLATDF(2, N, Z, NMAX, RHS, RDSUM, RDSCAL, IPIV, JPIV)
+  do i = 1, N
+    Rpk(i) = RHS(i)
+  end do
+  call begin_test('nullvector_underflow')
   call print_array('rhs', Rpk_r, 2*N)
   call print_scalar('rdsum', RDSUM)
   call print_scalar('rdscal', RDSCAL)

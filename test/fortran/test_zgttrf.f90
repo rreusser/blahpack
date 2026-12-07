@@ -106,4 +106,40 @@ program test_zgttrf
   call print_int('info', INFO)
   call end_test()
 
+  ! Test 8: entries near 1e-160 (|D|**2 underflows), mixed pivoting
+  n = 4
+  DL(1) = dcmplx(10.0d-160, 5.0d-160); DL(2) = dcmplx(1.0d-160, 0.5d-160); DL(3) = dcmplx(7.0d-160, -3.0d-160)
+  D(1) = dcmplx(0.1d-160, 0.0d0); D(2) = dcmplx(5.0d-160, -1.0d-160); D(3) = dcmplx(0.3d-160, 0.2d-160)
+  D(4) = dcmplx(3.0d-160, 2.0d-160)
+  DU(1) = dcmplx(1.0d-160, 1.0d-160); DU(2) = dcmplx(2.0d-160, 0.0d0); DU(3) = dcmplx(3.0d-160, -1.0d-160)
+  DU2 = dcmplx(0.0d0, 0.0d0)
+  IPIV = 0
+  call ZGTTRF(n, DL, D, DU, DU2, IPIV, INFO)
+  call begin_test('tiny_4')
+  call print_int('info', INFO)
+  call print_array('DL', DL_r, 2*(n-1))
+  call print_array('D', D_r, 2*n)
+  call print_array('DU', DU_r, 2*(n-1))
+  call print_array('DU2', DU2_r, 2*(n-2))
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
+  ! Test 9: entries near 1e160 (|D|**2 overflows), mixed pivoting
+  n = 4
+  DL(1) = dcmplx(10.0d160, 5.0d160); DL(2) = dcmplx(1.0d160, 0.5d160); DL(3) = dcmplx(7.0d160, -3.0d160)
+  D(1) = dcmplx(0.1d160, 0.0d0); D(2) = dcmplx(5.0d160, -1.0d160); D(3) = dcmplx(0.3d160, 0.2d160)
+  D(4) = dcmplx(3.0d160, 2.0d160)
+  DU(1) = dcmplx(1.0d160, 1.0d160); DU(2) = dcmplx(2.0d160, 0.0d0); DU(3) = dcmplx(3.0d160, -1.0d160)
+  DU2 = dcmplx(0.0d0, 0.0d0)
+  IPIV = 0
+  call ZGTTRF(n, DL, D, DU, DU2, IPIV, INFO)
+  call begin_test('huge_4')
+  call print_int('info', INFO)
+  call print_array('DL', DL_r, 2*(n-1))
+  call print_array('D', D_r, 2*n)
+  call print_array('DU', DU_r, 2*(n-1))
+  call print_array('DU2', DU2_r, 2*(n-2))
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
 end program

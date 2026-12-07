@@ -192,4 +192,34 @@ program test_zsytri_rook
   call print_int('info', info)
   call end_test()
 
+  ! Real 2x2 pivot block: -AKKP1 / D is the negated quotient, (-0.2, -0)
+  n = 2
+  a = (0.0d0, 0.0d0)
+  a(1,1) = (2.0d0, 0.0d0)
+  a(1,2) = (1.0d0, 0.0d0)
+  a(2,1) = (1.0d0, 0.0d0)
+  a(2,2) = (3.0d0, 0.0d0)
+  ipiv(1) = -1
+  ipiv(2) = -2
+  call zsytri_rook('U', n, a, lda, ipiv, work, info)
+  call begin_test('real_2x2_pivot_upper')
+  call print_matrix('a', a_r, 2*lda, 2*n, n)
+  call print_int('info', info)
+  call end_test()
+
+  ! Real 2x2 pivot block: -AKKP1 / D is the negated quotient, (-0.2, -0)
+  n = 2
+  a = (0.0d0, 0.0d0)
+  a(1,1) = (2.0d0, 0.0d0)
+  a(1,2) = (1.0d0, 0.0d0)
+  a(2,1) = (1.0d0, 0.0d0)
+  a(2,2) = (3.0d0, 0.0d0)
+  ipiv(1) = -1
+  ipiv(2) = -2
+  call zsytri_rook('L', n, a, lda, ipiv, work, info)
+  call begin_test('real_2x2_pivot_lower')
+  call print_matrix('a', a_r, 2*lda, 2*n, n)
+  call print_int('info', info)
+  call end_test()
+
 end program

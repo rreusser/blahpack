@@ -161,4 +161,70 @@ program test_zlahef_rk
   call print_int('kb', kbz)
   call end_test()
 
+  ! Ticket 0143: the small-diagonal LCG matrix of test_zlahef.f90 scaled by
+  ! 2**(-550) (about 2.7e-166) and 2**550 (about 3.7e165). Its 2x2 pivots
+  ! divide by D21, whose squared modulus underflows to 0 (tiny) or overflows
+  ! (huge); gfortran's complex division does neither.
+  call lcg_scaled_case('lower_12_nb12_tiny', 'L', 12, 12, 2.0d0**(-550))
+  call lcg_scaled_case('upper_12_nb12_tiny', 'U', 12, 12, 2.0d0**(-550))
+  call lcg_scaled_case('lower_12_nb12_huge', 'L', 12, 12, 2.0d0**550)
+  call lcg_scaled_case('upper_12_nb12_huge', 'U', 12, 12, 2.0d0**550)
+
+contains
+
+  ! The LCG matrix of test_zlahef.f90's lcg_case with a 1e-3 diagonal, every
+  ! entry times s.
+  subroutine lcg_scaled_case(name, uplo, n, nb, s)
+    character(len=*), intent(in) :: name
+    character, intent(in) :: uplo
+    integer, intent(in) :: n, nb
+    double precision, intent(in) :: s
+    complex*16, allocatable :: C(:,:), WW(:,:), EE(:)
+    double precision, allocatable :: C_r(:), EE_r(:)
+    integer, allocatable :: IP(:)
+    integer :: ii, jj, kb2, info2
+    double precision :: xx, rr, mm
+    allocate(C(n,n), WW(n,nb), C_r(2*n*n), IP(n), EE(n), EE_r(2*n))
+    xx = 1.0d0
+    C = (0.0d0, 0.0d0)
+    do jj = 1, n
+      do ii = 1, jj
+        xx = mod(xx*16807.0d0, 2147483647.0d0)
+        rr = xx/2147483647.0d0 - 0.5d0
+        xx = mod(xx*16807.0d0, 2147483647.0d0)
+        mm = xx/2147483647.0d0 - 0.5d0
+        if (ii == jj) then
+          C(ii,jj) = dcmplx(rr*1.0d-3*s, 0.0d0)
+        else
+          C(ii,jj) = dcmplx(rr*s, mm*s)
+          C(jj,ii) = dcmplx(rr*s, -mm*s)
+        end if
+      end do
+    end do
+    IP = 0
+    WW = (0.0d0, 0.0d0)
+    EE = (0.0d0, 0.0d0)
+    call ZLAHEF_RK(uplo, n, nb, kb2, C, n, EE, IP, WW, n, info2)
+    do ii = 1, n
+      EE_r(2*ii-1) = dble(EE(ii))
+      EE_r(2*ii) = dimag(EE(ii))
+    end do
+    do jj = 1, n
+      do ii = 1, n
+        C_r(2*((jj-1)*n+ii)-1) = dble(C(ii,jj))
+        C_r(2*((jj-1)*n+ii)) = dimag(C(ii,jj))
+      end do
+    end do
+    call begin_test(name)
+    call print_int('n', n)
+    call print_int('nb', nb)
+    call print_int('kb', kb2)
+    call print_int('info', info2)
+    call print_array('A', C_r, 2*n*n)
+    call print_array('e', EE_r, 2*n)
+    call print_int_array('ipiv', IP, n)
+    call end_test()
+    deallocate(C, WW, C_r, IP, EE, EE_r)
+  end subroutine
+
 end program

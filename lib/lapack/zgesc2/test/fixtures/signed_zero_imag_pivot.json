@@ -1,0 +1,8 @@
+{
+  "name": "signed_zero_imag_pivot",
+  "scale": 1,
+  "rhs": [
+    0,
+    -0.5
+  ]
+}

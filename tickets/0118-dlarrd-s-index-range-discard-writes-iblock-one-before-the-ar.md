@@ -1,9 +1,10 @@
 ---
 id: 0118
 title: DLARRD's index-range discard writes IBLOCK one before the array when no candidate is left, and the JS copies it
-status: open
+status: resolved
 area: reference
 opened: 2026-11-27
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -27,3 +28,7 @@ grep -n "iw = -1\|IBLOCK\[ offsetIBLOCK + ( iw" lib/lapack/base/dlarrd/lib/base.
 ## Direction
 
 This needs a decision. Either keep the reference's behaviour, or guard `iw !== -1` in the JS. The guard would be a deviation, recorded in `DIFFERENCES.md` (X6), whose only effect is to avoid the reference's out-of-bounds write.
+
+## Resolution
+
+Fixed: the two index-range discard passes write IBLOCK only when a candidate was found (iw !== -1), recorded in lib/lapack/dlarrd/DIFFERENCES.md. A regression test with offsetIBLOCK = 1 shows the element before IBLOCK is left untouched (it was overwritten before). A new gfortran fixture case, given_0118-discard-first, has the lower discard pick the first entry, so the guard cannot drop a real write.

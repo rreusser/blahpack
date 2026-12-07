@@ -1,9 +1,10 @@
 ---
 id: 0017
 title: Strides outside a routine’s contract are accepted silently and produce garbage
-status: open
+status: resolved
 area: wrappers
 opened: 2026-11-18
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -21,3 +22,7 @@ Some strides are out of contract by inheritance from reference BLAS. `IDAMAX`/`I
 ```bash
 grep -n 'RangeError' lib/lapack/base/dgetrf/lib/ndarray.js
 ```
+
+## Resolution
+
+Fixed for the instances recorded here. The getrf family's garbage came from idamax/izamax returning -1 for a negative stride (the reference's INCX <= 0 return); they now walk any stride from offsetX like stdlib (lib/blas/{idamax,izamax}/DIFFERENCES.md). zsptrf's negative packed stride had the same cause. dgetrf, zgetrf, dgbtrf, dsptrf, zsptrf, dsytrf, zsytrf and zhetrf now give the same pivots and factors at row (or packed) stride -1 as at +1, bit for bit. dgetrf and zgetrf have regression tests comparing the two (N = 4 and 70) that fail on the old kernels; the idamax/izamax validation tests include negative strides in their layout invariance. LEARNINGS 2026-12-06 (tickets 0017, 0044, 0078).

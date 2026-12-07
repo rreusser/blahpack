@@ -33,4 +33,4 @@ Add a replay variant at the `ndarray.js` level. For each recorded call and each 
 
 ## Resolution
 
-Fixed: dlassq and zlassq no longer apply the BLAS start-index rule on top of offsetX (dlarf/zlarf were fixed under ticket 0137). dlassq on [4, 3] at stride -1, offset 1 gives sumsq 25, and dlangt's four norms match between stride -1 and +1 (regression test, fails on the old code); the dlassq/zlassq negative-stride tests now pass the offset of the first logical element. grep for a stride-sign branch in lib/*/*/lib/base.js is now empty. LEARNINGS 2026-12-06.
+Fixed in 5ae972cb4b: dlassq and zlassq no longer apply the BLAS start-index rule on top of offsetX (dlarf/zlarf were fixed under ticket 0137). dlassq on [4, 3] at stride -1, offset 1 gives sumsq 25, and dlangt's four norms match between stride -1 and +1 (regression test, fails on the old code); the dlassq/zlassq negative-stride tests now pass the offset of the first logical element. grep for a stride-sign branch in lib/*/*/lib/base.js is now empty. LEARNINGS 2026-12-06.

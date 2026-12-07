@@ -31,4 +31,4 @@ This needs a decision. Either keep the reference's behaviour, or guard `iw !== -
 
 ## Resolution
 
-Fixed: the two index-range discard passes write IBLOCK only when a candidate was found (iw !== -1), recorded in lib/lapack/dlarrd/DIFFERENCES.md. A regression test with offsetIBLOCK = 1 shows the element before IBLOCK is left untouched (it was overwritten before). A new gfortran fixture case, given_0118-discard-first, has the lower discard pick the first entry, so the guard cannot drop a real write.
+Fixed in 5ae972cb4b: the two index-range discard passes write IBLOCK only when a candidate was found (iw !== -1), recorded in lib/lapack/dlarrd/DIFFERENCES.md. A regression test with offsetIBLOCK = 1 shows the element before IBLOCK is left untouched (it was overwritten before). A new gfortran fixture case, given_0118-discard-first, has the lower discard pick the first entry, so the guard cannot drop a real write.

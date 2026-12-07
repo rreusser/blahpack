@@ -1,5 +1,6 @@
 program test_zher
   use test_utils
+  use, intrinsic :: ieee_arithmetic
   implicit none
   double precision :: nz, zalp, zbet
   complex*16 :: zca, zcb
@@ -197,7 +198,62 @@ program test_zher
   call print_bits('A', A_r, 8)
   call end_test()
 
+
+  ! Zero-skip cases (ticket 0156): kind 1 = Inf, 2 = NaN in a vector entry that
+  ! a skipped (zero) multiplier would hit; kind 3 = -0 in A next to a zero
+  ! multiplier. Non-finite and -0 values are made at run time.
+  call zs_zher('zero_skip_upper_inf', 'U', 1)
+  call zs_zher('zero_skip_upper_nan', 'U', 2)
+  call zs_zher('zero_skip_upper_signed_zero', 'U', 3)
+  call zs_zher('zero_skip_lower_inf', 'L', 1)
+  call zs_zher('zero_skip_lower_nan', 'L', 2)
+  call zs_zher('zero_skip_lower_signed_zero', 'L', 3)
+
 contains
+
+  subroutine zs_zher(name, uplo, kind)
+    character(*), intent(in) :: name
+    character, intent(in) :: uplo
+    integer, intent(in) :: kind
+    complex*16 :: AA(36), xx(6), yy(6)
+    double precision :: AAr(72), v
+    equivalence (AA, AAr)
+    integer :: k
+    do k = 1, 36
+      AA(k) = dcmplx(0.5d0 * k, 0.25d0 * k)
+    end do
+    xx = (/ (1d0,1d0), (0d0,0d0), (3d0,-1d0), (0d0,1d0), (0d0,0d0), (6d0,0.5d0) /)
+    yy = (/ (2d0,0d0), (0d0,0d0), (-1d0,1d0), (1d0,0d0), (0d0,0d0), (5d0,-1d0) /)
+    if (kind == 1) xx(3) = dcmplx(ieee_value(1d0, ieee_positive_inf), 0d0)
+    if (kind == 2) xx(3) = dcmplx(ieee_value(1d0, ieee_quiet_nan), 0d0)
+    if (kind == 3) then
+      v = 0d0
+      v = -v
+      AA = dcmplx(v, v)
+      xx(5) = dcmplx(v, 0d0)
+      yy(2) = dcmplx(0d0, v)
+    end if
+    call zher(uplo, 6, 2d0, xx, 1, AA, 6)
+    call begin_test(name)
+    call zs_bits('A', AAr, 72)
+    call end_test()
+  end subroutine
+
+  subroutine zs_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
+
 
   subroutine print_bits(name, arr, n)
     character(*), intent(in) :: name

@@ -148,4 +148,97 @@ program test_ztrmv
   call print_array('x', x_r, 2*n)
   call end_test()
 
+  ! Reference zero skips (ticket 0156): IF (X(J).NE.ZERO) guards the update of
+  ! column J (and its diagonal product) in the no-transpose branches.
+  call zero_skip_cases()
+
+contains
+
+  subroutine zero_skip_cases()
+    double precision, volatile :: pinf, qnan, nz
+    complex*16 :: af(3, 3), x0(3)
+
+    pinf = huge(1.0d0)
+    pinf = pinf * 2.0d0
+    qnan = pinf - pinf
+    nz = -0.0d0
+
+    ! Upper, N = 3: x(2) = 0, A(1,2) non-finite, A(2,3) = 0 keeps x(2) zero.
+    af = (0.0d0, 0.0d0)
+    af(1, 1) = (2.0d0, 1.0d0)
+    af(1, 2) = dcmplx(pinf, 0.0d0)
+    af(1, 3) = (1.0d0, -1.0d0)
+    af(2, 2) = dcmplx(pinf, 1.0d0)
+    af(3, 3) = (4.0d0, 2.0d0)
+    x0 = [ (1.0d0, 2.0d0), (0.0d0, 0.0d0), (3.0d0, -1.0d0) ]
+    call run_case('ztrmv_zero_skip_upper_inf', 'U', 'N', 3, 1, af, x0)
+    af(1, 2) = dcmplx(qnan, 0.0d0)
+    af(2, 2) = dcmplx(qnan, qnan)
+    call run_case('ztrmv_zero_skip_upper_nan', 'U', 'U', 3, 2, af, x0)
+
+    ! Lower, N = 3: mirror image.
+    af = (0.0d0, 0.0d0)
+    af(3, 3) = (2.0d0, 1.0d0)
+    af(3, 2) = dcmplx(pinf, 0.0d0)
+    af(3, 1) = (1.0d0, -1.0d0)
+    af(2, 2) = dcmplx(pinf, 1.0d0)
+    af(1, 1) = (4.0d0, 2.0d0)
+    x0 = [ (3.0d0, -1.0d0), (0.0d0, 0.0d0), (1.0d0, 2.0d0) ]
+    call run_case('ztrmv_zero_skip_lower_inf', 'L', 'N', 3, 1, af, x0)
+    af(3, 2) = dcmplx(qnan, 0.0d0)
+    af(2, 2) = dcmplx(qnan, qnan)
+    call run_case('ztrmv_zero_skip_lower_nan', 'L', 'U', 3, 2, af, x0)
+
+    ! Signed zeros, N = 2: an update by a zero x(j) would flip a -0 in x.
+    af = (0.0d0, 0.0d0)
+    af(1, 1) = (2.0d0, 1.0d0)
+    af(1, 2) = (-1.0d0, 0.5d0)
+    af(2, 2) = (2.0d0, 1.0d0)
+    x0 = (0.0d0, 0.0d0)
+    x0(1) = dcmplx(nz, nz)
+    call run_case('ztrmv_zero_skip_upper_signed_zeros', 'U', 'N', 2, 1, af, x0)
+    af = (0.0d0, 0.0d0)
+    af(2, 2) = (2.0d0, 1.0d0)
+    af(2, 1) = (-1.0d0, 0.5d0)
+    af(1, 1) = (2.0d0, 1.0d0)
+    x0 = (0.0d0, 0.0d0)
+    x0(2) = dcmplx(nz, nz)
+    call run_case('ztrmv_zero_skip_lower_signed_zeros', 'L', 'N', 2, 1, af, x0)
+  end subroutine
+
+  subroutine run_case(name, uplo, diag, n, incx, af, x0)
+    character(*), intent(in) :: name
+    character, intent(in) :: uplo, diag
+    integer, intent(in) :: n, incx
+    complex*16, intent(in) :: af(3, 3), x0(3)
+    complex*16 :: ab(3, 3), ap(6), xv(5)
+    integer :: i, j, k, nx
+    nx = 1 + (n - 1) * incx
+    xv = (9.0d0, 9.0d0)
+    do i = 1, n
+      xv(1 + (i - 1) * incx) = x0(i)
+    end do
+    call ztrmv(uplo, 'N', diag, n, af, 3, xv, incx)
+    call begin_test(name)
+    call print_zbits('x', xv, nx)
+    call end_test()
+  end subroutine
+
+  subroutine print_zbits(name, z, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    complex*16, intent(in) :: z(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(dble(z(k)), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '",'
+      b = transfer(dimag(z(k)), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
+
 end program

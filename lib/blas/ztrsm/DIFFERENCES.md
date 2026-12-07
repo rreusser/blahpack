@@ -55,3 +55,45 @@ speedup.
   row-major left (up to ~4x at n=512); smallest on the right-side cases whose
   reference baseline was already fastest.
 - **Oracle preserved**: `bench/ztrsm-opt/variants/v0-reference.js`.
+
+## [FIDELITY] base.js — the reference's zero and one skips, kept for non-finite input (ticket 0156)
+
+The reference skips an update whose multiplier is (0,0): `IF (B(K,J).NE.ZERO)`
+on the left with no transpose (the division by `A(K,K)` is inside the skip),
+`IF (A(K,J).NE.ZERO)` on the right; and it scales `B` by alpha only when
+`ALPHA.NE.ONE` (except on the left with a transpose, `TEMP = ALPHA*B(I,J)`).
+The tiled kernel multiplies anyway. With finite data that changes only the
+sign of a zero, which the backward-error tier does not promise. With an Inf or
+NaN it decides the result: `0*Inf = NaN`, and `(1,0)*(Inf,0) = (Inf,NaN)`
+where the reference keeps `(Inf,0)`.
+
+- The alpha skip is kept in the tiled path itself: with `alpha = (1,0)` (and
+  not left-transposed) the corner solves use `B` unscaled, exactly as the
+  reference does. This is a per-corner branch on a loop invariant.
+- A call runs a scalar reference-order path (`referenceOrder`, the preserved
+  oracle with the reference's skips) when the zero skips can matter: a
+  non-finite alpha; an Inf or NaN part in the triangle of A that is read, or a
+  (0,0) on a non-unit diagonal; on the right, a (0,0) in A's strict triangle
+  together with an Inf or NaN part in `B`.
+- Detection without a full scan: the first column block the tiled path solves
+  reads the whole triangle, and an Inf, NaN or (0,0) diagonal there always
+  reaches its result. The block's input is saved and its result checked; only
+  a non-finite result scans A, restores the block and, if A is the cause,
+  switches to the reference order. A triangle of order below 16 is scanned up
+  front instead. On the right, the strict triangle is scanned for (0,0)
+  (sums of `1/(|re|+|im|)`), and only if it has one is `B` scanned.
+- Not detected: an overflow to Inf inside a right-side solve with finite data
+  and a (0,0) in A.
+- Tests: `nonfinite_*`, `zero_diag_*`, `b_inf_*`, `alpha_inf_*` (order 5, every
+  `side x uplo x transa x diag`, four storage layouts with the unread triangle
+  NaN-poisoned) and `big_*` (order 17) fixtures, bit patterns from the
+  reference, compared bit for bit in `test/test.strided.js`; the `b_inf` left
+  cases take the tiled path and compare NaN/Inf positions exactly, finite
+  values to rounding. `big_zero_*` (right side, one (0,0) at an edge of the
+  strict triangle next to an Inf in `B`) and `big_*_n1` (one column, the
+  remainder path's check) pin the scans' coverage.
+- Measured (finite random data, M = N = n, one process per variant, warmed
+  up, median of 7): n = 8 +7-15%, n = 16 +1-9%; n = 128 within 1%; n = 256
+  within noise once warmed up (a short warmup leaves V8 in a slower tier for
+  the larger function on some runs). With (0,0) in A's strict triangle the
+  right side also scans `B`: +1.8% at n = 128.

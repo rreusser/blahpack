@@ -3,6 +3,8 @@ program test_zsyrk
   implicit none
   complex*16 :: a(16), c(16)
   double precision :: a_r(32), c_r(32)
+  double precision :: pinf, qnan, nz, zero
+  complex*16 :: zal, zbe
   equivalence (a, a_r)
   equivalence (c, c_r)
 
@@ -109,5 +111,148 @@ program test_zsyrk
   call begin_test('scalar')
   call print_array('C', c_r, 2)
   call end_test()
+
+  ! Zero-skip cases (ticket 0156): the reference skips the update of column J
+  ! when A(J,L) = 0 (both parts zero), so an Inf/NaN in A(I,L)
+  ! does not reach C(I,J). Special values are made at run time.
+  zero = 0.0d0
+  pinf = huge(1.0d0)
+  pinf = pinf * 2.0d0
+  qnan = pinf - pinf
+  nz = -zero
+
+  ! Upper, N: Inf in A(1,1); column 2 is skipped for L=1 (A(2,1) = 0); A(2,2) = (0,1) is not zero
+  a = (0.0d0, 0.0d0); c = (0.0d0, 0.0d0)
+  a_r(1) = pinf; a_r(2) = 0.0d0
+  a_r(3) = 0.0d0; a_r(4) = 0.0d0
+  a_r(5) = 1.0d0; a_r(6) = 2.0d0
+  a_r(7) = 1.0d0; a_r(8) = 1.0d0
+  a_r(9) = 0.0d0; a_r(10) = 1.0d0
+  a_r(11) = 2.0d0; a_r(12) = 0.0d0
+  c_r(1) = 0.5d0; c_r(2) = -0.25d0
+  c_r(3) = 1.0d0; c_r(4) = -0.5d0
+  c_r(5) = 1.5d0; c_r(6) = -0.75d0
+  c_r(7) = 2.0d0; c_r(8) = -1.0d0
+  c_r(9) = 2.5d0; c_r(10) = -1.25d0
+  c_r(11) = 3.0d0; c_r(12) = -1.5d0
+  c_r(13) = 3.5d0; c_r(14) = -1.75d0
+  c_r(15) = 4.0d0; c_r(16) = -2.0d0
+  c_r(17) = 4.5d0; c_r(18) = -2.25d0
+  zal = dcmplx(1.0d0, 0.5d0)
+  zbe = dcmplx(1.0d0, 0.0d0)
+  call zsyrk('U', 'N', 3, 2, zal, a, 3, zbe, c, 3)
+  call begin_test('skip_upper_inf')
+  call print_bits('C', c_r, 18)
+  call end_test()
+
+  ! Lower, N: NaN in A(3,2); column 1 is skipped for L=2 (A(1,2) = 0)
+  a = (0.0d0, 0.0d0); c = (0.0d0, 0.0d0)
+  a_r(1) = 1.0d0; a_r(2) = 0.0d0
+  a_r(3) = 1.0d0; a_r(4) = -1.0d0
+  a_r(5) = 2.0d0; a_r(6) = 1.0d0
+  a_r(7) = 0.0d0; a_r(8) = 0.0d0
+  a_r(9) = 0.5d0; a_r(10) = 0.0d0
+  a_r(11) = 1.0d0; a_r(12) = qnan
+  c_r(1) = 0.25d0; c_r(2) = 0.5d0
+  c_r(3) = 0.5d0; c_r(4) = 1.0d0
+  c_r(5) = 0.75d0; c_r(6) = 1.5d0
+  c_r(7) = 1.0d0; c_r(8) = 2.0d0
+  c_r(9) = 1.25d0; c_r(10) = 2.5d0
+  c_r(11) = 1.5d0; c_r(12) = 3.0d0
+  c_r(13) = 1.75d0; c_r(14) = 3.5d0
+  c_r(15) = 2.0d0; c_r(16) = 4.0d0
+  c_r(17) = 2.25d0; c_r(18) = 4.5d0
+  zal = dcmplx(0.5d0, -1.0d0)
+  zbe = dcmplx(0.5d0, 0.5d0)
+  call zsyrk('L', 'N', 3, 2, zal, a, 3, zbe, c, 3)
+  call begin_test('skip_lower_nan')
+  call print_bits('C', c_r, 18)
+  call end_test()
+
+  ! Signed zeros, upper, N: row 2 of A is zero, so column 2 of C keeps its -0 parts
+  a = (0.0d0, 0.0d0); c = (0.0d0, 0.0d0)
+  a_r(1) = 1.0d0; a_r(2) = 0.0d0
+  a_r(3) = nz; a_r(4) = 0.0d0
+  a_r(5) = 2.0d0; a_r(6) = -1.0d0
+  a_r(7) = 0.0d0; a_r(8) = 1.0d0
+  a_r(9) = 0.0d0; a_r(10) = nz
+  a_r(11) = 1.0d0; a_r(12) = 0.0d0
+  c_r(1) = nz; c_r(2) = nz
+  c_r(3) = nz; c_r(4) = nz
+  c_r(5) = nz; c_r(6) = nz
+  c_r(7) = nz; c_r(8) = nz
+  c_r(9) = nz; c_r(10) = nz
+  c_r(11) = nz; c_r(12) = nz
+  c_r(13) = nz; c_r(14) = nz
+  c_r(15) = nz; c_r(16) = nz
+  c_r(17) = nz; c_r(18) = nz
+  zal = dcmplx(1.0d0, 0.0d0)
+  zbe = dcmplx(1.0d0, 0.0d0)
+  call zsyrk('U', 'N', 3, 2, zal, a, 3, zbe, c, 3)
+  call begin_test('skip_signed_zero_upper')
+  call print_bits('C', c_r, 18)
+  call end_test()
+
+  ! Signed zeros, lower, N: row 1 of A is zero, so column 1 of C keeps its -0 parts
+  a = (0.0d0, 0.0d0); c = (0.0d0, 0.0d0)
+  a_r(1) = 0.0d0; a_r(2) = nz
+  a_r(3) = 1.0d0; a_r(4) = 0.0d0
+  a_r(5) = 2.0d0; a_r(6) = 1.0d0
+  a_r(7) = nz; a_r(8) = 0.0d0
+  a_r(9) = 1.0d0; a_r(10) = -1.0d0
+  a_r(11) = 0.0d0; a_r(12) = 1.0d0
+  c_r(1) = nz; c_r(2) = nz
+  c_r(3) = nz; c_r(4) = nz
+  c_r(5) = nz; c_r(6) = nz
+  c_r(7) = nz; c_r(8) = nz
+  c_r(9) = nz; c_r(10) = nz
+  c_r(11) = nz; c_r(12) = nz
+  c_r(13) = nz; c_r(14) = nz
+  c_r(15) = nz; c_r(16) = nz
+  c_r(17) = nz; c_r(18) = nz
+  zal = dcmplx(1.0d0, 0.0d0)
+  zbe = dcmplx(1.0d0, 0.0d0)
+  call zsyrk('L', 'N', 3, 2, zal, a, 3, zbe, c, 3)
+  call begin_test('skip_signed_zero_lower')
+  call print_bits('C', c_r, 18)
+  call end_test()
+
+  ! Infinite alpha, upper, N: no TEMP is formed for a zero A(J,L)
+  a = (0.0d0, 0.0d0); c = (0.0d0, 0.0d0)
+  a_r(1) = 1.0d0; a_r(2) = 0.0d0
+  a_r(3) = 0.0d0; a_r(4) = 0.0d0
+  a_r(5) = 2.0d0; a_r(6) = 0.0d0
+  c_r(1) = 0.5d0; c_r(2) = 0.5d0
+  c_r(3) = 1.0d0; c_r(4) = 1.0d0
+  c_r(5) = 1.5d0; c_r(6) = 1.5d0
+  c_r(7) = 2.0d0; c_r(8) = 2.0d0
+  c_r(9) = 2.5d0; c_r(10) = 2.5d0
+  c_r(11) = 3.0d0; c_r(12) = 3.0d0
+  c_r(13) = 3.5d0; c_r(14) = 3.5d0
+  c_r(15) = 4.0d0; c_r(16) = 4.0d0
+  c_r(17) = 4.5d0; c_r(18) = 4.5d0
+  zal = dcmplx(pinf, 0.0d0)
+  zbe = dcmplx(1.0d0, 0.0d0)
+  call zsyrk('U', 'N', 3, 1, zal, a, 3, zbe, c, 3)
+  call begin_test('skip_alpha_inf')
+  call print_bits('C', c_r, 18)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

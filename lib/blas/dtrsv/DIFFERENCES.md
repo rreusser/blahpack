@@ -171,3 +171,31 @@ different solve method. `diag = 'unit'` never reads the diagonal.
 - **Measured**: 2.0-2.1x col-major and 2.3x row-major at `n` in {500, 2000},
   all `uplo x trans` combos (`bench/dtrsv-opt/bench.mjs`).
 - **Oracle preserved**: `bench/dtrsv-opt/variants/v0-reference.js`.
+
+## [SEMANTICS] base.js -- Zero unknowns skip their columns (ticket 0156)
+
+Without a transpose the reference skips column `j` when `x(j)` reaches it as
+zero (`IF (X(J).NE.ZERO)`): no division by the diagonal, no update with the
+column. So an Inf or NaN in such a column, or a zero or NaN diagonal under a
+zero, never reaches the result, and a `-0` is never divided by a negative
+diagonal. The kernel keeps those results:
+
+- **4x4 corner**: solved as before, noting whether any unknown was zero
+  before its division; if one was, the corner is solved again with the
+  reference's skips.
+- **axpy form**: after such a corner the four solved values are folded in
+  one column at a time, leaving out the skipped ones; otherwise fused as
+  before.
+- **dot form**: once any unknown was skipped, later sums leave out the zero
+  entries of `x` (a branch in the inner loop, taken only after a skip).
+  Leaving out a zero that the reference did not skip (an unknown that came
+  out zero only by underflow or division by an infinite diagonal) differs
+  from the reference only when that column also holds an Inf or NaN.
+- The leftover columns and rows skip as the reference does, and only without
+  a transpose (the reference's transposed branches never skip).
+
+Finite data without zero unknowns takes the same path as before. Verified
+bit for bit (signed zeros included, any NaN equal) against the Fortran
+`zs_*` cases in `test/test.strided.js`, which skip in every position of a
+block and in more than one block, over four `A` layouts and both signs of
+`strideX`; zero signs in transposed calls are still not promised, as above.

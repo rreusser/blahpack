@@ -15,6 +15,7 @@ Reference ZTRSM, DTRSM, ZTRMM and DTRMM (and the level-2 TRSV/TBSV/TPSV family) 
 - Found by the ticket 0152 sweep (equilibration drivers, 2026-12-07): `ztrsm( 'left', 'upper', 'no-transpose', 'non-unit', 2, 1, (1,0), A = [[1, Inf],[0, 1]], B = [1, 0] )` returns B = [NaN, NaN, 0, 0]; the reference skips the zero and returns [1, 0, 0, 0].
 - `.NE.ZERO` tests: ztrsm.f 6, dtrsm.f 7, ztrmm.f 6; the JS has 1 (ztrsm), 1 (dtrsm), 2 (ztrmm) zero checks, none of them these skips. lib/blas/ztrsm/DIFFERENCES.md does not mention it.
 - The zposvx signed-zero case of the sweep had to avoid an all-zero B entry because of this.
+- 2026-12-07 (scope): every reference BLAS routine with a data-dependent zero skip: the level-2 triangular routines (d/z tr, tb, tp × mv, sv; `IF (X(J).NE.ZERO)`), the rank updates (dger, zgeru, zgerc, d/z syr, her, syr2, her2, spr, hpr, spr2, hpr2), the level-3 dtrsm, ztrsm, dtrmm, ztrmm (`IF (B(K,J).NE.ZERO)`), and dsyrk, zsyrk, dsyr2k, zsyr2k, zher2k (`IF (A(J,L).NE.ZERO)`): 32 routines. zherk has no such skip. Fix plan: the test inline in per-column loops; for register-tiled kernels, a scan of the operand read for a non-finite value, falling back to a reference-order scalar path with the skips (the skip changes a result only through 0*Inf, and signed zeros, which the backward-error tier does not promise).
 
 ## Reproduce
 

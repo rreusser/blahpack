@@ -81,4 +81,152 @@ program test_dtbmv
   call print_array('x', x, 8)
   call end_test()
 
+  call zs_all()
+
+contains
+
+  ! ZERO SKIPS (ticket 0156): the reference skips the update of a column whose
+  ! x entry is zero (IF (X(J).NE.ZERO), no-transpose only). Each case puts an
+  ! Inf or NaN (or, for 'sz', a negative diagonal under a -0) in the columns a
+  ! zero of x selects. The values are dyadic, so every order of summation gives
+  ! the same bits. Inputs are set at run time so gfortran cannot fold them.
+  subroutine zs_all()
+    character :: uplos(2), transs(2), diags(2)
+    character(len=3) :: kinds(3)
+    integer :: iu, it, id, ik
+    uplos = (/ 'U', 'L' /)
+    transs = (/ 'N', 'T' /)
+    diags = (/ 'N', 'U' /)
+    kinds = (/ 'inf', 'nan', 'sz ' /)
+    do iu = 1, 2
+      do it = 1, 2
+        do id = 1, 2
+          do ik = 1, 3
+            call zs_case(uplos(iu), transs(it), diags(id), trim(kinds(ik)), 1)
+          end do
+        end do
+      end do
+      do ik = 1, 3
+        call zs_case(uplos(iu), 'N', 'N', trim(kinds(ik)), 2)
+      end do
+    end do
+  end subroutine
+
+  subroutine zs_matrix(uplo, kind, a)
+    character, intent(in) :: uplo
+    character(*), intent(in) :: kind
+    double precision, intent(out) :: a(6,6)
+    double precision :: pinf, qnan, d(6)
+    integer :: i, j
+    pinf = huge(1d0)
+    pinf = pinf*2
+    qnan = pinf - pinf
+    d = (/ -2d0, -0.5d0, -1d0, 2d0, -0.5d0, -1d0 /)
+    do j = 1, 6
+      do i = 1, 6
+        a(i,j) = 0.25d0*mod(3*i + 5*j, 7) - 0.75d0
+      end do
+      a(j,j) = d(j)
+    end do
+    if (uplo == 'U') then
+      a(3,4) = 0d0
+      a(2,4) = 0d0
+      if (kind == 'inf') then
+        a(4,6) = pinf
+        a(1,2) = -pinf
+        a(2,3) = pinf
+      else if (kind == 'nan') then
+        a(1,3) = qnan
+        a(5,5) = qnan
+      end if
+    else
+      a(4,3) = 0d0
+      a(5,3) = 0d0
+      if (kind == 'inf') then
+        a(3,1) = pinf
+        a(6,5) = -pinf
+        a(5,4) = pinf
+      else if (kind == 'nan') then
+        a(6,4) = qnan
+        a(2,2) = qnan
+      end if
+    end if
+  end subroutine
+
+  subroutine zs_x(uplo, incx, x)
+    character, intent(in) :: uplo
+    integer, intent(in) :: incx
+    double precision, intent(out) :: x(11)
+    double precision :: nz, v(6)
+    integer :: k
+    nz = 0d0
+    nz = -nz
+    if (uplo == 'U') then
+      v = (/ 2d0, 0d0, nz, 1.5d0, 0d0, nz /)
+    else
+      v = (/ nz, 0d0, 1.5d0, nz, 0d0, 2d0 /)
+    end if
+    x = 9d0
+    do k = 1, 6
+      x(1 + (k-1)*incx) = v(k)
+    end do
+  end subroutine
+
+  function zs_name(uplo, trans, diag, kind, incx) result(name)
+    character, intent(in) :: uplo, trans, diag
+    character(*), intent(in) :: kind
+    integer, intent(in) :: incx
+    character(len=40) :: name
+    name = 'zs_' // achar(iachar(uplo)+32) // '_' // achar(iachar(trans)+32) // '_' // &
+      achar(iachar(diag)+32) // '_' // kind
+    if (incx /= 1) name = trim(name) // '_incx2'
+  end function
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
+
+  subroutine zs_case(uplo, trans, diag, kind, incx)
+    character, intent(in) :: uplo, trans, diag
+    character(*), intent(in) :: kind
+    integer, intent(in) :: incx
+    double precision :: a(6,6), ab(3,6), x(11), x0(11)
+    integer :: nx, i, j
+    nx = 1 + 5*incx
+    call zs_matrix(uplo, kind, a)
+    ab = 0d0
+    do j = 1, 6
+      if (uplo == 'U') then
+        do i = max(1, j-2), j
+          ab(3+i-j, j) = a(i,j)
+        end do
+      else
+        do i = j, min(6, j+2)
+          ab(1+i-j, j) = a(i,j)
+        end do
+      end if
+    end do
+    call zs_x(uplo, incx, x)
+    x0 = x
+    call dtbmv(uplo, trans, diag, 6, 2, ab, 3, x, incx)
+    call begin_test(trim(zs_name(uplo, trans, diag, kind, incx)))
+    call print_int('incx', incx)
+    call print_int('K', 2)
+    call print_bits('AB', ab, 18)
+    call print_bits('x0', x0, nx)
+    call print_bits('x', x, nx)
+    call end_test()
+  end subroutine
+
 end program

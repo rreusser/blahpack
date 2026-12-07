@@ -450,6 +450,9 @@ export function routineReadme( r, ctx ) {
 		notes.push( '-   `' + r.name + '()` corresponds to the reference ' + lib + ' routine [`' + r.name.toUpperCase() + '`](' + upstream + ').' );
 	}
 	if ( parts.notes ) {
+		if ( notes.length > 2 && /^#/.test( parts.notes ) ) {
+			notes.push( '' ); // a heading after the upstream bullet needs a blank line
+		}
 		notes.push( parts.notes );
 	}
 	if ( notes.length > 2 ) {

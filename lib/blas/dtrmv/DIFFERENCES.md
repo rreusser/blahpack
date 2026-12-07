@@ -172,3 +172,26 @@ in-place dataflow as the reference. `diag = 'unit'` never reads the diagonal.
 - **Measured**: 2.0-2.1x col-major and 2.4x row-major at `n` in {500, 2000},
   all `uplo x trans` combos (`bench/dtrmv-opt/bench.mjs`).
 - **Oracle preserved**: `bench/dtrmv-opt/variants/v0-reference.js`.
+
+## [SEMANTICS] base.js -- Zero entries of x skip their columns (ticket 0156)
+
+Without a transpose the reference skips column `j` (`IF (X(J).NE.ZERO)`):
+no product with the diagonal, no update with the column. So an Inf or NaN
+in a column that a zero of `x` selects never reaches the result, and a `-0`
+in `x` is never multiplied by the diagonal. The kernel keeps those results:
+
+- **axpy form**: a block of four columns holding a zero of `x` is done one
+  column at a time in reference order, with the skip; the other blocks are
+  fused as before. The leftover columns skip as the reference does, and only
+  without a transpose (the reference's transposed branches never skip, so a
+  zero there meets an Inf in `A` and gives NaN, as in the reference).
+- **dot form**: a row sum cannot leave a column out, but leaving out `0*a`
+  changes the sum only when `a` is Inf or NaN (the sum is then NaN) or when
+  the sum is zero (its sign). A block whose four sums have a zero or NaN
+  product stops the blocked loop, and the remaining rows are done one at a
+  time in reference order with the skips.
+
+Finite data without zeros in `x` takes the same path as before. Verified bit
+for bit (signed zeros included, any NaN equal) against the Fortran `zs_*`
+cases in `test/test.strided.js` over four `A` layouts and both signs of
+`strideX`; zero signs in transposed calls are still not promised, as above.

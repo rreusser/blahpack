@@ -1,5 +1,6 @@
 program test_dger
   use test_utils
+  use, intrinsic :: ieee_arithmetic
   implicit none
 
   double precision :: A(16), x(10), y(10)
@@ -73,5 +74,54 @@ program test_dger
   call begin_test('neg_stride_y')
   call print_matrix('A', A, 3, 3, 2)
   call end_test()
+
+
+  ! Zero-skip cases (ticket 0156): kind 1 = Inf, 2 = NaN in a vector entry that
+  ! a skipped (zero) multiplier would hit; kind 3 = -0 in A next to a zero
+  ! multiplier. Non-finite and -0 values are made at run time.
+  call zs_dger('zero_skip_inf', 1)
+  call zs_dger('zero_skip_nan', 2)
+  call zs_dger('zero_skip_signed_zero', 3)
+
+contains
+
+  subroutine zs_dger(name, kind)
+    character(*), intent(in) :: name
+    integer, intent(in) :: kind
+    double precision :: AA(36), xx(6), yy(6), v
+    integer :: k
+    do k = 1, 36
+      AA(k) = 0.5d0 * k
+    end do
+    xx = (/ 1d0, -2d0, 3d0, 4d0, -5d0, 6d0 /)
+    yy = (/ 1d0, 0d0, 3d0, -4d0, 0d0, 6d0 /)
+    if (kind == 1) xx(3) = ieee_value(1d0, ieee_positive_inf)
+    if (kind == 2) xx(3) = ieee_value(1d0, ieee_quiet_nan)
+    if (kind == 3) then
+      v = 0d0
+      v = -v
+      AA = v
+      yy(5) = v
+    end if
+    call dger(6, 6, 2d0, xx, 1, yy, 1, AA, 6)
+    call begin_test(name)
+    call zs_bits('A', AA, 36)
+    call end_test()
+  end subroutine
+
+  subroutine zs_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

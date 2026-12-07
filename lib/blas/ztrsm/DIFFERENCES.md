@@ -55,3 +55,56 @@ speedup.
   row-major left (up to ~4x at n=512); smallest on the right-side cases whose
   reference baseline was already fastest.
 - **Oracle preserved**: `bench/ztrsm-opt/variants/v0-reference.js`.
+
+## [FIDELITY] base.js — the reference's zero and one skips, kept for non-finite input (ticket 0156)
+
+The reference skips an update whose multiplier is (0,0): `IF (B(K,J).NE.ZERO)`
+on the left with no transpose (the division by `A(K,K)` is inside the skip),
+`IF (A(K,J).NE.ZERO)` on the right; and it scales `B` by alpha only when
+`ALPHA.NE.ONE` (except on the left with a transpose, `TEMP = ALPHA*B(I,J)`).
+The tiled kernel multiplies anyway. With finite data that changes only the
+sign of a zero, which the backward-error tier does not promise. With an Inf or
+NaN it decides the result: `0*Inf = NaN`, and `(1,0)*(Inf,0) = (Inf,NaN)`
+where the reference keeps `(Inf,0)`.
+
+- The alpha skip is kept in the tiled path itself: with `alpha = (1,0)` (and
+  not left-transposed) the corner solves use `B` unscaled, exactly as the
+  reference does. This is a per-corner branch on a loop invariant.
+- A call runs a scalar reference-order path (`referenceOrder`, the preserved
+  oracle with the reference's skips) when the zero skips can matter: a
+  non-finite alpha; an Inf or NaN part or a (0,0) on a non-unit diagonal; on
+  the right, an Inf or NaN part in the strict triangle of A, or a (0,0) there
+  together with an Inf or NaN part in `B`; on the left, a non-finite result in
+  the first column block solved.
+- The non-unit diagonal is scanned up front at every order (`badDiagonal`,
+  without branches): `B / Inf` is a finite (0,0), which no later check sees.
+- On the right, A's strict triangle is scanned up front (`triangleState`,
+  without branches), and `B` only when it holds a (0,0).
+- On the left nothing else is scanned up front: the first column block solved
+  reads the whole strict triangle, and an Inf or NaN there or in the block's
+  input always reaches its result. The block's input is saved; a non-finite result restores it and runs
+  the reference order. An Inf or NaN in a later column of `B` stays on the
+  tiled path, which agrees with the reference except in rounding.
+- The scan for Inf or NaN sums `0*x` (a zero, or NaN for Inf or NaN), so it is
+  exact and independent of the order it visits entries in.
+- Not detected: an overflow to Inf inside a right-side solve with finite data
+  and a (0,0) in A (the input is finite: the backward-error tier).
+- Tests: `nonfinite_*`, `zero_diag_*`, `b_inf_*`, `alpha_inf_*`, `diag_inf_*`,
+  `diag_ninf_*` (order 5, every
+  `side x uplo x transa x diag`, four storage layouts with the unread triangle
+  NaN-poisoned) and `big_*` (order 17) fixtures, bit patterns from the
+  reference, compared bit for bit in `test/test.strided.js`; the `b_inf` left
+  cases take the tiled path and compare NaN/Inf positions exactly, finite
+  values to rounding. `big_zero_*` (right side, one (0,0) at an edge of the
+  strict triangle next to an Inf in `B`) and `big_*_n1` (one column, the
+  remainder path's check) pin the scans' coverage; `big_diag_inf_*` and
+  `big_diag_ninf_*` (Inf or -Inf on the diagonal, every side, uplo and transa)
+  pin the diagonal scan.
+  The test `the result does not depend on storage of A that is not
+  referenced` fills A's padding and unit diagonal with NaN, (0,0) or finite
+  values and requires the same bits, so the scans read nothing outside the
+  triangle.
+- Measured against the first version of this fallback (finite random data,
+  M = N = n, one process per variant and order, interleaved, median of 9):
+  n = 8, 16 and 128 within +1% on the left (the diagonal scan) and 0-5% faster
+  on the right; with M = 1 or 4 and N = 128 the right side is 5-9% faster.

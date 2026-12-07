@@ -75,11 +75,14 @@ an entry: [docs/changelog.md](docs/changelog.md).
   the last bit. The modulus now matches the reference bit for bit, and is
   `Infinity` when either part is infinite, even when the other is NaN.
 - `zlahqr`, `zhgeqz` and `zlaesy`, and through them `zhseqr`, `zgees`,
-  `zgeev`, `zgges`, `zggev` and `zggevx`: computed complex square roots and
-  real-times-complex products without the sign of a zero imaginary part, so
-  on real-valued matrices stored as complex they could return the conjugate
-  Schur form, eigenvectors or rotations of the reference's (and differ in
-  the last bit elsewhere). `zlaesy` also wrote zeros to `cs1` and `sn1` when
+  `zgeev`, `zgges`, `zggev` and `zggevx`: computed complex square roots
+  without the sign of a zero imaginary part, so on real-valued matrices
+  stored as complex they could return the conjugate Schur form, eigenvectors
+  or rotations of the reference's (and differ in the last bit elsewhere). A
+  real times a complex value is still computed componentwise, which can
+  differ from the reference in the sign of a zero part and so, on such
+  matrices, still select the conjugate result; every nonzero value is the
+  reference's. `zlaesy` also wrote zeros to `cs1` and `sn1` when
   the eigenvector norm is below its threshold, where the reference returns
   `sn1` and leaves `cs1` as given, and wrote `evscal` when `b` is zero, which
   the reference leaves as given.

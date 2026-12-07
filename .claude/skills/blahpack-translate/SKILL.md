@@ -294,9 +294,19 @@ found in 11 routines (`*latrs`/`*latps`/`*latbs`, `dsterf`,
 
 ## Complex arithmetic
 
-Rules: C1–C5. Reference: [docs/complex-numbers.md](../../../docs/complex-numbers.md).
+Rules: C1–C6. Reference: [docs/complex-numbers.md](../../../docs/complex-numbers.md).
 Division, `abs`, and `sqrt` always go through `lib/cmplx.js` (C3); comment
 every inlined operation with the math it represents.
+
+**Mixed real/complex arithmetic goes through `lib/mixed.js` (C6).** A real
+(or integer) times a COMPLEX*16 value, either order, is
+`mixed.rmulRe( r, xr, xi )` / `mixed.rmulIm( r, xr, xi )`; a complex value
+divided by a real one is `mixed.rdivRe( xr, xi, d )` / `mixed.rdivIm( xr, xi, d )`,
+not `cmplx.divTo( ..., d, 0.0 )`. Check the operands' declared types: a
+COMPLEX variable holding a real value (zlartg's `R = ABS( ... )`) is still
+complex. `node bin/gen-fortran-mixed-arith.mjs --print <routine>` lists the
+reference's mixed sites. `R + Z` and `CONE - Z` keep gfortran's zero:
+`( r + x, 0.0 + y )`, `( 1 - x, 0.0 - y )`.
 
 **Hermitian vs. symmetric: silent differences.** Structurally identical,
 critically different:

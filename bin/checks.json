@@ -90,6 +90,9 @@
 		"bin/codemod-license.mjs": {
 			"kind": "gate"
 		},
+		"bin/exact-mode.mjs": {
+			"kind": "gate"
+		},
 		"bin/sync-fixtures.mjs": {
 			"kind": "gate"
 		},
@@ -192,6 +195,10 @@
 		"bin/gen-fortran-sign-calls.mjs": {
 			"kind": "tool",
 			"why": "generator: data/fortran-sign-calls.json; --check needs the Fortran sources, which CI does not fetch"
+		},
+		"bin/gen-fortran-mixed-arith.mjs": {
+			"kind": "tool",
+			"why": "generator: data/fortran-mixed-arith.json, the mixed real/complex operations of the reference z-routines (ticket 0152); needs the Fortran sources, which CI does not fetch"
 		},
 		"bin/gen_repl_txt.js": {
 			"kind": "tool",
@@ -443,6 +450,10 @@
 			"kind": "tool",
 			"why": "generator: data/fortran-sign-calls.json (SIGN/DSIGN call counts rule fortran-sign-copysign reads; needs the Fortran sources)"
 		},
+		"npm:gen:fortran-mixed-arith": {
+			"kind": "tool",
+			"why": "generator: data/fortran-mixed-arith.json (mixed real/complex sites the sweep and rule mixed-arith read; needs the Fortran sources)"
+		},
 		"npm:gen:lwkopt": {
 			"kind": "tool",
 			"why": "generator: data/fortran-lwkopt.json (the reference workspace-query optima; needs gfortran and the Fortran sources)"
@@ -531,6 +542,9 @@
 			"kind": "gate"
 		},
 		"npm:test:unit": {
+			"kind": "gate"
+		},
+		"npm:test:exact": {
 			"kind": "gate"
 		},
 		"npm:tickets": {

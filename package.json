@@ -6004,6 +6004,7 @@
   "scripts": {
     "test": "npm run test:unit && npm run test:lint",
     "test:unit": "bash bin/run-tests.sh",
+    "test:exact": "bash bin/run-tests.sh --import ./bin/exact-mode.mjs",
     "test:lint": "bash bin/lint.sh",
     "test:lint-rules": "node --test lint/rules/*/test.cjs lint/*.test.cjs",
     "test:tools": "GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 node --test bin/lib/*.test.mjs",
@@ -6033,6 +6034,7 @@
     "tickets:check": "node bin/tickets.js check",
     "gen:fortran-signatures": "node bin/gen_fortran_signatures.js",
     "gen:fortran-sign-calls": "node bin/gen-fortran-sign-calls.mjs",
+    "gen:fortran-mixed-arith": "node bin/gen-fortran-mixed-arith.mjs",
     "lint:fix": "bash bin/lint-fix.sh",
     "conformance": "node bin/conformance.js --all",
     "conformance:full": "node bin/conformance.js --all --coverage",

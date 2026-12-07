@@ -6,6 +6,9 @@ program test_zlartg
   double precision :: s_r(2), r_r(2)
   equivalence (s, s_r)
   equivalence (r, r_r)
+  double precision :: nz, fr(7), fi(7), gr(7), gi(7)
+  integer :: k
+  character(len=24) :: tname
 
   ! Test 1: g=0 => c=1, s=0, r=f
   f = (3.0d0, 4.0d0)
@@ -228,5 +231,46 @@ program test_zlartg
   call print_array('s', s_r, 2)
   call print_array('r', r_r, 2)
   call end_test()
+
+
+  ! Signed zeros (ticket 0152): gfortran divides and multiplies a complex by a
+  ! real value as the full complex operation with ( d, +0 ). Cases: f = 0 with
+  ! g imaginary and real, scaled f much smaller than g (r = fs*( h2/d )), the
+  ! unscaled general case, its f2 < h2*safmin branch, the scaled case, and the
+  ! scaled case with f2 <= rtmin (s = conjg( gs )*( r / h2 )).
+  ! Printed as IEEE bit patterns.
+  nz = -0.0d0
+  fr = (/ 0.0d0, 0.0d0, 1.0d-300, nz, nz, nz, 1.0d100 /)
+  fi = (/ 0.0d0, 0.0d0, nz, 3.0d0, 1.0d-10, 1.0d200, nz /)
+  gr = (/ nz, -3.0d0, 1.0d200, 1.0d0, 1.0d150, 1.0d200, 1.0d200 /)
+  gi = (/ -2.0d0, 0.0d0, 1.0d200, nz, 1.0d150, 1.0d200, 1.0d200 /)
+  do k = 1, 7
+    f = dcmplx(fr(k), fi(k))
+    g = dcmplx(gr(k), gi(k))
+    call zlartg(f, g, c, s, r)
+    write(tname, '(A,I0)') 'zlartg_signed_zero_', k
+    call begin_test(trim(tname))
+    call print_bits('c', (/ c /), 1)
+    call print_bits('s', s_r, 2)
+    call print_bits('r', r_r, 2)
+    call end_test()
+  end do
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

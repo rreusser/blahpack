@@ -11,6 +11,9 @@
 *   not have: `test( 'name', { 'skip': EXACT_ONLY }, fn )`.
 * - `assertReference( actual, hex, msg )` compares doubles with a Fortran fixture's IEEE bit patterns: bit for bit in
 *   the exact mode; by value otherwise, +0 equal to -0, so it holds wherever only the sign of a zero can differ.
+*   In both modes any NaN matches any NaN: the sign and payload of a NaN that an operation creates are the
+*   processor's (arm64 gives 7FF8000000000000, x86 FFF8000000000000), so the fixtures' NaN bits, made on arm64,
+*   cannot hold on every machine.
 */
 
 import assert from 'node:assert/strict';
@@ -32,7 +35,8 @@ function fromHex( hex ) {
 }
 
 /**
-* Asserts that doubles match a Fortran fixture's bit patterns: bit for bit in the exact mode, by value otherwise.
+* Asserts that doubles match a Fortran fixture's bit patterns: bit for bit in the exact mode, by value otherwise; any
+* NaN matches any NaN.
 *
 * @param {Collection<number>} actual - actual values
 * @param {Array<string>} expected - expected IEEE 754 bit patterns, 16 hex digits each
@@ -45,11 +49,14 @@ function assertReference( actual, expected, msg ) {
 	assert.equal( actual.length, expected.length, msg + ': length mismatch' );
 	for ( i = 0; i < expected.length; i++ ) {
 		a = actual[ i ];
+		e = fromHex( expected[ i ] );
+		if ( Number.isNaN( a ) && Number.isNaN( e ) ) {
+			continue;
+		}
 		if ( EXACT ) {
 			assert.equal( toHex( a ), expected[ i ].toUpperCase(), msg + '[' + i + ']' );
 			continue;
 		}
-		e = fromHex( expected[ i ] );
 		assert.ok( a === e || ( Number.isNaN( a ) && Number.isNaN( e ) ), msg + '[' + i + ']: expected ' + e + ', got ' + a );
 	}
 }

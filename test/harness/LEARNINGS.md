@@ -3477,6 +3477,15 @@ Keep entries short. Newest first.
 - **What allowed it**: tolerance comparisons on order-1 cases with real v.
 - **Where else**: any `TAU*V*DCONJG( V )` or `Z*DCONJG( Z )` translated as a squared modulus; zlar1v also used `Math.abs( re )` for `ABS( Z )` and `zr*zr` for `DBLE( Z*Z )`, identical only while the imaginary parts are ±0 (ticket 0152).
 
+## 2026-12-07 — assertReference compared NaN bit patterns, which differ by processor: CI (x86) creates FFF8000000000000 where the arm64 fixtures hold 7FF8000000000000; found by CI on PR #109
+
+- **Found by**: CI. Jobs `unit` and `unit-exact` on x86 Linux failed `mixed-exact rmulRe, … match gfortran bit for bit` (row r = 2, z = ( Inf, 1 ): the imaginary part of z/r expected 7FF8000000000000, got FFF8000000000000), `zlartg: an infinite g gives NaN in every output` and `zlarscl2: negative and zero values in D`. They pass on arm64 macOS, where the fixtures are made.
+- **Reproduce**: any operation that creates a NaN (Inf - Inf, 0*Inf, Inf/Inf) in V8: arm64 gives the positive default NaN, x86 the negative one (its "real indefinite"). gfortran's fixtures carry the arm64 bits.
+- **Root cause**: the harness compared NaN hex bits in the exact mode. The sign and payload of a created NaN are the hardware's, not the algorithm's, so no translation can match them on every machine. Fixed: `assertReference` (test/harness/exact.js) matches any NaN with any NaN in both modes, and the gfortran table in lib/mixed.test.js compares NaN entries as NaN.
+- **Bug class**: a bit-exact comparison extended to values whose bits are platform-defined.
+- **What allowed it**: every fixture and test run was on arm64; CI is the only x86 run.
+- **Where else**: any test comparing hex or `Object.is` on a NaN created by arithmetic; it passes on arm64 and fails in CI.
+
 ## 2026-12-06 — dasum, dzasum, idamax and izamax returned 0 / -1 for any stride <= 0, so every LAPACK routine run over a negative-stride row or column computed zero norms or found no pivot and returned garbage with info = 0; dlassq and zlassq applied the negative-stride offset twice; tickets 0017, 0044, 0078
 
 - **Found by**: the ticket triage of open correctness problems, reproduced by comparing each routine on a logical matrix stored with row stride +1 and the same matrix stored reversed with row stride -1. Not the harness: its layout fuzz excluded negative strides for exactly these kernels (the 2026-07-17 asum-family entry pinned "returns 0" as the faithful contract).

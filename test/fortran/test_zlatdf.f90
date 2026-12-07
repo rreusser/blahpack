@@ -264,4 +264,26 @@ program test_zlatdf
   call print_scalar('rdscal', RDSCAL)
   call end_test()
 
+  ! ========================================
+  ! Look-ahead path with IPIV(N-1) /= N-1: the row interchange before the
+  ! last one must still be applied (Z holds L = I and U = I)
+  ! ========================================
+  N = 3
+  Z = (0.0d0, 0.0d0)
+  Z(1,1) = (1.0d0, 0.0d0); Z(2,2) = (1.0d0, 0.0d0); Z(3,3) = (1.0d0, 0.0d0)
+  IPIV(1) = 1; IPIV(2) = 3; IPIV(3) = 3
+  JPIV(1) = 1; JPIV(2) = 2; JPIV(3) = 3
+  RHS(1) = (0.5d0, 0.25d0); RHS(2) = (2.0d0, -1.0d0); RHS(3) = (-3.0d0, 0.5d0)
+  RDSUM = 0.0d0; RDSCAL = 1.0d0
+  call ZLATDF(5, N, Z, NMAX, RHS, RDSUM, RDSCAL, IPIV, JPIV)
+
+  do i = 1, N
+    Rpk(i) = RHS(i)
+  end do
+  call begin_test('lookahead_row_interchange')
+  call print_array('rhs', Rpk_r, 2*N)
+  call print_scalar('rdsum', RDSUM)
+  call print_scalar('rdscal', RDSCAL)
+  call end_test()
+
 end program

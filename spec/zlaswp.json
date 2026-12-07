@@ -74,13 +74,13 @@
 				"K1+(K2-K1)*ABS(INCX)"
 			],
 			"length": {
-				"fortran": "ABS(K2-K1)+1",
-				"js": "abs( k2 - k1 ) + 1"
+				"fortran": "K1+(K2-K1)*ABS(INCX)",
+				"js": "k1 + (k2 - k1) * abs( incx )"
 			},
 			"reference": "The vector of pivot indices. Only the elements in positions `K1` through $K_{1}+(K_{2}-K_{1}) \\, \\lvert \\mathrm{INCX} \\rvert$ of `IPIV` are accessed. `IPIV(K1+(K-K1)*abs(INCX)) = L` implies rows K and L are to be interchanged."
 		},
 		{
-			"name": "incx",
+			"name": "inck",
 			"fortran": "INCX",
 			"position": 7,
 			"role": "scalar",
@@ -91,6 +91,15 @@
 	],
 	"checks": [],
 	"quickReturn": [],
+	"jsOrder": [
+		"N",
+		"A",
+		"LDA",
+		"K1",
+		"K2",
+		"INCX",
+		"IPIV"
+	],
 	"overrides": [
 		{
 			"reason": "INCX is both IPIV's stride and the pivot direction (its sign selects reverse order). The JS carries the IPIV stride separately as strideIPIV and keeps INCX as a plain direction scalar, so it is not a consumed increment.",
@@ -100,12 +109,18 @@
 			}
 		},
 		{
-			"reason": "The Fortran length K1+(K2-K1)*ABS(INCX) counts IPIV from absolute 1-based K1 with INCX as its stride. The JS takes IPIV's stride separately (strideIPIV) and reads it relative to offsetIPIV, entry 0 for row k1, so it reads |k2-k1|+1 entries (ticket 0068).",
+			"reason": "The direction comes before IPIV as `inck`, matching dlaswp (and stdlib's lapack/dlaswp): `( N, A, strideA1, strideA2, offsetA, k1, k2, inck, IPIV, strideIPIV, offsetIPIV )`; the JS keeps that order and name.",
 			"set": {
-				"params.IPIV.length": {
-					"fortran": "ABS(K2-K1)+1",
-					"js": "abs( k2 - k1 ) + 1"
-				}
+				"params.INCX.name": "inck",
+				"jsOrder": [
+					"N",
+					"A",
+					"LDA",
+					"K1",
+					"K2",
+					"INCX",
+					"IPIV"
+				]
 			}
 		}
 	]

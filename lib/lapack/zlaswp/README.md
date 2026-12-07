@@ -2,7 +2,7 @@
 
 # zlaswp
 
-> Performs a series of row interchanges on a complex double-precision matrix `A`.
+> Performs a series of row interchanges on a complex double-precision matrix `A` using pivot indices stored in `IPIV`.
 
 <section class="usage">
 
@@ -17,8 +17,15 @@ import zlaswp from '@rreusser/blahpack/lapack/zlaswp';
 Takes a storage layout (`order`) and leading dimensions, like CBLAS/LAPACKE.
 
 ```js
-zlaswp( order, N, A, LDA, k1, k2, IPIV, strideIPIV, incx ) → Complex128Array
+zlaswp( order, N, A, LDA, k1, k2, inck, IPIV, strideIPIV ) → Complex128Array
 ```
+
+Performs a series of row interchanges on a complex double-precision matrix `A` using pivot indices stored in `IPIV`.
+
+## Notes
+
+-   The pivot index for row `k` is stored at `IPIV[ o + k*strideIPIV ]`, where `o` is `0` for a positive stride and `k2*|strideIPIV|` for a negative stride.
+-   If `inck < 0`, the pivots are applied in reverse order (from `k2` down to `k1`); otherwise, they are applied in order (from `k1` up to `k2`).
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -26,11 +33,11 @@ zlaswp( order, N, A, LDA, k1, k2, IPIV, strideIPIV, incx ) → Complex128Array
 | `N` | `NonNegativeInteger` | Number of columns in `A` |
 | `A` | `Complex128Array`<br><sub>? × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
-| `k1` | `NonNegativeInteger` | Index of first row to interchange (0-based) |
-| `k2` | `NonNegativeInteger` | Index of last row to interchange (0-based) |
-| `IPIV` | `Int32Array`<br><sub>length abs(k2 - k1) + 1</sub> | Input array |
+| `k1` | `NonNegativeInteger` | Index of first row to interchange |
+| `k2` | `NonNegativeInteger` | Index of last row to interchange |
+| `inck` | `integer` | Direction in which to apply pivots (-1 to apply pivots in reverse order; otherwise, apply in provided order) |
+| `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
-| `incx` | `integer` | Direction in which to apply pivots (-1 to apply in reverse order; otherwise, apply in provided order) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -39,16 +46,18 @@ zlaswp( order, N, A, LDA, k1, k2, IPIV, strideIPIV, incx ) → Complex128Array
 - `A`: On entry, the matrix of column dimension N to which the row interchanges will be applied. On exit, the permuted matrix.
 - `k1`: The first element of `IPIV` for which a row interchange will be done.
 - `k2`: (`K2`-`K1`+1) is the number of elements of `IPIV` for which a row interchange will be done.
+- `inck`: The increment between successive values of `IPIV`. If `INCX` is negative, the pivots are applied in reverse order.
 - `IPIV`: The vector of pivot indices. Only the elements in positions `K1` through $K_{1}+(K_{2}-K_{1}) \, \lvert \mathrm{INCX} \rvert$ of `IPIV` are accessed. `IPIV(K1+(K-K1)*abs(INCX)) = L` implies rows K and L are to be interchanged.
-- `incx`: The increment between successive values of `IPIV`. If `INCX` is negative, the pivots are applied in reverse order.
 
 </details>
 
-**Returns** `Complex128Array`: output array
+**Returns** `Complex128Array`: permuted matrix `A`
 
 **Throws**
 
 - `TypeError` first argument must be a valid order
+- `RangeError` second argument must be a nonnegative integer
+- `RangeError` fourth argument must be greater than or equal to max(1,N)
 
 ### Strided API
 
@@ -59,10 +68,12 @@ zlaswp.strided(
     N,
     A, strideA1, strideA2, offsetA,
     k1, k2,
-    IPIV, strideIPIV, offsetIPIV,
-    incx
+    inck,
+    IPIV, strideIPIV, offsetIPIV
 ) → Complex128Array
 ```
+
+Performs a series of row interchanges on a complex double-precision matrix `A` using pivot indices stored in `IPIV`, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 
@@ -73,12 +84,12 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` (in complex elements) |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` (in complex elements) |
 | ↳ `offsetA` | `NonNegativeInteger` | Index offset for `A` (in complex elements) |
-| `k1` | `NonNegativeInteger` | Index of first row to interchange (0-based) |
-| `k2` | `NonNegativeInteger` | Index of last row to interchange (0-based) |
-| `IPIV` | `Int32Array`<br><sub>length abs(k2 - k1) + 1</sub> | Vector of pivot indices (0-based) |
+| `k1` | `NonNegativeInteger` | Index of first row to interchange |
+| `k2` | `NonNegativeInteger` | Index of last row to interchange |
+| `inck` | `integer` | Direction in which to apply pivots (-1 to apply pivots in reverse order; otherwise, apply in provided order) |
+| `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for `IPIV` |
-| `incx` | `integer` | Direction in which to apply pivots (-1 to apply in reverse order; otherwise, apply in provided order) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -87,8 +98,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `A`: On entry, the matrix of column dimension N to which the row interchanges will be applied. On exit, the permuted matrix.
 - `k1`: The first element of `IPIV` for which a row interchange will be done.
 - `k2`: (`K2`-`K1`+1) is the number of elements of `IPIV` for which a row interchange will be done.
+- `inck`: The increment between successive values of `IPIV`. If `INCX` is negative, the pivots are applied in reverse order.
 - `IPIV`: The vector of pivot indices. Only the elements in positions `K1` through $K_{1}+(K_{2}-K_{1}) \, \lvert \mathrm{INCX} \rvert$ of `IPIV` are accessed. `IPIV(K1+(K-K1)*abs(INCX)) = L` implies rows K and L are to be interchanged.
-- `incx`: The increment between successive values of `IPIV`. If `INCX` is negative, the pivots are applied in reverse order.
 
 </details>
 
@@ -107,6 +118,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `zlaswp()` corresponds to the reference LAPACK routine [`ZLASWP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaswp.f).
+-   The pivot index for row `k` is stored at `IPIV[ o + k*strideIPIV ]`, where `o` is `0` for a positive stride and `k2*|strideIPIV|` for a negative stride.
+-   If `inck < 0`, the pivots are applied in reverse order (from `k2` down to `k1`); otherwise, they are applied in order (from `k1` up to `k2`).
 
 </section>
 
@@ -120,23 +133,20 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import zlaswp from '@rreusser/blahpack/lapack/zlaswp';
 
+// 3x3 complex matrix (row-major, interleaved real and imaginary parts) whose rows are [ 1+1i, 2, 3-1i ], [ 4+2i, 5, 6+1i ], [ 7-2i, 8, 9+3i ]:
 const N = 3;
+const A = new Complex128Array( [ 1.0, 1.0, 2.0, 0.0, 3.0, -1.0, 4.0, 2.0, 5.0, 0.0, 6.0, 1.0, 7.0, -2.0, 8.0, 0.0, 9.0, 3.0 ] );
 
-// 3-by-3 complex matrix (interleaved re/im):
-const A0 = [ 1.0, 1.0, 2.0, 0.0, 3.0, -1.0, 4.0, 2.0, 5.0, 0.0, 6.0, 1.0, 7.0, -2.0, 8.0, 0.0, 9.0, 3.0 ];
+// Row interchanges (0-based): swap rows 0 and 2, then rows 1 and 2:
+const IPIV = new Int32Array( [ 2, 2, 2 ] );
 
-// Row interchanges (0-based): swap row 0 with row 2, row 1 with itself, row 2 with itself:
-const IPIV = new Int32Array( [ 2, 1, 2 ] );
+// Using the standard interface (apply the interchanges to rows 0 through 2):
+zlaswp( 'row-major', N, A, N, 0, 2, 1, IPIV, 1 );
+console.log( A ); // eslint-disable-line no-console
 
-// Using the standard interface:
-let A = new Complex128Array( A0 );
-let out = zlaswp( 'row-major', N, A, N, 0, N - 1, IPIV, 1, 1 );
-console.log( out );
-
-// Using the strided interface:
-A = new Complex128Array( A0 );
-out = zlaswp.strided( N, A, N, 1, 0, 0, N - 1, IPIV, 1, 0, 1 );
-console.log( out );
+// Using the strided interface (apply the interchanges in reverse order, restoring `A`):
+zlaswp.strided( N, A, N, 1, 0, 0, 2, -1, IPIV, 1, 0 );
+console.log( A ); // eslint-disable-line no-console
 ```
 
 </section>

@@ -1,9 +1,10 @@
 ---
 id: 0038
 title: `dlaswp` and `zlaswp` order their parameters differently
-status: open
+status: resolved
 area: wrappers
 opened: 2026-11-20
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -21,3 +22,7 @@ The real and complex row-interchange routines have the same Fortran signature, b
 ```bash
 grep -n '^function' lib/lapack/base/{d,z}laswp/lib/{d,z}laswp.js lib/lapack/base/{d,z}laswp/lib/ndarray.js 2>/dev/null
 ```
+
+## Resolution
+
+Fixed in 6a189f474a: zlaswp now takes dlaswp's arguments, ( N, A, strideA1, strideA2, offsetA, k1, k2, inck, IPIV, strideIPIV, offsetIPIV ) with k1 <= k2. inck < 0 applies the pivots from k2 down to k1, inck = 0 applies them in order, and the layout wrapper is ( order, N, A, LDA, k1, k2, inck, IPIV, strideIPIV ) for both. The six LAPACK callers (zgetrf, zgetrf2, zgbtrf, zgetrs, zgesc2, zlatdf) are updated. A test checks d/z parity across both orders, inck in {-1, 0, 1} and strideIPIV of +2 and -2. New gfortran cases (zgetrs last_pivot_swap, zlatdf lookahead_row_interchange) and a pivoting 80x70 zgetrf test cover the pivot ranges the callers pass. The breaking change is in CHANGELOG.md.

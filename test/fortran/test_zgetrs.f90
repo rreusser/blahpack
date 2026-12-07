@@ -113,4 +113,17 @@ program test_zgetrs
   call print_int('info', info)
   call end_test()
 
+  ! Test 10: last_pivot_swap - IPIV(N) /= N is still applied (A holds unit L, U = I)
+  a = (0.0d0, 0.0d0)
+  a(1) = (1.0d0, 0.0d0); a(5) = (1.0d0, 0.0d0); a(9) = (1.0d0, 0.0d0)
+  b = (0.0d0, 0.0d0)
+  b(1) = (1.0d0, 0.5d0); b(2) = (2.0d0, -1.0d0); b(3) = (3.0d0, 0.25d0)
+  ipiv = 0
+  ipiv(1) = 1; ipiv(2) = 2; ipiv(3) = 1
+  call zgetrs('N', 3, 1, a, 3, ipiv, b, 3, info)
+  call begin_test('last_pivot_swap')
+  call print_array('x', b_r, 6)
+  call print_int('info', info)
+  call end_test()
+
 end program

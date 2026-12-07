@@ -29,3 +29,7 @@ grep -n "INDEX" lib/lapack/base/dlamrg/lib/dlamrg.js lib/lapack/base/dlamrg/lib/
 ## Evidence 2026-11-25 (2): dstebz IBLOCK/ISPLIT
 
 The ticket 0094 part-11 agent found that dstebz outputs 1-based IBLOCK and ISPLIT (IBLOCK = [1,1,1,1], ISPLIT = [4] for a 4×4 unsplit matrix). dstein's tests pass 1-based values too, but dstein/zstein's JSDoc calls them 0-based. S12 names `IBLOCK` explicitly as a 0-based public array.
+
+## Update 2026-12-06: dlamrg fixed, the rest stands
+
+dlamrg's `INDEX` is now 0-based in base.js, strided.js and the layout wrapper, and the JSDoc of both entry points says so. Its callers were adjusted with bit-identical results: dlaed2 (`INDXC`, rebuilt later in the routine, so its output is unchanged), dlasd2 and dlasd7 (`IDX` workspace, now 0-based in entries 2..N; their tests map the 1-based fixture). Still open: dstebz `IBLOCK`/`ISPLIT` above, and nothing checks the base of any `role: index` output other than factorization pivots.

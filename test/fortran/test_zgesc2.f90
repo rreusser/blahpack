@@ -11,6 +11,8 @@ program test_zgesc2
   double precision :: SCALE
   integer :: IPIV(NMAX), JPIV(NMAX), INFO
   integer :: N, i, j
+  double precision :: DLAMCH
+  external DLAMCH
 
   ! Test 1: 2x2 complex system
   N = 2
@@ -102,6 +104,36 @@ program test_zgesc2
   call ZGESC2(N, A, NMAX, RHS, IPIV, JPIV, SCALE)
   RHSpk(1) = RHS(1)
   call begin_test('n_equals_1')
+  call print_scalar('scale', SCALE)
+  call print_array('rhs', RHS_r, 2*N)
+  call end_test()
+
+  ! Test 5: complex modulus (ticket 0146): a tiny A(N,N) makes ZGESC2 scale
+  ! by TEMP = 0.5 / ABS( RHS(I) ), complex ABS being libm hypot
+  N = 1
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (1.0d-300, 1.0d-300)
+  RHS(1) = (0.6d0, 0.7d0)
+  IPIV(1) = 1; JPIV(1) = 1
+  call ZGESC2(N, A, NMAX, RHS, IPIV, JPIV, SCALE)
+  RHSpk(1) = RHS(1)
+  call begin_test('complex_modulus_scale')
+  call print_scalar('scale', SCALE)
+  call print_array('rhs', RHS_r, 2*N)
+  call end_test()
+
+  ! Boundary of the scaling test: 2*SMLNUM*ABS( RHS(I) ) = ABS( A(N,N) ) is
+  ! not .GT., so ZGESC2 does not scale
+  N = 1
+  A = (0.0d0, 0.0d0)
+  A(1,1) = DCMPLX(0.0d0, 2.0d0 * DLAMCH('S') / DLAMCH('P'))
+  RHS(1) = (0.0d0, 1.0d0)
+  IPIV(1) = 1; JPIV(1) = 1
+  RHSpk(1) = A(1,1)
+  call begin_test('scale_threshold')
+  call print_array('a_in', RHS_r, 2)
+  call ZGESC2(N, A, NMAX, RHS, IPIV, JPIV, SCALE)
+  RHSpk(1) = RHS(1)
   call print_scalar('scale', SCALE)
   call print_array('rhs', RHS_r, 2*N)
   call end_test()

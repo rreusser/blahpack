@@ -21,3 +21,9 @@ an entry: [docs/changelog.md](docs/changelog.md).
   rest of the matrix in a different order from the reference, so the factors
   differed in the last bits, and with off-diagonal entries near `1e300` entries
   of the factor underflowed to zero.
+- The complex norms (`zlange`, `zlangb`, `zlangt`, `zlanhb`, `zlanhs`,
+  `zlanht`, `zlansb`, `zlantb`, `zlantp`, `zlantr`) and the other routines
+  that take the modulus of a complex number now compute it as the reference
+  does. Results that were one ulp off now match; through the norm, `ztrsyl`
+  with a nearly singular system (`info = 1`) could return a solution that
+  differed from the reference by several percent.

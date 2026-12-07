@@ -5,3 +5,6 @@
 {"name":"zlange_m_zero","result": 0.00000000000000000E+000}
 {"name":"zlange_n_zero","result": 0.00000000000000000E+000}
 {"name":"zlange_1x1","result": 5.00000000000000000E+000}
+{"name":"modulus_M","result": 3.17450221481466980E+057}
+{"name":"modulus_1","result": 6.34900442962933960E+057}
+{"name":"modulus_I","result": 6.34900442962933960E+057}

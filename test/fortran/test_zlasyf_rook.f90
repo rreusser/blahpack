@@ -1,6 +1,12 @@
 program test_zlasyf_rook
   use test_utils
   implicit none
+  ! Ticket 0147 case
+  complex*16 :: AZ(3, 3), WZ(3, 2), EZ(3)
+  double precision :: AZ_r(18), EZ_r(6)
+  equivalence (AZ, AZ_r)
+  equivalence (EZ, EZ_r)
+  integer :: IPZ(3), infoz, kbz
   ! Heavy rook-pivoting case (ticket 0102)
   complex*16 :: AB(40, 40), WB(40, 32), eB(40)
   double precision :: AB_r(3200), eB_r(80)
@@ -332,6 +338,26 @@ program test_zlasyf_rook
   call print_int('info', info)
   call print_array('A', AB_r, 3200)
   call print_int_array('ipiv', IPIVB, 40)
+  call end_test()
+
+
+  ! Ticket 0147: the trailing update passes -CONE = (-1, -0); the zero update
+  ! of A(3,3), whose real part is -0, leaves +0 there, where ALPHA = (-1, +0)
+  ! would keep -0.
+  AZ = (0.0d0, 0.0d0)
+  AZ(2,2) = (-0.25d0, 0.0d0)
+  AZ(3,2) = (0.1875d0, 0.25d0)
+  AZ(3,3) = dcmplx(-0.0d0, 1.0d0)
+  WZ = (0.0d0, 0.0d0)
+  EZ = (0.0d0, 0.0d0)
+  IPZ = 0
+  call begin_test('negcone_lower_3x3_nb2')
+  call print_array('A0', AZ_r, 18)
+  call zlasyf_rook('L', 3, 2, kbz, AZ, 3, IPZ, WZ, 3, infoz)
+  call print_array('A', AZ_r, 18)
+  call print_int_array('ipiv', IPZ, 3)
+  call print_int('info', infoz)
+  call print_int('kb', kbz)
   call end_test()
 
 end program

@@ -103,4 +103,20 @@ program test_zpotf2
   call print_int('info', info)
   call end_test()
 
+  ! Ticket 0147: ZGEMV passes -CONE = (-1, -0). Column 2 above the diagonal is
+  ! zero, so the update of A(2,3), whose real part is -0, is a zero product:
+  ! the reference leaves +0 there, where ALPHA = (-1, +0) would keep -0.
+  A = (0.0d0, 0.0d0)
+  A(1) = (1.0d0, 0.0d0)
+  A(5) = (4.0d0, 0.0d0)
+  A(7) = (0.5d0, 0.25d0)
+  A(8) = dcmplx(-0.0d0, 0.5d0)
+  A(9) = (9.0d0, 0.0d0)
+  call begin_test('negcone_upper_3x3')
+  call print_array('A0', A_r, 18)
+  call zpotf2('U', 3, A, 3, info)
+  call print_int('info', info)
+  call print_array('A', A_r, 18)
+  call end_test()
+
 end program

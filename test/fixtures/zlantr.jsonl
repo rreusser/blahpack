@@ -21,3 +21,15 @@
 {"name":"one_O_upper_nonunit","result": 2.04711860895080591E+001}
 {"name":"one_lower_trap","result": 2.54558441227157104E+001}
 {"name":"inf_upper_trap","result": 2.12132034355964265E+001}
+{"name":"modulus_M_U_N","result": 3.17450221481466980E+057}
+{"name":"modulus_1_U_N","result": 9.52350664444400939E+057}
+{"name":"modulus_I_U_N","result": 9.52350664444400939E+057}
+{"name":"modulus_M_U_U","result": 3.17450221481466980E+057}
+{"name":"modulus_1_U_U","result": 6.34900442962933960E+057}
+{"name":"modulus_I_U_U","result": 6.34900442962933960E+057}
+{"name":"modulus_M_L_N","result": 3.17450221481466980E+057}
+{"name":"modulus_1_L_N","result": 9.52350664444400939E+057}
+{"name":"modulus_I_L_N","result": 9.52350664444400939E+057}
+{"name":"modulus_M_L_U","result": 3.17450221481466980E+057}
+{"name":"modulus_1_L_U","result": 6.34900442962933960E+057}
+{"name":"modulus_I_L_U","result": 6.34900442962933960E+057}

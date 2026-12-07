@@ -95,4 +95,18 @@ program test_zgetf2
   call print_int('info', info)
   call end_test()
 
+  ! Test 9: signed zero through ZGERU with alpha = -ONE (ticket 0147):
+  ! L(2,1) = 0 and A(2,2) = (-0, -0), so the update's zero product keeps
+  ! the sign of -ONE's imaginary part, which is -0.
+  a = (0.0d0, 0.0d0)
+  a(1) = (2.0d0, 0.0d0); a(2) = (0.0d0, 0.0d0)
+  a(3) = (1.0d0, 0.0d0); a(4) = dcmplx( -0.0d0, -0.0d0 )
+  ipiv = 0
+  call zgetf2(2, 2, a, 2, ipiv, info)
+  call begin_test('negcone_signed_zero')
+  call print_array('a', a_r, 8)
+  call print_int_array('ipiv', ipiv, 2)
+  call print_int('info', info)
+  call end_test()
+
 end program

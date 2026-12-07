@@ -20,3 +20,15 @@
 {"name":"frob_1x1","result": 5.00000000000000000E+000}
 {"name":"one_k1_upper_nonunit","result": 1.27279220613578552E+001}
 {"name":"inf_k1_lower_unit","result": 6.65685424949238058E+000}
+{"name":"modulus_M_U_N","result": 3.17450221481466980E+057}
+{"name":"modulus_1_U_N","result": 6.34900442962933960E+057}
+{"name":"modulus_I_U_N","result": 6.34900442962933960E+057}
+{"name":"modulus_M_U_U","result": 3.17450221481466980E+057}
+{"name":"modulus_1_U_U","result": 3.17450221481466980E+057}
+{"name":"modulus_I_U_U","result": 3.17450221481466980E+057}
+{"name":"modulus_M_L_N","result": 3.17450221481466980E+057}
+{"name":"modulus_1_L_N","result": 6.34900442962933960E+057}
+{"name":"modulus_I_L_N","result": 6.34900442962933960E+057}
+{"name":"modulus_M_L_U","result": 3.17450221481466980E+057}
+{"name":"modulus_1_L_U","result": 3.17450221481466980E+057}
+{"name":"modulus_I_L_U","result": 3.17450221481466980E+057}

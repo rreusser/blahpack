@@ -120,4 +120,29 @@ program test_zlanht
   call print_scalar('result', result)
   call end_test()
 
+  call modulus_cases()
+
+contains
+
+  subroutine modulus_cases()
+    ! Ticket 0146: complex modulus. Every stored entry is z0 = dcmplx( 2.6925073999222928d+57, 1.6816266569090004d+57 );
+    ! |z0| by the runtime ABS (libm hypot) is 0x4BE02EEB2FBD5E1C, one ulp below
+    ! the scaled formula mx*sqrt(1+(mn/mx)**2).
+    complex*16, parameter :: z0 = dcmplx( 2.6925073999222928d+57, 1.6816266569090004d+57 )
+    complex*16 :: em(3)
+    double precision :: dm(3), r
+    double precision :: zlanht
+    external :: zlanht
+    character :: nm(3) = (/ 'M', '1', 'I' /)
+    integer :: in
+    dm = 1.0d0
+    em = z0
+    do in = 1, 3
+      r = zlanht( nm(in), 3, dm, em )
+      call begin_test( 'modulus_' // nm(in) )
+      call print_scalar( 'result', r )
+      call end_test()
+    end do
+  end subroutine modulus_cases
+
 end program

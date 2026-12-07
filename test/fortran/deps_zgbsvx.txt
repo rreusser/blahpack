@@ -23,3 +23,5 @@ zlaswp
 zlatbs
 zlacpy
 zlaqgb
+zladiv
+dladiv

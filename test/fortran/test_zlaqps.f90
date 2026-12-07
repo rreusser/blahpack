@@ -11,6 +11,8 @@ program test_zlaqps
   double precision :: VN1(MAXN), VN2(MAXN)
   integer :: JPVT(MAXN), KB
   integer :: i, j, M, N, NB, OFFSET
+  double precision :: DZNRM2, VN1IN(MAXN)
+  external DZNRM2
 
   ! Test 1: 4x3 matrix, NB=2
   ! Zero every array first, so nothing printed comes from uninitialized
@@ -172,6 +174,70 @@ program test_zlaqps
   call print_array('a', A_r, 2*MAXM*N)
   call print_array('tau', TAU_r, 2*N)
   call print_int_array('jpvt', JPVT, N)
+  call end_test()
+
+  ! Complex modulus (ticket 0146): the norm update divides ABS( A(RK,J) )
+  ! (libm hypot) by VN1(J); VN1 starts from DZNRM2 and is printed as vn1_in
+  M = 4; N = 3; NB = 2; OFFSET = 0
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (0.7d0, 0.5d0); A(2,1) = (0.5d0, 0.5d0); A(3,1) = (0.7d0, -0.4d0); A(4,1) = (0.4d0, 0.7d0)
+  A(1,2) = (-0.4d0, -0.9d0); A(2,2) = (0.2d0, 0.5d0); A(3,2) = (0.5d0, -0.8d0); A(4,2) = (1.0d0, 0.4d0)
+  A(1,3) = (0.5d0, -0.3d0); A(2,3) = (-0.1d0, -0.7d0); A(3,3) = (-0.9d0, -0.1d0); A(4,3) = (-0.5d0, -0.2d0)
+  JPVT = 0
+  do i = 1, N
+    JPVT(i) = i
+  end do
+  do j = 1, N
+    VN1(j) = DZNRM2(M, A(1,j), 1)
+    VN2(j) = VN1(j)
+    VN1IN(j) = VN1(j)
+  end do
+  TAU = (0.0d0, 0.0d0)
+  F = (0.0d0, 0.0d0)
+  AUXV = (0.0d0, 0.0d0)
+  KB = 0
+  call zlaqps(M, N, OFFSET, NB, KB, A, MAXM, JPVT, TAU, VN1, VN2, AUXV, F, MAXN)
+  call begin_test('complex_modulus')
+  call print_array('vn1_in', VN1IN, N)
+  call print_int('kb', KB)
+  call print_array('a', A_r, 2*MAXM*N)
+  call print_array('tau', TAU_r, 2*N)
+  call print_int_array('jpvt', JPVT, N)
+  call print_array('vn1', VN1, N)
+  call print_array('vn2', VN2, N)
+  call print_array('f', F_r, 2*MAXN*NB)
+  call end_test()
+
+  ! ZGEMV/ZGEMM alpha -CONE is (-1, -0) (ticket 0147): with signed-zero
+  ! entries, the sign of a zero in the updated A follows it
+  M = 4; N = 3; NB = 2; OFFSET = 0
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (2.0d0, 0.0d0); A(2,1) = (0.0d0, -1.0d0); A(3,1) = (2.0d0, 0.0d0); A(4,1) = (-1.0d0, 1.0d0)
+  A(1,2) = (0.0d0, -1.0d0); A(2,2) = (0.0d0, 0.5d0); A(3,2) = (-0.0d0, -1.0d0); A(4,2) = (0.0d0, -1.0d0)
+  A(1,3) = (-0.0d0, 0.5d0); A(2,3) = (2.0d0, 0.0d0); A(3,3) = (0.0d0, 0.0d0); A(4,3) = (0.0d0, -0.0d0)
+  JPVT = 0
+  do i = 1, N
+    JPVT(i) = i
+  end do
+  do j = 1, N
+    VN1(j) = DZNRM2(M, A(1,j), 1)
+    VN2(j) = VN1(j)
+    VN1IN(j) = VN1(j)
+  end do
+  TAU = (0.0d0, 0.0d0)
+  F = (0.0d0, 0.0d0)
+  AUXV = (0.0d0, 0.0d0)
+  KB = 0
+  call zlaqps(M, N, OFFSET, NB, KB, A, MAXM, JPVT, TAU, VN1, VN2, AUXV, F, MAXN)
+  call begin_test('negcone_signed_zero')
+  call print_array('vn1_in', VN1IN, N)
+  call print_int('kb', KB)
+  call print_array('a', A_r, 2*MAXM*N)
+  call print_array('tau', TAU_r, 2*N)
+  call print_int_array('jpvt', JPVT, N)
+  call print_array('vn1', VN1, N)
+  call print_array('vn2', VN2, N)
+  call print_array('f', F_r, 2*MAXN*NB)
   call end_test()
 
 end program

@@ -23,3 +23,9 @@
 {"name":"lower_k1_one","result": 1.39442719099991592E+001}
 {"name":"lower_k1_inf","result": 1.39442719099991592E+001}
 {"name":"lower_k1_frob","result": 1.46287388383277950E+001}
+{"name":"modulus_M_U","result": 3.17450221481466980E+057}
+{"name":"modulus_1_U","result": 9.04151182955163202E+057}
+{"name":"modulus_I_U","result": 9.04151182955163202E+057}
+{"name":"modulus_M_L","result": 3.17450221481466980E+057}
+{"name":"modulus_1_L","result": 9.04151182955163202E+057}
+{"name":"modulus_I_L","result": 9.04151182955163202E+057}

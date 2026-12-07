@@ -119,4 +119,18 @@ program test_zgbtf2
   call print_int('info', info)
   call end_test()
 
+  ! Test: signed zero through ZGERU with alpha = -ONE (ticket 0147):
+  ! L(2,1) = 0 and A(2,2) = (-0, -0), so the update's zero product keeps
+  ! the sign of -ONE's imaginary part, which is -0.
+  AB4 = (0.0d0, 0.0d0)
+  AB4(3,1) = (2.0d0,0.0d0); AB4(2,2) = (1.0d0,0.0d0)
+  AB4(3,2) = dcmplx( -0.0d0, -0.0d0 )
+  ipiv = 0
+  call ZGBTF2(2, 2, 1, 1, AB4, 4, ipiv, info)
+  call begin_test('negcone_signed_zero')
+  call print_array('AB', AB4_r, 4*2*2)
+  call print_int_array('ipiv', ipiv, 2)
+  call print_int('info', info)
+  call end_test()
+
 end program

@@ -13,3 +13,6 @@
 {"name":"frob_diag_only","result": 5.91607978309961613E+000}
 {"name":"frob_1x1","result": 5.00000000000000000E+000}
 {"name":"one_1x1","result": 5.00000000000000000E+000}
+{"name":"modulus_M","result": 3.17450221481466980E+057}
+{"name":"modulus_1","result": 9.52350664444400939E+057}
+{"name":"modulus_I","result": 9.52350664444400939E+057}

@@ -211,4 +211,27 @@ program test_zhptri
   call print_int('info', info)
   call end_test()
 
+  ! Complex modulus (ticket 0146): the 2x2 pivot block's T = ABS( AP(KCNEXT+K-1) )
+  ! (upper) or ABS( AP(KCNEXT+1) ) (lower) is libm hypot. A hand-made 2x2
+  ! factorization, IPIV marking one 2x2 block
+  n = 2
+  nap = 3
+  ap(1) = (2.0d0, 0.0d0); ap(2) = (0.6d0, 0.7d0); ap(3) = (1.0d0, 0.0d0)
+  ipiv(1) = -1; ipiv(2) = -1
+  call zhptri('U', n, ap, ipiv, work, info)
+  call begin_test('complex_modulus_upper')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  n = 2
+  nap = 3
+  ap(1) = (2.0d0, 0.0d0); ap(2) = (0.6d0, -0.7d0); ap(3) = (1.0d0, 0.0d0)
+  ipiv(1) = -2; ipiv(2) = -2
+  call zhptri('L', n, ap, ipiv, work, info)
+  call begin_test('complex_modulus_lower')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
 end program

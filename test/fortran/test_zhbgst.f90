@@ -2,6 +2,10 @@ program test_zhbgst
   use test_utils
   use, intrinsic :: ieee_arithmetic
   implicit none
+  ! Signed-zero case (ticket 0152).
+  double precision :: nz, szre
+  integer :: szrow, szlo, szhi, szk, szb
+  character(len=16) :: sznm
   ! Battery (ticket 0110): every UPLO x VECT over (N, KA, KB) chosen to reach
   ! both phases, the KA1/KB1 boundaries and the X updates.
   integer :: iseed, ic, iu, iv, ik, ir, nb, kab, kbb
@@ -713,7 +717,89 @@ program test_zhbgst
     call run_case(cu, 'N', 26, 2, 2, 1, 1, 0)
   end do
 
+
+  ! Signed zeros (ticket 0152): gfortran forms AB/BII, DBLE(AB(KA1,I))*BB,
+  ! RWORK*T and RWORK*AB as complex operations with ( r, +0 ). Real band
+  ! matrices whose imaginary parts are +0 or -0 (BB is a valid split
+  ! Cholesky factor: positive diagonal). Printed as IEEE bit patterns.
+  nz = -0.0d0
+  N = 8; KA = 3; KB = 2; LDAB = KA + 1; LDBB = KB + 1; LDX = N
+  call begin_test('signed_zeros')
+  do iu = 1, 2
+    cu = 'U'
+    if (iu == 2) cu = 'L'
+    do iv = 1, 2
+      cv = 'N'
+      if (iv == 2) cv = 'V'
+      AB = (0.0d0, 0.0d0); BB = (0.0d0, 0.0d0); X = (0.0d0, 0.0d0)
+      WORK = (0.0d0, 0.0d0); RWORK = 0.0d0
+      do szb = 0, 1
+        szk = KA
+        if (szb == 1) szk = KB
+        do J = 1, N
+          if (iu == 1) then
+            szlo = max(1, J - szk); szhi = J
+          else
+            szlo = J; szhi = min(N, J + szk)
+          end if
+          do I = szlo, szhi
+            if (iu == 1) then
+              szrow = szk + 1 + I - J
+            else
+              szrow = 1 + I - J
+            end if
+            if (I == J) then
+              if (szb == 1) then
+                szre = dble(1 + mod(I, 3))
+              else
+                szre = dble(mod(5 * I, 7) - 3)
+              end if
+            else
+              szre = dble(mod(4 * I + J + szb, 7) - 3) * 0.5d0
+            end if
+            if (szb == 0) then
+              if (mod(I + 2 * J, 2) == 0) then
+                AB(szrow + LDAB * (J - 1)) = dcmplx(szre, nz)
+              else
+                AB(szrow + LDAB * (J - 1)) = dcmplx(szre, 0.0d0)
+              end if
+            else
+              if (mod(I + 2 * J, 2) == 0) then
+                BB(szrow + LDBB * (J - 1)) = dcmplx(szre, nz)
+              else
+                BB(szrow + LDBB * (J - 1)) = dcmplx(szre, 0.0d0)
+              end if
+            end if
+          end do
+        end do
+      end do
+      call ZHBGST(cv, cu, N, KA, KB, AB, LDAB, BB, LDBB, X, LDX, WORK, RWORK, INFO)
+      sznm = 'AB_' // cu // cv
+      call print_bits(trim(sznm), AB_r, N * LDAB * 2)
+      if (iv == 2) then
+        sznm = 'X_' // cu // cv
+        call print_bits(trim(sznm), X_r, N * LDX * 2)
+      end if
+    end do
+  end do
+  call end_test()
+
 contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
   double precision function urand()
     ! Park-Miller minimal standard LCG, uniform in (0, 1).

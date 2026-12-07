@@ -1,0 +1,24 @@
+{
+  "name": "signed_zero_lower_else_vb_small",
+  "csu": [
+    "3FF0000000000001"
+  ],
+  "snu": [
+    "8000000000000000",
+    "0000000000000000"
+  ],
+  "csv": [
+    "3FEA20BD700C2C3F"
+  ],
+  "snv": [
+    "3FDA20BD700C2C3E",
+    "3FDA20BD700C2C3E"
+  ],
+  "csq": [
+    "3FDA20BD700C2C3E"
+  ],
+  "snq": [
+    "3FDA20BD700C2C3E",
+    "BFEA20BD700C2C3D"
+  ]
+}

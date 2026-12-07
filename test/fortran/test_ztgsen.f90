@@ -10,6 +10,7 @@ program test_ztgsen
   logical :: SEL(MAXN)
   double precision :: DIF(2), PL, PR
   integer :: INFO, M, N, I, LWORK, LIWORK
+  double precision :: nz
 
   complex*16 :: PACK(MAXN*MAXN)
   double precision :: PACK_r(2*MAXN*MAXN)
@@ -432,7 +433,69 @@ program test_ztgsen
   call print_int('info', INFO)
   call end_test()
 
+  ! ============================================================
+  ! Signed zeros: B(1,1) = (-2, -0), so TEMP1 = DCONJG( B(1,1)/DSCALE )
+  ! and TEMP2 = B(1,1)/DSCALE divide by ( DSCALE, +0 ). nz is set at
+  ! runtime so gfortran cannot fold it. IJOB=0, N=2, select=[T,F].
+  ! ============================================================
+  nz = -0.0d0
+  N = 2
+  A = (0.0d0, 0.0d0); B = (0.0d0, 0.0d0)
+  Q = (0.0d0, 0.0d0); Z = (0.0d0, 0.0d0)
+  A(1,1) = (1.0d0, 0.0d0); A(1,2) = (0.5d0, 0.0d0); A(2,2) = (2.0d0, 0.0d0)
+  B(1,1) = dcmplx(-2.0d0, nz); B(1,2) = (1.0d0, 0.0d0); B(2,2) = (3.0d0, 0.0d0)
+  do I = 1, N
+    Q(I,I) = (1.0d0, 0.0d0)
+    Z(I,I) = (1.0d0, 0.0d0)
+  end do
+  SEL(1) = .TRUE.;  SEL(2) = .FALSE.
+  call ZTGSEN(0, .TRUE., .TRUE., SEL, N, A, MAXN, B, MAXN, &
+              ALPHA, BETA, Q, MAXN, Z, MAXN, M, PL, PR, DIF, &
+              WORK, LWORK, IWORK, LIWORK, INFO)
+  call begin_test('signed_zeros_normalize')
+  call pack_bits('A', A, MAXN, N, N, PACK, PACK_r)
+  call pack_bits('B', B, MAXN, N, N, PACK, PACK_r)
+  call pack_bits('Q', Q, MAXN, N, N, PACK, PACK_r)
+  call pack_bits('Z', Z, MAXN, N, N, PACK, PACK_r)
+  call print_bits('ALPHA', ALPHA_r, 2*N)
+  call print_bits('BETA', BETA_r, 2*N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
 contains
+
+  subroutine pack_bits(label, MAT, LDM, NROWS, NCOLS, PK, PK_r)
+    character(*), intent(in) :: label
+    integer, intent(in) :: LDM, NROWS, NCOLS
+    complex*16, intent(in) :: MAT(LDM, *)
+    complex*16, intent(inout) :: PK(*)
+    double precision, intent(inout) :: PK_r(*)
+    integer :: II, JJ, KK
+    KK = 1
+    do JJ = 1, NCOLS
+      do II = 1, NROWS
+        PK(KK) = MAT(II, JJ)
+        KK = KK + 1
+      end do
+    end do
+    call print_bits(label, PK_r, 2*NROWS*NCOLS)
+  end subroutine
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine print_bits
 
   subroutine pack_and_print(label, MAT, LDM, NROWS, NCOLS, PK, PK_r)
     character(*), intent(in) :: label

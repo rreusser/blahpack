@@ -1,0 +1,14 @@
+{
+  "name": "signed_zero_hex_job2_normal_b_pos",
+  "sestpr": [
+    "3FEEC607CB2FC3CB"
+  ],
+  "s": [
+    "3FEE6E73365489AD",
+    "0000000000000000"
+  ],
+  "c": [
+    "8000000000000000",
+    "BFD3CAA8112FF6E0"
+  ]
+}

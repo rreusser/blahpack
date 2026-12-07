@@ -40,7 +40,7 @@ preserving the mathematical meaning the reference documents:
   kernel — **as long as the subtree still computes the same reference result**
   to the required tolerance.
 - Reorder floating-point operations, *only* where the routine is validated by
-  backward error rather than bit-identity (see "Two verification tiers").
+  backward error rather than bit-identity (see "Three verification tiers").
 
 ## What optimization may never do
 
@@ -112,17 +112,35 @@ that faithfully realizes *no* reference routine (because it fuses ARPACK ideas
 into a LAPACK slot, say) is the tell that a line has been crossed: nothing can
 verify it and it misrepresents its provenance.
 
-## Two verification tiers
+## Three verification tiers
 
 Whatever the implementation, a **faithful reference must survive as the
-oracle**. Two tiers, by whether the shipped code reorders arithmetic:
+oracle**. Three tiers, by how far the shipped code's results may move from the
+reference's:
 
 1. **Bit-identical.** When a variant only reschedules memory and never reorders
    dependent arithmetic (JS `+`/`*` are single IEEE-754 ops — no FMA
    contraction, no reassociation), it must reproduce the reference output
    bitwise. This is stricter than a tolerance and is the default gate for such
    variants (see the dsbtrd blocking plan).
-2. **Backward error.** When a variant genuinely reorders summation (register
+2. **Value-identical.** The shipped code may differ from the reference only in
+   the sign of a zero result and in giving Inf where the reference gives NaN,
+   never in a nonzero finite value. This is how mixed real/complex arithmetic
+   ships (CONVENTIONS C6, ticket 0152): gfortran converts a real operand of a
+   COMPLEX*16 operation to `( r, +0 )` and evaluates the full complex
+   operation, which for every nonzero result has the same bits as the
+   componentwise `( r*x, r*y )` and `( x/d, y/d )` but costs 6 to 27% in
+   rotation loops (zdrot, zlasr, zrot). That cost buys agreement in an
+   artifact of type promotion, not accuracy, so `lib/mixed.js` is
+   componentwise. The tier keeps the reference as the oracle: the whole suite
+   also runs in the reference-exact mode (`npm run test:exact`, a CI job),
+   where `lib/mixed-exact.js` reproduces gfortran bit for bit and tier 1
+   applies unchanged. A signed zero can still reach a branch cut (a complex
+   SQRT or division) and select another valid result, such as zhgeqz's
+   conjugate Schur form; a test of that runs in the exact mode only
+   (`EXACT_ONLY`, test/harness/exact.js). The published bundles are
+   componentwise (an exact build: ticket 0155).
+3. **Backward error.** When a variant genuinely reorders summation (register
    tiling, multi-accumulator kernels), bit-identity is impossible; gate against
    the reference at a documented backward-error tolerance instead (the
    `dgemm-opt` precedent, `TOL = 1e-9`).
@@ -145,7 +163,7 @@ In both tiers the reference is preserved and checked, not discarded:
 - [ ] Does a reference routine faithfully realize the resulting call graph?
 - [ ] Is a faithful reference preserved as the oracle (fixture + reference
       variant), and is the fixture compared element-wise?
-- [ ] Which tier gates it — bit-identical or backward error — and is that the
+- [ ] Which tier gates it — bit-identical, value-identical or backward error — and is that the
       right one for whether arithmetic is reordered?
 - [ ] Is the routine in the provenance slot of the package it derives from?
 - [ ] Are deviations recorded in `DIFFERENCES.md`?

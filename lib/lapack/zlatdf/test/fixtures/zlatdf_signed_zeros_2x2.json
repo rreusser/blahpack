@@ -1,0 +1,15 @@
+{
+  "name": "zlatdf_signed_zeros_2x2",
+  "rhs": [
+    "BFC3B13B13B13B10",
+    "BFE89D89D89D89D7",
+    "3FCD89D89D89D89E",
+    "3FF2762762762762"
+  ],
+  "rdsum": [
+    "3FFFFFFFFFFFFFFE"
+  ],
+  "rdscal": [
+    "3FF0000000000000"
+  ]
+}

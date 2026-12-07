@@ -1,0 +1,14 @@
+{
+  "name": "signed_zero_hex_job2_tiny_s1_le_s2",
+  "sestpr": [
+    "3B9F0DD8E3561C8C"
+  ],
+  "s": [
+    "8000000000000000",
+    "BFC50B06A8FC6B70"
+  ],
+  "c": [
+    "3FEF9089FD7AA129",
+    "8000000000000000"
+  ]
+}

@@ -7,6 +7,7 @@ program test_zlargv
   double precision :: x_r(2*NMAX), y_r(2*NMAX), c(NMAX)
   equivalence (x, x_r)
   equivalence (y, y_r)
+  double precision :: nz
 
   ! Test 1: basic — mixed cases
   ! x = (3+1i, 0+0i, 1+2i, 0+1i), y = (0, 4+0i, 3+1i, 2-1i)
@@ -225,5 +226,61 @@ program test_zlargv
   call print_array('y', y_r, 2)
   call print_array('c', c, 1)
   call end_test()
+
+
+  ! Signed zeros through every branch, printed as bits: gfortran multiplies a
+  ! complex value by a real one as the complex product with ( r, +0 ) (ticket
+  ! 0152). nz is assigned at run time so gfortran cannot fold it away.
+  nz = -0.0d0
+  x = (0.0d0, 0.0d0); y = (0.0d0, 0.0d0); c = 0.0d0
+  x(1) = dcmplx(3.0d0, nz)
+  y(1) = dcmplx(4.0d0, nz)
+  x(2) = dcmplx(nz, 2.0d0)
+  y(2) = dcmplx(nz, -1.0d0)
+  x(3) = dcmplx(-3.0d0, nz)
+  y(3) = dcmplx(nz, 4.0d0)
+  x(4) = dcmplx(1.0d250, nz)
+  y(4) = dcmplx(nz, 1.0d200)
+  x(5) = dcmplx(-1.0d200, nz)
+  y(5) = dcmplx(1.0d200, nz)
+  x(6) = dcmplx(1.0d-200, nz)
+  y(6) = dcmplx(nz, 1.0d-200)
+  x(7) = dcmplx(-1.0d-200, nz)
+  y(7) = dcmplx(nz, nz)
+  x(8) = dcmplx(1.0d-170, nz)
+  y(8) = dcmplx(nz, -1.0d0)
+  x(9) = dcmplx(-1.0d-170, nz)
+  y(9) = dcmplx(2.0d0, nz)
+  x(10) = dcmplx(2.0d0, nz)
+  y(10) = dcmplx(nz, 1.0d200)
+  x(11) = dcmplx(-2.0d0, nz)
+  y(11) = dcmplx(1.0d200, nz)
+  x(12) = dcmplx(nz, nz)
+  y(12) = dcmplx(3.0d0, nz)
+  x(13) = dcmplx(nz, nz)
+  y(13) = dcmplx(nz, -3.0d0)
+  call zlargv(13, x, 1, y, 1, c, 1)
+  call begin_test('signed_zeros')
+  call print_bits('x', x_r, 26)
+  call print_bits('y', y_r, 26)
+  call print_bits('c', c, 13)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

@@ -3425,6 +3425,67 @@ Keep entries short. Newest first.
 - **Third finding, a tooling gap**: bin/sync-fixtures.mjs refreshed only numbers, so a hex `bits` fixture (`Z16.16`) went stale silently when its JSONL changed. It now treats sixteen hex digits as a number (`bin/lib/fixture-merge.mjs`, tested); none of the existing hex fixtures was stale.
 - **Where else**: rule `blahpack/fortran-sign-copysign` rejects `Math.sign` and local sign helpers, and fails a base.js that calls `copysign` fewer times than its reference calls SIGN/DSIGN (the la_*amv routines merge two reference loops; the rule's MERGED table says so). zlasr applies real rotations to complex vectors componentwise, giving -0 where gfortran's REAL*COMPLEX gives +0 (zsteqr on d = [4, 3, 2, 2]: imaginary parts of Z differ in sign); that is ticket 0152.
 
+## 2026-12-07 — zdrot, zrot, zlasr and zlartg multiplied and divided complex by real componentwise, where gfortran promotes the real to ( r, +0 ): the results agree in every nonzero bit and differ in signed zeros and Inf/NaN; made a swappable tier (componentwise default, reference-exact mode) rather than a fix; ticket 0152
+
+- **Found by**: the zsteqr mismatch noted under ticket 0153 (imaginary parts of Z with the wrong zero sign), then gfortran programs over every sign and Inf/NaN combination. Not the harness.
+- **Reproduce**: complex, dense, unit strides. zsteqr( 'initialize', N = 4, d = [4, 3, 2, 2], e = [1, 1, 1] ) gives Z with -0 imaginary parts where the reference gives +0 (`sign_pos_zero_*`). zlartg on (f, g) = (0, 0, -0, -2) and the six other `zlartg_signed_zero_*` cases; zrot `zrot_signed_zeros*`; the new zdrot and zlasr fixtures (all 12 SIDE × PIVOT × DIRECT). Each compares hex bits with `assertReference` in exact mode and values otherwise.
+- **Root cause**: `r*z` in gfortran is `( x*r - y*0, x*0 + y*r )` and `z/d` is Smith's division by `( d, +0 )`. For finite operands this equals the componentwise `( x*r, y*r )` / `( x/d, y/d )` in every nonzero result; it differs in the sign of a zero, and gives NaN where componentwise gives Inf. Making it exact costs zdrot 6.5%, zlasr 17% and zrot 27% (module benchmarks; V8 inlines the helpers, so it is the extra arithmetic). Regrouping to save operations is not bit-identical (2,667 of 228,488 cases) and branching on zero is slower. So the user chose a tier: lib/mixed.js is componentwise (the default and the published bundles), and `node --import ./bin/exact-mode.mjs` redirects it to lib/mixed-exact.js, gfortran's form (`npm run test:exact`, CI job `unit-exact`). Rule C6. zlartg also read `S = CONJG( G ) / R` and conjugated products with the sign of a negated zero lost; those now negate the imaginary part as a separate operand.
+- **Bug class**: Fortran's implicit type promotion in mixed-type arithmetic, invisible except in signed zeros and overflow.
+- **What allowed it**: value comparisons; -0 equals +0.
+- **Pitfalls found on the way**:
+  - a gfortran test that sets inputs with an internal subroutine can be constant-folded at -O2, computing the case at compile time with other rules. Read inputs at runtime (or from data) when the bits matter.
+  - fixtures are built with `-ffp-contract=off`; without it gfortran fuses multiply-adds and NaN signs change.
+  - package `imports` (`#mixed`) cannot select the tier: every module has its own package.json. Hence the resolve hook (`bin/lib/exact-mode-hooks.mjs`). A test that must import the componentwise file in exact mode adds a query (`./mixed.js?componentwise`).
+  - in the default mode a signed zero can still reach a branch cut (complex square root) and select the other valid result: zhgeqz's conjugate Schur form, zlaesy's conjugate eigenvalues. Those tests are `EXACT_ONLY`.
+  - the site scanner (`bin/gen-fortran-mixed-arith.mjs`) missed declarations after `2.LT.`, `.AND .`, `#if` lines and `(/ /)` constructors at first; its `--check` mode keeps `data/fortran-mixed-arith.json` current.
+- **Where else**: `data/fortran-mixed-arith.json` lists 647 mixed sites in 117 routines; four kernels are routed through lib/mixed.js, the rest are ticket 0152. The published bundles have no exact build (ticket 0155).
+
+## 2026-12-07 — zrotg computed S = CONJG( G )*( F/D ) as ( CONJG( G )*F )/D, one ulp off in s; and an equivalence proof called a branch "unreachable" that an infinite input reaches; found by the ticket 0152 sweep
+
+- **Found by**: the ticket 0152 sweep (routing mixed real/complex arithmetic through lib/mixed.js), which gave zrotg its first gfortran test (`test/fortran/test_zrotg.f90`, 29 cases, hex bits). Not the harness.
+- **Reproduce**: complex scalar, no storage scheme. f = (1.5, -2.5), g = (-0.7, 0.3): the reference's imaginary part of s is 0.1479758915251444, and the old code gave 0.14797589152514443. f = (3, 4), g = (5, 12) behaves the same way. The `unscaled_h2_large` and `scaled_general` fixtures fail on the old code in both modes. With f = 0 and g = (2, +0), the old code wrote s = (1, +0) and the reference gives (1, -0): `S = CONJG( G )/R` is a complex division there, and the port hard-coded the quotient.
+- **Root cause**: reassociation. `( conj(g)*f )/d` and `conj(g)*( f/d )` round differently; the port multiplied first (rule X1). Fixed to the reference order, with each division routed through lib/mixed.js.
+- **Second finding, a wrong proof**: the value-mutant equivalence entries for zlartg's scaled `c < SAFMIN` branch (`r = fs*( h2/d )`) said it was unreachable. An infinite g reaches it: h2 = d = Inf gives c = 0 in the default mode, and in the reference (and the reference-exact mode) gs = g/u has the NaN imaginary part ( 0 - Inf*0 )/u, so every output is NaN. The mutants are still equivalent, for another reason: deleting the assignment leaves r undefined, which becomes the same default NaN (7FF8000000000000) as Inf/Inf on arm64. The entries now say so, zrotg's same branch has entries with the same proof, and new `EXACT_ONLY` cases (`scaled_g_inf`, `zlartg_scaled_g_inf`) reach the branch.
+- **Bug class**: operation-order fidelity (X1); and an equivalence proof that reasoned only about finite inputs.
+- **What allowed it**: zrotg had no Fortran fixtures, only value checks at 1e-14. The proof was checked numerically on finite edge inputs only.
+- **Where else**: any `conj( g )*( f/d )` folded into one expression; any equivalence proof of an "unreachable" branch that does not consider Inf and NaN inputs (the sweep brief now asks for this).
+
+## 2026-12-07 — zhpgst (ITYPE = 1, UPLO = 'U') kept only the real part of AP(JJ) = ( AP(JJ) - ZDOTC(...) ) / BJJ and set the diagonal's imaginary part to 0, where the reference keeps a rounding-level value; found by the ticket 0152 sweep
+
+- **Found by**: the ticket 0152 sweep (routing `/ BJJ` through lib/mixed.js), reading the Fortran statement against the JS. Not the harness.
+- **Reproduce**: complex, packed Hermitian, unit strides. The `itype1_upper_3` fixture: the reference gives Im( A(2,2) ) = -2.533725810203382e-18, the old code 0. Regression test `zhpgst: itype1_upper_3: AP(JJ) = ( AP(JJ)-ZDOTC )/BJJ is a complex value` compares `AP[5]` exactly.
+- **Root cause**: the port assumed the diagonal of a Hermitian matrix stays real and wrote `real( AP(JJ) - ZDOTC )/BJJ`, skipping ZDOTC for the first column. The reference computes the full complex value; ZDOTC of a column with its own conjugate weights has a rounding-level imaginary part, which the reference keeps (zhpgst never resets it). Fixed: ZDOTC is always called (it returns (0, 0) for N = 0) and the complex difference is divided by BJJ.
+- **Bug class**: a complex Fortran expression narrowed to its real part on a mathematical assumption (Hermitian diagonal is real) that floating point does not keep.
+- **What allowed it**: the tests compared at an absolute 1e-13, under which 2.5e-18 is 0.
+- **Where else**: any translation writing `real( zdotc(...) )` or a forced `0.0` into a complex diagonal where the reference stores the complex value. zhegst, zhegs2 and the Hermitian packed routines are the first places to look; the reference resets the diagonal explicitly (`DBLE( A(J,J) )`) only where it says so.
+
+## 2026-12-07 — zla_lin_berr computed SAFE1 + CABS1( RES ) as ( SAFE1 + |re| ) + |im|, one ulp off the reference's SAFE1 + ( |re| + |im| ) near the underflow threshold; found by the ticket 0152 sweep
+
+- **Found by**: the ticket 0152 sweep (zla_lin_berr's `TMP = ( SAFE1 + CABS1( RES(I,J) ) )/AYB(I,J)` is a real-plus-complex site, since CABS1 is declared COMPLEX*16 there). Not the harness.
+- **Reproduce**: complex, dense, unit strides. NZ = 1 (SAFE1 = 2^-1021), RES = ( 2^-968, -3*2^-1022 ), AYB = 1: the reference gives BERR = `0370000000000002`, the old code `0370000000000001`. Case `safe1_order` (hex bits, `assertReference`).
+- **Root cause**: the port inlined CABS1 into a flat three-term sum. Adding SAFE1 to |re| first lands on a tie that rounds to even, and adding |im| afterwards rounds differently from adding |re| + |im| first (rule X1). Fixed: `safe1 + ( re + im )`.
+- **Bug class**: an inlined function call whose result the reference uses as one operand, flattened into the surrounding sum, changing the association.
+- **What allowed it**: no test fed residuals near the underflow threshold, where SAFE1 is not negligible.
+- **Where else**: any translation inlining `CABS1( Z )` (or `ABS( DBLE( Z ) ) + ABS( DIMAG( Z ) )`) into a larger sum without parentheses. dla_lin_berr has one term and is not affected.
+
+## 2026-12-07 — zlarfx (M = 1 or N = 1) computed T1 = ONE - TAU*V(1)*DCONJG( V(1) ) as 1 - tau*|v(1)|^2, which rounds differently; found by the ticket 0152 sweep
+
+- **Found by**: the ticket 0152 sweep (`ONE - X` with a complex PARAMETER is a `ksub` site), writing the site in gfortran's form and comparing with new reference cases. Not the harness.
+- **Reproduce**: complex, dense, order-1 reflector. v(1) = (0.1, 0.1), tau = (1.1, 0.1): the imaginary part of T1 was -0.0020000000000000005, the reference's -0.0020000000000000018; with C(1,1) = (0, 1) the result differs by value in both modes. Cases `zlarfx_order1_general_v_{left,right}`.
+- **Root cause**: the port simplified `( TAU*V(1) )*DCONJG( V(1) )` to `tau*|v(1)|^2` (algebraically equal, rounded differently: rule X1). Fixed to the reference's two complex products, with the imaginary part `0.0 - ( ... )` as gfortran computes `ONE - Z`.
+- **Bug class**: an algebraic identity (`z*conj( z ) = |z|^2`) substituted at a complex product.
+- **What allowed it**: tolerance comparisons on order-1 cases with real v.
+- **Where else**: any `TAU*V*DCONJG( V )` or `Z*DCONJG( Z )` translated as a squared modulus; zlar1v also used `Math.abs( re )` for `ABS( Z )` and `zr*zr` for `DBLE( Z*Z )`, identical only while the imaginary parts are ±0 (ticket 0152).
+
+## 2026-12-07 — assertReference compared NaN bit patterns, which differ by processor: CI (x86) creates FFF8000000000000 where the arm64 fixtures hold 7FF8000000000000; found by CI on PR #109
+
+- **Found by**: CI. Jobs `unit` and `unit-exact` on x86 Linux failed `mixed-exact rmulRe, … match gfortran bit for bit` (row r = 2, z = ( Inf, 1 ): the imaginary part of z/r expected 7FF8000000000000, got FFF8000000000000), `zlartg: an infinite g gives NaN in every output` and `zlarscl2: negative and zero values in D`. They pass on arm64 macOS, where the fixtures are made.
+- **Reproduce**: any operation that creates a NaN (Inf - Inf, 0*Inf, Inf/Inf) in V8: arm64 gives the positive default NaN, x86 the negative one (its "real indefinite"). gfortran's fixtures carry the arm64 bits.
+- **Root cause**: the harness compared NaN hex bits in the exact mode. The sign and payload of a created NaN are the hardware's, not the algorithm's, so no translation can match them on every machine. Fixed: `assertReference` (test/harness/exact.js) matches any NaN with any NaN in both modes, and the gfortran table in lib/mixed.test.js compares NaN entries as NaN.
+- **Bug class**: a bit-exact comparison extended to values whose bits are platform-defined.
+- **What allowed it**: every fixture and test run was on arm64; CI is the only x86 run.
+- **Where else**: any test comparing hex or `Object.is` on a NaN created by arithmetic; it passes on arm64 and fails in CI.
+
 ## 2026-12-06 — dasum, dzasum, idamax and izamax returned 0 / -1 for any stride <= 0, so every LAPACK routine run over a negative-stride row or column computed zero norms or found no pivot and returned garbage with info = 0; dlassq and zlassq applied the negative-stride offset twice; tickets 0017, 0044, 0078
 
 - **Found by**: the ticket triage of open correctness problems, reproduced by comparing each routine on a logical matrix stored with row stride +1 and the same matrix stored reversed with row stride -1. Not the harness: its layout fuzz excluded negative strides for exactly these kernels (the 2026-07-17 asum-family entry pinned "returns 0" as the faithful contract).

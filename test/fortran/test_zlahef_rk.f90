@@ -1,6 +1,19 @@
 program test_zlahef_rk
   use test_utils
   implicit none
+  ! Signed-zero cases (ticket 0152)
+  double precision :: nz
+  complex*16 :: sza4(4,4), sze4(4), szw4(4,4), szap4(10)
+  complex*16 :: sza2(2,2), sze2(2), szw2(2,2), szap2(3)
+  double precision :: sza4_r(32), sze4_r(8), szap4_r(20)
+  double precision :: sza2_r(8), sze2_r(4), szap2_r(6)
+  equivalence (sza4, sza4_r)
+  equivalence (sze4, sze4_r)
+  equivalence (szap4, szap4_r)
+  equivalence (sza2, sza2_r)
+  equivalence (sze2, sze2_r)
+  equivalence (szap2, szap2_r)
+  integer :: szip4(4), szip2(2), szinfo, szkb, szi, szj, szp
   ! Ticket 0147 case
   complex*16 :: AZ(3, 3), WZ(3, 2), EZ(3)
   double precision :: AZ_r(18), EZ_r(6)
@@ -170,7 +183,119 @@ program test_zlahef_rk
   call lcg_scaled_case('lower_12_nb12_huge', 'L', 12, 12, 2.0d0**550)
   call lcg_scaled_case('upper_12_nb12_huge', 'U', 12, 12, 2.0d0**550)
 
+
+  ! Signed zeros at the mixed real/complex sites (ticket 0152): gfortran
+  ! evaluates a DOUBLE PRECISION times or into a COMPLEX*16 value as the
+  ! complex operation with ( r, +0 ). Inputs are set at run time and the
+  ! outputs printed as IEEE bit patterns.
+  nz = -0.0d0
+  ! upper
+  sza4 = (0.0d0, 0.0d0)
+  sza4(1,1) = dcmplx(-0.3d0, 0.0d0)
+  sza4(1,2) = dcmplx(-3.0d0, nz)
+  sza4(1,3) = dcmplx(1.5d0, 0.0d0)
+  sza4(1,4) = dcmplx(-2.0d0, 0.0d0)
+  sza4(2,2) = dcmplx(2.0d0, 0.0d0)
+  sza4(2,3) = dcmplx(-0.5d0, nz)
+  sza4(2,4) = dcmplx(-1.0d0, nz)
+  sza4(3,3) = dcmplx(-0.05d0, 0.0d0)
+  sza4(3,4) = dcmplx(4.0d0, nz)
+  sza4(4,4) = dcmplx(-0.1d0, 0.0d0)
+  do szj = 1, 4
+    do szi = szj + 1, 4
+      sza4(szi,szj) = dconjg(sza4(szj,szi))
+    end do
+  end do
+  sze4 = (0.0d0, 0.0d0); szw4 = (0.0d0, 0.0d0); szip4 = 0; szkb = 0
+  call zlahef_rk('U', 4, 4, szkb, sza4, 4, sze4, szip4, szw4, 4, szinfo)
+  call begin_test('zlahef_rk_signed_zeros_upper')
+  call print_bits('a', sza4_r, 32)
+  call print_bits('e', sze4_r, 8)
+  call print_int('kb', szkb)
+  call print_int_array('ipiv', szip4, 4)
+  call print_int('info', szinfo)
+  call end_test()
+  ! lower
+  sza4 = (0.0d0, 0.0d0)
+  sza4(1,1) = dcmplx(-0.1d0, 0.0d0)
+  sza4(1,2) = dcmplx(4.0d0, nz)
+  sza4(1,3) = dcmplx(-1.0d0, nz)
+  sza4(1,4) = dcmplx(-2.0d0, 0.0d0)
+  sza4(2,2) = dcmplx(-0.05d0, 0.0d0)
+  sza4(2,3) = dcmplx(-0.5d0, nz)
+  sza4(2,4) = dcmplx(1.5d0, 0.0d0)
+  sza4(3,3) = dcmplx(2.0d0, 0.0d0)
+  sza4(3,4) = dcmplx(-3.0d0, nz)
+  sza4(4,4) = dcmplx(-0.3d0, 0.0d0)
+  do szj = 1, 4
+    do szi = szj + 1, 4
+      sza4(szi,szj) = dconjg(sza4(szj,szi))
+    end do
+  end do
+  sze4 = (0.0d0, 0.0d0); szw4 = (0.0d0, 0.0d0); szip4 = 0; szkb = 0
+  call zlahef_rk('L', 4, 4, szkb, sza4, 4, sze4, szip4, szw4, 4, szinfo)
+  call begin_test('zlahef_rk_signed_zeros_lower')
+  call print_bits('a', sza4_r, 32)
+  call print_bits('e', sze4_r, 8)
+  call print_int('kb', szkb)
+  call print_int_array('ipiv', szip4, 4)
+  call print_int('info', szinfo)
+  call end_test()
+  ! tiny_upper
+  sza2 = (0.0d0, 0.0d0)
+  sza2(1,1) = dcmplx(1.0d-310, 0.0d0)
+  sza2(1,2) = dcmplx(-5.0d-311, nz)
+  sza2(2,2) = dcmplx(2.0d-310, 0.0d0)
+  do szj = 1, 2
+    do szi = szj + 1, 2
+      sza2(szi,szj) = dconjg(sza2(szj,szi))
+    end do
+  end do
+  sze2 = (0.0d0, 0.0d0); szw2 = (0.0d0, 0.0d0); szip2 = 0; szkb = 0
+  call zlahef_rk('U', 2, 2, szkb, sza2, 2, sze2, szip2, szw2, 2, szinfo)
+  call begin_test('zlahef_rk_signed_zeros_tiny_upper')
+  call print_bits('a', sza2_r, 8)
+  call print_bits('e', sze2_r, 4)
+  call print_int('kb', szkb)
+  call print_int_array('ipiv', szip2, 2)
+  call print_int('info', szinfo)
+  call end_test()
+  ! tiny_lower
+  sza2 = (0.0d0, 0.0d0)
+  sza2(1,1) = dcmplx(1.0d-310, 0.0d0)
+  sza2(1,2) = dcmplx(-5.0d-311, 0.0d0)
+  sza2(2,2) = dcmplx(2.0d-310, 0.0d0)
+  do szj = 1, 2
+    do szi = szj + 1, 2
+      sza2(szi,szj) = dconjg(sza2(szj,szi))
+    end do
+  end do
+  sze2 = (0.0d0, 0.0d0); szw2 = (0.0d0, 0.0d0); szip2 = 0; szkb = 0
+  call zlahef_rk('L', 2, 2, szkb, sza2, 2, sze2, szip2, szw2, 2, szinfo)
+  call begin_test('zlahef_rk_signed_zeros_tiny_lower')
+  call print_bits('a', sza2_r, 8)
+  call print_bits('e', sze2_r, 4)
+  call print_int('kb', szkb)
+  call print_int_array('ipiv', szip2, 2)
+  call print_int('info', szinfo)
+  call end_test()
+
 contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
   ! The LCG matrix of test_zlahef.f90's lcg_case with a 1e-3 diagonal, every
   ! entry times s.

@@ -1,6 +1,9 @@
 program test_ztrsyl
   use test_utils
   implicit none
+  ! Signed-zero case (ticket 0152).
+  double precision :: nz
+  character(len=16) :: sznm
 
   ! Use N=M for each test to avoid LDA padding issues
   complex*16 :: A2(2,2), B2(2,2), C2(2,2)
@@ -256,7 +259,60 @@ program test_ztrsyl
     (/ -1.0d0, 0.0d0, 0.0d0, 0.0d0, 0.5d0, 0.25d0, 1000.0d0, 0.0d0 /), &
     (/ 0.75d0, 0.25d0, -0.5d0, 1.0d0 /))
 
+
+  ! Signed zeros (ticket 0152): gfortran forms SGN*SUMR, SGN*B(L,L) and
+  ! VEC*DCMPLX(SCALOC) as complex products with ( SGN, +0 ) and
+  ! ( SCALOC, +0 ). Printed as IEEE bit patterns.
+  nz = -0.0d0
+  call begin_test('signed_zeros')
+  do ita = 1, 2
+    cta = 'N'
+    if (ita == 2) cta = 'C'
+    do itb = 1, 2
+      ctb = 'N'
+      if (itb == 2) ctb = 'C'
+      do isg = 1, 2
+        A2(1,1) = dcmplx(2.0d0, nz)
+        A2(2,1) = dcmplx(0.0d0, 0.0d0)
+        A2(1,2) = dcmplx(1.0d0, 0.0d0)
+        A2(2,2) = dcmplx(3.0d0, 0.0d0)
+        B2(1,1) = dcmplx(1.0d0, 0.0d0)
+        B2(2,1) = dcmplx(0.0d0, 0.0d0)
+        B2(1,2) = dcmplx(0.5d0, nz)
+        B2(2,2) = dcmplx(4.0d0, nz)
+        C2(1,1) = dcmplx(1.0d0, nz)
+        C2(2,1) = dcmplx(2.0d0, 0.0d0)
+        C2(1,2) = dcmplx(nz, nz)
+        C2(2,2) = dcmplx(3.0d0, nz)
+        if (isg == 1) then
+          call ztrsyl(cta, ctb, 1, 2, 2, A2, 2, B2, 2, C2, 2, SCALE, INFO)
+          sznm = 'C_' // cta // ctb // '_p'
+        else
+          call ztrsyl(cta, ctb, -1, 2, 2, A2, 2, B2, 2, C2, 2, SCALE, INFO)
+          sznm = 'C_' // cta // ctb // '_m'
+        end if
+        call print_bits(trim(sznm), C2_r, 8)
+      end do
+    end do
+  end do
+  call end_test()
+
 contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
   double precision function urand()
     ! Park-Miller minimal standard LCG, uniform in (0, 1).

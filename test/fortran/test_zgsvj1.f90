@@ -205,4 +205,32 @@ program test_zgsvj1
   call print_int('info', info)
   call end_test()
 
+  ! Test 8: JOBV='N', M=6, N=4, n1=2 with a zero second column; a pair takes
+  ! the fast near-linear rotation (|THETA| > BIGTHETA, SN = CONJG(OMPQ)*T).
+  m = 6
+  n = 4
+  n1 = 2
+  lda = 6
+  ldv = 1
+  mv = 0
+  a = (0.0d0, 0.0d0)
+  do i = 1, m
+    a(i) = dcmplx(dble(i), 0.0d0)
+    a(2*m+i) = dcmplx(sin(dble(i)), 0.0d0)
+    a(3*m+i) = dcmplx(cos(dble(i)), 0.0d0)
+  end do
+  d(1:n) = (1.0d0, 0.0d0)
+  do i = 1, n
+    sva(i) = sqrt(sum(dble(a((i-1)*lda+1:(i-1)*lda+m))**2 + dimag(a((i-1)*lda+1:(i-1)*lda+m))**2))
+  end do
+  v = (0.0d0, 0.0d0)
+  work = (0.0d0, 0.0d0)
+  call zgsvj1('N', m, n, n1, a, lda, d, sva, mv, v, ldv, eps, sfmin, tol, 3, work, m, info)
+  call begin_test('novec_zero_column_fast_rotation')
+  call print_array('a', a_r, 2*24)
+  call print_array('d', d_r, 2*4)
+  call print_array('sva', sva, 4)
+  call print_int('info', info)
+  call end_test()
+
 end program

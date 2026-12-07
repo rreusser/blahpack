@@ -142,7 +142,8 @@ files.filter( function isWorkflow( f ) {
 })();
 
 // 4. Source and tests: no suppressed project rules or type checks, no skipped
-// or focused tests.
+// or focused tests (a test of reference-exact arithmetic may skip with
+// EXACT_ONLY: it runs in the test:exact job).
 files.filter( function isJS( f ) {
 	return /[\\/](lib|test|lint|bin)[\\/].+\.(c|m)?js$/.test( f ) && f.indexOf( 'verify-no-escape-hatches' ) === -1 && f.indexOf( path.join( 'lint', 'rules' ) ) === -1;
 }).forEach( function each( f ) {
@@ -150,7 +151,12 @@ files.filter( function isJS( f ) {
 		{ 're': /eslint-disable[^\n]*blahpack\//, 'what': 'project lint rule suppressed' },
 		{ 're': /@ts-(ignore|nocheck|expect-error)\b/, 'what': 'type check suppressed' },
 		{ 're': /\b(test|it|describe)\.(skip|todo|only)\s*\(/, 'what': 'test skipped / focused' },
-		{ 're': /[{,]\s*'?(skip|todo|only)'?\s*:\s*(true|'[^']*'|"[^"]*")/, 'what': 'test skipped / focused via options' }
+		{ 're': /[{,]\s*'?(skip|todo|only)'?\s*:\s*(true|'[^']*'|"[^"]*")/, 'what': 'test skipped / focused via options' },
+
+		// A skip given by a variable, except EXACT_ONLY (test/harness/exact.js): a test of
+		// reference-exact arithmetic runs in `npm run test:exact`, a CI job, and is
+		// skipped only in the componentwise default (ticket 0152).
+		{ 're': /[{,]\s*'?(skip|todo)'?\s*:\s*(?!EXACT_ONLY\b)[A-Za-z_$]/, 'what': 'test skipped / focused via a variable' }
 	]);
 });
 

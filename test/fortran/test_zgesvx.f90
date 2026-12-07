@@ -1,6 +1,14 @@
 program test_zgesvx
   use test_utils
   implicit none
+  ! Signed-zero case (ticket 0152)
+  complex*16 :: sz_a(9), sz_af(9), sz_b(6), sz_x(6), sz_z(6), sz_work(20)
+  double precision :: sz_br(12), sz_xr(12), sz_r(3), sz_c(3), sz_ferr(2), sz_berr(2)
+  double precision :: sz_rwork(20), sz_rcond, sz_nz
+  equivalence (sz_b, sz_br)
+  equivalence (sz_x, sz_xr)
+  character :: sz_eq
+  integer :: sz_ipiv(3), sz_k, sz_info
   double precision :: a_r(200), af_r(200), b_r(200), x_r(200), work_r(400)
   complex*16 :: a(100), af(100), b(100), x(100), work(200)
   equivalence (a, a_r)
@@ -172,5 +180,66 @@ program test_zgesvx
   call print_int('info', info)
   call print_char('equed', equed)
   call end_test()
+
+  ! Signed zeros (ticket 0152): gfortran forms R(I)*B(I,J) and C(I)*X(I,J)
+  ! with real scale factors as complex products ( R(I), +0 )*B(I,J). A = -I,
+  ! already equilibrated and factored (FACT = 'F'), so the solve leaves signed
+  ! zeros in X and refinement makes no correction. Inputs are set at
+  ! run time and outputs printed as IEEE bit patterns.
+  sz_nz = -0.0d0
+  sz_z(1) = dcmplx(1.0d0, sz_nz)
+  sz_z(2) = dcmplx(sz_nz, -1.0d0)
+  sz_z(3) = dcmplx(sz_nz, 1.0d0)
+  sz_z(4) = dcmplx(-1.0d0, 0.0d0)
+  sz_z(5) = dcmplx(2.0d0, -3.0d0)
+  sz_z(6) = dcmplx(sz_nz, -2.0d0)
+  sz_r(1) = 0.5d0; sz_r(2) = 4.0d0; sz_r(3) = 2.0d0
+  sz_c(1) = 2.0d0; sz_c(2) = 0.25d0; sz_c(3) = 3.0d0
+  sz_ipiv(1) = 1; sz_ipiv(2) = 2; sz_ipiv(3) = 3
+  call begin_test('signed_zeros')
+  sz_a = (0.0d0, 0.0d0)
+  sz_a(1) = (-1.0d0, 0.0d0); sz_a(5) = (-1.0d0, 0.0d0); sz_a(9) = (-1.0d0, 0.0d0)
+  sz_af = sz_a
+  do sz_k = 1, 6
+    sz_b(sz_k) = sz_z(sz_k)
+  end do
+  sz_x = (0.0d0, 0.0d0)
+  sz_eq = 'B'
+  call zgesvx('F', 'N', 3, 2, sz_a, 3, sz_af, 3, sz_ipiv, sz_eq, sz_r, sz_c, &
+              sz_b, 3, sz_x, 3, sz_rcond, sz_ferr, sz_berr, sz_work, sz_rwork, sz_info)
+  call print_int('info_notrans', sz_info)
+  call print_bits('b_notrans', sz_br, 12)
+  call print_bits('x_notrans', sz_xr, 12)
+  sz_a = (0.0d0, 0.0d0)
+  sz_a(1) = (-1.0d0, 0.0d0); sz_a(5) = (-1.0d0, 0.0d0); sz_a(9) = (-1.0d0, 0.0d0)
+  sz_af = sz_a
+  do sz_k = 1, 6
+    sz_b(sz_k) = sz_z(sz_k)
+  end do
+  sz_x = (0.0d0, 0.0d0)
+  sz_eq = 'B'
+  call zgesvx('F', 'C', 3, 2, sz_a, 3, sz_af, 3, sz_ipiv, sz_eq, sz_r, sz_c, &
+              sz_b, 3, sz_x, 3, sz_rcond, sz_ferr, sz_berr, sz_work, sz_rwork, sz_info)
+  call print_int('info_trans', sz_info)
+  call print_bits('b_trans', sz_br, 12)
+  call print_bits('x_trans', sz_xr, 12)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

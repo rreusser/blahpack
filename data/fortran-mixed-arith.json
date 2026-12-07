@@ -1,0 +1,4887 @@
+{
+	"zdrot": [
+		{
+			"line": 126,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "CTEMP = C*ZX( I ) + S*ZY( I )"
+		},
+		{
+			"line": 127,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "ZY( I ) = C*ZY( I ) - S*ZX( I )"
+		},
+		{
+			"line": 142,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "CTEMP = C*ZX( IX ) + S*ZY( IY )"
+		},
+		{
+			"line": 143,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "ZY( IY ) = C*ZY( IY ) - S*ZX( IX )"
+		}
+	],
+	"zgbbrd": [
+		{
+			"line": 404,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, J+KUN ) = RWORK( J )*AB( 1, J+KUN )"
+		},
+		{
+			"line": 473,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KLU1, J+KUN ) = RWORK( J+KUN )*AB( KLU1, J+KUN )"
+		},
+		{
+			"line": 498,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, I+1 ) = RC*AB( 1, I+1 )"
+		},
+		{
+			"line": 523,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KU, I ) = RC*AB( KU, I )"
+		},
+		{
+			"line": 540,
+			"kinds": [
+				"div"
+			],
+			"text": "T = T / ABST"
+		},
+		{
+			"line": 561,
+			"kinds": [
+				"div"
+			],
+			"text": "T = T / ABST"
+		}
+	],
+	"zgbrfs": [
+		{
+			"line": 446,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 453,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zgbsvx": [
+		{
+			"line": 528,
+			"kinds": [
+				"mul"
+			],
+			"text": "B( I, J ) = R( I )*B( I, J )"
+		},
+		{
+			"line": 535,
+			"kinds": [
+				"mul"
+			],
+			"text": "B( I, J ) = C( I )*B( I, J )"
+		},
+		{
+			"line": 622,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( I, J ) = C( I )*X( I, J )"
+		},
+		{
+			"line": 632,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( I, J ) = R( I )*X( I, J )"
+		}
+	],
+	"zgeev": [
+		{
+			"line": 463,
+			"kinds": [
+				"div"
+			],
+			"text": "TMP = CONJG( VL( K, I ) ) / SQRT( RWORK( IRWORK+K-1 ) )"
+		},
+		{
+			"line": 489,
+			"kinds": [
+				"div"
+			],
+			"text": "TMP = CONJG( VR( K, I ) ) / SQRT( RWORK( IRWORK+K-1 ) )"
+		}
+	],
+	"zgeevx": [
+		{
+			"line": 628,
+			"kinds": [
+				"div"
+			],
+			"text": "TMP = CONJG( VL( K, I ) ) / SQRT( RWORK( K ) )"
+		},
+		{
+			"line": 651,
+			"kinds": [
+				"div"
+			],
+			"text": "TMP = CONJG( VR( K, I ) ) / SQRT( RWORK( K ) )"
+		}
+	],
+	"zgejsv": [
+		{
+			"line": 1854,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP = XSC * V(q,q)"
+		},
+		{
+			"line": 2047,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP = XSC * CWORK( N + (p-1)*N + p )"
+		}
+	],
+	"zgerfs": [
+		{
+			"line": 418,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 425,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zgesc2": [
+		{
+			"line": 179,
+			"kinds": [
+				"div"
+			],
+			"text": "TEMP = DCMPLX( ONE / TWO, ZERO ) / ABS( RHS( I ) )"
+		}
+	],
+	"zgesvj": [
+		{
+			"line": 916,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / AAQQ ) / AAPP"
+		},
+		{
+			"line": 923,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, CWORK(N+1), 1, A( 1, q ), 1 ) / AAQQ"
+		},
+		{
+			"line": 929,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / AAPP ) / AAQQ"
+		},
+		{
+			"line": 937,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, A(1, p ), 1, CWORK(N+1), 1 ) / AAPP"
+		},
+		{
+			"line": 950,
+			"kinds": [
+				"div"
+			],
+			"text": "OMPQ = AAPQ / ABS(AAPQ)"
+		},
+		{
+			"line": 972,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 976,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 1002,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		},
+		{
+			"line": 1006,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		},
+		{
+			"line": 1139,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / AAQQ ) / AAPP"
+		},
+		{
+			"line": 1147,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, CWORK(N+1), 1, A( 1, q ), 1 ) / AAQQ"
+		},
+		{
+			"line": 1157,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / MAX(AAQQ,AAPP) ) / MIN(AAQQ,AAPP)"
+		},
+		{
+			"line": 1166,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, A( 1, p ), 1, CWORK(N+1), 1 ) / AAPP"
+		},
+		{
+			"line": 1179,
+			"kinds": [
+				"div"
+			],
+			"text": "OMPQ = AAPQ / ABS(AAPQ)"
+		},
+		{
+			"line": 1195,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 1199,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 1223,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		},
+		{
+			"line": 1227,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		}
+	],
+	"zgesvx": [
+		{
+			"line": 501,
+			"kinds": [
+				"mul"
+			],
+			"text": "B( I, J ) = R( I )*B( I, J )"
+		},
+		{
+			"line": 508,
+			"kinds": [
+				"mul"
+			],
+			"text": "B( I, J ) = C( I )*B( I, J )"
+		},
+		{
+			"line": 580,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( I, J ) = C( I )*X( I, J )"
+		},
+		{
+			"line": 590,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( I, J ) = R( I )*X( I, J )"
+		}
+	],
+	"zggev": [
+		{
+			"line": 519,
+			"kinds": [
+				"mul"
+			],
+			"text": "VL( JR, JC ) = VL( JR, JC )*TEMP"
+		},
+		{
+			"line": 535,
+			"kinds": [
+				"mul"
+			],
+			"text": "VR( JR, JC ) = VR( JR, JC )*TEMP"
+		}
+	],
+	"zggev3": [
+		{
+			"line": 526,
+			"kinds": [
+				"mul"
+			],
+			"text": "VL( JR, JC ) = VL( JR, JC )*TEMP"
+		},
+		{
+			"line": 542,
+			"kinds": [
+				"mul"
+			],
+			"text": "VR( JR, JC ) = VR( JR, JC )*TEMP"
+		}
+	],
+	"zggevx": [
+		{
+			"line": 770,
+			"kinds": [
+				"mul"
+			],
+			"text": "VL( JR, JC ) = VL( JR, JC )*TEMP"
+		},
+		{
+			"line": 788,
+			"kinds": [
+				"mul"
+			],
+			"text": "VR( JR, JC ) = VR( JR, JC )*TEMP"
+		}
+	],
+	"zgsvj0": [
+		{
+			"line": 447,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / AAQQ ) / AAPP"
+		},
+		{
+			"line": 454,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, WORK, 1, A( 1, q ), 1 ) / AAQQ"
+		},
+		{
+			"line": 460,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / AAPP ) / AAQQ"
+		},
+		{
+			"line": 468,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, A( 1, p ), 1, WORK, 1 ) / AAPP"
+		},
+		{
+			"line": 480,
+			"kinds": [
+				"div"
+			],
+			"text": "OMPQ = AAPQ / ABS(AAPQ)"
+		},
+		{
+			"line": 502,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 506,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 532,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		},
+		{
+			"line": 536,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		},
+		{
+			"line": 669,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / AAQQ ) / AAPP"
+		},
+		{
+			"line": 677,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, WORK, 1, A( 1, q ), 1 ) / AAQQ"
+		},
+		{
+			"line": 687,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / MAX(AAQQ,AAPP) ) / MIN(AAQQ,AAPP)"
+		},
+		{
+			"line": 696,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, A( 1, p ), 1, WORK, 1 ) / AAPP"
+		},
+		{
+			"line": 708,
+			"kinds": [
+				"div"
+			],
+			"text": "OMPQ = AAPQ / ABS(AAPQ)"
+		},
+		{
+			"line": 724,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 728,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 752,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		},
+		{
+			"line": 756,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		}
+	],
+	"zgsvj1": [
+		{
+			"line": 433,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / AAQQ ) / AAPP"
+		},
+		{
+			"line": 441,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, WORK, 1, A( 1, q ), 1 ) / AAQQ"
+		},
+		{
+			"line": 451,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "AAPQ = ( ZDOTC( M, A( 1, p ), 1, A( 1, q ), 1 ) / MAX(AAQQ,AAPP) ) / MIN(AAQQ,AAPP)"
+		},
+		{
+			"line": 460,
+			"kinds": [
+				"div"
+			],
+			"text": "AAPQ = ZDOTC( M, A( 1, p ), 1, WORK, 1 ) / AAPP"
+		},
+		{
+			"line": 472,
+			"kinds": [
+				"div"
+			],
+			"text": "OMPQ = AAPQ / ABS(AAPQ)"
+		},
+		{
+			"line": 488,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 492,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*T )"
+		},
+		{
+			"line": 516,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( M, A(1,p), 1, A(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		},
+		{
+			"line": 520,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZROT( MVL, V(1,p), 1, V(1,q), 1, CS, CONJG(OMPQ)*SN )"
+		}
+	],
+	"zgtrfs": [
+		{
+			"line": 459,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 466,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zhbgst": [
+		{
+			"line": 350,
+			"kinds": [
+				"div"
+			],
+			"text": "AB( I-J+KA1, J ) = AB( I-J+KA1, J ) / BII"
+		},
+		{
+			"line": 353,
+			"kinds": [
+				"div"
+			],
+			"text": "AB( J-I+KA1, I ) = AB( J-I+KA1, I ) / BII"
+		},
+		{
+			"line": 357,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( J-K+KA1, K ) = AB( J-K+KA1, K ) - BB( J-I+KB1, I )* DCONJG( AB( K-I+KA1, I ) ) - DCONJG( BB( K-I+KB1, I ) )* AB( J-I+KA1, I ) + DBLE( AB( KA1, I ) )* BB( J-I+KB1, I )* DCONJG( BB( K-I+KB1, I ) )"
+		},
+		{
+			"line": 416,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I-K ) = RWORK( I-K+KA-M )*T - DCONJG( WORK( I-K+KA-M ) )* AB( 1, I-K+KA )"
+		},
+		{
+			"line": 419,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, I-K+KA ) = WORK( I-K+KA-M )*T + RWORK( I-K+KA-M )*AB( 1, I-K+KA )"
+		},
+		{
+			"line": 439,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, J+1 ) = RWORK( J-M )*AB( 1, J+1 )"
+		},
+		{
+			"line": 528,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, J+1 ) = RWORK( J )*AB( 1, J+1 )"
+		},
+		{
+			"line": 619,
+			"kinds": [
+				"div"
+			],
+			"text": "AB( J-I+1, I ) = AB( J-I+1, I ) / BII"
+		},
+		{
+			"line": 622,
+			"kinds": [
+				"div"
+			],
+			"text": "AB( I-J+1, J ) = AB( I-J+1, J ) / BII"
+		},
+		{
+			"line": 626,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( K-J+1, J ) = AB( K-J+1, J ) - BB( I-J+1, J )*DCONJG( AB( I-K+1, K ) ) - DCONJG( BB( I-K+1, K ) )* AB( I-J+1, J ) + DBLE( AB( 1, I ) )* BB( I-J+1, J )*DCONJG( BB( I-K+1, K ) )"
+		},
+		{
+			"line": 684,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I-K ) = RWORK( I-K+KA-M )*T - DCONJG( WORK( I-K+KA-M ) )* AB( KA1, I-K )"
+		},
+		{
+			"line": 687,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KA1, I-K ) = WORK( I-K+KA-M )*T + RWORK( I-K+KA-M )*AB( KA1, I-K )"
+		},
+		{
+			"line": 707,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KA1, J-KA+1 ) = RWORK( J-M )*AB( KA1, J-KA+1 )"
+		},
+		{
+			"line": 796,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KA1, J-KA+1 ) = RWORK( J )*AB( KA1, J-KA+1 )"
+		},
+		{
+			"line": 939,
+			"kinds": [
+				"div"
+			],
+			"text": "AB( J-I+KA1, I ) = AB( J-I+KA1, I ) / BII"
+		},
+		{
+			"line": 942,
+			"kinds": [
+				"div"
+			],
+			"text": "AB( I-J+KA1, J ) = AB( I-J+KA1, J ) / BII"
+		},
+		{
+			"line": 946,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( K-J+KA1, J ) = AB( K-J+KA1, J ) - BB( I-J+KB1, J )* DCONJG( AB( I-K+KA1, K ) ) - DCONJG( BB( I-K+KB1, K ) )* AB( I-J+KA1, J ) + DBLE( AB( KA1, I ) )* BB( I-J+KB1, J )* DCONJG( BB( I-K+KB1, K ) )"
+		},
+		{
+			"line": 1003,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( M-KB+I+K ) = RWORK( I+K-KA )*T - DCONJG( WORK( I+K-KA ) )* AB( 1, I+K )"
+		},
+		{
+			"line": 1006,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, I+K ) = WORK( I+K-KA )*T + RWORK( I+K-KA )*AB( 1, I+K )"
+		},
+		{
+			"line": 1026,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, J+KA-1 ) = RWORK( J )*AB( 1, J+KA-1 )"
+		},
+		{
+			"line": 1118,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, J+KA-1 ) = RWORK( M-KB+J )*AB( 1, J+KA-1 )"
+		},
+		{
+			"line": 1213,
+			"kinds": [
+				"div"
+			],
+			"text": "AB( I-J+1, J ) = AB( I-J+1, J ) / BII"
+		},
+		{
+			"line": 1216,
+			"kinds": [
+				"div"
+			],
+			"text": "AB( J-I+1, I ) = AB( J-I+1, I ) / BII"
+		},
+		{
+			"line": 1220,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( J-K+1, K ) = AB( J-K+1, K ) - BB( J-I+1, I )*DCONJG( AB( K-I+1, I ) ) - DCONJG( BB( K-I+1, I ) )* AB( J-I+1, I ) + DBLE( AB( 1, I ) )* BB( J-I+1, I )*DCONJG( BB( K-I+1, I ) )"
+		},
+		{
+			"line": 1276,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( M-KB+I+K ) = RWORK( I+K-KA )*T - DCONJG( WORK( I+K-KA ) )* AB( KA1, I+K-KA )"
+		},
+		{
+			"line": 1279,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KA1, I+K-KA ) = WORK( I+K-KA )*T + RWORK( I+K-KA )*AB( KA1, I+K-KA )"
+		},
+		{
+			"line": 1299,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KA1, J-1 ) = RWORK( J )*AB( KA1, J-1 )"
+		},
+		{
+			"line": 1391,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KA1, J-1 ) = RWORK( M-KB+J )*AB( KA1, J-1 )"
+		}
+	],
+	"zhbmv": [
+		{
+			"line": 308,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(J) = Y(J) + TEMP1*DBLE(A(KPLUS1,J)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 325,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(JY) = Y(JY) + TEMP1*DBLE(A(KPLUS1,J)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 342,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(J) = Y(J) + TEMP1*DBLE(A(1,J))"
+		},
+		{
+			"line": 356,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(JY) = Y(JY) + TEMP1*DBLE(A(1,J))"
+		}
+	],
+	"zhbtrd": [
+		{
+			"line": 427,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1, J+KD ) = D( J )*AB( 1, J+KD )"
+		},
+		{
+			"line": 443,
+			"kinds": [
+				"div"
+			],
+			"text": "T = T / ABST"
+		},
+		{
+			"line": 638,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KD1, J ) = D( J )*AB( KD1, J )"
+		},
+		{
+			"line": 654,
+			"kinds": [
+				"div"
+			],
+			"text": "T = T / ABST"
+		}
+	],
+	"zheequb": [
+		{
+			"line": 250,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( I ) = WORK( I ) + CABS1( A( I, J ) ) * S( J )"
+		},
+		{
+			"line": 251,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + CABS1( A( I, J ) ) * S( I )"
+		},
+		{
+			"line": 253,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + CABS1( A( J, J ) ) * S( J )"
+		},
+		{
+			"line": 257,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + CABS1( A( J, J ) ) * S( J )"
+		},
+		{
+			"line": 259,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( I ) = WORK( I ) + CABS1( A( I, J ) ) * S( J )"
+		},
+		{
+			"line": 260,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + CABS1( A( I, J ) ) * S( I )"
+		},
+		{
+			"line": 268,
+			"kinds": [
+				"mul"
+			],
+			"text": "AVG = AVG + DBLE( S( I )*WORK( I ) )"
+		},
+		{
+			"line": 274,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = S( I-N ) * WORK( I-N ) - AVG"
+		},
+		{
+			"line": 301,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + D*T"
+		},
+		{
+			"line": 306,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + D*T"
+		},
+		{
+			"line": 312,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + D*T"
+		},
+		{
+			"line": 317,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + D*T"
+		}
+	],
+	"zhemm": [
+		{
+			"line": 303,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = TEMP1*DBLE(A(I,I)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 305,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J) + TEMP1*DBLE(A(I,I)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 320,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = TEMP1*DBLE(A(I,I)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 322,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J) + TEMP1*DBLE(A(I,I)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 333,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP1 = ALPHA*DBLE(A(J,J))"
+		}
+	],
+	"zhemv": [
+		{
+			"line": 272,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(J) = Y(J) + TEMP1*DBLE(A(J,J)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 288,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(JY) = Y(JY) + TEMP1*DBLE(A(J,J)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 301,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(J) = Y(J) + TEMP1*DBLE(A(J,J))"
+		},
+		{
+			"line": 314,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(JY) = Y(JY) + TEMP1*DBLE(A(J,J))"
+		}
+	],
+	"zher": [
+		{
+			"line": 210,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(X(J))"
+		},
+		{
+			"line": 223,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(X(JX))"
+		},
+		{
+			"line": 243,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(X(J))"
+		},
+		{
+			"line": 256,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(X(JX))"
+		}
+	],
+	"zher2k": [
+		{
+			"line": 286,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J)"
+		},
+		{
+			"line": 302,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J)"
+		},
+		{
+			"line": 325,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J)"
+		},
+		{
+			"line": 352,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J)"
+		},
+		{
+			"line": 399,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J) + ALPHA*TEMP1 + DCONJG(ALPHA)*TEMP2"
+		},
+		{
+			"line": 427,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J) + ALPHA*TEMP1 + DCONJG(ALPHA)*TEMP2"
+		}
+	],
+	"zherfs": [
+		{
+			"line": 418,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 425,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zherk": [
+		{
+			"line": 257,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J)"
+		},
+		{
+			"line": 273,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J)"
+		},
+		{
+			"line": 295,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J)"
+		},
+		{
+			"line": 303,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(A(J,L))"
+		},
+		{
+			"line": 320,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = BETA*C(I,J)"
+		},
+		{
+			"line": 327,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(A(J,L))"
+		},
+		{
+			"line": 348,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = ALPHA*TEMP"
+		},
+		{
+			"line": 350,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "C(I,J) = ALPHA*TEMP + BETA*C(I,J)"
+		},
+		{
+			"line": 380,
+			"kinds": [
+				"mul"
+			],
+			"text": "C(I,J) = ALPHA*TEMP"
+		},
+		{
+			"line": 382,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "C(I,J) = ALPHA*TEMP + BETA*C(I,J)"
+		}
+	],
+	"zhetf2": [
+		{
+			"line": 421,
+			"kinds": [
+				"div"
+			],
+			"text": "D12 = A( K-1, K ) / D"
+		},
+		{
+			"line": 425,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WKM1 = D*( D11*A( J, K-1 )-DCONJG( D12 )* A( J, K ) )"
+		},
+		{
+			"line": 427,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WK = D*( D22*A( J, K )-D12*A( J, K-1 ) )"
+		},
+		{
+			"line": 622,
+			"kinds": [
+				"div"
+			],
+			"text": "D21 = A( K+1, K ) / D"
+		},
+		{
+			"line": 626,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WK = D*( D11*A( J, K )-D21*A( J, K+1 ) )"
+		},
+		{
+			"line": 627,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WKP1 = D*( D22*A( J, K+1 )-DCONJG( D21 )* A( J, K ) )"
+		}
+	],
+	"zhetf2_rk": [
+		{
+			"line": 576,
+			"kinds": [
+				"div"
+			],
+			"text": "A( II, K ) = A( II, K ) / D11"
+		},
+		{
+			"line": 614,
+			"kinds": [
+				"div"
+			],
+			"text": "D11 = DBLE( A( K, K ) / D )"
+		},
+		{
+			"line": 615,
+			"kinds": [
+				"div"
+			],
+			"text": "D22 = DBLE( A( K-1, K-1 ) / D )"
+		},
+		{
+			"line": 616,
+			"kinds": [
+				"div"
+			],
+			"text": "D12 = A( K-1, K ) / D"
+		},
+		{
+			"line": 623,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WKM1 = TT*( D11*A( J, K-1 )-DCONJG( D12 )* A( J, K ) )"
+		},
+		{
+			"line": 625,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WK = TT*( D22*A( J, K )-D12*A( J, K-1 ) )"
+		},
+		{
+			"line": 630,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "A( I, J ) = A( I, J ) - ( A( I, K ) / D )*DCONJG( WK ) - ( A( I, K-1 ) / D )*DCONJG( WKM1 )"
+		},
+		{
+			"line": 637,
+			"kinds": [
+				"div"
+			],
+			"text": "A( J, K ) = WK / D"
+		},
+		{
+			"line": 638,
+			"kinds": [
+				"div"
+			],
+			"text": "A( J, K-1 ) = WKM1 / D"
+		},
+		{
+			"line": 936,
+			"kinds": [
+				"div"
+			],
+			"text": "A( II, K ) = A( II, K ) / D11"
+		},
+		{
+			"line": 977,
+			"kinds": [
+				"div"
+			],
+			"text": "D21 = A( K+1, K ) / D"
+		},
+		{
+			"line": 984,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WK = TT*( D11*A( J, K )-D21*A( J, K+1 ) )"
+		},
+		{
+			"line": 985,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WKP1 = TT*( D22*A( J, K+1 )-DCONJG( D21 )* A( J, K ) )"
+		},
+		{
+			"line": 991,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "A( I, J ) = A( I, J ) - ( A( I, K ) / D )*DCONJG( WK ) - ( A( I, K+1 ) / D )*DCONJG( WKP1 )"
+		},
+		{
+			"line": 998,
+			"kinds": [
+				"div"
+			],
+			"text": "A( J, K ) = WK / D"
+		},
+		{
+			"line": 999,
+			"kinds": [
+				"div"
+			],
+			"text": "A( J, K+1 ) = WKP1 / D"
+		}
+	],
+	"zhetf2_rook": [
+		{
+			"line": 500,
+			"kinds": [
+				"div"
+			],
+			"text": "A( II, K ) = A( II, K ) / D11"
+		},
+		{
+			"line": 533,
+			"kinds": [
+				"div"
+			],
+			"text": "D11 = DBLE( A( K, K ) / D )"
+		},
+		{
+			"line": 534,
+			"kinds": [
+				"div"
+			],
+			"text": "D22 = DBLE( A( K-1, K-1 ) / D )"
+		},
+		{
+			"line": 535,
+			"kinds": [
+				"div"
+			],
+			"text": "D12 = A( K-1, K ) / D"
+		},
+		{
+			"line": 542,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WKM1 = TT*( D11*A( J, K-1 )-DCONJG( D12 )* A( J, K ) )"
+		},
+		{
+			"line": 544,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WK = TT*( D22*A( J, K )-D12*A( J, K-1 ) )"
+		},
+		{
+			"line": 549,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "A( I, J ) = A( I, J ) - ( A( I, K ) / D )*DCONJG( WK ) - ( A( I, K-1 ) / D )*DCONJG( WKM1 )"
+		},
+		{
+			"line": 556,
+			"kinds": [
+				"div"
+			],
+			"text": "A( J, K ) = WK / D"
+		},
+		{
+			"line": 557,
+			"kinds": [
+				"div"
+			],
+			"text": "A( J, K-1 ) = WKM1 / D"
+		},
+		{
+			"line": 820,
+			"kinds": [
+				"div"
+			],
+			"text": "A( II, K ) = A( II, K ) / D11"
+		},
+		{
+			"line": 856,
+			"kinds": [
+				"div"
+			],
+			"text": "D21 = A( K+1, K ) / D"
+		},
+		{
+			"line": 863,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WK = TT*( D11*A( J, K )-D21*A( J, K+1 ) )"
+		},
+		{
+			"line": 864,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WKP1 = TT*( D22*A( J, K+1 )-DCONJG( D21 )* A( J, K ) )"
+		},
+		{
+			"line": 870,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "A( I, J ) = A( I, J ) - ( A( I, K ) / D )*DCONJG( WK ) - ( A( I, K+1 ) / D )*DCONJG( WKP1 )"
+		},
+		{
+			"line": 877,
+			"kinds": [
+				"div"
+			],
+			"text": "A( J, K ) = WK / D"
+		},
+		{
+			"line": 878,
+			"kinds": [
+				"div"
+			],
+			"text": "A( J, K+1 ) = WKP1 / D"
+		}
+	],
+	"zhetrd_hb2st": [
+		{
+			"line": 426,
+			"kinds": [
+				"div"
+			],
+			"text": "TMP = TMP / ABSTMP"
+		},
+		{
+			"line": 443,
+			"kinds": [
+				"div"
+			],
+			"text": "TMP = TMP / ABSTMP"
+		}
+	],
+	"zhetri": [
+		{
+			"line": 240,
+			"kinds": [
+				"div"
+			],
+			"text": "AKKP1 = A( K, K+1 ) / T"
+		},
+		{
+			"line": 244,
+			"kinds": [
+				"div"
+			],
+			"text": "A( K, K+1 ) = -AKKP1 / D"
+		},
+		{
+			"line": 339,
+			"kinds": [
+				"div"
+			],
+			"text": "AKKP1 = A( K, K-1 ) / T"
+		},
+		{
+			"line": 343,
+			"kinds": [
+				"div"
+			],
+			"text": "A( K, K-1 ) = -AKKP1 / D"
+		}
+	],
+	"zhetri2x": [
+		{
+			"line": 242,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "AK = DBLE ( A( K, K ) ) / T"
+		},
+		{
+			"line": 243,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "AKP1 = DBLE ( A( K+1, K+1 ) ) / T"
+		},
+		{
+			"line": 421,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "AK = DBLE ( A( K-1, K-1 ) ) / T"
+		},
+		{
+			"line": 422,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "AKP1 = DBLE ( A( K, K ) ) / T"
+		}
+	],
+	"zhetri_3x": [
+		{
+			"line": 286,
+			"kinds": [
+				"div"
+			],
+			"text": "AKKP1 = WORK( K+1, 1 ) / T"
+		},
+		{
+			"line": 287,
+			"kinds": [
+				"rsub",
+				"mul"
+			],
+			"text": "D = T*( AK*AKP1-CONE )"
+		},
+		{
+			"line": 288,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "WORK( K, INVD ) = AKP1 / D"
+		},
+		{
+			"line": 289,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "WORK( K+1, INVD+1 ) = AK / D"
+		},
+		{
+			"line": 469,
+			"kinds": [
+				"div"
+			],
+			"text": "AKKP1 = WORK( K-1, 1 ) / T"
+		},
+		{
+			"line": 470,
+			"kinds": [
+				"rsub",
+				"mul"
+			],
+			"text": "D = T*( AK*AKP1-CONE )"
+		},
+		{
+			"line": 471,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "WORK( K-1, INVD ) = AKP1 / D"
+		},
+		{
+			"line": 472,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "WORK( K, INVD ) = AK / D"
+		}
+	],
+	"zhetri_rook": [
+		{
+			"line": 254,
+			"kinds": [
+				"div"
+			],
+			"text": "AKKP1 = A( K, K+1 ) / T"
+		},
+		{
+			"line": 258,
+			"kinds": [
+				"div"
+			],
+			"text": "A( K, K+1 ) = -AKKP1 / D"
+		},
+		{
+			"line": 406,
+			"kinds": [
+				"div"
+			],
+			"text": "AKKP1 = A( K, K-1 ) / T"
+		},
+		{
+			"line": 410,
+			"kinds": [
+				"div"
+			],
+			"text": "A( K, K-1 ) = -AKKP1 / D"
+		}
+	],
+	"zhgeqz": [
+		{
+			"line": 453,
+			"kinds": [
+				"div"
+			],
+			"text": "SIGNBC = DCONJG( T( J, J ) / ABSB )"
+		},
+		{
+			"line": 586,
+			"kinds": [
+				"mul"
+			],
+			"text": "IF( ILAZR2 ) H( JCH, JCH-1 ) = H( JCH, JCH-1 )*C"
+		},
+		{
+			"line": 673,
+			"kinds": [
+				"div"
+			],
+			"text": "SIGNBC = DCONJG( T( ILAST, ILAST ) / ABSB )"
+		},
+		{
+			"line": 735,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "U12 = ( BSCALE*T( ILAST-1, ILAST ) ) / ( BSCALE*T( ILAST, ILAST ) )"
+		},
+		{
+			"line": 737,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "AD11 = ( ASCALE*H( ILAST-1, ILAST-1 ) ) / ( BSCALE*T( ILAST-1, ILAST-1 ) )"
+		},
+		{
+			"line": 739,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "AD21 = ( ASCALE*H( ILAST, ILAST-1 ) ) / ( BSCALE*T( ILAST-1, ILAST-1 ) )"
+		},
+		{
+			"line": 741,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "AD12 = ( ASCALE*H( ILAST-1, ILAST ) ) / ( BSCALE*T( ILAST, ILAST ) )"
+		},
+		{
+			"line": 743,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "AD22 = ( ASCALE*H( ILAST, ILAST ) ) / ( BSCALE*T( ILAST, ILAST ) )"
+		},
+		{
+			"line": 752,
+			"kinds": [
+				"mul"
+			],
+			"text": "X = HALF*( AD11-SHIFT )"
+		},
+		{
+			"line": 755,
+			"kinds": [
+				"div",
+				"div",
+				"mul"
+			],
+			"text": "Y = TEMP*SQRT( ( X / TEMP )**2+( CTEMP / TEMP )**2 )"
+		},
+		{
+			"line": 757,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "IF( DBLE( X / TEMP2 )*DBLE( Y )+ DIMAG( X / TEMP2 )*DIMAG( Y ).LT.ZERO )Y = -Y"
+		},
+		{
+			"line": 768,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "ESHIFT = ESHIFT + ( ASCALE*H( ILAST, ILAST ) )/( BSCALE*T( ILAST, ILAST ) )"
+		},
+		{
+			"line": 771,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "ESHIFT = ESHIFT + ( ASCALE*H( ILAST, ILAST-1 ) )/( BSCALE*T( ILAST-1, ILAST-1 ) )"
+		},
+		{
+			"line": 781,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "CTEMP = ASCALE*H( J, J ) - SHIFT*( BSCALE*T( J, J ) )"
+		},
+		{
+			"line": 794,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "CTEMP = ASCALE*H( IFIRST, IFIRST ) - SHIFT*( BSCALE*T( IFIRST, IFIRST ) )"
+		},
+		{
+			"line": 802,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP2 = ASCALE*H( ISTART+1, ISTART )"
+		},
+		{
+			"line": 815,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP = C*H( J, JC ) + S*H( J+1, JC )"
+		},
+		{
+			"line": 816,
+			"kinds": [
+				"mul"
+			],
+			"text": "H( J+1, JC ) = -DCONJG( S )*H( J, JC ) + C*H( J+1, JC )"
+		},
+		{
+			"line": 818,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP2 = C*T( J, JC ) + S*T( J+1, JC )"
+		},
+		{
+			"line": 819,
+			"kinds": [
+				"mul"
+			],
+			"text": "T( J+1, JC ) = -DCONJG( S )*T( J, JC ) + C*T( J+1, JC )"
+		},
+		{
+			"line": 824,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP = C*Q( JR, J ) + DCONJG( S )*Q( JR, J+1 )"
+		},
+		{
+			"line": 825,
+			"kinds": [
+				"mul"
+			],
+			"text": "Q( JR, J+1 ) = -S*Q( JR, J ) + C*Q( JR, J+1 )"
+		},
+		{
+			"line": 835,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP = C*H( JR, J+1 ) + S*H( JR, J )"
+		},
+		{
+			"line": 836,
+			"kinds": [
+				"mul"
+			],
+			"text": "H( JR, J ) = -DCONJG( S )*H( JR, J+1 ) + C*H( JR, J )"
+		},
+		{
+			"line": 840,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP = C*T( JR, J+1 ) + S*T( JR, J )"
+		},
+		{
+			"line": 841,
+			"kinds": [
+				"mul"
+			],
+			"text": "T( JR, J ) = -DCONJG( S )*T( JR, J+1 ) + C*T( JR, J )"
+		},
+		{
+			"line": 846,
+			"kinds": [
+				"mul"
+			],
+			"text": "CTEMP = C*Z( JR, J+1 ) + S*Z( JR, J )"
+		},
+		{
+			"line": 847,
+			"kinds": [
+				"mul"
+			],
+			"text": "Z( JR, J ) = -DCONJG( S )*Z( JR, J+1 ) + C*Z( JR, J )"
+		},
+		{
+			"line": 872,
+			"kinds": [
+				"div"
+			],
+			"text": "SIGNBC = DCONJG( T( J, J ) / ABSB )"
+		}
+	],
+	"zhpgst": [
+		{
+			"line": 193,
+			"kinds": [
+				"div"
+			],
+			"text": "AP( JJ ) = ( AP( JJ )-ZDOTC( J-1, AP( J1 ), 1, BP( J1 ), 1 ) ) / BJJ"
+		},
+		{
+			"line": 266,
+			"kinds": [
+				"radd"
+			],
+			"text": "AP( JJ ) = AJJ*BJJ + ZDOTC( N-J, AP( JJ+1 ), 1, BP( JJ+1 ), 1 )"
+		}
+	],
+	"zhpmv": [
+		{
+			"line": 267,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(J) = Y(J) + TEMP1*DBLE(AP(KK+J-1)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 284,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(JY) = Y(JY) + TEMP1*DBLE(AP(KK+J-1)) + ALPHA*TEMP2"
+		},
+		{
+			"line": 298,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(J) = Y(J) + TEMP1*DBLE(AP(KK))"
+		},
+		{
+			"line": 314,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y(JY) = Y(JY) + TEMP1*DBLE(AP(KK))"
+		}
+	],
+	"zhpr": [
+		{
+			"line": 203,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(X(J))"
+		},
+		{
+			"line": 219,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(X(JX))"
+		},
+		{
+			"line": 240,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(X(J))"
+		},
+		{
+			"line": 256,
+			"kinds": [
+				"mul"
+			],
+			"text": "TEMP = ALPHA*DCONJG(X(JX))"
+		}
+	],
+	"zhprfs": [
+		{
+			"line": 408,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 415,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zhptrf": [
+		{
+			"line": 390,
+			"kinds": [
+				"div"
+			],
+			"text": "D12 = AP( K-1+( K-1 )*K / 2 ) / D"
+		},
+		{
+			"line": 394,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WKM1 = D*( D11*AP( J+( K-2 )*( K-1 ) / 2 )- DCONJG( D12 )*AP( J+( K-1 )*K / 2 ) )"
+		},
+		{
+			"line": 396,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WK = D*( D22*AP( J+( K-1 )*K / 2 )-D12* AP( J+( K-2 )*( K-1 ) / 2 ) )"
+		},
+		{
+			"line": 602,
+			"kinds": [
+				"div"
+			],
+			"text": "D21 = AP( K+1+( K-1 )*( 2*N-K ) / 2 ) / D"
+		},
+		{
+			"line": 606,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WK = D*( D11*AP( J+( K-1 )*( 2*N-K ) / 2 )-D21* AP( J+K*( 2*N-K-1 ) / 2 ) )"
+		},
+		{
+			"line": 608,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "WKP1 = D*( D22*AP( J+K*( 2*N-K-1 ) / 2 )- DCONJG( D21 )*AP( J+( K-1 )*( 2*N-K ) / 2 ) )"
+		}
+	],
+	"zhptri": [
+		{
+			"line": 239,
+			"kinds": [
+				"div"
+			],
+			"text": "AKKP1 = AP( KCNEXT+K-1 ) / T"
+		},
+		{
+			"line": 243,
+			"kinds": [
+				"div"
+			],
+			"text": "AP( KCNEXT+K-1 ) = -AKKP1 / D"
+		},
+		{
+			"line": 346,
+			"kinds": [
+				"div"
+			],
+			"text": "AKKP1 = AP( KCNEXT+1 ) / T"
+		},
+		{
+			"line": 350,
+			"kinds": [
+				"div"
+			],
+			"text": "AP( KCNEXT+1 ) = -AKKP1 / D"
+		}
+	],
+	"zhsein": [
+		{
+			"line": 420,
+			"kinds": [
+				"radd"
+			],
+			"text": "WK = WK + EPS3"
+		}
+	],
+	"zla_gbrcond_c": [
+		{
+			"line": 289,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 304,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 313,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 328,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_gbrcond_x": [
+		{
+			"line": 270,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 305,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_gercond_c": [
+		{
+			"line": 263,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 279,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 288,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 304,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_gercond_x": [
+		{
+			"line": 243,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 280,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_hercond_c": [
+		{
+			"line": 274,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 289,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 298,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 313,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_hercond_x": [
+		{
+			"line": 248,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 283,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_lin_berr": [
+		{
+			"line": 148,
+			"kinds": [
+				"radd",
+				"div"
+			],
+			"text": "TMP = (SAFE1 + CABS1(RES(I,J)))/AYB(I,J)"
+		}
+	],
+	"zla_porcond_c": [
+		{
+			"line": 266,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 281,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 290,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 305,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_porcond_x": [
+		{
+			"line": 239,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 274,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_syrcond_c": [
+		{
+			"line": 275,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 290,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 299,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * C( I )"
+		},
+		{
+			"line": 314,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zla_syrcond_x": [
+		{
+			"line": 249,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		},
+		{
+			"line": 284,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = WORK( I ) * RWORK( I )"
+		}
+	],
+	"zlaesy": [
+		{
+			"line": 171,
+			"kinds": [
+				"mul"
+			],
+			"text": "S = ( A+C )*HALF"
+		},
+		{
+			"line": 172,
+			"kinds": [
+				"mul"
+			],
+			"text": "T = ( A-C )*HALF"
+		},
+		{
+			"line": 179,
+			"kinds": [
+				"div",
+				"div",
+				"mul"
+			],
+			"text": "IF( Z.GT.ZERO ) T = Z*SQRT( ( T / Z )**2+( B / Z )**2 )"
+		},
+		{
+			"line": 201,
+			"kinds": [
+				"div",
+				"radd",
+				"mul"
+			],
+			"text": "T = TABS*SQRT( ( ONE / TABS )**2+( SN1 / TABS )**2 )"
+		},
+		{
+			"line": 203,
+			"kinds": [
+				"kadd"
+			],
+			"text": "T = SQRT( CONE+SN1*SN1 )"
+		}
+	],
+	"zlaev2": [
+		{
+			"line": 154,
+			"kinds": [
+				"div"
+			],
+			"text": "W = DCONJG( B ) / ABS( B )"
+		},
+		{
+			"line": 157,
+			"kinds": [
+				"mul"
+			],
+			"text": "SN1 = W*T"
+		}
+	],
+	"zlags2": [
+		{
+			"line": 206,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "B = A2*B1 - A1*B2"
+		},
+		{
+			"line": 213,
+			"kinds": [
+				"div"
+			],
+			"text": "IF( FB.NE.ZERO ) D1 = B / FB"
+		},
+		{
+			"line": 230,
+			"kinds": [
+				"mul",
+				"mul",
+				"mul"
+			],
+			"text": "UA12 = CSL*A2 + D1*SNL*A3"
+		},
+		{
+			"line": 233,
+			"kinds": [
+				"mul",
+				"mul",
+				"mul"
+			],
+			"text": "VB12 = CSR*B2 + D1*SNR*B3"
+		},
+		{
+			"line": 260,
+			"kinds": [
+				"mul"
+			],
+			"text": "SNU = -D1*SNL"
+		},
+		{
+			"line": 262,
+			"kinds": [
+				"mul"
+			],
+			"text": "SNV = -D1*SNR"
+		},
+		{
+			"line": 269,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "UA21 = -DCONJG( D1 )*SNL*A1"
+		},
+		{
+			"line": 270,
+			"kinds": [
+				"mul",
+				"radd"
+			],
+			"text": "UA22 = -DCONJG( D1 )*SNL*A2 + CSL*A3"
+		},
+		{
+			"line": 272,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "VB21 = -DCONJG( D1 )*SNR*B1"
+		},
+		{
+			"line": 273,
+			"kinds": [
+				"mul",
+				"radd"
+			],
+			"text": "VB22 = -DCONJG( D1 )*SNR*B2 + CSR*B3"
+		},
+		{
+			"line": 300,
+			"kinds": [
+				"mul"
+			],
+			"text": "SNU = D1*CSL"
+		},
+		{
+			"line": 302,
+			"kinds": [
+				"mul"
+			],
+			"text": "SNV = D1*CSR"
+		},
+		{
+			"line": 315,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "C = A2*B3 - A3*B2"
+		},
+		{
+			"line": 322,
+			"kinds": [
+				"div"
+			],
+			"text": "IF( FC.NE.ZERO ) D1 = C / FC"
+		},
+		{
+			"line": 338,
+			"kinds": [
+				"mul",
+				"mul",
+				"mul"
+			],
+			"text": "UA21 = -D1*SNR*A1 + CSR*A2"
+		},
+		{
+			"line": 341,
+			"kinds": [
+				"mul",
+				"mul",
+				"mul"
+			],
+			"text": "VB21 = -D1*SNL*B1 + CSL*B2"
+		},
+		{
+			"line": 361,
+			"kinds": [
+				"mul"
+			],
+			"text": "SNU = -DCONJG( D1 )*SNR"
+		},
+		{
+			"line": 363,
+			"kinds": [
+				"mul"
+			],
+			"text": "SNV = -DCONJG( D1 )*SNL"
+		},
+		{
+			"line": 370,
+			"kinds": [
+				"mul",
+				"radd"
+			],
+			"text": "UA11 = CSR*A1 + DCONJG( D1 )*SNR*A2"
+		},
+		{
+			"line": 371,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "UA12 = DCONJG( D1 )*SNR*A3"
+		},
+		{
+			"line": 373,
+			"kinds": [
+				"mul",
+				"radd"
+			],
+			"text": "VB11 = CSL*B1 + DCONJG( D1 )*SNL*B2"
+		},
+		{
+			"line": 374,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "VB12 = DCONJG( D1 )*SNL*B3"
+		},
+		{
+			"line": 393,
+			"kinds": [
+				"mul"
+			],
+			"text": "SNU = DCONJG( D1 )*CSR"
+		},
+		{
+			"line": 395,
+			"kinds": [
+				"mul"
+			],
+			"text": "SNV = DCONJG( D1 )*CSL"
+		}
+	],
+	"zlahef": [
+		{
+			"line": 506,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "D21 = T / D21"
+		},
+		{
+			"line": 853,
+			"kinds": [
+				"rdiv"
+			],
+			"text": "D21 = T / D21"
+		}
+	],
+	"zlahef_rk": [
+		{
+			"line": 622,
+			"kinds": [
+				"div"
+			],
+			"text": "A( II, K ) = A( II, K ) / T"
+		},
+		{
+			"line": 710,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( J, K-1 ) = T*( ( D11*W( J, KW-1 )-W( J, KW ) ) / D21 )"
+		},
+		{
+			"line": 712,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( J, K ) = T*( ( D22*W( J, KW )-W( J, KW-1 ) ) / DCONJG( D21 ) )"
+		},
+		{
+			"line": 1052,
+			"kinds": [
+				"div"
+			],
+			"text": "A( II, K ) = A( II, K ) / T"
+		},
+		{
+			"line": 1140,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( J, K ) = T*( ( D11*W( J, K )-W( J, K+1 ) ) / DCONJG( D21 ) )"
+		},
+		{
+			"line": 1142,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( J, K+1 ) = T*( ( D22*W( J, K+1 )-W( J, K ) ) / D21 )"
+		}
+	],
+	"zlahef_rook": [
+		{
+			"line": 532,
+			"kinds": [
+				"div"
+			],
+			"text": "A( II, K ) = A( II, K ) / T"
+		},
+		{
+			"line": 615,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( J, K-1 ) = T*( ( D11*W( J, KW-1 )-W( J, KW ) ) / D21 )"
+		},
+		{
+			"line": 617,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( J, K ) = T*( ( D22*W( J, KW )-W( J, KW-1 ) ) / DCONJG( D21 ) )"
+		},
+		{
+			"line": 991,
+			"kinds": [
+				"div"
+			],
+			"text": "A( II, K ) = A( II, K ) / T"
+		},
+		{
+			"line": 1074,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( J, K ) = T*( ( D11*W( J, K )-W( J, K+1 ) ) / DCONJG( D21 ) )"
+		},
+		{
+			"line": 1076,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( J, K+1 ) = T*( ( D22*W( J, K+1 )-W( J, K ) ) / D21 )"
+		}
+	],
+	"zlahqr": [
+		{
+			"line": 283,
+			"kinds": [
+				"div"
+			],
+			"text": "SC = H( I, I-1 ) / CABS1( H( I, I-1 ) )"
+		},
+		{
+			"line": 284,
+			"kinds": [
+				"div"
+			],
+			"text": "SC = DCONJG( SC ) / ABS( SC )"
+		},
+		{
+			"line": 397,
+			"kinds": [
+				"radd"
+			],
+			"text": "T = S + H( I, I )"
+		},
+		{
+			"line": 403,
+			"kinds": [
+				"radd"
+			],
+			"text": "T = S + H( L, L )"
+		},
+		{
+			"line": 412,
+			"kinds": [
+				"mul"
+			],
+			"text": "X = HALF*( H( I-1, I-1 )-T )"
+		},
+		{
+			"line": 415,
+			"kinds": [
+				"div",
+				"div",
+				"mul"
+			],
+			"text": "Y = S*SQRT( ( X / S )**2+( U / S )**2 )"
+		},
+		{
+			"line": 417,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "IF( DBLE( X / SX )*DBLE( Y )+DIMAG( X / SX )* DIMAG( Y ).LT.RZERO )Y = -Y"
+		},
+		{
+			"line": 437,
+			"kinds": [
+				"div"
+			],
+			"text": "H11S = H11S / S"
+		},
+		{
+			"line": 451,
+			"kinds": [
+				"div"
+			],
+			"text": "H11S = H11S / S"
+		},
+		{
+			"line": 487,
+			"kinds": [
+				"mul"
+			],
+			"text": "SUM = DCONJG( T1 )*H( K, J ) + T2*H( K+1, J )"
+		},
+		{
+			"line": 496,
+			"kinds": [
+				"mul"
+			],
+			"text": "SUM = T1*H( J, K ) + T2*H( J, K+1 )"
+		},
+		{
+			"line": 506,
+			"kinds": [
+				"mul"
+			],
+			"text": "SUM = T1*Z( J, K ) + T2*Z( J, K+1 )"
+		},
+		{
+			"line": 519,
+			"kinds": [
+				"ksub"
+			],
+			"text": "TEMP = ONE - T1"
+		},
+		{
+			"line": 520,
+			"kinds": [
+				"div"
+			],
+			"text": "TEMP = TEMP / ABS( TEMP )"
+		},
+		{
+			"line": 545,
+			"kinds": [
+				"div"
+			],
+			"text": "TEMP = TEMP / RTEMP"
+		}
+	],
+	"zlaic1": [
+		{
+			"line": 192,
+			"kinds": [
+				"div"
+			],
+			"text": "S = ALPHA / S1"
+		},
+		{
+			"line": 193,
+			"kinds": [
+				"div"
+			],
+			"text": "C = GAMMA / S1"
+		},
+		{
+			"line": 195,
+			"kinds": [
+				"div"
+			],
+			"text": "S = S / TMP"
+		},
+		{
+			"line": 196,
+			"kinds": [
+				"div"
+			],
+			"text": "C = C / TMP"
+		},
+		{
+			"line": 228,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "S = ( ALPHA / S2 ) / SCL"
+		},
+		{
+			"line": 229,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "C = ( GAMMA / S2 ) / SCL"
+		},
+		{
+			"line": 234,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "S = ( ALPHA / S1 ) / SCL"
+		},
+		{
+			"line": 235,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "C = ( GAMMA / S1 ) / SCL"
+		},
+		{
+			"line": 248,
+			"kinds": [
+				"radd",
+				"radd"
+			],
+			"text": "T = DBLE( C / ( B+SQRT( B*B+C ) ) )"
+		},
+		{
+			"line": 250,
+			"kinds": [
+				"radd"
+			],
+			"text": "T = DBLE( SQRT( B*B+C ) - B )"
+		},
+		{
+			"line": 253,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "SINE = -( ALPHA / ABSEST ) / T"
+		},
+		{
+			"line": 254,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "COSINE = -( GAMMA / ABSEST ) / ( ONE+T )"
+		},
+		{
+			"line": 258,
+			"kinds": [
+				"div"
+			],
+			"text": "S = SINE / TMP"
+		},
+		{
+			"line": 259,
+			"kinds": [
+				"div"
+			],
+			"text": "C = COSINE / TMP"
+		},
+		{
+			"line": 280,
+			"kinds": [
+				"div"
+			],
+			"text": "S = SINE / S1"
+		},
+		{
+			"line": 281,
+			"kinds": [
+				"div"
+			],
+			"text": "C = COSINE / S1"
+		},
+		{
+			"line": 283,
+			"kinds": [
+				"div"
+			],
+			"text": "S = S / TMP"
+		},
+		{
+			"line": 284,
+			"kinds": [
+				"div"
+			],
+			"text": "C = C / TMP"
+		},
+		{
+			"line": 311,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "S = -( DCONJG( GAMMA ) / S2 ) / SCL"
+		},
+		{
+			"line": 312,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "C = ( DCONJG( ALPHA ) / S2 ) / SCL"
+		},
+		{
+			"line": 317,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "S = -( DCONJG( GAMMA ) / S1 ) / SCL"
+		},
+		{
+			"line": 318,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "C = ( DCONJG( ALPHA ) / S1 ) / SCL"
+		},
+		{
+			"line": 340,
+			"kinds": [
+				"rsub",
+				"div"
+			],
+			"text": "T = DBLE( C / ( B+SQRT( ABS( B*B-C ) ) ) )"
+		},
+		{
+			"line": 341,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "SINE = ( ALPHA / ABSEST ) / ( ONE-T )"
+		},
+		{
+			"line": 342,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "COSINE = -( GAMMA / ABSEST ) / T"
+		},
+		{
+			"line": 351,
+			"kinds": [
+				"radd",
+				"radd"
+			],
+			"text": "T = DBLE( -C / ( B+SQRT( B*B+C ) ) )"
+		},
+		{
+			"line": 353,
+			"kinds": [
+				"radd",
+				"rsub"
+			],
+			"text": "T = DBLE( B - SQRT( B*B+C ) )"
+		},
+		{
+			"line": 355,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "SINE = -( ALPHA / ABSEST ) / T"
+		},
+		{
+			"line": 356,
+			"kinds": [
+				"div",
+				"div"
+			],
+			"text": "COSINE = -( GAMMA / ABSEST ) / ( ONE+T )"
+		},
+		{
+			"line": 361,
+			"kinds": [
+				"div"
+			],
+			"text": "S = SINE / TMP"
+		},
+		{
+			"line": 362,
+			"kinds": [
+				"div"
+			],
+			"text": "C = COSINE / TMP"
+		}
+	],
+	"zlaqgb": [
+		{
+			"line": 224,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KU+1+I-J, J ) = CJ*AB( KU+1+I-J, J )"
+		},
+		{
+			"line": 235,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KU+1+I-J, J ) = R( I )*AB( KU+1+I-J, J )"
+		},
+		{
+			"line": 246,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KU+1+I-J, J ) = CJ*R( I )*AB( KU+1+I-J, J )"
+		}
+	],
+	"zlaqge": [
+		{
+			"line": 203,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = CJ*A( I, J )"
+		},
+		{
+			"line": 214,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = R( I )*A( I, J )"
+		},
+		{
+			"line": 225,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = CJ*R( I )*A( I, J )"
+		}
+	],
+	"zlaqhb": [
+		{
+			"line": 205,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KD+1+I-J, J ) = CJ*S( I )*AB( KD+1+I-J, J )"
+		},
+		{
+			"line": 217,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1+I-J, J ) = CJ*S( I )*AB( 1+I-J, J )"
+		}
+	],
+	"zlaqhe": [
+		{
+			"line": 197,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = CJ*S( I )*A( I, J )"
+		},
+		{
+			"line": 209,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = CJ*S( I )*A( I, J )"
+		}
+	],
+	"zlaqhp": [
+		{
+			"line": 190,
+			"kinds": [
+				"mul"
+			],
+			"text": "AP( JC+I-1 ) = CJ*S( I )*AP( JC+I-1 )"
+		},
+		{
+			"line": 204,
+			"kinds": [
+				"mul"
+			],
+			"text": "AP( JC+I-J ) = CJ*S( I )*AP( JC+I-J )"
+		}
+	],
+	"zlaqr0": [
+		{
+			"line": 555,
+			"kinds": [
+				"radd"
+			],
+			"text": "W( I ) = H( I, I ) + WILK1*CABS1( H( I, I-1 ) )"
+		},
+		{
+			"line": 594,
+			"kinds": [
+				"div"
+			],
+			"text": "AA = H( KBOT-1, KBOT-1 ) / S"
+		},
+		{
+			"line": 595,
+			"kinds": [
+				"div"
+			],
+			"text": "CC = H( KBOT, KBOT-1 ) / S"
+		},
+		{
+			"line": 596,
+			"kinds": [
+				"div"
+			],
+			"text": "BB = H( KBOT-1, KBOT ) / S"
+		},
+		{
+			"line": 597,
+			"kinds": [
+				"div"
+			],
+			"text": "DD = H( KBOT, KBOT ) / S"
+		},
+		{
+			"line": 598,
+			"kinds": [
+				"div"
+			],
+			"text": "TR2 = ( AA+DD ) / TWO"
+		},
+		{
+			"line": 601,
+			"kinds": [
+				"mul"
+			],
+			"text": "W( KBOT-1 ) = ( TR2+RTDISC )*S"
+		},
+		{
+			"line": 602,
+			"kinds": [
+				"mul"
+			],
+			"text": "W( KBOT ) = ( TR2-RTDISC )*S"
+		}
+	],
+	"zlaqr1": [
+		{
+			"line": 155,
+			"kinds": [
+				"div"
+			],
+			"text": "H21S = H( 2, 1 ) / S"
+		},
+		{
+			"line": 156,
+			"kinds": [
+				"div"
+			],
+			"text": "V( 1 ) = H21S*H( 1, 2 ) + ( H( 1, 1 )-S1 )* ( ( H( 1, 1 )-S2 ) / S )"
+		},
+		{
+			"line": 168,
+			"kinds": [
+				"div"
+			],
+			"text": "H21S = H( 2, 1 ) / S"
+		},
+		{
+			"line": 169,
+			"kinds": [
+				"div"
+			],
+			"text": "H31S = H( 3, 1 ) / S"
+		},
+		{
+			"line": 170,
+			"kinds": [
+				"div"
+			],
+			"text": "V( 1 ) = ( H( 1, 1 )-S1 )*( ( H( 1, 1 )-S2 ) / S ) + H( 1, 2 )*H21S + H( 1, 3 )*H31S"
+		}
+	],
+	"zlaqr4": [
+		{
+			"line": 560,
+			"kinds": [
+				"radd"
+			],
+			"text": "W( I ) = H( I, I ) + WILK1*CABS1( H( I, I-1 ) )"
+		},
+		{
+			"line": 593,
+			"kinds": [
+				"div"
+			],
+			"text": "AA = H( KBOT-1, KBOT-1 ) / S"
+		},
+		{
+			"line": 594,
+			"kinds": [
+				"div"
+			],
+			"text": "CC = H( KBOT, KBOT-1 ) / S"
+		},
+		{
+			"line": 595,
+			"kinds": [
+				"div"
+			],
+			"text": "BB = H( KBOT-1, KBOT ) / S"
+		},
+		{
+			"line": 596,
+			"kinds": [
+				"div"
+			],
+			"text": "DD = H( KBOT, KBOT ) / S"
+		},
+		{
+			"line": 597,
+			"kinds": [
+				"div"
+			],
+			"text": "TR2 = ( AA+DD ) / TWO"
+		},
+		{
+			"line": 600,
+			"kinds": [
+				"mul"
+			],
+			"text": "W( KBOT-1 ) = ( TR2+RTDISC )*S"
+		},
+		{
+			"line": 601,
+			"kinds": [
+				"mul"
+			],
+			"text": "W( KBOT ) = ( TR2-RTDISC )*S"
+		}
+	],
+	"zlaqsb": [
+		{
+			"line": 205,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( KD+1+I-J, J ) = CJ*S( I )*AB( KD+1+I-J, J )"
+		},
+		{
+			"line": 215,
+			"kinds": [
+				"mul"
+			],
+			"text": "AB( 1+I-J, J ) = CJ*S( I )*AB( 1+I-J, J )"
+		}
+	],
+	"zlaqsp": [
+		{
+			"line": 187,
+			"kinds": [
+				"mul"
+			],
+			"text": "AP( JC+I-1 ) = CJ*S( I )*AP( JC+I-1 )"
+		},
+		{
+			"line": 199,
+			"kinds": [
+				"mul"
+			],
+			"text": "AP( JC+I-J ) = CJ*S( I )*AP( JC+I-J )"
+		}
+	],
+	"zlaqsy": [
+		{
+			"line": 194,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = CJ*S( I )*A( I, J )"
+		},
+		{
+			"line": 204,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = CJ*S( I )*A( I, J )"
+		}
+	],
+	"zlaqz0": [
+		{
+			"line": 667,
+			"kinds": [
+				"div"
+			],
+			"text": "ESHIFT = ESHIFT+CONE/( SAFMIN*DBLE( MAXIT ) )"
+		}
+	],
+	"zlaqz3": [
+		{
+			"line": 292,
+			"kinds": [
+				"div"
+			],
+			"text": "ALPHA( I ) = ALPHA( I )/SCALE"
+		},
+		{
+			"line": 293,
+			"kinds": [
+				"div"
+			],
+			"text": "BETA( I ) = BETA( I )/SCALE"
+		}
+	],
+	"zlar1v": [
+		{
+			"line": 412,
+			"kinds": [
+				"mul"
+			],
+			"text": "Z( I ) = -( WORK( INDLPL+I )*Z( I+1 ) )"
+		},
+		{
+			"line": 426,
+			"kinds": [
+				"mul"
+			],
+			"text": "Z( I ) = -( LD( I+1 ) / LD( I ) )*Z( I+2 )"
+		},
+		{
+			"line": 428,
+			"kinds": [
+				"mul"
+			],
+			"text": "Z( I ) = -( WORK( INDLPL+I )*Z( I+1 ) )"
+		},
+		{
+			"line": 444,
+			"kinds": [
+				"mul"
+			],
+			"text": "Z( I+1 ) = -( WORK( INDUMN+I )*Z( I ) )"
+		},
+		{
+			"line": 458,
+			"kinds": [
+				"mul"
+			],
+			"text": "Z( I+1 ) = -( LD( I-1 ) / LD( I ) )*Z( I-1 )"
+		},
+		{
+			"line": 460,
+			"kinds": [
+				"mul"
+			],
+			"text": "Z( I+1 ) = -( WORK( INDUMN+I )*Z( I ) )"
+		}
+	],
+	"zlar2v": [
+		{
+			"line": 151,
+			"kinds": [
+				"mul"
+			],
+			"text": "T2 = CI*ZI"
+		},
+		{
+			"line": 152,
+			"kinds": [
+				"mul"
+			],
+			"text": "T3 = T2 - DCONJG( SI )*XI"
+		},
+		{
+			"line": 153,
+			"kinds": [
+				"mul"
+			],
+			"text": "T4 = DCONJG( T2 ) + SI*YI"
+		},
+		{
+			"line": 158,
+			"kinds": [
+				"mul"
+			],
+			"text": "Z( IX ) = CI*T3 + DCONJG( SI )*DCMPLX( T6, T1I )"
+		}
+	],
+	"zlarf1f": [
+		{
+			"line": 237,
+			"kinds": [
+				"ksub"
+			],
+			"text": "CALL ZSCAL(LASTC, ONE - TAU, C, LDC)"
+		},
+		{
+			"line": 278,
+			"kinds": [
+				"ksub"
+			],
+			"text": "CALL ZSCAL(LASTC, ONE - TAU, C, 1)"
+		}
+	],
+	"zlarf1l": [
+		{
+			"line": 206,
+			"kinds": [
+				"ksub"
+			],
+			"text": "CALL ZSCAL( LASTC, ONE - TAU, C( LASTV, 1 ), LDC )"
+		},
+		{
+			"line": 241,
+			"kinds": [
+				"ksub"
+			],
+			"text": "CALL ZSCAL( LASTC, ONE - TAU, C( 1, LASTV ), 1 )"
+		}
+	],
+	"zlarfgp": [
+		{
+			"line": 199,
+			"kinds": [
+				"radd"
+			],
+			"text": "ALPHA = ALPHA + BETA"
+		},
+		{
+			"line": 202,
+			"kinds": [
+				"div"
+			],
+			"text": "TAU = -ALPHA / BETA"
+		}
+	],
+	"zlarfx": [
+		{
+			"line": 174,
+			"kinds": [
+				"ksub"
+			],
+			"text": "T1 = ONE - TAU*V( 1 )*DCONJG( V( 1 ) )"
+		},
+		{
+			"line": 440,
+			"kinds": [
+				"ksub"
+			],
+			"text": "T1 = ONE - TAU*V( 1 )*DCONJG( V( 1 ) )"
+		}
+	],
+	"zlargv": [
+		{
+			"line": 198,
+			"kinds": [
+				"mul"
+			],
+			"text": "FS = FS*SAFMN2"
+		},
+		{
+			"line": 199,
+			"kinds": [
+				"mul"
+			],
+			"text": "GS = GS*SAFMN2"
+		},
+		{
+			"line": 212,
+			"kinds": [
+				"mul"
+			],
+			"text": "FS = FS*SAFMX2"
+		},
+		{
+			"line": 213,
+			"kinds": [
+				"mul"
+			],
+			"text": "GS = GS*SAFMX2"
+		},
+		{
+			"line": 257,
+			"kinds": [
+				"mul"
+			],
+			"text": "R = CS*F + SN*G"
+		},
+		{
+			"line": 276,
+			"kinds": [
+				"mul"
+			],
+			"text": "R = R*SAFMX2"
+		},
+		{
+			"line": 280,
+			"kinds": [
+				"mul"
+			],
+			"text": "R = R*SAFMN2"
+		}
+	],
+	"zlarnv": [
+		{
+			"line": 164,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( IV+I-1 ) = SQRT( -TWO*LOG( U( 2*I-1 ) ) )* EXP( DCMPLX( ZERO, TWOPI*U( 2*I ) ) )"
+		},
+		{
+			"line": 173,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( IV+I-1 ) = SQRT( U( 2*I-1 ) )* EXP( DCMPLX( ZERO, TWOPI*U( 2*I ) ) )"
+		}
+	],
+	"zlarscl2": [
+		{
+			"line": 113,
+			"kinds": [
+				"div"
+			],
+			"text": "X( I, J ) = X( I, J ) / D( I )"
+		}
+	],
+	"zlartg": [
+		{
+			"line": 170,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( g ) / d"
+		},
+		{
+			"line": 177,
+			"kinds": [
+				"div"
+			],
+			"text": "gs = g / u"
+		},
+		{
+			"line": 182,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( gs ) / d"
+		},
+		{
+			"line": 202,
+			"kinds": [
+				"div"
+			],
+			"text": "r = f / c"
+		},
+		{
+			"line": 206,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( g ) * ( f / sqrt( f2*h2 ) )"
+		},
+		{
+			"line": 208,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( g ) * ( r / h2 )"
+		},
+		{
+			"line": 220,
+			"kinds": [
+				"div"
+			],
+			"text": "r = f / c"
+		},
+		{
+			"line": 224,
+			"kinds": [
+				"mul"
+			],
+			"text": "r = f * ( h2 / d )"
+		},
+		{
+			"line": 226,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( g ) * ( f / d )"
+		},
+		{
+			"line": 233,
+			"kinds": [
+				"div"
+			],
+			"text": "gs = g / u"
+		},
+		{
+			"line": 242,
+			"kinds": [
+				"div"
+			],
+			"text": "fs = f / v"
+		},
+		{
+			"line": 250,
+			"kinds": [
+				"div"
+			],
+			"text": "fs = f / u"
+		},
+		{
+			"line": 258,
+			"kinds": [
+				"div"
+			],
+			"text": "r = fs / c"
+		},
+		{
+			"line": 262,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( gs ) * ( fs / sqrt( f2*h2 ) )"
+		},
+		{
+			"line": 264,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( gs ) * ( r / h2 )"
+		},
+		{
+			"line": 276,
+			"kinds": [
+				"div"
+			],
+			"text": "r = fs / c"
+		},
+		{
+			"line": 280,
+			"kinds": [
+				"mul"
+			],
+			"text": "r = fs * ( h2 / d )"
+		},
+		{
+			"line": 282,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( gs ) * ( fs / d )"
+		},
+		{
+			"line": 286,
+			"kinds": [
+				"mul"
+			],
+			"text": "r = r * u"
+		}
+	],
+	"zlartv": [
+		{
+			"line": 137,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( IX ) = C( IC )*XI + S( IC )*YI"
+		},
+		{
+			"line": 138,
+			"kinds": [
+				"mul"
+			],
+			"text": "Y( IY ) = C( IC )*YI - DCONJG( S( IC ) )*XI"
+		}
+	],
+	"zlascl": [
+		{
+			"line": 287,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = A( I, J )*MUL"
+		},
+		{
+			"line": 297,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = A( I, J )*MUL"
+		},
+		{
+			"line": 307,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = A( I, J )*MUL"
+		},
+		{
+			"line": 317,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = A( I, J )*MUL"
+		},
+		{
+			"line": 329,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = A( I, J )*MUL"
+		},
+		{
+			"line": 341,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = A( I, J )*MUL"
+		},
+		{
+			"line": 355,
+			"kinds": [
+				"mul"
+			],
+			"text": "A( I, J ) = A( I, J )*MUL"
+		}
+	],
+	"zlascl2": [
+		{
+			"line": 113,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( I, J ) = X( I, J ) * D( I )"
+		}
+	],
+	"zlasr": [
+		{
+			"line": 278,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( J+1, I ) = CTEMP*TEMP - STEMP*A( J, I )"
+		},
+		{
+			"line": 279,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( J, I ) = STEMP*TEMP + CTEMP*A( J, I )"
+		},
+		{
+			"line": 290,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( J+1, I ) = CTEMP*TEMP - STEMP*A( J, I )"
+		},
+		{
+			"line": 291,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( J, I ) = STEMP*TEMP + CTEMP*A( J, I )"
+		},
+		{
+			"line": 304,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( J, I ) = CTEMP*TEMP - STEMP*A( 1, I )"
+		},
+		{
+			"line": 305,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( 1, I ) = STEMP*TEMP + CTEMP*A( 1, I )"
+		},
+		{
+			"line": 316,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( J, I ) = CTEMP*TEMP - STEMP*A( 1, I )"
+		},
+		{
+			"line": 317,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( 1, I ) = STEMP*TEMP + CTEMP*A( 1, I )"
+		},
+		{
+			"line": 330,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( J, I ) = STEMP*A( M, I ) + CTEMP*TEMP"
+		},
+		{
+			"line": 331,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( M, I ) = CTEMP*A( M, I ) - STEMP*TEMP"
+		},
+		{
+			"line": 342,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( J, I ) = STEMP*A( M, I ) + CTEMP*TEMP"
+		},
+		{
+			"line": 343,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( M, I ) = CTEMP*A( M, I ) - STEMP*TEMP"
+		},
+		{
+			"line": 361,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, J+1 ) = CTEMP*TEMP - STEMP*A( I, J )"
+		},
+		{
+			"line": 362,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, J ) = STEMP*TEMP + CTEMP*A( I, J )"
+		},
+		{
+			"line": 373,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, J+1 ) = CTEMP*TEMP - STEMP*A( I, J )"
+		},
+		{
+			"line": 374,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, J ) = STEMP*TEMP + CTEMP*A( I, J )"
+		},
+		{
+			"line": 387,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, J ) = CTEMP*TEMP - STEMP*A( I, 1 )"
+		},
+		{
+			"line": 388,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, 1 ) = STEMP*TEMP + CTEMP*A( I, 1 )"
+		},
+		{
+			"line": 399,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, J ) = CTEMP*TEMP - STEMP*A( I, 1 )"
+		},
+		{
+			"line": 400,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, 1 ) = STEMP*TEMP + CTEMP*A( I, 1 )"
+		},
+		{
+			"line": 413,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, J ) = STEMP*A( I, N ) + CTEMP*TEMP"
+		},
+		{
+			"line": 414,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, N ) = CTEMP*A( I, N ) - STEMP*TEMP"
+		},
+		{
+			"line": 425,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, J ) = STEMP*A( I, N ) + CTEMP*TEMP"
+		},
+		{
+			"line": 426,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "A( I, N ) = CTEMP*A( I, N ) - STEMP*TEMP"
+		}
+	],
+	"zlatbs": [
+		{
+			"line": 585,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = AB( MAIND, J )*TSCAL"
+		},
+		{
+			"line": 676,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZAXPY( JLEN, -X( J )*TSCAL, AB( KD+1-JLEN, J ), 1, X( J-JLEN ), 1 )"
+		},
+		{
+			"line": 688,
+			"kinds": [
+				"mul"
+			],
+			"text": "IF( JLEN.GT.0 ) CALL ZAXPY( JLEN, -X( J )*TSCAL, AB( 2, J ), 1, X( J+1 ), 1 )"
+		},
+		{
+			"line": 714,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = AB( MAIND, J )*TSCAL"
+		},
+		{
+			"line": 778,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = AB( MAIND, J )*TSCAL"
+		},
+		{
+			"line": 856,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = DCONJG( AB( MAIND, J ) )*TSCAL"
+		},
+		{
+			"line": 921,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = DCONJG( AB( MAIND, J ) )*TSCAL"
+		}
+	],
+	"zlatdf": [
+		{
+			"line": 227,
+			"kinds": [
+				"kadd"
+			],
+			"text": "BP = RHS( J ) + CONE"
+		},
+		{
+			"line": 267,
+			"kinds": [
+				"kadd"
+			],
+			"text": "WORK( N ) = RHS( N ) + CONE"
+		}
+	],
+	"zlatps": [
+		{
+			"line": 574,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = AP( IP )*TSCAL"
+		},
+		{
+			"line": 663,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZAXPY( J-1, -X( J )*TSCAL, AP( IP-J+1 ), 1, X, 1 )"
+		},
+		{
+			"line": 676,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZAXPY( N-J, -X( J )*TSCAL, AP( IP+1 ), 1, X( J+1 ), 1 )"
+		},
+		{
+			"line": 705,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = AP( IP )*TSCAL"
+		},
+		{
+			"line": 761,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = AP( IP )*TSCAL"
+		},
+		{
+			"line": 843,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = DCONJG( AP( IP ) )*TSCAL"
+		},
+		{
+			"line": 901,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = DCONJG( AP( IP ) )*TSCAL"
+		}
+	],
+	"zlatrs": [
+		{
+			"line": 637,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = A( J, J )*TSCAL"
+		},
+		{
+			"line": 726,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZAXPY( J-1, -X( J )*TSCAL, A( 1, J ), 1, X, 1 )"
+		},
+		{
+			"line": 737,
+			"kinds": [
+				"mul"
+			],
+			"text": "CALL ZAXPY( N-J, -X( J )*TSCAL, A( J+1, J ), 1, X( J+1 ), 1 )"
+		},
+		{
+			"line": 763,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = A( J, J )*TSCAL"
+		},
+		{
+			"line": 817,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = A( J, J )*TSCAL"
+		},
+		{
+			"line": 898,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = DCONJG( A( J, J ) )*TSCAL"
+		},
+		{
+			"line": 954,
+			"kinds": [
+				"mul"
+			],
+			"text": "TJJS = DCONJG( A( J, J ) )*TSCAL"
+		}
+	],
+	"zpbrfs": [
+		{
+			"line": 418,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 425,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zpbsvx": [
+		{
+			"line": 470,
+			"kinds": [
+				"mul"
+			],
+			"text": "B( I, J ) = S( I )*B( I, J )"
+		},
+		{
+			"line": 530,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( I, J ) = S( I )*X( I, J )"
+		}
+	],
+	"zporfs": [
+		{
+			"line": 406,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 413,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zposvx": [
+		{
+			"line": 432,
+			"kinds": [
+				"mul"
+			],
+			"text": "B( I, J ) = S( I )*B( I, J )"
+		},
+		{
+			"line": 478,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( I, J ) = S( I )*X( I, J )"
+		}
+	],
+	"zpprfs": [
+		{
+			"line": 399,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 406,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zppsvx": [
+		{
+			"line": 433,
+			"kinds": [
+				"mul"
+			],
+			"text": "B( I, J ) = S( I )*B( I, J )"
+		},
+		{
+			"line": 479,
+			"kinds": [
+				"mul"
+			],
+			"text": "X( I, J ) = S( I )*X( I, J )"
+		}
+	],
+	"zptrfs": [
+		{
+			"line": 293,
+			"kinds": [
+				"mul"
+			],
+			"text": "DX = D( 1 )*X( 1, J )"
+		},
+		{
+			"line": 298,
+			"kinds": [
+				"mul"
+			],
+			"text": "DX = D( 1 )*X( 1, J )"
+		},
+		{
+			"line": 306,
+			"kinds": [
+				"mul"
+			],
+			"text": "DX = D( I )*X( I, J )"
+		},
+		{
+			"line": 316,
+			"kinds": [
+				"mul"
+			],
+			"text": "DX = D( N )*X( N, J )"
+		},
+		{
+			"line": 324,
+			"kinds": [
+				"mul"
+			],
+			"text": "DX = D( 1 )*X( 1, J )"
+		},
+		{
+			"line": 329,
+			"kinds": [
+				"mul"
+			],
+			"text": "DX = D( 1 )*X( 1, J )"
+		},
+		{
+			"line": 337,
+			"kinds": [
+				"mul"
+			],
+			"text": "DX = D( I )*X( I, J )"
+		},
+		{
+			"line": 347,
+			"kinds": [
+				"mul"
+			],
+			"text": "DX = D( N )*X( N, J )"
+		}
+	],
+	"zptts2": [
+		{
+			"line": 165,
+			"kinds": [
+				"div"
+			],
+			"text": "B( I, J ) = B( I, J ) / D( I )"
+		},
+		{
+			"line": 185,
+			"kinds": [
+				"div"
+			],
+			"text": "B( N, J ) = B( N, J ) / D( N )"
+		},
+		{
+			"line": 187,
+			"kinds": [
+				"div"
+			],
+			"text": "B( I, J ) = B( I, J ) / D( I ) - B( I+1, J )*E( I )"
+		},
+		{
+			"line": 209,
+			"kinds": [
+				"div"
+			],
+			"text": "B( I, J ) = B( I, J ) / D( I )"
+		},
+		{
+			"line": 229,
+			"kinds": [
+				"div"
+			],
+			"text": "B( N, J ) = B( N, J ) / D( N )"
+		},
+		{
+			"line": 231,
+			"kinds": [
+				"div"
+			],
+			"text": "B( I, J ) = B( I, J ) / D( I ) - B( I+1, J )*DCONJG( E( I ) )"
+		}
+	],
+	"zrot": [
+		{
+			"line": 142,
+			"kinds": [
+				"mul"
+			],
+			"text": "STEMP = C*CX( IX ) + S*CY( IY )"
+		},
+		{
+			"line": 143,
+			"kinds": [
+				"mul"
+			],
+			"text": "CY( IY ) = C*CY( IY ) - DCONJG( S )*CX( IX )"
+		},
+		{
+			"line": 154,
+			"kinds": [
+				"mul"
+			],
+			"text": "STEMP = C*CX( I ) + S*CY( I )"
+		},
+		{
+			"line": 155,
+			"kinds": [
+				"mul"
+			],
+			"text": "CY( I ) = C*CY( I ) - DCONJG( S )*CX( I )"
+		}
+	],
+	"zrotg": [
+		{
+			"line": 155,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( g ) / d"
+		},
+		{
+			"line": 162,
+			"kinds": [
+				"div"
+			],
+			"text": "gs = g / u"
+		},
+		{
+			"line": 167,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( gs ) / d"
+		},
+		{
+			"line": 187,
+			"kinds": [
+				"div"
+			],
+			"text": "r = f / c"
+		},
+		{
+			"line": 191,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( g ) * ( f / sqrt( f2*h2 ) )"
+		},
+		{
+			"line": 193,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( g ) * ( r / h2 )"
+		},
+		{
+			"line": 205,
+			"kinds": [
+				"div"
+			],
+			"text": "r = f / c"
+		},
+		{
+			"line": 209,
+			"kinds": [
+				"mul"
+			],
+			"text": "r = f * ( h2 / d )"
+		},
+		{
+			"line": 211,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( g ) * ( f / d )"
+		},
+		{
+			"line": 218,
+			"kinds": [
+				"div"
+			],
+			"text": "gs = g / u"
+		},
+		{
+			"line": 227,
+			"kinds": [
+				"div"
+			],
+			"text": "fs = f / v"
+		},
+		{
+			"line": 235,
+			"kinds": [
+				"div"
+			],
+			"text": "fs = f / u"
+		},
+		{
+			"line": 243,
+			"kinds": [
+				"div"
+			],
+			"text": "r = fs / c"
+		},
+		{
+			"line": 247,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( gs ) * ( fs / sqrt( f2*h2 ) )"
+		},
+		{
+			"line": 249,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( gs ) * ( r / h2 )"
+		},
+		{
+			"line": 261,
+			"kinds": [
+				"div"
+			],
+			"text": "r = fs / c"
+		},
+		{
+			"line": 265,
+			"kinds": [
+				"mul"
+			],
+			"text": "r = fs * ( h2 / d )"
+		},
+		{
+			"line": 267,
+			"kinds": [
+				"div"
+			],
+			"text": "s = conjg( gs ) * ( fs / d )"
+		},
+		{
+			"line": 271,
+			"kinds": [
+				"mul"
+			],
+			"text": "r = r * u"
+		}
+	],
+	"zsprfs": [
+		{
+			"line": 407,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 414,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"zsyequb": [
+		{
+			"line": 250,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( I ) = WORK( I ) + CABS1( A( I, J ) ) * S( J )"
+		},
+		{
+			"line": 251,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + CABS1( A( I, J ) ) * S( I )"
+		},
+		{
+			"line": 253,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + CABS1( A( J, J ) ) * S( J )"
+		},
+		{
+			"line": 257,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + CABS1( A( J, J ) ) * S( J )"
+		},
+		{
+			"line": 259,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( I ) = WORK( I ) + CABS1( A( I, J ) ) * S( J )"
+		},
+		{
+			"line": 260,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + CABS1( A( I, J ) ) * S( I )"
+		},
+		{
+			"line": 274,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = S( I-N ) * WORK( I-N ) - AVG"
+		},
+		{
+			"line": 301,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + D*T"
+		},
+		{
+			"line": 306,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + D*T"
+		},
+		{
+			"line": 312,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + D*T"
+		},
+		{
+			"line": 317,
+			"kinds": [
+				"radd"
+			],
+			"text": "WORK( J ) = WORK( J ) + D*T"
+		}
+	],
+	"zsyrfs": [
+		{
+			"line": 418,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 425,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"ztbrfs": [
+		{
+			"line": 465,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 472,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"ztgevc": [
+		{
+			"line": 432,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "SALPHA = ( TEMP*S( JE, JE ) )*ASCALE"
+		},
+		{
+			"line": 435,
+			"kinds": [
+				"mul"
+			],
+			"text": "BCOEFF = SALPHA*BSCALE"
+		},
+		{
+			"line": 459,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "BCOEFF = BSCALE*( SCALE*SALPHA )"
+		},
+		{
+			"line": 461,
+			"kinds": [
+				"mul"
+			],
+			"text": "BCOEFF = SCALE*BCOEFF"
+		},
+		{
+			"line": 492,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( JR ) = TEMP*WORK( JR )"
+		},
+		{
+			"line": 503,
+			"kinds": [
+				"mul"
+			],
+			"text": "SUM = ACOEFF*SUMA - DCONJG( BCOEFF )*SUMB"
+		},
+		{
+			"line": 509,
+			"kinds": [
+				"mul"
+			],
+			"text": "D = DCONJG( ACOEFF*S( J, J )-BCOEFF*P( J, J ) )"
+		},
+		{
+			"line": 517,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( JR ) = TEMP*WORK( JR )"
+		},
+		{
+			"line": 520,
+			"kinds": [
+				"mul"
+			],
+			"text": "SUM = TEMP*SUM"
+		},
+		{
+			"line": 550,
+			"kinds": [
+				"mul"
+			],
+			"text": "VL( JR, IEIG ) = TEMP*WORK( ( ISRC-1 )*N+JR )"
+		},
+		{
+			"line": 599,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "SALPHA = ( TEMP*S( JE, JE ) )*ASCALE"
+		},
+		{
+			"line": 602,
+			"kinds": [
+				"mul"
+			],
+			"text": "BCOEFF = SALPHA*BSCALE"
+		},
+		{
+			"line": 626,
+			"kinds": [
+				"mul",
+				"mul"
+			],
+			"text": "BCOEFF = BSCALE*( SCALE*SALPHA )"
+		},
+		{
+			"line": 628,
+			"kinds": [
+				"mul"
+			],
+			"text": "BCOEFF = SCALE*BCOEFF"
+		},
+		{
+			"line": 647,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( JR ) = ACOEFF*S( JR, JE ) - BCOEFF*P( JR, JE )"
+		},
+		{
+			"line": 656,
+			"kinds": [
+				"mul"
+			],
+			"text": "D = ACOEFF*S( J, J ) - BCOEFF*P( J, J )"
+		},
+		{
+			"line": 664,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( JR ) = TEMP*WORK( JR )"
+		},
+		{
+			"line": 680,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( JR ) = TEMP*WORK( JR )"
+		},
+		{
+			"line": 685,
+			"kinds": [
+				"mul"
+			],
+			"text": "CA = ACOEFF*WORK( J )"
+		},
+		{
+			"line": 716,
+			"kinds": [
+				"mul"
+			],
+			"text": "VR( JR, IEIG ) = TEMP*WORK( ( ISRC-1 )*N+JR )"
+		}
+	],
+	"ztgsen": [
+		{
+			"line": 769,
+			"kinds": [
+				"div"
+			],
+			"text": "TEMP1 = DCONJG( B( K, K ) / DSCALE )"
+		},
+		{
+			"line": 770,
+			"kinds": [
+				"div"
+			],
+			"text": "TEMP2 = B( K, K ) / DSCALE"
+		}
+	],
+	"ztprfs": [
+		{
+			"line": 454,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 461,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"ztrrfs": [
+		{
+			"line": 449,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		},
+		{
+			"line": 456,
+			"kinds": [
+				"mul"
+			],
+			"text": "WORK( I ) = RWORK( I )*WORK( I )"
+		}
+	],
+	"ztrsyl": [
+		{
+			"line": 267,
+			"kinds": [
+				"mul"
+			],
+			"text": "VEC = C( K, L ) - ( SUML+SGN*SUMR )"
+		},
+		{
+			"line": 270,
+			"kinds": [
+				"mul"
+			],
+			"text": "A11 = A( K, K ) + SGN*B( L, L )"
+		},
+		{
+			"line": 314,
+			"kinds": [
+				"mul"
+			],
+			"text": "VEC = C( K, L ) - ( SUML+SGN*SUMR )"
+		},
+		{
+			"line": 317,
+			"kinds": [
+				"mul"
+			],
+			"text": "A11 = DCONJG( A( K, K ) ) + SGN*B( L, L )"
+		},
+		{
+			"line": 366,
+			"kinds": [
+				"mul"
+			],
+			"text": "VEC = C( K, L ) - ( SUML+SGN*DCONJG( SUMR ) )"
+		},
+		{
+			"line": 369,
+			"kinds": [
+				"mul"
+			],
+			"text": "A11 = DCONJG( A( K, K )+SGN*B( L, L ) )"
+		},
+		{
+			"line": 416,
+			"kinds": [
+				"mul"
+			],
+			"text": "VEC = C( K, L ) - ( SUML+SGN*DCONJG( SUMR ) )"
+		},
+		{
+			"line": 419,
+			"kinds": [
+				"mul"
+			],
+			"text": "A11 = A( K, K ) + SGN*DCONJG( B( L, L ) )"
+		}
+	],
+	"zunbdb5": [
+		{
+			"line": 236,
+			"kinds": [
+				"div"
+			],
+			"text": "CALL ZSCAL( M1, ONE / NORM, X1, INCX1 )"
+		},
+		{
+			"line": 237,
+			"kinds": [
+				"div"
+			],
+			"text": "CALL ZSCAL( M2, ONE / NORM, X2, INCX2 )"
+		}
+	],
+	"zung2l": [
+		{
+			"line": 185,
+			"kinds": [
+				"ksub"
+			],
+			"text": "A( M-N+II, II ) = ONE - TAU( I )"
+		}
+	],
+	"zung2r": [
+		{
+			"line": 185,
+			"kinds": [
+				"ksub"
+			],
+			"text": "A( I, I ) = ONE - TAU( I )"
+		}
+	],
+	"zungl2": [
+		{
+			"line": 192,
+			"kinds": [
+				"ksub"
+			],
+			"text": "A( I, I ) = ONE - DCONJG( TAU( I ) )"
+		}
+	],
+	"zungr2": [
+		{
+			"line": 189,
+			"kinds": [
+				"ksub"
+			],
+			"text": "A( II, N-M+II ) = ONE - DCONJG( TAU( I ) )"
+		}
+	]
+}

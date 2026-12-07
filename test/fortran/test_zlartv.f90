@@ -12,6 +12,7 @@ program test_zlartv
   integer :: i
   double precision :: X0_R(2*NMAX), Y0_R(2*NMAX), th, u
   integer :: seed
+  double precision :: nz
 
   ! Test 1: basic operation, N=4, unit strides
   ! x and y are complex, c is real, s is complex
@@ -211,5 +212,57 @@ program test_zlartv
   call print_array('x', X_R, 16)
   call print_array('y', Y_R, 16)
   call end_test()
+
+
+  ! Signed zeros, printed as bits: gfortran multiplies a complex value by a
+  ! real one as the complex product with ( r, +0 ) (ticket 0152). nz is
+  ! assigned at run time so gfortran cannot fold it away.
+  nz = -0.0d0
+  X(1) = dcmplx(1.0d0, nz)
+  X(2) = dcmplx(nz, nz)
+  X(3) = dcmplx(-2.0d0, 0.0d0)
+  X(4) = dcmplx(3.0d0, nz)
+  X(5) = dcmplx(nz, 1.0d0)
+  X(6) = dcmplx(nz, -2.0d0)
+  Y(1) = dcmplx(2.0d0, nz)
+  Y(2) = dcmplx(1.0d0, nz)
+  Y(3) = dcmplx(nz, 0.0d0)
+  Y(4) = dcmplx(-1.0d0, 0.0d0)
+  Y(5) = dcmplx(nz, nz)
+  Y(6) = dcmplx(4.0d0, 0.0d0)
+  C(1) = -0.6d0
+  C(2) = 0.6d0
+  C(3) = -0.5d0
+  C(4) = nz
+  C(5) = -0.8d0
+  C(6) = 0.0d0
+  S(1) = dcmplx(0.8d0, nz)
+  S(2) = dcmplx(nz, 0.8d0)
+  S(3) = dcmplx(0.5d0, nz)
+  S(4) = dcmplx(1.0d0, nz)
+  S(5) = dcmplx(nz, nz)
+  S(6) = dcmplx(-1.0d0, 0.0d0)
+  call ZLARTV(6, X, 1, Y, 1, C, S, 1)
+  call begin_test('signed_zeros')
+  call print_bits('x', X_R, 12)
+  call print_bits('y', Y_R, 12)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

@@ -11,6 +11,7 @@ program test_zlar2v
   equivalence (Z, Z_r)
   equivalence (S, S_r)
   integer :: i
+  double precision :: nz
 
   ! Test 1: basic operation, N=4, unit strides
   ! X and Y are real-valued (imaginary part = 0), Z and S are complex
@@ -205,5 +206,64 @@ program test_zlar2v
   call print_array('y', Y_r, 8)
   call print_array('z', Z_r, 8)
   call end_test()
+
+
+  ! Signed zeros, printed as bits: gfortran multiplies a complex value by a
+  ! real one as the complex product with ( r, +0 ) (ticket 0152). nz is
+  ! assigned at run time so gfortran cannot fold it away.
+  nz = -0.0d0
+  X(1) = dcmplx(1.0d0, 0.0d0)
+  X(2) = dcmplx(nz, 0.0d0)
+  X(3) = dcmplx(-2.0d0, 0.0d0)
+  X(4) = dcmplx(3.0d0, 0.0d0)
+  X(5) = dcmplx(nz, 0.0d0)
+  X(6) = dcmplx(0.5d0, 0.0d0)
+  Y(1) = dcmplx(2.0d0, 0.0d0)
+  Y(2) = dcmplx(1.0d0, 0.0d0)
+  Y(3) = dcmplx(nz, 0.0d0)
+  Y(4) = dcmplx(-1.0d0, 0.0d0)
+  Y(5) = dcmplx(nz, 0.0d0)
+  Y(6) = dcmplx(4.0d0, 0.0d0)
+  Z(1) = dcmplx(nz, nz)
+  Z(2) = dcmplx(1.0d0, nz)
+  Z(3) = dcmplx(nz, 2.0d0)
+  Z(4) = dcmplx(-1.0d0, nz)
+  Z(5) = dcmplx(0.0d0, nz)
+  Z(6) = dcmplx(nz, -1.0d0)
+  C(1) = -0.6d0
+  C(2) = 0.6d0
+  C(3) = -0.5d0
+  C(4) = nz
+  C(5) = -0.8d0
+  C(6) = 0.0d0
+  S(1) = dcmplx(0.8d0, nz)
+  S(2) = dcmplx(nz, 0.8d0)
+  S(3) = dcmplx(0.5d0, nz)
+  S(4) = dcmplx(1.0d0, nz)
+  S(5) = dcmplx(nz, nz)
+  S(6) = dcmplx(-1.0d0, 0.0d0)
+  call ZLAR2V(6, X, Y, Z, 1, C, S, 1)
+  call begin_test('signed_zeros')
+  call print_bits('x', X_r, 12)
+  call print_bits('y', Y_r, 12)
+  call print_bits('z', Z_r, 12)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

@@ -12,6 +12,10 @@ program test_zgbbrd
   equivalence (PT, PT_r)
   equivalence (C, C_r)
   integer :: info, m, n, kl, ku, ldab, ncc
+  complex*16 :: S4(4)
+  double precision :: S4_r(8)
+  equivalence (S4, S4_r)
+  double precision :: nz
 
   ! ============================================================
   ! Test 1: 5x5 complex tridiagonal (kl=1, ku=1), vect='N'
@@ -139,5 +143,69 @@ program test_zgbbrd
   call begin_test('m_zero')
   call print_int('info', info)
   call end_test()
+
+  ! ============================================================
+  ! Tests 8/9: 2x2 upper (kl=0, ku=1) and lower (kl=1, ku=0) bidiagonal, vect='B',
+  ! ncc=2, with a diagonal ( -0, 2 ) whose -0 is assigned at run time. T = T / ABST
+  ! and RC*AB(.,.) mix a real into a complex value: gfortran evaluates them as
+  ! complex operations with ( r, +0 ), and the sign of the zero reaches Q, PT and C.
+  ! Outputs are printed as IEEE bits (AB, Q, PT and C as 2x2 column-major blocks).
+  nz = -0.0d0
+  m = 2; n = 2; kl = 0; ku = 1; ncc = 2
+  AB = (0.0d0, 0.0d0); Q = (0.0d0, 0.0d0); PT = (0.0d0, 0.0d0); C = (0.0d0, 0.0d0)
+  AB(2,1) = dcmplx(nz, 2.0d0); AB(1,2) = (2.0d0, 2.0d0); AB(2,2) = (2.0d0, -1.0d0)
+  C(1,1) = (1.0d0, 0.0d0); C(2,2) = (1.0d0, 0.0d0)
+  D = 0.0d0; E = 0.0d0
+  call ZGBBRD('B', m, n, ncc, kl, ku, AB, 10, D, E, Q, 10, PT, 10, C, 10, WORK, RWORK, info)
+  call begin_test('upper_2x2_B_signed_zero')
+  call print_int('info', info)
+  S4 = reshape(AB(1:2,1:2), [4])
+  call print_bits('AB', S4_r, 8)
+  call print_bits('D', D, 2)
+  call print_bits('E', E, 1)
+  S4 = reshape(Q(1:2,1:2), [4])
+  call print_bits('Q', S4_r, 8)
+  S4 = reshape(PT(1:2,1:2), [4])
+  call print_bits('PT', S4_r, 8)
+  S4 = reshape(C(1:2,1:2), [4])
+  call print_bits('C', S4_r, 8)
+  call end_test()
+
+  m = 2; n = 2; kl = 1; ku = 0; ncc = 2
+  AB = (0.0d0, 0.0d0); Q = (0.0d0, 0.0d0); PT = (0.0d0, 0.0d0); C = (0.0d0, 0.0d0)
+  AB(1,1) = dcmplx(nz, 2.0d0); AB(2,1) = (0.0d0, 2.0d0); AB(1,2) = (2.0d0, 2.0d0); AB(2,2) = (2.0d0, -1.0d0)
+  C(1,1) = (1.0d0, 0.0d0); C(2,2) = (1.0d0, 0.0d0)
+  D = 0.0d0; E = 0.0d0
+  call ZGBBRD('B', m, n, ncc, kl, ku, AB, 10, D, E, Q, 10, PT, 10, C, 10, WORK, RWORK, info)
+  call begin_test('lower_2x2_B_signed_zero')
+  call print_int('info', info)
+  S4 = reshape(AB(1:2,1:2), [4])
+  call print_bits('AB', S4_r, 8)
+  call print_bits('D', D, 2)
+  call print_bits('E', E, 1)
+  S4 = reshape(Q(1:2,1:2), [4])
+  call print_bits('Q', S4_r, 8)
+  S4 = reshape(PT(1:2,1:2), [4])
+  call print_bits('PT', S4_r, 8)
+  S4 = reshape(C(1:2,1:2), [4])
+  call print_bits('C', S4_r, 8)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

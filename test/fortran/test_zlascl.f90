@@ -11,6 +11,7 @@ program test_zlascl
   double precision :: ab3_r(24)
   equivalence (ab3, ab3_r)
   integer :: info, m, n, lda
+  double precision :: nz
 
   lda = 4
 
@@ -201,7 +202,36 @@ program test_zlascl
   call print_int('info', info)
   call end_test()
 
+  ! Test 13: signed zeros: A(I,J)*MUL is A(I,J) times ( MUL, +0 )
+  nz = -0.0d0
+  a = (0.0d0, 0.0d0)
+  a(1,1) = dcmplx(1.0d0, 0.0d0)
+  a(2,1) = dcmplx(1.0d0, nz)
+  a(3,1) = dcmplx(nz, nz)
+  a(4,1) = dcmplx(nz, 1.0d0)
+  call zlascl('G', 0, 0, 1.0d0, -2.0d0, 4, 1, a, lda, info)
+  call begin_test('zlascl_signed_zeros')
+  call print_bits('a', a_r, 8)
+  call print_int('info', info)
+  call end_test()
+
 contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
+
   subroutine print_cmatrix_band(name, arr, lda_val, m_val, n_val)
     character(*), intent(in) :: name
     integer, intent(in) :: lda_val, m_val, n_val

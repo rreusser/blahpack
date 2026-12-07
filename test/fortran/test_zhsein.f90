@@ -17,6 +17,7 @@ program test_zhsein
   integer :: IFAILL(MM), IFAILR(MM)
   logical :: SELECT(MAXN)
   integer :: INFO, M, N
+  double precision :: nz
   equivalence (H, H_r)
   equivalence (VL, VL_r)
   equivalence (VR, VR_r)
@@ -198,5 +199,48 @@ program test_zhsein
   call print_array('vl4', VL_r(6*LDVL+1:6*LDVL+2*N), 2*N)
   call print_array('vl5', VL_r(8*LDVL+1:8*LDVL+2*N), 2*N)
   call end_test()
+
+  ! ===============================================================
+  ! Signed zeros: W(1) = W(2) = (1, -0) are equal, so W(2) is perturbed
+  ! by WK = WK + EPS3, a complex plus a real ( EPS3, +0 ): its imaginary
+  ! part becomes +0. nz is set at runtime so gfortran cannot fold it.
+  ! ===============================================================
+  nz = -0.0d0
+  N = 2
+  H = (0.0d0, 0.0d0)
+  H(1,1) = (1.0d0, 0.0d0); H(1,2) = (1.0d0, 0.0d0)
+  H(2,2) = (1.0d0, 0.0d0)
+  W(1) = dcmplx(1.0d0, nz)
+  W(2) = dcmplx(1.0d0, nz)
+  SELECT(1) = .TRUE.; SELECT(2) = .TRUE.
+  VL = (0.0d0, 0.0d0); VR = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0); RWORK = 0.0d0
+  IFAILL = 0; IFAILR = 0
+  call ZHSEIN('R', 'N', 'N', SELECT, N, H, LDH, W, &
+              VL, LDVL, VR, LDVR, MM, M, WORK, RWORK, IFAILL, IFAILR, INFO)
+  call begin_test('signed_zeros_perturb')
+  call print_int('info', INFO)
+  call print_int('m', M)
+  call print_bits('w', W_r(1:2*N), 2*N)
+  call print_bits('vr1', VR_r(1:2*N), 2*N)
+  call print_bits('vr2', VR_r(2*LDVR+1:2*LDVR+2*N), 2*N)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine print_bits
 
 end program

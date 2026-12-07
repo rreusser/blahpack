@@ -1,0 +1,23 @@
+---
+id: 0156
+title: Triangular solves and multiplies drop the reference's skip of a zero B(K,J): an Inf in A gives NaN
+status: open
+area: base
+opened: 2026-12-07
+---
+
+## Problem
+
+Reference ZTRSM, DTRSM, ZTRMM and DTRMM (and the level-2 TRSV/TBSV/TPSV family) skip a column update when the solved or multiplied entry is zero: `IF( B( K, J ).NE.ZERO ) THEN ... B( I, J ) = B( I, J ) - B( K, J )*A( I, K )`. The JS kernels (register-tiled, ticket 0133) update unconditionally. With an Inf or NaN in A above a zero component, `0*Inf` puts NaN in B where the reference leaves it finite; with finite A, `x - 0*a` can turn a -0 into +0, so signed zeros differ (e.g. zgetrs on A = -I with b = (0, -0): gfortran gives (0, -0), the JS (-0, -0)). The skip is part of the reference's result, not only an optimization, and no test or DIFFERENCES.md records the deviation.
+
+## Evidence
+
+- Found by the ticket 0152 sweep (equilibration drivers, 2026-12-07): `ztrsm( 'left', 'upper', 'no-transpose', 'non-unit', 2, 1, (1,0), A = [[1, Inf],[0, 1]], B = [1, 0] )` returns B = [NaN, NaN, 0, 0]; the reference skips the zero and returns [1, 0, 0, 0].
+- `.NE.ZERO` tests: ztrsm.f 6, dtrsm.f 7, ztrmm.f 6; the JS has 1 (ztrsm), 1 (dtrsm), 2 (ztrmm) zero checks, none of them these skips. lib/blas/ztrsm/DIFFERENCES.md does not mention it.
+- The zposvx signed-zero case of the sweep had to avoid an all-zero B entry because of this.
+
+## Reproduce
+
+```bash
+grep -n "NE.ZERO" data/lapack-3.12.1/BLAS/SRC/{z,d}tr{s,m}m.f data/lapack-3.12.1/BLAS/SRC/{z,d}t{r,b,p}sv.f
+```

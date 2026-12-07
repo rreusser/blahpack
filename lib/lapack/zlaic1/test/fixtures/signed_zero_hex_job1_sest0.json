@@ -1,0 +1,14 @@
+{
+  "name": "signed_zero_hex_job1_sest0",
+  "sestpr": [
+    "3FF1E3779B97F4A8"
+  ],
+  "s": [
+    "3FDC9F25C5BFEDD9",
+    "0000000000000000"
+  ],
+  "c": [
+    "0000000000000000",
+    "3FEC9F25C5BFEDD9"
+  ]
+}

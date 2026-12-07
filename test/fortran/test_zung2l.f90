@@ -1,6 +1,8 @@
 program test_zung2l
   use test_utils
   implicit none
+  double precision :: nz
+  double precision :: bits_r(32)
 
   integer, parameter :: NMAX = 4
   integer :: M, N, K, LDA, INFO
@@ -112,5 +114,35 @@ program test_zung2l
   call begin_test('zung2l_N0')
   call print_int('info', INFO)
   call end_test()
+
+  ! Signed zeros (ticket 0152): A(M-N+II,II) = ONE - TAU(I) keeps ONE's +0 imaginary part
+  nz = -0.0d0
+  A = (0.0d0, 0.0d0)
+  A(1,2) = dcmplx(0.5d0, nz)
+  TAU(1) = dcmplx(1.25d0, 0.0d0)
+  TAU(2) = dcmplx(0.5d0, 0.0d0)
+  call zung2l(2, 2, 2, A, NMAX, TAU, WORK, INFO)
+  call begin_test('zung2l_signed_zeros')
+  bits_r(1) = A_r(1); bits_r(2) = A_r(2); bits_r(3) = A_r(3); bits_r(4) = A_r(4)
+  bits_r(5) = A_r(2*NMAX+1); bits_r(6) = A_r(2*NMAX+2); bits_r(7) = A_r(2*NMAX+3); bits_r(8) = A_r(2*NMAX+4)
+  call print_bits('A', bits_r, 8)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program test_zung2l

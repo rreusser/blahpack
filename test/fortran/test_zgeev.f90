@@ -138,4 +138,39 @@ program test_zgeev
   call print_array('VL', VL_r, 2*N*N)
   call end_test()
 
+  ! Signed zeros: A = [ 1, -3; 0, 2 ] (real) gives VR(:,2) with its largest
+  ! entry negative real, so TMP = CONJG( VR(K,I) ) / SQRT( ... ) divides
+  ! ( -x, -0 ) by ( d, +0 ). Bits of W and of the columns of VL and VR.
+  N = 2
+  A = (0.0d0, 0.0d0)
+  A(1,1) = dcmplx(1.0d0, 0.0d0)
+  A(1,2) = dcmplx(-3.0d0, 0.0d0)
+  A(2,2) = dcmplx(2.0d0, 0.0d0)
+  call ZGEEV('V', 'V', N, A, NMAX, W, VL, NMAX, VR, NMAX, WORK, LWORK, RWORK, INFO)
+  call begin_test('signed_zeros_normalize')
+  call print_int('info', INFO)
+  call print_bits('w', W_r, 2*N)
+  call print_bits('vl1', VL_r(1:2*N), 2*N)
+  call print_bits('vl2', VL_r(2*NMAX+1:2*NMAX+2*N), 2*N)
+  call print_bits('vr1', VR_r(1:2*N), 2*N)
+  call print_bits('vr2', VR_r(2*NMAX+1:2*NMAX+2*N), 2*N)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine print_bits
+
 end program

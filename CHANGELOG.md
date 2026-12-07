@@ -75,11 +75,14 @@ an entry: [docs/changelog.md](docs/changelog.md).
   the last bit. The modulus now matches the reference bit for bit, and is
   `Infinity` when either part is infinite, even when the other is NaN.
 - `zlahqr`, `zhgeqz` and `zlaesy`, and through them `zhseqr`, `zgees`,
-  `zgeev`, `zgges`, `zggev` and `zggevx`: computed complex square roots and
-  real-times-complex products without the sign of a zero imaginary part, so
-  on real-valued matrices stored as complex they could return the conjugate
-  Schur form, eigenvectors or rotations of the reference's (and differ in
-  the last bit elsewhere). `zlaesy` also wrote zeros to `cs1` and `sn1` when
+  `zgeev`, `zgges`, `zggev` and `zggevx`: computed complex square roots
+  without the sign of a zero imaginary part, so on real-valued matrices
+  stored as complex they could return the conjugate Schur form, eigenvectors
+  or rotations of the reference's (and differ in the last bit elsewhere). A
+  real times a complex value is still computed componentwise, which can
+  differ from the reference in the sign of a zero part and so, on such
+  matrices, still select the conjugate result; every nonzero value is the
+  reference's. `zlaesy` also wrote zeros to `cs1` and `sn1` when
   the eigenvector norm is below its threshold, where the reference returns
   `sn1` and leaves `cs1` as given, and wrote `evscal` when `b` is zero, which
   the reference leaves as given.
@@ -92,8 +95,8 @@ an entry: [docs/changelog.md](docs/changelog.md).
   `ztgsna`, `zhetrf`, `zhetrf_rk`, `zhetrf_rook`, `zhesv` and `zhesvx`: divided
   complex numbers by squaring the divisor, so for matrices with entries near
   `1e160` they returned NaN, and near `1e-160` results that were wrong in the
-  fourth digit, where the reference returns the solution. Complex divisions now
-  match the reference bit for bit.
+  fourth digit, where the reference returns the solution. Divisions of one
+  complex number by another now match the reference bit for bit.
 - `zhetrs`, `zhetrs2`, `zhetrs_3`, `zhetrs_rook` and `zhptrs`: ignored the
   imaginary part of the diagonal of a 2×2 pivot block, so with a factor whose
   diagonal is not exactly real the solution differed from the reference.
@@ -113,8 +116,30 @@ an entry: [docs/changelog.md](docs/changelog.md).
   inverse could differ from the reference in the last bit.
 - `zlatdf`: with `ijob = 2` and a `Z` whose entries are near `1e200` or
   larger, returned finite `RHS` and `RDSUM` where the reference returns NaN.
-- `zlarscl2`: dividing by a zero entry of `D` gave infinities where the
-  reference gives NaN.
+- `zhpgst`, and through it `zhpgv` and `zhpgvx`: with `itype = 1` and
+  `uplo = 'upper'`, set the imaginary part of each diagonal entry of the
+  reduced matrix to zero, where the reference keeps the rounding-level value
+  of `( AP(JJ) - ZDOTC )/BJJ`.
+- `ztgevc`: the right-eigenvector back-substitution added `CA*S - CB*P` as
+  one term where the reference adds `CA*S` and then subtracts `CB*P`, so
+  eigenvectors could differ from the reference in the last bit.
+- `zla_lin_berr`, and through it `zla_gerfsx_extended`,
+  `zla_gbrfsx_extended`, `zla_herfsx_extended` and `zla_porfsx_extended`:
+  added the safe minimum to `|re( res )|` before `|im( res )|` where the
+  reference adds it to their sum, so for residuals near the underflow
+  threshold `berr` could differ from the reference in the last bit.
+- `zlarfx`: with `M = 1` (`side = 'left'`) or `N = 1` (`side = 'right'`),
+  computed `1 - tau*v(1)*conj( v(1) )` as `1 - tau*|v(1)|^2`, so the result
+  could differ from the reference in the last bits.
+- `zung2r`, `zung2l`, `zungl2`, `zungr2`, `zlarf1f`, `zlarf1l`, `zlarfx` and
+  `zlatdf`: a complex constant minus or plus a complex value (`1 - tau`) gave
+  its imaginary part the sign of the value's zero where the reference keeps
+  the constant's +0. `zlar1v` set every imaginary part of `Z` to +0 where the
+  reference's are mostly -0.
+- `zrotg`: with nonzero `a` and `b`, formed `conj( b )*a` before dividing by
+  the norm where the reference divides first, so `s` could differ from the
+  reference in the last bit; with `a = 0` and a real `b`, the imaginary part
+  of `s` was +0 where the reference gives -0.
 - `dsbgst`, and through it `dsbgv` and `dsbgvx`: with `uplo = 'upper'`,
   `kb >= 2` and `N` larger than about `4*ka`, rotated against the wrong column
   of `AB`, so the reduced matrix, `X`, and the eigenvalues and eigenvectors of

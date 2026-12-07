@@ -2,6 +2,10 @@ program test_zlatrs
   use test_utils
   use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_positive_inf
   implicit none
+  ! Signed-zero case (ticket 0152).
+  double precision :: nz, di
+  integer :: isz
+  character(len=8) :: sznm
   integer, parameter :: NMAX = 4
   complex*16 :: A(NMAX, NMAX), x(NMAX)
   double precision :: x_r(2*NMAX), A_r(2*NMAX*NMAX)
@@ -1190,7 +1194,74 @@ program test_zlatrs
       -1.5447003991345802d+295, 2.7913300653511824d+305, 2.5808068444353775d+296, &
       -5.535626492231212d+295 /))
 
+
+  ! Signed zeros (ticket 0152): gfortran forms A(J,J)*TSCAL and -X(J)*TSCAL as
+  ! complex products with ( TSCAL, +0 ). Off-diagonals near 1e150 force the
+  ! careful solve; the diagonal's imaginary part is +0 (_p) or -0 (_m) and x
+  ! has -0 imaginary parts. Printed as IEEE bit patterns.
+  nz = -0.0d0
+  n = 3
+  call begin_test('signed_zeros')
+  do isz = 1, 2
+    if (isz == 1) then
+      di = 0.0d0
+    else
+      di = nz
+    end if
+    do iu = 1, 2
+      cu = 'U'
+      if (iu == 2) cu = 'L'
+      do it = 1, 3
+        ct = 'N'
+        if (it == 2) ct = 'T'
+        if (it == 3) ct = 'C'
+        do idg = 1, 2
+          cdg = 'N'
+          if (idg == 2) cdg = 'U'
+          A = (0.0d0, 0.0d0)
+          do ik = 1, 3
+            A(ik, ik) = dcmplx(2.0d0, di)
+          end do
+          if (iu == 1) then
+            A(1,2) = dcmplx(1.0d150, 0.0d0)
+            A(1,3) = dcmplx(1.0d150, 0.0d0)
+            A(2,3) = dcmplx(-1.0d150, 0.0d0)
+          else
+            A(2,1) = dcmplx(1.0d150, 0.0d0)
+            A(3,1) = dcmplx(1.0d150, 0.0d0)
+            A(3,2) = dcmplx(-1.0d150, 0.0d0)
+          end if
+          x(1) = dcmplx(1.0d0, nz)
+          x(2) = dcmplx(2.0d0, nz)
+          x(3) = dcmplx(3.0d0, nz)
+          cnorm = 0.0d0
+          call zlatrs(cu, ct, cdg, 'N', n, A, NMAX, x, scale, cnorm, info)
+          sznm = 'x_' // cu // ct // cdg // '_p'
+          if (isz == 2) sznm = 'x_' // cu // ct // cdg // '_m'
+          call print_bits(trim(sznm), x_r, 6)
+        end do
+      end do
+    end do
+  end do
+  call end_test()
+
 contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
+
 
   double precision function urand()
     ! Park-Miller minimal standard LCG, uniform in (0, 1).

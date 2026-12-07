@@ -1,9 +1,10 @@
 ---
 id: 0149
 title: Local complex square roots ignore the sign of a zero imaginary part
-status: open
+status: resolved
 area: base
 opened: 2026-12-07
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -28,3 +29,7 @@ Found by the ticket 0143 sweep (2026-12-07).
 node -e "import('./lib/lapack/zlahqr/lib/base.js')" # csqrt is module-private: compare a Fortran SQRT((-4d0,-0d0)) with the local copies' branch for im === 0
 grep -n "csqrt\|negDetI >= 0" lib/lapack/{zlahqr,zlaesy,zlaqr0,zlaqr4,zhgeqz}/lib/base.js
 ```
+
+## Resolution
+
+Fixed in 963bb8ea57. cmplx.sqrtTo (lib/cmplx.js) is the one complex square root: macOS libm's csqrt in its operation order (fma on the real part, emulated by util.fmaSquare), C99 Annex G special values, branch chosen by the sign bit of the real part. It matches gfortran's SQRT bit for bit on 3681 cases (test/fortran/test_complex_abs_sqrt.f90), signed zeros and constructed rounding ties included. zlahqr, zlaesy and zhgeqz use it in place of their local copies, each with gfortran regression tests on a zero imaginary part of either sign. Fixing the square root exposed componentwise real*complex arithmetic in the same modules; they now use cmplx.rmulRe/rmulIm, and the remaining modules are ticket 0152. Rule blahpack/no-local-complex-sqrt rejects new local square roots. Left open: zlaqr0/zlaqr4's unreachable fallback (ticket 0151). LEARNINGS 2026-12-07.

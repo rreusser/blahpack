@@ -18,6 +18,7 @@ To close it: find a finite input on which ZLAHQR fails to converge within its it
 
 - `lib/lapack/zlaqr0/lib/base.js` and `lib/lapack/zlaqr4/lib/base.js`, the `if ( ks >= kbot )` branch: `const aaR = Hv[ ... ] / sR;` and the rest.
 - Value-mutant run of the 0143 sweep (2026-12-07): 7 survivors in each module on these lines (deleted divisions and `kbot - 1` -> `kbot`), none killable by a known input.
+- 2026-12-07 (ticket 0149 work): the same branch holds `RTDISC = SQRT( -DET )`, written as a local textbook square root that ignores the sign of a zero imaginary part. It stays, with the divisions, until the branch is reachable; rule `blahpack/no-local-complex-sqrt` exempts these two files citing this ticket. A further 6.8 million small structured matrices (n = 2..8: entries from {0, ±1, ±i, 2, 0.5, 1+i, ±0.75, 3}, unitary Hessenberg matrices with a corner phase in 24 steps, negacyclic matrices, whose real shifts are equidistant from each conjugate eigenvalue pair) never made ZLAHQR fail: the exceptional shifts move the iterate off the symmetric case, and the complex Wilkinson shifts of the resulting 2x2 blocks then converge.
 
 ## Reproduce
 

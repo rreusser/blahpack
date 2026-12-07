@@ -300,7 +300,7 @@ If $s = 1$, D(k) overwrites `A(k,k)`, and v overwrites `A(k+1:n,k)`. If $s = 2$,
 ## See also
 
 -   Other precisions: [`dsytf2_rook`](../dsytf2_rook), [`zsytf2_rook`](../zsytf2_rook)
--   Calls: [`izamax`](../../blas/izamax), [`zdscal`](../../blas/zdscal), [`zher`](../../blas/zher), [`zswap`](../../blas/zswap)
+-   Calls: [`dlapy2`](../dlapy2), [`izamax`](../../blas/izamax), [`zdscal`](../../blas/zdscal), [`zher`](../../blas/zher), [`zswap`](../../blas/zswap)
 -   Called by: [`zhetrf_rook`](../zhetrf_rook)
 
 </section>

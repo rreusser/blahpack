@@ -3,6 +3,7 @@ program test_zlaesy
   implicit none
 
   complex*16 :: A, B, C, RT1, RT2, EVSCAL, CS1, SN1
+  double precision :: NZ
   double precision :: rt1_r(2), rt2_r(2), evscal_r(2), cs1_r(2), sn1_r(2)
   equivalence (RT1, rt1_r)
   equivalence (RT2, rt2_r)
@@ -211,5 +212,68 @@ program test_zlaesy
   call print_array('cs1', cs1_r, 2)
   call print_array('sn1', sn1_r, 2)
   call end_test()
+
+  ! Tests 16-19 (ticket 0149): each SQRT site of ZLAESY with an argument on which
+  ! a hand-written complex square root parts from gfortran's COMPLEX*16 SQRT: a
+  ! negative real argument whose zero imaginary part carries a sign, and ordinary
+  ! arguments where the rounding differs. Inputs and outputs are printed as hex bit
+  ! patterns so -0 survives.
+  NZ = SIGN(0.0D0, -1.0D0)
+
+  ! SQRT((T/Z)**2+(B/Z)**2) = SQRT((-0.75,-0)): the root takes the negative imaginary branch
+  call bits_case('sqrt_disc_neg_zero_imag', DCMPLX(0.0D0, 0.0D0), DCMPLX(0.0D0, -1.0D0), DCMPLX(1.0D0, 0.0D0))
+
+  ! SQRT((-1.25,-0)) = (0,-1.118...): RT1 = S-T = (-0,1.618...), RT2 = S+T = (+0,-0.618...)
+  call bits_case('sqrt_disc_signed_zero_rt', DCMPLX(NZ, 0.0D0), DCMPLX(0.0D0, -1.0D0), DCMPLX(NZ, 1.0D0))
+
+  ! |SN1| > 1: general complex argument, last-bit rounding of the root
+  call bits_case('sqrt_sn1_large_rounding', DCMPLX(0.0D0, 0.0D0), DCMPLX(4.0D0, 1.0D0), DCMPLX(2.0D0, -1.0D0))
+
+  ! |SN1| <= 1: SQRT(CONE+SN1*SN1), last-bit rounding of the root
+  call bits_case('sqrt_sn1_small_rounding', DCMPLX(0.0D0, 1.0D0), DCMPLX(0.0D0, 2.0D0), DCMPLX(1.0D0, 0.0D0))
+
+  ! Tests 20-23 (ticket 0152): gfortran's mixed real/complex arithmetic around the SQRT
+  ! sites. A real operand is promoted to (x, +0), so the signs of zeros follow the full
+  ! complex operation, not the componentwise one.
+
+  ! S = (A+C)*HALF and T = (A-C)*HALF multiply by (0.5, +0): Im S = -0*0.5 + 0*0 = +0
+  call bits_case('half_multiply_signed_zero', DCMPLX(0.0D0, NZ), DCMPLX(0.0D0, -1.0D0), DCMPLX(0.0D0, 0.0D0))
+
+  ! T = Z*SQRT(...) multiplies by (Z, +0): Im T = Z*(-0) + 0*x = +0
+  call bits_case('z_multiply_signed_zero', DCMPLX(-1.0D0, NZ), DCMPLX(0.0D0, -0.5D0), DCMPLX(0.0D0, NZ))
+
+  ! (ONE/TABS)**2 + (SN1/TABS)**2: real plus complex has imaginary part 0 + (-0) = +0,
+  ! so SQRT((-0.93..., +0)) takes the positive imaginary root
+  call bits_case('real_plus_complex_signed_zero', DCMPLX(0.0D0, 0.0D0), DCMPLX(0.0D0, 0.5D0), DCMPLX(2.0D0, 0.0D0))
+
+  ! EVNORM < THRESH: only EVSCAL is set; SN1 keeps (RT1-A)/B and CS1 is not assigned
+  call bits_case('evnorm_below_thresh_sn1', DCMPLX(0.0D0, NZ), DCMPLX(0.0D0, -1.0D0), DCMPLX(2.0D0, NZ))
+
+contains
+
+  subroutine bits_case(name, AA, BB, CC)
+    character(*), intent(in) :: name
+    complex*16, intent(in) :: AA, BB, CC
+    complex*16 :: R1, R2, EV, C1, S1
+    integer(8) :: bits(16)
+    integer :: k
+    ! Outputs start at (12345, 12345) so one the routine leaves unassigned shows as such
+    R1 = (12345.0D0, 12345.0D0)
+    R2 = R1
+    EV = R1
+    C1 = R1
+    S1 = R1
+    call ZLAESY(AA, BB, CC, R1, R2, EV, C1, S1)
+    bits(1:2) = transfer(AA, bits(1:2))
+    bits(3:4) = transfer(BB, bits(1:2))
+    bits(5:6) = transfer(CC, bits(1:2))
+    bits(7:8) = transfer(R1, bits(1:2))
+    bits(9:10) = transfer(R2, bits(1:2))
+    bits(11:12) = transfer(EV, bits(1:2))
+    bits(13:14) = transfer(C1, bits(1:2))
+    bits(15:16) = transfer(S1, bits(1:2))
+    write(*,'(A,A,A,15(A,Z16.16,A,","),A,Z16.16,A,A)') '{"name":"', trim(name), '","bits":[', &
+      ('"', bits(k), '"', k = 1, 15), '"', bits(16), '"', ']}'
+  end subroutine
 
 end program

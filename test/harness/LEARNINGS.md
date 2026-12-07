@@ -3379,3 +3379,37 @@ Keep entries short. Newest first.
 - **Bug class**: a defensive guard added to a translation, which changes behaviour exactly in the case it claims never happens.
 - **What allowed it**: no test reached the guard, and the line was never mutation-tested until the sweep changed it.
 - **Where else**: `grep -rn "unreachable\|cannot happen\|never happen" lib/*/*/lib/base.js` lists comments that justify code the reference lacks. Each such comment should be checked against the reference.
+
+## 2026-12-07 — util.hypot (the complex ABS of every z-routine) was sqrt( x*x + y*y ), which differs from gfortran's ABS in the last bit for 5.4% of ordinary inputs; gfortran's ABS is macOS libm's cabs, sqrt( fma( b, b, a*a ) ) with a >= b, which is not correctly rounded either; ticket 0150
+
+- **Found by**: ticket 0150 (zlahqr fixtures that could be compared only to rounding), then a direct comparison with gfortran. Not the harness.
+- **Reproduce**: complex scalar, no storage scheme. `ABS( (2/3, 1/3) )` is `0x3FE7D9F4CF754634` in gfortran (`-O2 -ffp-contract=off`), and the old util.hypot gave `...635`. On a million LCG pairs in [-2, 2]^2 (seed 12345):
+
+  | Candidate | Differences from gfortran |
+  |---|---|
+  | old util.hypot (naive in range) | 54,422 |
+  | correctly rounded | 156,979 |
+  | fdlibm `hypot` | 102,883 |
+  | `Math.hypot` | 376,312 |
+  | `sqrt( fma( b, b, a*a ) )`, `a = max` | 0 |
+
+  gfortran compiles `ABS( Z )` to a call to `cabs`, and `SQRT( Z )` to `csqrt` (`gfortran -S`).
+- **Root cause**: the port assumed libm's `hypot` was the naive square root, from one value that agreed (ticket 0146). Fixed: `lib/util.js` `hypot` is `sqrt( fmaSquare( b, a*a ) )`, with the fused multiply-add emulated by Dekker's product, two-sum, and a correction when the low part of the sum lands exactly on a rounding midpoint. It is rescaled by `2^±600` outside `[2^-450, 2^500]`. It matches gfortran on 3 million pairs across the whole exponent range, on 600 constructed midpoints and on every special value (`test/fortran/test_complex_abs_sqrt.f90`). It costs about 4.4 ns per call, against 1.1 ns for the naive form and 8.3 ns for `Math.hypot`. A data-dependent swap of `a` and `b` cost 3 ns of that from branch misprediction, so the function uses `Math.max`/`Math.min`. An infinite part now gives Infinity even with a NaN part, as `cabs` does.
+- **Bug class**: a runtime intrinsic assumed to be the textbook formula. The reference's arithmetic includes the platform libm the fixtures were generated with.
+- **What allowed it**: tolerance comparisons; the one bit-exact check happened to agree.
+- **Where else**: complex `SQRT` (the next entry), and `EXP`, `LOG` and `**` of complex values, if a translated routine ever uses them (none do today). On another platform (glibc) the fixtures, and so these helpers, would differ: they are pinned to the macOS libm the fixtures come from. zhetf2, zhetf2_rk and zhetf2_rook used util.hypot for the reference's `DLAPY2`, a different formula (`W*SQRT( 1+(Z/W)**2 )`); they now call the dlapy2 module (tests `dlapy2_upper_3x3`, `dlapy2_lower_3x3`, which fail on the old code).
+
+## 2026-12-07 — zlahqr, zlaesy and zhgeqz computed complex square roots with local textbook copies that ignore the sign of a zero imaginary part, take a real part of -0 as positive, and round differently from libm's csqrt; zlahqr also translated TEMP = ONE - T1 (ONE complex) as -t1i where gfortran computes 0 - t1i; tickets 0149, 0152
+
+- **Found by**: ticket 0149 (the ticket 0143 sweep), then a direct comparison with gfortran. Not the harness.
+- **Reproduce**: complex scalar. `SQRT( (-4, -0) )` is `(0, -2)` in gfortran, and the local copies gave `(0, 2)`. On a million pairs in [-2, 2]^2, the textbook form with the exact libm modulus still differed in 13,309 cases. libm's `csqrt` is `t = sqrt( ( |x| + sqrt( fma( x, x, y*y ) ) ) / 2 )`, with the fused multiply-add squaring the real part rather than the larger one (0 differences in 3 million). It returns `( t, y/(2t) )` when the sign bit of `x` is clear and `( |y|/(2t), ±t )` when it is set, with the sign from the sign bit of `y`. The module cases are in each module's tests, citing ticket 0149.
+- **Root cause**: three local `csqrt` helpers written from the textbook formula, with an `im === 0` shortcut. Fixed: `cmplx.sqrtTo( out, oo, re, im )` in `lib/cmplx.js` is the one complex square root, checked bit for bit on 3,681 gfortran cases, and allocation-free. zlahqr also passed `0.0` for the imaginary part of `H(I,I-1)` to the second square root, where the reference passes the stored value. `TEMP = ONE - T1`: gfortran keeps `ONE`'s +0 imaginary part and subtracts (`DIMAG( ONE - (0.5, 0) )` is +0), and the port negated (-0). Fixed to `0.0 - t1i`.
+- **Bug class**: an arithmetic primitive copied per module rather than shared, and a complex constant folded into a negation that drops its signed zero.
+- **What allowed it**: no test fed real-valued data stored as complex with signed-zero imaginary parts through these paths. Results agreed to rounding.
+- **Second finding, mixed real/complex arithmetic** (ticket 0152): once the square root honored signed zeros, the modules' componentwise real-times-complex products fed it the wrong-signed zero. gfortran converts the real to `( r, +0 )` and multiplies fully: `( x*r - y*0, x*0 + y*r )`. A real plus a complex is `( r + x, 0 + y )`. With only the square root fixed, zhgeqz took the other branch, giving the conjugate Schur form, in 129 of 300 random real 2x2 pencils with ±0 imaginary parts that the old code had right. zlaesy and zlahqr showed the same pattern (685 of 13,302 zlaesy inputs; 48 of 3,000 zlahqr cases). Fixed with `cmplx.rmulRe` / `rmulIm` and `0.0 + y`. Checked against gfortran drivers of the reference routines:
+  - zlaesy: 13,302 of 13,302 bit for bit.
+  - zlahqr: all of about 33,000 but one, which is zlarfg's SIGN of -0 (ticket 0153).
+  - zhgeqz: every random complex pencil, and all but 19 of 4,000 real and mixed pencils (n = 2 to 5), which come from zlartg's componentwise complex/real division (ticket 0152).
+
+  zhgeqz also summed its inline rotations' four real terms in another order, and read `-DCONJG( S )*H` as `(-conj S)*H` where Fortran parses `-( DCONJG( S )*H )`. Both are fixed (`rotPair`).
+- **Where else**: zlaqr0 and zlaqr4 keep a local `SQRT( -DET )` in a fallback branch no input is known to reach (ticket 0151). Rule `blahpack/no-local-complex-sqrt` rejects new copies. The `ONE - X` pattern may be in other modules (ticket 0152: 45 candidate lines). zlaic1 and zlatdf take complex square roots whose argument always has a +0 imaginary part, where `Math.sqrt` agrees bit for bit.

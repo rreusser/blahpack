@@ -5,16 +5,18 @@ Disallow computing the modulus of a complex number as `Math.sqrt( re*re + im*im 
 **Files:** every module source file
 
 Fortran's `ABS( Z )` of a COMPLEX value is a scaled modulus (gfortran calls
-`cabs`, which is `hypot`), and so is LAPACK's `DLAPY2`. Squaring first returns
-0 when both parts are below about 1e-154 and Infinity when either is above
-about 1e154, where the reference returns the modulus. A routine that divides by
-it then produces Infinity or NaN, often with `info = 0`: zlahqr's
-`RTEMP = ABS( H(I,I-1) )` made zgees return NaN for every input of norm below
-1e-139 (tickets 0026, 0142; `test/harness/LEARNINGS.md`, 2026-12-04). Use
-`hypot( re, im )` from `lib/util.js`. It returns the naive form's result bit for
-bit wherever squaring is safe, at about the naive form's cost, and rescales by an
-exact power of two otherwise. stdlib's `hypot` and `Math.hypot` cost about twelve
-times as much per call.
+libm's `cabs`). Squaring first returns 0 when both parts are below about
+1e-154 and Infinity when either is above about 1e154, where the reference
+returns the modulus. A routine that divides by it then produces Infinity or
+NaN, often with `info = 0`: zlahqr's `RTEMP = ABS( H(I,I-1) )` made zgees
+return NaN for every input of norm below 1e-139 (tickets 0026, 0142;
+`test/harness/LEARNINGS.md`, 2026-12-04). Use `hypot( re, im )` from
+`lib/util.js`. It matches gfortran's `ABS` bit for bit: `sqrt( fma( b, b, a*a
+) )` with `a` the larger part, the fused multiply-add emulated, rescaled by an
+exact power of two outside `[2^-450, 2^500]` (ticket 0150). It costs about 4 ns
+per call, about four times the naive form; the naive form differs from the
+reference in the last bit for about 5% of ordinary inputs. LAPACK's `DLAPY2` is
+a different formula: translate its calls with the `dlapy2` module.
 
 The rule matches only when the two squared operands are the real and imaginary
 parts of one complex value, recognized by shape:
@@ -30,8 +32,8 @@ faithful translation and does not match, nor does a sum of more than two
 squares or a quadratic-formula root.
 
 The rule also rejects a two-argument `Math.hypot( re, im )`: it differs from
-the reference's ABS (libm `hypot`, as `util.hypot` computes it) in the last bit
-for ordinary inputs (ticket 0146), at about twelve times the cost.
+the reference's ABS in the last bit for about 38% of ordinary inputs (ticket
+0146), and costs about twice as much as `util.hypot`.
 
 **Not covered:** a squared modulus stored in a variable and passed to
 `Math.sqrt` on a later line. Complex division written as

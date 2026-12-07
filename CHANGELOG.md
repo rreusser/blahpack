@@ -10,6 +10,25 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- Every complex routine that takes the modulus of a complex number (the
+  complex norms such as `zlange` and `zlanhe`, balancing, pivoting, and the
+  eigenvalue and Schur routines): the modulus differed from the reference's
+  in the last bit for about 5% of ordinary inputs, so results could differ in
+  the last bit. The modulus now matches the reference bit for bit, and is
+  `Infinity` when either part is infinite, even when the other is NaN.
+- `zlahqr`, `zhgeqz` and `zlaesy`, and through them `zhseqr`, `zgees`,
+  `zgeev`, `zgges`, `zggev` and `zggevx`: computed complex square roots and
+  real-times-complex products without the sign of a zero imaginary part, so
+  on real-valued matrices stored as complex they could return the conjugate
+  Schur form, eigenvectors or rotations of the reference's (and differ in
+  the last bit elsewhere). `zlaesy` also wrote zeros to `cs1` and `sn1` when
+  the eigenvector norm is below its threshold, where the reference returns
+  `sn1` and leaves `cs1` as given, and wrote `evscal` when `b` is zero, which
+  the reference leaves as given.
+- `zhetf2`, `zhetf2_rk` and `zhetf2_rook`, and through them `zhetrf`,
+  `zhetrf_rk`, `zhetrf_rook` and the solvers built on them: for a 2×2 pivot
+  used the modulus of the off-diagonal entry where the reference uses
+  `DLAPY2`, so the factor could differ in the last bit.
 - `zgttrf`, `zgtts2`, `zlatdf`, `zlahef`, `zlahef_rk` and `zlahef_rook`, and
   through them `zgttrs`, `zgtsvx`, `zgtcon`, `zgtrfs`, `ztgsy2`, `ztgsyl`,
   `ztgsna`, `zhetrf`, `zhetrf_rk`, `zhetrf_rook`, `zhesv` and `zhesvx`: divided

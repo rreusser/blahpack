@@ -158,7 +158,7 @@ If the elements of x are all zero and $\alpha$ is real, then $\tau = 0$ and H is
 ## See also
 
 -   Other precisions: [`dlarfgp`](../dlarfgp)
--   Calls: [`dlamch`](../dlamch), [`dlapy2`](../dlapy2), [`dlapy3`](../dlapy3), [`dznrm2`](../../blas/dznrm2), [`zdscal`](../../blas/zdscal), [`zscal`](../../blas/zscal)
+-   Calls: [`dlamch`](../dlamch), [`dlapy2`](../dlapy2), [`dlapy3`](../dlapy3), [`dznrm2`](../../blas/dznrm2), [`zdscal`](../../blas/zdscal), [`zladiv`](../zladiv), [`zscal`](../../blas/zscal)
 -   Called by: [`zgeqr2p`](../zgeqr2p), [`zunbdb1`](../zunbdb1), [`zunbdb2`](../zunbdb2), [`zunbdb3`](../zunbdb3), [`zunbdb4`](../zunbdb4)
 
 </section>

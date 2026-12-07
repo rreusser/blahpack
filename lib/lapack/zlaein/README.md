@@ -243,7 +243,7 @@ console.log( info ); // eslint-disable-line no-console
 ## See also
 
 -   Other precisions: [`dlaein`](../dlaein)
--   Calls: [`dzasum`](../../blas/dzasum), [`dznrm2`](../../blas/dznrm2), [`izamax`](../../blas/izamax), [`zdscal`](../../blas/zdscal), [`zlatrs`](../zlatrs)
+-   Calls: [`dzasum`](../../blas/dzasum), [`dznrm2`](../../blas/dznrm2), [`izamax`](../../blas/izamax), [`zdscal`](../../blas/zdscal), [`zladiv`](../zladiv), [`zlatrs`](../zlatrs)
 -   Called by: [`zhsein`](../zhsein)
 
 </section>

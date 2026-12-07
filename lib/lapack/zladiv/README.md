@@ -125,7 +125,7 @@ ZLADIV := X / Y, where X and Y are complex. The computation of X / Y will not ov
 
 -   Other precisions: [`dladiv`](../dladiv)
 -   Calls: [`dladiv`](../dladiv)
--   Called by: [`zhgeqz`](../zhgeqz), [`zlahqr`](../zlahqr), [`zlatbs`](../zlatbs), [`zlatps`](../zlatps), [`zlatrs`](../zlatrs), [`ztgevc`](../ztgevc), [`ztrsyl`](../ztrsyl)
+-   Called by: [`zhgeqz`](../zhgeqz), [`zlaein`](../zlaein), [`zlahqr`](../zlahqr), [`zlarfg`](../zlarfg), [`zlarfgp`](../zlarfgp), [`zlatbs`](../zlatbs), [`zlatps`](../zlatps), [`zlatrs`](../zlatrs), [`ztgevc`](../ztgevc), [`ztrsyl`](../ztrsyl)
 
 </section>
 

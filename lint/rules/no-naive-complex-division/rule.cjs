@@ -20,7 +20,7 @@
 // the zladiv/dladiv modules, which this rule exempts.
 
 var EXEMPT = /(^|\/)lib\/(cmplx(\.test)?\.js$|lapack\/(dladiv|zladiv)\/)/;
-var STDLIB_DIV = /(^@stdlib\/complex\/float64\/base\/div|^@stdlib\/math\/base\/ops\/cdiv)(\/|$)/;
+var STDLIB_DIV = /^@stdlib[/](complex[/]float64[/]base[/]div|math[/]base[/]ops[/]cdiv)([/]|$)/;
 
 var rule = {
 	'meta': {

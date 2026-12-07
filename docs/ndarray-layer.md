@@ -95,16 +95,45 @@ and enforcers when adopted.
 4. **In-place semantics stay.** `intent: in`/`inout` arrays are passed
    through and overwritten as in LAPACK.
 5. **Allocate pure outputs.** `intent: out` arrays (scaling vectors, `IPIV`,
-   eigenvalues, `TAU`) are allocated when absent and returned. A caller may
-   supply them in an `out` options object to reuse storage.
-6. **Return scalars in an object.** Scalar outputs and `info` come back
+   eigenvalues, `TAU`) are allocated when absent. A caller may supply them in
+   an `out` options object to reuse storage.
+6. **Return every result, and nothing else** (CONVENTIONS S15, ruled
+   2026-12-07, ticket 0154). The result object holds `info`, the scalar
+   outputs, and every array that holds a documented result on exit, keyed by
+   spec name, whether Fortran allocated it (`out`) or reused an input for it
+   (`inout`). `out` versus `inout` is where Fortran keeps a result, not
+   whether it is one:
+
+   | Routine | Result |
+   | --- | --- |
+   | `dgesv` | `{ info, A, IPIV, B }` (L and U in `A`, X in `B`) |
+   | `dsyev`, `jobz = 'compute-vectors'` | `{ info, A, w }` (eigenvectors in `A`) |
+   | `dsyev`, `jobz = 'no-vectors'` | `{ info, w }` (`A` is destroyed) |
+   | `dgesvd`, `jobu = 'overwrite'` | `{ info, A, s, U, VT }` (U in `A`; `U` has 0 rows) |
+   | `dgeev` | `{ info, WR, WI, VL, VR }` (`A` "has been overwritten") |
+
+   An array the reference leaves unspecified on exit ("destroyed", "has been
+   overwritten" with nothing said about what with) is scratch: it has no
+   public use, so it is never returned. Where that depends on the flags, the
+   key is present exactly when the flags make the array a result, and typed
+   optional. An `out` array the flags leave unreferenced is still returned,
+   with zero rows: it holds nothing, not garbage. A routine that returns one
+   of its arrays (`daxpy`'s `y`) returns that ndarray when it is the only
+   result array, and the object otherwise (`drot`, `dswap`: `{ x, y }`).
+
+   The strided and layout forms keep the reference's shape (S1, S10, S11):
+   this rule is the only place results are regrouped. Names stay the spec's
+   (`B`, not `X`); semantic names or trimmed views (`dgels`'s solution as
+   the first N rows of `B`) would be per-routine result shapes, which S10
+   rules out.
+7. **Return scalars in the same object.** Scalar outputs and `info` come back
    together, e.g. `{ info, ilo, ihi, lscale, rscale }`. A positive `info` is
    returned, not thrown: it is data (singular pivot, convergence failure
    count). Negative `info` cannot occur because the offset form validates first.
-7. **Allocate workspace internally.** Use the size the `<routine>.js` `null`
+8. **Allocate workspace internally.** Use the size the `<routine>.js` `null`
    branch already computes (D5c, W6), then call `strided.js` so the workspace
    guard (W3) still runs.
-8. **Options are unchanged.** Option strings stay positional, with the same
+9. **Options are unchanged.** Option strings stay positional, with the same
    vocabulary as the other two forms (N8).
 
 Two existing conventions make this zero-copy. Complex strides and offsets are
@@ -132,7 +161,7 @@ function zggbal( job, A, B, out = {} ) {
 	assertShape( rscale, [ N ], 'rscale' );
 	const ilo = new Int32Array( 1 );
 	const ihi = new Int32Array( 1 );
-	const WORK = new Float64Array( Math.max( 1, 6 * N ) ); // rule 7
+	const WORK = new Float64Array( Math.max( 1, 6 * N ) ); // rule 8
 	const info = zggbalStrided( job, N, // lib/lapack/zggbal/lib/strided.js
 		A.data, A.strides[ 0 ], A.strides[ 1 ], A.offset,
 		B.data, B.strides[ 0 ], B.strides[ 1 ], B.offset,
@@ -140,15 +169,19 @@ function zggbal( job, A, B, out = {} ) {
 		lscale.data, lscale.strides[ 0 ], lscale.offset,
 		rscale.data, rscale.strides[ 0 ], rscale.offset,
 		WORK, 1, 0 );
-	return { info, ilo: ilo[ 0 ], ihi: ihi[ 0 ], lscale, rscale }; // rule 6
+	return { info, A, B, ilo: ilo[ 0 ], ihi: ihi[ 0 ], lscale, rscale }; // rules 6–7
 }
 ```
+
+The sketch predates rule 6's present form: the generated `zggbal` returns
+`{ info, ilo, ihi, lscale, rscale }` until ticket 0154 lands, without the
+balanced `A` and `B`.
 
 ## Generating it
 
 Writing the layer by hand would repeat the same work across 900+ modules, so
 it should be generated from the spec (CLAUDE.md, "Automation-First"). The spec
-already has everything rules 1–8 need: each parameter's `role`, `dtype` and
+already has everything rules 1–9 need: each parameter's `role`, `dtype` and
 `intent`, and its `rows`/`cols`/`length` in JS terms. The `null`-workspace
 size rules live in each module's `lib/workspace.js` (step 5a), which the
 layout wrapper calls and the ndarray form will call too. A `bin/gen-ndarray.js`
@@ -362,7 +395,7 @@ runtime) or return plain ndarray-like objects.
 ## Open questions
 
 1. Naming: `lib/lapack/<routine>` (proposed) or another path.
-2. Should rule 6 offer a throwing variant for positive `info`, or leave that
+2. Should rule 7 offer a throwing variant for positive `info`, or leave that
    to callers?
 3. Should a reused-workspace hook (`out.work`) exist, or is internal
    allocation the whole contract for this layer?

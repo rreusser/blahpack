@@ -737,6 +737,15 @@ program test_dlarrd
     (/ 0.0d0 /), &
     (/ 0.0d0 /), &
     (/ 0 /))
+  ! Ticket 0118: the lower discard picks the first entry (IW = 1), three 1x1 blocks, a tie at 1.
+  call run_given('0118-discard-first', 'I', 'B', 3, &
+    0.0d0, 0.0d0, 2, 2, &
+    8.881784197001252d-16, 1.0d-3, 3, &
+    (/ 1.0d0, 1.0d0, 2.0d0, 2.0d0, 1.0d0, 1.0d0 /), &
+    (/ 1.0d0, 2.0d0, 1.0d0 /), &
+    (/ 0.0d0, 0.0d0, 0.0d0 /), &
+    (/ 0.0d0, 0.0d0, 0.0d0 /), &
+    (/ 1, 2, 3 /))
 
 
 contains

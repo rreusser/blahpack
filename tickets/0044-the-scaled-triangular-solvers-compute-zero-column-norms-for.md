@@ -1,9 +1,10 @@
 ---
 id: 0044
 title: The scaled triangular solvers compute zero column norms for a negative matrix stride
-status: open
+status: resolved
 area: base
 opened: 2026-11-18
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -39,3 +40,7 @@ for ( const [ s, o ] of [ [ 1, 0 ], [ -1, 5 ] ] ) {
 ## Evidence 2026-12-06 (dlaqtr)
 
 The same class outside the triangular solvers: `lib/lapack/dlaqtr/lib/base.js` passes its `strideX` to `idamax` (three sites), which, like reference BLAS, returns -1 for a stride ≤ 0. With a negative `strideX` the scaled solve reads `x[offsetX - strideX]` as its maximum and the result is wrong. The reference only calls dlaqtr with unit stride, so the ticket 0110 battery (2026-12-06) uses positive strides only. Found by the dlaqtr battery agent; not yet reproduced as a standalone case.
+
+## Resolution
+
+Fixed in 5ae972cb4b: dasum and dzasum returned 0 for a non-positive stride (the reference's INCX <= 0 return) and now walk any stride from offsetX like stdlib (lib/blas/{dasum,dzasum}/DIFFERENCES.md). d/z latrs, latps and latbs now give the same x, scale and CNORM at stride -1 as at +1, bit for bit, on well-scaled and rescaling inputs; each has a regression test that fails on the old kernels, and the asum validation tests include negative strides in their layout invariance. The dlaqtr evidence was not reproduced: on the inputs tried, strideX = -1 matched +1 both before and after the fix (idamax now walks negative strides either way). LEARNINGS 2026-12-06.

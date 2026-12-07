@@ -8,7 +8,28 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ## [Unreleased]
 
+### Changed
+
+- `dasum`, `dzasum`, `idamax` and `izamax`: a negative stride now walks
+  the vector, as in stdlib, instead of returning `0` (`dasum`, `dzasum`) or
+  `-1` (`idamax`, `izamax`) as reference BLAS does; a zero stride uses the
+  one element `N` times. Results for positive strides are unchanged.
+
 ### Fixed
+
+- Pivoting factorizations given a negative row stride (or, for the packed
+  routines, a negative packed stride): `dgetrf`, `zgetrf`, `dgbtrf`,
+  `dsytrf`, `zsytrf`, `zhetrf`, `dsptrf`, `zsptrf` and the rest of
+  their families found no pivot, read outside the matrix and returned NaN or
+  wrong factors with `info = 0`. They now match the positive-stride result.
+- `dlatrs`, `dlatps`, `dlatbs`, `zlatrs`, `zlatps` and `zlatbs` with
+  `normin = 'no'` and a negative matrix stride returned every column norm in
+  `CNORM` as `0`, and a wrong `x` when the solve needed rescaling.
+- `dlassq` and `zlassq` with a negative stride started past the end of the
+  vector and returned NaN, and so did the Frobenius norms built on them (for
+  example `dlangt( 'frobenius', ... )`).
+- `dlarrd` with `range = 'index'` and `offsetIBLOCK > 0` could overwrite
+  the element just before `IBLOCK` with `0`.
 
 - `dsteqr` and `zsteqr`, and through them `dsyev`, `dstev`, `dsbev`,
   `dspev`, `dpteqr`, `zheev`, `zhbev`, `zhpev` and the other symmetric and

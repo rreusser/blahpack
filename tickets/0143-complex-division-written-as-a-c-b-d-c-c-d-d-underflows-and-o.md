@@ -1,9 +1,10 @@
 ---
 id: 0143
 title: Complex division written as (a*c + b*d) / (c*c + d*d) underflows and overflows where gfortran's division does not
-status: open
+status: resolved
 area: base
 opened: 2026-12-05
+resolved: 2026-12-07
 ---
 
 ## Problem
@@ -27,3 +28,7 @@ So a complex tridiagonal system whose entries are all below about 1e-154 is fact
 ```bash
 grep -rnP "(den|rtemp|denom)\s*=\s*\(?\s*(\w+(?:\[[^\]]+\])?)\s*\*\s*\2\s*\)?\s*\+" lib --include=base.js
 ```
+
+## Resolution
+
+Fixed in 0d1fdcc43c. cmplx.divTo / divAt (lib/cmplx.js) are the one complex division: gfortran's Smith in its operation order, complex/real as division by (d, +0), checked bit for bit on 3000 gfortran cases (test/fortran/test_complex_division.f90), allocation-free and as fast as an inline copy (bench/bench-complex-division.mjs). A scan of the reference's COMPLEX*16 declarations found every division in the translated z-routines; all go through divTo/divAt, ZLADIV/DLADIV sites through their modules. Each changed module has gfortran regression tests that fail on the old code (extreme magnitudes for the sum-of-squares sites, signed zeros elsewhere). Rule blahpack/no-naive-complex-division rejects new sum-of-squares, reciprocal, local-Smith and allocating divisions. Left open elsewhere: zlaqr0/zlaqr4's untestable fallback (ticket 0151), complex square roots (0149), util.hypot vs libm (0150). LEARNINGS 2026-12-07.

@@ -325,4 +325,32 @@ program test_dlaic1
   call print_scalar('c', c_val)
   call end_test()
 
+  ! JOB=1, sest tiny, s1 <= s2 with ALPHA < 0 and |GAMMA/ALPHA| = 0.5:
+  ! the SIGN( ONE, ALPHA ) site gives a negative S of magnitude 1/SQRT(1.25)
+  j = 1
+  x(1) = 1.0d0
+  w(1) = -2.0d0
+  sest = 1.0d-20
+  gamma_val = 1.0d0
+  call dlaic1( 1, j, x, sest, w, gamma_val, sestpr, s, c_val )
+  call begin_test('job1_sest_tiny_alpha_neg')
+  call print_scalar('sestpr', sestpr)
+  call print_scalar('s', s)
+  call print_scalar('c', c_val)
+  call end_test()
+
+  ! JOB=2, sest tiny, s1 <= s2 with ALPHA < 0 and |GAMMA/ALPHA| = 0.5:
+  ! the SIGN( ONE, ALPHA ) site gives a negative C of magnitude 1/SQRT(1.25)
+  j = 1
+  x(1) = 1.0d0
+  w(1) = -2.0d0
+  sest = 1.0d-20
+  gamma_val = 1.0d0
+  call dlaic1( 2, j, x, sest, w, gamma_val, sestpr, s, c_val )
+  call begin_test('job2_sest_tiny_alpha_neg')
+  call print_scalar('sestpr', sestpr)
+  call print_scalar('s', s)
+  call print_scalar('c', c_val)
+  call end_test()
+
 end program test_dlaic1

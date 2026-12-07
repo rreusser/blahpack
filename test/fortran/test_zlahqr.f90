@@ -10,6 +10,7 @@ program test_zlahqr
   double precision :: Htmp(2*NMAX*NMAX), Ztmp(2*NMAX*NMAX)
   integer :: info, n, ilo, ihi, ldh, ldz, iloz, ihiz
   integer :: i, j
+  double precision :: zero, nz
 
   ldh = NMAX
   ldz = NMAX
@@ -542,6 +543,47 @@ program test_zlahqr
                Z, ldz, info)
 
   call begin_test('exceptional_shifts')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  ! ==================================================================
+  ! Test: the first reflector has ALPHA = ( -0, 0 ): ZLARFG's
+  ! BETA = -SIGN( DLAPY3( ALPHR, ALPHI, XNORM ), ALPHR ) follows the sign
+  ! bit of ALPHR, so BETA > 0 and V(2) = +0.5 (ticket 0153)
+  ! ==================================================================
+  n = 3
+  ilo = 1
+  ihi = 3
+  iloz = 1
+  ihiz = 3
+  zero = 0.0d0
+  nz = -zero
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+
+  H(1,1) = dcmplx(nz, nz)
+  H(2,1) = dcmplx(2.0d0, nz)
+  H(1,2) = dcmplx(3.0d0, nz)
+  H(2,2) = dcmplx(-1.0d0, zero)
+  H(3,2) = dcmplx(0.5d0, nz)
+  H(2,3) = dcmplx(nz, zero)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+
+  call begin_test('zlarfg_alphr_signed_zero')
   call print_int('info', info)
   call print_int('n', n)
   call print_array('w', W_r, 2*n)

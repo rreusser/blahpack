@@ -27,7 +27,7 @@ zbdsqr(
     U, LDU,
     C, LDC,
     RWORK
-) → integer
+) → info: integer
 ```
 
 | Parameter | Type | Description |
@@ -70,7 +70,7 @@ zbdsqr(
 
 </details>
 
-**Returns** `integer`: \|a\| \* sign(b)
+**Returns** `info: integer`: 0 on success, >0 if convergence failed
 
 **Throws**
 

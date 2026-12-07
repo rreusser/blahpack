@@ -189,6 +189,10 @@
 			"kind": "tool",
 			"why": "generator: data/fortran-signatures.json"
 		},
+		"bin/gen-fortran-sign-calls.mjs": {
+			"kind": "tool",
+			"why": "generator: data/fortran-sign-calls.json; --check needs the Fortran sources, which CI does not fetch"
+		},
 		"bin/gen_repl_txt.js": {
 			"kind": "tool",
 			"why": "generator: docs/repl.txt"
@@ -434,6 +438,10 @@
 		"npm:gen:fortran-signatures": {
 			"kind": "tool",
 			"why": "generator: data/fortran-signatures.json"
+		},
+		"npm:gen:fortran-sign-calls": {
+			"kind": "tool",
+			"why": "generator: data/fortran-sign-calls.json (SIGN/DSIGN call counts rule fortran-sign-copysign reads; needs the Fortran sources)"
 		},
 		"npm:gen:lwkopt": {
 			"kind": "tool",

@@ -2,7 +2,7 @@ program test_dlacon
   use test_utils
   implicit none
 
-  double precision :: v(10), x(10), est
+  double precision :: v(10), x(10), est, zero
   integer :: isgn(10), kase, n, i, j, iter
   integer, parameter :: lda = 10
   double precision :: a(lda,10)
@@ -139,5 +139,47 @@ program test_dlacon
   call print_scalar('est', est)
   call print_int('iterations', iter)
   call end_test()
+
+  ! Tests 6-7 (ticket 0153): X( I ) = SIGN( ONE, X( I ) ) and NINT( SIGN( ONE, X( I ) ) )
+  ! follow the sign bit, so an X( I ) = -0 handed back by the caller counts as negative.
+  ! N = 2, the caller hands back X1 after the first call, (1, 0) after the second and
+  ! X3 after the third. Printed as hex bit patterns: X1, X3, then X and EST after the
+  ! second and after the fourth call; ISGN and KASE as integers.
+  zero = 0.0d0
+  ! X1 = (-0, 3): ISGN = (-1, 1). X3 = (-0, 5): the sign vector repeats, so the
+  ! fourth call goes to the final stage (alternating vector, KASE = 1)
+  call seq_case('neg_zero_sign_vector_repeats', -zero, 3.0d0, -zero, 5.0d0)
+  ! X3 = (-0, -5): the sign of X(2) changes and EST grows, so X = (-1, -1), KASE = 2
+  call seq_case('neg_zero_sign_vector_update', -zero, 3.0d0, -zero, -5.0d0)
+
+contains
+
+  subroutine seq_case(name, x1a, x1b, x3a, x3b)
+    character(*), intent(in) :: name
+    double precision, intent(in) :: x1a, x1b, x3a, x3b
+    double precision :: vv(2), xx(2), ee
+    integer :: ig(2), ks, ig2(2), ks2, k
+    integer(8) :: bits(10)
+    ks = 0
+    ee = 0.0d0
+    call dlacon(2, vv, xx, ig, ee, ks)
+    xx(1) = x1a; xx(2) = x1b
+    bits(1) = transfer(xx(1), bits(1)); bits(2) = transfer(xx(2), bits(1))
+    call dlacon(2, vv, xx, ig, ee, ks)
+    bits(5) = transfer(xx(1), bits(1)); bits(6) = transfer(xx(2), bits(1))
+    bits(7) = transfer(ee, bits(1))
+    ig2 = ig
+    ks2 = ks
+    xx(1) = 1.0d0; xx(2) = 0.0d0
+    call dlacon(2, vv, xx, ig, ee, ks)
+    xx(1) = x3a; xx(2) = x3b
+    bits(3) = transfer(xx(1), bits(1)); bits(4) = transfer(xx(2), bits(1))
+    call dlacon(2, vv, xx, ig, ee, ks)
+    bits(8) = transfer(xx(1), bits(1)); bits(9) = transfer(xx(2), bits(1))
+    bits(10) = transfer(ee, bits(1))
+    write(*,'(A,A,A,I0,A,I0,A,I0,A,I0,A,I0,A,I0,A,9(A,Z16.16,A,","),A,Z16.16,A,A)') '{"name":"', trim(name), &
+      '","isgn2":[', ig2(1), ',', ig2(2), '],"kase2":', ks2, ',"isgn4":[', ig(1), ',', ig(2), '],"kase4":', ks, &
+      ',"bits":[', ('"', bits(k), '"', k = 1, 9), '"', bits(10), '"', ']}'
+  end subroutine
 
 end program

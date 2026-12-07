@@ -59,6 +59,10 @@ var SOURCE_RULES = {
 	// Every COMPLEX*16 square root goes through cmplx.sqrtTo (libm's csqrt,
 	// bit for bit, signed zeros included; ticket 0149).
 	'no-local-complex-sqrt': 'error',
+
+	// Every Fortran SIGN( A, B ) is util.copysign( A, B ), which follows the sign bit of B
+	// as gfortran does; hand-written forms take -0 (or +0) as the wrong sign (ticket 0153).
+	'fortran-sign-copysign': 'error',
 	'z-prefix-reinterpret': 'error',
 
 	// Workspace strategy: base.js/strided.js never allocate a problem-sized

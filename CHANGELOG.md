@@ -10,6 +10,31 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dsteqr` and `zsteqr`, and through them `dsyev`, `dstev`, `dsbev`,
+  `dspev`, `dpteqr`, `zheev`, `zhbev`, `zhpev` and the other symmetric and
+  Hermitian eigensolvers that call them: when two adjacent diagonal entries
+  were equal (a constant diagonal, for example), took a shift with the wrong
+  sign, so eigenvalues and eigenvectors could differ from the reference in the
+  last bits. `dsterf` did the same when a diagonal entry of `-0` sat next to
+  one of `+0`.
+- `dlarfg`, `zlarfg` and `zlarfgp`, and through them the QR, Hessenberg and
+  tridiagonal reductions and `zlahqr`: with `alpha` (for the complex
+  routines, its real part) equal to `-0`, `dlarfg` and `zlarfg` returned
+  `beta` and the reflector with the opposite sign to the reference, and
+  `zlarfgp` returned `tau` and the reflector differing in the last bit.
+- Routines that took a `-0` as positive where the reference follows its sign:
+  `dlartgp` with `g = 0` and `f = -0` returned `cs = 1`, not -1; `dlag2` with
+  `B(1,1)` or `B(2,2)` equal to `-0` returned `wr1` or `wr2` with the wrong
+  sign; `dlagts` (`job = -1` or `-2`) perturbed a `-0` diagonal entry to
+  `+tol`, not `-tol`; `dlacon` took a `-0` entry of the vector handed back
+  as positive, returning the wrong sign vector and possibly another estimate;
+  `dtgsen` (and so `dgges`) with `B(k,k) = -0` did not negate row `k` of `A`
+  and `B` and column `k` of `Q`; `dlaorhr_col_getrfnp2` and
+  `zlaunhr_col_getrfnp2` (and so `dorhr_col` and `zunhr_col`) with a `-0`
+  pivot returned `D(i)` and `U(i,i)` with the opposite sign; and
+  `dla_gbamv`, `dla_geamv`, `dla_syamv`, `zla_gbamv`, `zla_geamv`,
+  `zla_heamv` and `zla_syamv` perturbed an entry of `y` that was `-0` by
+  `+safe1`, not `-safe1`.
 - Every complex routine that takes the modulus of a complex number (the
   complex norms such as `zlange` and `zlanhe`, balancing, pivoting, and the
   eigenvalue and Schur routines): the modulus differed from the reference's

@@ -1,5 +1,8 @@
-{{alias}}( order, uplo, N, ncvt, nru, ncc, d, strideD, e, strideE, VT, LDVT, U, LDU, C, LDC, RWORK, strideRWORK )
-    Returns |a| with the sign of b (Fortran SIGN intrinsic).
+{{alias}}( order, uplo, N, ncvt, nru, ncc, d, strideD, e, strideE, VT, LDVT, U, LDU, C, LDC, RWORK )
+    Computes the singular values and, optionally, the right and/or left
+    singular vectors from the singular value decomposition (SVD) of a real
+    N-by-N (upper or lower) bidiagonal matrix B using the implicit
+    zero-shift QR algorithm.
 
     Parameters
     ----------
@@ -54,9 +57,6 @@
     RWORK: Float64Array
         `RWORK`.
 
-    strideRWORK: integer
-        stride length for `RWORK`.
-
     Returns
     -------
     out: Float64Array
@@ -67,9 +67,11 @@
     // TODO: Add examples
 
 
-{{alias}}.strided( uplo, N, ncvt, nru, ncc, d, strideD, offsetD, e, strideE, offsetE, VT, strideVT1, strideVT2, offsetVT, U, strideU1, strideU2, offsetU, C, strideC1, strideC2, offsetC, RWORK, strideRWORK, offsetRWORK )
-    Returns |a| with the sign of b (Fortran SIGN intrinsic) using
-    alternative indexing semantics.
+{{alias}}.strided( uplo, N, ncvt, nru, ncc, d, strideD, offsetD, e, strideE, offsetE, VT, strideVT1, strideVT2, offsetVT, U, strideU1, strideU2, offsetU, C, strideC1, strideC2, offsetC, RWORK, strideRWork, offsetRWork )
+    Computes the singular values and, optionally, the right and/or left
+    singular vectors from the singular value decomposition (SVD) of a real
+    N-by-N (upper or lower) bidiagonal matrix B using the implicit
+    zero-shift QR algorithm using alternative indexing semantics.
 
     Parameters
     ----------
@@ -145,11 +147,11 @@
     RWORK: Float64Array
         `RWORK`.
 
-    strideRWORK: integer
-        stride length for `RWORK`.
+    strideRWork: integer
+        stride length for `RWork`.
 
-    offsetRWORK: integer
-        starting index for `RWORK`.
+    offsetRWork: integer
+        starting index for `RWork`.
 
     Returns
     -------

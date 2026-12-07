@@ -3,6 +3,8 @@ program test_dsterf
   implicit none
   integer :: info, n
   double precision :: d(20), e(20)
+  double precision :: zero, nz
+  zero = 0.0d0
 
   ! Test 1: N=0, quick return
   n = 0
@@ -211,5 +213,46 @@ program test_dsterf
   call print_int('info', info)
   call print_array('d', d, 4)
   call end_test()
+
+
+  ! Tests: D(L) = +0 and D(L+1) = -0 make the first shift's
+  ! SIGMA = ( D(L+1) - P ) / ( 2*RTE ) exactly -0, so SIGN( R, SIGMA ) = -R.
+  ! Outputs printed as IEEE bit patterns (hex) for a bit-exact check.
+  ! The first case takes the QL branch, the second the QR branch.
+  n = 3
+  nz = -zero
+  d(1) = zero; d(2) = nz; d(3) = 1.0d0
+  e(1) = 1.0d0; e(2) = 1.0d0
+  call dsterf(n, d, e, info)
+  call begin_test('sign_neg_zero_ql')
+  call print_int('info', info)
+  call print_bits('d', d, n)
+  call end_test()
+
+  n = 3
+  d(1) = 1.0d0; d(2) = nz; d(3) = zero
+  e(1) = 1.0d0; e(2) = 1.0d0
+  call dsterf(n, d, e, info)
+  call begin_test('sign_neg_zero_qr')
+  call print_int('info', info)
+  call print_bits('d', d, n)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

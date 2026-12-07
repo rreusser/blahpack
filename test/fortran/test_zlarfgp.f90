@@ -7,6 +7,7 @@ program test_zlarfgp
   equivalence (alpha, alpha_real)
   equivalence (tau, tau_real)
   equivalence (x, x_real)
+  double precision :: zero, nz
   double precision :: DLAMCH
   external DLAMCH
 
@@ -223,5 +224,44 @@ program test_zlarfgp
   call print_array('tau', tau_real, 2)
   call print_array('x', x_real, 2)
   call end_test()
+
+  ! DBLE( ALPHA ) = -0, DIMAG( ALPHA ) /= 0: BETA = SIGN( DLAPY3( ... ), ALPHR )
+  ! follows the sign bit of ALPHR, so BETA < 0 and TAU = -ALPHA / BETA
+  ! (ticket 0153). Bits: alpha (re, im), tau (re, im), x(1:2) (re, im)
+  zero = 0.0d0
+  nz = -zero
+  alpha = DCMPLX(nz, 1.0d0)
+  x(1) = (3.0d0, 0.0d0)
+  x(2) = (4.0d0, 0.0d0)
+  tau = (0.0d0, 0.0d0)
+  call zlarfgp(3, alpha, x, 1, tau)
+  call bits_line('zlarfgp_alphr_neg_zero', [alpha_real, tau_real, x_real(1:4)], 8)
+
+  ! The same with X and DIMAG( ALPHA ) subnormal, so BETA is recomputed after
+  ! rescaling (second SIGN) and differs from the rescaled first one
+  alpha = DCMPLX(nz, 1.0d-310)
+  x(1) = (3.0d-310, 0.0d0)
+  x(2) = (4.0d-310, 0.0d0)
+  tau = (0.0d0, 0.0d0)
+  call zlarfgp(3, alpha, x, 1, tau)
+  call bits_line('zlarfgp_alphr_neg_zero_rescaled', [alpha_real, tau_real, x_real(1:4)], 8)
+
+contains
+
+  ! Prints the bit patterns of V(1:N) as hex, so signed zeros survive.
+  subroutine bits_line(name, v, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: v(n)
+    integer(8) :: b
+    integer :: k
+    write(*,'(A,A,A)',advance='no') '{"name":"', trim(name), '","bits":['
+    do k = 1, n
+      b = transfer(v(k), b)
+      if (k > 1) write(*,'(A)',advance='no') ','
+      write(*,'(A,Z16.16,A)',advance='no') '"', b, '"'
+    end do
+    write(*,'(A)') ']}'
+  end subroutine
 
 end program

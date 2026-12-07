@@ -9,6 +9,7 @@ program test_zsteqr
   double precision :: z_r(LDZ * MAXN * 2)
   equivalence (z, z_r)
   integer :: INFO, i, j, N
+  double precision :: ZP(32)
 
   ! ---------------------------------------------------------------
   ! Test 1: COMPZ='I', 4x4 tridiagonal matrix
@@ -180,5 +181,51 @@ program test_zsteqr
   call print_array('d', D, N)
   call print_array('z', z_r, 2*LDZ*N)
   call end_test()
+
+
+  ! ---------------------------------------------------------------
+  ! Tests 11-12: equal adjacent diagonal entries make the first shift's
+  ! G = ( D(L+1) - P ) / ( 2*E(L) ) exactly +0, so SIGN( R, G ) = +R.
+  ! Outputs printed as IEEE bit patterns (hex) for a bit-exact check.
+  ! Test 11 takes the QL branch, test 12 the QR branch.
+  ! ---------------------------------------------------------------
+  N = 4
+  D(1) = 2.0d0; D(2) = 2.0d0; D(3) = 3.0d0; D(4) = 4.0d0
+  E(1) = 1.0d0; E(2) = 1.0d0; E(3) = 1.0d0
+  call ZSTEQR('I', N, D, E, Z, LDZ, WORK, INFO)
+  ZP = transfer(Z(1:N, 1:N), ZP)
+  call begin_test('sign_pos_zero_ql')
+  call print_int('info', INFO)
+  call print_bits('d', D, N)
+  call print_bits('z', ZP, 2*N*N)
+  call end_test()
+
+  N = 4
+  D(1) = 4.0d0; D(2) = 3.0d0; D(3) = 2.0d0; D(4) = 2.0d0
+  E(1) = 1.0d0; E(2) = 1.0d0; E(3) = 1.0d0
+  call ZSTEQR('I', N, D, E, Z, LDZ, WORK, INFO)
+  ZP = transfer(Z(1:N, 1:N), ZP)
+  call begin_test('sign_pos_zero_qr')
+  call print_int('info', INFO)
+  call print_bits('d', D, N)
+  call print_bits('z', ZP, 2*N*N)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

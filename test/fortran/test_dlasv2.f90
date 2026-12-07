@@ -306,4 +306,29 @@ program test_dlasv2
   call print_scalar('csl', csl)
   call end_test()
 
+  ! pmax=2 path with a negative TSIGN = SIGN( ONE, SNR )*SIGN( ONE, CSL )*SIGN( ONE, G ):
+  ! [1 -5; 0 -2] gives a negative SSMAX (ticket 0153)
+  f = 1.0d0; g = -5.0d0; h = -2.0d0
+  call dlasv2(f, g, h, ssmin, ssmax, snr, csr, snl, csl)
+  call begin_test('pmax_2_neg_tsign')
+  call print_scalar('ssmin', ssmin)
+  call print_scalar('ssmax', ssmax)
+  call print_scalar('snr', snr)
+  call print_scalar('csr', csr)
+  call print_scalar('snl', snl)
+  call print_scalar('csl', csl)
+  call end_test()
+
+  ! mm=0, l=0 with FT and GT of opposite signs: T = SIGN( TWO, FT )*SIGN( ONE, GT ) = -2
+  f = -2.0d0; g = 1.0d-300; h = 2.0d0
+  call dlasv2(f, g, h, ssmin, ssmax, snr, csr, snl, csl)
+  call begin_test('mm_zero_l_zero_mixed')
+  call print_scalar('ssmin', ssmin)
+  call print_scalar('ssmax', ssmax)
+  call print_scalar('snr', snr)
+  call print_scalar('csr', csr)
+  call print_scalar('snl', snl)
+  call print_scalar('csl', csl)
+  call end_test()
+
 end program

@@ -114,4 +114,30 @@ program test_zlarfg
   call print_array('x', x_real, 4)
   call end_test()
 
+  ! ALPHA = ZLADIV( ONE, ... ): an input where ZLADIV and Smith's division
+  ! (gfortran's '/') differ in the last bit of the scaled x (N = 2, so
+  ! DZNRM2 is a single sum of squares)
+  alpha = (-1.0d0, 1.2d0)
+  x(1) = (-1.44d0, 1.39d0)
+  tau = (0.0d0, 0.0d0)
+  call zlarfg(2, alpha, x, 1, tau)
+  call begin_test('zlarfg_zladiv')
+  call print_array('alpha', alpha_real, 2)
+  call print_array('tau', tau_real, 2)
+  call print_array('x', x_real, 2)
+  call end_test()
+
+  ! N = 3 scales only X(1:N-1): X(3) lies past the vector and keeps its value
+  alpha = (2.0d0, 1.0d0)
+  x(1) = (1.0d0, -1.0d0)
+  x(2) = (0.5d0, 0.5d0)
+  x(3) = (99.0d0, -99.0d0)
+  tau = (0.0d0, 0.0d0)
+  call zlarfg(3, alpha, x, 1, tau)
+  call begin_test('zlarfg_x_past_end')
+  call print_array('alpha', alpha_real, 2)
+  call print_array('tau', tau_real, 2)
+  call print_array('x', x_real, 6)
+  call end_test()
+
 end program

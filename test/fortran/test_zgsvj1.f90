@@ -176,4 +176,33 @@ program test_zgsvj1
   call print_int('info', info)
   call end_test()
 
+  ! Test 7: JOBV='V', huge columns (aapp >= big/aaqq: ZCOPY+ZLASCL branch
+  ! with AAPQ = ZDOTC(work, A(:,q)) / AAQQ).
+  m = 4
+  n = 3
+  n1 = 1
+  lda = 4
+  ldv = 3
+  mv = 0
+  a = (0.0d0, 0.0d0)
+  do i = 1, m * n
+    a(i) = dcmplx((dble(mod(i*7, 11)) - 5.0d0) * 1.0d155, (dble(mod(i*5, 7)) - 3.0d0) * 1.0d155)
+  end do
+  d(1:n) = (1.0d0, 0.0d0)
+  do i = 1, n
+    sva(i) = 1.0d155 * sqrt(sum((dble(a((i-1)*lda+1:(i-1)*lda+m))/1.0d155)**2 + &
+      (dimag(a((i-1)*lda+1:(i-1)*lda+m))/1.0d155)**2))
+  end do
+  v = (0.0d0, 0.0d0)
+  v(1) = (1.0d0, 0.0d0); v(5) = (1.0d0, 0.0d0); v(9) = (1.0d0, 0.0d0)
+  work = (0.0d0, 0.0d0)
+  call zgsvj1('V', m, n, n1, a, lda, d, sva, mv, v, ldv, eps, sfmin, tol, 3, work, m, info)
+  call begin_test('vec_huge_scaled_dot')
+  call print_array('a', a_r, 2*12)
+  call print_array('v', v_r, 2*9)
+  call print_array('d', d_r, 2*3)
+  call print_array('sva', sva, 3)
+  call print_int('info', info)
+  call end_test()
+
 end program

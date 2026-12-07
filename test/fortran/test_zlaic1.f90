@@ -407,4 +407,104 @@ program test_zlaic1
   call print_array('c', c_r, 2)
   call end_test()
 
+  ! ---- Signed zeros: complex / real divides as gfortran does (ticket 0143) ----
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 0.0d0
+  gamma_val = dcmplx(-0.0d0, 1.0d0)
+
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('signed_zero_job1_sest0')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 0.0d0
+  gamma_val = dcmplx(0.0d0, 1.0d0)
+
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('signed_zero_job2_sest0')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 1.0d-20
+  gamma_val = dcmplx(-0.0d0, 3.0d0)
+
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('signed_zero_job1_tiny_sest')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 1.0d-20
+  gamma_val = dcmplx(0.0d0, 3.0d0)
+
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('signed_zero_job2_tiny_sest')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 2.5d0
+  gamma_val = dcmplx(-0.0d0, 0.4d0)
+
+  call ZLAIC1(1, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('signed_zero_job1_normal')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(0.5d0, 0.0d0)
+  sest = 2.5d0
+  gamma_val = dcmplx(-0.0d0, 0.7d0)
+
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('signed_zero_job2_normal')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
+  ! JOB = 2, SEST = 0: COSINE = CONJG( ALPHA ) / S1 with S1 = ABS( ALPHA ) > 1
+  j = 1
+  x(1) = dcmplx(1.0d0, 0.0d0)
+  w(1) = dcmplx(1.2d0, 0.9d0)
+  sest = 0.0d0
+  gamma_val = dcmplx(0.1d0, 0.4d0)
+
+  call ZLAIC1(2, j, x, sest, w, gamma_val, sestpr, s_val, c_val)
+
+  call begin_test('modulus_job2_sest0')
+  call print_scalar('sestpr', sestpr)
+  call print_array('s', s_r, 2)
+  call print_array('c', c_r, 2)
+  call end_test()
+
 end program test_zlaic1

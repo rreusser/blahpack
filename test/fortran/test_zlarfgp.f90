@@ -199,4 +199,29 @@ program test_zlarfgp
   call print_array('x', x_real, 2)
   call end_test()
 
+  ! ALPHA = ZLADIV( ONE, ... ): an input where ZLADIV and Smith's division
+  ! (gfortran's '/') differ in the last bit of the scaled x (N = 2, so
+  ! DZNRM2 is a single sum of squares)
+  alpha = (1.12d0, 1.38d0)
+  x(1) = (-1.65d0, 1.79d0)
+  tau = (0.0d0, 0.0d0)
+  call zlarfgp(2, alpha, x, 1, tau)
+  call begin_test('zlarfgp_zladiv')
+  call print_array('alpha', alpha_real, 2)
+  call print_array('tau', tau_real, 2)
+  call print_array('x', x_real, 2)
+  call end_test()
+
+  ! TAU = -ALPHA / BETA (BETA < 0 branch) with DIMAG( ALPHA ) = -0:
+  ! -( ALPHA / BETA ) gives a different signed zero than ( -ALPHA ) / BETA
+  alpha = DCMPLX(-4.0d0, SIGN(0.0d0, -1.0d0))
+  x(1) = (3.0d0, 0.0d0)
+  tau = (0.0d0, 0.0d0)
+  call zlarfgp(2, alpha, x, 1, tau)
+  call begin_test('zlarfgp_neg_tau_signed_zero')
+  call print_array('alpha', alpha_real, 2)
+  call print_array('tau', tau_real, 2)
+  call print_array('x', x_real, 2)
+  call end_test()
+
 end program

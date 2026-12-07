@@ -148,4 +148,80 @@ program test_zsytri_3x
   call print_int('info', INFO)
   call end_test()
 
+  ! Real 2x2 pivot block: -AKKP1 / D is the negated quotient (upper)
+  n = 2
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (2.0d0, 0.0d0)
+  A(2,2) = (3.0d0, 0.0d0)
+  E(1) = (0.0d0, 0.0d0)
+  E(2) = (1.0d0, 0.0d0)
+  IPIV(1) = -1
+  IPIV(2) = -2
+  call begin_test('real_2x2_pivot_upper')
+  call print_array('a_factored', A_r, 2*NMAX*n)
+  call print_array('e', E_r, 2*n)
+  call print_int_array('ipiv', IPIV, n)
+  nb = 2
+  call ZSYTRI_3X('U', n, A, NMAX, E, IPIV, WORK_3X, nb, INFO)
+  call print_int('info', INFO)
+  call print_array('a_inv', A_r, 2*NMAX*n)
+  call end_test()
+
+  ! Real 2x2 pivot block: -AKKP1 / D is the negated quotient (lower)
+  n = 2
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (2.0d0, 0.0d0)
+  A(2,2) = (3.0d0, 0.0d0)
+  E(1) = (1.0d0, 0.0d0)
+  E(2) = (0.0d0, 0.0d0)
+  IPIV(1) = -1
+  IPIV(2) = -2
+  call begin_test('real_2x2_pivot_lower')
+  call print_array('a_factored', A_r, 2*NMAX*n)
+  call print_array('e', E_r, 2*n)
+  call print_int_array('ipiv', IPIV, n)
+  nb = 2
+  call ZSYTRI_3X('L', n, A, NMAX, E, IPIV, WORK_3X, nb, INFO)
+  call print_int('info', INFO)
+  call print_array('a_inv', A_r, 2*NMAX*n)
+  call end_test()
+
+  ! Complex 2x2 pivot block whose T / T is not exactly (1, 0) (upper)
+  n = 2
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (0.3d0, 0.1d0)
+  A(2,2) = (-0.2d0, 0.5d0)
+  E(1) = (0.0d0, 0.0d0)
+  E(2) = (-0.8714525376724471d0, 0.4445995924658721d0)
+  IPIV(1) = -1
+  IPIV(2) = -2
+  call begin_test('complex_2x2_pivot_upper')
+  call print_array('a_factored', A_r, 2*NMAX*n)
+  call print_array('e', E_r, 2*n)
+  call print_int_array('ipiv', IPIV, n)
+  nb = 2
+  call ZSYTRI_3X('U', n, A, NMAX, E, IPIV, WORK_3X, nb, INFO)
+  call print_int('info', INFO)
+  call print_array('a_inv', A_r, 2*NMAX*n)
+  call end_test()
+
+  ! Complex 2x2 pivot block whose T / T is not exactly (1, 0) (lower)
+  n = 2
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (0.3d0, 0.1d0)
+  A(2,2) = (-0.2d0, 0.5d0)
+  E(1) = (-0.8714525376724471d0, 0.4445995924658721d0)
+  E(2) = (0.0d0, 0.0d0)
+  IPIV(1) = -1
+  IPIV(2) = -2
+  call begin_test('complex_2x2_pivot_lower')
+  call print_array('a_factored', A_r, 2*NMAX*n)
+  call print_array('e', E_r, 2*n)
+  call print_int_array('ipiv', IPIV, n)
+  nb = 2
+  call ZSYTRI_3X('L', n, A, NMAX, E, IPIV, WORK_3X, nb, INFO)
+  call print_int('info', INFO)
+  call print_array('a_inv', A_r, 2*NMAX*n)
+  call end_test()
+
 end program

@@ -194,4 +194,24 @@ program test_zlaev2
   call print_scalar('sn1i', dimag(sn1))
   call end_test()
 
+  ! Test 11: conj(B)/|B| with B = (-0, -1): gfortran divides by (|B|, +0),
+  ! so the real part of W (and of SN1) is +0, not -0
+  a = dcmplx(1.0d0, 0.0d0)
+  b = dcmplx(-0.0d0, -1.0d0)
+  c = dcmplx(2.0d0, 0.0d0)
+  call zlaev2(a, b, c, rt1, rt2, cs1, sn1)
+  call begin_test('signed_zero_b')
+  call print_scalar('ar', dble(a))
+  call print_scalar('ai', dimag(a))
+  call print_scalar('br', dble(b))
+  call print_scalar('bi', dimag(b))
+  call print_scalar('cr', dble(c))
+  call print_scalar('ci', dimag(c))
+  call print_scalar('rt1', rt1)
+  call print_scalar('rt2', rt2)
+  call print_scalar('cs1', cs1)
+  call print_scalar('sn1r', dble(sn1))
+  call print_scalar('sn1i', dimag(sn1))
+  call end_test()
+
 end program

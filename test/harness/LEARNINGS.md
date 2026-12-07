@@ -3304,3 +3304,78 @@ Keep entries short. Newest first.
 - **Bug class**: a sum of complex products expanded into real arithmetic without the grouping of the complex sub-expressions (the class of the 2026-12-06 zlartv and zhbgst entries). The 2026-12-05 entry (ticket 0142) listed these zlaic1 `sqrt` sites as faithful: the squaring is, the summation order was not.
 - **What allowed it**: the fixture tests compared at 1e-14 relative.
 - **Where else**: other `SQRT( X*DCONJG( X ) + Y*DCONJG( Y ) )` and `ABS( X )**2 + ...` expansions: `grep -nE "Math.sqrt\( \(\w+ \* \w+\) \+ \(\w+ \* \w+\) \+ \(\w+ \* \w+\)" lib/lapack/z*/lib/base.js`. dlaic1 has only real operands and is unaffected.
+
+## 2026-12-07 — Complex divisions written by hand (sum-of-squares, local Smith copies, componentwise complex/real, Smith where the reference calls ZLADIV) differed from gfortran's COMPLEX*16 division: NaN or 1e-4 errors at extreme magnitudes, wrong signed zeros and last bits otherwise; found by the ticket 0143 sweep
+
+- **Found by**: a sweep of every Fortran COMPLEX*16 division (scanner over the reference's declarations: 473 complex/complex and 151 complex/real sites in 87 translated routines), each fixed site compared bit for bit with new gfortran cases. Not the harness. The oracle for the division itself is `test/fortran/test_complex_division.f90` (3000 full-range cases, seed 20261207) and `lib/cmplx.test.js`.
+- **Reproduce**: complex, dense / tridiagonal / banded, no harness scheme, unit strides.
+  - zgtts2 `tiny_itrans{0,1,2}` and `huge_itrans{0,1,2}` (N = 5, NRHS = 2, every entry scaled by 1e-160 or 1e160). The old code gave about 1e-4 relative error at 1e-160 (the squared modulus is subnormal) and NaN in every entry at 1e160.
+  - zgttrf `tiny_4` and `huge_4` behave the same way.
+  - zlatdf `huge_diagonal` gave RHS = 0 and RDSUM = 0.
+  - zlahef, zlahef_rk and zlahef_rook `*_12_nb12_{tiny,huge}` (12×12, scaled by 2^±550) gave about 130 to 140 NaN entries and wrong IPIV.
+  - zsytf2 `*_3x3_real_signed_zeros`, zgesc2 `signed_zero_*_pivot`, zlaev2 `signed_zero_b` and zlarscl2 `signed_zeros` each gave one zero of the wrong sign.
+  - zlarscl2 with D(i) = 0 gave (±Inf, ±Inf) where the reference gives (NaN, NaN).
+  - zlaein `{right,left}_zladiv`, zlarfg `zlarfg_zladiv` and zlarfgp `zlarfgp_zladiv` differed in the last bit.
+- **Root cause**: gfortran (`-O2`, i.e. `-fcx-fortran-rules`) compiles `A / B` as Smith's method in a fixed operation order. `A / D` with D real is the same division with divisor (D, +0); this was checked on 3000 cases, and `(1, Inf) / 2` gives (NaN, Inf), not the componentwise (0.5, Inf). The translations divided in four other ways:
+  - `( ar*br + ai*bi ) / ( br*br + bi*bi )`, which underflows or overflows once |B| leaves [1e-154, 1e154];
+  - local Smith copies, some with a different operation order, such as `-(r/d)` for `(0 - 1*r)/d` in the reciprocals of zsytf2, zgesc2 and zsptri, which flips the sign of a zero;
+  - componentwise `ar/d, ai/d` for complex/real;
+  - Smith where the reference calls ZLADIV, which is a different algorithm (Baudin and Smith).
+
+  Fixed: every site goes through `cmplx.divTo( out, o, ar, ai, br, bi )` / `cmplx.divAt` (`lib/cmplx.js`), and ZLADIV/DLADIV sites go through the zladiv/dladiv modules. Module-level `cdR`/`cdI` result globals, per-call scratch arrays and `cmplx.div` (which allocates) are gone. The helper costs what an inline copy costs (`bench/bench-complex-division.mjs`: 4.5 to 5 ns, against 14.7 for result globals and about 500 for an allocating division).
+- **Bug class**: an arithmetic primitive of the reference (complex division) reimplemented at each call site instead of once, so each copy carried its own range and rounding.
+- **What allowed it**: tests compared at 1e-12 to 1e-14 relative on inputs of order 1, where every one of these forms agrees with the reference, and none used extreme magnitudes or compared signed zeros.
+- **Where else**: rule `blahpack/no-naive-complex-division` now rejects the sum-of-squares and reciprocal forms, local Smith copies, `cmplx.div` and stdlib's cdiv. It cannot see componentwise complex/real division (`xr / d, xi / d`) or a site that hard-codes a quotient. Translations of untranslated routines (zgesvj, zgejsv, zlaqz0, zlahef_aa) must use `cmplx.divTo`. The other arithmetic primitive still with local copies is the complex square root (ticket 0149).
+
+## 2026-12-07 — Fortran's `-X / Y` was translated as `(-X) / Y`; Fortran parses it `-(X / Y)`, and under Smith's division the two differ in the sign of zeros; found by the ticket 0143 sweep
+
+- **Found by**: new gfortran cases written during the ticket 0143 sweep. A standalone gfortran program confirmed it: `-(1,1)/(1,1) = (-1, -0)` while `(-1,-1)/(1,1) = (-1, +0)`. Not the harness.
+- **Reproduce**: complex, dense / packed, no harness scheme, unit strides.
+  - zsytri and zsytri_rook `real_2x2_pivot_{upper,lower}` (A = [[2,1],[1,3]]) give an off-diagonal of (-0.2, -0) in the reference and (-0.2, +0) in the old code; zsptri behaves the same way.
+  - zhetri, zhetri_rook and zhptri `complex_division_negzero_*`.
+  - zlaic1 `signed_zero_job2_tiny_sest`.
+  - zlarfgp `zlarfgp_neg_tau_signed_zero` (TAU = -ALPHA / BETA, ALPHA = (-4, -0)): the reference gives TAU = (1.8, -0).
+- **Root cause**: in Fortran, unary minus has lower precedence than `/` (and `*`), so `-AKKP1 / D` is `-( AKKP1 / D )` and `-( ALPHA / ABSEST ) / T` is `-( ( ALPHA / ABSEST ) / T )`. The ports negated the operand first. That is harmless for a componentwise real division but not for Smith's method, whose `ai - ar*r` and `ai*r - ar` terms keep the zero's sign. Fixed: divide first, then negate the stored parts (zsytri, zsytri_rook, zsytri2x, zsytri_3x, zsptri, zhetri, zhetri_rook, zhetri2x, zhetri_3x, zhptri, zlaic1, zlarfgp).
+- **Bug class**: Fortran operator precedence of unary minus, invisible except in signed zeros.
+- **What allowed it**: tolerance comparisons; -0 equals +0.
+- **Where else**: any `= -X / Y` or `= -X * Y` with complex operands. `-X * Y` is safe: complex multiplication by a negated operand gives the same bits. The sweep's scanner listed every `-X / Y` division site in the translated z-routines, and all are fixed.
+
+## 2026-12-07 — zsptri, zsytri2x and zsytri_3x set AKKP1 = T / T to (1, 0); under Smith's division T / T has an imaginary part of about 5e-17 for 7.6% of T, so the inverse differed in the last bits; found by the ticket 0143 sweep
+
+- **Found by**: the ticket 0143 sweep, reading each reference division (zsptri.f, zsytri2x.f, zsytri_3x.f: `AKKP1 = A( K, K+1 ) / T` after `T = A( K, K+1 )`). Not the harness.
+- **Reproduce**: complex, dense / packed symmetric, `complex_2x2_pivot_{upper,lower}` cases with T = (-0.8714525376724471, 0.4445995924658721). The reference gives AKKP1 = (1, 5.05e-17), and zsytri2x's upper output `[0,1].im` is -0.3857251140606916 where the old code gave -0.38572511406069154.
+- **Root cause**: the port simplified X / X to 1. That holds exactly for real X, but not for Smith's complex quotient: `( ar + ai*r ) / ( br + bi*r )` with ar = br rounds `ai*r` and `bi*r` the same way, but the imaginary part `( ai - ar*r ) / d` need not be exactly 0. Fixed: the division is computed.
+- **Bug class**: an algebraic identity applied to floating-point complex arithmetic.
+- **What allowed it**: tolerance comparisons.
+- **Where else**: the Hermitian twins (zhetri*, zhptri) take T = ABS( ... ), which is real, and are unaffected. Search the ports for a hard-coded `1.0, 0.0` assigned where the reference divides.
+
+## 2026-12-07 — ztrsm with SIDE = 'R' divided the remainder rows by A(J,J) where the reference forms TEMP = ONE/A(J,J) and multiplies, so the last row (odd M) differed in the last bit; found by the ticket 0143 sweep
+
+- **Found by**: the ticket 0143 sweep, replacing ztrsm's local `cdiv2`. Not the harness.
+- **Reproduce**: complex, dense, SIDE = 'R', UPLO = 'U', TRANSA = 'N', DIAG = 'N', M = 3, N = 2, A = [[(3,0),(1,1)],[0,(5,0)]]. B(3,1) was 7/3 = 2.3333333333333335 where the reference gives 7·(1/3) = 2.333333333333333. The case is `right_upper_notrans_recip_odd_m` (Fortran test 33).
+- **Root cause**: `lib/blas/ztrsm/lib/base.js`, the remainder-columns loop of the blocked right-side kernel, always divided. The blocked and remainder-row paths used the reciprocal as the reference does. Fixed.
+- **Bug class**: a kernel restructured for speed (ticket 0133) whose edge path did not keep the reference's reciprocal-then-multiply.
+- **What allowed it**: tolerance comparisons; all 56 earlier tests passed.
+- **Where else**: other blocked BLAS-3 kernels with remainder loops (ztrmm, dtrsm): check that each path keeps the reference's form.
+
+## 2026-12-07 — zgtsv stored MULT in DL(N-1) on the last elimination step without interchange, where the reference leaves DL(N-1) as given; and zhetrs, zhetrs2, zhetrs_3, zhetrs_rook and zhptrs divided the real part of the 2x2-pivot diagonal where the reference divides the full complex entry; found by the ticket 0143 sweep
+
+- **Found by**: the ticket 0143 sweep. For zgtsv, the old code computed MULT into DL(k) (`divAt( dlv, idl, dlv, idl, dv, id )`), and the existing fixtures already held the reference's DL, which the tests did not compare. For the Hermitian solves, the old local helper took `( A(k,k), 0.0 )`. Not the harness.
+- **Reproduce**:
+  - zgtsv `basic_5x5_single_rhs`: DL(4) was -0.8 where the reference leaves -1.
+  - zhetrs `lower_6x6_cdiag`: a zhetrf factor with Im(D(1,1)) = 0.5 and Im(D(2,2)) = -0.25. x(1) was (-0.0652, -0.1018) where the reference gives (-0.0655, -0.0912).
+- **Root cause**:
+  - zgtsv: the reference computes `MULT = DL( K ) / D( K )` into a scalar and zeroes DL(K) only for K < N-1. The port used DL(K) as the scalar's storage. Fixed: MULT goes into a module-level scratch.
+  - Hermitian solves: the reference's `AKM1 = A( K-1, K-1 ) / AKM1K` divides the stored complex value. The port assumed the diagonal was real. Fixed: the stored imaginary part is passed.
+- **Bug class**: an array slot used as scratch where the reference uses a scalar, and an assumption about the input (a real Hermitian diagonal) that the reference does not make.
+- **What allowed it**: zgtsv's tests compared only D and B in two cases. No test gave the Hermitian solves a factor that zhetrf would not produce.
+- **Where else**: other ports that compute a quotient in place into an input array (`divAt( X, i, X, i, ... )` where the reference assigns a scalar), and other Hermitian routines that read only the real part of a diagonal the reference reads in full. The reference itself reads only `DBLE( A( K, K ) )` in many places; there the port is right.
+
+## 2026-12-07 — zlatdf (IJOB = 2) guarded TEMP = CONE / SQRT( ZDOTC( XM, XM ) ) against a zero divisor, returning finite RHS and RDSUM where the reference returns NaN; the guard's comment called the case unreachable; found by the value-mutant gate of the ticket 0143 sweep
+
+- **Found by**: `node bin/value-mutants.mjs --changed --check`. The `dR === 0` guard line survived deletion, and a test written to kill it showed the case is reachable. Not the harness.
+- **Reproduce**: complex, dense, no harness scheme, unit strides, IJOB = 2, N = 2, Z = diag(1e200, 1e200). XM is about 1e-200, so every |XM(i)|² underflows and the computed `SQRT( ZDOTC )` is 0. The reference divides by zero and returns RHS and RDSUM as NaN with RDSCAL = 1, but the old code returned finite values. The case is `nullvector_underflow` in `test/fortran/test_zlatdf.f90`.
+- **Root cause**: `lib/lapack/zlatdf/lib/base.js` added `if ( dR === 0 ) TEMP = 1`, which the reference does not have, on the belief that the norm of XM cannot be 0. Fixed: the guard is gone, and the division is `cmplx.divTo( CDIV, 0, 1, 0, dR, 0 )`.
+- **Bug class**: a defensive guard added to a translation, which changes behaviour exactly in the case it claims never happens.
+- **What allowed it**: no test reached the guard, and the line was never mutation-tested until the sweep changed it.
+- **Where else**: `grep -rn "unreachable\|cannot happen\|never happen" lib/*/*/lib/base.js` lists comments that justify code the reference lacks. Each such comment should be checked against the reference.

@@ -222,4 +222,76 @@ program test_zlaein
   call print_int('info', info)
   call end_test()
 
+  ! X = ZLADIV( ... ): an input where ZLADIV and Smith's division (gfortran's
+  ! '/') differ in the last bit, which reaches V
+  n = 3
+  H = (0.0d0, 0.0d0)
+  H(1,1) = (1.94d0, -1.24d0)
+  H(2,1) = (0.0d0, 0.06d0)
+  H(1,2) = (-0.81d0, 0.93d0)
+  H(2,2) = (-1.16d0, -1.38d0)
+  H(3,2) = (0.0d0, 0.02d0)
+  H(1,3) = (-0.84d0, -1.2d0)
+  H(2,3) = (0.33d0, -0.85d0)
+  H(3,3) = (1.24d0, 0.14d0)
+  w = (1.25d0, 0.14d0)
+  rightv = .true.
+  noinit = .true.
+  v = (0.0d0, 0.0d0)
+  B = (0.0d0, 0.0d0)
+  rwork = 0.0d0
+  call zlaein(rightv, noinit, n, H, NMAX, w, v, B, NMAX, rwork, eps3, smlnum, info)
+  call begin_test('right_zladiv')
+  call print_array('v', v_r, 2*n)
+  call print_int('info', info)
+  call end_test()
+
+  ! X = ZLADIV( ... ): an input where ZLADIV and Smith's division (gfortran's
+  ! '/') differ in the last bit, which reaches V
+  n = 3
+  H = (0.0d0, 0.0d0)
+  H(1,1) = (1.94d0, -1.24d0)
+  H(2,1) = (0.0d0, 0.06d0)
+  H(1,2) = (-0.81d0, 0.93d0)
+  H(2,2) = (-1.16d0, -1.38d0)
+  H(3,2) = (0.0d0, 0.02d0)
+  H(1,3) = (-0.84d0, -1.2d0)
+  H(2,3) = (0.33d0, -0.85d0)
+  H(3,3) = (1.24d0, 0.14d0)
+  w = (1.25d0, 0.14d0)
+  rightv = .false.
+  noinit = .true.
+  v = (0.0d0, 0.0d0)
+  B = (0.0d0, 0.0d0)
+  rwork = 0.0d0
+  call zlaein(rightv, noinit, n, H, NMAX, w, v, B, NMAX, rwork, eps3, smlnum, info)
+  call begin_test('left_zladiv')
+  call print_array('v', v_r, 2*n)
+  call print_int('info', info)
+  call end_test()
+
+  ! Right vector, rows interchanged at i = 1: X = ZLADIV( B(1,1), EI ) has a
+  ! nonzero imaginary part that reaches V
+  n = 3
+  H = (0.0d0, 0.0d0)
+  H(1,1) = (-1.21d0, 0.71d0)
+  H(2,1) = (1.44d0, 1.24d0)
+  H(1,2) = (-0.7d0, -1.36d0)
+  H(2,2) = (-0.2d0, 0.21d0)
+  H(3,2) = (1.87d0, -1.35d0)
+  H(1,3) = (1.93d0, 1.93d0)
+  H(2,3) = (0.14d0, 1.68d0)
+  H(3,3) = (0.45d0, -1.09d0)
+  w = (-2.568d0, 1.711d0)
+  rightv = .true.
+  noinit = .true.
+  v = (0.0d0, 0.0d0)
+  B = (0.0d0, 0.0d0)
+  rwork = 0.0d0
+  call zlaein(rightv, noinit, n, H, NMAX, w, v, B, NMAX, rwork, eps3, smlnum, info)
+  call begin_test('right_interchange')
+  call print_array('v', v_r, 2*n)
+  call print_int('info', info)
+  call end_test()
+
 end program

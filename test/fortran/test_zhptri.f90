@@ -234,4 +234,50 @@ program test_zhptri
   call print_int('info', info)
   call end_test()
 
+  ! Complex division (ticket 0143): AKKP1 = AP(KCNEXT+K-1) / T and -AKKP1 / D divide a
+  ! complex by a DOUBLE PRECISION value, which gfortran does as Smith's complex
+  ! division by ( T, +0 ), not componentwise: the two differ in the sign of a
+  ! zero imaginary part. A hand-made 2x2 factorization, IPIV marking one 2x2 block
+  n = 2
+  nap = 3
+  ap(1) = (-10.0d0, 0.0d0); ap(2) = (1.0d0, 0.0d0); ap(3) = (-10.0d0, 0.0d0)
+  ipiv(1) = -1; ipiv(2) = -1
+  call zhptri('U', n, ap, ipiv, work, info)
+  call begin_test('complex_division_upper')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  n = 2
+  nap = 3
+  ap(1) = (-10.0d0, 0.0d0); ap(2) = (1.0d0, -0.0d0); ap(3) = (-10.0d0, 0.0d0)
+  ipiv(1) = -2; ipiv(2) = -2
+  call zhptri('L', n, ap, ipiv, work, info)
+  call begin_test('complex_division_lower')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  ! Complex division (ticket 0143): an off-diagonal ( -0, 5 ). Smith's division
+  ! by ( T, +0 ) gives Re( AKKP1 ) = +0, where the componentwise -0 / T gives -0
+  n = 2
+  nap = 3
+  ap(1) = (-3.0d0, 0.0d0); ap(2) = (-0.0d0, 5.0d0); ap(3) = (-0.5d0, 0.0d0)
+  ipiv(1) = -1; ipiv(2) = -1
+  call zhptri('U', n, ap, ipiv, work, info)
+  call begin_test('complex_division_negzero_upper')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
+  n = 2
+  nap = 3
+  ap(1) = (-3.0d0, 0.0d0); ap(2) = (-0.0d0, -5.0d0); ap(3) = (-0.5d0, 0.0d0)
+  ipiv(1) = -2; ipiv(2) = -2
+  call zhptri('L', n, ap, ipiv, work, info)
+  call begin_test('complex_division_negzero_lower')
+  call print_array('ap', ap_r, 2*nap)
+  call print_int('info', info)
+  call end_test()
+
 end program

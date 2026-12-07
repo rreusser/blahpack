@@ -590,6 +590,28 @@ program test_ztrsm
   call print_cmatrix('b', b_r, ldb, m, n)
   call end_test()
 
+  ! Test 33: Right, Upper, No-trans, Non-unit with odd M: the reference forms
+  ! TEMP = ONE/A(J,J) and multiplies B(I,J) by it for every row I, including
+  ! the last row (7/3 and 7*(1/3) differ in the last bit)
+  m = 3
+  n = 2
+  a = (0.0d0, 0.0d0)
+  b = (0.0d0, 0.0d0)
+  a(1,1) = (3.0d0, 0.0d0)
+  a(1,2) = (1.0d0, 1.0d0)
+  a(2,2) = (5.0d0, 0.0d0)
+  b(1,1) = (7.0d0, 5.0d0)
+  b(2,1) = (7.0d0, 11.0d0)
+  b(3,1) = (7.0d0, 5.0d0)
+  b(1,2) = (7.0d0, 13.0d0)
+  b(2,2) = (11.0d0, 7.0d0)
+  b(3,2) = (13.0d0, 7.0d0)
+  alpha = (1.0d0, 0.0d0)
+  call ztrsm('R', 'U', 'N', 'N', m, n, alpha, a, lda, b, ldb)
+  call begin_test('right_upper_notrans_recip_odd_m')
+  call print_cmatrix('b', b_r, ldb, m, n)
+  call end_test()
+
 contains
   subroutine print_cmatrix(name, arr, lda_val, m_val, n_val)
     character(*), intent(in) :: name

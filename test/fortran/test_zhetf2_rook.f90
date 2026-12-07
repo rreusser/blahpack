@@ -146,4 +146,30 @@ program test_zhetf2_rook
   call print_int_array('ipiv', IPIV, n)
   call end_test()
 
+  ! Test 8: Upper, 5x5: a 2x2 pivot at K = 5 (K > 2) with distinct diagonals 0.4, 0.7
+  n = 5
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (9.0d0, 0.0d0)
+  A(2,2) = (8.0d0, 0.0d0)
+  A(3,3) = (7.0d0, 0.0d0)
+  A(4,4) = (0.4d0, 0.0d0)
+  A(5,5) = (0.7d0, 0.0d0)
+  A(1,2) = (1.0d0, 0.5d0)
+  A(1,3) = (0.5d0, -1.0d0)
+  A(2,3) = (2.0d0, 1.0d0)
+  A(1,4) = (3.0d0, 1.0d0)
+  A(2,4) = (1.0d0, -2.0d0)
+  A(3,4) = (0.5d0, 0.5d0)
+  A(1,5) = (0.5d0, 2.0d0)
+  A(2,5) = (1.0d0, 1.0d0)
+  A(3,5) = (2.0d0, -1.0d0)
+  A(4,5) = (10.0d0, -5.0d0)
+  call ZHETF2_ROOK('U', n, A, NMAX, IPIV, INFO)
+  call begin_test('upper_5x5_2x2')
+  call print_int('n', n)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*n)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
 end program

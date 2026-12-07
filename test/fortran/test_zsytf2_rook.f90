@@ -146,4 +146,31 @@ program test_zsytf2_rook
   call print_int_array('ipiv', IPIV, n)
   call end_test()
 
+  ! Test 8: Upper, 5x5, 2x2 pivot at the bottom (k=5) with distinct
+  ! A(4,4) and A(5,5), followed by a rank-2 update of the leading 3x3.
+  n = 5
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (4.0d0, 1.0d0)
+  A(2,2) = (5.0d0, -1.0d0)
+  A(3,3) = (6.0d0, 0.5d0)
+  A(4,4) = (0.1d0, 0.2d0)
+  A(5,5) = (0.3d0, -0.1d0)
+  A(4,5) = (10.0d0, 2.0d0)
+  A(1,4) = (1.0d0, -1.0d0)
+  A(2,4) = (2.0d0, 0.5d0)
+  A(3,4) = (0.5d0, 1.0d0)
+  A(1,5) = (1.5d0, 0.5d0)
+  A(2,5) = (-1.0d0, 1.0d0)
+  A(3,5) = (2.0d0, -1.0d0)
+  A(1,2) = (1.0d0, 0.5d0)
+  A(1,3) = (0.5d0, 0.0d0)
+  A(2,3) = (1.0d0, -0.5d0)
+  call ZSYTF2_ROOK('U', n, A, NMAX, IPIV, INFO)
+  call begin_test('upper_2x2_bottom_5x5')
+  call print_int('n', n)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*n)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
 end program

@@ -1,6 +1,6 @@
 {{alias}}( N, nrhs, d, strideD, e, strideE, B, LDB )
-    Computes the solution to system of linear equations A·X = B for positive
-    definite tridiagonal matrices.
+    Computes the solution to a system of linear equations A·X = B for
+    positive definite tridiagonal matrices.
 
     Parameters
     ----------
@@ -39,8 +39,9 @@
 
 
 {{alias}}.strided( N, nrhs, d, strideD, offsetD, e, strideE, offsetE, B, strideB1, strideB2, offsetB )
-    Computes the solution to system of linear equations A·X = B for positive
-    definite tridiagonal matrices, using alternative indexing semantics.
+    Computes the solution to a system of linear equations A·X = B for
+    positive definite tridiagonal matrices, using alternative indexing
+    semantics.
 
     Parameters
     ----------

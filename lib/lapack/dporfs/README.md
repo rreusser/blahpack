@@ -106,7 +106,7 @@ dporfs.strided(
 ) → info: integer
 ```
 
-Improves the computed solution to a system of linear equations when the.
+Improves the computed solution to a system of linear equations when the
 coefficient matrix is symmetric positive definite, and provides error
 bounds and backward error estimates for the solution.
 

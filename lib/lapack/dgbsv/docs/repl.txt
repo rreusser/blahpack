@@ -1,6 +1,6 @@
 {{alias}}( order, N, kl, ku, nrhs, AB, LDAB, IPIV, strideIPIV, B, LDB )
-    Computes the solution to system of linear equations A·X = B for general
-    band matrices (simple driver).
+    Computes the solution to a system of linear equations A·X = B for
+    general band matrices (simple driver).
 
     Parameters
     ----------
@@ -48,8 +48,9 @@
 
 
 {{alias}}.strided( N, kl, ku, nrhs, AB, strideAB1, strideAB2, offsetAB, IPIV, strideIPIV, offsetIPIV, B, strideB1, strideB2, offsetB )
-    Computes the solution to system of linear equations A·X = B for general
-    band matrices (simple driver), using alternative indexing semantics.
+    Computes the solution to a system of linear equations A·X = B for
+    general band matrices (simple driver), using alternative indexing
+    semantics.
 
     Parameters
     ----------

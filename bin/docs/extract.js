@@ -428,7 +428,7 @@ export function extractRoutine( pkg, name ) {
 		description = description.slice( 0, ni ).trim();
 	}
 	const summary = firstSentence( description );
-	const sp = H.summaryProblem({ description, 'tags': [] });
+	const sp = H.summaryProblem({ description, 'tags': [] }, name );
 	if ( sp ) {
 		ctx.health.push({ 'code': 'summary', 'where': dir, 'message': sp });
 	}

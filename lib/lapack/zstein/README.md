@@ -100,7 +100,7 @@ zstein.strided(
 ) → integer
 ```
 
-Computes the eigenvectors of a real symmetric tridiagonal matrix T.
+Computes the eigenvectors of a real symmetric tridiagonal matrix T
 corresponding to specified eigenvalues, using inverse iteration.
 The output is stored in a complex array (imaginary parts are zero).
 

@@ -2,7 +2,7 @@
 
 # zlaqps
 
-> Computes a step of QR factorization with column pivoting using a.
+> Computes a step of QR factorization with column pivoting of a complex M-by-N matrix A by using Level 3 BLAS.
 
 <section class="usage">
 
@@ -99,6 +99,8 @@ zlaqps.strided(
     F, strideF1, strideF2, offsetF
 ) → Complex128Array
 ```
+
+Computes a step of QR factorization with column pivoting of a complex M-by-N matrix A by using Level 3 BLAS, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

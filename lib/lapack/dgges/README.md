@@ -35,7 +35,7 @@ dgges(
 ) → integer
 ```
 
-Computes the generalized eigenvalues, the generalized real Schur form (S,T).
+Computes the generalized eigenvalues, the generalized real Schur form (S,T)
 and optionally the left and/or right matrices of Schur vectors for a pair of
 N-by-N real nonsymmetric matrices (A,B).
 
@@ -141,7 +141,7 @@ dgges.strided(
 ) → integer
 ```
 
-Computes the generalized eigenvalues, the generalized real Schur form (S,T).
+Computes the generalized eigenvalues, the generalized real Schur form (S,T)
 and optionally the left and/or right matrices of Schur vectors for a pair of
 N-by-N real nonsymmetric matrices (A,B).
 

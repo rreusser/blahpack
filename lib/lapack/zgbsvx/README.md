@@ -2,7 +2,7 @@
 
 # zgbsvx
 
-> Solves a complex system A*X = B where A is general band, with equilibration, condition estimation, and error bounds.
+> Solves a complex system A·X = B where A is general band, with equilibration, condition estimation, and error bounds.
 
 <section class="usage">
 
@@ -164,7 +164,7 @@ zgbsvx.strided(
 ) → integer
 ```
 
-Expert driver for solving a complex system of linear equations A*X = B.
+Expert driver for solving a complex system of linear equations A·X = B
 where A is a general band matrix with KL subdiagonals and KU superdiagonals.
 
 Provides equilibration, condition estimation, iterative refinement, and
@@ -176,8 +176,8 @@ FACT controls whether to factor, equilibrate+factor, or use pre-factored:
   'factored'     - use pre-factored AFB and IPIV (and pre-computed R,C if equilibrated)
 
 TRANS specifies the system:
-  'no-transpose'         - A _ X = B
-_   'transpose'            - A^T _ X = B
+  'no-transpose'         - A · X = B
+  'transpose'            - Aᵀ · X = B
   'conjugate-transpose'  - A^H * X = B
 
 EQUED (input if FACT='factored', output otherwise):

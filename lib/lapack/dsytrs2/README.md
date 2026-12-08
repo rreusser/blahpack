@@ -77,8 +77,8 @@ dsytrs2.strided(
 ) → info: integer
 ```
 
-Solves a system of linear equations A_X = B with a real symmetric matrix A.
-_ using the factorization A = U_D_U^T or A = L_D*L^T computed by dsytrf,
+Solves a system of linear equations A·X = B with a real symmetric matrix A
+using the factorization A = U·D·Uᵀ or A = L·D·Lᵀ computed by dsytrf,
 employing BLAS-3 triangular solves (dtrsm) after converting the factorization
 via dsyconv.
 

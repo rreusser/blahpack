@@ -114,9 +114,9 @@ zlatbs.strided(
 Solves a complex triangular banded system with scaling to prevent overflow.
 
 Solves one of:
-  A_x = s_b   (trans = 'no-transpose')
-  A^T_x = s_b (trans = 'transpose')
-  A^H_x = s_b (trans = 'conjugate-transpose')
+  A·x = s·b   (trans = 'no-transpose')
+  Aᵀ·x = s·b (trans = 'transpose')
+  Aᴴ·x = s·b (trans = 'conjugate-transpose')
 
 where A is an N-by-N complex triangular band matrix with KD sub/super-diagonals,
 x and b are N-vectors, and s is a real scaling factor chosen to prevent overflow.

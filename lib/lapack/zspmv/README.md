@@ -83,7 +83,7 @@ zspmv.strided(
 ) → Complex128Array
 ```
 
-Perform the symmetric packed matrix-vector operation y := alpha_A_x + beta*y where A is a complex symmetric matrix stored in packed format.
+Perform the symmetric packed matrix-vector operation y := α·A·x + β·y where A is a complex symmetric matrix stored in packed format.
 
 | Parameter | Type | Description |
 |---|---|---|

@@ -76,9 +76,9 @@ zpbcon.strided(
 ) → info: integer
 ```
 
-Estimates the reciprocal of the condition number of a complex Hermitian.
+Estimates the reciprocal of the condition number of a complex Hermitian
 positive definite band matrix A using the Cholesky factorization
-A = U^H_U or A = L_L^H computed by zpbtrf.
+A = Uᴴ·U or A = L·Lᴴ computed by zpbtrf.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

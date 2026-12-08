@@ -100,9 +100,6 @@ dstein.strided(
 ) → integer
 ```
 
-Computes the eigenvectors of a real symmetric tridiagonal matrix T.
-corresponding to specified eigenvalues, using inverse iteration.
-
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 
 | Parameter | Type | Description |

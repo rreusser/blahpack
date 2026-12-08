@@ -2,7 +2,7 @@
 
 # dptsvx
 
-> Solves a real symmetric positive definite tridiagonal system A_X = B, and provides an estimate of the condition number and error bounds on the solution.
+> Solves a real symmetric positive definite tridiagonal system A·X = B, and provides an estimate of the condition number and error bounds on the solution.
 
 <section class="usage">
 

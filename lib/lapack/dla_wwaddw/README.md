@@ -64,7 +64,7 @@ dla_wwaddw.strided(
 ) → Float64Array
 ```
 
-Adds a vector `W` to a doubled-single precision accumulator `(X, Y)` in place.
+Adds a vector `W` to a doubled-single precision accumulator `(X, Y)` in place
 using alternative indexing semantics.
 
 | Parameter | Type | Description |

@@ -102,8 +102,8 @@ dptrfs.strided(
 ) → info: integer
 ```
 
-Improves the computed solution to a real symmetric positive definite.
-tridiagonal system A*X = B, and provides error bounds and backward
+Improves the computed solution to a real symmetric positive definite
+tridiagonal system A·X = B, and provides error bounds and backward
 error estimates for the solution.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.

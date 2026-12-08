@@ -88,9 +88,7 @@ dorm2l.strided(
 ) → info: integer
 ```
 
-Overwrites the M-by-N matrix C with Q_C, Q^T_C, C_Q, or C_Q^T.
-where Q is a real orthogonal matrix defined as the product of K
-elementary reflectors Q = H(k) ... H(2) H(1) as returned by DGEQLF.
+Multiplies a general matrix by the orthogonal matrix from a QL factorization determined by dgeqlf (unblocked algorithm), using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

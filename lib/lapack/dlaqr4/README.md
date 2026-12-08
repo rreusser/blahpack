@@ -94,7 +94,7 @@ dlaqr4.strided(
 ) → integer
 ```
 
-Implements one level of recursion for DLAQR0. It is a complete implementation.
+Implements one level of recursion for DLAQR0. It is a complete implementation
 of the small bulge multi-shift QR algorithm. This routine is identical to
 DLAQR0 except that it calls DLAQR2 instead of DLAQR3 (breaking the recursion).
 

@@ -2,7 +2,7 @@
 
 # dger
 
-> Performs the rank 1 operation A := alpha.
+> Performs the rank 1 operation A := α·x·yᵀ + A.
 
 <section class="usage">
 
@@ -70,6 +70,8 @@ dger.strided(
     A, strideA1, strideA2, offsetA
 ) → Float64Array
 ```
+
+Performs the rank 1 operation A := α·x·yᵀ + A, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

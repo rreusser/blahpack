@@ -2,7 +2,7 @@
 
 # zhetrs2
 
-> Solves a system of linear equations A * X = B with a complex Hermitian matrix A using the factorization from `zhetrf` and converting the block-diagonal factor.
+> Solves a system of linear equations A·X = B with a complex Hermitian matrix A using the factorization from `zhetrf` and converting the block-diagonal factor.
 
 <section class="usage">
 
@@ -76,8 +76,8 @@ zhetrs2.strided(
 ) → info: integer
 ```
 
-Solves A_X = B with a complex Hermitian matrix A using the factorization.
-_ A = U_D_U^H or A = L_D*L^H computed by ZHETRF.
+Solves A·X = B with a complex Hermitian matrix A using the factorization.
+A = U·D·Uᴴ or A = L·D·Lᴴ computed by ZHETRF.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

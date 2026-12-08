@@ -2,7 +2,7 @@
 
 # dlapy2
 
-> Returns sqrt(x.
+> Returns sqrt(x² + y²), taking care not to cause unnecessary overflow and unnecessary underflow.
 
 <section class="usage">
 
@@ -42,6 +42,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 dlapy2.strided( x, y ) → number
 ```
 
+Returns sqrt(x² + y²), taking care not to cause unnecessary overflow and unnecessary underflow, using alternative indexing semantics.
+
 | Parameter | Type | Description |
 |---|---|---|
 | `x` | `number` | First value |
@@ -54,7 +56,7 @@ dlapy2.strided( x, y ) → number
 
 </details>
 
-**Returns** `number`: sqrt(x\*\*2 + y\*\*2)
+**Returns** `number`: sqrt(x² + y²)
 
 </section>
 

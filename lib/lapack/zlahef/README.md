@@ -105,9 +105,7 @@ zlahef.strided(
 ) → integer
 ```
 
-Computes a partial factorization of a complex Hermitian matrix A using the.
-Bunch-Kaufman diagonal pivoting method. This is the blocked panel
-factorization used by zhetrf.
+Computes a partial factorization of a complex Hermitian indefinite matrix using the Bunch-Kaufman diagonal pivoting method (blocked algorithm, calling Level 3 BLAS), using alternative indexing semantics.
 
 Note: This is HERMITIAN factorization (not symmetric). The factorization
 uses conjugate-transpose (A**H), not plain transpose (A**T).

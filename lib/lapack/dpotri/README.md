@@ -2,7 +2,7 @@
 
 # dpotri
 
-> Computes the inverse of a real symmetric positive definite matrix using.
+> Computes the inverse of a real symmetric positive definite matrix A using the Cholesky factorization A = Uᵀ·U or A = L·Lᵀ computed by DPOTRF.
 
 <section class="usage">
 

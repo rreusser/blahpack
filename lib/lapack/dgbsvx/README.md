@@ -2,7 +2,7 @@
 
 # dgbsvx
 
-> Solves a real system A*X = B where A is general band, with equilibration, condition estimation, and error bounds.
+> Solves a real system A·X = B where A is general band, with equilibration, condition estimation, and error bounds.
 
 <section class="usage">
 

@@ -155,8 +155,8 @@ dgtsvx.strided(
 ) → info: integer
 ```
 
-Uses the LU factorization to compute the solution to a real system of.
-linear equations A_X = B, A^T_X = B, or A^H*X = B, where A is a
+Uses the LU factorization to compute the solution to a real system of
+linear equations A·X = B, Aᵀ·X = B, or Aᴴ·X = B, where A is a
 tridiagonal matrix of order N and X and B are N-by-NRHS matrices.
 
 Error bounds on the solution and a condition estimate are also provided.

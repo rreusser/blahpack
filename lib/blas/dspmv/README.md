@@ -2,15 +2,7 @@
 
 # dspmv
 
-> Performs the matrix-vector operation `y = alpha*A*x + beta*y` where `A` is an.
-
-<section class="intro">
-
-`N` by `N` symmetric matrix supplied in packed form.
-
-</section>
-
-<!-- /.intro -->
+> Performs the matrix-vector operation y := α·A·x + β·y.
 
 <section class="usage">
 
@@ -88,9 +80,7 @@ dspmv.strided(
 ) → Float64Array
 ```
 
-Performs the matrix-vector operation `y = alpha*A*x + beta*y` where `A` is an.
-`N` by `N` symmetric matrix supplied in packed form, `x` and `y` are
-`N`-element vectors, and `alpha` and `beta` are scalars.
+Performs the matrix-vector operation y := α·A·x + β·y, using alternative indexing semantics.
 
 | Parameter | Type | Description |
 |---|---|---|

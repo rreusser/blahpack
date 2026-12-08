@@ -2,10 +2,11 @@
 
 # zgesc2
 
-> Solves a system of linear equations `A * X = scale * RHS` with a general.
+> Solves a system of linear equations `A * X = scale * RHS` with a general N-by-N matrix A using the LU factorization with complete pivoting computed by zgetc2.
 
 <section class="intro">
 
+Solves a system of linear equations `A * X = scale * RHS` with a general
 N-by-N matrix A using the LU factorization with complete pivoting computed
 by zgetc2.
 
@@ -84,7 +85,7 @@ zgesc2.strided(
 ) → Complex128Array
 ```
 
-Solves a system of linear equations `A * X = scale * RHS` with a general.
+Solves a system of linear equations `A * X = scale * RHS` with a general
 N-by-N matrix A using the LU factorization with complete pivoting computed
 by zgetc2.
 

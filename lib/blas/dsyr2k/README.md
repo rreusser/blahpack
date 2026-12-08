@@ -114,7 +114,7 @@ dsyr2k.strided(
 ) → Float64Array
 ```
 
-Performs the symmetric rank-2k update C := alpha_A_B^T + alpha_B_A^T + beta_C or C := alpha_A^T_B + alpha_B^T_A + beta_C.
+Performs the symmetric rank-2k update C := α·A·Bᵀ + α·B·Aᵀ + β·C or C := α·Aᵀ·B + α·Bᵀ·A + β·C.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

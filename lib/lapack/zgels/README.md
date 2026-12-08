@@ -80,7 +80,7 @@ zgels.strided(
 ) → info: integer
 ```
 
-Solves overdetermined or underdetermined complex linear systems involving an.
+Solves overdetermined or underdetermined complex linear systems involving an
 M-by-N matrix A, or its conjugate transpose, using a QR or LQ factorization
 of A. It is assumed that A has full rank.
 

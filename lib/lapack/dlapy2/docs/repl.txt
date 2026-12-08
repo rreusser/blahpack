@@ -1,5 +1,6 @@
 {{alias}}( x, y )
-    Returns sqrt(x2+y2).
+    Returns sqrt(x² + y²), taking care not to cause unnecessary overflow and
+    unnecessary underflow.
 
     Parameters
     ----------
@@ -20,7 +21,8 @@
 
 
 {{alias}}.strided( x, y )
-    Returns sqrt(x2+y2), using alternative indexing semantics.
+    Returns sqrt(x² + y²), taking care not to cause unnecessary overflow and
+    unnecessary underflow, using alternative indexing semantics.
 
     Parameters
     ----------

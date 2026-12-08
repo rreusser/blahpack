@@ -2,10 +2,11 @@
 
 # dpteqr
 
-> Computes all eigenvalues and, optionally, eigenvectors of a real symmetric.
+> Computes all eigenvalues and, optionally, eigenvectors of a real symmetric positive definite tridiagonal matrix.
 
 <section class="intro">
 
+Computes all eigenvalues and, optionally, eigenvectors of a real symmetric
 positive definite tridiagonal matrix.
 
 </section>

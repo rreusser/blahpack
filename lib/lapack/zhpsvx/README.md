@@ -2,7 +2,7 @@
 
 # zhpsvx
 
-> Solves a complex Hermitian indefinite system of linear equations A*X = B where A is stored in packed format, using the diagonal pivoting factorization, and provides condition estimation and error bounds.
+> Solves a complex Hermitian indefinite system of linear equations A·X = B where A is stored in packed format, using the diagonal pivoting factorization, and provides condition estimation and error bounds.
 
 <section class="usage">
 
@@ -121,7 +121,7 @@ zhpsvx.strided(
 ) → info: integer
 ```
 
-Solves a complex Hermitian indefinite system of linear equations A_X = B where A is stored in packed format, using the diagonal pivoting factorization A = U_D_U^H or A = L_D_L^H, and provides an estimate of the condition number and error bounds on the solution.
+Solves a complex Hermitian indefinite system of linear equations A·X = B where A is stored in packed format, using the diagonal pivoting factorization A = U·D·Uᴴ or A = L·D·Lᴴ, and provides an estimate of the condition number and error bounds on the solution.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

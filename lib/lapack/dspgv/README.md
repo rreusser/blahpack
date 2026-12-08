@@ -2,10 +2,11 @@
 
 # dspgv
 
-> Computes all eigenvalues and, optionally, the eigenvectors of a real.
+> Computes all eigenvalues and, optionally, the eigenvectors of a real generalized symmetric-definite eigenproblem in packed storage.
 
 <section class="intro">
 
+Computes all eigenvalues and, optionally, the eigenvectors of a real
 generalized symmetric-definite eigenproblem in packed storage.
 
 </section>

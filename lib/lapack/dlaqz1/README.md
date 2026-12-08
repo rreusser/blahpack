@@ -2,10 +2,11 @@
 
 # dlaqz1
 
-> Sets `v` to a scalar multiple of the first column of the QZ shift product.
+> Sets `v` to a scalar multiple of the first column of the QZ shift product for a 3-by-3 matrix pencil `(A,B)`.
 
 <section class="intro">
 
+Sets `v` to a scalar multiple of the first column of the QZ shift product
 for a 3-by-3 matrix pencil `(A,B)`.
 
 </section>

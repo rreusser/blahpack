@@ -2,7 +2,7 @@
 
 # zlarfb
 
-> Apply a complex block reflector H or its conjugate-transpose H^H to a.
+> Applies a block reflector or its conjugate-transpose to a general rectangular matrix.
 
 <section class="usage">
 
@@ -99,6 +99,8 @@ zlarfb.strided(
     WORK, strideWork1, strideWork2, offsetWork
 ) → Complex128Array
 ```
+
+Applies a block reflector or its conjugate-transpose to a general rectangular matrix, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

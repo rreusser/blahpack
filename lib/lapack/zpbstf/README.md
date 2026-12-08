@@ -2,10 +2,11 @@
 
 # zpbstf
 
-> Computes a split Cholesky factorization of a complex Hermitian positive.
+> Computes a split Cholesky factorization of a complex Hermitian positive definite band matrix.
 
 <section class="intro">
 
+Computes a split Cholesky factorization of a complex Hermitian positive
 definite band matrix.
 
 </section>

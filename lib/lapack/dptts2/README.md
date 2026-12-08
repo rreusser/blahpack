@@ -62,7 +62,7 @@ dptts2.strided(
 ) → B: Float64Array
 ```
 
-Solves a tridiagonal system of the form A _ X = B using the L_D*L^T.
+Solves a tridiagonal system of the form A · X = B using the L·D·Lᵀ
 factorization of A computed by dpttrf.
 
 D is a diagonal matrix specified in the vector D, L is a unit bidiagonal

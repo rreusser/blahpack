@@ -2,10 +2,11 @@
 
 # dpprfs
 
-> Improves the computed solution to a system of linear equations when the.
+> Improves the computed solution to a system of linear equations when the coefficient matrix is symmetric positive definite stored in packed format, and provides error bounds and backward error estimates for the solution.
 
 <section class="intro">
 
+Improves the computed solution to a system of linear equations when the
 coefficient matrix is symmetric positive definite stored in packed format,
 and provides error bounds and backward error estimates for the solution.
 
@@ -111,7 +112,7 @@ dpprfs.strided(
 ) → integer
 ```
 
-Improves the computed solution to a real system A * X = B where A is symmetric positive definite in packed storage and provides error bounds.
+Improves the computed solution to a real system A·X = B where A is symmetric positive definite in packed storage and provides error bounds.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -46,7 +46,7 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 zdrscl.strided( N, sa, x, strideX, offsetX ) → Complex128Array
 ```
 
-Scales a complex vector by the reciprocal of a real scalar, performing the.
+Scales a complex vector by the reciprocal of a real scalar, performing the
 scaling carefully to avoid overflow/underflow.
 
 Computes x <- x / sa by iteratively multiplying by safe scale factors.

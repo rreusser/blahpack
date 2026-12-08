@@ -2,10 +2,11 @@
 
 # dggrqf
 
-> Computes a generalized RQ factorization of an M-by-N matrix A and a.
+> Computes a generalized RQ factorization of an M-by-N matrix A and a P-by-N matrix B.
 
 <section class="intro">
 
+Computes a generalized RQ factorization of an M-by-N matrix A and a
 P-by-N matrix B.
 
 When `work` is `null`, this wrapper allocates the optimal workspace,
@@ -98,8 +99,7 @@ dggrqf.strided(
 ) → info: integer
 ```
 
-Computes a generalized RQ factorization of an M-by-N matrix A and a.
-P-by-N matrix B:
+Computes a generalized RQ factorization of an M-by-N matrix A and a P-by-N matrix B: A = R·Q, B = Z·T·Q, using alternative indexing semantics.
 
 ```text
 A = R*Q,        B = Z*T*Q,

@@ -2,7 +2,7 @@
 
 # dlauu2
 
-> Computes the product of an upper or lower triangular matrix with its.
+> Computes the product U·Uᵀ or Lᵀ·L, where U and L are upper or lower triangular matrices.
 
 <section class="usage">
 
@@ -56,6 +56,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 dlauu2.strided( uplo, N, A, strideA1, strideA2, offsetA ) → info: integer
 ```
+
+Computes the product U·Uᵀ or Lᵀ·L, where U and L are upper or lower triangular matrices, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

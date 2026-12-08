@@ -2,10 +2,11 @@
 
 # ztrrfs
 
-> Provides error bounds and backward error estimates for the solution to a.
+> Provides error bounds and backward error estimates for the solution to a system of linear equations with a complex triangular coefficient matrix.
 
 <section class="intro">
 
+Provides error bounds and backward error estimates for the solution to a
 system of linear equations with a complex triangular coefficient matrix.
 
 </section>

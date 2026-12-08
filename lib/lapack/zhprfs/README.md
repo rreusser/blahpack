@@ -2,11 +2,12 @@
 
 # zhprfs
 
-> Improves the computed solution to a complex Hermitian system of linear.
+> Improves the computed solution to a complex Hermitian system of linear equations A·X = B where A is stored in packed format, and provides error bounds and backward error estimates.
 
 <section class="intro">
 
-equations A * X = B where A is stored in packed format, and provides
+Improves the computed solution to a complex Hermitian system of linear
+equations A·X = B where A is stored in packed format, and provides
 error bounds and backward error estimates.
 
 </section>
@@ -115,7 +116,7 @@ zhprfs.strided(
 ) → integer
 ```
 
-Improves the computed solution to a complex system A * X = B where A is Hermitian in packed storage and provides error bounds.
+Improves the computed solution to a complex system A·X = B where A is Hermitian in packed storage and provides error bounds.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

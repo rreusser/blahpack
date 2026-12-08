@@ -64,9 +64,9 @@ dptcon.strided(
 ) → info: integer
 ```
 
-Computes the reciprocal of the condition number (in the 1-norm) of a real.
+Computes the reciprocal of the condition number (in the 1-norm) of a real
 symmetric positive definite tridiagonal matrix using the factorization
-A = L_D_L^T computed by dpttrf.
+A = L·D·Lᵀ computed by dpttrf.
 
 The norm of inv(A) is computed by a direct method, and the reciprocal of
 the condition number is computed as RCOND = 1 / (ANORM * norm(inv(A))).

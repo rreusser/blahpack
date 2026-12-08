@@ -2,7 +2,7 @@
 
 # zgelqf
 
-> Computes an LQ factorization of a complex M-by-N matrix A = L * Q.
+> Computes an LQ factorization of a complex M-by-N matrix A = L·Q.
 
 <section class="intro">
 
@@ -74,7 +74,7 @@ zgelqf.strided(
 ) → integer
 ```
 
-Computes an LQ factorization of a complex M-by-N matrix A = L * Q.
+Computes an LQ factorization of a complex M-by-N matrix A = L·Q
 using blocked Householder reflections.
 
 `WORK` must have at least `max(1,M)` complex elements from `offsetWork`; for optimal

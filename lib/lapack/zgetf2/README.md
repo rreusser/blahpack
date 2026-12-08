@@ -2,10 +2,11 @@
 
 # zgetf2
 
-> Computes an LU factorization of a general M-by-N complex matrix using.
+> Computes an LU factorization of a general M-by-N complex matrix using partial pivoting with row interchanges (unblocked algorithm).
 
 <section class="intro">
 
+Computes an LU factorization of a general M-by-N complex matrix using
 partial pivoting with row interchanges (unblocked algorithm).
 
 </section>
@@ -69,8 +70,6 @@ zgetf2.strided(
     IPIV, strideIPIV, offsetIPIV
 ) → info: integer
 ```
-
-Computes an LU factorization of a general M-by-N complex matrix using partial pivoting with row interchanges (unblocked algorithm).
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

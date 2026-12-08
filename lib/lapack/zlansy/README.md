@@ -66,7 +66,7 @@ zlansy.strided(
 ) → number
 ```
 
-Returns the value of the one-norm, Frobenius norm, infinity-norm, or the.
+Returns the value of the one-norm, Frobenius norm, infinity-norm, or the
 largest absolute value of any element of a complex symmetric matrix A.
 
 NOTE: This is for SYMMETRIC matrices (not Hermitian).

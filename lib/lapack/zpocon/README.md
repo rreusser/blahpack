@@ -72,9 +72,9 @@ zpocon.strided(
 ) → info: integer
 ```
 
-Estimates the reciprocal of the condition number of a complex Hermitian.
-positive definite matrix using the Cholesky factorization A = U^H_U or
-_ A = L_L^H computed by zpotrf.
+Estimates the reciprocal of the condition number of a complex Hermitian
+positive definite matrix using the Cholesky factorization A = Uᴴ·U or
+A = L·Lᴴ computed by zpotrf.
 
 An estimate is obtained for norm(inv(A)), and the reciprocal of the
 condition number is computed as RCOND = 1 / ( norm(A) * norm(inv(A)) ).

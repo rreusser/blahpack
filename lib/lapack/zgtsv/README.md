@@ -2,7 +2,7 @@
 
 # zgtsv
 
-> Solves a complex general tridiagonal system of linear equations A * X = B.
+> Solves a complex general tridiagonal system of linear equations A·X = B.
 
 <section class="usage">
 
@@ -70,7 +70,7 @@ zgtsv.strided(
 ) → integer
 ```
 
-Solves a complex general tridiagonal system of linear equations A * X = B.
+Solves a complex general tridiagonal system of linear equations A·X = B
 using Gaussian elimination with partial pivoting.
 
 ## Notes

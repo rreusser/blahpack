@@ -2,7 +2,7 @@
 
 # dorgbr
 
-> Generates one of the real orthogonal matrices Q or P^T determined by DGEBRD.
+> Generates one of the real orthogonal matrices Q or Pᵀ determined by DGEBRD.
 
 <section class="usage">
 
@@ -75,7 +75,7 @@ dorgbr.strided(
 ) → integer
 ```
 
-Generates one of the real orthogonal matrices Q or P^T determined by DGEBRD when reducing a real matrix to bidiagonal form `A = Q*B*P^T`.
+Generates one of the real orthogonal matrices Q or Pᵀ determined by DGEBRD when reducing a real matrix to bidiagonal form `A = Q*B*P^T`.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

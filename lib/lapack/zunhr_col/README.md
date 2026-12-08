@@ -20,7 +20,7 @@ Takes a storage layout (`order`) and leading dimensions, like CBLAS/LAPACKE.
 zunhr_col( order, M, N, nb, A, LDA, T, LDT, d, strideD ) → integer
 ```
 
-Performs Householder reconstruction: given an M-by-N matrix `Q_in` with orthonormal columns (e.g. from TSQR), stored in `A`, reconstructs the Householder vectors `V` and the block reflector factors `T` of another matrix `Q_out` such that `Q_in = Q_out * S`, where `S` is an N-by-N diagonal matrix with entries `+1` or `-1`.
+Performs Householder reconstruction: from an M-by-N complex matrix `Q_in` with orthonormal columns, stored in `A`, computes the Householder vectors and block reflector factors of a matrix `Q_out` such that `Q_in = Q_out*S`, where `S` is an N-by-N diagonal matrix with entries `+1` or `-1`.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -98,7 +98,7 @@ zunhr_col.strided(
 ) → integer
 ```
 
-Performs Householder reconstruction: given an M-by-N matrix `Q_in` with orthonormal columns (e.g. from TSQR), stored in `A`, reconstructs the Householder vectors `V` and the block reflector factors `T` of another matrix `Q_out` such that `Q_in = Q_out * S`, where `S` is an N-by-N diagonal matrix with entries `+1` or `-1`.
+Performs Householder reconstruction: from an M-by-N complex matrix `Q_in` with orthonormal columns, stored in `A`, computes the Householder vectors and block reflector factors of a matrix `Q_out` such that `Q_in = Q_out*S`, where `S` is an N-by-N diagonal matrix with entries `+1` or `-1`, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

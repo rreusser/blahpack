@@ -2,7 +2,7 @@
 
 # dlasyf
 
-> Computes a partial factorization of a real symmetric matrix A using the.
+> Computes a partial factorization of a real symmetric matrix using the Bunch-Kaufman diagonal pivoting method.
 
 <section class="usage">
 
@@ -88,6 +88,8 @@ dlasyf.strided(
     W, strideW1, strideW2, offsetW
 ) → integer
 ```
+
+Computes a partial factorization of a real symmetric matrix using the Bunch-Kaufman diagonal pivoting method, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

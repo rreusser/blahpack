@@ -2,7 +2,7 @@
 
 # zpttrf
 
-> Computes the L_D_L^H factorization of a complex Hermitian positive definite tridiagonal matrix.
+> Computes the L·D·Lᴴ factorization of a complex Hermitian positive definite tridiagonal matrix.
 
 <section class="usage">
 
@@ -51,11 +51,11 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 zpttrf.strided( N, d, strideD, offsetD, e, strideE, offsetE ) → integer
 ```
 
-Computes the L_D_L^H factorization of a complex Hermitian positive definite tridiagonal matrix.
+Computes the L·D·Lᴴ factorization of a complex Hermitian positive definite tridiagonal matrix.
 
 ## Notes
 
--   On entry, `d` contains the n diagonal elements of the tridiagonal matrix A. On exit, the n diagonal elements of the diagonal matrix D from the L_D_L^H factorization of A.
+-   On entry, `d` contains the n diagonal elements of the tridiagonal matrix A. On exit, the n diagonal elements of the diagonal matrix D from the L·D·Lᴴ factorization of A.
 -   On entry, `e` contains the (n-1) subdiagonal elements of A (Complex128Array). On exit, the (n-1) subdiagonal elements of the unit bidiagonal factor L.
 -   The routine uses a 4-unrolled loop matching the reference LAPACK implementation.
 -   D is real (Float64Array). E is complex (Complex128Array) — strides/offsets are in complex elements.

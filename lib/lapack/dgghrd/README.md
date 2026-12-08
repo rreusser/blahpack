@@ -2,10 +2,11 @@
 
 # dgghrd
 
-> Reduces a pair of real matrices (A, B) to generalized upper Hessenberg.
+> Reduces a pair of real matrices (A, B) to generalized upper Hessenberg form using orthogonal transformations.
 
 <section class="intro">
 
+Reduces a pair of real matrices (A, B) to generalized upper Hessenberg
 form using orthogonal transformations.
 
 </section>

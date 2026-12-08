@@ -2,7 +2,7 @@
 
 # dormbr
 
-> Multiplies the matrix C by Q or P^T (or their transposes), where Q and P^T are the orthogonal matrices determined by DGEBRD.
+> Multiplies the matrix C by Q or Pᵀ (or their transposes), where Q and Pᵀ are the orthogonal matrices determined by DGEBRD.
 
 <section class="usage">
 

@@ -1,6 +1,6 @@
 {{alias}}( order, side, trans, M, N, K, A, LDA, TAU, strideTAU, C, LDC, WORK, strideWORK )
     Multiplies a general matrix by the unitary matrix from a QR
-    factorization determined by cgeqrf (unblocked algorithm).
+    factorization determined by zgeqrf (unblocked algorithm).
 
     Parameters
     ----------
@@ -58,7 +58,7 @@
 
 {{alias}}.strided( side, trans, M, N, K, A, strideA1, strideA2, offsetA, TAU, strideTAU, offsetTAU, C, strideC1, strideC2, offsetC, WORK, strideWORK, offsetWORK )
     Multiplies a general matrix by the unitary matrix from a QR
-    factorization determined by cgeqrf (unblocked algorithm), using
+    factorization determined by zgeqrf (unblocked algorithm), using
     alternative indexing semantics.
 
     Parameters

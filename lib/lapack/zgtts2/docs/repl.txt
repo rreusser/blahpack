@@ -1,6 +1,6 @@
 {{alias}}( itrans, N, nrhs, DL, strideDL, d, strideD, DU, strideDU, DU2, strideDU2, IPIV, strideIPIV, B, LDB )
     Solves a system of linear equations with a tridiagonal matrix using the
-    LU factorization computed by sgttrf.
+    LU factorization computed by zgttrf.
 
     Parameters
     ----------
@@ -61,7 +61,7 @@
 
 {{alias}}.strided( itrans, N, nrhs, DL, strideDL, offsetDL, d, strideD, offsetD, DU, strideDU, offsetDU, DU2, strideDU2, offsetDU2, IPIV, strideIPIV, offsetIPIV, B, strideB1, strideB2, offsetB )
     Solves a system of linear equations with a tridiagonal matrix using the
-    LU factorization computed by sgttrf, using alternative indexing
+    LU factorization computed by zgttrf, using alternative indexing
     semantics.
 
     Parameters

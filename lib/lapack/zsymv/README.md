@@ -87,7 +87,7 @@ zsymv.strided(
 
 Computes a matrix-vector product for a complex symmetric matrix, using alternative indexing semantics.
 
-  y := alpha _ A _ x + beta * y
+  y := α · A · x + β·y
 
 where alpha and beta are complex scalars, x and y are complex vectors of
 length N, and A is an N-by-N complex SYMMETRIC matrix.

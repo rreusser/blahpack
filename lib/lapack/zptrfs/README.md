@@ -114,8 +114,8 @@ zptrfs.strided(
 ) → info: integer
 ```
 
-Improves the computed solution to a complex Hermitian positive definite.
-tridiagonal system A*X = B, and provides error bounds and backward
+Improves the computed solution to a complex Hermitian positive definite
+tridiagonal system A·X = B, and provides error bounds and backward
 error estimates for the solution.
 
 ## Notes

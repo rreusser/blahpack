@@ -66,16 +66,16 @@ zptsv.strided(
 ) → integer
 ```
 
-Solves a complex Hermitian positive definite tridiagonal system of linear.
-equations A*X = B, where A is an N-by-N Hermitian positive definite
+Solves a complex Hermitian positive definite tridiagonal system of linear
+equations A·X = B, where A is an N-by-N Hermitian positive definite
 tridiagonal matrix and X and B are N-by-NRHS matrices.
 
-A is factored as A = L_D_L^H, and the factored form of A is then used
+A is factored as A = L·D·Lᴴ, and the factored form of A is then used
 to solve the system of equations.
 
 ## Notes
 
--   On entry, `d` contains the n diagonal elements of A (real). On exit, the n diagonal elements of D from L_D_L^H.
+-   On entry, `d` contains the n diagonal elements of A (real). On exit, the n diagonal elements of D from L·D·Lᴴ.
 -   On entry, `e` contains the (n-1) subdiagonal elements of A (complex). On exit, the (n-1) subdiagonal elements of the unit bidiagonal factor L.
 -   On entry, `B` contains the N-by-NRHS right hand side matrix (complex). On exit, the solution matrix X.
 -   D is Float64Array (real diagonal). E and B are Complex128Array.

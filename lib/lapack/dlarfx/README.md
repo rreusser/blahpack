@@ -73,10 +73,10 @@ dlarfx.strided(
 ) → Float64Array
 ```
 
-Applies an elementary reflector H to a real M-by-N matrix C, from either.
+Applies an elementary reflector H to a real M-by-N matrix C, from either
 the left or the right. H is represented in the form:
 
-  H = I - tau _ v _ v^T
+  H = I - tau · v · vᵀ
 
 where tau is a real scalar and v is a real vector.
 

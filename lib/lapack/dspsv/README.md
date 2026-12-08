@@ -2,10 +2,11 @@
 
 # dspsv
 
-> Computes the solution to a real system of linear equations `A * X = B`.
+> Computes the solution to a real system of linear equations `A * X = B` where `A` is an N-by-N symmetric matrix stored in packed format.
 
 <section class="intro">
 
+Computes the solution to a real system of linear equations `A * X = B`
 where `A` is an N-by-N symmetric matrix stored in packed format.
 
 </section>
@@ -82,7 +83,7 @@ dspsv.strided(
 ) → integer
 ```
 
-Computes the solution to a real system of linear equations `A * X = B`.
+Computes the solution to a real system of linear equations `A * X = B`
 where `A` is an N-by-N symmetric matrix stored in packed format and `X`
 and `B` are N-by-NRHS matrices.
 

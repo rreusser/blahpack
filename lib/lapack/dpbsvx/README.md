@@ -2,7 +2,7 @@
 
 # dpbsvx
 
-> Solves a real symmetric positive definite banded system A*X = B, with optional equilibration, condition estimation, and error bounds.
+> Solves a real symmetric positive definite banded system A·X = B, with optional equilibration, condition estimation, and error bounds.
 
 <section class="usage">
 

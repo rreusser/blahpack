@@ -75,7 +75,7 @@ zgeequ.strided(
 ) → integer
 ```
 
-Computes row and column scalings intended to equilibrate a complex M-by-N.
+Computes row and column scalings intended to equilibrate a complex M-by-N
 matrix A and reduce its condition number.
 
 R returns the row scale factors and C the column scale factors, chosen to

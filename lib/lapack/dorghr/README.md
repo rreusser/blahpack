@@ -67,8 +67,7 @@ dorghr.strided(
 ) → integer
 ```
 
-Generates the real orthogonal matrix Q which is defined as the product.
-of IHI-ILO elementary reflectors of order N, as returned by DGEHRD:
+Generates the real orthogonal matrix Q determined by DGEHRD when reducing a general matrix to Hessenberg form, using alternative indexing semantics.
 
 Q = H(ilo) H(ilo+1) ... H(ihi-1)
 

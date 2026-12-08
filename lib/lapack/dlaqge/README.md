@@ -85,7 +85,7 @@ dlaqge.strided(
 ) → Float64Array
 ```
 
-Equilibrates a general M-by-N matrix A using the row and column scaling.
+Equilibrates a general M-by-N matrix A using the row and column scaling
 factors in the vectors R and C.
 
 Returns 'N' (no equilibration), 'R' (row only), 'C' (column only),

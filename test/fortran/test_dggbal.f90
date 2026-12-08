@@ -372,4 +372,102 @@ program test_dggbal
   call print_matrix('b', b, MAXN, n, n)
   call end_test()
 
+  ! ===== Test: JOB='S', rows/columns scaled by 10**0, 10**37, 10**-23 =====
+  ! The scale factors are SCLFAC**IR with |IR| up to 33, where gfortran's
+  ! integer power (binary exponentiation) differs from a correctly rounded pow.
+  n = 3
+  a = 0.0d0
+  b = 0.0d0
+  a(1,1) = 1.3d0*1.0d0
+  b(1,1) = 2.3d0*1.0d0
+  a(1,2) = 2.7d0*1.0d-37
+  b(1,2) = 0.6d0*1.0d-37
+  a(1,3) = 0.9d0*1.0d23
+  b(1,3) = 1.1d0*1.0d23
+  a(2,1) = 3.1d0*1.0d37
+  b(2,1) = 1.4d0*1.0d37
+  a(2,2) = 1.7d0*1.0d0
+  b(2,2) = 3.3d0*1.0d0
+  a(2,3) = 2.2d0*1.0d60
+  b(2,3) = 0.8d0*1.0d60
+  a(3,1) = 0.7d0*1.0d-23
+  b(3,1) = 2.6d0*1.0d-23
+  a(3,2) = 1.9d0*1.0d-60
+  b(3,2) = 1.2d0*1.0d-60
+  a(3,3) = 2.9d0*1.0d0
+  b(3,3) = 1.8d0*1.0d0
+  lscale = 0.0d0
+  rscale = 0.0d0
+  call dggbal('S', n, a, MAXN, b, MAXN, ilo, ihi, lscale, rscale, work, info)
+  call begin_test('job_s_wide_range')
+  call print_int('info', info)
+  call print_int('ilo', ilo)
+  call print_int('ihi', ihi)
+  call print_array('lscale', lscale, n)
+  call print_array('rscale', rscale, n)
+  call print_matrix('a', a, MAXN, n, n)
+  call print_matrix('b', b, MAXN, n, n)
+  call end_test()
+
+  ! ===== Test: job_s_iter_limit =====
+  n = 3
+  a = 0.0d0
+  b = 0.0d0
+  a(2,1) = 0.1d0
+  a(2,2) = 10.0d0
+  a(2,3) = 100.0d0
+  a(3,3) = 100.0d0
+  b(1,1) = 100.0d0
+  b(2,2) = 1.0d5
+  b(3,2) = 1.0d-5
+  b(2,3) = 1.0d4
+  b(3,3) = 1.0d-6
+  lscale = 0.0d0
+  rscale = 0.0d0
+  call dggbal('S', n, a, MAXN, b, MAXN, ilo, ihi, lscale, rscale, work, info)
+  call begin_test('job_s_iter_limit')
+  call print_int('info', info)
+  call print_int('ilo', ilo)
+  call print_int('ihi', ihi)
+  call print_array('lscale', lscale, n)
+  call print_array('rscale', rscale, n)
+  call print_matrix('a', a, MAXN, n, n)
+  call print_matrix('b', b, MAXN, n, n)
+  call end_test()
+
+  ! ===== Test: job_s_gamma_zero =====
+  n = 3
+  a = 0.0d0
+  b = 0.0d0
+  a(1,1) = 1.0d0
+  b(1,1) = 1.0d0
+  a(1,2) = -1.0d0
+  b(1,2) = 1.0d0
+  a(1,3) = 1.0d0
+  b(1,3) = -1.0d0
+  a(2,1) = -1.0d0
+  b(2,1) = 1.0d0
+  a(2,2) = 1.0d0
+  b(2,2) = -1.0d0
+  a(2,3) = 1.0d0
+  b(2,3) = 1.0d0
+  a(3,1) = 1.0d0
+  b(3,1) = -1.0d0
+  a(3,2) = 1.0d0
+  b(3,2) = 1.0d0
+  a(3,3) = -1.0d0
+  b(3,3) = 1.0d0
+  lscale = 0.0d0
+  rscale = 0.0d0
+  call dggbal('S', n, a, MAXN, b, MAXN, ilo, ihi, lscale, rscale, work, info)
+  call begin_test('job_s_gamma_zero')
+  call print_int('info', info)
+  call print_int('ilo', ilo)
+  call print_int('ihi', ihi)
+  call print_array('lscale', lscale, n)
+  call print_array('rscale', rscale, n)
+  call print_matrix('a', a, MAXN, n, n)
+  call print_matrix('b', b, MAXN, n, n)
+  call end_test()
+
 end program

@@ -97,4 +97,67 @@ program test_dsygs2
   call print_scalar('A11', a(1))
   call end_test()
 
+  ! Tests 8-11: ITYPE=2,3 with non-dyadic data, N=4, so the diagonal
+  ! update A(K,K) = AKK*BKK**2 (= AKK*(BKK*BKK)) rounds differently from
+  ! (AKK*BKK)*BKK. B is given directly as the triangular factor U (or L = U^T).
+  call set_ab4('U')
+  call dsygs2(2, 'U', 4, a, 4, b, 4, info)
+  call begin_test('roundoff_itype2_upper')
+  call print_int('info', info)
+  call print_matrix('A', a, 4, 4, 4)
+  call end_test()
+
+  call set_ab4('L')
+  call dsygs2(2, 'L', 4, a, 4, b, 4, info)
+  call begin_test('roundoff_itype2_lower')
+  call print_int('info', info)
+  call print_matrix('A', a, 4, 4, 4)
+  call end_test()
+
+  call set_ab4('U')
+  call dsygs2(3, 'U', 4, a, 4, b, 4, info)
+  call begin_test('roundoff_itype3_upper')
+  call print_int('info', info)
+  call print_matrix('A', a, 4, 4, 4)
+  call end_test()
+
+  call set_ab4('L')
+  call dsygs2(3, 'L', 4, a, 4, b, 4, info)
+  call begin_test('roundoff_itype3_lower')
+  call print_int('info', info)
+  call print_matrix('A', a, 4, 4, 4)
+  call end_test()
+
+contains
+
+  subroutine set_ab4(uplo)
+    character, intent(in) :: uplo
+    double precision :: af(4,4), u(4,4)
+    integer :: i, j
+    af = reshape( [ 1.37d0, 0.29d0, -0.61d0, 0.83d0, &
+                    0.29d0, 2.11d0, 0.47d0, -0.19d0, &
+                    -0.61d0, 0.47d0, 1.73d0, 0.31d0, &
+                    0.83d0, -0.19d0, 0.31d0, 2.57d0 ], [4,4] )
+    ! U stored column-major: U(i,j) for i <= j
+    u = 0.0d0
+    u(1,1) = 1.9d0; u(1,2) = 0.37d0; u(1,3) = -0.23d0; u(1,4) = 0.71d0
+    u(2,2) = 2.3d0; u(2,3) = 0.53d0; u(2,4) = -0.41d0
+    u(3,3) = 1.7d0; u(3,4) = 0.67d0
+    u(4,4) = 2.9d0
+    a = 0.0d0
+    b = 0.0d0
+    do j = 1, 4
+      do i = 1, 4
+        if ( (uplo == 'U' .and. i <= j) .or. (uplo == 'L' .and. i >= j) ) then
+          a(i + 4*(j-1)) = af(i,j)
+        end if
+        if ( uplo == 'U' ) then
+          b(i + 4*(j-1)) = u(i,j)
+        else
+          b(i + 4*(j-1)) = u(j,i)
+        end if
+      end do
+    end do
+  end subroutine
+
 end program

@@ -193,4 +193,41 @@ program test_zlanhe
   call print_scalar('result', result)
   call end_test()
 
+  ! Rounding-order cases (ticket 0161): non-dyadic diagonal entries that grow
+  ! past the scale, so SUM = ONE + SUM*( SCALE / ABSA )**2 is taken, and the
+  ! result depends on (SCALE/ABSA)**2 being computed before the multiply.
+  n = 4
+  a = (0.0d0, 0.0d0)
+  a(1,1) = (1.59d0, 0.0d0)
+  a(2,2) = (3.11d0, 0.0d0)
+  a(3,3) = (5.89d0, 0.0d0)
+  a(4,4) = (9.1d0, 0.0d0)
+  a(1,2) = (0.13d0, -0.27d0)
+  a(1,3) = (0.31d0, 0.07d0)
+  a(2,3) = (-0.19d0, 0.23d0)
+  a(1,4) = (0.11d0, 0.29d0)
+  a(2,4) = (0.37d0, -0.17d0)
+  a(3,4) = (-0.21d0, 0.41d0)
+  result = zlanhe('F', 'U', n, a, lda, work)
+  call begin_test('zlanhe_roundoff_frob_U')
+  call print_scalar('result', result)
+  call end_test()
+
+  a(1,2) = (0.0d0, 0.0d0)
+  a(1,3) = (0.0d0, 0.0d0)
+  a(2,3) = (0.0d0, 0.0d0)
+  a(1,4) = (0.0d0, 0.0d0)
+  a(2,4) = (0.0d0, 0.0d0)
+  a(3,4) = (0.0d0, 0.0d0)
+  a(2,1) = (0.13d0, 0.27d0)
+  a(3,1) = (0.31d0, -0.07d0)
+  a(3,2) = (-0.19d0, -0.23d0)
+  a(4,1) = (0.11d0, -0.29d0)
+  a(4,2) = (0.37d0, 0.17d0)
+  a(4,3) = (-0.21d0, -0.41d0)
+  result = zlanhe('F', 'L', n, a, lda, work)
+  call begin_test('zlanhe_roundoff_frob_L')
+  call print_scalar('result', result)
+  call end_test()
+
 end program

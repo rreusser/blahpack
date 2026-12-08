@@ -120,6 +120,29 @@ an entry: [docs/changelog.md](docs/changelog.md).
   from the reference's `ABS` in the last bit for some inputs, so condition
   estimates (`rcond`, `ferr` of the complex expert drivers) could differ
   from LAPACK's in the last bits.
+- `zsyr2k`, `zsymm`, `zsyrk`: the update of `C` added a complex
+  product to the other terms one real product at a time, and `zsyr2k`'s
+  also grouped its terms in the other order, so results could differ from
+  reference BLAS in the last bits (`zsyr2k` for both `trans` values,
+  `zsymm` with `beta` nonzero, `zsyrk` with `trans = 'transpose'` and
+  `beta` nonzero).
+- `dsptrf` (and so `dspsv`, `dspsvx`): the rank-2 update subtracted the
+  sum of its two products, where LAPACK subtracts them one at a time, so
+  the factors could differ from LAPACK's in the last bits.
+- `dlaein` (and so `dhsein`): for a complex eigenvalue, the update of the
+  upper Hessenberg system grouped its terms differently from LAPACK, so the
+  eigenvector could differ from LAPACK's in the last bits.
+- `dlaed2`, `dspgst`, `dsygs2`, `zhegs2`, `zhpgst` (and the routines
+  built on them: `dstedc`, `dsygst`, `zhegst`, the generalized symmetric
+  and Hermitian eigensolvers): Fortran's `A*B**2` was computed as
+  `(A*B)*B` instead of `A*(B*B)`, so results could differ from LAPACK's in
+  the last bits.
+- `zlanhe`, `zlanhf`: the Frobenius norm computed `SUM*(SCALE/ABSA)**2` as
+  `(SUM*R)*R`, so it could differ from LAPACK's in the last bit.
+- `dggbal`, `zggbal`: the scale factors `10**IR` used `Math.pow`, which is
+  correctly rounded, where LAPACK compiled with gfortran multiplies by
+  repeated squaring; for some `|IR| >= 23` (badly scaled pencils) the factors,
+  and so the balanced `A` and `B`, differed from LAPACK's in the last bit.
 - `dsyr2k`: a zero result could have the wrong sign: with
   `trans = 'transpose'` and `beta = 0`, a `-0` came out as `+0`; with
   `trans = 'no-transpose'`, a `-0` could come out as `+0` or the reverse.

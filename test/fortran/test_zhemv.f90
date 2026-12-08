@@ -245,7 +245,49 @@ program test_zhemv
   call run_case('refOrder_l_17', 'L', 17, 1, 1, (0.0d0, 1.0d0), (0.5d0, 0.5d0), 619)
   call run_case('refOrder_l_34', 'L', 34, -1, 1, (0.7d0, -0.3d0), (0.0d0, 1.0d0), 656)
 
+  ! roundoff_*: non-dyadic inputs, so the order of the diagonal update
+  ! Y(J) = Y(J) + TEMP1*DBLE(A(J,J)) + ALPHA*TEMP2, left to right, shows in
+  ! the last bits (ticket 0161). Unit strides take the reference's J loop,
+  ! the others its JX/JY loop.
+  call roundoff_case('roundoff_u_33', 'U', 33, 1, 1)
+  call roundoff_case('roundoff_u_34_neg', 'U', 34, -1, 2)
+  call roundoff_case('roundoff_l_33', 'L', 33, 1, 1)
+  call roundoff_case('roundoff_l_34_neg', 'L', 34, 2, -1)
+
 contains
+
+  ! Fills A (lda = N), x and y from simple non-dyadic formulas (the JS test
+  ! forms the same values), runs ZHEMV with alpha = (0.7,-0.3) and
+  ! beta = (1.1,0.2) and prints y as IEEE bits.
+  subroutine roundoff_case(name, uplo, n, incx, incy)
+    character(*), intent(in) :: name
+    character, intent(in) :: uplo
+    integer, intent(in) :: n, incx, incy
+    complex*16, allocatable :: aa(:), xx(:), yy(:)
+    double precision, allocatable :: yr(:)
+    integer :: nx, ny, k
+    nx = 1 + (n - 1) * abs(incx)
+    ny = 1 + (n - 1) * abs(incy)
+    allocate(aa(n * n), xx(nx), yy(ny), yr(2 * ny))
+    do k = 1, n * n
+      aa(k) = dcmplx(dble(mod(k*37, 101))/53.0d0 - 0.9d0, 0.45d0 - dble(mod(k*29, 89))/71.0d0)
+    end do
+    do k = 1, nx
+      xx(k) = dcmplx(dble(mod(k*17, 43))/9.0d0 - 2.1d0, dble(mod(k*13, 31))/13.0d0 + 0.1d0)
+    end do
+    do k = 1, ny
+      yy(k) = dcmplx(dble(mod(k*7, 19))/3.0d0 - 2.0d0, 1.0d0 - dble(mod(k*11, 23))/17.0d0)
+    end do
+    call zhemv(uplo, n, (0.7d0, -0.3d0), aa, n, xx, incx, (1.1d0, 0.2d0), yy, incy)
+    do k = 1, ny
+      yr(2 * k - 1) = dble(yy(k))
+      yr(2 * k) = dimag(yy(k))
+    end do
+    call begin_test(name)
+    call print_bits('y', yr, 2 * ny)
+    call end_test()
+    deallocate(aa, xx, yy, yr)
+  end subroutine
 
   subroutine fill(arr, n, seed)
     integer, intent(in) :: n

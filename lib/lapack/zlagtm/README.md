@@ -96,7 +96,7 @@ zlagtm.strided(
 ) → Complex128Array
 ```
 
-Perform a matrix-vector product of the form C := alpha_A_B + beta*C where A is a complex tridiagonal matrix.
+Performs a matrix-matrix product of the form B := α·A·X + β·B, where A is a complex tridiagonal matrix.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

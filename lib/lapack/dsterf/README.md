@@ -2,7 +2,7 @@
 
 # dsterf
 
-> Computes all eigenvalues of a real symmetric tridiagonal matrix using the.
+> Computes all eigenvalues of a symmetric tridiagonal matrix using the Pal-Walker-Kahan variant of the QL or QR algorithm.
 
 <section class="usage">
 
@@ -50,6 +50,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 dsterf.strided( N, d, strideD, offsetD, e, strideE, offsetE ) → info: integer
 ```
+
+Computes all eigenvalues of a symmetric tridiagonal matrix using the Pal-Walker-Kahan variant of the QL or QR algorithm, using alternative indexing semantics.
 
 | Parameter | Type | Description |
 |---|---|---|

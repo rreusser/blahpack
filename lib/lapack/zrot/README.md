@@ -2,7 +2,7 @@
 
 # zrot
 
-> Applies a plane rotation, where the cos (C) is real and the sin (S) is.
+> Applies a plane rotation with real cosine and complex sine to a pair of complex vectors.
 
 <section class="usage">
 
@@ -55,6 +55,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 zrot.strided( N, x, strideX, offsetX, y, strideY, offsetY, c, s ) → Complex128Array
 ```
+
+Applies a plane rotation with real cosine and complex sine to a pair of complex vectors, using alternative indexing semantics.
 
 | Parameter | Type | Description |
 |---|---|---|

@@ -85,7 +85,7 @@ zlaqge.strided(
 ) → Complex128Array
 ```
 
-Equilibrates a complex general M-by-N matrix A using the row and column.
+Equilibrates a complex general M-by-N matrix A using the row and column
 scaling factors in the vectors R and C.
 
 Returns 'none' (no equilibration), 'row' (row only), 'column' (column only),

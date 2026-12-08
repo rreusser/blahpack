@@ -94,8 +94,8 @@ dlagtf.strided(
 ) → integer
 ```
 
-Computes an LU factorization of the matrix (T - lambda_I), where T is an.
-_ n-by-n tridiagonal matrix and lambda is a scalar, as T - lambda_I = PLU.
+Computes an LU factorization of the matrix (T - λ·I), where T is an
+n-by-n tridiagonal matrix and λ is a scalar, as T - λ·I = PLU.
 
 P is a permutation matrix, L is a unit lower tridiagonal matrix with at most
 one non-zero sub-diagonal element per column, and U is an upper triangular

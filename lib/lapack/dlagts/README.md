@@ -95,7 +95,7 @@ dlagts.strided(
 ) → integer
 ```
 
-Solves the system (T - lambda_I)_x = y or (T - lambda_I)__T_x = y using.
+Solves the system (T - λ·I)·x = y or (T - λ·I)ᵀ·x = y using
 the LU factorization computed by dlagtf.
 
 | Parameter | Type | Description |

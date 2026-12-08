@@ -97,7 +97,7 @@ dgttrs.strided(
 ) → info: integer
 ```
 
-Solves one of the systems of equations A_X = B or A^T_X = B with a.
+Solves one of the systems of equations A·X = B or Aᵀ·X = B with a
 tridiagonal matrix A using the LU factorization computed by dgttrf.
 
 ## Notes

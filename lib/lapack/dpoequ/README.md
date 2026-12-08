@@ -64,11 +64,11 @@ dpoequ.strided(
 ) → integer
 ```
 
-Computes row and column scalings intended to equilibrate a symmetric positive.
+Computes row and column scalings intended to equilibrate a symmetric positive
 definite matrix A and reduce its condition number.
 
 S(i) = 1 / sqrt(A(i,i)). The choice of S puts the condition number of
-B = S_A_S within a factor N of the smallest possible condition number.
+B = S·A·S within a factor N of the smallest possible condition number.
 
 Returns an object with:
 - info: 0 if successful; i (1-based) if the i-th diagonal element is non-positive.

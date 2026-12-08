@@ -1,5 +1,6 @@
 {{alias}}( trans, N, nrhs, alpha, DL, strideDL, d, strideD, DU, strideDU, X, LDX, beta, B, LDB )
-    Performs one of the matrix-matrix operations.
+    Performs a matrix-matrix product of the form B := α·A·X + β·B, where A
+    is a tridiagonal matrix.
 
     Parameters
     ----------

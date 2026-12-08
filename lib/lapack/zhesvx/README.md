@@ -126,8 +126,8 @@ zhesvx.strided(
 ) → info: integer
 ```
 
-Solves a complex Hermitian indefinite system of linear equations A_X = B.
-_ using the diagonal pivoting factorization A = U_D_U^H or A = L_D*L^H,
+Solves a complex Hermitian indefinite system of linear equations A·X = B
+using the diagonal pivoting factorization A = U·D·Uᴴ or A = L·D·Lᴴ,
 and provides an estimate of the condition number and error bounds.
 
 NOTE: HERMITIAN (not symmetric). Uses conjugate transpose.

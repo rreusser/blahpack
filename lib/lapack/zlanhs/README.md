@@ -2,7 +2,7 @@
 
 # zlanhs
 
-> Returns the value of the one norm, Frobenius norm, infinity norm, or.
+> Returns the value of the 1-norm, Frobenius norm, infinity-norm, or the largest absolute value of any element of an upper Hessenberg matrix.
 
 <section class="usage">
 
@@ -58,6 +58,8 @@ zlanhs.strided(
     WORK, strideWork, offsetWork
 ) → number
 ```
+
+Returns the value of the 1-norm, Frobenius norm, infinity-norm, or the largest absolute value of any element of an upper Hessenberg matrix, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

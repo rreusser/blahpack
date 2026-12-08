@@ -2,7 +2,7 @@
 
 # dlarfb
 
-> Applies a real block reflector H or its transpose H.
+> Applies a block reflector or its transpose to a general rectangular matrix.
 
 <section class="usage">
 
@@ -99,6 +99,8 @@ dlarfb.strided(
     WORK, strideWork1, strideWork2, offsetWork
 ) → Float64Array
 ```
+
+Applies a block reflector or its transpose to a general rectangular matrix, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

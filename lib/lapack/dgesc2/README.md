@@ -75,7 +75,7 @@ dgesc2.strided(
 ) → Float64Array
 ```
 
-Solves a system of linear equations A _ X = scale _ RHS with a general.
+Solves a system of linear equations A · X = scale · RHS with a general
 N-by-N matrix A using the LU factorization with complete pivoting computed
 by dgetc2.
 

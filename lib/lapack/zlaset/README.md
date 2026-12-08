@@ -2,7 +2,7 @@
 
 # zlaset
 
-> Initializes a complex matrix to BETA on the diagonal and ALPHA on the.
+> Initializes the off-diagonal elements and the diagonal elements of a matrix to given values.
 
 <section class="usage">
 
@@ -64,6 +64,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 zlaset.strided( uplo, M, N, alpha, beta, A, strideA1, strideA2, offsetA ) → Complex128Array
 ```
+
+Initializes the off-diagonal elements and the diagonal elements of a matrix to given values, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

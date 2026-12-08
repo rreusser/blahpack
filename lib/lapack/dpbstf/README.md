@@ -2,10 +2,11 @@
 
 # dpbstf
 
-> Computes a split Cholesky factorization of a real symmetric positive.
+> Computes a split Cholesky factorization of a real symmetric positive definite band matrix.
 
 <section class="intro">
 
+Computes a split Cholesky factorization of a real symmetric positive
 definite band matrix.
 
 </section>

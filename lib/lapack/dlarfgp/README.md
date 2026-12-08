@@ -2,7 +2,7 @@
 
 # dlarfgp
 
-> Generates a real elementary reflector with non-negative beta.
+> Generates an elementary reflector (Householder matrix) with non-negative β.
 
 <section class="usage">
 

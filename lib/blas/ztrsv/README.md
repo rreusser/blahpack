@@ -2,7 +2,7 @@
 
 # ztrsv
 
-> Solve one of the systems of equations.
+> Solves one of the systems of equations A·x = b, or Aᵀ·x = b, or Aᴴ·x = b.
 
 <section class="usage">
 

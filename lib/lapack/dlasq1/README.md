@@ -2,7 +2,7 @@
 
 # dlasq1
 
-> Computes all the singular values of a real upper bidiagonal matrix of.
+> Computes the singular values of a real square bidiagonal matrix.
 
 <section class="usage">
 
@@ -56,6 +56,8 @@ dlasq1.strided(
     WORK, strideWork, offsetWork
 ) → info: integer
 ```
+
+Computes the singular values of a real square bidiagonal matrix, using alternative indexing semantics.
 
 | Parameter | Type | Description |
 |---|---|---|

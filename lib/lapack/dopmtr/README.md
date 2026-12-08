@@ -2,10 +2,11 @@
 
 # dopmtr
 
-> Overwrites the general real M-by-N matrix C with Q_C, C_Q, Q^T_C, or C_Q^T.
+> Overwrites the general real M-by-N matrix C with Q·C, C·Q, Qᵀ·C, or C·Qᵀ where Q is a real orthogonal matrix from DSPTRD (packed storage).
 
 <section class="intro">
 
+Overwrites the general real M-by-N matrix C with Q·C, C·Q, Qᵀ·C, or C·Qᵀ
 where Q is a real orthogonal matrix from DSPTRD (packed storage).
 
 </section>

@@ -2,7 +2,7 @@
 
 # zungbr
 
-> Generate one of the complex unitary matrices Q or P^H determined by ZGEBRD.
+> Generate one of the complex unitary matrices Q or Pᴴ determined by ZGEBRD.
 
 <section class="usage">
 

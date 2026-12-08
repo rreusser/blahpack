@@ -2,7 +2,7 @@
 
 # zlamtsqr
 
-> Apply a complex unitary matrix Q (or its conjugate-transpose Q^H) from a TSQR factorization (`zlatsqr`) to a complex M-by-N matrix C.
+> Apply a complex unitary matrix Q (or its conjugate-transpose Qᴴ) from a TSQR factorization (`zlatsqr`) to a complex M-by-N matrix C.
 
 <section class="usage">
 

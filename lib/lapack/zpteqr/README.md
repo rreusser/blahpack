@@ -2,10 +2,11 @@
 
 # zpteqr
 
-> Computes all eigenvalues and, optionally, eigenvectors of a complex Hermitian.
+> Computes all eigenvalues and, optionally, eigenvectors of a complex Hermitian positive definite tridiagonal matrix.
 
 <section class="intro">
 
+Computes all eigenvalues and, optionally, eigenvectors of a complex Hermitian
 positive definite tridiagonal matrix.
 
 </section>

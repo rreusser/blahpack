@@ -132,7 +132,7 @@ dstevr.strided(
 ) → integer
 ```
 
-Computes selected eigenvalues and, optionally, eigenvectors of a real.
+Computes selected eigenvalues and, optionally, eigenvectors of a real
 symmetric tridiagonal matrix T.
 
 Eigenvalues and eigenvectors can be selected by specifying either a range

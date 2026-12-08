@@ -2,7 +2,7 @@
 
 # zsytf2
 
-> Computes the factorization of a complex symmetric matrix A using the.
+> Computes the factorization of a real symmetric indefinite matrix, using the diagonal pivoting method (unblocked algorithm).
 
 <section class="usage">
 
@@ -80,6 +80,8 @@ zsytf2.strided(
     IPIV, strideIPIV, offsetIPIV
 ) → info: integer
 ```
+
+Computes the factorization of a real symmetric indefinite matrix, using the diagonal pivoting method (unblocked algorithm), using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

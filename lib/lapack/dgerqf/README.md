@@ -2,7 +2,7 @@
 
 # dgerqf
 
-> Computes an RQ factorization of a real M-by-N matrix A = R * Q.
+> Computes an RQ factorization of a real M-by-N matrix A = R·Q.
 
 <section class="usage">
 
@@ -65,7 +65,7 @@ dgerqf.strided(
 ) → info: integer
 ```
 
-Computes an RQ factorization of a real M-by-N matrix A = R * Q.
+Computes an RQ factorization of a real M-by-N matrix A = R·Q
 using blocked Householder reflections.
 
 On exit, if M <= N, the upper triangle of the subarray

@@ -66,8 +66,8 @@ dpttrs.strided(
 ) → integer
 ```
 
-Solves a real symmetric positive definite tridiagonal system A_X = B.
-_ using the L_D*L^T factorization of A computed by dpttrf.
+Solves a real symmetric positive definite tridiagonal system A·X = B
+using the L·D·Lᵀ factorization of A computed by dpttrf.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -2,16 +2,7 @@
 
 # zlapll
 
-> Measures the linear dependence of two vectors X and Y by computing the.
-
-<section class="intro">
-
-QR factorization of the N-by-2 matrix `(X Y)` and returning the smallest
-singular value of the resulting 2-by-2 upper triangular R factor.
-
-</section>
-
-<!-- /.intro -->
+> Measures the linear dependence of two vectors.
 
 <section class="usage">
 
@@ -58,9 +49,7 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 zlapll.strided( N, x, strideX, offsetX, y, strideY, offsetY, ssmin ) → Complex128Array
 ```
 
-Measures the linear dependence of two vectors X and Y by computing the.
-QR factorization of the N-by-2 matrix `(X Y)` and returning the smallest
-singular value of the resulting 2-by-2 upper triangular R factor.
+Measures the linear dependence of two vectors, using alternative indexing semantics.
 
 On exit, X and Y are overwritten.
 

@@ -32,7 +32,7 @@ dggev(
 ) → info: integer
 ```
 
-Computes the generalized eigenvalues and, optionally, the left and/or right.
+Computes the generalized eigenvalues and, optionally, the left and/or right
 generalized eigenvectors for a pair of N-by-N real nonsymmetric matrices (A,B).
 
 When `work` is `null`, this LAPACKE-style wrapper allocates the optimal
@@ -118,7 +118,7 @@ dggev.strided(
 ) → info: integer
 ```
 
-Computes the generalized eigenvalues and, optionally, the left and/or right.
+Computes the generalized eigenvalues and, optionally, the left and/or right
 generalized eigenvectors for a pair of N-by-N real nonsymmetric matrices (A,B).
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.

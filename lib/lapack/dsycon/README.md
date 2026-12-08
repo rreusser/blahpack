@@ -87,8 +87,8 @@ dsycon.strided(
 ) → info: integer
 ```
 
-Estimates the reciprocal of the condition number (in the 1-norm) of a real.
-symmetric matrix A using the factorization A = U_D_U^T or A = L_D_L^T
+Estimates the reciprocal of the condition number (in the 1-norm) of a real
+symmetric matrix A using the factorization A = U·D·Uᵀ or A = L·D·Lᵀ
 computed by dsytrf.
 
 An estimate is obtained for norm(inv(A)), and the reciprocal of the

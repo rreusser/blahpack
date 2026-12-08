@@ -67,8 +67,7 @@ zunghr.strided(
 ) → integer
 ```
 
-Generates the complex unitary matrix Q which is defined as the product.
-of IHI-ILO elementary reflectors of order N, as returned by ZGEHRD:
+Generates the complex unitary matrix Q determined by ZGEHRD when reducing a general matrix to Hessenberg form, using alternative indexing semantics.
 
 Q = H(ilo) H(ilo+1) ... H(ihi-1)
 

@@ -144,7 +144,7 @@ dlaebz.strided(
 ) → integer
 ```
 
-Computes the number of eigenvalues of a symmetric tridiagonal matrix T.
+Computes the number of eigenvalues of a symmetric tridiagonal matrix T
 less than or equal to a given value, and performs bisection iteration.
 
 IJOB=1: Compute NAB for the initial intervals.

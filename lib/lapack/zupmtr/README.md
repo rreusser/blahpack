@@ -2,7 +2,7 @@
 
 # zupmtr
 
-> Overwrites a general complex M-by-N matrix C with Q_C, C_Q, QH_C, or C_QH, where Q is a complex unitary matrix from ZHPTRD (packed storage).
+> Overwrites a general complex M-by-N matrix C with Q·C, C·Q, Qᴴ·C, or C·Qᴴ, where Q is a complex unitary matrix from ZHPTRD (packed storage).
 
 <section class="usage">
 

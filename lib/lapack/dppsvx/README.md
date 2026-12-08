@@ -2,7 +2,7 @@
 
 # dppsvx
 
-> Solves a real symmetric positive definite system A*X = B where A is in packed storage, with optional equilibration, condition estimation, and error bounds.
+> Solves a real symmetric positive definite system A·X = B where A is in packed storage, with optional equilibration, condition estimation, and error bounds.
 
 <section class="usage">
 

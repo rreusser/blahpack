@@ -2,10 +2,11 @@
 
 # dsptrf
 
-> Computes the Bunch-Kaufman factorization of a real symmetric matrix stored.
+> Computes the Bunch-Kaufman factorization of a real symmetric matrix stored in packed format.
 
 <section class="intro">
 
+Computes the Bunch-Kaufman factorization of a real symmetric matrix stored
 in packed format.
 
 The factorization has the form `A = U*D*U^T` (if uplo = 'upper') or

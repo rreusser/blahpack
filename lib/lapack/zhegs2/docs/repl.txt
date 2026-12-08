@@ -1,6 +1,6 @@
 {{alias}}( itype, uplo, N, A, LDA, B, LDB )
     Reduces a Hermitian definite generalized eigenproblem to standard form,
-    using the factorization results obtained from cpotrf (unblocked
+    using the factorization results obtained from zpotrf (unblocked
     algorithm).
 
     Parameters
@@ -38,7 +38,7 @@
 
 {{alias}}.strided( itype, uplo, N, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB )
     Reduces a Hermitian definite generalized eigenproblem to standard form,
-    using the factorization results obtained from cpotrf (unblocked
+    using the factorization results obtained from zpotrf (unblocked
     algorithm), using alternative indexing semantics.
 
     Parameters

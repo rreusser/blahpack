@@ -2,7 +2,7 @@
 
 # dpttrf
 
-> Computes the L_D_L^T factorization of a real symmetric positive definite tridiagonal matrix A.
+> Computes the L·D·Lᵀ factorization of a real symmetric positive definite tridiagonal matrix A.
 
 <section class="usage">
 
@@ -51,11 +51,11 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 dpttrf.strided( N, d, strideD, offsetD, e, strideE, offsetE ) → integer
 ```
 
-Computes the L_D_L^T factorization of a real symmetric positive definite tridiagonal matrix A.
+Computes the L·D·Lᵀ factorization of a real symmetric positive definite tridiagonal matrix A.
 
 ## Notes
 
--   On entry, `d` contains the n diagonal elements of the tridiagonal matrix A. On exit, the n diagonal elements of the diagonal matrix D from the L_D_L^T factorization of A.
+-   On entry, `d` contains the n diagonal elements of the tridiagonal matrix A. On exit, the n diagonal elements of the diagonal matrix D from the L·D·Lᵀ factorization of A.
 -   On entry, `e` contains the (n-1) subdiagonal elements of A. On exit, the (n-1) subdiagonal elements of the unit bidiagonal factor L.
 -   The routine uses a 4-unrolled loop matching the reference LAPACK implementation.
 

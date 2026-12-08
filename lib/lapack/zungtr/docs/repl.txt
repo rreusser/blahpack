@@ -1,7 +1,6 @@
 {{alias}}( uplo, N, A, LDA, TAU, strideTAU, WORK, strideWORK )
-    Generates a complex unitary matrix Q which is defined as the product of
-    n-1 elementary reflectors of order N, as returned by ZHETRD: if UPLO =
-    'U', Q = H(n-1).
+    Generates the complex unitary matrix Q determined by ZHETRD when
+    reducing a Hermitian matrix to tridiagonal form.
 
     Parameters
     ----------
@@ -40,9 +39,9 @@
 
 
 {{alias}}.strided( uplo, N, A, strideA1, strideA2, offsetA, TAU, strideTAU, offsetTAU, WORK, strideWORK, offsetWORK )
-    Generates a complex unitary matrix Q which is defined as the product of
-    n-1 elementary reflectors of order N, as returned by ZHETRD: if UPLO =
-    'U', Q = H(n-1), using alternative indexing semantics.
+    Generates the complex unitary matrix Q determined by ZHETRD when
+    reducing a Hermitian matrix to tridiagonal form, using alternative
+    indexing semantics.
 
     Parameters
     ----------

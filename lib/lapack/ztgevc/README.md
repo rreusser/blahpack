@@ -2,7 +2,7 @@
 
 # ztgevc
 
-> Compute some 0 all of the right and/0 left eigenvectors of a pair of.
+> Computes some or all of the right and/or left eigenvectors of a pair of complex matrices (S,P).
 
 <section class="usage">
 
@@ -119,7 +119,7 @@ ztgevc.strided(
 ) → integer
 ```
 
-Compute some or all of the right and/or left eigenvectors of a pair of.
+Computes some or all of the right and/or left eigenvectors of a pair of complex matrices (S,P), using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

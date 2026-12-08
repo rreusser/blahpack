@@ -1,6 +1,6 @@
 {{alias}}( M, N, K, A, LDA, TAU, strideTAU, WORK, strideWORK )
     Generates all or part of the unitary matrix Q from a QL factorization
-    determined by cgeqlf (unblocked algorithm).
+    determined by zgeqlf (unblocked algorithm).
 
     Parameters
     ----------
@@ -43,7 +43,7 @@
 
 {{alias}}.strided( M, N, K, A, strideA1, strideA2, offsetA, TAU, strideTAU, offsetTAU, WORK, strideWORK, offsetWORK )
     Generates all or part of the unitary matrix Q from a QL factorization
-    determined by cgeqlf (unblocked algorithm), using alternative indexing
+    determined by zgeqlf (unblocked algorithm), using alternative indexing
     semantics.
 
     Parameters

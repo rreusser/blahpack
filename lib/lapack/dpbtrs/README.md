@@ -2,7 +2,7 @@
 
 # dpbtrs
 
-> Solves a system of linear equations A.
+> Solves a system of linear equations A·X = B with a symmetric positive definite band matrix A using the Cholesky factorization A = Uᵀ·U or A = L·Lᵀ computed by DPBTRF.
 
 <section class="usage">
 
@@ -73,6 +73,8 @@ dpbtrs.strided(
     B, strideB1, strideB2, offsetB
 ) → info: integer
 ```
+
+Solves a system of linear equations A·X = B with a symmetric positive definite band matrix A using the Cholesky factorization A = Uᵀ·U or A = L·Lᵀ computed by DPBTRF, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

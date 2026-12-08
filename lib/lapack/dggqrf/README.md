@@ -86,8 +86,7 @@ dggqrf.strided(
 ) → info: integer
 ```
 
-Computes a generalized QR factorization of an N-by-M matrix A and an.
-N-by-P matrix B:
+Computes a generalized QR factorization of an N-by-M matrix A and an N-by-P matrix B: A = Q·R, B = Q·T·Z, using alternative indexing semantics.
 
     A = Q*R,        B = Q*T*Z,
 

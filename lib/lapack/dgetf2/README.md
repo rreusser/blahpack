@@ -2,10 +2,11 @@
 
 # dgetf2
 
-> Computes an LU factorization of a general M-by-N matrix A using partial.
+> Computes an LU factorization of a general M-by-N matrix A using partial pivoting with row interchanges (unblocked algorithm).
 
 <section class="intro">
 
+Computes an LU factorization of a general M-by-N matrix A using partial
 pivoting with row interchanges (unblocked algorithm).
 
 The factorization has the form `A = P*L*U` where P is a permutation

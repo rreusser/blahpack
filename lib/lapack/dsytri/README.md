@@ -2,10 +2,11 @@
 
 # dsytri
 
-> Computes the inverse of a real symmetric matrix using the factorization.
+> Computes the inverse of a real symmetric matrix using the factorization computed by dsytrf.
 
 <section class="intro">
 
+Computes the inverse of a real symmetric matrix using the factorization
 computed by dsytrf.
 
 </section>
@@ -76,8 +77,6 @@ dsytri.strided(
     WORK, strideWork, offsetWork
 ) → integer
 ```
-
-Computes the inverse of a real symmetric matrix using the factorization computed by dsytrf.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -2,7 +2,7 @@
 
 # zgeqrfp
 
-> Computes a QR factorization of a complex M-by-N matrix A = Q * R with non-negative diagonal elements of R, using a blocked algorithm.
+> Computes a QR factorization of a complex M-by-N matrix A = Q·R with non-negative diagonal elements of R, using a blocked algorithm.
 
 <section class="intro">
 
@@ -74,7 +74,7 @@ zgeqrfp.strided(
 ) → integer
 ```
 
-Computes a QR factorization of a complex M-by-N matrix A = Q * R with non-negative diagonal elements of R, using a blocked algorithm.
+Computes a QR factorization of a complex M-by-N matrix A = Q·R with non-negative diagonal elements of R, using a blocked algorithm.
 
 `WORK` must have at least `max(1,N)` complex elements from `offsetWork`; for optimal
 performance it has at least `N*NB` (with `NB` from `ilaenv`), which enables the

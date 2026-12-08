@@ -2,7 +2,7 @@
 
 # izamax
 
-> Finds the index of the element having the maximum sum of absolute values of.
+> Finds the index of the first element having maximum |Re(.)| + |Im(.)|.
 
 <section class="usage">
 
@@ -42,6 +42,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 izamax.strided( N, x, strideX, offsetX ) → integer
 ```
+
+Finds the index of the first element having maximum |Re(.)| + |Im(.)|, using alternative indexing semantics.
 
 | Parameter | Type | Description |
 |---|---|---|

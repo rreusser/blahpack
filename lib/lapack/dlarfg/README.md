@@ -2,7 +2,7 @@
 
 # dlarfg
 
-> Generates a real elementary reflector H of order N, such that.
+> Generates an elementary reflector (Householder matrix).
 
 <section class="usage">
 
@@ -47,6 +47,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 dlarfg.strided( N, alpha, offsetAlpha, x, strideX, offsetX, tau, offsetTau ) → Float64Array
 ```
+
+Generates an elementary reflector (Householder matrix), using alternative indexing semantics.
 
 | Parameter | Type | Description |
 |---|---|---|

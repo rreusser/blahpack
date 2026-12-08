@@ -2,7 +2,7 @@
 
 # zlarfgp
 
-> Generates a complex elementary reflector with non-negative beta.
+> Generates an elementary reflector (Householder matrix) with non-negative β.
 
 <section class="usage">
 
@@ -56,6 +56,8 @@ zlarfgp.strided(
     tau, offsetTau
 ) → Complex128Array
 ```
+
+Generates an elementary reflector (Householder matrix) with non-negative β, using alternative indexing semantics.
 
 | Parameter | Type | Description |
 |---|---|---|

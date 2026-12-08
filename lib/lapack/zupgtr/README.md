@@ -2,16 +2,7 @@
 
 # zupgtr
 
-> Generates a complex unitary matrix Q which is defined as the product of.
-
-<section class="intro">
-
-N-1 elementary reflectors of order N, as returned by ZHPTRD using
-packed storage.
-
-</section>
-
-<!-- /.intro -->
+> Generates the complex unitary matrix Q determined by ZHPTRD when reducing a Hermitian matrix in packed storage to tridiagonal form.
 
 <section class="usage">
 

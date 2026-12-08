@@ -2,7 +2,7 @@
 
 # dgtsv
 
-> Solves a general real tridiagonal system of linear equations A * X = B.
+> Solves a general real tridiagonal system of linear equations A·X = B.
 
 <section class="usage">
 
@@ -76,7 +76,7 @@ dgtsv.strided(
 ) → integer
 ```
 
-Solves a general real tridiagonal system of linear equations A * X = B.
+Solves a general real tridiagonal system of linear equations A·X = B
 using Gaussian elimination with partial pivoting.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.

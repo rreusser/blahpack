@@ -94,8 +94,8 @@ dlaqr0.strided(
 ) → integer
 ```
 
-Computes the eigenvalues of a Hessenberg matrix H and, optionally, the.
-matrices T and Z from the Schur decomposition H = Z T Z**T, where T is
+Computes the eigenvalues of a Hessenberg matrix H and, optionally, the
+matrices T and Z from the Schur decomposition H = Z T Zᵀ, where T is
 an upper quasi-triangular matrix (the Schur form), and Z is the orthogonal
 matrix of Schur vectors.
 

@@ -128,7 +128,7 @@ dlaqr5.strided(
 ) → Float64Array
 ```
 
-Performs a single small-bulge multi-shift QR sweep on an upper Hessenberg.
+Performs a single small-bulge multi-shift QR sweep on an upper Hessenberg
 matrix, chasing a chain of bulges from left to right. Called by dlaqr0.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.

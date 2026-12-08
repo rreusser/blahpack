@@ -2,7 +2,7 @@
 
 # zptsvx
 
-> Solves a complex Hermitian positive definite tridiagonal system A*X = B, and provides an estimate of the condition number and error bounds on the solution.
+> Solves a complex Hermitian positive definite tridiagonal system A·X = B, and provides an estimate of the condition number and error bounds on the solution.
 
 <section class="usage">
 

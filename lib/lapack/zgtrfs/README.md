@@ -2,10 +2,11 @@
 
 # zgtrfs
 
-> Improves the computed solution to a complex system A * X = B where A is.
+> Improves the computed solution to a complex system A·X = B where A is tridiagonal and provides error bounds.
 
 <section class="intro">
 
+Improves the computed solution to a complex system A·X = B where A is
 tridiagonal and provides error bounds.
 
 </section>

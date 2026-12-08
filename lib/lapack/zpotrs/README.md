@@ -2,7 +2,7 @@
 
 # zpotrs
 
-> Solves a system of linear equations A.
+> Solves a system of linear equations A·X = B with a Hermitian positive definite matrix A using the Cholesky factorization A = Uᴴ·U or A = L·Lᴴ computed by ZPOTRF.
 
 <section class="usage">
 

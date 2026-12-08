@@ -2,7 +2,7 @@
 
 # zspsvx
 
-> Solves a complex symmetric indefinite system A_X = B where A is stored in packed format, using the diagonal pivoting factorization, and provides condition estimation and error bounds.
+> Solves a complex symmetric indefinite system A·X = B where A is stored in packed format, using the diagonal pivoting factorization, and provides condition estimation and error bounds.
 
 <section class="usage">
 
@@ -120,7 +120,7 @@ zspsvx.strided(
 ) → info: integer
 ```
 
-Solves a complex symmetric indefinite system of linear equations A_X = B where A is stored in packed format, using the diagonal pivoting factorization A = U_D_U^T or A = L_D_L^T, and provides an estimate of the condition number and error bounds on the solution.
+Solves a complex symmetric indefinite system of linear equations A·X = B where A is stored in packed format, using the diagonal pivoting factorization A = U·D·Uᵀ or A = L·D·Lᵀ, and provides an estimate of the condition number and error bounds on the solution.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

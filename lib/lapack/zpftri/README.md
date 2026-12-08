@@ -2,10 +2,11 @@
 
 # zpftri
 
-> Computes the inverse of a complex Hermitian positive definite matrix.
+> Computes the inverse of a complex Hermitian positive definite matrix stored in Rectangular Full Packed (RFP) format.
 
 <section class="intro">
 
+Computes the inverse of a complex Hermitian positive definite matrix
 stored in Rectangular Full Packed (RFP) format.
 
 </section>

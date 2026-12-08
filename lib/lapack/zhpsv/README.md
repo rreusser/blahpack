@@ -75,7 +75,7 @@ zhpsv.strided(
 ) → integer
 ```
 
-Computes the solution to a complex system of linear equations A * X = B where A is Hermitian in packed storage.
+Computes the solution to a complex system of linear equations A·X = B where A is Hermitian in packed storage.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

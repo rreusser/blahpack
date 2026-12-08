@@ -2,7 +2,7 @@
 
 # zppsvx
 
-> Solves a complex Hermitian positive definite system A*X = B where A is in packed storage, with optional equilibration, condition estimation, and error bounds.
+> Solves a complex Hermitian positive definite system A·X = B where A is in packed storage, with optional equilibration, condition estimation, and error bounds.
 
 <section class="usage">
 

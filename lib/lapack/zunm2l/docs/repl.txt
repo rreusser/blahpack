@@ -1,6 +1,6 @@
 {{alias}}( side, trans, M, N, K, A, LDA, TAU, strideTAU, C, LDC, WORK, strideWORK )
     Multiplies a general matrix by the unitary matrix from a QL
-    factorization determined by cgeqlf (unblocked algorithm).
+    factorization determined by zgeqlf (unblocked algorithm).
 
     Parameters
     ----------
@@ -55,7 +55,7 @@
 
 {{alias}}.strided( side, trans, M, N, K, A, strideA1, strideA2, offsetA, TAU, strideTAU, offsetTAU, C, strideC1, strideC2, offsetC, WORK, strideWORK, offsetWORK )
     Multiplies a general matrix by the unitary matrix from a QL
-    factorization determined by cgeqlf (unblocked algorithm), using
+    factorization determined by zgeqlf (unblocked algorithm), using
     alternative indexing semantics.
 
     Parameters

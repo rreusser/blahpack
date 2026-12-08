@@ -6,7 +6,7 @@
 
 <section class="intro">
 
-Uses the factorization A = U_D_U^T or A = L_D_L^T computed by dsptrf.
+Uses the factorization A = U·D·Uᵀ or A = L·D·Lᵀ computed by dsptrf.
 
 </section>
 

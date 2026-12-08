@@ -119,12 +119,12 @@ ztrevc3.strided(
 ) → integer
 ```
 
-Computes some or all of the right and/or left eigenvectors of a complex.
+Computes some or all of the right and/or left eigenvectors of a complex
 upper triangular matrix T.
 
 The right eigenvector x and the left eigenvector y of T corresponding
 to an eigenvalue w are defined by:
-  T_x = w_x,     (y**H)_T = w_(y**H)
+  T·x = w·x,     (yᴴ)·T = w·(yᴴ)
 
 As in the reference, the back-transformation (`howmny = 'backtransform'`) is
 blocked (NB vectors at a time, with zgemm) when WORK has room for it, and

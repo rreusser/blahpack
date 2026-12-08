@@ -2,7 +2,7 @@
 
 # dgeqrfp
 
-> Computes a QR factorization of a real M-by-N matrix A = Q * R with non-negative diagonal elements of R, using a blocked algorithm.
+> Computes a QR factorization of a real M-by-N matrix A = Q·R with non-negative diagonal elements of R, using a blocked algorithm.
 
 <section class="intro">
 
@@ -74,7 +74,7 @@ dgeqrfp.strided(
 ) → integer
 ```
 
-Computes a QR factorization of a real M-by-N matrix A = Q * R with non-negative diagonal elements of R, using a blocked algorithm.
+Computes a QR factorization of a real M-by-N matrix A = Q·R with non-negative diagonal elements of R, using a blocked algorithm.
 
 `WORK` must have at least `max(1,N)` elements from `offsetWork`; for optimal
 performance it has at least `N*NB` (with `NB` from `ilaenv`), which enables the

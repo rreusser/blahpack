@@ -2,7 +2,7 @@
 
 # dsytrs
 
-> Solves a system of linear equations A.
+> Solves a system of linear equations A·X = B with a real symmetric matrix A using the factorization A = U·D·Uᵀ or A = L·D·Lᵀ computed by DSYTRF.
 
 <section class="usage">
 
@@ -73,6 +73,8 @@ dsytrs.strided(
     B, strideB1, strideB2, offsetB
 ) → info: integer
 ```
+
+Solves a system of linear equations A·X = B with a real symmetric matrix A using the factorization A = U·D·Uᵀ or A = L·D·Lᵀ computed by DSYTRF, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

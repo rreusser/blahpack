@@ -77,9 +77,9 @@ dpbcon.strided(
 ) → info: integer
 ```
 
-Estimates the reciprocal of the condition number of a symmetric positive.
-definite band matrix A using the Cholesky factorization A = U^T_U or
-_ A = L_L^T computed by dpbtrf.
+Estimates the reciprocal of the condition number of a symmetric positive
+definite band matrix A using the Cholesky factorization A = Uᵀ·U or
+A = L·Lᵀ computed by dpbtrf.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

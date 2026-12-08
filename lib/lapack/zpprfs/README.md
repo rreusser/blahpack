@@ -2,10 +2,11 @@
 
 # zpprfs
 
-> Improves the computed solution to a complex system of linear equations when.
+> Improves the computed solution to a complex system of linear equations when the coefficient matrix is Hermitian positive definite stored in packed format, and provides error bounds and backward error estimates for the solution.
 
 <section class="intro">
 
+Improves the computed solution to a complex system of linear equations when
 the coefficient matrix is Hermitian positive definite stored in packed format,
 and provides error bounds and backward error estimates for the solution.
 
@@ -111,7 +112,7 @@ zpprfs.strided(
 ) → integer
 ```
 
-Improves the computed solution to a complex system A * X = B where A is Hermitian positive definite in packed storage and provides error bounds.
+Improves the computed solution to a complex system A·X = B where A is Hermitian positive definite in packed storage and provides error bounds.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

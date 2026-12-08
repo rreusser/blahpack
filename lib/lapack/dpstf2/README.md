@@ -2,10 +2,11 @@
 
 # dpstf2
 
-> Computes the Cholesky factorization with complete pivoting of a real.
+> Computes the Cholesky factorization with complete pivoting of a real symmetric positive semi-definite matrix (unblocked algorithm).
 
 <section class="intro">
 
+Computes the Cholesky factorization with complete pivoting of a real
 symmetric positive semi-definite matrix (unblocked algorithm).
 
 </section>
@@ -83,8 +84,6 @@ dpstf2.strided(
     WORK, strideWork, offsetWork
 ) → integer
 ```
-
-Computes the Cholesky factorization with complete pivoting of a real symmetric positive semi-definite matrix (unblocked algorithm).
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -1,9 +1,10 @@
 ---
 id: 0161
 title: Compound += regroups Fortran's left-to-right sums (Y = Y + A + B becomes Y + (A + B))
-status: open
+status: resolved
 area: general
 opened: 2026-12-08
+resolved: 2026-12-08
 ---
 
 ## Problem
@@ -81,12 +82,22 @@ differs from gfortran's), found by widening the search:
    `x**2`, or real exponents that match libm (checked: `EPS**(-1/8)`,
    `EPS**(2/3)`).
 
-Still open: the guard. A JS lint rule cannot tell a misgrouped real sum
-(`y += a*x + b*z`) from a correct complex product (`yr += ar*xr - ai*xi`);
-the shapes are the same. Candidates: a check over the Fortran that lists
-these statement shapes per translated routine and fails on any not recorded
-as reviewed, or relying on exact fixture tests (now in place for every fixed
-site). Undecided.
+3. **Complex products, by statement** (2026-12-08). `bin/fortran-order.mjs`
+   lists 450 statements in 80 routines with a complex product after the
+   first term of a sum (at any nesting). Five review agents read every JS
+   site, the unrolled and blocked copies included: all form each product
+   whole. No code changed. Found on the way, outside this rule: zlarfx starts
+   its unrolled sums at 0.0 (signed zero only; ticket 0163); zlahqr and
+   zhgeqz write two mixed real/complex sites in gfortran's form inline,
+   outside lib/mixed.js (ticket 0152).
+
+The guard: `node bin/fortran-order.mjs --check` (CI step
+`fortran-order`, CONVENTIONS X1) lists every translated routine's
+floating-point `X = X ± A ± B`, complex product after the first term, and
+`A*X**k` or variable exponent (624 statements in 140 routines), and fails on
+any without a reviewed verdict in `test/fortran-order.reviewed.json`, or on a
+verdict whose statement is gone. A new translation's statements show up as
+missing until someone reads the JS and records one (docs/fortran-evaluation-order.md).
 
 ## Reproduce
 
@@ -100,3 +111,7 @@ perl -ne 'print "$ARGV:$.: $_" if /^\s+([A-Z][A-Z0-9_]*(?:\([^=]*\))?)\s*=\s*\1\
 Every floating-point `X = X ± A ± B` in a translated routine is evaluated left to
 right in its JS, and a check (lint rule or a script over the Fortran cache)
 keeps it so.
+
+## Resolution
+
+Fixed on branch audit-0161 (PR #119): every misgrouped sum, split complex product and power found was fixed with an exact Fortran-fixture test the old code fails; bin/fortran-order.mjs --check (CI) fails on any order-sensitive Fortran statement in a translated routine without a recorded review of its JS.

@@ -39,6 +39,7 @@ Since cmplx.divTo and cmplx.sqrtTo honor signed zeros (tickets 0143 and 0149), a
 - zlar1v uses `Math.abs( re )` for `ABS( Z )` and `zr*zr` for `DBLE( Z*Z )`, equal only while the imaginary parts are ±0.
 - The published bundles' exact build is ticket 0155.
 - A COMPLEX workspace entry that holds a real value (`WORK( K, INVD ) = ONE / DBLE( A( K, K ) )`, zhetri_3x.f lines 279, 462) is stored with a +0 imaginary part and multiplied as a full complex number; `lib/lapack/zhetri_3x/lib/base.js` drops that zero part (`invd00R * u` only), so `d*ui + 0*ur` loses gfortran's +0. Found 2026-12-08 in the 0133 test sweep: in the lower fixture cases `4x4_lower_def`, `4x4_lower_indef` and `5x5_lower_mixed` one diagonal imaginary part is -0 where the reference has +0, in both modes. Not a DOUBLE operand, so the scanner does not see it; the test compares it with a tolerance that ignores zero signs.
+- 2026-12-08 (ticket 0161 complex-term review): two mixed sites are written in gfortran's full form inline rather than through lib/mixed.js, so they match the reference in both modes but sit outside the C6 tier switch. zlahqr keeps the real `T2 = DBLE( T1*V2 )` as a complex `( t2r, t2i = 0.0 )` and multiplies `T2*H( K+1, J )` fully (`lib/lapack/zlahqr/lib/base.js` lines 399-400, 410-411, 428-429, 444-445); zhgeqz divides complex values by a real `TEMP` with `cmplx.divTo`. The scanner does not list either (a real held in `DBLE()` of a complex product, a real local divisor).
 
 ## Reproduce
 

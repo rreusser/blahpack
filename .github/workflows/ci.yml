@@ -78,6 +78,17 @@ jobs:
         run: node bin/codemod-local-util.mjs --check
       - name: "Every per-case JSON fixture has its Fortran fixture's numbers (ticket 0121; fix: node bin/sync-fixtures.mjs)"
         run: node bin/sync-fixtures.mjs --check
+      - name: Cache the reference Fortran sources (gitignored; bin/fetch-reference.sh)
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/lapack-*
+            data/arpack-ng-*
+          key: reference-sources-${{ hashFiles('data/reference.json', 'bin/fetch-reference.sh') }}
+      - name: Fetch the reference Fortran sources
+        run: bash bin/fetch-reference.sh
+      - name: "Every Fortran statement whose evaluation order a translation can get wrong has a recorded review (ticket 0161; see docs/fortran-evaluation-order.md)"
+        run: node bin/fortran-order.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint

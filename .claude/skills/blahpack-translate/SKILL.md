@@ -252,7 +252,10 @@ and what a caller saw. No tooling in entries (R3). See `docs/changelog.md`.
 
 ## Faithfulness
 
-`base.js` is a faithful translation of the reference (X1, X3).
+`base.js` is a faithful translation of the reference (X1, X3). Translate
+exactly first; a later change that alters results is a considered divergence
+under X8 (measured gain, documented, behavior unchanged), never a shortcut
+taken while translating.
 
 **Complete implementations, not partial ones.** Implement ALL valid parameter
 combinations from the Fortran — every SIDE/TRANS/UPLO/STOREV/DIRECT/JOB

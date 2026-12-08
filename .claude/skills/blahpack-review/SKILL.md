@@ -53,17 +53,23 @@ exists, a reviewer checks them:
 
 ## 3. Judgment
 
-### Faithfulness (X1–X7, N6)
+### Faithfulness (X1–X8, N6)
 
 Compare `base.js` against the Fortran (`python bin/fortran_body.py data/.../<routine>.f`):
 
-- X1: same algorithm, branch structure, and floating-point operation order.
+- X1: same algorithm, branch structure, special-value behavior, and floating-point operation order.
 - X2: GOTOs restructured without changing control flow (`docs/goto-patterns.md`).
-- X3/X4: `ILAENV` hardcoded; `DLAMCH` constants hoisted and correct.
+- X3/X4: tuning values come from `ilaenv`, never copied constants; `DLAMCH` constants hoisted and correct.
 - X5: any optimization follows `docs/optimization-policy.md`.
 - X6: deviations from the reference are recorded in `DIFFERENCES.md`.
 - X7: dependencies are called through `base.js` with offset-form args. Check
   `docs/dependency-conventions.md` for callee surprises.
+- X8: any result that differs from the reference is a considered divergence:
+  a measured gain in speed or accuracy, a cost of matching that is more than
+  small, no change in behavior (branches, quick returns, zero skips, Inf/NaN
+  and signed-zero propagation), a surviving oracle, and a README note plus
+  `DIFFERENCES.md` entry. Flag a divergence that lacks any of these, and flag
+  code made slower or less accurate only to match the reference.
 - N6: local names and comments track the Fortran's variables.
 - Docstrings describe the code as it is now, not the Fortran, the scaffold, or
   an earlier version.

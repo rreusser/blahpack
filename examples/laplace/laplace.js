@@ -30,35 +30,41 @@ export function pointInPolygon([px, py], vertices) {
 }
 
 // ---- Evaluate the smooth part: Σ a_n (z-c)^n, or Σ a_n (z-c)^-n for exterior problems ----
+// Scalar arithmetic in the same order as cadd/cmul: these run for every boundary
+// point (residual and error check), where allocating a pair per operation showed
+// up in profiles.
 function evalPoly(z, c, coeffs, exterior = false) {
-  let base;
+  let br = z[0] - c[0], bi = z[1] - c[1];
   if (exterior) {
     // Exterior: basis is 1/(z-c)
-    const dz = csub(z, c);
-    const d = dz[0] * dz[0] + dz[1] * dz[1];
-    base = [dz[0] / d, -dz[1] / d];
-  } else {
-    base = csub(z, c);
+    const d = br * br + bi * bi;
+    br = br / d;
+    bi = -bi / d;
   }
-  let power = [1, 0];
-  let sum = [0, 0];
+  let pr = 1, pi = 0, sr = 0, si = 0;
   for (let n = 0; n < coeffs.length; n++) {
-    sum = cadd(sum, cmul(coeffs[n], power));
-    power = cmul(power, base);
+    const ar = coeffs[n][0], ai = coeffs[n][1];
+    sr = sr + (ar * pr - ai * pi);
+    si = si + (ar * pi + ai * pr);
+    const t = pr * br - pi * bi;
+    pi = pr * bi + pi * br;
+    pr = t;
   }
-  return sum;
+  return [sr, si];
 }
 
 // ---- Evaluate singular part Σ b_k/(z-p_k) + b0 ----
 function evalSingular(z, poles, coeffs, b0) {
-  let sum = [b0[0], b0[1]];
+  let sr = b0[0], si = b0[1];
   for (let k = 0; k < poles.length; k++) {
-    const dz = csub(z, poles[k]);
-    const denom = dz[0] * dz[0] + dz[1] * dz[1];
-    const inv = [dz[0] / denom, -dz[1] / denom];
-    sum = cadd(sum, cmul(coeffs[k], inv));
+    const dr = z[0] - poles[k][0], di = z[1] - poles[k][1];
+    const denom = dr * dr + di * di;
+    const ir = dr / denom, ii = -di / denom;
+    const cr = coeffs[k][0], ci = coeffs[k][1];
+    sr = sr + (cr * ir - ci * ii);
+    si = si + (cr * ii + ci * ir);
   }
-  return sum;
+  return [sr, si];
 }
 
 function centroid(vertices) {
@@ -117,7 +123,6 @@ export function laplace(boundaryPoints, boundaryValues, polygonVertices, options
   const approx = aaa(zComplex, fComplex, 1e-13, mmax);
 
   const allPoles = approx.pol || [];
-  const allZeros = approx.zer || [];
 
   // ---- Step 4: Keep the poles outside the domain ----
   const filteredPoles = [];
@@ -187,7 +192,9 @@ export function laplace(boundaryPoints, boundaryValues, polygonVertices, options
   }
 
   return {
-    evaluate, evaluateComplex, poles: filteredPoles, allPoles, allZeros,
+    evaluate, evaluateComplex, poles: filteredPoles, allPoles,
+    // The zeros cost another eigensolve, so they're computed only if asked for.
+    get allZeros() { return approx.zer || []; },
     smoothCoeffs, singularCoeffs, b0, maxError,
     center: c, imCorr: imCorr[1], N, exterior,
     // AAA barycentric data for stable GPU evaluation

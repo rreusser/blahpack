@@ -10,10 +10,10 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
-- `zlahqr`, `zhgeqz` (and through them `zhseqr`, `zgees`, `zgeev`,
+- `zlahqr`, `zhgeqz`, `zlaesy` (and through them `zhseqr`, `zgees`, `zgeev`,
   `zgeevx`, `zgges`, `zggev`, `zggevx`): a complex value multiplied or divided
   by a real one is now computed part by part, like the rest of the library;
-  before, these two routines used the full complex operation. Results change
+  before, these routines used the full complex operation. Results change
   only in the sign of a zero part. Where that sign picks between equally valid
   results, the conjugate Schur form can be returned instead.
 - `dtrmv`, `dtrsv`: results now match reference BLAS bit for bit for every

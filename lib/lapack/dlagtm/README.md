@@ -2,7 +2,7 @@
 
 # dlagtm
 
-> Performs a matrix-matrix product of the form C = αAB+βC.
+> Performs a matrix-matrix product of the form B := α·A·X + β·B, where A is a tridiagonal matrix.
 
 <section class="usage">
 
@@ -96,10 +96,10 @@ dlagtm.strided(
 ) → Float64Array
 ```
 
-Performs one of the matrix-matrix operations.
+Performs a matrix-matrix product of the form B := α·A·X + β·B, where A is a tridiagonal matrix, using alternative indexing semantics.
 
-  B := alpha _ A _ X + beta _ B    (trans = 'no-transpose')
-_   B := alpha _ A^T _ X + beta _ B  (trans = 'transpose')
+  B := α · A · X + β · B    (trans = 'no-transpose')
+  B := α · Aᵀ · X + β · B   (trans = 'transpose')
 
 where A is an N-by-N general tridiagonal matrix with sub-diagonal DL,
 diagonal D, and super-diagonal DU; X is an N-by-NRHS matrix; and B is

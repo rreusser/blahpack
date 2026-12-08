@@ -1,7 +1,6 @@
 {{alias}}( order, M, N, K, A, LDA, TAU, strideTAU, WORK, strideWORK )
-    Generates an M-by-N complex matrix Q with orthonormal rows, which is
-    defined as the first M rows of a product of K elementary reflectors of
-    order N Q = H(k)ᴴ.
+    Generates an M-by-N complex matrix Q with orthonormal rows, the first M
+    rows of a product of K elementary reflectors as returned by ZGELQF.
 
     Parameters
     ----------
@@ -46,9 +45,9 @@
 
 
 {{alias}}.strided( M, N, K, A, strideA1, strideA2, offsetA, TAU, strideTAU, offsetTAU, WORK, strideWORK, offsetWORK )
-    Generates an M-by-N complex matrix Q with orthonormal rows, which is
-    defined as the first M rows of a product of K elementary reflectors of
-    order N Q = H(k)ᴴ, using alternative indexing semantics.
+    Generates an M-by-N complex matrix Q with orthonormal rows, the first M
+    rows of a product of K elementary reflectors as returned by ZGELQF,
+    using alternative indexing semantics.
 
     Parameters
     ----------

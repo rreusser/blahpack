@@ -4,6 +4,8 @@
 // one) opens with a complete one-sentence summary. See README.md.
 
 var H = require( '../../lib/doc-health.cjs' );
+var path = require( 'path' );
+var moduleOf = require( '../../lib/module-path.cjs' ).moduleOf;
 
 module.exports = {
 	'meta': {
@@ -20,8 +22,10 @@ module.exports = {
 		if ( !H.SOURCE.test( filename ) ) {
 			return {};
 		}
+		var mod = moduleOf( filename.split( '/' ).join( path.sep ) );
+		var routine = ( mod ) ? mod.routine : null;
 		function check( comment, node ) {
-			var problem = H.summaryProblem( H.parse( comment.value ) );
+			var problem = H.summaryProblem( H.parse( comment.value ), routine );
 			if ( problem ) {
 				context.report({ 'loc': comment ? H.lineLoc( comment, 0 ) : node.loc, 'messageId': 'summary', 'data': { 'problem': problem } });
 			}

@@ -2,7 +2,7 @@
 
 # dsbgvx
 
-> Computes selected eigenvalues and, optionally, eigenvectors of a real generalized symmetric-definite banded eigenproblem A_x = lambda_B_x.
+> Computes selected eigenvalues and, optionally, eigenvectors of a real generalized symmetric-definite banded eigenproblem A·x = λ·B·x.
 
 <section class="usage">
 

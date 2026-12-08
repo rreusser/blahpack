@@ -2,13 +2,14 @@
 
 # zherfs
 
-> Improves the computed solution to a complex Hermitian system of linear.
+> Improves the computed solution to a complex Hermitian system of linear equations and provides error bounds and backward error estimates.
 
 <section class="intro">
 
+Improves the computed solution to a complex Hermitian system of linear
 equations and provides error bounds and backward error estimates.
 
-Uses the factorization A = U_D_U^H or A = L_D_L^H computed by zhetrf.
+Uses the factorization A = U·D·Uᴴ or A = L·D·Lᴴ computed by zhetrf.
 
 IPIV must contain 0-based pivot indices (as produced by zhetf2/zhetrf).
 
@@ -122,10 +123,10 @@ zherfs.strided(
 ) → info: integer
 ```
 
-Improves the computed solution to a complex Hermitian system of linear.
+Improves the computed solution to a complex Hermitian system of linear
 equations and provides error bounds and backward error estimates.
 
-Uses the factorization A = U_D_U^H or A = L_D_L^H computed by zhetrf.
+Uses the factorization A = U·D·Uᴴ or A = L·D·Lᴴ computed by zhetrf.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -2,7 +2,7 @@
 
 # dposv
 
-> Computes the solution to a real system of linear equations A.
+> Computes the solution to a system of linear equations A·X = B for positive definite matrices.
 
 <section class="usage">
 

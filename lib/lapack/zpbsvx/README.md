@@ -2,7 +2,7 @@
 
 # zpbsvx
 
-> Solves a complex Hermitian positive definite banded system A*X = B, with optional equilibration, condition estimation, and error bounds.
+> Solves a complex Hermitian positive definite banded system A·X = B, with optional equilibration, condition estimation, and error bounds.
 
 <section class="usage">
 

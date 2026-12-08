@@ -1,6 +1,6 @@
 {{alias}}( order, side, trans, M, N, K, A, LDA, TAU, strideTAU, C, LDC, WORK, strideWORK )
     Multiplies a general matrix by the orthogonal matrix from a LQ
-    factorization determined by sgelqf (unblocked algorithm).
+    factorization determined by dgelqf (unblocked algorithm).
 
     Parameters
     ----------
@@ -58,7 +58,7 @@
 
 {{alias}}.strided( side, trans, M, N, K, A, strideA1, strideA2, offsetA, TAU, strideTAU, offsetTAU, C, strideC1, strideC2, offsetC, WORK, strideWORK, offsetWORK )
     Multiplies a general matrix by the orthogonal matrix from a LQ
-    factorization determined by sgelqf (unblocked algorithm), using
+    factorization determined by dgelqf (unblocked algorithm), using
     alternative indexing semantics.
 
     Parameters

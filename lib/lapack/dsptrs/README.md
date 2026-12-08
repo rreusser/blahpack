@@ -2,11 +2,11 @@
 
 # dsptrs
 
-> Solves a system of linear equations A _ X = B with a real symmetric matrix.
+> Solves a system of linear equations A · X = B with a real symmetric matrix.
 
 <section class="intro">
 
-_ A in packed storage, using the factorization A = U_D_U^T or A = L_D*L^T
+A in packed storage, using the factorization A = U·D·Uᵀ or A = L·D·Lᵀ
 computed by dsptrf.
 
 </section>

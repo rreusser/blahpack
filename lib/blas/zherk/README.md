@@ -92,7 +92,7 @@ zherk.strided(
 ) → Complex128Array
 ```
 
-Performs the Hermitian rank-k update C := alpha_A_A^H + beta_C or C := alpha_A^H_A + beta_C (complex double-precision).
+Performs the Hermitian rank-k update C := α·A·Aᴴ + β·C or C := α·Aᴴ·A + β·C (complex double-precision).
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

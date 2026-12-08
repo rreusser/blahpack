@@ -112,7 +112,7 @@ dgerfs.strided(
 ) → info: integer
 ```
 
-Improves the computed solution to a system of linear equations and provides.
+Improves the computed solution to a system of linear equations and provides
 error bounds and backward error estimates for the solution.
 
 Uses the LU factorization computed by dgetrf. The caller must supply

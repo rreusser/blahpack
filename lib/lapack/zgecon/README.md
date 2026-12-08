@@ -71,7 +71,7 @@ zgecon.strided(
 ) → info: integer
 ```
 
-Estimates the reciprocal of the condition number of a general complex matrix A.
+Estimates the reciprocal of the condition number of a general complex matrix A
 in either the 1-norm or the infinity-norm, using the LU factorization
 computed by zgetrf.
 

@@ -97,7 +97,7 @@ dgtcon.strided(
 ) → info: integer
 ```
 
-Estimates the reciprocal of the condition number of a real general tridiagonal.
+Estimates the reciprocal of the condition number of a real general tridiagonal
 matrix A, in either the 1-norm or the infinity-norm, using the LU
 factorization computed by dgttrf.
 

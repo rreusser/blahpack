@@ -2,7 +2,7 @@
 
 # zhetrs
 
-> Solves a system of linear equations A * X = B with a complex Hermitian matrix A using the factorization from `zhetrf`.
+> Solves a system of linear equations A·X = B with a complex Hermitian matrix A using the factorization from `zhetrf`.
 
 <section class="usage">
 
@@ -74,8 +74,8 @@ zhetrs.strided(
 ) → integer
 ```
 
-Solve a system of linear equations A_X = B with a complex Hermitian matrix.
-_ using the factorization A = U_D_U__H or A = L_D*L**H computed by zhetrf.
+Solve a system of linear equations A·X = B with a complex Hermitian matrix
+using the factorization A = U·D·Uᴴ or A = L·D·Lᴴ computed by zhetrf.
 
 IPIV uses 0-based convention:
   IPIV[k] >= 0: 1x1 pivot, row k was interchanged with row IPIV[k]

@@ -91,7 +91,7 @@ zgtts2.strided(
 ) → Complex128Array
 ```
 
-Solves one of the systems of equations A_X = B, A^T_X = B, or A^H*X = B.
+Solves one of the systems of equations A·X = B, Aᵀ·X = B, or Aᴴ·X = B
 with a complex tridiagonal matrix A using the LU factorization computed by zgttrf.
 
 ## Notes

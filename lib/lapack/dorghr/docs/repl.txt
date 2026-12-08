@@ -1,7 +1,6 @@
 {{alias}}( N, ilo, ihi, A, LDA, TAU, strideTAU, WORK, strideWORK, lwork )
-    Generates a real orthogonal matrix Q which is defined as the product of
-    IHI-ILO elementary reflectors of order N, as returned by DGEHRD: Q =
-    H(ilo) H(ilo+1).
+    Generates the real orthogonal matrix Q determined by DGEHRD when
+    reducing a general matrix to Hessenberg form.
 
     Parameters
     ----------
@@ -46,9 +45,9 @@
 
 
 {{alias}}.strided( N, ilo, ihi, A, strideA1, strideA2, offsetA, TAU, strideTAU, offsetTAU, WORK, strideWORK, offsetWORK, lwork )
-    Generates a real orthogonal matrix Q which is defined as the product of
-    IHI-ILO elementary reflectors of order N, as returned by DGEHRD: Q =
-    H(ilo) H(ilo+1), using alternative indexing semantics.
+    Generates the real orthogonal matrix Q determined by DGEHRD when
+    reducing a general matrix to Hessenberg form, using alternative indexing
+    semantics.
 
     Parameters
     ----------

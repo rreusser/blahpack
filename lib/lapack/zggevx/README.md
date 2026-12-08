@@ -2,10 +2,11 @@
 
 # zggevx
 
-> Computes, for a pair of N-by-N complex matrices (A, B), the generalized.
+> Computes, for a pair of N-by-N complex matrices (A, B), the generalized eigenvalues and, optionally, the left and/or right generalized eigenvectors, with optional balancing.
 
 <section class="intro">
 
+Computes, for a pair of N-by-N complex matrices (A, B), the generalized
 eigenvalues and, optionally, the left and/or right generalized eigenvectors,
 with optional balancing.
 
@@ -51,7 +52,7 @@ zggevx(
 ) → integer
 ```
 
-Computes, for a pair of N-by-N complex matrices (A, B), the generalized.
+Computes, for a pair of N-by-N complex matrices (A, B), the generalized
 eigenvalues and, optionally, the left and/or right generalized eigenvectors,
 with optional balancing (LAPACK-style interface).
 
@@ -211,7 +212,7 @@ zggevx.strided(
 ) → integer
 ```
 
-Computes, for a pair of N-by-N complex matrices (A, B), the generalized.
+Computes, for a pair of N-by-N complex matrices (A, B), the generalized
 eigenvalues and, optionally, the left and/or right generalized eigenvectors,
 with optional balancing. Strides and offsets follow `strided` conventions.
 

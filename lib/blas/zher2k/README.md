@@ -114,7 +114,7 @@ zher2k.strided(
 ) → Complex128Array
 ```
 
-Performs the Hermitian rank-2k update C := alpha_A_B^H + conj(alpha)_B_A^H + beta_C or C := alpha_A^H_B + conj(alpha)_B^H_A + beta_C.
+Performs the Hermitian rank-2k update C := α·A·Bᴴ + conj(α)·B·Aᴴ + β·C or C := α·Aᴴ·B + conj(α)·Bᴴ·A + β·C.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

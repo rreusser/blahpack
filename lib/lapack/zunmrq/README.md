@@ -2,15 +2,7 @@
 
 # zunmrq
 
-> Overwrites the M-by-N matrix C with Q_C, Q^H_C, C_Q, or C_Q^H, where Q is a complex unitary matrix defined as the product of K elementary reflectors from an RQ factorization (`Q = H(1)^H H(2)^H ...
-
-<section class="intro">
-
-H(k)^H`) as returned by ZGERQF.
-
-</section>
-
-<!-- /.intro -->
+> Multiplies a general complex matrix by the unitary matrix Q (or its conjugate transpose) from an RQ factorization.
 
 <section class="usage">
 
@@ -95,7 +87,7 @@ zunmrq.strided(
 ) → info: integer
 ```
 
-Overwrites the M-by-N matrix C with Q_C, Q^H_C, C_Q, or C_Q^H.
+Overwrites the M-by-N matrix C with Q·C, Qᴴ·C, C·Q, or C·Qᴴ.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

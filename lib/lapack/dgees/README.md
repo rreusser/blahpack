@@ -110,7 +110,7 @@ dgees.strided(
 
 Computes for an N-by-N real nonsymmetric matrix A, the eigenvalues, the real.
 Schur form T, and, optionally, the matrix of Schur vectors Z. This gives
-the Schur factorization A = Z_T_Z**T.
+the Schur factorization A = Z·T·Zᵀ.
 
 Optionally, it also orders the eigenvalues on the diagonal of the real Schur
 form so that selected eigenvalues are at the top left. The leading columns

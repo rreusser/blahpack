@@ -2,10 +2,11 @@
 
 # zsprfs
 
-> Improves the computed solution to a complex symmetric system `A * X = B` with.
+> Improves the computed solution to a complex symmetric system `A * X = B` with packed storage and provides error bounds and backward error estimates.
 
 <section class="intro">
 
+Improves the computed solution to a complex symmetric system `A * X = B` with
 packed storage and provides error bounds and backward error estimates.
 
 Uses the factorization `A = U*D*U**T` or `A = L*D*L**T` computed by zsptrf.
@@ -120,7 +121,7 @@ zsprfs.strided(
 ) → integer
 ```
 
-Improves the computed solution to a complex symmetric system A * X = B with packed storage and provides error bounds.
+Improves the computed solution to a complex symmetric system A·X = B with packed storage and provides error bounds.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -2,10 +2,11 @@
 
 # zhptrs
 
-> Solves a system of linear equations `A * X = B` with a complex Hermitian.
+> Solves a system of linear equations `A * X = B` with a complex Hermitian matrix A stored in packed format, using the factorization `A = U * D * U**H` or `A = L * D * L**H` computed by zhptrf.
 
 <section class="intro">
 
+Solves a system of linear equations `A * X = B` with a complex Hermitian
 matrix A stored in packed format, using the factorization `A = U * D * U**H`
 or `A = L * D * L**H` computed by zhptrf.
 

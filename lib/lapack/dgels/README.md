@@ -2,7 +2,7 @@
 
 # dgels
 
-> Solves overdetermined or underdetermined real linear systems involving an.
+> Solves overdetermined or underdetermined systems for general matrices.
 
 <section class="usage">
 
@@ -80,7 +80,7 @@ dgels.strided(
 ) → info: integer
 ```
 
-Solves overdetermined or underdetermined real linear systems involving an.
+Solves overdetermined or underdetermined real linear systems involving an
 M-by-N matrix A, or its transpose, using a QR or LQ factorization of A.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.

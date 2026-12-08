@@ -111,7 +111,7 @@ zgerfs.strided(
 ) → info: integer
 ```
 
-Improves the computed solution to a complex system of linear equations and.
+Improves the computed solution to a complex system of linear equations and
 provides error bounds and backward error estimates for the solution.
 
 Uses the LU factorization computed by zgetrf. WORK and RWORK are provided
@@ -120,9 +120,9 @@ by the caller.
 IPIV must contain 0-based pivot indices (as produced by zgetrf).
 
 For TRANS:
-  'no-transpose' - A _ X = B
-_   'transpose' - A^T _ X = B
-  'conjugate-transpose' - A^H * X = B
+  'no-transpose' - A · X = B
+  'transpose' - Aᵀ · X = B
+  'conjugate-transpose' - Aᴴ · X = B
 
 Note: In zgerfs, when NOTRAN, the transposed solve uses 'conjugate-transpose'
 (A^H), not 'transpose' (A^T), because the forward error bound estimation

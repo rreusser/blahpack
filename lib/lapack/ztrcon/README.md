@@ -79,7 +79,7 @@ ztrcon.strided(
 ) → info: integer
 ```
 
-Estimates the reciprocal of the condition number of a triangular complex matrix A.
+Estimates the reciprocal of the condition number of a triangular complex matrix A
 in either the 1-norm or the infinity-norm.
 
 The norm of A is computed and an estimate is obtained for norm(inv(A)),

@@ -154,7 +154,7 @@ dgesvx.strided(
 ) → integer
 ```
 
-Expert driver for solving a real system of linear equations A*X = B.
+Expert driver for solving a real system of linear equations A·X = B
 using the LU factorization. Provides equilibration, condition estimation,
 iterative refinement, and error bounds.
 

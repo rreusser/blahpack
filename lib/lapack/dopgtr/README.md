@@ -2,16 +2,7 @@
 
 # dopgtr
 
-> Generates a real orthogonal matrix Q which is defined as the product of.
-
-<section class="intro">
-
-N-1 elementary reflectors H(i) of order N, as returned by DSPTRD using
-packed storage.
-
-</section>
-
-<!-- /.intro -->
+> Generates the real orthogonal matrix Q determined by DSPTRD when reducing a symmetric matrix in packed storage to tridiagonal form.
 
 <section class="usage">
 

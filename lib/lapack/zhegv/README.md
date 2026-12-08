@@ -104,11 +104,7 @@ zhegv.strided(
 ) → info: integer
 ```
 
-Computes all the eigenvalues, and optionally, the eigenvectors of a complex.
-generalized Hermitian-definite eigenproblem:
-  A_x = lambda_B_x  (itype=1)
-_   A_B_x = lambda_x  (itype=2)
-  B_A_x = lambda*x  (itype=3)
+Computes all the eigenvalues, and optionally, the eigenvectors of a complex generalized Hermitian-definite eigenproblem, of the form A·x=λ·B·x, A·Bx=λ·x, or B·A·x=λ·x, using alternative indexing semantics.
 
 Here A and B are assumed to be Hermitian and B is also positive definite.
 

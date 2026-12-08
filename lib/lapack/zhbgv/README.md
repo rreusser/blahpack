@@ -2,7 +2,7 @@
 
 # zhbgv
 
-> Computes all eigenvalues and, optionally, eigenvectors of a complex generalized Hermitian-definite banded eigenproblem A_x = lambda_B_x.
+> Computes all eigenvalues and, optionally, eigenvectors of a complex generalized Hermitian-definite banded eigenproblem A·x = λ·B·x.
 
 <section class="usage">
 

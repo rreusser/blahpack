@@ -44,7 +44,7 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 dzsum1.strided( N, x, strideX, offsetX ) → number
 ```
 
-Takes the sum of the absolute values of a complex vector and returns a.
+Takes the sum of the absolute values of a complex vector and returns a
 double precision result.
 
 Based on DZASUM from Level 1 BLAS. The change is to use the 'genuine'

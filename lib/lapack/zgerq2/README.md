@@ -64,7 +64,7 @@ zgerq2.strided(
 ) → info: integer
 ```
 
-Computes an RQ factorization of a complex M-by-N matrix A = R * Q.
+Computes an RQ factorization of a complex M-by-N matrix A = R·Q
 using Householder reflections (unblocked algorithm).
 
 On exit, if M <= N, the upper triangle of the subarray
@@ -76,7 +76,7 @@ as a product of elementary reflectors.
 
 Q = H(1)^H H(2)^H ... H(k)^H, where k = min(M,N).
 
-Each H(i) has the form H(i) = I - tau _ v _ v^H
+Each H(i) has the form H(i) = I - tau · v · vᴴ
 where v(n-k+i+1:n) = 0 and v(n-k+i) = 1; conjg(v(1:n-k+i-1)) is stored
 in A(m-k+i, 0:n-k+i-2), and tau in TAU(i).
 

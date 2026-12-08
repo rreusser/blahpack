@@ -2,7 +2,7 @@
 
 # zpotri
 
-> Computes the inverse of a complex Hermitian positive definite matrix using.
+> Computes the inverse of a complex Hermitian positive definite matrix A using the Cholesky factorization A = Uᴴ·U or A = L·Lᴴ computed by ZPOTRF.
 
 <section class="usage">
 
@@ -56,6 +56,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 zpotri.strided( uplo, N, A, strideA1, strideA2, offsetA ) → integer
 ```
+
+Computes the inverse of a complex Hermitian positive definite matrix A using the Cholesky factorization A = Uᴴ·U or A = L·Lᴴ computed by ZPOTRF, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

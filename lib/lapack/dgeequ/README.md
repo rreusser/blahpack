@@ -75,7 +75,7 @@ dgeequ.strided(
 ) → integer
 ```
 
-Computes row and column scalings intended to equilibrate an M-by-N matrix A.
+Computes row and column scalings intended to equilibrate an M-by-N matrix A
 and reduce its condition number.
 
 R returns the row scale factors and C the column scale factors, chosen to

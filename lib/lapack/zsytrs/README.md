@@ -74,7 +74,7 @@ zsytrs.strided(
 ) → integer
 ```
 
-Solve a system of linear equations A*X = B with a complex symmetric matrix using Bunch-Kaufman factorization.
+Solve a system of linear equations A·X = B with a complex symmetric matrix using Bunch-Kaufman factorization.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

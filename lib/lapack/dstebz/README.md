@@ -118,7 +118,7 @@ dstebz.strided(
 ) → integer
 ```
 
-Computes selected eigenvalues of a real symmetric tridiagonal matrix T.
+Computes selected eigenvalues of a real symmetric tridiagonal matrix T
 by bisection.
 
 | Parameter | Type | Description |

@@ -2,7 +2,7 @@
 
 # zhgeqz
 
-> Compute the eigenvalues of a complex matrix pair (H, T), where H is.
+> Computes the eigenvalues of a complex matrix pair (H,T).
 
 <section class="usage">
 
@@ -123,6 +123,8 @@ zhgeqz.strided(
     RWORK, strideRWork, offsetRWork
 ) → integer
 ```
+
+Computes the eigenvalues of a complex matrix pair (H,T), using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

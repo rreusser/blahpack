@@ -134,14 +134,14 @@ dtgsy2.strided(
 
 Solves the generalized Sylvester equation (unblocked algorithm), using alternative indexing semantics.
 
-  A_R - L_B = scale_C        (1)
-_   D_R - L_E = scale_F
+  A·R - L·B = scale·C        (1)
+  D·R - L·E = scale·F
 
 using Level 1 and 2 BLAS calls.
 
 If TRANS = 'transpose', solves the transposed system:
-  A^T_R + D^T_L = scale_C    (3)
-_   -R_B^T - L_E^T = scale_F
+  Aᵀ·R + Dᵀ·L = scale·C    (3)
+  -R·Bᵀ - L·Eᵀ = scale·F
 
 (A,D), (B,E), C, and F are M-by-M, N-by-N, M-by-N, M-by-N matrices.
 (A,D) and (B,E) must be in real Schur form (quasi-triangular).

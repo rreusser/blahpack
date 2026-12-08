@@ -56,7 +56,33 @@ const OVERRIDES = {
 	dormtr: 'Multiplies a general real matrix by the orthogonal matrix Q (or its transpose) from a symmetric tridiagonal reduction',
 	zunmtr: 'Multiplies a general complex matrix by the unitary matrix Q (or its conjugate transpose) from a Hermitian tridiagonal reduction',
 	dormhr: 'Multiplies a general real matrix by the orthogonal matrix Q (or its transpose) from a Hessenberg reduction',
-	zunmhr: 'Multiplies a general complex matrix by the unitary matrix Q (or its conjugate transpose) from a Hessenberg reduction'
+	zunmhr: 'Multiplies a general complex matrix by the unitary matrix Q (or its conjugate transpose) from a Hessenberg reduction',
+
+	// Briefs cut at a product written `H(k) . . . H(1)` (ticket 0159).
+	dopgtr: 'Generates the real orthogonal matrix Q determined by DSPTRD when reducing a symmetric matrix in packed storage to tridiagonal form',
+	zupgtr: 'Generates the complex unitary matrix Q determined by ZHPTRD when reducing a Hermitian matrix in packed storage to tridiagonal form',
+	dorgtr: 'Generates the real orthogonal matrix Q determined by DSYTRD when reducing a symmetric matrix to tridiagonal form',
+	zungtr: 'Generates the complex unitary matrix Q determined by ZHETRD when reducing a Hermitian matrix to tridiagonal form',
+	dorghr: 'Generates the real orthogonal matrix Q determined by DGEHRD when reducing a general matrix to Hessenberg form',
+	zunghr: 'Generates the complex unitary matrix Q determined by ZGEHRD when reducing a general matrix to Hessenberg form',
+	dorgql: 'Generates an M-by-N real matrix Q with orthonormal columns, the last N columns of a product of K elementary reflectors as returned by DGEQLF',
+	zungql: 'Generates an M-by-N complex matrix Q with orthonormal columns, the last N columns of a product of K elementary reflectors as returned by ZGEQLF',
+	dorgqr: 'Generates an M-by-N real matrix Q with orthonormal columns, the first N columns of a product of K elementary reflectors as returned by DGEQRF',
+	zungqr: 'Generates an M-by-N complex matrix Q with orthonormal columns, the first N columns of a product of K elementary reflectors as returned by ZGEQRF',
+	dorglq: 'Generates an M-by-N real matrix Q with orthonormal rows, the first M rows of a product of K elementary reflectors as returned by DGELQF',
+	zunglq: 'Generates an M-by-N complex matrix Q with orthonormal rows, the first M rows of a product of K elementary reflectors as returned by ZGELQF',
+	dorgrq: 'Generates an M-by-N real matrix Q with orthonormal rows, the last M rows of a product of K elementary reflectors as returned by DGERQF',
+	zungrq: 'Generates an M-by-N complex matrix Q with orthonormal rows, the last M rows of a product of K elementary reflectors as returned by ZGERQF',
+	dorgl2: 'Generates an M-by-N real matrix Q with orthonormal rows, the first M rows of a product of K elementary reflectors as returned by DGELQF (unblocked algorithm)',
+	zung2r: 'Generates an M-by-N complex matrix Q with orthonormal columns, the first N columns of a product of K elementary reflectors as returned by ZGEQRF (unblocked algorithm)',
+
+	// Briefs that lost their formula or name.
+	dlapy2: 'Returns sqrt(x² + y²), taking care not to cause unnecessary overflow and unnecessary underflow',
+	dlapy3: 'Returns sqrt(x² + y² + z²), taking care not to cause unnecessary overflow and unnecessary underflow',
+	dlagtm: 'Performs a matrix-matrix product of the form B := α·A·X + β·B, where A is a tridiagonal matrix',
+	zlagtm: 'Performs a matrix-matrix product of the form B := α·A·X + β·B, where A is a complex tridiagonal matrix',
+	zlaqps: 'Computes a step of QR factorization with column pivoting of a complex M-by-N matrix A by using Level 3 BLAS',
+	dlaqz1: 'Sets v to a scalar multiple of the first column of the QZ double-shift product for a 3-by-3 matrix pencil (A,B)'
 };
 
 const SUP = { T: 'ᵀ', H: 'ᴴ' };
@@ -120,6 +146,8 @@ function shorten( raw ) {
 		}
 	}
 	s = s.replace( /\s+/g, ' ' ).replace( /[\s,;:.]+$/, '' ).trim();
+	// A dropped article in the LAPACK driver briefs.
+	s = s.replace( /\bsolution to system of\b/, 'solution to a system of' );
 	return s;
 }
 
@@ -143,6 +171,16 @@ for ( const alg of data.routines ) {
 // Overrides that may not correspond to a routines.json variant.
 for ( const k of Object.keys( OVERRIDES ) ) {
 	if ( !out[ k ] ) out[ k ] = OVERRIDES[ k ];
+}
+
+// A LAPACK brief names a single-precision sibling (`sgeqlf`, `cgerqf`, and in
+// complex briefs sometimes `sgetc2`) in a double-precision routine's text:
+// name the routine of the same precision and type.
+for ( const k of Object.keys( out ) ) {
+	const from = { d: 's', z: 'cs' }[ k[ 0 ] ];
+	if ( from ) {
+		out[ k ] = out[ k ].replace( /\b([a-z][a-z0-9_]{3,8})\b/g, ( w ) => ( from.includes( w[ 0 ] ) && out[ w ] && out[ k[ 0 ] + w.slice( 1 ) ] ) ? k[ 0 ] + w.slice( 1 ) : w );
+	}
 }
 
 const printArg = process.argv.indexOf( '--print' );

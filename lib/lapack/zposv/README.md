@@ -73,7 +73,7 @@ zposv.strided(
 ) → info: integer
 ```
 
-Computes the solution to a complex system of linear equations A*X = B.
+Computes the solution to a complex system of linear equations A·X = B
 where A is an N-by-N Hermitian positive definite matrix and X and B
 are N-by-NRHS matrices.
 

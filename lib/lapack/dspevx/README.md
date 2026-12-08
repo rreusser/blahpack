@@ -2,10 +2,11 @@
 
 # dspevx
 
-> Computes selected eigenvalues and, optionally, eigenvectors of a real.
+> Computes selected eigenvalues and, optionally, eigenvectors of a real symmetric matrix in packed storage.
 
 <section class="intro">
 
+Computes selected eigenvalues and, optionally, eigenvectors of a real
 symmetric matrix in packed storage.
 
 </section>

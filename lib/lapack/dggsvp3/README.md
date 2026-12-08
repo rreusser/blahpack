@@ -147,7 +147,7 @@ dggsvp3.strided(
 Computes orthogonal matrices U, V, and Q that reduce a matrix pair to triangular form for the generalized SVD, using alternative indexing semantics.
 
                  N-K-L  K    L
-  U^T_A_Q =   K ( 0    A12  A13 )  if M-K-L >= 0;
+   Uᵀ·A·Q =   K ( 0    A12  A13 )  if M-K-L >= 0;
               L ( 0     0   A23 )
           M-K-L ( 0     0    0  )
 
@@ -156,7 +156,7 @@ Computes orthogonal matrices U, V, and Q that reduce a matrix pair to triangular
           M-K ( 0     0   A23 )
 
                N-K-L  K    L
-  V^T_B_Q = L ( 0     0   B13 )
+   Vᵀ·B·Q = L ( 0     0   B13 )
           P-L ( 0     0    0  )
 
 This is the preprocessing step for computing the Generalized

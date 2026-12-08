@@ -2,7 +2,7 @@
 
 # ztrmm
 
-> Perform one of the matrix-matrix operations.
+> Performs one of the matrix-matrix operations B := α·op(A)·B, or B := α·B·op(A).
 
 <section class="usage">
 
@@ -109,7 +109,7 @@ ztrmm.strided(
 ) → Complex128Array
 ```
 
-Performs one of the complex matrix-matrix operations B := alpha_op(A)_B or B := alpha_B_op(A), where A is a complex triangular matrix.
+Performs one of the complex matrix-matrix operations B := α·op(A)·B or B := α·B·op(A), where A is a complex triangular matrix.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -2,10 +2,11 @@
 
 # zhptrf
 
-> Computes the Bunch-Kaufman factorization of a complex Hermitian matrix stored.
+> Computes the Bunch-Kaufman factorization of a complex Hermitian matrix stored in packed format.
 
 <section class="intro">
 
+Computes the Bunch-Kaufman factorization of a complex Hermitian matrix stored
 in packed format.
 
 The factorization has the form `A = U*D*U^H` (if uplo = 'upper') or

@@ -138,7 +138,7 @@ dsyevr.strided(
 ) → integer
 ```
 
-Computes selected eigenvalues and, optionally, eigenvectors of a real.
+Computes selected eigenvalues and, optionally, eigenvectors of a real
 symmetric matrix A.
 
 Eigenvalues and eigenvectors can be selected by specifying either a range

@@ -77,8 +77,8 @@ zsytrs2.strided(
 ) → info: integer
 ```
 
-Solves a system of linear equations A_X = B with a complex symmetric matrix A.
-_ using the factorization A = U_D_U^T or A = L_D*L^T computed by zsytrf,
+Solves a system of linear equations A·X = B with a complex symmetric matrix A
+using the factorization A = U·D·Uᵀ or A = L·D·Lᵀ computed by zsytrf,
 employing BLAS-3 triangular solves (ztrsm) after converting the factorization
 via zsyconv.
 

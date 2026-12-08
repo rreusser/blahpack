@@ -69,7 +69,7 @@ zptts2.strided(
 ```
 
 Solves a complex Hermitian positive definite tridiagonal system of the form.
-A _ X = B using the L_D_L^H or U^H_D*U factorization of A computed by zpttrf.
+A · X = B using the L·D·Lᴴ or Uᴴ·D·U factorization of A computed by zpttrf.
 
 D is a diagonal matrix (real) specified in the vector D, U (or L) is a unit
 bidiagonal matrix whose superdiagonal (subdiagonal) is specified in the

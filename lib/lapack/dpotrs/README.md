@@ -2,7 +2,7 @@
 
 # dpotrs
 
-> Solves a system of linear equations A.
+> Solves a system of linear equations A·X = B with a symmetric positive definite matrix A using the Cholesky factorization A = Uᵀ·U or A = L·Lᵀ computed by DPOTRF.
 
 <section class="usage">
 

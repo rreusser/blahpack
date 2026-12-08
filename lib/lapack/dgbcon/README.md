@@ -93,7 +93,7 @@ dgbcon.strided(
 ) → info: integer
 ```
 
-Estimates the reciprocal of the condition number of a general band matrix A.
+Estimates the reciprocal of the condition number of a general band matrix A
 in either the 1-norm or the infinity-norm, using the LU factorization
 computed by dgbtrf.
 

@@ -1,6 +1,6 @@
 {{alias}}( trans, N, nrhs, alpha, DL, strideDL, d, strideD, DU, strideDU, X, LDX, beta, B, LDB )
-    Perform a matrix-vector product of the form C := alpha*A*B + beta*C
-    where A is a complex tridiagonal matrix.
+    Performs a matrix-matrix product of the form B := α·A·X + β·B, where A
+    is a complex tridiagonal matrix.
 
     Parameters
     ----------
@@ -60,9 +60,8 @@
 
 
 {{alias}}.strided( trans, N, nrhs, alpha, DL, strideDL, offsetDL, d, strideD, offsetD, DU, strideDU, offsetDU, X, strideX1, strideX2, offsetX, beta, B, strideB1, strideB2, offsetB )
-    Perform a matrix-vector product of the form C := alpha*A*B + beta*C
-    where A is a complex tridiagonal matrix using alternative indexing
-    semantics.
+    Performs a matrix-matrix product of the form B := α·A·X + β·B, where A
+    is a complex tridiagonal matrix, using alternative indexing semantics.
 
     Parameters
     ----------

@@ -2,10 +2,11 @@
 
 # zlansf
 
-> Returns the value of the one-norm, Frobenius norm, infinity-norm, or the.
+> Returns the value of the one-norm, Frobenius norm, infinity-norm, or the largest absolute value of any element of a complex symmetric matrix stored in Rectangular Full Packed (RFP) format.
 
 <section class="intro">
 
+Returns the value of the one-norm, Frobenius norm, infinity-norm, or the
 largest absolute value of any element of a complex symmetric matrix stored
 in Rectangular Full Packed (RFP) format.
 

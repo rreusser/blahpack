@@ -115,7 +115,7 @@ dtrsm.strided(
 ) → Float64Array
 ```
 
-Solves one of the matrix equations op(A)_X = alpha_B or X_op(A) = alpha_B, where A is a triangular matrix.
+Solves one of the matrix equations op(A)·X = α·B or X·op(A) = α·B, where A is a triangular matrix.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

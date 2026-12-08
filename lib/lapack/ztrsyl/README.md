@@ -93,8 +93,8 @@ ztrsyl.strided(
 
 Solves the complex Sylvester matrix equation: op(A)·X + X·op(B) = scale·C or op(A)·X - X·op(B) = scale·C, using alternative indexing semantics.
 
-  op(A)_X + X_op(B) = scale_C  (when isgn = +1)
-_   op(A)_X - X_op(B) = scale_C  (when isgn = -1)
+  op(A)·X + X·op(B) = scale·C  (when isgn = +1)
+  op(A)·X - X·op(B) = scale·C  (when isgn = -1)
 
 where op(A) = A or A**H, and A and B are both upper triangular. A is
 M-by-M and B is N-by-N; the right hand side C and the solution X are

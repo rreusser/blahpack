@@ -2,7 +2,7 @@
 
 # zlauu2
 
-> Computes the product of a complex upper or lower triangular matrix with its.
+> Computes the product U·Uᴴ or Lᴴ·L, where U and L are upper or lower triangular matrices.
 
 <section class="usage">
 
@@ -56,6 +56,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 zlauu2.strided( uplo, N, A, strideA1, strideA2, offsetA ) → info: integer
 ```
+
+Computes the product U·Uᴴ or Lᴴ·L, where U and L are upper or lower triangular matrices, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

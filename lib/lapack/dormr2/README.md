@@ -88,9 +88,7 @@ dormr2.strided(
 ) → info: integer
 ```
 
-Overwrites the M-by-N matrix C with Q_C, Q^T_C, C_Q, or C_Q^T.
-where Q is a real orthogonal matrix defined as the product of K
-elementary reflectors Q = H(1) H(2) ... H(k) as returned by DGERQF.
+Multiplies a general matrix by the orthogonal matrix from a RQ factorization determined by dgerqf (unblocked algorithm), using alternative indexing semantics.
 
 The reflectors are stored in ROWS of A (rowwise storage from RQ factorization).
 

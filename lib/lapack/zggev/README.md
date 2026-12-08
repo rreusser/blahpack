@@ -2,10 +2,11 @@
 
 # zggev
 
-> Compute the generalized eigenvalues and optionally the left and/or.
+> Compute the generalized eigenvalues and optionally the left and/or right generalized eigenvectors of a complex matrix pair (A, B).
 
 <section class="intro">
 
+Compute the generalized eigenvalues and optionally the left and/or
 right generalized eigenvectors of a complex matrix pair (A, B).
 
 When `work` (resp. `rwork`) is `null`, this LAPACKE-style wrapper allocates a
@@ -121,7 +122,7 @@ zggev.strided(
 ) → integer
 ```
 
-Compute the generalized eigenvalues and optionally the left and/or.
+Compute the generalized eigenvalues and optionally the left and/or
 right generalized eigenvectors of a complex matrix pair (A, B).
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.

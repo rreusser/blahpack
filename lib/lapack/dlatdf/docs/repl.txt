@@ -1,5 +1,5 @@
 {{alias}}( ijob, N, Z, LDZ, RHS, strideRHS, rdsum, rdscal, IPIV, strideIPIV, JPIV, strideJPIV )
-    Uses the LU factorization of the n-by-n matrix computed by sgetc2 and
+    Uses the LU factorization of the n-by-n matrix computed by dgetc2 and
     computes a contribution to the reciprocal Dif-estimate.
 
     Parameters
@@ -51,7 +51,7 @@
 
 
 {{alias}}.strided( ijob, N, Z, strideZ1, strideZ2, offsetZ, RHS, strideRHS, offsetRHS, rdsum, rdscal, IPIV, strideIPIV, offsetIPIV, JPIV, strideJPIV, offsetJPIV )
-    Uses the LU factorization of the n-by-n matrix computed by sgetc2 and
+    Uses the LU factorization of the n-by-n matrix computed by dgetc2 and
     computes a contribution to the reciprocal Dif-estimate, using
     alternative indexing semantics.
 

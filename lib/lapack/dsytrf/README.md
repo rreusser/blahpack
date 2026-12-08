@@ -2,7 +2,7 @@
 
 # dsytrf
 
-> Computes the factorization of a real symmetric matrix A using the.
+> Computes the factorization of a real symmetric matrix A using the Bunch-Kaufman diagonal pivoting method.
 
 <section class="usage">
 
@@ -69,6 +69,8 @@ dsytrf.strided(
     WORK, strideWork, offsetWork
 ) → info: integer
 ```
+
+Computes the factorization of a real symmetric matrix A using the Bunch-Kaufman diagonal pivoting method, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

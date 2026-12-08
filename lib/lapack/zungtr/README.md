@@ -69,7 +69,7 @@ zungtr.strided(
 ) → integer
 ```
 
-Generates a complex unitary matrix Q which is defined as the product of N-1.
+Generates a complex unitary matrix Q which is defined as the product of N-1
 elementary reflectors of order N, as returned by ZHETRD.
 
 ## Notes

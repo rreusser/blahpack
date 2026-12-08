@@ -136,9 +136,9 @@ zposvx.strided(
 ) → integer
 ```
 
-Expert driver for solving a complex Hermitian positive definite system of.
-linear equations A_X = B, using the Cholesky factorization A = U^H_U or
-A = L*L^H. Provides equilibration, condition estimation, iterative
+Expert driver for solving a complex Hermitian positive definite system of
+linear equations A·X = B, using the Cholesky factorization A = Uᴴ·U or
+A = L·Lᴴ. Provides equilibration, condition estimation, iterative
 refinement, and error bounds.
 
 FACT controls whether to factor, equilibrate+factor, or use pre-factored:

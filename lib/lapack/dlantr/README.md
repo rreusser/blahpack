@@ -73,7 +73,7 @@ dlantr.strided(
 ) → number
 ```
 
-Computes the value of the one norm, Frobenius norm, infinity norm, or.
+Computes the value of the one norm, Frobenius norm, infinity norm, or
 largest absolute value of a real triangular matrix.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.

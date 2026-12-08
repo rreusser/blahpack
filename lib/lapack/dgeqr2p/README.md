@@ -2,7 +2,7 @@
 
 # dgeqr2p
 
-> Computes a QR factorization of a real M-by-N matrix A = Q * R with non-negative diagonal elements (unblocked algorithm).
+> Computes a QR factorization of a real M-by-N matrix A = Q·R with non-negative diagonal elements (unblocked algorithm).
 
 <section class="usage">
 

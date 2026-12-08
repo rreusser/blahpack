@@ -2,7 +2,7 @@
 
 # zspsv
 
-> Computes the solution to a complex system of linear equations A * X = B where A is symmetric in packed storage.
+> Computes the solution to a complex system of linear equations A·X = B where A is symmetric in packed storage.
 
 <section class="usage">
 

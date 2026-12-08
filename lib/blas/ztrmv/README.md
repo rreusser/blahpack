@@ -2,7 +2,7 @@
 
 # ztrmv
 
-> Perform one of the matrix-vector operations.
+> Performs one of the matrix-vector operations x := A·x, or x := Aᵀ·x, or x := Aᴴ·x.
 
 <section class="usage">
 

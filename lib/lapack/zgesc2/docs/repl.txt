@@ -1,6 +1,6 @@
 {{alias}}( N, A, LDA, RHS, strideRHS, IPIV, strideIPIV, JPIV, strideJPIV, scale )
     Solves a system of linear equations using the LU factorization with
-    complete pivoting computed by sgetc2.
+    complete pivoting computed by zgetc2.
 
     Parameters
     ----------
@@ -46,7 +46,7 @@
 
 {{alias}}.strided( N, A, strideA1, strideA2, offsetA, RHS, strideRHS, offsetRHS, IPIV, strideIPIV, offsetIPIV, JPIV, strideJPIV, offsetJPIV, scale )
     Solves a system of linear equations using the LU factorization with
-    complete pivoting computed by sgetc2, using alternative indexing
+    complete pivoting computed by zgetc2, using alternative indexing
     semantics.
 
     Parameters

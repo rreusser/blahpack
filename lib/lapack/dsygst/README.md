@@ -78,13 +78,13 @@ dsygst.strided(
 Reduces a real symmetric-definite generalized eigenproblem to standard form.
 (blocked algorithm).
 
-If itype = 1, the problem is A_x = lambda_B_x,
-_ and A is overwritten by inv(U^T)_A_inv(U) or inv(L)_A*inv(L^T).
+If itype = 1, the problem is A·x = λ·B·x,
+and A is overwritten by inv(U^T)_A_inv(U) or inv(L)_A*inv(L^T).
 
-If itype = 2 or 3, the problem is A_B_x = lambda_x or B_A_x = lambda_x,
-and A is overwritten by U_A_U^T or L^T_A_L.
+If itype = 2 or 3, the problem is A·B·x = λ·x or B·A·x = λ·x,
+and A is overwritten by U·A·Uᵀ or Lᵀ·A·L.
 
-B must have been previously factorized as U^T_U or L_L^T by dpotrf.
+B must have been previously factorized as Uᵀ·U or L·Lᵀ by dpotrf.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

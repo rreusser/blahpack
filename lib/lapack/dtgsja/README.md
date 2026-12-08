@@ -186,13 +186,13 @@ dtgsja.strided(
 ) → info: integer
 ```
 
-Computes the generalized singular value decomposition (GSVD) of two real.
+Computes the generalized singular value decomposition (GSVD) of two real
 upper triangular (or trapezoidal) matrices A and B.
 
 On entry, it is assumed that matrices A and B have the forms obtained by
 the preprocessing subroutine DGGSVP.
 
-On exit, U^T_A_Q = D1_(0 R), V^T_B_Q = D2_(0 R), where U, V and Q are
+On exit, Uᵀ·A·Q = D1·(0 R), Vᵀ·B·Q = D2·(0 R), where U, V and Q are
 orthogonal matrices.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.

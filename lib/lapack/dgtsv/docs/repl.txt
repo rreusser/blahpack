@@ -1,6 +1,6 @@
 {{alias}}( N, nrhs, DL, strideDL, d, strideD, DU, strideDU, B, LDB )
-    Computes the solution to system of linear equations A·X = B for general
-    tridiagonal matrices.
+    Computes the solution to a system of linear equations A·X = B for
+    general tridiagonal matrices.
 
     Parameters
     ----------
@@ -45,8 +45,8 @@
 
 
 {{alias}}.strided( N, nrhs, DL, strideDL, offsetDL, d, strideD, offsetD, DU, strideDU, offsetDU, B, strideB1, strideB2, offsetB )
-    Computes the solution to system of linear equations A·X = B for general
-    tridiagonal matrices, using alternative indexing semantics.
+    Computes the solution to a system of linear equations A·X = B for
+    general tridiagonal matrices, using alternative indexing semantics.
 
     Parameters
     ----------

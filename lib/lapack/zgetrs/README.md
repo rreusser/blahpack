@@ -2,7 +2,7 @@
 
 # zgetrs
 
-> Solves a system of linear equations.
+> Solves a system of linear equations A·X = B, Aᵀ·X = B, or Aᴴ·X = B with a general N-by-N matrix A using the LU factorization computed by ZGETRF.
 
 <section class="usage">
 

@@ -71,8 +71,8 @@ zhetrf.strided(
 ) → integer
 ```
 
-Computes the factorization of a complex Hermitian matrix using Bunch-Kaufman.
-diagonal pivoting: A = U_D_U^H or A = L_D_L^H.
+Computes the factorization of a complex Hermitian matrix using Bunch-Kaufman
+diagonal pivoting: A = U·D·Uᴴ or A = L·D·Lᴴ.
 
 Uses blocked algorithm (zlahef) for large matrices and unblocked (zhetf2)
 for small trailing/leading submatrices.

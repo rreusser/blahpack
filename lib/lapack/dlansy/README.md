@@ -2,7 +2,7 @@
 
 # dlansy
 
-> Computes the value of the one-norm, Frobenius norm, infinity-norm, or the.
+> Returns the value of the 1-norm, or the Frobenius norm, or the infinity norm, or the element of largest absolute value of a real symmetric matrix.
 
 <section class="usage">
 
@@ -64,6 +64,8 @@ dlansy.strided(
     WORK, strideWork, offsetWork
 ) → number
 ```
+
+Returns the value of the 1-norm, or the Frobenius norm, or the infinity norm, or the element of largest absolute value of a real symmetric matrix, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -2,7 +2,7 @@
 
 # dpbsv
 
-> Computes the solution to a real system of linear equations A.
+> Computes the solution to a system of linear equations A·X = B.
 
 <section class="usage">
 
@@ -75,6 +75,8 @@ dpbsv.strided(
     B, strideB1, strideB2, offsetB
 ) → info: integer
 ```
+
+Computes the solution to a system of linear equations A·X = B, using alternative indexing semantics.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 

@@ -178,10 +178,9 @@ dggsvd3.strided(
 ) → info: integer
 ```
 
-Computes the generalized singular value decomposition (GSVD) of an M-by-N.
-real matrix A and P-by-N real matrix B:
+Computes the singular value decomposition (SVD), using alternative indexing semantics.
 
-  U^T_A_Q = D1_(0 R),    V^T_B_Q = D2_(0 R)
+  Uᵀ·A·Q = D1·(0 R),    Vᵀ·B·Q = D2·(0 R)
 
 where U, V and Q are orthogonal matrices.
 

@@ -1,6 +1,6 @@
 {{alias}}( M, N, A, LDA, r, strideR, c, strideC, rowcnd, colcnd, amax )
     Scales a general rectangular matrix, using row and column scaling
-    factors computed by sgeequ.
+    factors computed by dgeequ.
 
     Parameters
     ----------
@@ -49,7 +49,7 @@
 
 {{alias}}.strided( M, N, A, strideA1, strideA2, offsetA, r, strideR, offsetR, c, strideC, offsetC, rowcnd, colcnd, amax, equed )
     Scales a general rectangular matrix, using row and column scaling
-    factors computed by sgeequ, using alternative indexing semantics.
+    factors computed by dgeequ, using alternative indexing semantics.
 
     Parameters
     ----------

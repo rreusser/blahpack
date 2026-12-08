@@ -1,6 +1,6 @@
 {{alias}}( itype, uplo, N, A, LDA, B, LDB )
     Reduces a symmetric definite generalized eigenproblem to standard form,
-    using the factorization results obtained from spotrf (unblocked
+    using the factorization results obtained from dpotrf (unblocked
     algorithm).
 
     Parameters
@@ -38,7 +38,7 @@
 
 {{alias}}.strided( itype, uplo, N, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB )
     Reduces a symmetric definite generalized eigenproblem to standard form,
-    using the factorization results obtained from spotrf (unblocked
+    using the factorization results obtained from dpotrf (unblocked
     algorithm), using alternative indexing semantics.
 
     Parameters

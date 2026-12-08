@@ -4,6 +4,7 @@ program test_dsyrk
   double precision :: a(100), c(100)
   double precision :: pinf, qnan, nz, zero
   integer :: k, l
+  double precision :: alphas(4), betas(4), out(144)
 
   ! Test 1: upper, no transpose, 3x3, K=2
   ! C := alpha*A*A^T + beta*C, A is 3x2, C is 3x3 upper
@@ -261,7 +262,37 @@ program test_dsyrk
   call print_bits('c', c, 81)
   call end_test()
 
+  ! K = 0 with alpha /= 0: the reference still runs its loops. The dot-form
+  ! branches (TRANS = 'T') store ALPHA*0 (+ BETA*C); the no-transpose
+  ! branches scale the triangle by BETA. C holds -0, Inf and NaN in both triangles;
+  ! every alpha in {Inf, NaN, 2.5, -2.5} x beta in {0, 1, 0.5, -1}.
+  alphas(1) = pinf; alphas(2) = qnan; alphas(3) = 2.5d0; alphas(4) = -2.5d0
+  betas(1) = zero; betas(2) = 1.0d0; betas(3) = 0.5d0; betas(4) = -1.0d0
+  call kzero('U', 'N', 'k_zero_special_upper_n')
+  call kzero('L', 'N', 'k_zero_special_lower_n')
+  call kzero('U', 'T', 'k_zero_special_upper_t')
+  call kzero('L', 'T', 'k_zero_special_lower_t')
+
 contains
+
+  subroutine kzero(uplo, trans, name)
+    character, intent(in) :: uplo, trans
+    character(*), intent(in) :: name
+    integer :: ia, ib, m
+    do ia = 1, 4
+      do ib = 1, 4
+        c(1) = nz; c(2) = pinf; c(3) = qnan; c(4) = qnan; c(5) = pinf
+        c(6) = nz; c(7) = 3.0d0; c(8) = nz; c(9) = 0.5d0
+        call dsyrk(uplo, trans, 3, 0, alphas(ia), a, 3, betas(ib), c, 3)
+        do m = 1, 9
+          out(m + 9*((ib-1) + 4*(ia-1))) = c(m)
+        end do
+      end do
+    end do
+    call begin_test(name)
+    call print_bits('c', out, 144)
+    call end_test()
+  end subroutine
 
   subroutine print_bits(name, arr, n)
     character(*), intent(in) :: name

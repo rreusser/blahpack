@@ -169,6 +169,9 @@ in-place dataflow as the reference. `diag = 'unit'` never reads the diagonal.
   spanning all 8 `uplo x trans x diag` combos, col/row/general/negative-stride
   layouts, `strideX` in {1, 2, -1}, and `N` in 0..64
   (`bench/dtrmv-opt/check.mjs`).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Measured**: 2.0-2.1x col-major and 2.4x row-major at `n` in {500, 2000},
   all `uplo x trans` combos (`bench/dtrmv-opt/bench.mjs`).
 - **Oracle preserved**: `bench/dtrmv-opt/variants/v0-reference.js`.

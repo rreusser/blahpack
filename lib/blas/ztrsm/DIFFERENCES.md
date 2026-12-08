@@ -34,6 +34,9 @@ speedup.
   complex `alpha ∈ {0, 1, general}`, col/row/general/negative strides and
   offsets for both A and B, and M/N spanning the tile remainders
   (0, 1, 2, 3, 4, 5, 7, 8, 17, 64).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Corner complex-division faithfulness**: the corner divisions use the
   reference's Smith-formula complex division (identical to `cmplx.divAt`). For
   `side='left'` the corner divides the solved value by the diagonal directly,

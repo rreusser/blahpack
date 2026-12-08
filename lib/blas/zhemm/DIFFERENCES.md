@@ -39,6 +39,9 @@ geometry (`bench/zgemm-opt/GEOMETRY.md`: a complex accumulator is two doubles, s
   garbage diagonal imaginary parts, and `M`/`N` spanning tile remainders
   (0,1,2,3,4,5,7,8,17,64) in `bench/zhemm-opt/check.mjs` (worst observed rel.
   err. ~4e-14). `A` and `B` are asserted never written.
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Speedup**: consistent **1.58–2.37x** across size × side × uplo (geomean
   ~1.93x), reaching the shipped `zgemm` roofline; measured in
   `bench/zhemm-opt/bench.mjs`. The `right` side gains most (the reference's

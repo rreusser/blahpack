@@ -281,6 +281,12 @@ for `null`.
 
 -   `dsyr2k()` corresponds to the reference BLAS routine [`DSYR2K`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dsyr2k.f).
 
+### Known divergence from the reference implementation
+
+-   With `trans = 'no-transpose'`, the tiled kernel forms each element of C from two dot products, each from zero and scaled by `alpha` once, added to C one after the other, where the reference adds both terms for each `l` into C in turn. Results can therefore differ from reference BLAS in the last bits; they agree to within rounding error (the same backward-error bound). The order is kept for speed (ticket 0133).
+-   With `trans = 'transpose'`, the sums are in the reference's order and the values match; with `beta = 0` a zero result can differ in sign.
+-   Inf and NaN results match the reference: the reference skips the update when both `A(j,l)` and `B(j,l)` are zero (no-transpose), and when an Inf, NaN or non-finite `alpha` could make that skip matter, the routine follows the reference's order with its skips. With finite data only the sign of a zero result can differ.
+
 </section>
 
 <!-- /.notes -->

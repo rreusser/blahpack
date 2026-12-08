@@ -1,9 +1,10 @@
 // Shared harness for the level-3 audit (dgemm, zgemm, dsymm, zhemm).
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
-export const ROOT = '../../..';
+export const ROOT = fileURLToPath( new URL( '../../..', import.meta.url ) );
 export const FFLAGS = [ '-O2', '-ffp-contract=off', '-march=armv8-a', '-cpp', '-ffixed-line-length-none' ];
 
 // Seeded RNG (mulberry32)

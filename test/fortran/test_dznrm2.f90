@@ -3,6 +3,7 @@ program test_dznrm2
   implicit none
   double precision :: dznrm2, result
   complex*16 :: x(10)
+  double precision :: res1(1)
 
   ! Test 1: basic — |(3+4i)| = 5, so norm of single element = 5
   x(1) = (3.0d0, 4.0d0)
@@ -94,5 +95,57 @@ program test_dznrm2
   call begin_test('small_dominant')
   call print_scalar('result', result)
   call end_test()
+
+  ! Tests 11-14 (ticket 0157): small (< 2^-511) and medium components of
+  ! comparable size, so the small-plus-medium combine
+  ! sqrt(ymax**2*(1 + (ymin/ymax)**2)) decides the last bits.
+  x(1) = (2.0d-155, 29.0d-155)
+  res1(1) = dznrm2(1, x, 1)
+  call begin_test('smallmed_single')
+  call print_bits('result', res1, 1)
+  call end_test()
+
+  x(1) = (10.0d-155, 10.0d-155)
+  x(2) = (10.0d-155, 10.0d-155)
+  x(3) = (10.0d-155, 15.0d-155)
+  res1(1) = dznrm2(3, x, 1)
+  call begin_test('smallmed_small_dominant')
+  call print_bits('result', res1, 1)
+  call end_test()
+
+  x(1) = (2.0d-155, 23.0d-155)
+  x(2) = (7.0d-155, 31.0d-155)
+  x(3) = (11.0d-155, 17.0d-155)
+  res1(1) = dznrm2(3, x, 1)
+  call begin_test('smallmed_mixed')
+  call print_bits('result', res1, 1)
+  call end_test()
+
+  x(1) = (11.0d-155, 17.0d-155)
+  x(2) = (99.0d0, 99.0d0)
+  x(3) = (7.0d-155, 31.0d-155)
+  x(4) = (99.0d0, 99.0d0)
+  x(5) = (2.0d-155, 23.0d-155)
+  res1(1) = dznrm2(3, x, -2)
+  call begin_test('smallmed_neg_stride')
+  call print_bits('result', res1, 1)
+  call end_test()
+
+contains
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

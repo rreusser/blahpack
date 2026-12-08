@@ -15,6 +15,7 @@
 import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
 import real from '@stdlib/complex/float64/real/lib/index.js';
 import imag from '@stdlib/complex/float64/imag/lib/index.js';
+import mixed from '../../../lib/mixed.js';
 
 
 // MAIN //
@@ -84,6 +85,15 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 	var ia;
 	var ib;
 	var cR;
+	var cI;
+	var p1R;
+	var p1I;
+	var p2R;
+	var p2I;
+	var q1R;
+	var q1I;
+	var q2R;
+	var q2I;
 	var i;
 	var j;
 	var l;
@@ -130,8 +140,10 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 					ic = oC + (j * sc2);
 					for ( i = 0; i < j; i++ ) {
 						// C[i,j] = beta * C[i,j] (off-diagonal: scale both parts)
-						Cv[ ic ] *= beta;
-						Cv[ ic + 1 ] *= beta;
+						cR = Cv[ ic ];
+						cI = Cv[ ic + 1 ];
+						Cv[ ic ] = mixed.rmulRe( beta, cR, cI );
+						Cv[ ic + 1 ] = mixed.rmulIm( beta, cR, cI );
 						ic += sc1;
 					}
 					// Diagonal: C[j,j] = beta * Re(C[j,j]), Im = 0
@@ -157,8 +169,10 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 				ic += sc1;
 				for ( i = j + 1; i < N; i++ ) {
 					// Off-diagonal
-					Cv[ ic ] *= beta;
-					Cv[ ic + 1 ] *= beta;
+					cR = Cv[ ic ];
+					cI = Cv[ ic + 1 ];
+					Cv[ ic ] = mixed.rmulRe( beta, cR, cI );
+					Cv[ ic + 1 ] = mixed.rmulIm( beta, cR, cI );
 					ic += sc1;
 				}
 			}
@@ -184,8 +198,10 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 				} else {
 					ic = oC + (j * sc2);
 					for ( i = 0; i < j; i++ ) {
-						Cv[ ic ] *= beta;
-						Cv[ ic + 1 ] *= beta;
+						cR = Cv[ ic ];
+						cI = Cv[ ic + 1 ];
+						Cv[ ic ] = mixed.rmulRe( beta, cR, cI );
+						Cv[ ic + 1 ] = mixed.rmulIm( beta, cR, cI );
 						ic += sc1;
 					}
 					// Diagonal: scale real part only
@@ -201,8 +217,8 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 					bjI = Bv[ ib + 1 ];
 					if ( ajR !== 0.0 || ajI !== 0.0 || bjR !== 0.0 || bjI !== 0.0 ) {
 						// temp1 = alpha * conj(B[j,l])
-						temp1R = (alphaR * bjR) + (alphaI * bjI); // alpha * conj(b): (aR+ (aI * i))*(bR- (bI * i))
-						temp1I = (alphaI * bjR) - (alphaR * bjI);
+						temp1R = (alphaR * bjR) - (alphaI * -bjI);
+						temp1I = (alphaR * -bjI) + (alphaI * bjR);
 
 						// temp2 = conj(alpha * A[j,l]) = conj(alpha) * conj(A[j,l])
 
@@ -220,9 +236,13 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 							biR = Bv[ ib ];
 							biI = Bv[ ib + 1 ];
 
-							// C[i,j] += A[i,l]*temp1 + B[i,l]*temp2
-							Cv[ ic ] += (aiR * temp1R) - (aiI * temp1I) + (biR * temp2R) - (biI * temp2I);
-							Cv[ ic + 1 ] += (aiR * temp1I) + (aiI * temp1R) + (biR * temp2I) + (biI * temp2R);
+							// C[i,j] = ( C[i,j] + A[i,l]*temp1 ) + B[i,l]*temp2
+							p1R = (aiR * temp1R) - (aiI * temp1I);
+							p1I = (aiR * temp1I) + (aiI * temp1R);
+							p2R = (biR * temp2R) - (biI * temp2I);
+							p2I = (biR * temp2I) + (biI * temp2R);
+							Cv[ ic ] = ( Cv[ ic ] + p1R ) + p2R;
+							Cv[ ic + 1 ] = ( Cv[ ic + 1 ] + p1I ) + p2I;
 							ic += sc1;
 							ia += sa1;
 							ib += sb1;
@@ -232,7 +252,7 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 						aiI = Av[ ia + 1 ];
 						biR = Bv[ ib ];
 						biI = Bv[ ib + 1 ];
-						Cv[ ic ] += (aiR * temp1R) - (aiI * temp1I) + (biR * temp2R) - (biI * temp2I);
+						Cv[ ic ] = Cv[ ic ] + ( ( (aiR * temp1R) - (aiI * temp1I) ) + ( (biR * temp2R) - (biI * temp2I) ) );
 
 						// Imaginary part stays zero (Hermitian diagonal is real)
 					}
@@ -260,8 +280,10 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 					Cv[ ic + 1 ] = 0.0;
 					ic += sc1;
 					for ( i = j + 1; i < N; i++ ) {
-						Cv[ ic ] *= beta;
-						Cv[ ic + 1 ] *= beta;
+						cR = Cv[ ic ];
+						cI = Cv[ ic + 1 ];
+						Cv[ ic ] = mixed.rmulRe( beta, cR, cI );
+						Cv[ ic + 1 ] = mixed.rmulIm( beta, cR, cI );
 						ic += sc1;
 					}
 				}
@@ -274,8 +296,8 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 					bjI = Bv[ ib + 1 ];
 					if ( ajR !== 0.0 || ajI !== 0.0 || bjR !== 0.0 || bjI !== 0.0 ) {
 						// temp1 = alpha * conj(B[j,l])
-						temp1R = (alphaR * bjR) + (alphaI * bjI);
-						temp1I = (alphaI * bjR) - (alphaR * bjI);
+						temp1R = (alphaR * bjR) - (alphaI * -bjI);
+						temp1I = (alphaR * -bjI) + (alphaI * bjR);
 
 						// temp2 = conj(alpha * A[j,l])
 						temp2R = (alphaR * ajR) - (alphaI * ajI);
@@ -283,7 +305,7 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 
 						// Diagonal: C[j,j] += Re(A[j,l]*temp1 + B[j,l]*temp2)
 						ic = oC + (j * sc1) + (j * sc2);
-						Cv[ ic ] += (ajR * temp1R) - (ajI * temp1I) + (bjR * temp2R) - (bjI * temp2I);
+						Cv[ ic ] = Cv[ ic ] + ( ( (ajR * temp1R) - (ajI * temp1I) ) + ( (bjR * temp2R) - (bjI * temp2I) ) );
 
 						// Imaginary stays zero
 						ic += sc1;
@@ -295,9 +317,13 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 							biR = Bv[ ib ];
 							biI = Bv[ ib + 1 ];
 
-							// C[i,j] += A[i,l]*temp1 + B[i,l]*temp2
-							Cv[ ic ] += (aiR * temp1R) - (aiI * temp1I) + (biR * temp2R) - (biI * temp2I);
-							Cv[ ic + 1 ] += (aiR * temp1I) + (aiI * temp1R) + (biR * temp2I) + (biI * temp2R);
+							// C[i,j] = ( C[i,j] + A[i,l]*temp1 ) + B[i,l]*temp2
+							p1R = (aiR * temp1R) - (aiI * temp1I);
+							p1I = (aiR * temp1I) + (aiI * temp1R);
+							p2R = (biR * temp2R) - (biI * temp2I);
+							p2I = (biR * temp2I) + (biI * temp2R);
+							Cv[ ic ] = ( Cv[ ic ] + p1R ) + p2R;
+							Cv[ ic + 1 ] = ( Cv[ ic + 1 ] + p1I ) + p2I;
 							ic += sc1;
 							ia += sa1;
 							ib += sb1;
@@ -335,26 +361,29 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 				}
 				ic = oC + (i * sc1) + (j * sc2);
 				if ( i === j ) {
-					// Diagonal: result must be real
-					// Re(alpha*temp1 + conj(alpha)*temp2)
-					cR = (alphaR * temp1R) - (alphaI * temp1I) + (alphaR * temp2R) + (alphaI * temp2I);
+					// Diagonal: DBLE( alpha*temp1 + conj(alpha)*temp2 ), real
+					q1R = (alphaR * temp1R) - (alphaI * temp1I);
+					q2R = (alphaR * temp2R) - (-alphaI * temp2I);
 					if ( beta === 0.0 ) {
-						Cv[ ic ] = cR;
+						Cv[ ic ] = q1R + q2R;
 					} else {
-						Cv[ ic ] = (beta * Cv[ ic ]) + cR;
+						Cv[ ic ] = (beta * Cv[ ic ]) + ( q1R + q2R );
 					}
 					Cv[ ic + 1 ] = 0.0;
 				} else {
-					// Off-diagonal: alpha*temp1 + conj(alpha)*temp2
-					// alpha*temp1 = (aR*t1R - aI*t1I) + (aR*t1I + aI*t1R)*i
-					// conj(alpha)*temp2 = (aR*t2R + aI*t2I) + (aR*t2I - aI*t2R)*i  [conj(alpha) = aR - aI*i]
-					cR = (alphaR * temp1R) - (alphaI * temp1I) + (alphaR * temp2R) + (alphaI * temp2I);
+					// Off-diagonal: ( beta*C + alpha*temp1 ) + conj(alpha)*temp2
+					q1R = (alphaR * temp1R) - (alphaI * temp1I);
+					q1I = (alphaR * temp1I) + (alphaI * temp1R);
+					q2R = (alphaR * temp2R) - (-alphaI * temp2I);
+					q2I = (alphaR * temp2I) + (-alphaI * temp2R);
 					if ( beta === 0.0 ) {
-						Cv[ ic ] = cR;
-						Cv[ ic + 1 ] = (alphaR * temp1I) + (alphaI * temp1R) + (alphaR * temp2I) - (alphaI * temp2R);
+						Cv[ ic ] = q1R + q2R;
+						Cv[ ic + 1 ] = q1I + q2I;
 					} else {
-						Cv[ ic ] = (beta * Cv[ ic ]) + cR;
-						Cv[ ic + 1 ] = (beta * Cv[ ic + 1 ]) + (alphaR * temp1I) + (alphaI * temp1R) + (alphaR * temp2I) - (alphaI * temp2R);
+						cR = Cv[ ic ];
+						cI = Cv[ ic + 1 ];
+						Cv[ ic ] = ( mixed.rmulRe( beta, cR, cI ) + q1R ) + q2R;
+						Cv[ ic + 1 ] = ( mixed.rmulIm( beta, cR, cI ) + q1I ) + q2I;
 					}
 				}
 			}
@@ -388,23 +417,29 @@ function zher2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 				}
 				ic = oC + (i * sc1) + (j * sc2);
 				if ( i === j ) {
-					// Diagonal: result must be real
-					cR = (alphaR * temp1R) - (alphaI * temp1I) + (alphaR * temp2R) + (alphaI * temp2I);
+					// Diagonal: DBLE( alpha*temp1 + conj(alpha)*temp2 ), real
+					q1R = (alphaR * temp1R) - (alphaI * temp1I);
+					q2R = (alphaR * temp2R) - (-alphaI * temp2I);
 					if ( beta === 0.0 ) {
-						Cv[ ic ] = cR;
+						Cv[ ic ] = q1R + q2R;
 					} else {
-						Cv[ ic ] = (beta * Cv[ ic ]) + cR;
+						Cv[ ic ] = (beta * Cv[ ic ]) + ( q1R + q2R );
 					}
 					Cv[ ic + 1 ] = 0.0;
 				} else {
-					// Off-diagonal: alpha*temp1 + conj(alpha)*temp2
-					cR = (alphaR * temp1R) - (alphaI * temp1I) + (alphaR * temp2R) + (alphaI * temp2I);
+					// Off-diagonal: ( beta*C + alpha*temp1 ) + conj(alpha)*temp2
+					q1R = (alphaR * temp1R) - (alphaI * temp1I);
+					q1I = (alphaR * temp1I) + (alphaI * temp1R);
+					q2R = (alphaR * temp2R) - (-alphaI * temp2I);
+					q2I = (alphaR * temp2I) + (-alphaI * temp2R);
 					if ( beta === 0.0 ) {
-						Cv[ ic ] = cR;
-						Cv[ ic + 1 ] = (alphaR * temp1I) + (alphaI * temp1R) + (alphaR * temp2I) - (alphaI * temp2R);
+						Cv[ ic ] = q1R + q2R;
+						Cv[ ic + 1 ] = q1I + q2I;
 					} else {
-						Cv[ ic ] = (beta * Cv[ ic ]) + cR;
-						Cv[ ic + 1 ] = (beta * Cv[ ic + 1 ]) + (alphaR * temp1I) + (alphaI * temp1R) + (alphaR * temp2I) - (alphaI * temp2R);
+						cR = Cv[ ic ];
+						cI = Cv[ ic + 1 ];
+						Cv[ ic ] = ( mixed.rmulRe( beta, cR, cI ) + q1R ) + q2R;
+						Cv[ ic + 1 ] = ( mixed.rmulIm( beta, cR, cI ) + q1I ) + q2I;
 					}
 				}
 			}

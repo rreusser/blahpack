@@ -17,6 +17,9 @@ imaginary part, hoisted out of the inner loop.
   across 2592 cases in `bench/zhemv-opt/check.mjs` — both triangles, complex
   `alpha`/`beta` in {0, 1, general}, strided/offset/negative-stride `x` and
   `y`, and `N` spanning the 4-wide remainder.
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Real-diagonal semantic preserved exactly**: the reference references only
   `DBLE(A(j,j))` on the diagonal. The optimized kernel reads only the real
   part of each stored diagonal element and ignores the stored imaginary part.

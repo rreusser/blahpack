@@ -2,8 +2,9 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
-export const REPO = '../../..';
+export const REPO = fileURLToPath( new URL( '../../..', import.meta.url ) ).replace( /\/$/, '' );
 const require = createRequire( REPO + '/package.json' );
 export const Complex128 = require( '@stdlib/complex/float64/ctor' );
 export const Complex128Array = require( '@stdlib/array/complex128' );

@@ -1,9 +1,10 @@
 ---
 id: 0157
 title: dznrm2 combines its small and medium sums as ymax*sqrt(1+r^2) where the reference computes sqrt(ymax^2*(1+r^2))
-status: open
+status: resolved
 area: base
 opened: 2026-12-08
+resolved: 2026-12-08
 ---
 
 ## Problem
@@ -23,3 +24,7 @@ When dznrm2 has both small (below 2^-511) and medium components, its fallback co
 grep -n "Math.sqrt( 1.0 +" lib/blas/dznrm2/lib/base.js
 grep -n "sumsq = ymax\*\*2" data/lapack-3.12.1/BLAS/SRC/dznrm2.f90
 ```
+
+## Resolution
+
+Fixed in f67457bcd3: base.js and the bench oracle use the reference combine sqrt(ymax**2*(1+r**2)); fixtures smallmed_* pin it bit for bit.

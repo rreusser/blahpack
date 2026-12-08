@@ -31,6 +31,9 @@ layout-agnostic and cover both `side` and both `uplo` values.
   that `A` and `B` are never written, over 12100 cases spanning all four
   `side x uplo` combos, col/row/general strides for `A`, `B`, and `C`, sizes
   0..33 with `M != N`, and alpha/beta specials (`bench/dsymm-opt/check.mjs`).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Measured**: 4.4-6.8x col-major and 4.8-14.6x row-major at `n` in
   {128, 256, 512}; reaches the shipped register-tiled dgemm roofline
   (8.5-8.6 vs 8.2-8.9 GF/s) (`bench/dsymm-opt/bench.mjs`).

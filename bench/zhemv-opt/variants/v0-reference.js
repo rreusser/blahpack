@@ -15,6 +15,7 @@
 import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
 import real from '@stdlib/complex/float64/real/lib/index.js';
 import imag from '@stdlib/complex/float64/imag/lib/index.js';
+import mixed from '../../../lib/mixed.js';
 
 
 // MAIN //
@@ -152,9 +153,9 @@ function zhemv( uplo, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offs
 			// Diagonal element: A(j,j) is real for Hermitian matrix
 			ajjR = Av[ ai ]; // real part of A(j,j); imag is 0 for Hermitian
 
-			// y[jy] += temp1 * real(A[j,j]) + alpha * temp2
-			yv[ jy ] += (temp1R * ajjR) + ( (alphaR * temp2R) - (alphaI * temp2I) );
-			yv[ jy + 1 ] += (temp1I * ajjR) + ( (alphaR * temp2I) + (alphaI * temp2R) );
+			// y[jy] = ( y[jy] + temp1 * real(A[j,j]) ) + alpha * temp2: the reference adds the two terms one at a time
+			yv[ jy ] = yv[ jy ] + mixed.rmulRe( ajjR, temp1R, temp1I ) + ( (alphaR * temp2R) - (alphaI * temp2I) );
+			yv[ jy + 1 ] = yv[ jy + 1 ] + mixed.rmulIm( ajjR, temp1R, temp1I ) + ( (alphaR * temp2I) + (alphaI * temp2R) );
 			jx += sx;
 			jy += sy;
 		}
@@ -172,8 +173,8 @@ function zhemv( uplo, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offs
 			// Diagonal element: A(j,j) is real for Hermitian matrix
 			ai = oA + (j * sa1) + (j * sa2);
 			ajjR = Av[ ai ];
-			yv[ jy ] += temp1R * ajjR;
-			yv[ jy + 1 ] += temp1I * ajjR;
+			yv[ jy ] += mixed.rmulRe( ajjR, temp1R, temp1I );
+			yv[ jy + 1 ] += mixed.rmulIm( ajjR, temp1R, temp1I );
 			ix = jx + sx;
 			iy = jy + sy;
 			ai += sa1; // move to A(j+1, j)

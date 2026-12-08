@@ -107,8 +107,8 @@ export function runFortran( kernel, cases ) {
 		if ( c.B ) parts.push( Buffer.from( c.B.buffer ) );
 		parts.push( Buffer.from( c.C.buffer ) );
 	}
-	const fin = `../../../../bench/audit-0133/${kernel}/in.bin`;
-	const fout = `../../../../bench/audit-0133/${kernel}/out.bin`;
+	const fin = HERE + `../${kernel}/in.bin`;
+	const fout = HERE + `../${kernel}/out.bin`;
 	writeFileSync( fin, Buffer.concat( parts ) );
 	execFileSync( HERE + 'drv', [ fin, fout ] );
 	const out = readFileSync( fout );

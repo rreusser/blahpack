@@ -91,7 +91,7 @@ function dsymv( uplo, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offs
 				ix += strideX;
 				iy += strideY;
 			}
-			y[ jy ] += (temp1 * A[ ia + (j * sa1) ]) + (alpha * temp2);
+			y[ jy ] = y[ jy ] + ( temp1 * A[ ia + (j * sa1) ] ) + ( alpha * temp2 );
 			jx += strideX;
 			jy += strideY;
 		}

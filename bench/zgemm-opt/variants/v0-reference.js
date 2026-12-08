@@ -96,8 +96,8 @@ function zgemm( transa, transb, M, N, K, alpha, A, strideA1, strideA2, offsetA, 
 	conja = ( transa === 'conjugate-transpose' );
 	conjb = ( transb === 'conjugate-transpose' );
 
-	// Quick return if alpha=0 and beta=1
-	if ( alphaR === 0.0 && alphaI === 0.0 && betaR === 1.0 && betaI === 0.0 ) {
+	// Quick return if (alpha=0 or K=0) and beta=1
+	if ( ( ( alphaR === 0.0 && alphaI === 0.0 ) || K === 0 ) && betaR === 1.0 && betaI === 0.0 ) {
 		return C;
 	}
 

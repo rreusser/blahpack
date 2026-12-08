@@ -19,7 +19,10 @@ with a **single general-stride 2x2 complex register-tiled kernel**:
   Gauss/Karatsuba three-multiply trick: that changes per-element rounding
   (not merely summation order) and is off-policy.
 - Row/column remainders (`M % 2`, `N % 2`) fall to scalar complex-dot cleanup
-  loops. The `alpha = 0` and empty-dimension quick returns match the reference.
+  loops. The quick returns match the reference: empty `M`/`N`, and
+  `(alpha = 0 or K = 0) and beta = (1,0)`, which leaves `C` untouched (the
+  `K = 0` case was missing until ticket 0158, so an `(Inf, 2)` in `C` became
+  `(Inf, NaN)` and `-0` became `+0`).
 
 - **Verification tier**: backward error (the tile reorders the `K`-summation;
   see `docs/optimization-policy.md`). Gated against the preserved reference
@@ -28,6 +31,9 @@ with a **single general-stride 2x2 complex register-tiled kernel**:
   {0, 1, general}, col/row/negative-stride layouts and padded/offset views for
   A/B/C, and non-square shapes with K crossing the tile remainder
   (`bench/zgemm-opt/check.mjs`, worst observed rel. err. ~4.9e-14).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Speedup**: consistent ~1.5–1.7x across every op combo and size 8–256
   (geomean ~1.63x); baseline ~3.8–5.4 GF/s, tiled ~6.3–8.6 GF/s
   (`bench/zgemm-opt/bench.mjs`).

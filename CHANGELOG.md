@@ -80,6 +80,46 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dsbmv`, `dspmv`, `zhbmv`, `zhpmv`, `zspmv`: with `uplo = 'upper'`,
+  the diagonal update added its two terms before adding them to `y`, where
+  reference BLAS adds them to `y` one at a time, so `y` could differ from
+  the reference in the last bits.
+- `dsyr2`, `dspr2`, `zher2`, `zhpr2`: each updated element added
+  `x*temp1 + y*temp2` as one sum, where reference BLAS adds the two products
+  to `A` one at a time (and `zhpr2` did the reverse on the diagonal), so `A`
+  could differ from the reference in the last bits; through them, so could
+  the results of `dsytrd`, `zhetrd`, `dsygv`, `dspgv`, `dspgvx`, `zhpevx` and
+  other routines that reduce to tridiagonal form.
+- `dporfs`, `zporfs`, `dpbrfs`, `zpbrfs`, `dpprfs`, `zpprfs`, `dsprfs`,
+  `zsprfs`, `dsyrfs`, `zsyrfs`, `zherfs`, `zhprfs`, and the expert drivers
+  that call them (`dposvx`, `zposvx`, `dpbsvx`, `zpbsvx`, `dppsvx`, `zppsvx`,
+  `dspsvx`, `zspsvx`, `dsysvx`, `zsysvx`, `zhesvx`, `zhpsvx`): with
+  `uplo = 'upper'`, the forward and backward error bounds `ferr` and `berr`
+  (and refined solutions) could differ from LAPACK's, `berr` by up to about
+  40%, because a sum was grouped differently from the reference.
+- `dlagtm`, `zlagtm`: `B = alpha*A*X + beta*B` added the row's two or three
+  products together before adding them to `B`, where the reference adds them
+  to `B` one at a time; so the residuals in `dgtrfs`/`zgtrfs` and the
+  `ferr`/`berr` of `dgtsvx`/`zgtsvx` (`berr` by up to about 23%) differed from
+  LAPACK's.
+- `dgeqrt`, `zgeqrt`: factored each panel with the unblocked `dgeqrt2`/
+  `zgeqrt2`, where LAPACK uses the recursive `dgeqrt3`/`zgeqrt3`; the
+  factors were equal in exact arithmetic but rounded differently from
+  LAPACK's, and so did `dlatsqr`'s and `zlatsqr`'s.
+- `zsytf2`, `zsptrf` (and so `zsytrf`, `zsptrf`'s solvers and the `zsysv`/
+  `zspsv` drivers): the rank-2 update `A - A(i,k)*wk - A(i,k+1)*wkp1`
+  subtracted the sum of the two products, where LAPACK subtracts them one at
+  a time, so the factors could differ from LAPACK's in the last bits.
+- `zhetri_3x`: a 2-by-2 block product added the two parts of a complex
+  product to the first term separately, so the inverse could differ from
+  LAPACK's in the last bits.
+- `zpttrf`: the diagonal update `d(i+1) - f*eir - g*eii` grouped its two
+  products first, so `d` could differ from the reference in the last bit, and
+  with it the results of `zpttrs`, `zptsv`, `zptrfs` and `zptsvx`.
+- `dzsum1`, `izmax1`, `zlacn2`, `zlacon`: the complex modulus differed
+  from the reference's `ABS` in the last bit for some inputs, so condition
+  estimates (`rcond`, `ferr` of the complex expert drivers) could differ
+  from LAPACK's in the last bits.
 - `dsyr2k`: a zero result could have the wrong sign: with
   `trans = 'transpose'` and `beta = 0`, a `-0` came out as `+0`; with
   `trans = 'no-transpose'`, a `-0` could come out as `+0` or the reverse.

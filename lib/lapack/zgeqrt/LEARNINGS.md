@@ -2,14 +2,11 @@
 
 ## Translation pitfalls
 
-- **`USE_RECURSIVE_QR=.TRUE.` in Fortran calls `zgeqrt3` (untranslated).**
-  The reference defaults to the recursive panel kernel, but `zgeqrt3` is
-  not yet ported. The JS implementation unconditionally takes the
-  `zgeqrt2` (unblocked) panel branch — exactly the same pattern as the
-  `dgeqrt` port. Mathematically `zgeqrt2` and `zgeqrt3` produce identical
-  V/T factors, so the Fortran fixture (generated with `USE_RECURSIVE=TRUE`)
-  matches the JS output bit-for-bit at 1e-12. When `zgeqrt3` lands,
-  swapping the panel kernel is a one-line change in `base.js`.
+- **`USE_RECURSIVE_QR=.TRUE.` in Fortran calls `zgeqrt3`.** The port
+  first took the `zgeqrt2` (unblocked) panel branch, before `zgeqrt3` was
+  translated. The two give the same factors in exact arithmetic but round
+  differently, which a 1e-12 tolerance hid. It now calls `zgeqrt3`, as the
+  reference does.
 - **`'transpose'` becomes `'conjugate-transpose'` in the `zlarfb` call.**
   This is the one substantive z-vs-d mechanical change in the body.
   Forgetting this conjugates nothing and produces subtly wrong updates

@@ -35,6 +35,11 @@ The rule also rejects a two-argument `Math.hypot( re, im )`: it differs from
 the reference's ABS in the last bit for about 38% of ordinary inputs (ticket
 0146), and costs about twice as much as `util.hypot`.
 
+The rule also rejects importing `@stdlib/math/base/special/cabs`: it is not
+libm's `cabs` and differs from the reference's ABS in the last bit (it made
+`zlacn2`'s norm estimates, and so the `rcond`/`ferr` of every complex expert
+driver, differ from the Fortran; ticket 0161).
+
 **Not covered:** a squared modulus stored in a variable and passed to
 `Math.sqrt` on a later line. Complex division written as
 `( a*c + b*d ) / ( c*c + d*d )` is the rule `no-naive-complex-division`'s

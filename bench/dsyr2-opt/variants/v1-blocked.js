@@ -141,10 +141,10 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					for ( i = 0; i <= j; i++ ) {
 						xv = x[ ix ];
 						yv = y[ iy ];
-						A[ a0 ] += ( xv * t10 ) + ( yv * t20 );
-						A[ a1 ] += ( xv * t11 ) + ( yv * t21 );
-						A[ a2 ] += ( xv * t12 ) + ( yv * t22 );
-						A[ a3 ] += ( xv * t13 ) + ( yv * t23 );
+						A[ a0 ] = ( A[ a0 ] + ( xv * t10 ) ) + ( yv * t20 );
+						A[ a1 ] = ( A[ a1 ] + ( xv * t11 ) ) + ( yv * t21 );
+						A[ a2 ] = ( A[ a2 ] + ( xv * t12 ) ) + ( yv * t22 );
+						A[ a3 ] = ( A[ a3 ] + ( xv * t13 ) ) + ( yv * t23 );
 						a0 += sa1;
 						a1 += sa1;
 						a2 += sa1;
@@ -159,23 +159,23 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					y0 = y[ iy ];
 					y1 = y[ iy + sy ];
 					y2 = y[ iy + ( 2 * sy ) ];
-					A[ a1 ] += ( x0 * t11 ) + ( y0 * t21 );
-					A[ a2 ] += ( x0 * t12 ) + ( y0 * t22 );
-					A[ a2 + sa1 ] += ( x1 * t12 ) + ( y1 * t22 );
-					A[ a3 ] += ( x0 * t13 ) + ( y0 * t23 );
-					A[ a3 + sa1 ] += ( x1 * t13 ) + ( y1 * t23 );
-					A[ a3 + ( 2 * sa1 ) ] += ( x2 * t13 ) + ( y2 * t23 );
+					A[ a1 ] = ( A[ a1 ] + ( x0 * t11 ) ) + ( y0 * t21 );
+					A[ a2 ] = ( A[ a2 ] + ( x0 * t12 ) ) + ( y0 * t22 );
+					A[ a2 + sa1 ] = ( A[ a2 + sa1 ] + ( x1 * t12 ) ) + ( y1 * t22 );
+					A[ a3 ] = ( A[ a3 ] + ( x0 * t13 ) ) + ( y0 * t23 );
+					A[ a3 + sa1 ] = ( A[ a3 + sa1 ] + ( x1 * t13 ) ) + ( y1 * t23 );
+					A[ a3 + ( 2 * sa1 ) ] = ( A[ a3 + ( 2 * sa1 ) ] + ( x2 * t13 ) ) + ( y2 * t23 );
 				} else {
 					// Corner: rows j..j+2 of columns j..j+2 (lower part of the 4x4 diagonal block)
 					a0 = offsetA + ( j * sa2 ) + ( j * sa1 );
-					A[ a0 ] += ( x0 * t10 ) + ( y0 * t20 );
-					A[ a0 + sa1 ] += ( x1 * t10 ) + ( y1 * t20 );
-					A[ a0 + ( 2 * sa1 ) ] += ( x2 * t10 ) + ( y2 * t20 );
+					A[ a0 ] = ( A[ a0 ] + ( x0 * t10 ) ) + ( y0 * t20 );
+					A[ a0 + sa1 ] = ( A[ a0 + sa1 ] + ( x1 * t10 ) ) + ( y1 * t20 );
+					A[ a0 + ( 2 * sa1 ) ] = ( A[ a0 + ( 2 * sa1 ) ] + ( x2 * t10 ) ) + ( y2 * t20 );
 					a1 = a0 + sa2 + sa1;
-					A[ a1 ] += ( x1 * t11 ) + ( y1 * t21 );
-					A[ a1 + sa1 ] += ( x2 * t11 ) + ( y2 * t21 );
+					A[ a1 ] = ( A[ a1 ] + ( x1 * t11 ) ) + ( y1 * t21 );
+					A[ a1 + sa1 ] = ( A[ a1 + sa1 ] + ( x2 * t11 ) ) + ( y2 * t21 );
 					a2 = a1 + sa2 + sa1;
-					A[ a2 ] += ( x2 * t12 ) + ( y2 * t22 );
+					A[ a2 ] = ( A[ a2 ] + ( x2 * t12 ) ) + ( y2 * t22 );
 					// Fused: rows j+3..N-1 of all four columns
 					a0 = offsetA + ( j * sa2 ) + ( ( j + 3 ) * sa1 );
 					a1 = a0 + sa2;
@@ -186,10 +186,10 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					for ( i = j + 3; i < N; i++ ) {
 						xv = x[ ix ];
 						yv = y[ iy ];
-						A[ a0 ] += ( xv * t10 ) + ( yv * t20 );
-						A[ a1 ] += ( xv * t11 ) + ( yv * t21 );
-						A[ a2 ] += ( xv * t12 ) + ( yv * t22 );
-						A[ a3 ] += ( xv * t13 ) + ( yv * t23 );
+						A[ a0 ] = ( A[ a0 ] + ( xv * t10 ) ) + ( yv * t20 );
+						A[ a1 ] = ( A[ a1 ] + ( xv * t11 ) ) + ( yv * t21 );
+						A[ a2 ] = ( A[ a2 ] + ( xv * t12 ) ) + ( yv * t22 );
+						A[ a3 ] = ( A[ a3 ] + ( xv * t13 ) ) + ( yv * t23 );
 						a0 += sa1;
 						a1 += sa1;
 						a2 += sa1;
@@ -213,7 +213,7 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 							ix = offsetX;
 							iy = offsetY;
 							for ( i = 0; i <= k; i++ ) {
-								A[ a0 ] += ( x[ ix ] * t1 ) + ( y[ iy ] * t2 );
+								A[ a0 ] = ( A[ a0 ] + ( x[ ix ] * t1 ) ) + ( y[ iy ] * t2 );
 								a0 += sa1;
 								ix += sx;
 								iy += sy;
@@ -223,7 +223,7 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 							ix = kx;
 							iy = ky;
 							for ( i = k; i < N; i++ ) {
-								A[ a0 ] += ( x[ ix ] * t1 ) + ( y[ iy ] * t2 );
+								A[ a0 ] = ( A[ a0 ] + ( x[ ix ] * t1 ) ) + ( y[ iy ] * t2 );
 								a0 += sa1;
 								ix += sx;
 								iy += sy;
@@ -249,7 +249,7 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					ix = offsetX;
 					iy = offsetY;
 					for ( i = 0; i <= j; i++ ) {
-						A[ a0 ] += ( x[ ix ] * t1 ) + ( y[ iy ] * t2 );
+						A[ a0 ] = ( A[ a0 ] + ( x[ ix ] * t1 ) ) + ( y[ iy ] * t2 );
 						a0 += sa1;
 						ix += sx;
 						iy += sy;
@@ -259,7 +259,7 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					ix = jx;
 					iy = jy;
 					for ( i = j; i < N; i++ ) {
-						A[ a0 ] += ( x[ ix ] * t1 ) + ( y[ iy ] * t2 );
+						A[ a0 ] = ( A[ a0 ] + ( x[ ix ] * t1 ) ) + ( y[ iy ] * t2 );
 						a0 += sa1;
 						ix += sx;
 						iy += sy;
@@ -287,22 +287,22 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 				if ( x0 !== 0.0 || y0 !== 0.0 ) {
 					t1 = alpha * y0;
 					t2 = alpha * x0;
-					A[ offsetA + ( i * sa1 ) + ( i * sa2 ) ] += ( x0 * t1 ) + ( y0 * t2 );
+					A[ offsetA + ( i * sa1 ) + ( i * sa2 ) ] = ( A[ offsetA + ( i * sa1 ) + ( i * sa2 ) ] + ( x0 * t1 ) ) + ( y0 * t2 );
 				}
 				if ( x1 !== 0.0 || y1 !== 0.0 ) {
 					t1 = alpha * y1;
 					t2 = alpha * x1;
 					a0 = offsetA + ( i * sa1 ) + ( ( i + 1 ) * sa2 );
-					A[ a0 ] += ( x0 * t1 ) + ( y0 * t2 );
-					A[ a0 + sa1 ] += ( x1 * t1 ) + ( y1 * t2 );
+					A[ a0 ] = ( A[ a0 ] + ( x0 * t1 ) ) + ( y0 * t2 );
+					A[ a0 + sa1 ] = ( A[ a0 + sa1 ] + ( x1 * t1 ) ) + ( y1 * t2 );
 				}
 				if ( x2 !== 0.0 || y2 !== 0.0 ) {
 					t1 = alpha * y2;
 					t2 = alpha * x2;
 					a0 = offsetA + ( i * sa1 ) + ( ( i + 2 ) * sa2 );
-					A[ a0 ] += ( x0 * t1 ) + ( y0 * t2 );
-					A[ a0 + sa1 ] += ( x1 * t1 ) + ( y1 * t2 );
-					A[ a0 + ( 2 * sa1 ) ] += ( x2 * t1 ) + ( y2 * t2 );
+					A[ a0 ] = ( A[ a0 ] + ( x0 * t1 ) ) + ( y0 * t2 );
+					A[ a0 + sa1 ] = ( A[ a0 + sa1 ] + ( x1 * t1 ) ) + ( y1 * t2 );
+					A[ a0 + ( 2 * sa1 ) ] = ( A[ a0 + ( 2 * sa1 ) ] + ( x2 * t1 ) ) + ( y2 * t2 );
 				}
 				// Fused: columns i+3..N-1 of all four rows
 				a0 = offsetA + ( i * sa1 ) + ( ( i + 3 ) * sa2 );
@@ -317,10 +317,10 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					if ( xv !== 0.0 || yv !== 0.0 ) {
 						t1 = alpha * yv;
 						t2 = alpha * xv;
-						A[ a0 ] += ( x0 * t1 ) + ( y0 * t2 );
-						A[ a1 ] += ( x1 * t1 ) + ( y1 * t2 );
-						A[ a2 ] += ( x2 * t1 ) + ( y2 * t2 );
-						A[ a3 ] += ( x3 * t1 ) + ( y3 * t2 );
+						A[ a0 ] = ( A[ a0 ] + ( x0 * t1 ) ) + ( y0 * t2 );
+						A[ a1 ] = ( A[ a1 ] + ( x1 * t1 ) ) + ( y1 * t2 );
+						A[ a2 ] = ( A[ a2 ] + ( x2 * t1 ) ) + ( y2 * t2 );
+						A[ a3 ] = ( A[ a3 ] + ( x3 * t1 ) ) + ( y3 * t2 );
 					}
 					a0 += sa2;
 					a1 += sa2;
@@ -343,10 +343,10 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					if ( xv !== 0.0 || yv !== 0.0 ) {
 						t1 = alpha * yv;
 						t2 = alpha * xv;
-						A[ a0 ] += ( x0 * t1 ) + ( y0 * t2 );
-						A[ a1 ] += ( x1 * t1 ) + ( y1 * t2 );
-						A[ a2 ] += ( x2 * t1 ) + ( y2 * t2 );
-						A[ a3 ] += ( x3 * t1 ) + ( y3 * t2 );
+						A[ a0 ] = ( A[ a0 ] + ( x0 * t1 ) ) + ( y0 * t2 );
+						A[ a1 ] = ( A[ a1 ] + ( x1 * t1 ) ) + ( y1 * t2 );
+						A[ a2 ] = ( A[ a2 ] + ( x2 * t1 ) ) + ( y2 * t2 );
+						A[ a3 ] = ( A[ a3 ] + ( x3 * t1 ) ) + ( y3 * t2 );
 					}
 					a0 += sa2;
 					a1 += sa2;
@@ -360,21 +360,21 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					t1 = alpha * y1;
 					t2 = alpha * x1;
 					a0 = offsetA + ( ( i + 1 ) * sa1 ) + ( ( i + 1 ) * sa2 );
-					A[ a0 ] += ( x1 * t1 ) + ( y1 * t2 );
-					A[ a0 + sa1 ] += ( x2 * t1 ) + ( y2 * t2 );
-					A[ a0 + ( 2 * sa1 ) ] += ( x3 * t1 ) + ( y3 * t2 );
+					A[ a0 ] = ( A[ a0 ] + ( x1 * t1 ) ) + ( y1 * t2 );
+					A[ a0 + sa1 ] = ( A[ a0 + sa1 ] + ( x2 * t1 ) ) + ( y2 * t2 );
+					A[ a0 + ( 2 * sa1 ) ] = ( A[ a0 + ( 2 * sa1 ) ] + ( x3 * t1 ) ) + ( y3 * t2 );
 				}
 				if ( x2 !== 0.0 || y2 !== 0.0 ) {
 					t1 = alpha * y2;
 					t2 = alpha * x2;
 					a0 = offsetA + ( ( i + 2 ) * sa1 ) + ( ( i + 2 ) * sa2 );
-					A[ a0 ] += ( x2 * t1 ) + ( y2 * t2 );
-					A[ a0 + sa1 ] += ( x3 * t1 ) + ( y3 * t2 );
+					A[ a0 ] = ( A[ a0 ] + ( x2 * t1 ) ) + ( y2 * t2 );
+					A[ a0 + sa1 ] = ( A[ a0 + sa1 ] + ( x3 * t1 ) ) + ( y3 * t2 );
 				}
 				if ( x3 !== 0.0 || y3 !== 0.0 ) {
 					t1 = alpha * y3;
 					t2 = alpha * x3;
-					A[ offsetA + ( ( i + 3 ) * sa1 ) + ( ( i + 3 ) * sa2 ) ] += ( x3 * t1 ) + ( y3 * t2 );
+					A[ offsetA + ( ( i + 3 ) * sa1 ) + ( ( i + 3 ) * sa2 ) ] = ( A[ offsetA + ( ( i + 3 ) * sa1 ) + ( ( i + 3 ) * sa2 ) ] + ( x3 * t1 ) ) + ( y3 * t2 );
 				}
 			}
 			kx += 4 * sx;
@@ -394,7 +394,7 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					if ( xv !== 0.0 || yv !== 0.0 ) {
 						t1 = alpha * yv;
 						t2 = alpha * xv;
-						A[ a0 ] += ( x0 * t1 ) + ( y0 * t2 );
+						A[ a0 ] = ( A[ a0 ] + ( x0 * t1 ) ) + ( y0 * t2 );
 					}
 					a0 += sa2;
 					jx += sx;
@@ -410,7 +410,7 @@ function dsyr2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 					if ( xv !== 0.0 || yv !== 0.0 ) {
 						t1 = alpha * yv;
 						t2 = alpha * xv;
-						A[ a0 ] += ( x0 * t1 ) + ( y0 * t2 );
+						A[ a0 ] = ( A[ a0 ] + ( x0 * t1 ) ) + ( y0 * t2 );
 					}
 					a0 += sa2;
 					jx += sx;

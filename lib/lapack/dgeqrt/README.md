@@ -231,7 +231,7 @@ $$
 ## See also
 
 -   Other precisions: [`zgeqrt`](../zgeqrt)
--   Calls: [`dgeqrt2`](../dgeqrt2), [`dlarfb`](../dlarfb)
+-   Calls: [`dgeqrt3`](../dgeqrt3), [`dlarfb`](../dlarfb)
 -   Called by: [`dlatsqr`](../dlatsqr)
 
 </section>

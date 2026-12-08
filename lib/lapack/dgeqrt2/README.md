@@ -227,7 +227,6 @@ where $V^T$ is the transpose of V.
 
 -   Other precisions: [`zgeqrt2`](../zgeqrt2)
 -   Calls: [`dgemv`](../../blas/dgemv), [`dger`](../../blas/dger), [`dlarfg`](../dlarfg), [`dtrmv`](../../blas/dtrmv)
--   Called by: [`dgeqrt`](../dgeqrt)
 
 </section>
 

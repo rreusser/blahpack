@@ -113,18 +113,14 @@ function zher2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 				ai = oA + (j * sa2); // column j
 				for ( i = 0; i < j; i++ ) {
 					// A[i,j] += x[ix] * temp1 + y[iy] * temp2
-					Av[ ai ] += (xv[ ix ] * temp1R) - (xv[ ix + 1 ] * temp1I) +
-						(yv[ iy ] * temp2R) - (yv[ iy + 1 ] * temp2I);
-					Av[ ai + 1 ] += (xv[ ix ] * temp1I) + (xv[ ix + 1 ] * temp1R) +
-						(yv[ iy ] * temp2I) + (yv[ iy + 1 ] * temp2R);
+					Av[ ai ] = ( Av[ ai ] + ( (xv[ ix ] * temp1R) - (xv[ ix + 1 ] * temp1I) ) ) + ( (yv[ iy ] * temp2R) - (yv[ iy + 1 ] * temp2I) ); // Fortran: (A + x*temp1) + y*temp2
+					Av[ ai + 1 ] = ( Av[ ai + 1 ] + ( (xv[ ix ] * temp1I) + (xv[ ix + 1 ] * temp1R) ) ) + ( (yv[ iy ] * temp2I) + (yv[ iy + 1 ] * temp2R) ); // Fortran: (A + x*temp1) + y*temp2
 					ix += sx;
 					iy += sy;
 					ai += sa1;
 				}
 				// Diagonal: A(j,j) = real(A(j,j)) + real(x[jx]*temp1 + y[jy]*temp2)
-				Av[ ai ] = Av[ ai ] +
-					( (xv[ jx ] * temp1R) - (xv[ jx + 1 ] * temp1I) ) +
-					( (yv[ jy ] * temp2R) - (yv[ jy + 1 ] * temp2I) );
+				Av[ ai ] = Av[ ai ] + ( ( (xv[ jx ] * temp1R) - (xv[ jx + 1 ] * temp1I) ) + ( (yv[ jy ] * temp2R) - (yv[ jy + 1 ] * temp2I) ) ); // Fortran: DBLE(A) + DBLE(x*temp1 + y*temp2)
 				Av[ ai + 1 ] = 0.0;
 			} else {
 				// Ensure diagonal is real
@@ -153,9 +149,7 @@ function zher2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 
 				// Diagonal: A(j,j) = real(A(j,j)) + real(x[jx]*temp1 + y[jy]*temp2)
 				ai = oA + (j * sa1) + (j * sa2);
-				Av[ ai ] = Av[ ai ] +
-					( (xv[ jx ] * temp1R) - (xv[ jx + 1 ] * temp1I) ) +
-					( (yv[ jy ] * temp2R) - (yv[ jy + 1 ] * temp2I) );
+				Av[ ai ] = Av[ ai ] + ( ( (xv[ jx ] * temp1R) - (xv[ jx + 1 ] * temp1I) ) + ( (yv[ jy ] * temp2R) - (yv[ jy + 1 ] * temp2I) ) ); // Fortran: DBLE(A) + DBLE(x*temp1 + y*temp2)
 				Av[ ai + 1 ] = 0.0;
 
 				ix = jx + sx;
@@ -163,10 +157,8 @@ function zher2( uplo, N, alpha, x, strideX, offsetX, y, strideY, offsetY, A, str
 				ai += sa1; // move to A(j+1, j)
 				for ( i = j + 1; i < N; i++ ) {
 					// A[i,j] += x[ix] * temp1 + y[iy] * temp2
-					Av[ ai ] += (xv[ ix ] * temp1R) - (xv[ ix + 1 ] * temp1I) +
-						(yv[ iy ] * temp2R) - (yv[ iy + 1 ] * temp2I);
-					Av[ ai + 1 ] += (xv[ ix ] * temp1I) + (xv[ ix + 1 ] * temp1R) +
-						(yv[ iy ] * temp2I) + (yv[ iy + 1 ] * temp2R);
+					Av[ ai ] = ( Av[ ai ] + ( (xv[ ix ] * temp1R) - (xv[ ix + 1 ] * temp1I) ) ) + ( (yv[ iy ] * temp2R) - (yv[ iy + 1 ] * temp2I) ); // Fortran: (A + x*temp1) + y*temp2
+					Av[ ai + 1 ] = ( Av[ ai + 1 ] + ( (xv[ ix ] * temp1I) + (xv[ ix + 1 ] * temp1R) ) ) + ( (yv[ iy ] * temp2I) + (yv[ iy + 1 ] * temp2R) ); // Fortran: (A + x*temp1) + y*temp2
 					ix += sx;
 					iy += sy;
 					ai += sa1;

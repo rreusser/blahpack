@@ -4,16 +4,15 @@
 
 - **`mb`/`nb` is exposed as an explicit JS parameter.** The Fortran
   reference declares `USE_RECURSIVE_QR=.TRUE.` and would normally
-  call `dgeqrt3` for each panel. Because `dgeqrt3` is not yet
-  available in this codebase, the JS port takes the `dgeqrt2` branch
-  unconditionally (which the Fortran also exposes via the
-  `USE_RECURSIVE_QR=.FALSE.` toggle). When `dgeqrt3` lands, swapping
-  the panel kernel is a one-line change in `base.js`.
+  call `dgeqrt3` for each panel. The port first took the `dgeqrt2`
+  branch (`dgeqrt3` was not yet translated); its panels round differently,
+  which the fixture tests hid behind a tolerance. It now calls `dgeqrt3`, as
+  the reference does, and matches the fixtures bit for bit.
 - **`T` is `nb`-by-`min(M,N)`, not `nb`-by-`nb`.** The block
   triangular factor stores all per-panel `T1..TB` factors
   side-by-side in columns. Inside the blocked loop, the i-th panel
   writes its `ib`-by-`ib` factor at `T(:, i:i+ib-1)` — pass
-  `offsetT + i*strideT2` to `dgeqrt2`. The wrapper validators must
+  `offsetT + i*strideT2` to `dgeqrt3`. The wrapper validators must
   use `LDT >= nb` (column-major) or `LDT >= min(M,N)` (row-major),
   NOT `LDT >= max(1,M)` (the scaffold default).
 - **Quick-return on `min(M,N) === 0`.** Both `M=0` and `N=0` short

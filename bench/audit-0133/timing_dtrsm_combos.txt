@@ -1,0 +1,8 @@
+dtrsm LLT a=0.7 n=128 current=258.711 proto=400.380 proto/cur=1.548
+dtrsm LLT a=0.7 n=512 current=15479.562 proto=24156.709 proto/cur=1.561
+dtrsm RLN a=0.7 n=128 current=263.398 proto=395.971 proto/cur=1.503
+dtrsm RLN a=0.7 n=512 current=17192.000 proto=24705.750 proto/cur=1.437
+dtrsm LUN a=0.7 n=128 current=258.409 proto=251.934 proto/cur=0.975
+dtrsm LUN a=0.7 n=512 current=16557.500 proto=16638.313 proto/cur=1.005
+dtrsm RUT a=0.7 n=128 current=262.744 proto=267.526 proto/cur=1.018
+dtrsm RUT a=0.7 n=512 current=18490.729 proto=19765.063 proto/cur=1.069

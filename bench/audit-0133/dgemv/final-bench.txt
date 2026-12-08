@@ -1,0 +1,17 @@
+op/layout                n        ref    current      proto  proto/cur  cur/ref
+no-transpose/col         8    0.07153    0.05419    0.05381      0.993    0.758
+no-transpose/col        64      2.443      2.092      2.123      1.015    0.856
+no-transpose/col       512      261.1      127.9      127.8      0.999    0.490
+no-transpose/col      2048       4143       2200       2190      0.995    0.531
+no-transpose/row         8    0.07284    0.05278    0.05395      1.022    0.725
+no-transpose/row        64      2.094      1.999      2.001      1.001    0.955
+no-transpose/row       512      304.1      125.2      122.7      0.980    0.412
+no-transpose/row      2048   1.778e+4       2209       2136      0.967    0.124
+transpose/col            8    0.07514    0.05784    0.05546      0.959    0.770
+transpose/col           64      2.699      2.316      2.188      0.945    0.858
+transpose/col          512      268.3      123.5      123.2      0.998    0.460
+transpose/col         2048       4136       2057       2110      1.026    0.497
+transpose/row            8    0.06810    0.05143    0.05205      1.012    0.755
+transpose/row           64      2.402      2.096      2.117      1.010    0.873
+transpose/row          512      300.7      127.8      118.3      0.926    0.425
+transpose/row         2048   1.528e+4       2138       2043      0.956    0.140

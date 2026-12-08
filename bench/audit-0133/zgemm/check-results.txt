@@ -1,0 +1,304 @@
+== ref (seed 777)
+  CC K=0       runs   148  bad    16  doubles 52/8520  e.g. M=2 N=13 K=0 a=-15.163918733596802,3e-16 b=1,0 lay=col,col,col: (0,6)im js=0000000000000000 f=8000000000000000
+  CC alpha=0   runs   112  bad     0  doubles 0/21792
+  CC beta=0    runs    68  bad     0  doubles 0/13960
+  CC           runs   552  bad   220  doubles 16196/188576  e.g. M=2 N=5 K=9 a=0.6506486595608294,0.33205055724829435 b=0.3,-0.7 lay=col,col,col: (1,1)re js=41a164e941224d63 f=41a164e941224d64
+  CN K=0       runs   136  bad    12  doubles 44/8800  e.g. M=7 N=7 K=0 a=-1,0 b=1,0 lay=col,col,col: (3,0)re js=0000000000000000 f=8000000000000000
+  CN alpha=0   runs   156  bad     0  doubles 0/70120
+  CN beta=0    runs    48  bad     0  doubles 0/10336
+  CN           runs   540  bad   196  doubles 12208/159944  e.g. M=1 N=5 K=7 a=1,0 b=-0.0003113600805590977,-8.884119958793568e-10 lay=col,col,col: (0,4)re js=c07eab2e8e74ccec f=c07eab2e8e74cced
+  CT K=0       runs   152  bad    20  doubles 92/9016  e.g. M=9 N=24 K=0 a=-10.04500176012516,0.4608026216737926 b=1,0 lay=col,col,col: (1,2)re js=0000000000000000 f=8000000000000000
+  CT alpha=0   runs   116  bad     0  doubles 0/31080
+  CT beta=0    runs    68  bad     0  doubles 0/15928
+  CT           runs   544  bad   208  doubles 16348/176752  e.g. M=1 N=1 K=1 a=0.3,-0.7 b=0.3,-0.7 lay=col,col,col: (0,0)im js=c12d79d0621f0d99 f=c12d79d0621f0d9a
+  NC K=0       runs   152  bad     0  doubles 0/10880
+  NC alpha=0   runs   104  bad     0  doubles 0/4728
+  NC beta=0    runs    88  bad     0  doubles 0/22016
+  NC           runs   536  bad     0  doubles 0/188392
+  NN K=0       runs   148  bad     0  doubles 0/8496
+  NN alpha=0   runs   124  bad     0  doubles 0/58752
+  NN beta=0    runs   108  bad     0  doubles 0/18424
+  NN           runs   500  bad     0  doubles 0/149624
+  NT K=0       runs   140  bad     0  doubles 0/7080
+  NT alpha=0   runs    80  bad     0  doubles 0/6192
+  NT beta=0    runs    80  bad     0  doubles 0/24424
+  NT           runs   580  bad     0  doubles 0/212472
+  TC K=0       runs   148  bad    12  doubles 44/7864  e.g. M=3 N=3 K=0 a=1,0 b=1,0 lay=col,col,col: (2,0)re js=0000000000000000 f=8000000000000000
+  TC alpha=0   runs    88  bad     0  doubles 0/17608
+  TC beta=0    runs    60  bad     0  doubles 0/17360
+  TC           runs   584  bad   232  doubles 14272/192088  e.g. M=13 N=1 K=6 a=0.5,0 b=0.3,-0.7 lay=col,col,col: (1,0)re js=4142251af5b78e76 f=4142251af5b78e77
+  TN K=0       runs   148  bad    20  doubles 196/7488  e.g. M=3 N=14 K=0 a=0.5,0 b=1,0 lay=col,col,col: (0,2)re js=0000000000000000 f=8000000000000000
+  TN alpha=0   runs   100  bad     0  doubles 0/7760
+  TN beta=0    runs    84  bad     0  doubles 0/20456
+  TN           runs   548  bad   200  doubles 15172/200104  e.g. M=1 N=1 K=7 a=1,0 b=0.3,-0.7 lay=col,col,col: (0,0)re js=41077e735daf41a3 f=41077e735daf41a4
+  TT K=0       runs   176  bad    20  doubles 204/18392  e.g. M=9 N=10 K=0 a=0.3,-0.7 b=1,0 lay=col,col,col: (2,0)re js=0000000000000000 f=8000000000000000
+  TT alpha=0   runs    96  bad     0  doubles 0/17512
+  TT beta=0    runs    68  bad     0  doubles 0/38712
+  TT           runs   540  bad   212  doubles 12668/190912  e.g. M=13 N=2 K=1 a=-0.6424598251469433,-12049298.171875 b=0.3,-0.7 lay=col,col,col: (0,0)re js=c10d174cf380dfdc f=c10d174cf380dfdd
+  TOTAL runs 7920, mismatching 1368 (cases 1980)
+== current (seed 777)
+  CC K=0       runs   148  bad    16  doubles 52/8520  e.g. M=2 N=13 K=0 a=-15.163918733596802,3e-16 b=1,0 lay=col,col,col: (0,6)im js=0000000000000000 f=8000000000000000
+  CC alpha=0   runs   112  bad     0  doubles 0/21792
+  CC beta=0    runs    68  bad     0  doubles 0/13960
+  CC           runs   552  bad   220  doubles 16196/188576  e.g. M=2 N=5 K=9 a=0.6506486595608294,0.33205055724829435 b=0.3,-0.7 lay=col,col,col: (1,1)re js=41a164e941224d63 f=41a164e941224d64
+  CN K=0       runs   136  bad    12  doubles 44/8800  e.g. M=7 N=7 K=0 a=-1,0 b=1,0 lay=col,col,col: (3,0)re js=0000000000000000 f=8000000000000000
+  CN alpha=0   runs   156  bad     0  doubles 0/70120
+  CN beta=0    runs    48  bad     0  doubles 0/10336
+  CN           runs   540  bad   196  doubles 12208/159944  e.g. M=1 N=5 K=7 a=1,0 b=-0.0003113600805590977,-8.884119958793568e-10 lay=col,col,col: (0,4)re js=c07eab2e8e74ccec f=c07eab2e8e74cced
+  CT K=0       runs   152  bad    20  doubles 92/9016  e.g. M=9 N=24 K=0 a=-10.04500176012516,0.4608026216737926 b=1,0 lay=col,col,col: (1,2)re js=0000000000000000 f=8000000000000000
+  CT alpha=0   runs   116  bad     0  doubles 0/31080
+  CT beta=0    runs    68  bad     0  doubles 0/15928
+  CT           runs   544  bad   208  doubles 16348/176752  e.g. M=1 N=1 K=1 a=0.3,-0.7 b=0.3,-0.7 lay=col,col,col: (0,0)im js=c12d79d0621f0d99 f=c12d79d0621f0d9a
+  NC K=0       runs   152  bad    76  doubles 188/10880  e.g. M=16 N=13 K=0 a=-1,0 b=0,-0.2072345525957644 lay=col,col,col: (13,1)im js=0000000000000000 f=8000000000000000
+  NC alpha=0   runs   104  bad     0  doubles 0/4728
+  NC beta=0    runs    88  bad    40  doubles 9496/22016  e.g. M=8 N=9 K=17 a=8.997622360715218e-10,10176.383438110352 b=0,0 lay=col,col,col: (0,0)re js=428925461902bdfa f=428925461902bdfc
+  NC           runs   536  bad   492  doubles 90308/188392  e.g. M=1 N=1 K=3 a=-0.15845756558701396,0.7114149038679898 b=-1,0 lay=col,col,col: (0,0)re js=4199b7ebc2eab8af f=4199b7ebc2eab8ae
+  NN K=0       runs   148  bad    60  doubles 168/8496  e.g. M=13 N=26 K=0 a=0,29978.525115966797 b=0,1 lay=col,col,col: (11,2)im js=0000000000000000 f=8000000000000000
+  NN alpha=0   runs   124  bad     0  doubles 0/58752
+  NN beta=0    runs   108  bad    40  doubles 7248/18424  e.g. M=17 N=1 K=2 a=-0.0018456222023814917,-0.690356073435396 b=0,0 lay=col,col,col: (0,0)re js=41689d85b891f06b f=41689d85b891f06a
+  NN           runs   500  bad   412  doubles 75504/149624  e.g. M=1 N=17 K=7 a=0.3,-0.7 b=0,1 lay=col,col,col: (0,0)im js=4113e72e30312d7c f=4113e72e30312d7a
+  NT K=0       runs   140  bad    48  doubles 232/7080  e.g. M=9 N=6 K=0 a=0.3,-0.7 b=-5602701.265625,0.49268048722296953 lay=col,col,col: (0,1)re js=0000000000000000 f=8000000000000000
+  NT alpha=0   runs    80  bad     0  doubles 0/6192
+  NT beta=0    runs    80  bad    20  doubles 9272/24424  e.g. M=6 N=6 K=1 a=0.000007368832608989351,0 b=0,0 lay=col,col,col: (0,0)re js=4067b57a58800f16 f=4067b57a58800f17
+  NT           runs   580  bad   520  doubles 97592/212472  e.g. M=1 N=8 K=7 a=-1,0 b=0,1 lay=col,col,col: (0,2)re js=c1b81240277fa69c f=c1b81240277fa69b
+  TC K=0       runs   148  bad    12  doubles 44/7864  e.g. M=3 N=3 K=0 a=1,0 b=1,0 lay=col,col,col: (2,0)re js=0000000000000000 f=8000000000000000
+  TC alpha=0   runs    88  bad     0  doubles 0/17608
+  TC beta=0    runs    60  bad     0  doubles 0/17360
+  TC           runs   584  bad   232  doubles 14272/192088  e.g. M=13 N=1 K=6 a=0.5,0 b=0.3,-0.7 lay=col,col,col: (1,0)re js=4142251af5b78e76 f=4142251af5b78e77
+  TN K=0       runs   148  bad    20  doubles 196/7488  e.g. M=3 N=14 K=0 a=0.5,0 b=1,0 lay=col,col,col: (0,2)re js=0000000000000000 f=8000000000000000
+  TN alpha=0   runs   100  bad     0  doubles 0/7760
+  TN beta=0    runs    84  bad     0  doubles 0/20456
+  TN           runs   548  bad   200  doubles 15172/200104  e.g. M=1 N=1 K=7 a=1,0 b=0.3,-0.7 lay=col,col,col: (0,0)re js=41077e735daf41a3 f=41077e735daf41a4
+  TT K=0       runs   176  bad    20  doubles 204/18392  e.g. M=9 N=10 K=0 a=0.3,-0.7 b=1,0 lay=col,col,col: (2,0)re js=0000000000000000 f=8000000000000000
+  TT alpha=0   runs    96  bad     0  doubles 0/17512
+  TT beta=0    runs    68  bad     0  doubles 0/38712
+  TT           runs   540  bad   212  doubles 12668/190912  e.g. M=13 N=2 K=1 a=-0.6424598251469433,-12049298.171875 b=0.3,-0.7 lay=col,col,col: (0,0)re js=c10d174cf380dfdc f=c10d174cf380dfdd
+  TOTAL runs 7920, mismatching 3076 (cases 1980)
+== proto (seed 777)
+  CC K=0       runs   148  bad     0  doubles 0/8520
+  CC alpha=0   runs   112  bad     0  doubles 0/21792
+  CC beta=0    runs    68  bad     0  doubles 0/13960
+  CC           runs   552  bad     0  doubles 0/188576
+  CN K=0       runs   136  bad     0  doubles 0/8800
+  CN alpha=0   runs   156  bad     0  doubles 0/70120
+  CN beta=0    runs    48  bad     0  doubles 0/10336
+  CN           runs   540  bad     0  doubles 0/159944
+  CT K=0       runs   152  bad     0  doubles 0/9016
+  CT alpha=0   runs   116  bad     0  doubles 0/31080
+  CT beta=0    runs    68  bad     0  doubles 0/15928
+  CT           runs   544  bad     0  doubles 0/176752
+  NC K=0       runs   152  bad     0  doubles 0/10880
+  NC alpha=0   runs   104  bad     0  doubles 0/4728
+  NC beta=0    runs    88  bad     0  doubles 0/22016
+  NC           runs   536  bad     0  doubles 0/188392
+  NN K=0       runs   148  bad     0  doubles 0/8496
+  NN alpha=0   runs   124  bad     0  doubles 0/58752
+  NN beta=0    runs   108  bad     0  doubles 0/18424
+  NN           runs   500  bad     0  doubles 0/149624
+  NT K=0       runs   140  bad     0  doubles 0/7080
+  NT alpha=0   runs    80  bad     0  doubles 0/6192
+  NT beta=0    runs    80  bad     0  doubles 0/24424
+  NT           runs   580  bad     0  doubles 0/212472
+  TC K=0       runs   148  bad     0  doubles 0/7864
+  TC alpha=0   runs    88  bad     0  doubles 0/17608
+  TC beta=0    runs    60  bad     0  doubles 0/17360
+  TC           runs   584  bad     0  doubles 0/192088
+  TN K=0       runs   148  bad     0  doubles 0/7488
+  TN alpha=0   runs   100  bad     0  doubles 0/7760
+  TN beta=0    runs    84  bad     0  doubles 0/20456
+  TN           runs   548  bad     0  doubles 0/200104
+  TT K=0       runs   176  bad     0  doubles 0/18392
+  TT alpha=0   runs    96  bad     0  doubles 0/17512
+  TT beta=0    runs    68  bad     0  doubles 0/38712
+  TT           runs   540  bad     0  doubles 0/190912
+  TOTAL runs 7920, mismatching 0 (cases 1980)
+== ref-fixed (seed 777)
+  CC K=0       runs   148  bad     0  doubles 0/8520
+  CC alpha=0   runs   112  bad     0  doubles 0/21792
+  CC beta=0    runs    68  bad     0  doubles 0/13960
+  CC           runs   552  bad     0  doubles 0/188576
+  CN K=0       runs   136  bad     0  doubles 0/8800
+  CN alpha=0   runs   156  bad     0  doubles 0/70120
+  CN beta=0    runs    48  bad     0  doubles 0/10336
+  CN           runs   540  bad     0  doubles 0/159944
+  CT K=0       runs   152  bad     0  doubles 0/9016
+  CT alpha=0   runs   116  bad     0  doubles 0/31080
+  CT beta=0    runs    68  bad     0  doubles 0/15928
+  CT           runs   544  bad     0  doubles 0/176752
+  NC K=0       runs   152  bad     0  doubles 0/10880
+  NC alpha=0   runs   104  bad     0  doubles 0/4728
+  NC beta=0    runs    88  bad     0  doubles 0/22016
+  NC           runs   536  bad     0  doubles 0/188392
+  NN K=0       runs   148  bad     0  doubles 0/8496
+  NN alpha=0   runs   124  bad     0  doubles 0/58752
+  NN beta=0    runs   108  bad     0  doubles 0/18424
+  NN           runs   500  bad     0  doubles 0/149624
+  NT K=0       runs   140  bad     0  doubles 0/7080
+  NT alpha=0   runs    80  bad     0  doubles 0/6192
+  NT beta=0    runs    80  bad     0  doubles 0/24424
+  NT           runs   580  bad     0  doubles 0/212472
+  TC K=0       runs   148  bad     0  doubles 0/7864
+  TC alpha=0   runs    88  bad     0  doubles 0/17608
+  TC beta=0    runs    60  bad     0  doubles 0/17360
+  TC           runs   584  bad     0  doubles 0/192088
+  TN K=0       runs   148  bad     0  doubles 0/7488
+  TN alpha=0   runs   100  bad     0  doubles 0/7760
+  TN beta=0    runs    84  bad     0  doubles 0/20456
+  TN           runs   548  bad     0  doubles 0/200104
+  TT K=0       runs   176  bad     0  doubles 0/18392
+  TT alpha=0   runs    96  bad     0  doubles 0/17512
+  TT beta=0    runs    68  bad     0  doubles 0/38712
+  TT           runs   540  bad     0  doubles 0/190912
+  TOTAL runs 7920, mismatching 0 (cases 1980)
+== proto (seed 99)
+  CC K=0       runs   140  bad     0  doubles 0/11376
+  CC alpha=0   runs   124  bad     0  doubles 0/32824
+  CC beta=0    runs    68  bad     0  doubles 0/11904
+  CC           runs   548  bad     0  doubles 0/191480
+  CN K=0       runs   160  bad     0  doubles 0/7632
+  CN alpha=0   runs   108  bad     0  doubles 0/19176
+  CN beta=0    runs    72  bad     0  doubles 0/22328
+  CN           runs   540  bad     0  doubles 0/177976
+  CT K=0       runs   152  bad     0  doubles 0/10096
+  CT alpha=0   runs    96  bad     0  doubles 0/21568
+  CT beta=0    runs    84  bad     0  doubles 0/23512
+  CT           runs   548  bad     0  doubles 0/182272
+  NC K=0       runs   144  bad     0  doubles 0/7400
+  NC alpha=0   runs   124  bad     0  doubles 0/26648
+  NC beta=0    runs    68  bad     0  doubles 0/25800
+  NC           runs   544  bad     0  doubles 0/189976
+  NN K=0       runs   152  bad     0  doubles 0/16992
+  NN alpha=0   runs   104  bad     0  doubles 0/20024
+  NN beta=0    runs    84  bad     0  doubles 0/17160
+  NN           runs   540  bad     0  doubles 0/184480
+  NT K=0       runs   148  bad     0  doubles 0/7152
+  NT alpha=0   runs    96  bad     0  doubles 0/12600
+  NT beta=0    runs    88  bad     0  doubles 0/21048
+  NT           runs   548  bad     0  doubles 0/204208
+  TC K=0       runs   132  bad     0  doubles 0/6512
+  TC alpha=0   runs   108  bad     0  doubles 0/23832
+  TC beta=0    runs    76  bad     0  doubles 0/15904
+  TC           runs   564  bad     0  doubles 0/187696
+  TN K=0       runs   148  bad     0  doubles 0/8752
+  TN alpha=0   runs   120  bad     0  doubles 0/23528
+  TN beta=0    runs    96  bad     0  doubles 0/33720
+  TN           runs   516  bad     0  doubles 0/199528
+  TT K=0       runs   156  bad     0  doubles 0/12008
+  TT alpha=0   runs    92  bad     0  doubles 0/36040
+  TT beta=0    runs    76  bad     0  doubles 0/12544
+  TT           runs   556  bad     0  doubles 0/185664
+  TOTAL runs 7920, mismatching 0 (cases 1980)
+== ref-fixed (seed 99)
+  CC K=0       runs   140  bad     0  doubles 0/11376
+  CC alpha=0   runs   124  bad     0  doubles 0/32824
+  CC beta=0    runs    68  bad     0  doubles 0/11904
+  CC           runs   548  bad     0  doubles 0/191480
+  CN K=0       runs   160  bad     0  doubles 0/7632
+  CN alpha=0   runs   108  bad     0  doubles 0/19176
+  CN beta=0    runs    72  bad     0  doubles 0/22328
+  CN           runs   540  bad     0  doubles 0/177976
+  CT K=0       runs   152  bad     0  doubles 0/10096
+  CT alpha=0   runs    96  bad     0  doubles 0/21568
+  CT beta=0    runs    84  bad     0  doubles 0/23512
+  CT           runs   548  bad     0  doubles 0/182272
+  NC K=0       runs   144  bad     0  doubles 0/7400
+  NC alpha=0   runs   124  bad     0  doubles 0/26648
+  NC beta=0    runs    68  bad     0  doubles 0/25800
+  NC           runs   544  bad     0  doubles 0/189976
+  NN K=0       runs   152  bad     0  doubles 0/16992
+  NN alpha=0   runs   104  bad     0  doubles 0/20024
+  NN beta=0    runs    84  bad     0  doubles 0/17160
+  NN           runs   540  bad     0  doubles 0/184480
+  NT K=0       runs   148  bad     0  doubles 0/7152
+  NT alpha=0   runs    96  bad     0  doubles 0/12600
+  NT beta=0    runs    88  bad     0  doubles 0/21048
+  NT           runs   548  bad     0  doubles 0/204208
+  TC K=0       runs   132  bad     0  doubles 0/6512
+  TC alpha=0   runs   108  bad     0  doubles 0/23832
+  TC beta=0    runs    76  bad     0  doubles 0/15904
+  TC           runs   564  bad     0  doubles 0/187696
+  TN K=0       runs   148  bad     0  doubles 0/8752
+  TN alpha=0   runs   120  bad     0  doubles 0/23528
+  TN beta=0    runs    96  bad     0  doubles 0/33720
+  TN           runs   516  bad     0  doubles 0/199528
+  TT K=0       runs   156  bad     0  doubles 0/12008
+  TT alpha=0   runs    92  bad     0  doubles 0/36040
+  TT beta=0    runs    76  bad     0  doubles 0/12544
+  TT           runs   556  bad     0  doubles 0/185664
+  TOTAL runs 7920, mismatching 0 (cases 1980)
+== proto (seed 5)
+  CC K=0       runs   160  bad     0  doubles 0/9680
+  CC alpha=0   runs   120  bad     0  doubles 0/39776
+  CC beta=0    runs    64  bad     0  doubles 0/5976
+  CC           runs   536  bad     0  doubles 0/174752
+  CN K=0       runs   148  bad     0  doubles 0/10416
+  CN alpha=0   runs   108  bad     0  doubles 0/17824
+  CN beta=0    runs    68  bad     0  doubles 0/33000
+  CN           runs   556  bad     0  doubles 0/187216
+  CT K=0       runs   144  bad     0  doubles 0/3920
+  CT alpha=0   runs   104  bad     0  doubles 0/13608
+  CT beta=0    runs    48  bad     0  doubles 0/5064
+  CT           runs   584  bad     0  doubles 0/218032
+  NC K=0       runs   152  bad     0  doubles 0/11776
+  NC alpha=0   runs   156  bad     0  doubles 0/75592
+  NC beta=0    runs    60  bad     0  doubles 0/5608
+  NC           runs   512  bad     0  doubles 0/148792
+  NN K=0       runs   160  bad     0  doubles 0/19704
+  NN alpha=0   runs    92  bad     0  doubles 0/19112
+  NN beta=0    runs    60  bad     0  doubles 0/22296
+  NN           runs   568  bad     0  doubles 0/176792
+  NT K=0       runs   168  bad     0  doubles 0/15528
+  NT alpha=0   runs    84  bad     0  doubles 0/9408
+  NT beta=0    runs    80  bad     0  doubles 0/18152
+  NT           runs   548  bad     0  doubles 0/190936
+  TC K=0       runs   152  bad     0  doubles 0/12920
+  TC alpha=0   runs    92  bad     0  doubles 0/11384
+  TC beta=0    runs    60  bad     0  doubles 0/15376
+  TC           runs   576  bad     0  doubles 0/187816
+  TN K=0       runs   144  bad     0  doubles 0/6976
+  TN alpha=0   runs   136  bad     0  doubles 0/54280
+  TN beta=0    runs    80  bad     0  doubles 0/10864
+  TN           runs   520  bad     0  doubles 0/158304
+  TT K=0       runs   140  bad     0  doubles 0/6272
+  TT alpha=0   runs    92  bad     0  doubles 0/15280
+  TT beta=0    runs   108  bad     0  doubles 0/29624
+  TT           runs   540  bad     0  doubles 0/180328
+  TOTAL runs 7920, mismatching 0 (cases 1980)
+== ref-fixed (seed 5)
+  CC K=0       runs   160  bad     0  doubles 0/9680
+  CC alpha=0   runs   120  bad     0  doubles 0/39776
+  CC beta=0    runs    64  bad     0  doubles 0/5976
+  CC           runs   536  bad     0  doubles 0/174752
+  CN K=0       runs   148  bad     0  doubles 0/10416
+  CN alpha=0   runs   108  bad     0  doubles 0/17824
+  CN beta=0    runs    68  bad     0  doubles 0/33000
+  CN           runs   556  bad     0  doubles 0/187216
+  CT K=0       runs   144  bad     0  doubles 0/3920
+  CT alpha=0   runs   104  bad     0  doubles 0/13608
+  CT beta=0    runs    48  bad     0  doubles 0/5064
+  CT           runs   584  bad     0  doubles 0/218032
+  NC K=0       runs   152  bad     0  doubles 0/11776
+  NC alpha=0   runs   156  bad     0  doubles 0/75592
+  NC beta=0    runs    60  bad     0  doubles 0/5608
+  NC           runs   512  bad     0  doubles 0/148792
+  NN K=0       runs   160  bad     0  doubles 0/19704
+  NN alpha=0   runs    92  bad     0  doubles 0/19112
+  NN beta=0    runs    60  bad     0  doubles 0/22296
+  NN           runs   568  bad     0  doubles 0/176792
+  NT K=0       runs   168  bad     0  doubles 0/15528
+  NT alpha=0   runs    84  bad     0  doubles 0/9408
+  NT beta=0    runs    80  bad     0  doubles 0/18152
+  NT           runs   548  bad     0  doubles 0/190936
+  TC K=0       runs   152  bad     0  doubles 0/12920
+  TC alpha=0   runs    92  bad     0  doubles 0/11384
+  TC beta=0    runs    60  bad     0  doubles 0/15376
+  TC           runs   576  bad     0  doubles 0/187816
+  TN K=0       runs   144  bad     0  doubles 0/6976
+  TN alpha=0   runs   136  bad     0  doubles 0/54280
+  TN beta=0    runs    80  bad     0  doubles 0/10864
+  TN           runs   520  bad     0  doubles 0/158304
+  TT K=0       runs   140  bad     0  doubles 0/6272
+  TT alpha=0   runs    92  bad     0  doubles 0/15280
+  TT beta=0    runs   108  bad     0  doubles 0/29624
+  TT           runs   540  bad     0  doubles 0/180328
+  TOTAL runs 7920, mismatching 0 (cases 1980)

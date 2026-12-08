@@ -1,0 +1,102 @@
+== ref (seed 999)
+  left/lower K>256           runs     4  bad     0  elems 0/4112
+  left/lower alpha=0 K>256   runs     4  bad     0  elems 0/8400
+  left/lower alpha=0         runs   148  bad     0  elems 0/117892
+  left/lower beta=0          runs    88  bad     0  elems 0/28384
+  left/lower                 runs   448  bad     0  elems 0/100364
+  left/upper K>256           runs     4  bad     0  elems 0/8400
+  left/upper alpha=0 K>256   runs     4  bad     0  elems 0/4112
+  left/upper alpha=0         runs   112  bad     0  elems 0/16980
+  left/upper beta=0          runs   120  bad     0  elems 0/21604
+  left/upper                 runs   452  bad     0  elems 0/193584
+  right/lower K>256          runs     8  bad     0  elems 0/15596
+  right/lower alpha=0        runs   132  bad     0  elems 0/31140
+  right/lower beta=0         runs   108  bad     0  elems 0/90076
+  right/lower                runs   444  bad     0  elems 0/131696
+  right/upper K>256          runs     4  bad     0  elems 0/1028
+  right/upper alpha=0 K>256  runs     4  bad     0  elems 0/8400
+  right/upper alpha=0        runs   128  bad     0  elems 0/22628
+  right/upper beta=0         runs    92  bad     0  elems 0/23780
+  right/upper                runs   464  bad     0  elems 0/209004
+  TOTAL runs 2768, mismatching 0 (cases 692)
+== current (seed 999)
+  left/lower K>256           runs     4  bad     4  elems 3440/4112  e.g. M=257 N=4 a=-0.4078814550302923 b=1 lay=col,col,col: (4,0) js=c26c7fab9cc361d6 f=c26c7fab9cc361d5
+  left/lower alpha=0 K>256   runs     4  bad     0  elems 0/8400
+  left/lower alpha=0         runs   148  bad     0  elems 0/117892
+  left/lower beta=0          runs    88  bad    76  elems 18608/28384  e.g. M=6 N=13 a=-1 b=0 lay=col,col,col: (1,0) js=3f1f5ae84dc50000 f=3f1f5ae84dc500a4
+  left/lower                 runs   448  bad   336  elems 61104/100364  e.g. M=8 N=3 a=1 b=1 lay=col,col,col: (0,0) js=c1036a0b686ac07d f=c1036a0b686ac07c
+  left/upper K>256           runs     4  bad     4  elems 6824/8400  e.g. M=300 N=7 a=1.1631691138047628e-8 b=0.4922210546210408 lay=col,col,col: (0,0) js=c16e8896b57a3294 f=c16e8896b57a3295
+  left/upper alpha=0 K>256   runs     4  bad     0  elems 0/4112
+  left/upper alpha=0         runs   112  bad     0  elems 0/16980
+  left/upper beta=0          runs   120  bad    20  elems 4348/21604  e.g. M=11 N=11 a=-0.2898197090253234 b=0 lay=col,col,col: (4,0) js=c17921ca61e3cbb4 f=c17921ca61e3cbb5
+  left/upper                 runs   452  bad   360  elems 48136/193584  e.g. M=4 N=9 a=-0.47768923221156 b=-1 lay=col,col,col: (0,1) js=c1cc3851d922ce98 f=c1cc3851d922ce96
+  right/lower K>256          runs     8  bad     8  elems 9420/15596  e.g. M=7 N=257 a=1 b=-0.6890637413598597 lay=col,col,col: (0,0) js=c3515ad9e3b6f9bb f=c3515ad9e3b6f9ba
+  right/lower alpha=0        runs   132  bad     0  elems 0/31140
+  right/lower beta=0         runs   108  bad    84  elems 11248/90076  e.g. M=4 N=4 a=-0.9776156712323427 b=0 lay=col,col,col: (2,0) js=c1a534d32ca81dfa f=c1a534d32ca81df9
+  right/lower                runs   444  bad   352  elems 49540/131696  e.g. M=2 N=13 a=-1 b=4.790486179292202 lay=col,col,col: (0,4) js=41c3f03357f1647c f=41c3f03357f1647d
+  right/upper K>256          runs     4  bad     0  elems 0/1028
+  right/upper alpha=0 K>256  runs     4  bad     0  elems 0/8400
+  right/upper alpha=0        runs   128  bad     0  elems 0/22628
+  right/upper beta=0         runs    92  bad    72  elems 8200/23780  e.g. M=4 N=17 a=-0.02149065677076578 b=0 lay=col,col,col: (0,1) js=c1500e1a24292ecb f=c1500e1a24292ec9
+  right/upper                runs   464  bad   356  elems 114000/209004  e.g. M=3 N=8 a=1 b=0.7280351021327078 lay=col,col,col: (0,0) js=40936847894eea9b f=40936847894eea9c
+  TOTAL runs 2768, mismatching 1672 (cases 692)
+== proto (seed 999)
+  left/lower K>256           runs     4  bad     0  elems 0/4112
+  left/lower alpha=0 K>256   runs     4  bad     0  elems 0/8400
+  left/lower alpha=0         runs   148  bad     0  elems 0/117892
+  left/lower beta=0          runs    88  bad     0  elems 0/28384
+  left/lower                 runs   448  bad     0  elems 0/100364
+  left/upper K>256           runs     4  bad     0  elems 0/8400
+  left/upper alpha=0 K>256   runs     4  bad     0  elems 0/4112
+  left/upper alpha=0         runs   112  bad     0  elems 0/16980
+  left/upper beta=0          runs   120  bad     0  elems 0/21604
+  left/upper                 runs   452  bad     0  elems 0/193584
+  right/lower K>256          runs     8  bad     0  elems 0/15596
+  right/lower alpha=0        runs   132  bad     0  elems 0/31140
+  right/lower beta=0         runs   108  bad     0  elems 0/90076
+  right/lower                runs   444  bad     0  elems 0/131696
+  right/upper K>256          runs     4  bad     0  elems 0/1028
+  right/upper alpha=0 K>256  runs     4  bad     0  elems 0/8400
+  right/upper alpha=0        runs   128  bad     0  elems 0/22628
+  right/upper beta=0         runs    92  bad     0  elems 0/23780
+  right/upper                runs   464  bad     0  elems 0/209004
+  TOTAL runs 2768, mismatching 0 (cases 692)
+== proto (seed 31337)
+  left/lower K>256           runs     8  bad     0  elems 0/15596
+  left/lower alpha=0         runs   124  bad     0  elems 0/91156
+  left/lower beta=0          runs    80  bad     0  elems 0/30548
+  left/lower                 runs   480  bad     0  elems 0/133476
+  left/upper K>256           runs     8  bad     0  elems 0/8396
+  left/upper alpha=0         runs   100  bad     0  elems 0/21068
+  left/upper beta=0          runs   144  bad     0  elems 0/27556
+  left/upper                 runs   440  bad     0  elems 0/171296
+  right/lower K>256          runs     8  bad     0  elems 0/12512
+  right/lower alpha=0        runs   132  bad     0  elems 0/115200
+  right/lower beta=0         runs   116  bad     0  elems 0/28836
+  right/lower                runs   436  bad     0  elems 0/92624
+  right/upper K>256          runs     4  bad     0  elems 0/4112
+  right/upper alpha=0        runs   160  bad     0  elems 0/34804
+  right/upper beta=0 K>256   runs     4  bad     0  elems 0/8400
+  right/upper beta=0         runs    96  bad     0  elems 0/39824
+  right/upper                runs   428  bad     0  elems 0/146436
+  TOTAL runs 2768, mismatching 0 (cases 692)
+== proto (seed 5)
+  left/lower K>256           runs     4  bad     0  elems 0/1028
+  left/lower alpha=0 K>256   runs     4  bad     0  elems 0/1200
+  left/lower alpha=0         runs    80  bad     0  elems 0/12084
+  left/lower beta=0          runs   132  bad     0  elems 0/49584
+  left/lower                 runs   472  bad     0  elems 0/196620
+  left/upper K>256           runs     8  bad     0  elems 0/8912
+  left/upper alpha=0         runs   104  bad     0  elems 0/33908
+  left/upper beta=0          runs   124  bad     0  elems 0/43288
+  left/upper                 runs   456  bad     0  elems 0/174872
+  right/lower K>256          runs     8  bad     0  elems 0/2228
+  right/lower alpha=0        runs   120  bad     0  elems 0/16100
+  right/lower beta=0         runs   104  bad     0  elems 0/100232
+  right/lower                runs   460  bad     0  elems 0/136244
+  right/upper K>256          runs     4  bad     0  elems 0/1028
+  right/upper alpha=0 K>256  runs     4  bad     0  elems 0/1200
+  right/upper alpha=0        runs   100  bad     0  elems 0/11024
+  right/upper beta=0         runs    92  bad     0  elems 0/41964
+  right/upper                runs   492  bad     0  elems 0/173744
+  TOTAL runs 2768, mismatching 0 (cases 692)

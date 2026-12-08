@@ -1,0 +1,4 @@
+dtrsm all a=1 n=128 ref=1457.349 current=412.752 proto=407.120 cur/ref=0.283 proto/cur=0.986
+dtrsm all a=1 n=512 ref=88424.297 current=25350.297 proto=25014.292 cur/ref=0.287 proto/cur=0.987
+dtrmm all a=1 n=128 ref=1411.521 current=271.687 proto=273.507 cur/ref=0.192 proto/cur=1.007
+dtrmm all a=1 n=512 ref=85352.104 current=17956.437 proto=17644.974 cur/ref=0.210 proto/cur=0.983

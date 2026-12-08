@@ -1,0 +1,62 @@
+dgemm: direct callers 36, transitive dependents 107
+  direct: dgbtrf dgebrd dgehrd dgelqt3 dgelss dgeqrt3 dgesvd dgetrf dgetrf2 dgetri dlahr2 dlaorhr_col_getrfnp dlaorhr_col_getrfnp2 dlaqps dlaqr2 dlaqr5 dlarfb dlarfb_gett dlarft dlarzb dlatrs3 dlauum dorm22 dpbtrf dpotrf dsfrk dsytrf_aa dsytri2x dsytri_3x dtfsm dtgex2 dtgsy2 dtgsyl dtprfb dtrevc3 zlarcm
+  0133-citing modules above it (20):
+    dgbtrf [test/test.strided.js] other reordered kernels below: dtrsm
+    dgehrd [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dtrmm dtrmv
+    dgelqf [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dtrmm
+    dgemqrt [test/test.strided.js] other reordered kernels below: dtrmm
+    dgeqrf [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dtrmm
+    dgeqrfp [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dtrmm
+    dgeqrt [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dtrmm dtrmv
+    dggrqf [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dtrmm
+    dlahr2 [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dtrmm dtrmv
+    dlaqr4 [test/test.strided.js] other reordered kernels below: dnrm2
+    dlarfb [test/test.strided.js] other reordered kernels below: dtrmm
+    dlatsqr [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dtrmm dtrmv
+    dormlq [test/test.strided.js] other reordered kernels below: dgemv dtrmm
+    dormql [test/test.strided.js] other reordered kernels below: dgemv dtrmm
+    dormrq [test/test.strided.js] other reordered kernels below: dgemv dtrmm
+    dpbtrf [test/test.strided.js] other reordered kernels below: dgemv dsyrk dtrsm
+    dposvx [test/test.strided.js] other reordered kernels below: dsymv dsyrk dtrsm dtrsv
+    dsygv [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dsymm dsymv dsyr2k dsyrk dtrmm dtrmv dtrsm dtrsv
+    dtfsm [test/test.strided.js] other reordered kernels below: dtrsm
+    dtrevc3 [test/test.strided.js] other reordered kernels below: dgemv
+zgemm: direct callers 37, transitive dependents 108
+  direct: zgbtrf zgebrd zgehrd zgelqt3 zgelss zgeqrt3 zgesvd zgetrf zgetrf2 zgetri zhetrd_he2hb zhetri2x zhetri_3x zhfrk zlahef_rook zlahr2 zlaqps zlaqr2 zlaqr3 zlaqr5 zlarfb zlarfb_gett zlarft zlarzb zlaunhr_col_getrfnp zlaunhr_col_getrfnp2 zlauum zpbtrf zpotrf zsytrf_aa zsytri2x zsytri_3x ztfsm ztgsyl ztprfb ztrevc3 zunm22
+  0133-citing modules above it (28):
+    zgbtrf [test/test.strided.js] other reordered kernels below: ztrsm
+    zgebrd [test/test.strided.js] other reordered kernels below: dznrm2 zgemv
+    zgelqf [test/test.strided.js] other reordered kernels below: dznrm2 zgemv ztrmm
+    zgemlqt [test/test.strided.js] other reordered kernels below: ztrmm
+    zgeqrf [test/test.strided.js] other reordered kernels below: dznrm2 zgemv ztrmm
+    zgeqrfp [test/test.strided.js] other reordered kernels below: dznrm2 zgemv ztrmm
+    zgesv [test/test.strided.js] other reordered kernels below: ztrsm
+    zgesvx [test/test.strided.js] other reordered kernels below: zgemv ztrsm
+    zgges [test/test.js,test/test.strided.js] other reordered kernels below: dznrm2 zgemv ztrmm
+    zggrqf [test/test.strided.js] other reordered kernels below: dznrm2 zgemv ztrmm
+    zhetrd_he2hb [test/test.strided.js] other reordered kernels below: dznrm2 zgemv zhemm zher2k ztrmm
+    zhetri2 [test/test.strided.js] other reordered kernels below: zhemv ztrmm ztrsm
+    zhetri_3x [test/test.strided.js] other reordered kernels below: ztrmm ztrsm
+    zlaqps [test/test.strided.js] other reordered kernels below: dznrm2 zgemv
+    zlaqr2 [test/test.strided.js] other reordered kernels below: dznrm2 zgemv ztrmm
+    zlaqr3 [test/test.strided.js] other reordered kernels below: dznrm2 zgemv ztrmm
+    zlaqr5 [test/test.strided.js] other reordered kernels below: dznrm2
+    zpbsvx [test/test.strided.js] other reordered kernels below: zgemv zherk ztrsm
+    zpbtrf [test/test.strided.js] other reordered kernels below: zgemv zherk ztrsm
+    zposv [test/test.strided.js] other reordered kernels below: zherk ztrsm
+    zposvx [test/test.strided.js] other reordered kernels below: zhemv zherk ztrsm
+    zpotrf [test/test.strided.js] other reordered kernels below: zherk ztrsm
+    zsytrf_aa [test/test.strided.js] other reordered kernels below: zgemv
+    zsytri2 [test/test.strided.js] other reordered kernels below: ztrmm ztrsm
+    zsytri2x [test/test.strided.js] other reordered kernels below: ztrmm ztrsm
+    zsytri_3x [test/test.strided.js] other reordered kernels below: ztrmm ztrsm
+    ztpmqrt [test/test.strided.js] other reordered kernels below: ztrmm
+    zungtr [test/test.strided.js] other reordered kernels below: zgemv ztrmm
+dsymm: direct callers 1, transitive dependents 3
+  direct: dsygst
+  0133-citing modules above it (1):
+    dsygv [test/test.strided.js] other reordered kernels below: dgemv dnrm2 dsymv dsyr2k dsyrk dtrmm dtrmv dtrsm dtrsv dgemm
+zhemm: direct callers 2, transitive dependents 4
+  direct: zhegst zhetrd_he2hb
+  0133-citing modules above it (1):
+    zhetrd_he2hb [test/test.strided.js] other reordered kernels below: dznrm2 zgemm zgemv zher2k ztrmm

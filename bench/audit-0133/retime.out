@@ -1,0 +1,16 @@
+dnrm2/bench.mjs 4096               current 1.4114 proto 3.059 ratio 2.167
+dznrm2/bench.mjs 4096              current 3.298 proto 5.1472 ratio 1.561
+dtrsm/bench.mjs 512 LLT            current 15378.875 proto 24026.083 ratio 1.562
+dtrsm/bench.mjs 512 RLN            current 16997.209 proto 24570.583 ratio 1.446
+dtrsm/bench.mjs 512 LUN            current 16619.895 proto 16555.458 ratio 0.996
+dtrsm/bench.mjs 512 RUT            current 18070.042 proto 19353.75 ratio 1.071
+ztrsm/bench.mjs 512 LLT            current 60913.125 proto 63102.166 ratio 1.036
+ztrsm/bench.mjs 512 RLN            current 61077.75 proto 64021.25 ratio 1.048
+dtrmm/bench.mjs 512 all            current 17455.156 proto 17983.276 ratio 1.030
+ztrmm/bench.mjs 512 all            current 59384.7 proto 59856.404 ratio 1.008
+zhemv/bench.mjs 2048 upper col     current 3583 proto 3636 ratio 1.015
+dsymm/bench.mjs 512 LU             current 31140 proto 31440 ratio 1.010
+zhemm/bench.mjs 512 LU             current 117600 proto 119500 ratio 1.016
+dsyr2k/bench.mjs 128 lower N       current 563.758 proto 619.199 ratio 1.098
+dgemm/bench.mjs 512 TT             current 32390 proto 34010 ratio 1.050
+dgemm/bench.mjs 512 NN             current 32880 proto 33360 ratio 1.015

@@ -117,7 +117,120 @@ program test_dgemm
   call kzero('N', 'T', 'k_zero_nt')
   call kzero('T', 'T', 'k_zero_tt')
 
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Every TRANSA/TRANSB pair; sizes reach the 4x4 tile, the
+  ! edge rows (M mod 4) and edge columns (N mod 4), K-panel boundaries
+  ! (K = 256 and 512 exactly, more than two panels), the MC = 128 row block
+  ! and the NC = 64 column block; with op(A) = A, both the in-tile alpha*op(B) (fewer than
+  ! 16 tile rows) and the packed one. BETA is general, zero and one. Data
+  ! mixes magnitudes 2^-12..2^12 with near-cancelling +-(1 + k*2^-30).
+  ! Inputs are generated at run time from `seed` (printed as IEEE bits for
+  ! the small cases) and the result is printed as IEEE bits.
+  call run_case('refOrder_nn_7x5x6', 'N', 'N', 7, 5, 6, 0.7d0, 0.3d0, 101)
+  call run_case('refOrder_nn_9x9x9_beta0', 'N', 'N', 9, 9, 9, -1.25d0, 0.0d0, 138)
+  call run_case('refOrder_nn_6x7x5_beta1', 'N', 'N', 6, 7, 5, 0.375d0, 1.0d0, 175)
+  call run_case('refOrder_nt_7x6x9', 'N', 'T', 7, 6, 9, 0.7d0, -0.5d0, 212)
+  call run_case('refOrder_tn_7x5x6', 'T', 'N', 7, 5, 6, 0.7d0, 0.3d0, 249)
+  call run_case('refOrder_tn_6x6x5_beta0', 'T', 'N', 6, 6, 5, -0.75d0, 0.0d0, 286)
+  call run_case('refOrder_tt_9x7x8', 'T', 'T', 9, 7, 8, -1.25d0, 2.0d0, 303)
+  call run_case('refOrder_tt_5x9x7_beta1', 'T', 'T', 5, 9, 7, 1.5d0, 1.0d0, 323)
+  call run_case('refOrder_nn_5x6x600', 'N', 'N', 5, 6, 600, 0.7d0, -0.5d0, 360)
+  call run_case('refOrder_nt_6x5x513_beta0', 'N', 'T', 6, 5, 513, 0.3d0, 0.0d0, 397)
+  call run_case('refOrder_tn_5x6x600', 'T', 'N', 5, 6, 600, 0.7d0, -0.5d0, 434)
+  call run_case('refOrder_tt_6x5x513_beta1', 'T', 'T', 6, 5, 513, 1.5d0, 1.0d0, 471)
+  call run_case('refOrder_tn_5x6x256_beta0', 'T', 'N', 5, 6, 256, -0.75d0, 0.0d0, 693)
+  call run_case('refOrder_tt_6x5x512', 'T', 'T', 6, 5, 512, 0.7d0, -0.5d0, 730)
+  call run_case('refOrder_nn_133x6x300', 'N', 'N', 133, 6, 300, -0.75d0, 0.3d0, 508)
+  call run_case('refOrder_tn_133x5x300', 'T', 'N', 133, 5, 300, 0.7d0, 0.3d0, 545)
+  call run_case('refOrder_nt_6x70x9', 'N', 'T', 6, 70, 9, 0.375d0, -1.0d0, 582)
+  call run_case('refOrder_nt_20x9x260_beta1', 'N', 'T', 20, 9, 260, 0.7d0, 1.0d0, 656)
+  call run_case('refOrder_tt_5x70x300_beta0', 'T', 'T', 5, 70, 300, -1.25d0, 0.0d0, 619)
+
 contains
+
+  subroutine fill(arr, nn, seed)
+    integer, intent(in) :: nn
+    double precision, intent(out) :: arr(nn)
+    integer, intent(inout) :: seed
+    integer :: q, e
+    double precision :: u
+    do q = 1, nn
+      seed = int(mod(int(seed, 8) * 16807_8, 2147483647_8))
+      u = dble(seed) / 2147483647.0d0
+      select case (mod(seed / 3, 4))
+      case (0)
+        e = mod(seed / 7, 25) - 12
+        arr(q) = (u - 0.5d0) * 2.0d0**e
+      case (1)
+        arr(q) = 1.0d0 + dble(mod(seed, 97)) * 2.0d0**(-30)
+      case (2)
+        arr(q) = -(1.0d0 + dble(mod(seed, 89)) * 2.0d0**(-30))
+      case default
+        arr(q) = u - 0.5d0
+      end select
+    end do
+  end subroutine
+
+  ! Fills A (column-major, lda = rows + 1), B (ldb = rows + 1) and C
+  ! (ldc = M + 1) from `seed` in that order, runs DGEMM and prints the M x N
+  ! result. The inputs are printed too when A and B have at most 400
+  ! elements each.
+  subroutine run_case(name, ta, tb, mm, nn, kk, al, be, seed0)
+    character(*), intent(in) :: name
+    character, intent(in) :: ta, tb
+    integer, intent(in) :: mm, nn, kk, seed0
+    double precision, intent(in) :: al, be
+    double precision, allocatable :: aa(:), bb(:), cc(:), res(:)
+    integer :: ra, ca, rb, cb, la, lb, lc, i, j, seed
+    seed = seed0
+    if (ta == 'N') then
+      ra = mm
+      ca = kk
+    else
+      ra = kk
+      ca = mm
+    end if
+    if (tb == 'N') then
+      rb = kk
+      cb = nn
+    else
+      rb = nn
+      cb = kk
+    end if
+    la = ra + 1
+    lb = rb + 1
+    lc = mm + 1
+    allocate(aa(la * ca), bb(lb * cb), cc(lc * nn), res(mm * nn))
+    call fill(aa, la * ca, seed)
+    call fill(bb, lb * cb, seed)
+    call fill(cc, lc * nn, seed)
+    call begin_test(name)
+    call print_char('transa', ta)
+    call print_char('transb', tb)
+    call print_int('M', mm)
+    call print_int('N', nn)
+    call print_int('K', kk)
+    call print_int('lda', la)
+    call print_int('ldb', lb)
+    call print_int('ldc', lc)
+    call print_int('seed', seed0)
+    call print_bits('alpha', (/ al /), 1)
+    call print_bits('beta', (/ be /), 1)
+    if (la * ca <= 400 .and. lb * cb <= 400) then
+      call print_bits('A', aa, la * ca)
+      call print_bits('B', bb, lb * cb)
+      call print_bits('C0', cc, lc * nn)
+    end if
+    call dgemm(ta, tb, mm, nn, kk, al, aa, la, bb, lb, be, cc, lc)
+    do j = 1, nn
+      do i = 1, mm
+        res(i + (j - 1) * mm) = cc(i + (j - 1) * lc)
+      end do
+    end do
+    call print_bits('C', res, mm * nn)
+    call end_test()
+    deallocate(aa, bb, cc, res)
+  end subroutine
 
   subroutine kzero(ta, tb, name)
     character, intent(in) :: ta, tb

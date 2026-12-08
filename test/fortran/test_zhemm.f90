@@ -190,4 +190,160 @@ program test_zhemm
   call print_array('C', c_r, 12)
   call end_test()
 
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Every SIDE/UPLO pair; sizes reach the 2x2 complex tiles,
+  ! the leftover row (M odd) and column (N odd), shapes with one row or
+  ! column, the column panels of NC = 32 (N = 70), the one-pass left-side
+  ! kernel (M <= 256) and the two-pass one (M > 256: K-panels of 256,
+  ! ascending for UPLO = 'U' and descending for 'L'), and the right-side
+  ! K-panels (N > 256). ALPHA and BETA are complex, real, imaginary, zero
+  ! and one. A is stored full square with both triangles and the diagonal's
+  ! imaginary parts set, so what is not referenced must be ignored. Data mixes
+  ! magnitudes 2^-12..2^12, near-cancelling +-(1 + k*2^-30), and +0 and -0.
+  ! Inputs are generated at run time from `seed` (printed as IEEE bits for
+  ! the small cases) and the result is printed as IEEE bits.
+  call run_case('refOrder_lu_7x6', 'L', 'U', 7, 6, 0.7d0, 0.2d0, 0.3d0, -0.4d0, 101)
+  call run_case('refOrder_lu_9x9_beta1', 'L', 'U', 9, 9, 0.375d0, -1.0d0, 1.0d0, 0.0d0, 138)
+  call run_case('refOrder_lu_3x5_beta0', 'L', 'U', 3, 5, 1.5d0, 0.0d0, 0.0d0, 0.0d0, 175)
+  call run_case('refOrder_lu_1x3', 'L', 'U', 1, 3, 0.7d0, 0.2d0, 0.5d0, 0.5d0, 212)
+  call run_case('refOrder_lu_6x70', 'L', 'U', 6, 70, 0.0d0, 1.0d0, 0.5d0, 0.25d0, 249)
+  call run_case('refOrder_lu_300x6', 'L', 'U', 300, 6, -0.75d0, 0.5d0, 0.3d0, 0.1d0, 286)
+  call run_case('refOrder_lu_261x5_beta0', 'L', 'U', 261, 5, 0.7d0, -0.3d0, 0.0d0, 0.0d0, 323)
+  call run_case('refOrder_lu_520x4_beta1', 'L', 'U', 520, 4, 0.3d0, 0.6d0, 1.0d0, 0.0d0, 360)
+  call run_case('refOrder_ll_7x6_beta0', 'L', 'L', 7, 6, -1.25d0, 0.5d0, 0.0d0, 0.0d0, 397)
+  call run_case('refOrder_ll_6x5', 'L', 'L', 6, 5, 0.7d0, 0.2d0, -0.5d0, 0.3d0, 434)
+  call run_case('refOrder_ll_5x3_beta1', 'L', 'L', 5, 3, 0.7d0, 0.0d0, 1.0d0, 0.0d0, 471)
+  call run_case('refOrder_ll_2x1', 'L', 'L', 2, 1, 0.3d0, -0.7d0, 0.25d0, 1.0d0, 508)
+  call run_case('refOrder_ll_9x70_beta0', 'L', 'L', 9, 70, 0.375d0, 0.125d0, 0.0d0, 0.0d0, 545)
+  call run_case('refOrder_ll_300x5', 'L', 'L', 300, 5, 0.7d0, 0.2d0, -0.5d0, 0.5d0, 582)
+  call run_case('refOrder_ll_257x6_beta0', 'L', 'L', 257, 6, 0.0d0, -1.0d0, 0.0d0, 0.0d0, 619)
+  call run_case('refOrder_ll_520x4', 'L', 'L', 520, 4, 1.0d0, 0.0d0, 0.5d0, -0.25d0, 656)
+  call run_case('refOrder_ru_6x7', 'R', 'U', 6, 7, 0.7d0, 0.2d0, 0.3d0, -0.4d0, 693)
+  call run_case('refOrder_ru_9x9_beta1', 'R', 'U', 9, 9, 0.375d0, -1.0d0, 1.0d0, 0.0d0, 730)
+  call run_case('refOrder_ru_5x3_beta0', 'R', 'U', 5, 3, 1.5d0, 0.5d0, 0.0d0, 0.0d0, 767)
+  call run_case('refOrder_ru_3x1', 'R', 'U', 3, 1, 0.7d0, 0.2d0, 0.5d0, 0.5d0, 804)
+  call run_case('refOrder_ru_70x6', 'R', 'U', 70, 6, 0.0d0, 1.0d0, 0.5d0, 0.25d0, 841)
+  call run_case('refOrder_ru_6x300', 'R', 'U', 6, 300, -0.75d0, 0.5d0, 0.3d0, 0.1d0, 878)
+  call run_case('refOrder_ru_5x257_beta0', 'R', 'U', 5, 257, 0.7d0, -0.3d0, 0.0d0, 0.0d0, 915)
+  call run_case('refOrder_ru_4x520_beta1', 'R', 'U', 4, 520, 0.3d0, 0.6d0, 1.0d0, 0.0d0, 952)
+  call run_case('refOrder_rl_6x7_beta0', 'R', 'L', 6, 7, -1.25d0, 0.5d0, 0.0d0, 0.0d0, 989)
+  call run_case('refOrder_rl_5x6', 'R', 'L', 5, 6, 0.7d0, 0.2d0, -0.5d0, 0.3d0, 1026)
+  call run_case('refOrder_rl_3x5_beta1', 'R', 'L', 3, 5, 0.7d0, 0.0d0, 1.0d0, 0.0d0, 1063)
+  call run_case('refOrder_rl_1x2', 'R', 'L', 1, 2, 0.3d0, -0.7d0, 0.25d0, 1.0d0, 1100)
+  call run_case('refOrder_rl_70x9_beta0', 'R', 'L', 70, 9, 0.375d0, 0.125d0, 0.0d0, 0.0d0, 1137)
+  call run_case('refOrder_rl_5x300', 'R', 'L', 5, 300, 0.7d0, 0.2d0, -0.5d0, 0.5d0, 1174)
+  call run_case('refOrder_rl_6x257_beta0', 'R', 'L', 6, 257, 0.0d0, -1.0d0, 0.0d0, 0.0d0, 1211)
+  call run_case('refOrder_rl_4x520', 'R', 'L', 4, 520, 1.0d0, 0.0d0, 0.5d0, -0.25d0, 1248)
+
+contains
+
+  subroutine fill(arr, nn, seed)
+    integer, intent(in) :: nn
+    double precision, intent(out) :: arr(nn)
+    integer, intent(inout) :: seed
+    integer :: q, e
+    double precision :: u
+    do q = 1, nn
+      seed = int(mod(int(seed, 8) * 16807_8, 2147483647_8))
+      u = dble(seed) / 2147483647.0d0
+      select case (mod(seed / 3, 5))
+      case (0)
+        e = mod(seed / 7, 25) - 12
+        arr(q) = (u - 0.5d0) * 2.0d0**e
+      case (1)
+        arr(q) = 1.0d0 + dble(mod(seed, 97)) * 2.0d0**(-30)
+      case (2)
+        arr(q) = -(1.0d0 + dble(mod(seed, 89)) * 2.0d0**(-30))
+      case (3)
+        arr(q) = u - 0.5d0
+      case default
+        if (mod(seed, 2) == 0) then
+          arr(q) = 0.0d0
+        else
+          arr(q) = sign(0.0d0, -1.0d0)
+        end if
+      end select
+    end do
+  end subroutine
+
+  ! Fills A (ka x ka, column-major, lda = ka + 1, both triangles), B
+  ! (ldb = M + 1) and C (ldc = M + 1) from `seed` in that order, as
+  ! interleaved real and imaginary parts, runs ZHEMM and prints the M x N
+  ! result. The inputs are printed too when A and B have at most 400 doubles
+  ! each.
+  subroutine run_case(name, sd, ul, mm, nn, alr, ali, ber, bei, seed0)
+    character(*), intent(in) :: name
+    character, intent(in) :: sd, ul
+    integer, intent(in) :: mm, nn, seed0
+    double precision, intent(in) :: alr, ali, ber, bei
+    double precision, allocatable :: da(:), db(:), dc(:), res(:)
+    complex*16, allocatable :: za(:), zb(:), zc(:)
+    integer :: ka, la, lb, lc, i, j, q, seed
+    seed = seed0
+    if (sd == 'L') then
+      ka = mm
+    else
+      ka = nn
+    end if
+    la = ka + 1
+    lb = mm + 1
+    lc = mm + 1
+    allocate(da(2 * la * ka), db(2 * lb * nn), dc(2 * lc * nn), res(2 * mm * nn))
+    allocate(za(la * ka), zb(lb * nn), zc(lc * nn))
+    call fill(da, 2 * la * ka, seed)
+    call fill(db, 2 * lb * nn, seed)
+    call fill(dc, 2 * lc * nn, seed)
+    do q = 1, la * ka
+      za(q) = dcmplx(da(2 * q - 1), da(2 * q))
+    end do
+    do q = 1, lb * nn
+      zb(q) = dcmplx(db(2 * q - 1), db(2 * q))
+    end do
+    do q = 1, lc * nn
+      zc(q) = dcmplx(dc(2 * q - 1), dc(2 * q))
+    end do
+    call begin_test(name)
+    call print_char('side', sd)
+    call print_char('uplo', ul)
+    call print_int('M', mm)
+    call print_int('N', nn)
+    call print_int('lda', la)
+    call print_int('ldb', lb)
+    call print_int('ldc', lc)
+    call print_int('seed', seed0)
+    call print_bits('alpha', (/ alr, ali /), 2)
+    call print_bits('beta', (/ ber, bei /), 2)
+    if (2 * la * ka <= 400 .and. 2 * lb * nn <= 400) then
+      call print_bits('A', da, 2 * la * ka)
+      call print_bits('B', db, 2 * lb * nn)
+      call print_bits('C0', dc, 2 * lc * nn)
+    end if
+    call zhemm(sd, ul, mm, nn, dcmplx(alr, ali), za, la, zb, lb, dcmplx(ber, bei), zc, lc)
+    do j = 1, nn
+      do i = 1, mm
+        q = i + (j - 1) * mm
+        res(2 * q - 1) = dble(zc(i + (j - 1) * lc))
+        res(2 * q) = dimag(zc(i + (j - 1) * lc))
+      end do
+    end do
+    call print_bits('C', res, 2 * mm * nn)
+    call end_test()
+    deallocate(da, db, dc, res, za, zb, zc)
+  end subroutine
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
+
 end program

@@ -1,0 +1,82 @@
+ztrsm conversion (ticket 0133): old = HEAD base.js (2x2 tile, reordered), new = shipped base.js.
+Machine shared with other benchmarking agents (load 10-40 during these runs); interleaved processes,
+median and min of 5-7 per variant (conv/timeit.mjs), M = N = n, non-unit, alpha = 0.7+0.3i.
+(L,T/C,L) and (R,N,L) run the same code in both (they keep the tile).
+
+## Ascending branches, reference order with a 1x4 row kernel (bench/audit-0133/ztrsm/proto.js) vs old
+n=512 LLT old.js=63414.416 proto.js=65594 ratios(med)=1.000,1.034 ratios(min)=1.000,1.035
+n=512 LLC old.js=63468.959 proto.js=65696.083 ratios(med)=1.000,1.035 ratios(min)=1.000,1.035
+n=512 RLN old.js=64006.666 proto.js=68123.292 ratios(med)=1.000,1.064 ratios(min)=1.000,1.062
+n=512 LLT:row old.js=64538.625 proto.js=69430.542 ratios(med)=1.000,1.076 ratios(min)=1.000,1.064
+n=512 LLC:row old.js=62952.875 proto.js=66315.959 ratios(med)=1.000,1.053 ratios(min)=1.000,1.050
+n=512 RLN:row old.js=62520 proto.js=65131.458 ratios(med)=1.000,1.042 ratios(min)=1.000,1.038
+n=1024 LLT old.js=491699.542 proto.js=527996.792 ratios(med)=1.000,1.074 ratios(min)=1.000,1.045
+n=1024 RLN old.js=524835.333 proto.js=544731.625 ratios(med)=1.000,1.038 ratios(min)=1.000,1.013
+
+## Wider / restructured row kernels at n=512 (exp-*.js), median us
+n=500 LLT old.js=59099.292 proto.js=61334.5 proto8b.js=72298.125 ratios(med)=1.000,1.038,1.223 ratios(min)=1.000,1.038,1.196
+n=500 RLN old.js=60266.625 proto.js=61727.291 proto8b.js=71053.292 ratios(med)=1.000,1.024,1.179 ratios(min)=1.000,1.025,1.162
+n=512 LLT old.js=63362.916 proto.js=65580.333 proto8b.js=77201.583 ratios(med)=1.000,1.035,1.218 ratios(min)=1.000,1.034,1.232
+n=512 RLN old.js=62391.25 proto.js=65064.917 proto8b.js=75215.667 ratios(med)=1.000,1.043,1.206 ratios(min)=1.000,1.048,1.208
+proto4 (1x4, new variables) / pf4 (1x4 helper per block) / pr4 (helper per row) / protoU (l unrolled x2) / protoP (packed solved rows): 1.10-1.19x proto, see conversation log
+
+## Shipped kernel vs old, n = 8 and 64
+n=8 LUN old.js=0.63 new.js=0.696 ratios(med)=1.000,1.105 ratios(min)=1.000,1.088
+n=8 LLN old.js=0.704 new.js=0.747 ratios(med)=1.000,1.061 ratios(min)=1.000,1.063
+n=8 LUT old.js=0.708 new.js=0.713 ratios(med)=1.000,1.007 ratios(min)=1.000,1.009
+n=8 LUC old.js=0.716 new.js=0.725 ratios(med)=1.000,1.013 ratios(min)=1.000,1.017
+n=8 RUN old.js=0.618 new.js=0.646 ratios(med)=1.000,1.045 ratios(min)=1.000,1.041
+n=8 RUT old.js=0.509 new.js=0.599 ratios(med)=1.000,1.177 ratios(min)=1.000,1.167
+n=8 RLT old.js=0.617 new.js=0.707 ratios(med)=1.000,1.146 ratios(min)=1.000,1.145
+n=8 LLT old.js=0.631 new.js=0.63 ratios(med)=1.000,0.998 ratios(min)=1.000,1.000
+n=8 RLN old.js=0.511 new.js=0.518 ratios(med)=1.000,1.014 ratios(min)=1.000,1.018
+n=8 LUN:row old.js=0.639 new.js=0.695 ratios(med)=1.000,1.088 ratios(min)=1.000,1.088
+n=8 LUT:row old.js=0.716 new.js=0.725 ratios(med)=1.000,1.013 ratios(min)=1.000,1.010
+n=8 RUN:row old.js=0.617 new.js=0.641 ratios(med)=1.000,1.039 ratios(min)=1.000,1.048
+n=8 RUT:row old.js=0.497 new.js=0.581 ratios(med)=1.000,1.169 ratios(min)=1.000,1.169
+n=64 LUN old.js=132.325 new.js=132.26 ratios(med)=1.000,1.000 ratios(min)=1.000,1.001
+n=64 LLN old.js=181.147 new.js=181.978 ratios(med)=1.000,1.005 ratios(min)=1.000,1.001
+n=64 LUT old.js=182.648 new.js=182.458 ratios(med)=1.000,0.999 ratios(min)=1.000,0.999
+n=64 LUC old.js=186.813 new.js=186.231 ratios(med)=1.000,0.997 ratios(min)=1.000,0.999
+n=64 RUN old.js=185.215 new.js=185.122 ratios(med)=1.000,0.999 ratios(min)=1.000,1.000
+n=64 RUT old.js=130.046 new.js=136.084 ratios(med)=1.000,1.046 ratios(min)=1.000,1.040
+n=64 RLT old.js=180.643 new.js=183.051 ratios(med)=1.000,1.013 ratios(min)=1.000,1.014
+n=64 LLT old.js=132.59 new.js=132.411 ratios(med)=1.000,0.999 ratios(min)=1.000,0.997
+n=64 RLN old.js=132.569 new.js=129.823 ratios(med)=1.000,0.979 ratios(min)=1.000,0.994
+n=64 LUN:row old.js=135.379 new.js=134.28 ratios(med)=1.000,0.992 ratios(min)=1.000,1.000
+n=64 LLN:row old.js=181.527 new.js=182.188 ratios(med)=1.000,1.004 ratios(min)=1.000,1.001
+n=64 LUT:row old.js=180.863 new.js=180.398 ratios(med)=1.000,0.997 ratios(min)=1.000,0.995
+n=64 RUN:row old.js=181.455 new.js=185.684 ratios(med)=1.000,1.023 ratios(min)=1.000,1.001
+n=64 RUT:row old.js=130.903 new.js=135.33 ratios(med)=1.000,1.034 ratios(min)=1.000,1.033
+n=64 LLT:row old.js=131.951 new.js=132.282 ratios(med)=1.000,1.003 ratios(min)=1.000,1.000
+n=64 RLN:row old.js=131.738 new.js=131.63 ratios(med)=1.000,0.999 ratios(min)=1.000,1.000
+
+## Shipped kernel vs old, n = 512 (first, lower-load part of the run; min ratio is the reliable column)
+n=512 LUN old.js=217854.667 new.js=234751 ratios(med)=1.000,1.078 ratios(min)=1.000,0.896
+n=512 LLN old.js=149275.584 new.js=154320.958 ratios(med)=1.000,1.034 ratios(min)=1.000,0.989
+n=512 LUT old.js=108942.5 new.js=109445.041 ratios(med)=1.000,1.005 ratios(min)=1.000,0.975
+n=512 LUC old.js=101433.042 new.js=100624.459 ratios(med)=1.000,0.992 ratios(min)=1.000,1.003
+n=512 RUN old.js=116507.958 new.js=120556.208 ratios(med)=1.000,1.035 ratios(min)=1.000,0.990
+n=512 RUT old.js=64932.584 new.js=66106.875 ratios(med)=1.000,1.018 ratios(min)=1.000,1.018
+n=512 RLT old.js=110139.792 new.js=111196.666 ratios(med)=1.000,1.010 ratios(min)=1.000,1.010
+n=512 LLT old.js=63499.459 new.js=63506.792 ratios(med)=1.000,1.000 ratios(min)=1.000,0.998
+n=512 RLN old.js=65742.75 new.js=65169.75 ratios(med)=1.000,0.991 ratios(min)=1.000,1.007
+n=512 LUN:row old.js=64919.166 new.js=64513.125 ratios(med)=1.000,0.994 ratios(min)=1.000,0.984
+n=512 LLN:row old.js=422215.834 new.js=410588.208 ratios(med)=1.000,0.972 ratios(min)=1.000,0.406
+n=512 LUT:row old.js=148444.75 new.js=147809.167 ratios(med)=1.000,0.996 ratios(min)=1.000,0.921
+n=512 RUN:row old.js=121814.792 new.js=128603.875 ratios(med)=1.000,1.056 ratios(min)=1.000,0.989
+n=512 RUT:row old.js=67970.333 new.js=67436.917 ratios(med)=1.000,0.992 ratios(min)=1.000,0.999
+
+## Outward branches: zero signs (X8(c)), prev = shipped base.js before the fix, cur = with it
+In-tile save of each block's input and a zero-part flag; a flagged block is solved again in the reference order.
+(A first version with copyBlock + hasZeroPart passes per block cost +37% RLN / +28% LLT at n=8, +8-11% at n=64.)
+n=8 RLN prev.js=0.527 cur3.js=0.577 ratios(med)=1.000,1.095 ratios(min)=1.000,1.123
+n=8 LLT prev.js=0.632 cur3.js=0.647 ratios(med)=1.000,1.024 ratios(min)=1.000,1.019
+n=8 LLC prev.js=0.629 cur3.js=0.648 ratios(med)=1.000,1.030 ratios(min)=1.000,1.029
+n=64 RLN prev.js=135.316 cur3.js=138.653 ratios(med)=1.000,1.025 ratios(min)=1.000,1.024
+n=64 LLT prev.js=139.476 cur3.js=142.139 ratios(med)=1.000,1.019 ratios(min)=1.000,1.020
+n=64 LLC prev.js=138.835 cur3.js=141.918 ratios(med)=1.000,1.022 ratios(min)=1.000,1.022
+n=512 RLN prev.js=64609.125 cur3.js=64809.625 ratios(med)=1.000,1.003 ratios(min)=1.000,1.005
+n=512 LLT prev.js=61994.875 cur3.js=63082.125 ratios(med)=1.000,1.018 ratios(min)=1.000,1.011
+n=512 LLC prev.js=63183.458 cur3.js=63074.334 ratios(med)=1.000,0.998 ratios(min)=1.000,0.992
+Other branches (shared rem/odd-column loops gained a zero flag): n=8 and 64 LUN/LUT/RUN/RUT within 1.5%.

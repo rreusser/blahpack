@@ -1,12 +1,18 @@
-// Correctness gate: v1-tiled vs v0-reference over a case matrix spanning
-// side/uplo, layouts (col/row/general/negative strides for A, B, C),
-// non-square shapes, remainders, and alpha/beta special values. The tiled
-// kernel reorders summation, so the gate is the backward-error tier
-// (docs/optimization-policy.md): elementwise comparison at a tolerance
-// scaled to the reduction length. Also verifies A and B are never written
-// (bit-identical storage before/after).
+// Correctness gate: the shipped kernel (lib/blas/dsymm/lib/base.js) vs
+// v0-reference, compared bit for bit over the FULL C storage (padding too),
+// over a case matrix spanning side/uplo, layouts (col/row/general/negative
+// strides for A, B, C), non-square shapes, the 4x4 tiles and their leftover
+// rows/columns, the one-pass (M <= 128) and two-pass left-side kernels, K-panel
+// boundaries (the symmetric dimension above 256), the MC/NC blocks, and
+// alpha/beta special values. The kernel keeps the reference's order of
+// operations on every branch (ticket 0133). Also verifies A and B are never
+// written (bit-identical storage before/after). variants/v1-tiled.js is the
+// earlier kernel, which reordered the sums (backward-error tier); it is kept
+// for the benchmarks only.
+//
+// Usage: node check.mjs
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-tiled.js';
+import v1 from '../../lib/blas/dsymm/lib/base.js';
 
 function rand( n ) {
 	const a = new Float64Array( n );
@@ -27,6 +33,7 @@ let failures = 0;
 const dims = [ 0, 1, 2, 3, 4, 5, 7, 8, 12, 17, 33 ];
 const shapes = [];
 for ( const M of dims ) for ( const N of dims ) shapes.push( [ M, N ] );
+shapes.push( [ 133, 6 ], [ 6, 133 ], [ 261, 5 ], [ 5, 261 ], [ 9, 70 ], [ 70, 9 ] );
 
 // Stride styles, instantiated per-matrix with its own dims:
 const styles = {
@@ -65,10 +72,9 @@ for ( const [ M, N ] of shapes ) {
 					v0( side, uplo, M, N, alpha, Aa.data, sa1, sa2, Aa.off, Bb.data, sb1, sb2, Bb.off, beta, C0, sc1, sc2, Cc.off );
 					v1( side, uplo, M, N, alpha, Aa.data, sa1, sa2, Aa.off, Bb.data, sb1, sb2, Bb.off, beta, C1, sc1, sc2, Cc.off );
 					ncases += 1;
-					const tol = 1.0e-14 * Math.max( 4, Math.max( M, N ) );
 					let bad = -1;
 					for ( let i = 0; i < C0.length; i++ ) {
-						if ( !( Math.abs( C0[ i ] - C1[ i ] ) <= tol * Math.max( 1.0, Math.abs( C0[ i ] ) ) ) ) { bad = i; break; }
+						if ( !Object.is( C0[ i ], C1[ i ] ) ) { bad = i; break; }
 					}
 					if ( bad >= 0 ) {
 						failures += 1;

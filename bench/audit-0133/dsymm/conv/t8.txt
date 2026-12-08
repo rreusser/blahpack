@@ -1,0 +1,14 @@
+1 512 LU col old 3.509e+4
+1 512 LU col conv 3.563e+4
+2 512 LU col old 3.242e+4
+2 512 LU col conv 3.519e+4
+3 512 LU col old 3.222e+4
+3 512 LU col conv 3.366e+4
+4 512 LU col old 3.469e+4
+4 512 LU col conv 3.989e+4
+5 512 LU col old 4.165e+4
+5 512 LU col conv 3.823e+4
+6 512 LU col old 3.547e+4
+6 512 LU col conv 3.528e+4
+7 512 LU col old 3.364e+4
+7 512 LU col conv 3.503e+4

@@ -3535,3 +3535,29 @@ Keep entries short. Newest first.
 - **Fix**: choose each length by `trans`, as dgbmv does.
 - **Bug class**: `wrapper` — an operand length that depends on a flag, computed for one flag value.
 - **Where else**: every `<routine>.js` that calls `stride2offset` for a vector whose length depends on `trans` or `side` (the replay length audit covers them once a fixture has M != N and a negative stride for each flag value).
+
+## 2026-12-08 — NaN-poisoned padding hid dropped and misplaced offsets in ztrmm, ztrsm and dtrmm, because a stray read of NaN sent the call to the reference-order fallback, which gave the right answer; found by whole-file value mutants on ticket 0133's conversion
+
+- **Found by**: `node bin/value-mutants.mjs --check <k>` over the whole base.js (the agents had run `--changed`, which only mutates changed lines). Survivors included `pa = oa + k*ea1 + (k+1)*ea2` with `k + 1` dropped (ztrmm, dtrmm: the triangle scan's far corner) and a deleted `oa += ( MM - 1 ) * ( ea1 + ea2 )` (ztrsm).
+- **Reproduce**: real and complex scalar, dense, every layout. ztrmm left/no-transpose with a single Inf in A at (1,5) or (5,1) (fixtures `a_inf_*` in lib/blas/ztrmm and lib/blas/dtrmm): with A's unread storage poisoned by NaN the mutant passes; with it filled by 0.5 the mutant misses the Inf, the tiled path computes 0*Inf = NaN where the reference skips, and five cases fail. ztrsm: test "with finite storage before and around A, reads only A's triangle".
+- **Root cause**: since ticket 0156 these kernels scan A (and B) for Inf/NaN and, on finding one, run a reference-order fallback that is correct for every input. A wrong index that lands in the NaN poison makes the scan report non-finite, and the fallback then produces the correct result, so the bug is silent. The poison that makes most out-of-bounds reads loud makes these quiet.
+- **Fix**: tests only. The zero-skip and reference-order tests run each layout twice, with the unread storage poisoned by NaN and by a finite value (0.5); a finite-storage test for A in ztrsm and dtrsm; fixtures with a lone Inf at the scan's last entry along a row and a column.
+- **Bug class**: `harness` — a defensive fallback that converts the harness's loud failure (NaN read) into a correct result.
+- **Where else**: any base.js with a non-finite scan routing to a reference path (`grep -ln "hasNonFinite\|referenceOrder" lib/*/*/lib/base.js`): its layout tests need a finite-poison run too. Run value mutants over the whole file after any rewrite, never only `--changed`.
+
+## 2026-12-08 — on a branch that keeps a reordered sum, the summing order alone gave a zero the wrong sign (`-0 - (-0)` is +0, `-0 - (+0 + -0)` is -0), on top of the dropped zero skips; ztrsm, dtrsm, dsyr2k; ticket 0133
+
+- **Found by**: gfortran comparison with zero-heavy data (`ZEROS=1`, `ZH=1`: entries from {±0, ±1, ±2} so every product and sum is exact and only order and skips decide signs) while converting the kernels under CONVENTIONS X8, whose (c) counts signed-zero propagation as behavior that a kept divergence may not change.
+- **Reproduce**: real and complex scalar, dense. ztrsm (left, lower, transpose), where the reference has no skip: before the fix 1 of 1332 zero-heavy cases had a zero of the wrong sign; (right, lower, no-transpose) 9. dtrsm: 6924 of 11840 under `ZH=1`. dsyr2k no-transpose: 145 by default, 3169 with -0 in C. Fixtures `*_zeros_*`, `*_real_*`, `*_zsign`, `*_negzero` in lib/blas/{ztrsm,dtrsm,dsyr2k} fail on the old code.
+- **Root cause**: a reordered sum is "rounding only" for nonzero results; an exactly-zero result's sign is decided by the order of the signed-zero additions and by the reference's skips, so it is behavior.
+- **Fix**: each kernel flags tiles whose result holds an exact zero (checked as it stores) and recomputes those entries (or re-solves the block) in the reference's order with its skips. Cost on random data within noise; ztrsm's kept branches +2-10% at n = 8; dsyr2k on zero-heavy data 1.6x at n <= 64.
+- **Bug class**: `fidelity` — a "rounding-level" divergence that changes a sign.
+- **Where else**: any kernel or LAPACK routine that keeps a reordered sum (dnrm2/dznrm2 return a norm, which is never -0); ticket 0133's list of kept divergences.
+
+## 2026-12-08 — a fused reference-order tile in dsyr2k fell into a V8 on-stack-replacement / deoptimization loop and ran 2.5-7x slower at random; ticket 0133
+
+- **Found by**: timing the exact dsyr2k kernel during the ticket 0133 conversion: interleaved runs of the same build were bimodal.
+- **Root cause**: V8 repeatedly on-stack-replaced and deoptimized the hot tile loop while it sat inside the large driver function.
+- **Fix**: moving the hot tile into its own function. (That kernel was not shipped: dsyr2k no-transpose stays in its two-pass order.)
+- **Bug class**: `performance`.
+- **Where else**: any converted kernel whose timing is bimodal between runs; check for the hot loop inlined in a large function before concluding the order costs speed.

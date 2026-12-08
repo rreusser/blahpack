@@ -1,0 +1,29 @@
+{
+  "name": "refOrder_rlnn_3x1",
+  "side": "R",
+  "uplo": "L",
+  "transa": "N",
+  "diag": "N",
+  "M": 3,
+  "N": 1,
+  "lda": 2,
+  "seed": 1988,
+  "zmode": 0,
+  "alpha": [
+    "3FE6666666666666"
+  ],
+  "A": [
+    "401FFFBFFFFFE700",
+    "3F5000000F000000"
+  ],
+  "B0": [
+    "BFC6D2DA7EEDA5B5",
+    "3FD2F93CDBE5F27A",
+    "BFD6F5772A6DEAEE"
+  ],
+  "B": [
+    "BF8FF43E9A306887",
+    "3F9A90572156AAE5",
+    "BFA01259F59A829D"
+  ]
+}

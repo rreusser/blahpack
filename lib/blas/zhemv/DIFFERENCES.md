@@ -11,15 +11,14 @@ its row-update and its mirrored `conj(A[l,i])` column-reduction use. The
 conjugation is applied on exactly one of the two uses via a sign flip on the
 imaginary part, hoisted out of the inner loop.
 
-- **Verification tier**: backward error (the fused traversal reorders the
-  summation; see `docs/optimization-policy.md`). Gated against the preserved
-  reference kernel at rel. tol. `1e-13*max(4,N)` over the FULL `y` storage
-  across 2592 cases in `bench/zhemv-opt/check.mjs` — both triangles, complex
-  `alpha`/`beta` in {0, 1, general}, strided/offset/negative-stride `x` and
-  `y`, and `N` spanning the 4-wide remainder.
-  Documented for users in the README (module JSDoc Notes, 'Known divergence
-  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
-  found it could be made exact and chose to document it instead.
+- **Verification tier**: bit-identical. Blocking changes only which loads
+  serve which updates: each `y[i]` still receives its terms one at a time in
+  the reference's order (`(y + t*Re(a_jj)) + alpha*temp2` on the diagonal,
+  then the column terms left to right), and each `temp2` is summed from zero
+  in the reference's order. Both triangles and every layout of `A` match
+  gfortran bit for bit; the Fortran `refOrder_*` fixtures pin it, and
+  `bench/zhemv-opt/check.mjs` compares the shipped kernel against the
+  preserved reference kernel bit for bit (ticket 0133).
 - **Real-diagonal semantic preserved exactly**: the reference references only
   `DBLE(A(j,j))` on the diagonal. The optimized kernel reads only the real
   part of each stored diagonal element and ignores the stored imaginary part.

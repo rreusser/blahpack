@@ -1,10 +1,15 @@
-// Correctness gate: v1-blocked vs v0-reference over a case matrix spanning all
-// 24 (side, uplo, transa in {N,T,C}, diag) combos, col/row/general/negative
-// strides for A and B, remainder shapes, and complex-alpha special values.
+// Correctness gate: the shipped kernel (lib/blas/ztrsm/lib/base.js) vs
+// v0-reference over a case matrix spanning all 24 (side, uplo, transa in
+// {N,T,C}, diag) combos, col/row/general/negative strides for A and B,
+// remainder shapes, and complex-alpha special values.
 //
-// The blocked kernel reorders summation, so the gate is the backward-error
-// tier (docs/optimization-policy.md): elementwise comparison over the full B
-// storage at a NaN-aware relative tolerance scaled to the substitution length.
+// The kernel keeps the reference's order of operations (ticket 0133) except
+// on (left, lower, transpose/conjugate-transpose) and (right, lower,
+// no-transpose), which keep the 2x2 tile's order (lib/blas/ztrsm/lib/index.js
+// Notes). Those are compared elementwise over the full B storage at a
+// NaN-aware relative tolerance scaled to the substitution length (the
+// backward-error tier, docs/optimization-policy.md); every other branch bit
+// for bit.
 // The unstored triangle of A -- and the diagonal when diag='unit' -- is
 // poisoned with NaN so any forbidden read propagates and fails the comparison,
 // and A's backing buffer is bit-compared before/after to prove A is never
@@ -12,7 +17,7 @@
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-blocked.js';
+import v1 from '../../lib/blas/ztrsm/lib/base.js';
 
 function rand() {
 	return ( 2.0 * Math.random() ) - 1.0;
@@ -105,8 +110,15 @@ function run( label, side, uplo, transa, diag, M, N, alpha, A, sa, B0, B1, sb, t
 	}
 	const b0 = reinterpretView( B0 );
 	const b1 = reinterpretView( B1 );
+	const exact = !( uplo === 'lower' && ( side === 'left' ) !== ( transa === 'no-transpose' ) );
 	let bad = -1;
 	for ( let i = 0; i < b0.length; i++ ) {
+		if ( exact ) {
+			if ( !Object.is( b0[ i ], b1[ i ] ) ) {
+				bad = i; break;
+			}
+			continue;
+		}
 		if ( !( Math.abs( b0[ i ] - b1[ i ] ) <= tol * Math.max( 1.0, Math.abs( b0[ i ] ) ) ) ) {
 			if ( Number.isNaN( b0[ i ] ) && Number.isNaN( b1[ i ] ) ) { continue; }
 			bad = i; break;

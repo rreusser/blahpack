@@ -2,6 +2,7 @@ program test_dsymv
   use test_utils
   implicit none
   double precision :: a(25), x(20), y(20)
+  integer :: seed
 
   ! Test 1: uplo='U', basic — N=4, alpha=1, beta=0, incx=1, incy=1
   ! Symmetric matrix (upper triangle stored):
@@ -121,5 +122,121 @@ program test_dsymv
   call begin_test('negative_stride')
   call print_array('y', y, 3)
   call end_test()
+
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Sizes reach the kernel's four-column blocks, the 4x4
+  ! diagonal corners and the N % 4 remainders; from N = 128 a row-major A is
+  ! walked along its rows in strips of 512 columns, so N = 130 reaches the
+  ! row walks and N = 517 and 1030 cross strip boundaries (with a partial
+  ! last strip and leftover rows). Data mixes magnitudes 2^-12..2^12 with
+  ! near-cancelling +-(1 + k*2^-30). Inputs are generated at run time and
+  ! printed as IEEE bits with the result (with the seed; large cases print
+  ! only the seed). The whole lda-by-N array is filled; only the stored
+  ! triangle is referenced.
+  seed = 101
+  call run_case('refOrder_u_7', 'U', 7, 1, 1, 0.7d0, 0.3d0, seed)
+  seed = 138
+  call run_case('refOrder_l_7', 'L', 7, 1, 1, 0.7d0, 0.3d0, seed)
+  seed = 175
+  call run_case('refOrder_u_12', 'U', 12, 1, 1, -1.25d0, -0.5d0, seed)
+  seed = 212
+  call run_case('refOrder_l_12', 'L', 12, 1, 1, -1.25d0, -0.5d0, seed)
+  seed = 249
+  call run_case('refOrder_u_9_neg', 'U', 9, -1, 2, 0.375d0, 2.0d0, seed)
+  seed = 286
+  call run_case('refOrder_l_9_neg', 'L', 9, 2, -1, 0.375d0, 2.0d0, seed)
+  seed = 323
+  call run_case('refOrder_u_1', 'U', 1, 1, 1, 1.5d0, 0.0d0, seed)
+  seed = 360
+  call run_case('refOrder_l_6', 'L', 6, 1, -1, 1.0d0, 1.0d0, seed)
+  seed = 397
+  call run_case('refOrder_u_130', 'U', 130, 1, 1, 0.7d0, 0.3d0, seed)
+  seed = 434
+  call run_case('refOrder_l_130', 'L', 130, 1, 1, 0.7d0, 0.3d0, seed)
+  seed = 471
+  call run_case('refOrder_u_517', 'U', 517, 1, 1, -1.25d0, 1.0d0, seed)
+  seed = 508
+  call run_case('refOrder_l_517', 'L', 517, 1, 1, -1.25d0, 1.0d0, seed)
+  seed = 545
+  call run_case('refOrder_u_1030_neg', 'U', 1030, -1, 2, 0.375d0, 0.0d0, seed)
+  seed = 582
+  call run_case('refOrder_l_1030_neg', 'L', 1030, 2, -1, 0.375d0, 0.0d0, seed)
+
+contains
+
+  subroutine fill(arr, n, seed)
+    integer, intent(in) :: n
+    double precision, intent(out) :: arr(n)
+    integer, intent(inout) :: seed
+    integer :: k, e
+    double precision :: u
+    do k = 1, n
+      seed = int(mod(int(seed, 8) * 16807_8, 2147483647_8))
+      u = dble(seed) / 2147483647.0d0
+      select case (mod(seed / 3, 4))
+      case (0)
+        e = mod(seed / 7, 25) - 12
+        arr(k) = (u - 0.5d0) * 2.0d0**e
+      case (1)
+        arr(k) = 1.0d0 + dble(mod(seed, 97)) * 2.0d0**(-30)
+      case (2)
+        arr(k) = -(1.0d0 + dble(mod(seed, 89)) * 2.0d0**(-30))
+      case default
+        arr(k) = u - 0.5d0
+      end select
+    end do
+  end subroutine
+
+  subroutine run_case(name, uplo, n, incx, incy, alpha, beta, seed)
+    character(*), intent(in) :: name
+    character, intent(in) :: uplo
+    integer, intent(in) :: n, incx, incy
+    double precision, intent(in) :: alpha, beta
+    integer, intent(inout) :: seed
+    double precision, allocatable :: aa(:), xx(:), yy(:)
+    integer :: lda, nx, ny, seed0
+    lda = n + 1
+    nx = 1 + (n - 1) * abs(incx)
+    ny = 1 + (n - 1) * abs(incy)
+    allocate(aa(lda * n), xx(nx), yy(ny))
+    seed0 = seed
+    call fill(aa, lda * n, seed)
+    call fill(xx, nx, seed)
+    call fill(yy, ny, seed)
+    call begin_test(name)
+    call print_char('uplo', uplo)
+    call print_int('N', n)
+    call print_int('lda', lda)
+    call print_int('incx', incx)
+    call print_int('incy', incy)
+    call print_int('seed', seed0)
+    call print_bits('alpha', (/ alpha /), 1)
+    call print_bits('beta', (/ beta /), 1)
+    ! Large cases omit the inputs: the tests regenerate them from the seed.
+    if (lda * n <= 400) then
+      call print_bits('A', aa, lda * n)
+      call print_bits('x', xx, nx)
+      call print_bits('y0', yy, ny)
+    end if
+    call dsymv(uplo, n, alpha, aa, lda, xx, incx, beta, yy, incy)
+    call print_bits('y', yy, ny)
+    call end_test()
+    deallocate(aa, xx, yy)
+  end subroutine
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

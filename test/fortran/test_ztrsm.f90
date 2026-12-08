@@ -757,7 +757,195 @@ program test_ztrsm
     end do
   end do
 
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Every side x uplo x transa, non-unit and unit. The order
+  ! of the triangle (M on the left, N on the right) reaches the 2x2 row tiles
+  ! and the odd row; the other dimension reaches the first 1x2 column block,
+  ! the 1x4 blocks, a 1x2 block after them and the odd last column. A is
+  ! diagonally dominant: fill*2^-10 off the diagonal, +-(8 + fill*2^-12) +
+  ! i*fill*2^-12 on it; B is fill, which mixes magnitudes 2^-12..2^12 with
+  ! near-cancelling +-(1 + k*2^-30). Inputs are generated at run time from
+  ! `seed` (printed as IEEE bits for the small cases); the result is printed
+  ! as IEEE bits.
+  call run_case('refOrder_lunn_7x9', 'L', 'U', 'N', 'N', 7, 9, 0.7d0, 0.3d0, 101, 0)
+  call run_case('refOrder_lunn_10x11', 'L', 'U', 'N', 'N', 10, 11, 1.0d0, 0.0d0, 138, 0)
+  call run_case('refOrder_lunn_33x17', 'L', 'U', 'N', 'N', 33, 17, -1.25d0, 0.5d0, 175, 0)
+  call run_case('refOrder_lunu_6x13', 'L', 'U', 'N', 'U', 6, 13, 0.375d0, -1.0d0, 212, 0)
+  call run_case('refOrder_lutn_7x9', 'L', 'U', 'T', 'N', 7, 9, 0.7d0, 0.3d0, 249, 0)
+  call run_case('refOrder_lutn_10x11', 'L', 'U', 'T', 'N', 10, 11, 1.0d0, 0.0d0, 286, 0)
+  call run_case('refOrder_lutn_33x17', 'L', 'U', 'T', 'N', 33, 17, -1.25d0, 0.5d0, 323, 0)
+  call run_case('refOrder_lutu_6x13', 'L', 'U', 'T', 'U', 6, 13, 0.375d0, -1.0d0, 360, 0)
+  call run_case('refOrder_lucn_7x9', 'L', 'U', 'C', 'N', 7, 9, 0.7d0, 0.3d0, 397, 0)
+  call run_case('refOrder_lucn_10x11', 'L', 'U', 'C', 'N', 10, 11, 1.0d0, 0.0d0, 434, 0)
+  call run_case('refOrder_lucn_33x17', 'L', 'U', 'C', 'N', 33, 17, -1.25d0, 0.5d0, 471, 0)
+  call run_case('refOrder_lucu_6x13', 'L', 'U', 'C', 'U', 6, 13, 0.375d0, -1.0d0, 508, 0)
+  call run_case('refOrder_llnn_7x9', 'L', 'L', 'N', 'N', 7, 9, 0.7d0, 0.3d0, 545, 0)
+  call run_case('refOrder_llnn_10x11', 'L', 'L', 'N', 'N', 10, 11, 1.0d0, 0.0d0, 582, 0)
+  call run_case('refOrder_llnn_33x17', 'L', 'L', 'N', 'N', 33, 17, -1.25d0, 0.5d0, 619, 0)
+  call run_case('refOrder_llnu_6x13', 'L', 'L', 'N', 'U', 6, 13, 0.375d0, -1.0d0, 656, 0)
+  call run_case('refOrder_lltn_7x9', 'L', 'L', 'T', 'N', 7, 9, 0.7d0, 0.3d0, 693, 0)
+  call run_case('refOrder_lltn_10x11', 'L', 'L', 'T', 'N', 10, 11, 1.0d0, 0.0d0, 730, 0)
+  call run_case('refOrder_lltn_33x17', 'L', 'L', 'T', 'N', 33, 17, -1.25d0, 0.5d0, 767, 0)
+  call run_case('refOrder_lltu_6x13', 'L', 'L', 'T', 'U', 6, 13, 0.375d0, -1.0d0, 804, 0)
+  call run_case('refOrder_llcn_7x9', 'L', 'L', 'C', 'N', 7, 9, 0.7d0, 0.3d0, 841, 0)
+  call run_case('refOrder_llcn_10x11', 'L', 'L', 'C', 'N', 10, 11, 1.0d0, 0.0d0, 878, 0)
+  call run_case('refOrder_llcn_33x17', 'L', 'L', 'C', 'N', 33, 17, -1.25d0, 0.5d0, 915, 0)
+  call run_case('refOrder_llcu_6x13', 'L', 'L', 'C', 'U', 6, 13, 0.375d0, -1.0d0, 952, 0)
+  call run_case('refOrder_runn_9x7', 'R', 'U', 'N', 'N', 9, 7, 0.7d0, 0.3d0, 989, 0)
+  call run_case('refOrder_runn_11x10', 'R', 'U', 'N', 'N', 11, 10, 1.0d0, 0.0d0, 1026, 0)
+  call run_case('refOrder_runn_17x33', 'R', 'U', 'N', 'N', 17, 33, -1.25d0, 0.5d0, 1063, 0)
+  call run_case('refOrder_runu_13x6', 'R', 'U', 'N', 'U', 13, 6, 0.375d0, -1.0d0, 1100, 0)
+  call run_case('refOrder_rutn_9x7', 'R', 'U', 'T', 'N', 9, 7, 0.7d0, 0.3d0, 1137, 0)
+  call run_case('refOrder_rutn_11x10', 'R', 'U', 'T', 'N', 11, 10, 1.0d0, 0.0d0, 1174, 0)
+  call run_case('refOrder_rutn_17x33', 'R', 'U', 'T', 'N', 17, 33, -1.25d0, 0.5d0, 1211, 0)
+  call run_case('refOrder_rutu_13x6', 'R', 'U', 'T', 'U', 13, 6, 0.375d0, -1.0d0, 1248, 0)
+  call run_case('refOrder_rucn_9x7', 'R', 'U', 'C', 'N', 9, 7, 0.7d0, 0.3d0, 1285, 0)
+  call run_case('refOrder_rucn_11x10', 'R', 'U', 'C', 'N', 11, 10, 1.0d0, 0.0d0, 1322, 0)
+  call run_case('refOrder_rucn_17x33', 'R', 'U', 'C', 'N', 17, 33, -1.25d0, 0.5d0, 1359, 0)
+  call run_case('refOrder_rucu_13x6', 'R', 'U', 'C', 'U', 13, 6, 0.375d0, -1.0d0, 1396, 0)
+  call run_case('refOrder_rlnn_9x7', 'R', 'L', 'N', 'N', 9, 7, 0.7d0, 0.3d0, 1433, 0)
+  call run_case('refOrder_rlnn_11x10', 'R', 'L', 'N', 'N', 11, 10, 1.0d0, 0.0d0, 1470, 0)
+  call run_case('refOrder_rlnn_17x33', 'R', 'L', 'N', 'N', 17, 33, -1.25d0, 0.5d0, 1507, 0)
+  call run_case('refOrder_rlnu_13x6', 'R', 'L', 'N', 'U', 13, 6, 0.375d0, -1.0d0, 1544, 0)
+  call run_case('refOrder_rltn_9x7', 'R', 'L', 'T', 'N', 9, 7, 0.7d0, 0.3d0, 1581, 0)
+  call run_case('refOrder_rltn_11x10', 'R', 'L', 'T', 'N', 11, 10, 1.0d0, 0.0d0, 1618, 0)
+  call run_case('refOrder_rltn_17x33', 'R', 'L', 'T', 'N', 17, 33, -1.25d0, 0.5d0, 1655, 0)
+  call run_case('refOrder_rltu_13x6', 'R', 'L', 'T', 'U', 13, 6, 0.375d0, -1.0d0, 1692, 0)
+  call run_case('refOrder_rlcn_9x7', 'R', 'L', 'C', 'N', 9, 7, 0.7d0, 0.3d0, 1729, 0)
+  call run_case('refOrder_rlcn_11x10', 'R', 'L', 'C', 'N', 11, 10, 1.0d0, 0.0d0, 1766, 0)
+  call run_case('refOrder_rlcn_17x33', 'R', 'L', 'C', 'N', 17, 33, -1.25d0, 0.5d0, 1803, 0)
+  call run_case('refOrder_rlcu_13x6', 'R', 'L', 'C', 'U', 13, 6, 0.375d0, -1.0d0, 1840, 0)
+  call run_case('refOrder_lltn_1x3', 'L', 'L', 'T', 'N', 1, 3, 0.7d0, 0.3d0, 1877, 0)
+  call run_case('refOrder_lltn_2x1', 'L', 'L', 'T', 'N', 2, 1, -1.25d0, 0.5d0, 1914, 0)
+  call run_case('refOrder_rlnn_3x1', 'R', 'L', 'N', 'N', 3, 1, 0.7d0, 0.3d0, 1951, 0)
+  call run_case('refOrder_rlnn_1x2', 'R', 'L', 'N', 'N', 1, 2, -1.25d0, 0.5d0, 1988, 0)
+  call run_case('refOrder_lunn_1x3', 'L', 'U', 'N', 'N', 1, 3, 0.7d0, 0.3d0, 2025, 0)
+  call run_case('refOrder_lunn_2x1', 'L', 'U', 'N', 'N', 2, 1, -1.25d0, 0.5d0, 2062, 0)
+  call run_case('refOrder_rucn_3x1', 'R', 'U', 'C', 'N', 3, 1, 0.7d0, 0.3d0, 2099, 0)
+  call run_case('refOrder_rucn_1x2', 'R', 'U', 'C', 'N', 1, 2, -1.25d0, 0.5d0, 2136, 0)
+
+  ! zmode 1: two in five doubles of A and B are +-0 (the diagonal stays
+  ! +-(8 + ...)), so the reference's skips of a (0,0) B(K,J) (left, no
+  ! transpose) and of a (0,0) A(K,J) (right) decide the signs of zero results.
+  call run_case('refOrder_lunn_zeros_9x6', 'L', 'U', 'N', 'N', 9, 6, 0.7d0, 0.3d0, 3001, 1)
+  call run_case('refOrder_llnu_zeros_8x7', 'L', 'L', 'N', 'U', 8, 7, 1.0d0, 0.0d0, 3038, 1)
+  call run_case('refOrder_lutn_zeros_7x5', 'L', 'U', 'T', 'N', 7, 5, -1.25d0, 0.5d0, 3075, 1)
+  call run_case('refOrder_runn_zeros_9x6', 'R', 'U', 'N', 'N', 9, 6, 1.0d0, 0.0d0, 3112, 1)
+  call run_case('refOrder_rutn_zeros_7x8', 'R', 'U', 'T', 'N', 7, 8, 0.375d0, -1.0d0, 3149, 1)
+  call run_case('refOrder_rlcn_zeros_6x9', 'R', 'L', 'C', 'N', 6, 9, 1.0d0, 0.0d0, 3186, 1)
+  ! zmode 2: as zmode 1, with every imaginary part of A and B +0 (real data),
+  ! so the imaginary parts of the results are zeros whose signs the skips decide.
+  call run_case('refOrder_lunn_real_9x6', 'L', 'U', 'N', 'N', 9, 6, 1.0d0, 0.0d0, 3223, 2)
+  call run_case('refOrder_runn_real_9x6', 'R', 'U', 'N', 'N', 9, 6, 1.0d0, 0.0d0, 3260, 2)
+  call run_case('refOrder_rutn_real_7x8', 'R', 'U', 'T', 'N', 7, 8, -0.5d0, 0.0d0, 3297, 2)
+  call run_case('refOrder_rlcu_real_6x9', 'R', 'L', 'C', 'U', 6, 9, 1.0d0, 0.0d0, 3334, 2)
+  ! Outward branches (2x2 tile order kept): zero results take the reference's signs
+  call run_case('refOrder_lltn_zeros_9x6', 'L', 'L', 'T', 'N', 9, 6, 1.0d0, 0.0d0, 3371, 1)
+  call run_case('refOrder_llcu_zeros_8x7', 'L', 'L', 'C', 'U', 8, 7, 0.75d0, -0.25d0, 3408, 1)
+  call run_case('refOrder_rlnn_zeros_7x9', 'R', 'L', 'N', 'N', 7, 9, 1.0d0, 0.0d0, 3445, 1)
+  call run_case('refOrder_llcn_real_9x6', 'L', 'L', 'C', 'N', 9, 6, -1.0d0, 0.0d0, 3482, 2)
+  call run_case('refOrder_lltu_real_9x6', 'L', 'L', 'T', 'U', 9, 6, 1.0d0, 0.0d0, 3519, 2)
+  call run_case('refOrder_rlnu_real_7x8', 'R', 'L', 'N', 'U', 7, 8, 1.0d0, 0.0d0, 3556, 2)
+  ! A zero result only in the second column of a 2x2 tile, the odd top row, the odd last column
+  call run_case('refOrder_lltn_zeros_5x4', 'L', 'L', 'T', 'N', 5, 4, 1.0d0, 0.0d0, 3964, 1)
+  call run_case('refOrder_rlnn_zeros_3x3', 'R', 'L', 'N', 'N', 3, 3, 1.0d0, 0.0d0, 3763, 1)
+  call run_case('refOrder_rlnn_zeros_3x3_b', 'R', 'L', 'N', 'N', 3, 3, 1.0d0, 0.0d0, 3799, 1)
+
 contains
+
+  subroutine fill(arr, n, seed, zmode)
+    integer, intent(in) :: n, zmode
+    double precision, intent(out) :: arr(n)
+    integer, intent(inout) :: seed
+    integer :: k, e
+    double precision :: u
+    do k = 1, n
+      seed = int(mod(int(seed, 8) * 16807_8, 2147483647_8))
+      u = dble(seed) / 2147483647.0d0
+      if (zmode >= 1 .and. mod(seed / 5, 5) < 2) then
+        if (mod(seed, 2) == 0) then
+          arr(k) = 0.0d0
+        else
+          arr(k) = -0.0d0
+        end if
+        cycle
+      end if
+      select case (mod(seed / 3, 4))
+      case (0)
+        e = mod(seed / 7, 25) - 12
+        arr(k) = (u - 0.5d0) * 2.0d0**e
+      case (1)
+        arr(k) = 1.0d0 + dble(mod(seed, 97)) * 2.0d0**(-30)
+      case (2)
+        arr(k) = -(1.0d0 + dble(mod(seed, 89)) * 2.0d0**(-30))
+      case default
+        arr(k) = u - 0.5d0
+      end select
+    end do
+  end subroutine
+
+  ! Fills A (K-by-K, lda = K + 1, K = M on the left, N on the right) and then
+  ! B (M-by-N, ldb = M) from `seed`, two doubles per complex element, scales A
+  ! as described above, runs ZTRSM and prints all of B.
+  subroutine run_case(name, side, uplo, transa, diag, m, n, alr, ali, seed0, zmode)
+    character(*), intent(in) :: name
+    character, intent(in) :: side, uplo, transa, diag
+    integer, intent(in) :: m, n, seed0, zmode
+    double precision, intent(in) :: alr, ali
+    double precision, allocatable :: ar(:), br(:)
+    complex*16, allocatable :: aa(:), bb(:)
+    complex*16 :: al(1)
+    integer :: k, lda, i, j, p, seed
+    seed = seed0
+    k = merge(m, n, side == 'L')
+    lda = k + 1
+    allocate(ar(2 * lda * k), br(2 * m * n), aa(lda * k), bb(m * n))
+    call fill(ar, 2 * lda * k, seed, zmode)
+    call fill(br, 2 * m * n, seed, zmode)
+    if (zmode == 2) then
+      ar(2:2 * lda * k:2) = 0.0d0
+      br(2:2 * m * n:2) = 0.0d0
+    end if
+    do j = 1, k
+      do i = 1, lda
+        p = 2 * (i + (j - 1) * lda) - 1
+        if (i == j) then
+          ar(p) = 8.0d0 + ar(p) * 2.0d0**(-12)
+          if (mod(i, 2) == 0) ar(p) = -ar(p)
+          ar(p + 1) = ar(p + 1) * 2.0d0**(-12)
+        else
+          ar(p) = ar(p) * 2.0d0**(-10)
+          ar(p + 1) = ar(p + 1) * 2.0d0**(-10)
+        end if
+      end do
+    end do
+    do j = 1, lda * k
+      aa(j) = dcmplx(ar(2 * j - 1), ar(2 * j))
+    end do
+    do j = 1, m * n
+      bb(j) = dcmplx(br(2 * j - 1), br(2 * j))
+    end do
+    al(1) = dcmplx(alr, ali)
+    call begin_test(name)
+    call print_char('side', side)
+    call print_char('uplo', uplo)
+    call print_char('transa', transa)
+    call print_char('diag', diag)
+    call print_int('M', m)
+    call print_int('N', n)
+    call print_int('lda', lda)
+    call print_int('seed', seed0)
+    call print_int('zmode', zmode)
+    call print_zbits('alpha', al, 1)
+    if (lda * k + m * n <= 200) then
+      call print_zbits('A', aa, lda * k)
+      call print_zbits('B0', bb, m * n)
+    end if
+    call ztrsm(side, uplo, transa, diag, m, n, al(1), aa, lda, bb, m)
+    call print_zbits('B', bb, m * n)
+    call end_test()
+    deallocate(ar, br, aa, bb)
+  end subroutine
 
   subroutine setup_zero_skip(kind, a, b, pinf, dnan, nz)
     integer, intent(in) :: kind

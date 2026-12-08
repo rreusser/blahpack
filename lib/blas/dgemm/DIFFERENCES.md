@@ -23,19 +23,47 @@ We also have `LEARNINGS.integrated.md` which does not exist in stdlib.
 
 ---
 
-## [SIGNATURE] base.js -- Different Algorithm
+## [OPTIMIZATION] base.js -- 4x4 register-tiled, cache-blocked kernel
 
-**Stdlib**: Uses a highly optimized implementation with:
-- `@stdlib/ndarray/base/assert/is-row-major` for layout detection
-- `@stdlib/blas/base/ddot` (ndarray) for dot-product inner kernel
-- `@stdlib/ndarray/base/unary-tiling-block-size` for cache-blocking
-- Helper functions: `isTransposed()`, `zeros()`, `scal()`, `naive()`, `blocked()`
-- Loop-tiling / blocked matrix multiplication for cache performance
+The reference (BLAS 3.12.1 `dgemm.f`) uses an axpy form when `op(A) = A`
+(NN, NT) and a dot-product form when `op(A) = A**T` (TN, TT). Our `base.js`
+keeps those two forms and their per-element order, and runs each as a 4x4
+register-tiled kernel with MC x NC x KC (128 x 64 x 256) cache blocking:
 
-**Ours**: Direct Fortran-to-JS translation with four explicit nested-loop
-branches (notA/notB, notA/transB, transA/notB, transA/transB). No loop
-tiling, no ddot kernel, no cache-blocking. This is a faithful port of the
-reference BLAS but will be slower for large matrices.
+- **Axpy form (`op(A) = A`).** Each element of `C` starts as `beta*C` (zero
+  when `beta = 0`), then gains `temp*A(i,l)` for `l = 1..K` in turn, with
+  `temp = alpha*op(B)(l,j)`, as in the reference. A 4x4 tile of `C` is loaded
+  into registers; `temp` for the tile's four columns is computed once per
+  K-panel into a fixed 256-term buffer (module scope, not workspace) and
+  reused by every row tile, or formed in the tile when the row block has
+  fewer than 16 tile rows (where packing would not pay for itself). Between
+  K-panels `C` is stored and reloaded, which is exact.
+- **Dot form (`op(A) = A**T`).** Each 4x4 tile sums `A(l,i)*op(B)(l,j)` from
+  zero over `l = 1..K`, then forms `alpha*temp` (when `beta = 0`) or
+  `alpha*temp + beta*C`. Across K-panels the partial sums wait in a fixed
+  MC x NC buffer (module scope, not workspace), so the sum is unchanged.
+- The transpose is folded into effective row/column strides (`ar`, `ak`,
+  `bk`, `bn`), so one code path per form covers both `transb` values and any
+  storage layout. Row/column remainders fall to scalar loops in the same
+  order. The quick returns and `K = 0` match the reference: with `K = 0` and
+  `op(A) = A**T` the reference still forms `alpha*0 (+ beta*C)`, which can
+  change the sign of a zero or give NaN for a non-finite `alpha` (ticket
+  0158).
+
+- **Verification tier**: bit-identical. Every transpose combination,
+  `alpha`/`beta` class (zero, one, general; `K = 0`) and storage layout of
+  `A`, `B` and `C` (column-major, row-major, negative and general strides)
+  matches gfortran's `dgemm` (`-O2 -ffp-contract=off`) bit for bit, including
+  K across panel boundaries, M and N across the MC/NC blocks, and Inf/NaN
+  inputs (ticket 0133; `bench/audit-0133/dgemm/conv/check.mjs`). Pinned in CI
+  by the `refOrder_*` fixtures in `test/test.strided.js`, run in four layouts
+  each; `bench/dgemm-opt/check.mjs` compares the kernel with
+  `variants/v0-reference.js` bit for bit.
+- **Speed**: parity with the earlier dot-form-only kernel at n = 64 and 512
+  (within noise; NN/NT up to ~10% faster at 512), about 15% slower at n = 8
+  for NN/NT, where forming `alpha*op(B)` per term costs more than the one
+  `alpha` per element of the dot form (`bench/audit-0133/dgemm/conv/`). The
+  kernel is still about 4x faster than the reference loop nests.
 
 ---
 
@@ -158,9 +186,9 @@ reference, no JSDoc examples, no BLAS-style call signature.
 are split across `test.js`, `test.dgemm.js`, `test.ndarray.js`. Each test
 file loads individual JSON fixtures from `test/fixtures/`.
 
-**Ours**: Uses `node:test` + `node:assert/strict`. Single `test/test.js`
-loads JSONL from a shared fixtures directory. Uses custom `assertClose`
-and `assertArrayClose` helpers for floating-point comparison.
+**Ours**: Uses `node:test` + `node:assert/strict`, with per-case JSON
+fixtures in `test/fixtures/` generated from the Fortran reference. Results
+are compared exactly (`assertReference` for IEEE bits).
 
 ---
 

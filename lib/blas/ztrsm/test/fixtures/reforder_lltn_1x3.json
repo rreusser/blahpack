@@ -1,0 +1,38 @@
+{
+  "name": "refOrder_lltn_1x3",
+  "side": "L",
+  "uplo": "L",
+  "transa": "T",
+  "diag": "N",
+  "M": 1,
+  "N": 3,
+  "lda": 2,
+  "seed": 1877,
+  "zmode": 0,
+  "alpha": [
+    "3FE6666666666666",
+    "3FD3333333333333"
+  ],
+  "A": [
+    "401FFFE0F0AEB982",
+    "3F195F14FDF2BE2A",
+    "BF2D49A768BA934E",
+    "3EA8B919A7717234"
+  ],
+  "B0": [
+    "BFDFBCBFF6FF7980",
+    "406F210F017E421E",
+    "BFF0000006800000",
+    "BFF0000011800000",
+    "BFDD7B3A62FAF675",
+    "3FF0000009C00000"
+  ],
+  "B": [
+    "C022C3966AA687DC",
+    "4035C5B129AA290B",
+    "BFA999E52E6F4CCE",
+    "BFC0000A82D2DC36",
+    "BFB3EB2656595156",
+    "3FB1FA722352B436"
+  ]
+}

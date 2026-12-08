@@ -1,0 +1,16 @@
+512 LU col old 1.736e+5 new 1.537e+5 ratio 0.892
+512 LU row old 1.359e+5 new 1.300e+5 ratio 0.961
+512 LL col old 1.285e+5 new 1.227e+5 ratio 0.957
+512 LL row old 1.357e+5 new 1.291e+5 ratio 0.973
+512 RU col old 1.348e+5 new 1.249e+5 ratio 0.963
+512 RU row old 1.291e+5 new 1.247e+5 ratio 0.983
+512 RL col old 1.398e+5 new 1.301e+5 ratio 0.935
+512 RL row old 1.382e+5 new 1.415e+5 ratio 1.024
+512 LU col old 1.311e+5 new 1.285e+5 ratio 0.981
+512 LU row old 1.326e+5 new 1.277e+5 ratio 0.968
+512 LL col old 1.274e+5 new 1.201e+5 ratio 0.940
+512 LL row old 1.263e+5 new 1.235e+5 ratio 0.975
+512 RU col old 1.277e+5 new 1.262e+5 ratio 0.957
+512 RU row old 1.254e+5 new 1.241e+5 ratio 0.988
+512 RL col old 1.257e+5 new 1.234e+5 ratio 0.969
+512 RL row old 1.278e+5 new 1.341e+5 ratio 0.986

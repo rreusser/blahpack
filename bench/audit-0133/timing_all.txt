@@ -1,0 +1,16 @@
+dtrmm all a=0.7 n=8 ref=0.505 current=0.178 proto=0.206 cur/ref=0.352 proto/cur=1.157
+dtrmm all a=0.7 n=32 ref=22.983 current=4.948 proto=5.508 cur/ref=0.215 proto/cur=1.113
+dtrmm all a=0.7 n=128 ref=1411.090 current=270.083 proto=278.845 cur/ref=0.191 proto/cur=1.032
+dtrmm all a=0.7 n=512 ref=85143.344 current=17426.984 proto=18041.734 cur/ref=0.205 proto/cur=1.035
+dtrsm all a=0.7 n=8 ref=0.549 current=0.253 proto=0.250 cur/ref=0.461 proto/cur=0.988
+dtrsm all a=0.7 n=32 ref=24.158 current=7.971 proto=7.901 cur/ref=0.330 proto/cur=0.991
+dtrsm all a=0.7 n=128 ref=1458.691 current=412.257 proto=409.927 cur/ref=0.283 proto/cur=0.994
+dtrsm all a=0.7 n=512 ref=88238.776 current=25176.547 proto=25271.651 cur/ref=0.285 proto/cur=1.004
+ztrmm all a=0.7 n=8 ref=0.678 current=0.444 proto=0.499 cur/ref=0.655 proto/cur=1.124
+ztrmm all a=0.7 n=32 ref=33.242 current=16.165 proto=17.111 cur/ref=0.486 proto/cur=1.059
+ztrmm all a=0.7 n=128 ref=2141.706 current=941.487 proto=971.336 cur/ref=0.440 proto/cur=1.032
+ztrmm all a=0.7 n=512 ref=131003.992 current=59368.342 proto=60243.529 cur/ref=0.453 proto/cur=1.015
+ztrsm all a=0.7 n=8 ref=0.900 current=0.742 proto=0.831 cur/ref=0.824 proto/cur=1.120
+ztrsm all a=0.7 n=32 ref=36.386 current=25.483 proto=25.502 cur/ref=0.700 proto/cur=1.001
+ztrsm all a=0.7 n=128 ref=2149.200 current=1666.162 proto=1386.106 cur/ref=0.775 proto/cur=0.832
+ztrsm all a=0.7 n=512 ref=131375.879 current=103445.542 proto=89549.158 cur/ref=0.787 proto/cur=0.866

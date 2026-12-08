@@ -1,0 +1,6 @@
+ztrmm LUN a=0.7 n=128 current=941.375 proto=936.770 proto/cur=0.995
+ztrmm LUN a=0.7 n=512 current=59205.791 proto=57774.958 proto/cur=0.976
+ztrmm RUN a=0.7 n=128 current=943.789 proto=972.264 proto/cur=1.030
+ztrmm RUN a=0.7 n=512 current=59839.625 proto=57593.709 proto/cur=0.962
+ztrmm LUC a=0.7 n=128 current=941.385 proto=971.997 proto/cur=1.033
+ztrmm LUC a=0.7 n=512 current=59408.791 proto=57714.375 proto/cur=0.971

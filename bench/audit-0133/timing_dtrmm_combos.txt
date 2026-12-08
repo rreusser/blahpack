@@ -1,0 +1,8 @@
+dtrmm LUN a=0.7 n=128 current=271.020 proto=280.624 proto/cur=1.035
+dtrmm LUN a=0.7 n=512 current=18106.292 proto=17928.125 proto/cur=0.990
+dtrmm RUN a=0.7 n=128 current=272.043 proto=277.710 proto/cur=1.021
+dtrmm RUN a=0.7 n=512 current=18352.333 proto=19013.167 proto/cur=1.036
+dtrmm RLT a=0.7 n=128 current=270.539 proto=281.580 proto/cur=1.041
+dtrmm RLT a=0.7 n=512 current=19415.167 proto=18773.167 proto/cur=0.967
+dtrmm LUT a=0.7 n=128 current=271.169 proto=268.952 proto/cur=0.992
+dtrmm LUT a=0.7 n=512 current=16662.083 proto=16532.875 proto/cur=0.992

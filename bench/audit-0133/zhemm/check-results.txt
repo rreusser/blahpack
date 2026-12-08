@@ -1,0 +1,140 @@
+== ref (seed 555, exact mixed arithmetic)
+  left/lower alpha=0   runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/9256
+  left/lower beta=0    runs    64  bit-mismatch     0  value-mismatch     0  doubles 0/50680
+  left/lower           runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/301856
+  left/upper alpha=0   runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/10416
+  left/upper beta=0    runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/5456
+  left/upper           runs   500  bit-mismatch     0  value-mismatch     0  doubles 0/333088
+  right/lower alpha=0  runs    76  bit-mismatch     0  value-mismatch     0  doubles 0/21168
+  right/lower beta=0   runs    60  bit-mismatch     4  value-mismatch     0  doubles 4/11240  bits e.g. M=3 N=1 a=1,0 b=0,0 lay=col,col,col: (2,0)im js=0000000000000000 f=8000000000000000
+  right/lower          runs   452  bit-mismatch    48  value-mismatch    48  doubles 220/320088  value e.g. M=9 N=1 a=0.3,-0.7 b=-0.3657455379143357,-21941136.375 lay=col,col,col: (0,0)re js=414f2b1b440e7753 f=414f2b1b440e7752
+  right/upper alpha=0  runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/48384
+  right/upper beta=0   runs    48  bit-mismatch     0  value-mismatch     0  doubles 0/16640
+  right/upper          runs   480  bit-mismatch    40  value-mismatch    40  doubles 76/314168  value e.g. M=7 N=1 a=-0.2556348270736635,-8112080.3828125 b=1,0 lay=col,col,col: (1,0)re js=4245c8662da458f4 f=4245c8662da458f3
+  TOTAL runs 2352, bit-mismatching 92, value-mismatching 88 (cases 588)
+== current (seed 555, exact mixed arithmetic)
+  left/lower alpha=0   runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/9256
+  left/lower beta=0    runs    64  bit-mismatch    60  value-mismatch    60  doubles 35588/50680  value e.g. M=3 N=7 a=-0.7661352478899062,-4 b=0,0 lay=col,col,col: (1,0)re js=c1950e61dc310c9e f=c1950e61dc310ca0
+  left/lower           runs   468  bit-mismatch   416  value-mismatch   416  doubles 213652/301856  value e.g. M=8 N=1 a=0,1 b=-0.0019050269984290935,0.0016553448076592758 lay=col,col,col: (1,0)re js=c160c31b07824067 f=c160c31b07824068
+  left/upper alpha=0   runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/10416
+  left/upper beta=0    runs    44  bit-mismatch    24  value-mismatch    24  doubles 2892/5456  value e.g. M=7 N=7 a=0,0.23192562302574515 b=0,0 lay=col,col,col: (0,0)im js=428005b435e2b51b f=428005b435e2b51c
+  left/upper           runs   500  bit-mismatch   444  value-mismatch   444  doubles 208552/333088  value e.g. M=5 N=1 a=0,0.00006850989893791848 b=0,1 lay=col,col,col: (0,0)re js=c190765f9f1132a5 f=c190765f9f1132a4
+  right/lower alpha=0  runs    76  bit-mismatch     0  value-mismatch     0  doubles 0/21168
+  right/lower beta=0   runs    60  bit-mismatch    52  value-mismatch    48  doubles 4880/11240  value e.g. M=2 N=4 a=6,-0.7559901904314756 b=0,0 lay=col,col,col: (0,0)re js=4169903cb11771a8 f=4169903cb11771a7
+  right/lower          runs   452  bit-mismatch   412  value-mismatch   412  doubles 114696/320088  value e.g. M=1 N=17 a=-1,0 b=0,1 lay=col,col,col: (0,1)re js=c304588df68fe67d f=c304588df68fe67c
+  right/upper alpha=0  runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/48384
+  right/upper beta=0   runs    48  bit-mismatch    44  value-mismatch    44  doubles 3624/16640  value e.g. M=14 N=7 a=-1,0 b=0,0 lay=col,col,col: (6,2)im js=c1375e2e3e008c8d f=c1375e2e3e008c8f
+  right/upper          runs   480  bit-mismatch   424  value-mismatch   424  doubles 220900/314168  value e.g. M=1 N=13 a=-1,0 b=7102306.15234375,177.67126524448395 lay=col,col,col: (0,0)re js=c3a2f3b524c6987b f=c3a2f3b524c6987a
+  TOTAL runs 2352, bit-mismatching 1876, value-mismatching 1872 (cases 588)
+== proto (seed 555, exact mixed arithmetic)
+  left/lower alpha=0   runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/9256
+  left/lower beta=0    runs    64  bit-mismatch     0  value-mismatch     0  doubles 0/50680
+  left/lower           runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/301856
+  left/upper alpha=0   runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/10416
+  left/upper beta=0    runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/5456
+  left/upper           runs   500  bit-mismatch     0  value-mismatch     0  doubles 0/333088
+  right/lower alpha=0  runs    76  bit-mismatch     0  value-mismatch     0  doubles 0/21168
+  right/lower beta=0   runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/11240
+  right/lower          runs   452  bit-mismatch     0  value-mismatch     0  doubles 0/320088
+  right/upper alpha=0  runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/48384
+  right/upper beta=0   runs    48  bit-mismatch     0  value-mismatch     0  doubles 0/16640
+  right/upper          runs   480  bit-mismatch     0  value-mismatch     0  doubles 0/314168
+  TOTAL runs 2352, bit-mismatching 0, value-mismatching 0 (cases 588)
+== ref (seed 555, componentwise mixed arithmetic)
+  left/lower alpha=0   runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/9256
+  left/lower beta=0    runs    64  bit-mismatch     0  value-mismatch     0  doubles 0/50680
+  left/lower           runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/301856
+  left/upper alpha=0   runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/10416
+  left/upper beta=0    runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/5456
+  left/upper           runs   500  bit-mismatch     0  value-mismatch     0  doubles 0/333088
+  right/lower alpha=0  runs    76  bit-mismatch     0  value-mismatch     0  doubles 0/21168
+  right/lower beta=0   runs    60  bit-mismatch     4  value-mismatch     0  doubles 4/11240  bits e.g. M=3 N=1 a=1,0 b=0,0 lay=col,col,col: (2,0)im js=0000000000000000 f=8000000000000000
+  right/lower          runs   452  bit-mismatch    48  value-mismatch    48  doubles 220/320088  value e.g. M=9 N=1 a=0.3,-0.7 b=-0.3657455379143357,-21941136.375 lay=col,col,col: (0,0)re js=414f2b1b440e7753 f=414f2b1b440e7752
+  right/upper alpha=0  runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/48384
+  right/upper beta=0   runs    48  bit-mismatch     0  value-mismatch     0  doubles 0/16640
+  right/upper          runs   480  bit-mismatch    40  value-mismatch    40  doubles 76/314168  value e.g. M=7 N=1 a=-0.2556348270736635,-8112080.3828125 b=1,0 lay=col,col,col: (1,0)re js=4245c8662da458f4 f=4245c8662da458f3
+  TOTAL runs 2352, bit-mismatching 92, value-mismatching 88 (cases 588)
+== current (seed 555, componentwise mixed arithmetic)
+  left/lower alpha=0   runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/9256
+  left/lower beta=0    runs    64  bit-mismatch    60  value-mismatch    60  doubles 35588/50680  value e.g. M=3 N=7 a=-0.7661352478899062,-4 b=0,0 lay=col,col,col: (1,0)re js=c1950e61dc310c9e f=c1950e61dc310ca0
+  left/lower           runs   468  bit-mismatch   416  value-mismatch   416  doubles 213652/301856  value e.g. M=8 N=1 a=0,1 b=-0.0019050269984290935,0.0016553448076592758 lay=col,col,col: (1,0)re js=c160c31b07824067 f=c160c31b07824068
+  left/upper alpha=0   runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/10416
+  left/upper beta=0    runs    44  bit-mismatch    24  value-mismatch    24  doubles 2892/5456  value e.g. M=7 N=7 a=0,0.23192562302574515 b=0,0 lay=col,col,col: (0,0)im js=428005b435e2b51b f=428005b435e2b51c
+  left/upper           runs   500  bit-mismatch   444  value-mismatch   444  doubles 208552/333088  value e.g. M=5 N=1 a=0,0.00006850989893791848 b=0,1 lay=col,col,col: (0,0)re js=c190765f9f1132a5 f=c190765f9f1132a4
+  right/lower alpha=0  runs    76  bit-mismatch     0  value-mismatch     0  doubles 0/21168
+  right/lower beta=0   runs    60  bit-mismatch    52  value-mismatch    48  doubles 4880/11240  value e.g. M=2 N=4 a=6,-0.7559901904314756 b=0,0 lay=col,col,col: (0,0)re js=4169903cb11771a8 f=4169903cb11771a7
+  right/lower          runs   452  bit-mismatch   412  value-mismatch   412  doubles 114696/320088  value e.g. M=1 N=17 a=-1,0 b=0,1 lay=col,col,col: (0,1)re js=c304588df68fe67d f=c304588df68fe67c
+  right/upper alpha=0  runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/48384
+  right/upper beta=0   runs    48  bit-mismatch    44  value-mismatch    44  doubles 3624/16640  value e.g. M=14 N=7 a=-1,0 b=0,0 lay=col,col,col: (6,2)im js=c1375e2e3e008c8d f=c1375e2e3e008c8f
+  right/upper          runs   480  bit-mismatch   424  value-mismatch   424  doubles 220900/314168  value e.g. M=1 N=13 a=-1,0 b=7102306.15234375,177.67126524448395 lay=col,col,col: (0,0)re js=c3a2f3b524c6987b f=c3a2f3b524c6987a
+  TOTAL runs 2352, bit-mismatching 1876, value-mismatching 1872 (cases 588)
+== proto (seed 555, componentwise mixed arithmetic)
+  left/lower alpha=0   runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/9256
+  left/lower beta=0    runs    64  bit-mismatch     0  value-mismatch     0  doubles 0/50680
+  left/lower           runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/301856
+  left/upper alpha=0   runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/10416
+  left/upper beta=0    runs    44  bit-mismatch     0  value-mismatch     0  doubles 0/5456
+  left/upper           runs   500  bit-mismatch     0  value-mismatch     0  doubles 0/333088
+  right/lower alpha=0  runs    76  bit-mismatch     0  value-mismatch     0  doubles 0/21168
+  right/lower beta=0   runs    60  bit-mismatch     4  value-mismatch     0  doubles 4/11240  bits e.g. M=3 N=1 a=1,0 b=0,0 lay=col,col,col: (2,0)im js=0000000000000000 f=8000000000000000
+  right/lower          runs   452  bit-mismatch     0  value-mismatch     0  doubles 0/320088
+  right/upper alpha=0  runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/48384
+  right/upper beta=0   runs    48  bit-mismatch     0  value-mismatch     0  doubles 0/16640
+  right/upper          runs   480  bit-mismatch     0  value-mismatch     0  doubles 0/314168
+  TOTAL runs 2352, bit-mismatching 4, value-mismatching 0 (cases 588)
+== proto (seed 9001, exact mixed arithmetic)
+  left/lower alpha=0   runs    92  bit-mismatch     0  value-mismatch     0  doubles 0/22560
+  left/lower beta=0    runs    68  bit-mismatch     0  value-mismatch     0  doubles 0/14696
+  left/lower           runs   428  bit-mismatch     0  value-mismatch     0  doubles 0/333184
+  left/upper alpha=0   runs    52  bit-mismatch     0  value-mismatch     0  doubles 0/8768
+  left/upper beta=0    runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/10936
+  left/upper           runs   476  bit-mismatch     0  value-mismatch     0  doubles 0/338504
+  right/lower alpha=0  runs    64  bit-mismatch     0  value-mismatch     0  doubles 0/14872
+  right/lower beta=0   runs    52  bit-mismatch     0  value-mismatch     0  doubles 0/13104
+  right/lower          runs   472  bit-mismatch     0  value-mismatch     0  doubles 0/365936
+  right/upper alpha=0  runs    72  bit-mismatch     0  value-mismatch     0  doubles 0/32944
+  right/upper beta=0   runs    48  bit-mismatch     0  value-mismatch     0  doubles 0/12576
+  right/upper          runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/314128
+  TOTAL runs 2352, bit-mismatching 0, value-mismatching 0 (cases 588)
+== proto (seed 9001, componentwise mixed arithmetic)
+  left/lower alpha=0   runs    92  bit-mismatch     0  value-mismatch     0  doubles 0/22560
+  left/lower beta=0    runs    68  bit-mismatch     0  value-mismatch     0  doubles 0/14696
+  left/lower           runs   428  bit-mismatch     0  value-mismatch     0  doubles 0/333184
+  left/upper alpha=0   runs    52  bit-mismatch     0  value-mismatch     0  doubles 0/8768
+  left/upper beta=0    runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/10936
+  left/upper           runs   476  bit-mismatch     4  value-mismatch     0  doubles 4/338504  bits e.g. M=1 N=6 a=-1,0 b=-1,0 lay=col,col,col: (0,2)re js=8000000000000000 f=0000000000000000
+  right/lower alpha=0  runs    64  bit-mismatch     0  value-mismatch     0  doubles 0/14872
+  right/lower beta=0   runs    52  bit-mismatch     0  value-mismatch     0  doubles 0/13104
+  right/lower          runs   472  bit-mismatch     0  value-mismatch     0  doubles 0/365936
+  right/upper alpha=0  runs    72  bit-mismatch     0  value-mismatch     0  doubles 0/32944
+  right/upper beta=0   runs    48  bit-mismatch     0  value-mismatch     0  doubles 0/12576
+  right/upper          runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/314128
+  TOTAL runs 2352, bit-mismatching 4, value-mismatching 0 (cases 588)
+== proto (seed 5, exact mixed arithmetic)
+  left/lower alpha=0   runs    64  bit-mismatch     0  value-mismatch     0  doubles 0/12744
+  left/lower beta=0    runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/22776
+  left/lower           runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/335592
+  left/upper alpha=0   runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/10400
+  left/upper beta=0    runs    60  bit-mismatch     0  value-mismatch     0  doubles 0/16752
+  left/upper           runs   472  bit-mismatch     0  value-mismatch     0  doubles 0/341552
+  right/lower alpha=0  runs    72  bit-mismatch     0  value-mismatch     0  doubles 0/25440
+  right/lower beta=0   runs    48  bit-mismatch     0  value-mismatch     0  doubles 0/5824
+  right/lower          runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/340664
+  right/upper alpha=0  runs    72  bit-mismatch     0  value-mismatch     0  doubles 0/45352
+  right/upper beta=0   runs    72  bit-mismatch     0  value-mismatch     0  doubles 0/19880
+  right/upper          runs   444  bit-mismatch     0  value-mismatch     0  doubles 0/295160
+  TOTAL runs 2352, bit-mismatching 0, value-mismatching 0 (cases 588)
+== proto (seed 5, componentwise mixed arithmetic)
+  left/lower alpha=0   runs    64  bit-mismatch     0  value-mismatch     0  doubles 0/12744
+  left/lower beta=0    runs    56  bit-mismatch    20  value-mismatch     0  doubles 64/22776  bits e.g. M=7 N=7 a=-0.7734917062334716,-48649487.6875 b=0,0 lay=col,col,col: (3,4)re js=fff0000000000000 f=7ff8000000000000
+  left/lower           runs   468  bit-mismatch   212  value-mismatch     0  doubles 644/335592  bits e.g. M=13 N=2 a=0.5,0 b=-0.7916466989554465,0.000028754776849382324 lay=col,col,col: (1,0)re js=7ff0000000000000 f=7ff8000000000000
+  left/upper alpha=0   runs    56  bit-mismatch     0  value-mismatch     0  doubles 0/10400
+  left/upper beta=0    runs    60  bit-mismatch    24  value-mismatch     0  doubles 76/16752  bits e.g. M=17 N=7 a=0.5,0 b=0,0 lay=col,col,col: (12,5)im js=7ff0000000000000 f=7ff8000000000000
+  left/upper           runs   472  bit-mismatch   216  value-mismatch     0  doubles 812/341552  bits e.g. M=7 N=3 a=0,1 b=0.5,0 lay=col,col,col: (1,2)re js=7ff0000000000000 f=7ff8000000000000
+  right/lower alpha=0  runs    72  bit-mismatch     0  value-mismatch     0  doubles 0/25440
+  right/lower beta=0   runs    48  bit-mismatch     0  value-mismatch     0  doubles 0/5824
+  right/lower          runs   468  bit-mismatch     0  value-mismatch     0  doubles 0/340664
+  right/upper alpha=0  runs    72  bit-mismatch     0  value-mismatch     0  doubles 0/45352
+  right/upper beta=0   runs    72  bit-mismatch     0  value-mismatch     0  doubles 0/19880
+  right/upper          runs   444  bit-mismatch     0  value-mismatch     0  doubles 0/295160
+  TOTAL runs 2352, bit-mismatching 472, value-mismatching 0 (cases 588)

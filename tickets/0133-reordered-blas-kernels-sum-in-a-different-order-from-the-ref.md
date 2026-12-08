@@ -30,6 +30,17 @@ So fixture tests above these kernels need tolerances, and a tolerance cannot tel
 
 - Their fixture tests compare with `max(|expected|, 1)` as the denominator, so the backward errors and error bounds (all near 1e-17) are only checked to 1e-12 or 1e-13 absolute: any value that size passes. Made truly relative, zla_gbrfsx_extended and dla_gbrfsx_extended match their fixtures bit for bit (they call zgbmv and dgbmv, which are not reordered). zla_porfsx_extended (zhemv) and zla_gerfsx_extended (zgemv) do not: Y is one ulp off (porfsx `y[1]` −0.18749999999999994 against −0.1875; gerfsx `Y[0]` in three cases), and the backward error then differs by 20% (6.17e-18 against 5.05e-18; 3.34e-17 against 3.84e-17). This was so before ticket 0144's change as well. That fits the reordered zhemv and zgemv, but was not bisected. Their comparators were left as they were (ticket 0145).
 
+### 2026-12-08: audit of all 20 kernels (`bench/audit-0133/`)
+
+- Every reordered kernel (the 19 above plus dgemm) can get the reference's per-element order back while keeping its tiling. Each has a prototype that matches gfortran bit for bit on every branch, over sizes 0..33, 64 and 129 and several layouts. Reports, prototypes, Fortran drivers and benches are in `bench/audit-0133/`; its README has the table.
+- Large-size cost on a quiet machine (`bench/audit-0133/retime.out`):
+  - none or within 2%: dtrmv, dtrsv, dgemv, zgemv, dsymv, zhemv, dsymm, zhemm, ztrmm, dgemm NN; faster: zgemm NN/NC, dsyrk, zherk, zher2k;
+  - 3-10%, worth tuning before conversion: dtrmm 3%, ztrsm 4-5%, dgemm TT 5% (the dropped K-panels), dtrsm (R,U,T) 7%, dsyr2k 10% at n = 128 (parity at 512);
+  - set by the reference order itself: dtrsm (L,T,L) and (R,N,L) 1.45-1.56x (a row starts only once the row below is solved), dnrm2 2.2x and dznrm2 1.6x (one chain of rounded adds).
+- Real bugs found: dznrm2's combine (ticket 0157), zgemm's missing K = 0 quick return (ticket 0158), zherk's missing zero skip (ticket 0156, reopened).
+- Oracles that are not the reference: `v0-reference.js` of dsymv (upper), zhemv (upper), zgemm, zhemm (side R), dsyr2k (no-transpose), zher2k and dznrm2. Fix each before it gates anything bit for bit.
+- Tests: 162 LAPACK test directories cite this ticket. Nearly all reach several reordered kernels, so a tolerance drops only when all of them are exact. With trsm/trmm alone, 4 can drop theirs (zhetrs2, zpotrs, zsytrs2, ztrtri); 14 more with gemm as well; with gemv alone, 6 more plus zla_gerfsx_extended.
+
 ## Reproduce
 
 ```bash

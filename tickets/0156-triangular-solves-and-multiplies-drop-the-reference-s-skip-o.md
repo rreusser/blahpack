@@ -1,10 +1,9 @@
 ---
 id: 0156
 title: Triangular solves and multiplies drop the reference's skip of a zero B(K,J): an Inf in A gives NaN
-status: resolved
+status: open
 area: base
 opened: 2026-12-07
-resolved: 2026-12-07
 ---
 
 ## Problem
@@ -27,3 +26,7 @@ grep -n "NE.ZERO" data/lapack-3.12.1/BLAS/SRC/{z,d}tr{s,m}m.f data/lapack-3.12.1
 ## Resolution
 
 Fixed in 626ff46fea and d817d7fec7. All 32 reference BLAS routines with a data-dependent zero skip now honor it: 21 already did (now pinned by tests); dtrmv and dtrsv skip per block, and dsyrk and dsyr2k detect a non-finite row through the diagonal, both at no measurable cost; dtrsm, ztrsm, dtrmm and ztrmm scan their inputs for a non-finite value up front and fall back to a reference-order path, which costs about 25-40% at order 8 and about 1% from order 128. Every case is checked bit for bit against Fortran fixtures; layout-invariance and access-logging tests catch a scan that misroutes a call. A documented divergence was tried (59f19944e5) and reverted in favor of exactness.
+
+## Reopened 2026-12-07
+
+zherk was wrongly listed as having no zero skip: zherk.f lines 302 and 326 skip a zero A(J,L) (IF (A(J,L).NE.DCMPLX(ZERO))) in the no-transpose branches. lib/blas/zherk has no skip, so A = [0; Inf], N = 2, K = 1, uplo = 'lower', alpha = beta = 1, C = [(1,0),(2,3);*,(4,0)] gives C(1,0) = (NaN, NaN) where the reference leaves (2, 3). Found by the ticket 0133 audit (2026-12-07); its reference-order zherk prototype has the skip.

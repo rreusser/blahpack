@@ -1,0 +1,90 @@
+== ref
+  NN K=0           runs   116  mismatching runs     0  elems 0/4772
+  NN K>256         runs    20  mismatching runs     0  elems 0/39440
+  NN alpha=0       runs   148  mismatching runs     0  elems 0/28836
+  NN               runs   524  mismatching runs     0  elems 0/186900
+  NT K=0           runs    92  mismatching runs     0  elems 0/2580
+  NT K>256         runs    20  mismatching runs     0  elems 0/39416
+  NT alpha=0       runs   164  mismatching runs     0  elems 0/83520
+  NT               runs   532  mismatching runs     0  elems 0/123040
+  TN K=0           runs   108  mismatching runs     0  elems 0/6716
+  TN K>256         runs    20  mismatching runs     0  elems 0/39300
+  TN alpha=0       runs   148  mismatching runs     0  elems 0/27352
+  TN               runs   532  mismatching runs     0  elems 0/180976
+  TT K=0           runs    96  mismatching runs     0  elems 0/2332
+  TT K>256         runs    20  mismatching runs     0  elems 0/39692
+  TT alpha=0       runs   164  mismatching runs     0  elems 0/25460
+  TT               runs   528  mismatching runs     0  elems 0/185116
+  TOTAL runs 3232, mismatching 0 (cases 808)
+== current
+  NN K=0           runs   116  mismatching runs     0  elems 0/4772
+  NN K>256         runs    20  mismatching runs    20  elems 30744/39440  e.g. M=9 N=4 K=257 a=0.6935011823661625 b=0.1654196260496974 lay=col,col,col: (0,0) js=431c902f4fc5be35 f=431c902f4fc5be3b
+  NN alpha=0       runs   148  mismatching runs     0  elems 0/28836
+  NN               runs   524  mismatching runs   396  elems 28388/186900  e.g. M=4 N=1 K=17 a=1 b=0.5 lay=col,col,col: (0,0) js=419bfc7b499bb3c2 f=419bfc7b499bb3c1
+  NT K=0           runs    92  mismatching runs     0  elems 0/2580
+  NT K>256         runs    20  mismatching runs    20  elems 30872/39416  e.g. M=5 N=7 K=257 a=-1 b=-1 lay=col,col,col: (0,0) js=c3760762d13e7a9a f=c3760762d13e7a9b
+  NT alpha=0       runs   164  mismatching runs     0  elems 0/83520
+  NT               runs   532  mismatching runs   388  elems 24820/123040  e.g. M=7 N=1 K=3 a=1 b=0.5 lay=col,col,col: (4,0) js=bfba8bca1db937c4 f=bfba8bca1db937c0
+  TN K=0           runs   108  mismatching runs    36  elems 88/6716  e.g. M=11 N=9 K=0 a=0.06423361599445343 b=-1 lay=col,col,col: (7,1) js=8000000000000000 f=0000000000000000
+  TN K>256         runs    20  mismatching runs    20  elems 13488/39300  e.g. M=3 N=9 K=257 a=-0.36864037811756134 b=-1 lay=col,col,col: (0,1) js=4261d9344ff7fd3e f=4261d9344ff7fd3d
+  TN alpha=0       runs   148  mismatching runs     0  elems 0/27352
+  TN               runs   532  mismatching runs     0  elems 0/180976
+  TT K=0           runs    96  mismatching runs    28  elems 288/2332  e.g. M=2 N=25 K=0 a=-0.23901476711034775 b=0 lay=col,col,col: (0,0) js=0000000000000000 f=8000000000000000
+  TT K>256         runs    20  mismatching runs    16  elems 13504/39692  e.g. M=8 N=9 K=300 a=0.5 b=-1 lay=col,col,col: (3,0) js=c2a9ddcb83f61cf2 f=c2a9ddcb83f61cf0
+  TT alpha=0       runs   164  mismatching runs     0  elems 0/25460
+  TT               runs   528  mismatching runs     0  elems 0/185116
+  TOTAL runs 3232, mismatching 924 (cases 808)
+== proto
+  NN K=0           runs   116  mismatching runs     0  elems 0/4772
+  NN K>256         runs    20  mismatching runs     0  elems 0/39440
+  NN alpha=0       runs   148  mismatching runs     0  elems 0/28836
+  NN               runs   524  mismatching runs     0  elems 0/186900
+  NT K=0           runs    92  mismatching runs     0  elems 0/2580
+  NT K>256         runs    20  mismatching runs     0  elems 0/39416
+  NT alpha=0       runs   164  mismatching runs     0  elems 0/83520
+  NT               runs   532  mismatching runs     0  elems 0/123040
+  TN K=0           runs   108  mismatching runs     0  elems 0/6716
+  TN K>256         runs    20  mismatching runs     0  elems 0/39300
+  TN alpha=0       runs   148  mismatching runs     0  elems 0/27352
+  TN               runs   532  mismatching runs     0  elems 0/180976
+  TT K=0           runs    96  mismatching runs     0  elems 0/2332
+  TT K>256         runs    20  mismatching runs     0  elems 0/39692
+  TT alpha=0       runs   164  mismatching runs     0  elems 0/25460
+  TT               runs   528  mismatching runs     0  elems 0/185116
+  TOTAL runs 3232, mismatching 0 (cases 808)
+== proto
+  NN K=0           runs    96  mismatching runs     0  elems 0/1916
+  NN K>256         runs    16  mismatching runs     0  elems 0/39076
+  NN alpha=0       runs   168  mismatching runs     0  elems 0/25656
+  NN               runs   528  mismatching runs     0  elems 0/195248
+  NT K=0           runs    96  mismatching runs     0  elems 0/2848
+  NT K>256         runs    16  mismatching runs     0  elems 0/39440
+  NT alpha=0       runs   148  mismatching runs     0  elems 0/33544
+  NT               runs   548  mismatching runs     0  elems 0/191208
+  TN K=0           runs   108  mismatching runs     0  elems 0/4644
+  TN K>256         runs    12  mismatching runs     0  elems 0/39120
+  TN alpha=0       runs   140  mismatching runs     0  elems 0/85800
+  TN               runs   548  mismatching runs     0  elems 0/132732
+  TT K=0           runs   104  mismatching runs     0  elems 0/4000
+  TT K>256         runs    20  mismatching runs     0  elems 0/39224
+  TT alpha=0       runs   156  mismatching runs     0  elems 0/80256
+  TT               runs   528  mismatching runs     0  elems 0/127984
+  TOTAL runs 3232, mismatching 0 (cases 808)
+== proto
+  NN K=0           runs   104  mismatching runs     0  elems 0/7372
+  NN K>256         runs    16  mismatching runs     0  elems 0/39296
+  NN alpha=0       runs   152  mismatching runs     0  elems 0/27892
+  NN               runs   536  mismatching runs     0  elems 0/182572
+  NT K=0           runs   116  mismatching runs     0  elems 0/5148
+  NT K>256         runs    12  mismatching runs     0  elems 0/39120
+  NT alpha=0       runs   148  mismatching runs     0  elems 0/14724
+  NT               runs   532  mismatching runs     0  elems 0/191892
+  TN K=0           runs   104  mismatching runs     0  elems 0/3544
+  TN K>256         runs    16  mismatching runs     0  elems 0/39388
+  TN alpha=0       runs   180  mismatching runs     0  elems 0/33884
+  TN               runs   508  mismatching runs     0  elems 0/178912
+  TT K=0           runs   100  mismatching runs     0  elems 0/3616
+  TT K>256         runs    20  mismatching runs     0  elems 0/39524
+  TT alpha=0       runs   136  mismatching runs     0  elems 0/14252
+  TT               runs   552  mismatching runs     0  elems 0/208228
+  TOTAL runs 3232, mismatching 0 (cases 808)

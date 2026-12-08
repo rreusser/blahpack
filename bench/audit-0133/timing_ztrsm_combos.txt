@@ -1,0 +1,6 @@
+ztrsm LLT a=0.7 n=128 current=978.146 proto=1047.341 proto/cur=1.071
+ztrsm LLT a=0.7 n=512 current=61380.208 proto=63522.667 proto/cur=1.035
+ztrsm RLN a=0.7 n=128 current=962.843 proto=1022.832 proto/cur=1.062
+ztrsm RLN a=0.7 n=512 current=61546.375 proto=64669.333 proto/cur=1.051
+ztrsm RUT a=0.7 n=128 current=962.602 proto=988.405 proto/cur=1.027
+ztrsm RUT a=0.7 n=512 current=61838.333 proto=63276.542 proto/cur=1.023

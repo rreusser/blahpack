@@ -1,11 +1,11 @@
-// usage: node bench.mjs <current|proto|ref> <n> [upper|lower] [no-transpose|transpose] [col|row]
+// usage: node bench.mjs <current|proto|ref|old> <n> [upper|lower] [no-transpose|transpose] [col|row]
 // prints the median microseconds per call over 11 timed batches (non-unit diag, strideX 1; x reset each call).
 const K = 'dtrsv';
 const REPO = '../../..';
 const DIR = '../../../bench/audit-0133/' + K;
 const [ v, ns, uplo = 'upper', trans = 'no-transpose', lay = 'col' ] = process.argv.slice( 2 );
 const n = +ns;
-const file = { current: REPO + '/lib/blas/' + K + '/lib/base.js', ref: REPO + '/bench/' + K + '-opt/variants/v0-reference.js', proto: DIR + '/proto.js' }[ v ];
+const file = { current: REPO + '/lib/blas/' + K + '/lib/base.js', ref: REPO + '/bench/' + K + '-opt/variants/v0-reference.js', proto: DIR + '/proto.js', old: DIR + '/old/base.js' }[ v ];
 const f = ( await import( file ) ).default;
 const A = new Float64Array( n * n );
 for ( let i = 0; i < n * n; i++ ) A[ i ] = ( 2 * Math.random() - 1 ) / n;

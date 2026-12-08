@@ -1,0 +1,3 @@
+op/layout                n        old        cur        bal    new/old
+no-transpose/row      3000       8775       9025       9201      1.049
+transpose/row         3000       9382       9373       9328      0.994

@@ -1,0 +1,7 @@
+col lower transpose 512 old=59.0333 new=60.1028 ratio=1.018
+col lower transpose 2048 old=1002.7500 new=1012.1660 ratio=1.009
+row upper no-transpose 512 old=61.5083 new=61.3917 ratio=.998
+row upper no-transpose 2048 old=1015.7090 new=1012.4590 ratio=.996
+row lower no-transpose 512 old=58.8861 new=59.3028 ratio=1.007
+row lower no-transpose 2048 old=987.9580 new=1000.8750 ratio=1.013
+col upper transpose 2048 old=993.6250 new=1009.1660 ratio=1.015

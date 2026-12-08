@@ -212,8 +212,8 @@ function zgemm( transa, transb, M, N, K, alpha, A, strideA1, strideA2, offsetA, 
 					} else {
 						cR = Cv[ ci ];
 						cI = Cv[ ci + 1 ];
-						Cv[ ci ] = (alphaR * tempR) - (alphaI * tempI) + (betaR * cR) - (betaI * cI);
-						Cv[ ci + 1 ] = (alphaR * tempI) + (alphaI * tempR) + (betaR * cI) + (betaI * cR);
+						Cv[ ci ] = ((alphaR * tempR) - (alphaI * tempI)) + ((betaR * cR) - (betaI * cI));
+						Cv[ ci + 1 ] = ((alphaR * tempI) + (alphaI * tempR)) + ((betaR * cI) + (betaI * cR));
 					}
 				}
 			}
@@ -242,8 +242,8 @@ function zgemm( transa, transb, M, N, K, alpha, A, strideA1, strideA2, offsetA, 
 					} else {
 						cR = Cv[ ci ];
 						cI = Cv[ ci + 1 ];
-						Cv[ ci ] = (alphaR * tempR) - (alphaI * tempI) + (betaR * cR) - (betaI * cI);
-						Cv[ ci + 1 ] = (alphaR * tempI) + (alphaI * tempR) + (betaR * cI) + (betaI * cR);
+						Cv[ ci ] = ((alphaR * tempR) - (alphaI * tempI)) + ((betaR * cR) - (betaI * cI));
+						Cv[ ci + 1 ] = ((alphaR * tempI) + (alphaI * tempR)) + ((betaR * cI) + (betaI * cR));
 					}
 				}
 			}
@@ -356,8 +356,8 @@ function zgemm( transa, transb, M, N, K, alpha, A, strideA1, strideA2, offsetA, 
 					} else {
 						cR = Cv[ ci ];
 						cI = Cv[ ci + 1 ];
-						Cv[ ci ] = (alphaR * tempR) - (alphaI * tempI) + (betaR * cR) - (betaI * cI);
-						Cv[ ci + 1 ] = (alphaR * tempI) + (alphaI * tempR) + (betaR * cI) + (betaI * cR);
+						Cv[ ci ] = ((alphaR * tempR) - (alphaI * tempI)) + ((betaR * cR) - (betaI * cI));
+						Cv[ ci + 1 ] = ((alphaR * tempI) + (alphaI * tempR)) + ((betaR * cI) + (betaI * cR));
 					}
 				}
 			}
@@ -386,8 +386,8 @@ function zgemm( transa, transb, M, N, K, alpha, A, strideA1, strideA2, offsetA, 
 					} else {
 						cR = Cv[ ci ];
 						cI = Cv[ ci + 1 ];
-						Cv[ ci ] = (alphaR * tempR) - (alphaI * tempI) + (betaR * cR) - (betaI * cI);
-						Cv[ ci + 1 ] = (alphaR * tempI) + (alphaI * tempR) + (betaR * cI) + (betaI * cR);
+						Cv[ ci ] = ((alphaR * tempR) - (alphaI * tempI)) + ((betaR * cR) - (betaI * cI));
+						Cv[ ci + 1 ] = ((alphaR * tempI) + (alphaI * tempR)) + ((betaR * cI) + (betaI * cR));
 					}
 				}
 			}
@@ -417,8 +417,8 @@ function zgemm( transa, transb, M, N, K, alpha, A, strideA1, strideA2, offsetA, 
 				} else {
 					cR = Cv[ ci ];
 					cI = Cv[ ci + 1 ];
-					Cv[ ci ] = (alphaR * tempR) - (alphaI * tempI) + (betaR * cR) - (betaI * cI);
-					Cv[ ci + 1 ] = (alphaR * tempI) + (alphaI * tempR) + (betaR * cI) + (betaI * cR);
+					Cv[ ci ] = ((alphaR * tempR) - (alphaI * tempI)) + ((betaR * cR) - (betaI * cI));
+					Cv[ ci + 1 ] = ((alphaR * tempI) + (alphaI * tempR)) + ((betaR * cI) + (betaI * cR));
 				}
 			}
 		}
@@ -447,8 +447,8 @@ function zgemm( transa, transb, M, N, K, alpha, A, strideA1, strideA2, offsetA, 
 				} else {
 					cR = Cv[ ci ];
 					cI = Cv[ ci + 1 ];
-					Cv[ ci ] = (alphaR * tempR) - (alphaI * tempI) + (betaR * cR) - (betaI * cI);
-					Cv[ ci + 1 ] = (alphaR * tempI) + (alphaI * tempR) + (betaR * cI) + (betaI * cR);
+					Cv[ ci ] = ((alphaR * tempR) - (alphaI * tempI)) + ((betaR * cR) - (betaI * cI));
+					Cv[ ci + 1 ] = ((alphaR * tempI) + (alphaI * tempR)) + ((betaR * cI) + (betaI * cR));
 				}
 			}
 		}

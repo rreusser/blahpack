@@ -10,6 +10,29 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
+- `dtrmv`, `dtrsv`: results now match reference BLAS bit for bit for every
+  `uplo`, `trans`, `diag` and storage layout; before, they could differ from
+  it in the last bits, including the sign of a zero result, and column-major
+  and row-major storage of the same matrix could give different bits.
+- `dgemv`, `zgemv`: results now match reference BLAS bit for bit in every
+  storage layout, with and without a transpose; before, they could differ
+  from it in the last bits (except `dgemv`'s transpose of column-major `A`
+  and `zgemv` with column-major `A`), and a row-major transpose could
+  overflow where the reference's sum cancels first. A row-major transpose
+  is also 6 to 9% faster at order 2048.
+- `zgemm`: results now match reference BLAS bit for bit for every
+  `transa`/`transb`, `alpha`/`beta` and storage layout; before, they could
+  differ from it in the last bits, and with `transa = 'no-transpose'` and
+  `K = 0` a zero result could have the wrong sign. With
+  `transa = 'no-transpose'` it is also 9 to 14% faster at order 512.
+- `dsyrk`, `zherk`, `zher2k`: results now match reference BLAS bit for bit
+  on every branch, signed zeros included (for `zherk`'s conjugate transpose,
+  in the reference-exact mode); before, they could differ from it in the
+  last bits, and a zero result could have the wrong sign when `A` held
+  zeros or `beta = 0`. With `trans = 'no-transpose'`, `dsyrk` and `zher2k`
+  are faster at large orders (`dsyrk` about 2x at order 2048, `zher2k` up
+  to 4x for row-major `C` at order 512); `dsyrk` is up to 11% slower at
+  order 64, and both are up to about 20% slower at order 8.
 - **Breaking:** `zlaswp` takes the same arguments as `dlaswp`, in the
   same order and with the same meaning: `zlaswp( order, N, A, LDA, k1, k2,
   inck, IPIV, strideIPIV )` and `zlaswp.strided( N, A, strideA1, strideA2,
@@ -29,6 +52,10 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dgemv`, `zgemv`: with `trans` other than `'no-transpose'`, `M` not equal
+  to `N` and a negative `strideX` or `strideY`, started reading `x` (or
+  writing `y`) at the wrong element, because the offset assumed `x` had `N`
+  entries and `y` had `M`; with a transpose they have `M` and `N`.
 - `dtrmv`: without a transpose, an Inf or NaN in a column of `A` whose entry
   of `x` is zero (or a NaN diagonal there) gave NaN where the reference
   returns a finite result, and a -0 in `x` could come back +0; with a

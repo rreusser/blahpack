@@ -5,6 +5,20 @@ Hermitian rank-2k update `C = alpha*A*B^H + conj(alpha)*B*A^H + beta*C`
 beta REAL, one triangle of C updated. The most register-constrained kernel in
 the complex level-3 family: rank-2k has two product terms per cell.
 
+## Update: reference order (ticket 0133, CONVENTIONS X8)
+
+The shipped kernel now gives the reference's bits. trans=N: the reference's
+untiled loop below N = 28; from 28 up, a 2x2 tile whose entries start from C
+and add `A(i,l)*TEMP1` then `B(i,l)*TEMP2` per step, TEMP1/TEMP2 of two
+columns precomputed per strip of 256 steps in a fixed module-level buffer;
+a strip with a zero pair `A(j,l)`, `B(j,l)` (which the reference skips) and
+any non-finite input take the reference's column loop. trans=C: a 2x2 tile
+with both sums TEMP1 and TEMP2 per entry (16 doubles) and the reference's
+epilogue. Faster than the fused tile below from N = 32 up (trans=N 0.81-0.87x
+at 512 col-major, 0.25x row-major; trans=C 0.77-0.91x), ~1.1-1.17x slower at
+N = 8 trans=N. `check.mjs` compares it with `v0-reference.js` bit for bit.
+The text below describes the earlier, reordered kernel.
+
 ## Result
 
 **Mode-dispatched.** Shipped to `lib/blas/zher2k/lib/base.js`.

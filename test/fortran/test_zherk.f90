@@ -412,7 +412,162 @@ program test_zherk
     call end_test()
   end do
 
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Both uplo and trans; sizes reach the kernel's 2x2 tiles,
+  ! the odd row/column remainders and, for no-transpose, the K-strips of 256
+  ! (K = 257, 300). Data mixes magnitudes 2^-12..2^12 with near-cancelling
+  ! +-(1 + k*2^-30); the *_zeros_* cases also hold many +-0 in A and C, where
+  ! the reference's skip of a zero A(j,l) decides the sign of a zero result.
+  ! Inputs are generated at run time from `seed` (printed as IEEE bits for
+  ! the small cases) and the result is printed as IEEE bits.
+  call run_case('refOrder_un_7x5', 'U', 'N', 7, 5, 0.7d0, 0.3d0, 101, 0)
+  call run_case('refOrder_un_10x9', 'U', 'N', 10, 9, -1.25d0, 0.0d0, 138, 0)
+  call run_case('refOrder_un_33x17', 'U', 'N', 33, 17, 0.375d0, 1.0d0, 175, 0)
+  call run_case('refOrder_un_5x300', 'U', 'N', 5, 300, 1.0d0, -0.5d0, 212, 0)
+  call run_case('refOrder_un_6x257', 'U', 'N', 6, 257, -0.625d0, 2.0d0, 249, 0)
+  call run_case('refOrder_un_1x3', 'U', 'N', 1, 3, 0.7d0, 0.3d0, 266, 0)
+  call run_case('refOrder_ln_7x5', 'L', 'N', 7, 5, 0.7d0, 0.3d0, 286, 0)
+  call run_case('refOrder_ln_10x9', 'L', 'N', 10, 9, -1.25d0, 0.0d0, 323, 0)
+  call run_case('refOrder_ln_33x17', 'L', 'N', 33, 17, 0.375d0, 1.0d0, 360, 0)
+  call run_case('refOrder_ln_5x300', 'L', 'N', 5, 300, 1.0d0, -0.5d0, 397, 0)
+  call run_case('refOrder_ln_6x257', 'L', 'N', 6, 257, -0.625d0, 2.0d0, 434, 0)
+  call run_case('refOrder_ln_2x4', 'L', 'N', 2, 4, 0.7d0, 0.3d0, 471, 0)
+  call run_case('refOrder_uc_7x5', 'U', 'C', 7, 5, 0.7d0, 0.3d0, 508, 0)
+  call run_case('refOrder_uc_10x9', 'U', 'C', 10, 9, -1.25d0, 0.0d0, 545, 0)
+  call run_case('refOrder_uc_33x17', 'U', 'C', 33, 17, 0.375d0, 1.0d0, 582, 0)
+  call run_case('refOrder_lc_7x5', 'L', 'C', 7, 5, 0.7d0, 0.3d0, 619, 0)
+  call run_case('refOrder_lc_10x9', 'L', 'C', 10, 9, -1.25d0, 0.0d0, 656, 0)
+  call run_case('refOrder_lc_9x300', 'L', 'C', 9, 300, 1.0d0, -0.5d0, 693, 0)
+  call run_case('refOrder_un_zeros_9x6', 'U', 'N', 9, 6, 1.0d0, 1.0d0, 730, 1)
+  call run_case('refOrder_ln_zeros_9x6', 'L', 'N', 9, 6, 1.0d0, -1.0d0, 767, 1)
+  call run_case('refOrder_un_zeros_8x3', 'U', 'N', 8, 3, -0.5d0, -1.0d0, 804, 1)
+  call run_case('refOrder_ln_zeros_8x3', 'L', 'N', 8, 3, 2.0d0, 1.0d0, 841, 1)
+  call run_case('refOrder_uc_zeros_9x6', 'U', 'C', 9, 6, 1.0d0, -1.0d0, 878, 1)
+
+  ! zmode 2: as zmode 1, with rows 3 and 6 of A all +-0, so a diagonal entry is a
+  ! zero whose sign the skips decide (C(3,3), C(6,6) are set to zeros). zmode 3: an infinity in A(N,1), the
+  ! last row (the reference's skips decide which entries it reaches).
+  ! Alpha = 0 and K = 0 scale C by beta only.
+  call run_case('refOrder_un_zerorow_9x4', 'U', 'N', 9, 4, 1.0d0, -1.0d0, 915, 2)
+  call run_case('refOrder_ln_zerorow_9x4', 'L', 'N', 9, 4, 0.5d0, 1.0d0, 952, 2)
+  call run_case('refOrder_un_inflast_7x3', 'U', 'N', 7, 3, 0.5d0, 2.0d0, 989, 3)
+  call run_case('refOrder_ln_inflast_7x3', 'L', 'N', 7, 3, 0.5d0, 2.0d0, 1026, 3)
+  call run_case('refOrder_un_alpha0_7x3', 'U', 'N', 7, 3, 0.0d0, 0.5d0, 1063, 0)
+  call run_case('refOrder_ln_alpha0_7x3', 'L', 'N', 7, 3, 0.0d0, -2.0d0, 1100, 0)
+  call run_case('refOrder_uc_alpha0_6x3', 'U', 'C', 6, 3, 0.0d0, 0.0d0, 1137, 0)
+  call run_case('refOrder_lc_alpha0_6x3', 'L', 'C', 6, 3, 0.0d0, 0.0d0, 1174, 0)
+  call run_case('refOrder_ln_k0_6x0', 'L', 'N', 6, 0, 1.0d0, 0.5d0, 1211, 0)
+
 contains
+
+  subroutine fill(arr, n, seed, zmode)
+    integer, intent(in) :: n, zmode
+    double precision, intent(out) :: arr(n)
+    integer, intent(inout) :: seed
+    integer :: k, e
+    double precision :: u
+    do k = 1, n
+      seed = int(mod(int(seed, 8) * 16807_8, 2147483647_8))
+      u = dble(seed) / 2147483647.0d0
+      if (zmode >= 1 .and. zmode <= 2 .and. mod(seed / 5, 5) < 3) then
+        if (mod(seed, 2) == 0) then
+          arr(k) = 0.0d0
+        else
+          arr(k) = -0.0d0
+        end if
+        cycle
+      end if
+      select case (mod(seed / 3, 4))
+      case (0)
+        e = mod(seed / 7, 25) - 12
+        arr(k) = (u - 0.5d0) * 2.0d0**e
+      case (1)
+        arr(k) = 1.0d0 + dble(mod(seed, 97)) * 2.0d0**(-30)
+      case (2)
+        arr(k) = -(1.0d0 + dble(mod(seed, 89)) * 2.0d0**(-30))
+      case default
+        arr(k) = u - 0.5d0
+      end select
+    end do
+  end subroutine
+
+  ! Fills A (lda = rows of A + 1) and then C (ldc = n) from `seed`, two
+  ! doubles per complex element, runs ZHERK and prints all of C. The inputs
+  ! are printed too when A and C together have at most 400 elements.
+  subroutine run_case(name, uplo, trans, n, k, alpha, beta, seed0, zmode)
+    character(*), intent(in) :: name
+    character, intent(in) :: uplo, trans
+    integer, intent(in) :: n, k, seed0, zmode
+    double precision, intent(in) :: alpha, beta
+    double precision, allocatable :: ar(:), cr(:)
+    complex*16, allocatable :: aa(:), cc(:)
+    integer :: nra, nca, lda, j, seed
+    seed = seed0
+    if (trans == 'N') then
+      nra = n
+      nca = k
+    else
+      nra = k
+      nca = n
+    end if
+    lda = nra + 1
+    allocate(ar(2 * max(1, lda * nca)), cr(2 * n * n), aa(max(1, lda * nca)), cc(n * n))
+    call fill(ar, 2 * lda * nca, seed, zmode)
+    call fill(cr, 2 * n * n, seed, zmode)
+    if (zmode == 2) then
+      do j = 0, nca - 1
+        ar(2 * (3 + j * lda) - 1) = 0.0d0
+        ar(2 * (3 + j * lda)) = -0.0d0
+        ar(2 * (6 + j * lda) - 1) = -0.0d0
+        ar(2 * (6 + j * lda)) = 0.0d0
+      end do
+      ! C(3,3) and C(6,6) are zeros: -0 when beta = 1, else +0 (beta*(+0) = -0 for beta < 0)
+      if (beta == 1.0d0) then
+        cr(2 * (3 + 2 * n) - 1) = -0.0d0
+        cr(2 * (6 + 5 * n) - 1) = -0.0d0
+      else
+        cr(2 * (3 + 2 * n) - 1) = 0.0d0
+        cr(2 * (6 + 5 * n) - 1) = 0.0d0
+      end if
+      ! Row 4 of A is (1, 0) then zeros, and beta*C(4,4) = -alpha: C(4,4) cancels to zero
+      do j = 0, nca - 1
+        ar(2 * (4 + j * lda) - 1) = 0.0d0
+        ar(2 * (4 + j * lda)) = 0.0d0
+      end do
+      ar(7) = 1.0d0
+      cr(2 * (4 + 3 * n) - 1) = -alpha / beta
+    else if (zmode == 3) then
+      ar(2 * n - 1) = pinf
+    end if
+    do j = 1, lda * nca
+      aa(j) = dcmplx(ar(2 * j - 1), ar(2 * j))
+    end do
+    do j = 1, n * n
+      cc(j) = dcmplx(cr(2 * j - 1), cr(2 * j))
+    end do
+    call begin_test(name)
+    call print_char('uplo', uplo)
+    call print_char('trans', trans)
+    call print_int('N', n)
+    call print_int('K', k)
+    call print_int('lda', lda)
+    call print_int('seed', seed0)
+    call print_int('zmode', zmode)
+    call print_bits('alpha', (/ alpha /), 1)
+    call print_bits('beta', (/ beta /), 1)
+    if (lda * nca + n * n <= 400) then
+      call print_bits('A', ar, 2 * lda * nca)
+      call print_bits('C0', cr, 2 * n * n)
+    end if
+    call zherk(uplo, trans, n, k, alpha, aa, lda, beta, cc, n)
+    do j = 1, n * n
+      cr(2 * j - 1) = dble(cc(j))
+      cr(2 * j) = dimag(cc(j))
+    end do
+    call print_bits('C', cr, 2 * n * n)
+    call end_test()
+    deallocate(ar, cr, aa, cc)
+  end subroutine
 
   subroutine print_bits(name, arr, n)
     character(*), intent(in) :: name

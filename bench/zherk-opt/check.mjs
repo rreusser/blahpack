@@ -1,23 +1,19 @@
-// Correctness gate: v1-tiled vs v0-reference for zherk over a case matrix
+// Correctness gate: the shipped kernel (lib/blas/zherk/lib/base.js) vs v0-reference for zherk over a case matrix
 // spanning uplo, trans (no-transpose = A*A^H, conjugate-transpose = A^H*A),
 // layouts (col/row/general, for A and C independently), sizes with tile
 // remainders, real alpha/beta in {0,1,general}, offsets, and GARBAGE imaginary
 // parts injected on the stored diagonal of C (the diagonal is real by
 // construction — the kernel must ignore any stored imag there).
 //
-// The tiled kernel reorders the K-summation, so this is the backward-error
-// tier (docs/optimization-policy.md): elementwise comparison over the FULL C
-// storage at a tolerance scaled by K. Comparing the full storage also proves
-// the opposite triangle is never touched.
+// The kernel keeps the reference's order of operations on both branches
+// (ticket 0133), so the comparison is bit for bit (NaN matches NaN) over the
+// FULL C storage, which also proves the opposite triangle is never touched.
+// K = 257 crosses the no-transpose kernel's K-strip of 256.
 //
-// Usage: node check.mjs [variant-file ...]   (default: all non-reference variants)
-import { readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+// Usage: node check.mjs [variant-file ...]   (default: the shipped kernel)
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import v0 from './variants/v0-reference.js';
 
-const __dirname = dirname( fileURLToPath( import.meta.url ) );
 
 function randz( nc ) {
 	const buf = new Float64Array( 2 * Math.max( 1, nc ) );
@@ -47,7 +43,7 @@ function check( v1 ) {
 	let failures = 0;
 	let firstFail = null;
 	for ( const N of dims ) {
-		for ( const K of dims ) {
+		for ( const K of [ ...dims, 257 ] ) {
 			for ( const uplo of [ 'upper', 'lower' ] ) {
 				for ( const trans of [ 'no-transpose', 'conjugate-transpose' ] ) {
 					// A dims: N×K (no-transpose) or K×N (conjugate-transpose)
@@ -77,16 +73,11 @@ function check( v1 ) {
 
 								const f0 = flat( C0 );
 								const f1 = flat( C1 );
-								const tol = 1.0e-13 * Math.max( 4, K );
 								let bad = -1;
 								for ( let i = 0; i < f0.length; i++ ) {
 									const a = f0[ i ];
 									const b = f1[ i ];
-									if ( Number.isNaN( a ) || Number.isNaN( b ) ) {
-										if ( Number.isNaN( a ) !== Number.isNaN( b ) ) { bad = i; break; }
-										continue;
-									}
-									if ( !( Math.abs( a - b ) <= tol * Math.max( 1.0, Math.abs( a ) ) ) ) { bad = i; break; }
+									if ( !Object.is( a, b ) ) { bad = i; break; }
 								}
 								if ( bad >= 0 ) {
 									failures += 1;
@@ -106,9 +97,7 @@ function check( v1 ) {
 
 let files = process.argv.slice( 2 );
 if ( files.length === 0 ) {
-	files = readdirSync( join( __dirname, 'variants' ) )
-		.filter( ( f ) => /\.js$/.test( f ) && f !== 'v0-reference.js' )
-		.sort();
+	files = [ '../../lib/blas/zherk/lib/base.js' ];
 }
 
 let totalFail = 0;

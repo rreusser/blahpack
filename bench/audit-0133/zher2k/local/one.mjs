@@ -1,0 +1,14 @@
+import { makeCases, runFortran } from './harness.mjs';
+import { resolve } from 'node:path';
+import Complex128Array from '../../../../node_modules/@stdlib/array/complex128/lib/index.js';
+import Complex128 from '../../../../node_modules/@stdlib/complex/float64/ctor/lib/index.js';
+const fn = ( await import( resolve( process.argv[ 2 ] ) ) ).default;
+const ci = Number( process.argv[ 3 ] );
+const cases = makeCases( 'zher2k' );
+const c = cases[ ci ];
+runFortran( 'zher2k', [ c ] );
+const A = new Complex128Array( c.A.slice().buffer ), B = new Complex128Array( c.B.slice().buffer ), C = new Complex128Array( c.C.slice().buffer );
+fn( c.up ? 'lower' : 'upper', c.tr ? 'conjugate-transpose' : 'no-transpose', c.N, c.K, new Complex128( c.alpha[ 0 ], c.alpha[ 1 ] ), A, 1, c.nra, 0, B, 1, c.nra, 0, c.beta, C, 1, c.N, 0 );
+const out = new Float64Array( C.buffer );
+console.log( JSON.stringify( { N: c.N, K: c.K, up: c.up, tr: c.tr, alpha: c.alpha, beta: c.beta, A: Array.from( c.A ), B: Array.from( c.B ), C: Array.from( c.C ) } ) );
+for ( let k = 0; k < out.length; k++ ) if ( !Object.is( out[ k ], c.ref[ k ] ) ) console.log( k, out[ k ], c.ref[ k ] );

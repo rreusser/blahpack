@@ -225,11 +225,6 @@ for `null`.
 
 -   `dtrsv()` corresponds to the reference BLAS routine [`DTRSV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dtrsv.f).
 
-### Known divergence from the reference implementation
-
--   The blocked kernel sums updates from zero and subtracts them as one partial sum, or adds four terms together before subtracting them, where the reference subtracts one term at a time from b; for the upper triangle it also runs in ascending order where the reference runs in descending order. Results can therefore differ from reference BLAS in the last bits; they agree to within rounding error (the same backward-error bound). The order is kept for speed (ticket 0133).
--   The reference's skip of a column when an unknown `x(j)` is zero (no transpose) is kept, so an Inf or NaN in a skipped column, or a zero or NaN diagonal under it, never reaches the result, as in the reference.
-
 </section>
 
 <!-- /.notes -->

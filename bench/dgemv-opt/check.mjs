@@ -1,10 +1,12 @@
-// Correctness gate: v1-blocked vs v0-reference over a case matrix spanning
-// transpose modes, layouts, general/negative strides, remainders, and
-// alpha/beta special values. The blocked kernel reorders summation, so the
-// gate is the backward-error tier (docs/optimization-policy.md): elementwise
-// comparison at a tolerance scaled to the reduction length.
+// Correctness gate: the shipped kernel (lib/blas/dgemv/lib/base.js) vs
+// v0-reference over a case matrix spanning transpose modes, layouts,
+// general/negative strides, remainders, and alpha/beta special values. The
+// kernel keeps the reference's order of operations on every branch (ticket
+// 0133), so the comparison is bit for bit. [ 70, 67 ] and [ 5, 4099 ] reach
+// the strip form of a transpose of row-major A (4096 or more elements), the
+// second across a strip boundary.
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-blocked.js';
+import v1 from '../../lib/blas/dgemv/lib/base.js';
 
 function rand( n ) {
 	const a = new Float64Array( n );
@@ -15,7 +17,7 @@ function rand( n ) {
 let ncases = 0;
 let failures = 0;
 
-const shapes = [ [ 0, 3 ], [ 3, 0 ], [ 1, 1 ], [ 2, 3 ], [ 3, 2 ], [ 4, 4 ], [ 5, 4 ], [ 4, 5 ], [ 7, 9 ], [ 8, 8 ], [ 17, 13 ], [ 33, 21 ], [ 64, 64 ], [ 3, 100 ], [ 100, 3 ] ];
+const shapes = [ [ 0, 3 ], [ 3, 0 ], [ 1, 1 ], [ 2, 3 ], [ 3, 2 ], [ 4, 4 ], [ 5, 4 ], [ 4, 5 ], [ 7, 9 ], [ 8, 8 ], [ 17, 13 ], [ 33, 21 ], [ 64, 64 ], [ 3, 100 ], [ 100, 3 ], [ 70, 67 ], [ 5, 4099 ] ];
 const strideCombos = ( M, N ) => [
 	{ sa1: 1, sa2: M, tag: 'col' },
 	{ sa1: N, sa2: 1, tag: 'row' },
@@ -43,10 +45,9 @@ for ( const [ M, N ] of shapes ) {
 					v0( trans, M, N, alpha, A, sc.sa1, sc.sa2, oa, x, sx, ox, beta, y0, sy, oy );
 					v1( trans, M, N, alpha, A, sc.sa1, sc.sa2, oa, x, sx, ox, beta, y1, sy, oy );
 					ncases += 1;
-					const tol = 1.0e-14 * Math.max( 4, lenx );
 					let bad = -1;
 					for ( let i = 0; i < y0.length; i++ ) {
-						if ( !( Math.abs( y0[ i ] - y1[ i ] ) <= tol * Math.max( 1.0, Math.abs( y0[ i ] ) ) ) ) { bad = i; break; }
+						if ( !Object.is( y0[ i ], y1[ i ] ) ) { bad = i; break; }
 					}
 					if ( bad >= 0 ) {
 						failures += 1;

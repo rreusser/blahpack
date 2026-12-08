@@ -7,7 +7,7 @@ where the shipped `base.js` departs from it, whether the preserved oracle
 (`bench/<kernel>-opt/variants/v0-reference.js`) really matches gfortran, and a
 prototype that keeps the kernel's tiling but restores the reference order.
 The prototypes are checked bit for bit against gfortran
-(`-O2 -ffp-contract=off`, as `test/run_fortran.sh`) over every branch, sizes
+(`-O2 -ffp-contract=off`, and on arm64 `-march=armv8-a`, as `test/run_fortran.sh`) over every branch, sizes
 0..33 plus 64 and 129, several storage layouts with NaN-poisoned padding, and
 special and random alpha/beta. Audited 2026-12-07. Nothing under `lib/` was
 changed.
@@ -19,7 +19,7 @@ prints the median microseconds per call). Run the scripts from their own folder 
 current directory). The binary case files and compiled Fortran drivers are not
 committed. The gemm, symm and hemm checks compile their drivers themselves; for
 the others, compile the `.f90`/`.F90` driver in the kernel's folder (or its
-`common/`) with `gfortran -O2 -ffp-contract=off` against
+`common/`) with `gfortran -O2 -ffp-contract=off` (on arm64 also `-march=armv8-a`: without it GCC may emit FCMLA, a fused complex multiply-add, and even the oracles mismatch) against
 `data/lapack-3.12.1/BLAS/SRC/<kernel>.f`, under the binary name `check.mjs`
 expects. The bench scripts need no Fortran. `retime.sh` and
 `retime.out` are the quiet-machine re-timing of the cases that decide the

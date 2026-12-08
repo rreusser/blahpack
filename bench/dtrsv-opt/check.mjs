@@ -1,14 +1,13 @@
-// Correctness gate: v1-blocked vs v0-reference over a case matrix spanning
-// uplo/trans/diag, layouts (col, row, general, negative), x strides, and
-// sizes with all remainder classes. Block substitution reorders the
-// accumulation, so the gate is the backward-error tier
-// (docs/optimization-policy.md): elementwise comparison at a tolerance
-// scaled to the substitution length. A is well conditioned (diagonal near
-// one, off-diagonal scaled by 0.5/N) so solves stay bounded. The unread
-// triangle — and the diagonal when diag='unit' — is filled with huge
-// garbage so any read outside the stored triangle is caught.
+// Correctness gate: the shipped kernel (lib/blas/dtrsv/lib/base.js) vs
+// v0-reference over a case matrix spanning uplo/trans/diag, layouts (col, row,
+// general, negative), x strides, and sizes with all remainder classes. The
+// kernel keeps the reference's order in every branch (ticket 0133), so the
+// gate is bit for bit (docs/optimization-policy.md). A is well conditioned
+// (diagonal near one, off-diagonal scaled by 0.5/N) so solves stay bounded.
+// The unread triangle — and the diagonal when diag='unit' — is filled with
+// huge garbage so any read outside the stored triangle is caught.
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-blocked.js';
+import v1 from './../../lib/blas/dtrsv/lib/base.js';
 
 function rand() {
 	return ( 2.0 * Math.random() ) - 1.0;
@@ -65,14 +64,13 @@ for ( const N of sizes ) {
 							v0( uplo, trans, diag, N, A, lo.sa1, lo.sa2, oa, x0, sx, ox );
 							v1( uplo, trans, diag, N, A, lo.sa1, lo.sa2, oa, x1, sx, ox );
 							ncases += 1;
-							const tol = 1.0e-13 * Math.max( 4, N );
 							let bad = -1;
 							for ( let k = 0; k < x0.length; k++ ) {
-								if ( !( Math.abs( x0[ k ] - x1[ k ] ) <= tol * Math.max( 1.0, Math.abs( x0[ k ] ) ) ) ) { bad = k; break; }
+								if ( !Object.is( x0[ k ], x1[ k ] ) ) { bad = k; break; }
 							}
 							if ( bad >= 0 ) {
 								failures += 1;
-								console.log( `FAIL ${uplo} ${trans} ${diag} N=${N} ${lo.tag} sx=${sx}: x[${bad}] v0=${x0[ bad ]} v1=${x1[ bad ]}` );
+								console.log( `FAIL ${uplo} ${trans} ${diag} N=${N} ${lo.tag} sx=${sx}: x[${bad}] v0=${x0[ bad ]} shipped=${x1[ bad ]}` );
 							}
 						}
 					}

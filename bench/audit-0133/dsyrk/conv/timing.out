@@ -1,0 +1,36 @@
+8 upper N col old 0.296407 new 0.358569 ratio 1.209
+8 lower N col old 0.300490 new 0.362816 ratio 1.207
+8 upper N row old 0.300931 new 0.363303 ratio 1.207
+8 lower N row old 0.300460 new 0.363743 ratio 1.210
+8 upper T col old 0.294329 new 0.289446 ratio .9834
+8 lower T col old 0.299056 new 0.297714 ratio .9955
+8 lower T row old 0.301727 new 0.304032 ratio 1.007
+64 upper N col old 41.5500 new 46.0179 ratio 1.107
+64 lower N col old 40.7718 new 44.8315 ratio 1.099
+64 upper N row old 42.0804 new 46.5267 ratio 1.105
+64 lower N row old 42.0490 new 45.3233 ratio 1.077
+64 upper T col old 41.2406 new 41.1693 ratio .9982
+64 lower T col old 42.5382 new 45.6060 ratio 1.072
+64 lower T row old 41.0726 new 41.2016 ratio 1.003
+512 upper N col old 18113.5 new 17109.3 ratio .9445
+512 lower N col old 18895.9 new 16978.6 ratio .8985
+512 upper N row old 16754.1 new 16010.7 ratio .9556
+512 lower N row old 16646.2 new 15988.4 ratio .9604
+512 upper T col old 16136.2 new 16243.9 ratio 1.006
+512 lower T col old 16137.1 new 16145.2 ratio 1.000
+512 lower T row old 18101.5 new 18538.5 ratio 1.024
+
+Parse error: bad character '+'
+    <stdin>:1
+
+2048 lower N col old 3.85681e+6 new 1.85931e+6 ratio 
+
+Parse error: bad character '+'
+    <stdin>:1
+
+2048 upper N row old 1.53409e+6 new 1.11947e+6 ratio 
+
+Parse error: bad character '+'
+    <stdin>:1
+
+2048 lower T col old 1.51819e+6 new 1.52183e+6 ratio 

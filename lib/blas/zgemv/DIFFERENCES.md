@@ -10,12 +10,19 @@ optimization:
 
 - **Transpose folded into logical strides.** With `B = op(A)` (a
   `leny`-by-`lenx` logical matrix), the transpose is absorbed into a swap of
-  the two logical strides `(sb1, sb2)`. The kernel then picks whichever of two
-  forms walks B's smaller-stride dimension in the inner loop — **dot form**
-  (four complex row-accumulators) when `|sb2| <= |sb1|`, else **axpy form**
-  (four complex `x` multipliers fused into one `y` update) — and
-  register-blocks the other dimension four wide. Four complex accumulators =
-  eight live doubles, comfortably under V8's ~16-f64 spill threshold.
+  the two logical strides `(sb1, sb2)`. The kernel walks B's smaller-stride
+  dimension in the inner loop and register-blocks the other four wide, in
+  one of four forms that all keep the reference's per-element order:
+  no-transpose with unit-stride columns runs the **axpy form** (four
+  `alpha*x[l]` multipliers, each term added into `y` in turn);
+  no-transpose with unit-stride rows runs four rows per pass seeded from
+  `y`, adding the same terms in the same order, with `alpha*x[l]`
+  precomputed into a fixed 2048-element strip buffer (module scope, not
+  workspace); the transposes with unit-stride rows (or fewer than 4096
+  elements) run the **dot form** (four sums from zero, each scaled by
+  `alpha` once); the transposes with unit-stride columns accumulate the same
+  sums for a strip of up to 2048 outputs in the strip buffer, four columns
+  per pass, then add `alpha` times each to `y`.
 - **Conjugate folded into the accumulation, not a per-element multiply.** The
   `A**H` op flips the sign of the imaginary product terms. That sign is
   applied by branching on a hoisted `noConj` flag *once, outside* the inner
@@ -29,21 +36,17 @@ optimization:
   interleaved real/imag storage means every logical stride is expressed in
   doubles (2x the complex stride).
 
-- **Verification tier**: backward error (the blocked forms reorder the
-  reduction summation; see `docs/optimization-policy.md`). Gated against the
-  preserved reference kernel with a NaN-aware relative tolerance
-  (`1e-13 * max(4, lenx)`) over the full `y` storage across **6120 cases** in
-  `bench/zgemv-opt/check.mjs`: all three ops (N/T/C); complex alpha/beta
-  including `{0, 1, general, pure-imaginary}`; column/row/general/negative A
-  strides; strided and negative x/y strides; non-square shapes; and M/N
-  spanning the 4-wide remainder (0,1,2,3,4,5,7,8,17,33,64,100).
-  Documented for users in the README (module JSDoc Notes, 'Known divergence
-  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
-  found it could be made exact and chose to document it instead.
+- **Verification tier**: bit-identical. Every op and every layout of `A`
+  (column-major, row-major, general and negative strides) matches gfortran's
+  zgemv (`-O2 -ffp-contract=off`) bit for bit; pinned by the `refOrder_*`
+  Fortran fixture cases (`test/fortran/test_zgemv.f90`, run in four layouts
+  in `test/test.strided.js`) and bit-for-bit against the preserved reference
+  kernel in `bench/zgemv-opt/check.mjs`. Ticket 0133's audit
+  (`bench/audit-0133/zgemv.md`) found the reference order costs nothing
+  measurable.
 - **Why safe**: complex multiply remains the faithful 4-mul/2-add form (no
-  Gauss/Karatsuba, which would change per-element rounding). Only the order of
-  independent summands and the point at which `alpha` is applied change — the
-  backward-error tier this repo already uses for `dgemm`/`dgemv`.
+  Gauss/Karatsuba), and every per-element sum is formed in the reference's
+  order; only the memory walk differs.
 - **Measured ratios** (`bench/zgemv-opt/bench.mjs`, speedup vs. reference):
   1.46–2.01x across sizes and layouts; the workload-relevant
   conjugate-transpose (C) path is 1.50–1.84x. Row-major large shapes benefit

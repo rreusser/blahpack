@@ -1,0 +1,4 @@
+op/layout                n        old        new      ns512     ns1024     ns2048    new/old
+no-transpose/row      2048       4264       4547       4507       4410       3906      0.916
+transpose/row         2048       4872       5178       4632       4690       4279      0.878
+conjugate-transpose/row  2048       4425       4669       4624       4576       4155      0.939

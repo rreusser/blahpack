@@ -163,15 +163,20 @@ loop. Rows are processed toward the triangle's empty side and columns away
 from it, so every `x` entry is read before it is overwritten -- the same
 in-place dataflow as the reference. `diag = 'unit'` never reads the diagonal.
 
-- **Verification tier**: backward error (both forms reorder summation; see
-  `docs/optimization-policy.md`). Gated against the preserved reference
-  kernel elementwise at rel. tol. `1e-13 * max(4, N)` over 3168 cases
-  spanning all 8 `uplo x trans x diag` combos, col/row/general/negative-stride
-  layouts, `strideX` in {1, 2, -1}, and `N` in 0..64
-  (`bench/dtrmv-opt/check.mjs`).
-  Documented for users in the README (module JSDoc Notes, 'Known divergence
-  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
-  found it could be made exact and chose to document it instead.
+- **Order of summation**: each output is one chain, from the diagonal
+  product outward, in the reference's order: `B` upper adds columns
+  `j > i` ascending, `B` lower adds `j < i` descending. The axpy form adds
+  its four columns to `x[i]` one at a time; the dot form's lower rectangle
+  walks `j` downward. Neither costs measurable time (ticket 0133,
+  `bench/audit-0133/dtrmv.md`).
+- **Verification tier**: bit-identical. 0 of 18432 cases differ from
+  gfortran `DTRMV` (`-O2 -ffp-contract=off`) over all 8
+  `uplo x trans x diag` branches, `N` in 0..33, 64, 129, four `A` layouts,
+  `strideX` in {1, 2, -1, -3} and mixed-magnitude, near-cancelling and
+  zero-laden data (`bench/audit-0133/dtrmv/check.mjs`). Pinned in CI by the
+  Fortran `refOrder_*` cases in `test/test.strided.js` (four `A` layouts,
+  `strideX` in {1, -1, 2, -3}) and gated bit for bit against the preserved
+  reference kernel (`bench/dtrmv-opt/check.mjs`).
 - **Measured**: 2.0-2.1x col-major and 2.4x row-major at `n` in {500, 2000},
   all `uplo x trans` combos (`bench/dtrmv-opt/bench.mjs`).
 - **Oracle preserved**: `bench/dtrmv-opt/variants/v0-reference.js`.
@@ -197,4 +202,4 @@ in `x` is never multiplied by the diagonal. The kernel keeps those results:
 Finite data without zeros in `x` takes the same path as before. Verified bit
 for bit (signed zeros included, any NaN equal) against the Fortran `zs_*`
 cases in `test/test.strided.js` over four `A` layouts and both signs of
-`strideX`; zero signs in transposed calls are still not promised, as above.
+`strideX`, transposed calls included.

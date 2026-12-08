@@ -6,7 +6,7 @@ project is built and checked are not listed. Newest first; versions follow
 [Semantic Versioning](https://semver.org/). What belongs here and how to write
 an entry: [docs/changelog.md](docs/changelog.md).
 
-## [Unreleased]
+## 0.1.1
 
 ### Changed
 

@@ -103,13 +103,12 @@ function unmangleCode( span ) {
 	return span.replace( /(__|\*_)([TH])\b/g, '**$2' ).replace( /(?<=[A-Za-z0-9)])_(?=[A-Za-z(])/g, '*' );
 }
 
-// Repairs mangled operators on one comment line, outside code spans; keeps
-// the columns of an aligned display line by padding its first gap.
+// Repairs mangled operators on one comment line, outside code spans. The
+// repaired line is shorter (`A__T` → `Aᵀ`), which can shift columns that a
+// display formula aligns with its neighbours; no rule pads that correctly for
+// every layout, so re-align such displays by hand.
 function unmangleLine( line ) {
 	var parts;
-	var out;
-	var gap;
-	var d;
 	if ( !/^\s*\*/.test( line ) || /^\s*\*\s*@/.test( line ) ) {
 		return line;
 	}
@@ -119,15 +118,9 @@ function unmangleLine( line ) {
 	}) ) {
 		return line;
 	}
-	out = parts.map( function fix( p, i ) {
+	return parts.map( function fix( p, i ) {
 		return ( i % 2 === 0 ) ? unmangleText( p ) : unmangleCode( p );
 	}).join( '' );
-	d = line.length - out.length;
-	gap = /\S( {2,})\S/.exec( out );
-	if ( d > 0 && gap && ( out.match( /\S {2,}\S/g ) || [] ).length >= 3 ) {
-		out = out.slice( 0, gap.index + 1 ) + ' '.repeat( d ) + out.slice( gap.index + 1 );
-	}
-	return out;
 }
 
 function unmangle( src ) {

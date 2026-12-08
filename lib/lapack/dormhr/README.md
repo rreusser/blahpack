@@ -103,7 +103,7 @@ Multiplies a general real matrix by the orthogonal matrix Q (or its transpose) f
 
   SIDE = 'left'      SIDE = 'right'
   TRANS = 'no-transpose':    Q · C            C · Q
-    TRANS = 'transpose':       Qᵀ · C          C · Qᵀ
+  TRANS = 'transpose':       Qᵀ · C           C · Qᵀ
 
 where Q is a real orthogonal matrix of order nq, with nq = M if
 SIDE = 'left' and nq = N if SIDE = 'right'. Q is defined as the product of

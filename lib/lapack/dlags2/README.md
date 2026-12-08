@@ -69,18 +69,18 @@ dlags2.strided(
 Computes 2-by-2 orthogonal matrices U, V, and Q, and applies them to matrices A and B such that the rows of the transformed A and B are parallel, using alternative indexing semantics.
 
   Uᵀ · A · Q = Uᵀ · ( A1 A2 ) · Q = ( x  0  )
-                      ( 0  A3 )       ( x  x  )
+                    ( 0  A3 )       ( x  x  )
 and
   Vᵀ · B · Q = Vᵀ · ( B1 B2 ) · Q = ( x  0  )
-                      ( 0  B3 )       ( x  x  )
+                    ( 0  B3 )       ( x  x  )
 
 or if UPPER is false:
 
-    Uᵀ · A · Q = Uᵀ · ( A1 0  ) · Q = ( x  x  )
-                      ( A2 A3 )       ( 0  x  )
+  Uᵀ · A · Q = Uᵀ · ( A1 0  ) · Q = ( x  x  )
+                    ( A2 A3 )       ( 0  x  )
 and
-    Vᵀ · B · Q = Vᵀ · ( B1 0  ) · Q = ( x  x  )
-                      ( B2 B3 )       ( 0  x  )
+  Vᵀ · B · Q = Vᵀ · ( B1 0  ) · Q = ( x  x  )
+                    ( B2 B3 )       ( 0  x  )
 
 | Parameter | Type | Description |
 |---|---|---|

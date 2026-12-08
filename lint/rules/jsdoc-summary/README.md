@@ -44,7 +44,9 @@ what it can in place (drops a period that splits a wrapped sentence, turns
 mangled `_` back into Unicode math: `A__T_x` → `Aᵀ·x`), then replaces a
 summary that is still cut off with the curated one-liner in
 `data/descriptions.generated.json`
-(`node bin/gen-descriptions.js --print <routine>`). Review what it writes: the
+(`node bin/gen-descriptions.js --print <routine>`). Review what it writes. A
+repaired formula is shorter than the mangled one, so check that display
+formulas still line up with their neighbouring rows. The
 curated text comes from LAPACK's briefs, some of which are wrong; correct
 those in `OVERRIDES` in `bin/gen-descriptions.js`.
 

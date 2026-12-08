@@ -178,7 +178,7 @@ FACT controls whether to factor, equilibrate+factor, or use pre-factored:
 TRANS specifies the system:
   'no-transpose'         - A · X = B
   'transpose'            - Aᵀ · X = B
-  'conjugate-transpose'  - A^H * X = B
+  'conjugate-transpose'  - Aᴴ · X = B
 
 EQUED (input if FACT='factored', output otherwise):
   'none'   - no equilibration

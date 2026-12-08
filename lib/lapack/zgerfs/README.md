@@ -122,7 +122,7 @@ IPIV must contain 0-based pivot indices (as produced by zgetrf).
 For TRANS:
   'no-transpose' - A · X = B
   'transpose' - Aᵀ · X = B
-  'conjugate-transpose' - A^H * X = B
+  'conjugate-transpose' - Aᴴ · X = B
 
 Note: In zgerfs, when NOTRAN, the transposed solve uses 'conjugate-transpose'
 (A^H), not 'transpose' (A^T), because the forward error bound estimation

@@ -137,6 +137,9 @@ an entry: [docs/changelog.md](docs/changelog.md).
   and Hermitian eigensolvers): Fortran's `A*B**2` was computed as
   `(A*B)*B` instead of `A*(B*B)`, so results could differ from LAPACK's in
   the last bits.
+- `zlarfx`: for reflectors of order 2 to 10, each sum `v1*c1 + v2*c2 + ...`
+  started from `+0`, so a zero entry of `C` could come out `-0` where LAPACK's
+  is `+0` when every product in the sum was `-0`.
 - `zlanhe`, `zlanhf`: the Frobenius norm computed `SUM*(SCALE/ABSA)**2` as
   `(SUM*R)*R`, so it could differ from LAPACK's in the last bit.
 - `dggbal`, `zggbal`: the scale factors `10**IR` used `Math.pow`, which is

@@ -1,9 +1,10 @@
 ---
 id: 0163
 title: zlarfx starts its unrolled SUM at 0.0, so an all -0 sum comes out +0
-status: open
+status: resolved
 area: base
 opened: 2026-12-08
+resolved: 2026-12-08
 ---
 
 ## Problem
@@ -32,7 +33,6 @@ sed -n 96,110p lib/lapack/zlarfx/lib/base.js
 grep -n "SUM = V1" data/lapack-3.12.1/SRC/zlarfx.f | head -3
 ```
 
-## Done when
+## Resolution
 
-Each sum starts from its first product, and a reference fixture whose
-products are all -0 passes bit for bit.
+Fixed on branch audit-0161 (PR #119): both unrolled sums in lib/lapack/zlarfx/lib/base.js start from the first product. Fortran cases zlarfx_sum_neg_zero_{left,right,right_n10} compare bit for bit in both modes and fail on the old code; the fixture tests now compare exactly, and a sentinel test checks that only the M-by-N block of C is touched (value mutants 31/31 killed).

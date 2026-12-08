@@ -39,8 +39,11 @@ preserving the mathematical meaning the reference documents:
 - Fuse, inline, or specialize nodes — e.g. inline a `ddot` leaf into a matmul
   kernel — **as long as the subtree still computes the same reference result**
   to the required tolerance.
-- Reorder floating-point operations, *only* where the routine is validated by
-  backward error rather than bit-identity (see "Three verification tiers").
+- Change the results' rounding (reorder a sum, use multiple accumulators,
+  evaluate a quantity in a more accurate equivalent form) *only* as a
+  considered divergence (CONVENTIONS X8, "Matching and diverging" below), and
+  then gate it by backward error rather than bit-identity (see "Three
+  verification tiers").
 
 ## What optimization may never do
 
@@ -56,6 +59,54 @@ preserving the mathematical meaning the reference documents:
   heuristics, cluster orthogonalization, etc. inside a routine slot have no
   Fortran to check number-for-number against. That is authoring, not
   translating, and it does not belong in a mirror-of-a-reference slot.
+  Evaluating the reference's own quantity in a better order or a more accurate
+  equivalent form is different: the reference still defines what is computed
+  and stays the oracle. That is a realization choice, allowed under X8.
+- **Change behavior.** Which branch runs, quick returns, zero skips, pivots and
+  tie-breaks, `info`, workspace use, and how Inf, NaN and signed zeros
+  propagate are the reference's, whatever the speed or accuracy argument.
+  A difference there is a bug.
+
+## Matching and diverging
+
+Matching the reference bit for bit is the default, and it is worth a small
+price: it keeps the Fortran a usable oracle, and it lets a reader trust that a
+result is the reference's result. But the reference was written for Fortran
+compilers and machines of its day, and not always for accuracy, so copying it
+is not always the right call. The rule (CONVENTIONS X8) threads the needle:
+
+- **Behavior always matches.** See "What optimization may never do".
+- **Rounding matches unless a divergence earns its place.** It earns it with a
+  gain that is measured or shown, not plausible: a benchmark at small and large
+  sizes, or an error bound or test on hard inputs. And matching instead must
+  cost more than a little: as a rough guide, more than a few percent at large
+  sizes or about 25% at small ones.
+- **A match that is needed and costly at large sizes is optimized first:**
+  corner cases moved out of line, hot code inlined, call sites kept
+  monomorphic. Give it up only once that fails.
+- **Never make results worse just to match.** Adding a vector of numbers is
+  the example. The reference may add left to right, which loses accuracy and
+  runs one dependent chain. A JS kernel may use several accumulators or
+  pairwise summation, for speed, accuracy or both. The opposite case also
+  holds: when the reference's order is as fast and as accurate as the
+  alternative, match it. Diverging there gains nothing and loses the oracle.
+- **Every divergence is written down and checked.** The module's README (its
+  `lib/index.js` `## Notes`, "Known divergence from the reference
+  implementation") and `DIFFERENCES.md` say what differs, why, the gain, and
+  which cases still match. A preserved reference (`bench/<r>-opt/variants/
+  v0-reference.js`, or an exact test mode such as `npm run test:exact`) is
+  the oracle that gates the divergent code.
+
+Precedents:
+
+- **Diverge.** The mixed real/complex tier (C6) costs 6 to 27% to match and
+  buys no accuracy, so the shipped code is componentwise. The 20 reordered BLAS
+  kernels (ticket 0133) tile or split their sums for speed.
+- **Match at a small cost.** The reference BLAS's zero skips in dtrsm, ztrsm,
+  dtrmm and ztrmm (ticket 0156) are behavior, so they match. The input scan
+  that keeps them costs 7 to 35% at order 8 and 1.5 to 3% at order 128.
+- **Match at no cost.** dznrm2's combine of its partial sums (ticket 0157) uses
+  the reference's expression: neither form is faster or more accurate.
 
 ## The test to apply at any node
 
@@ -140,8 +191,9 @@ reference's:
    conjugate Schur form; a test of that runs in the exact mode only
    (`EXACT_ONLY`, test/harness/exact.js). The published bundles are
    componentwise (an exact build: ticket 0155).
-3. **Backward error.** When a variant genuinely reorders summation (register
-   tiling, multi-accumulator kernels), bit-identity is impossible; gate against
+3. **Backward error.** When a considered divergence (X8) changes rounding
+   (register tiling, multiple accumulators, a more accurate summation),
+   bit-identity is impossible; gate against
    the reference at a documented backward-error tolerance instead (the
    `dgemm-opt` precedent, `TOL = 1e-9`).
 
@@ -163,6 +215,9 @@ In both tiers the reference is preserved and checked, not discarded:
 - [ ] Does a reference routine faithfully realize the resulting call graph?
 - [ ] Is a faithful reference preserved as the oracle (fixture + reference
       variant), and is the fixture compared element-wise?
+- [ ] Does it change results? Then is it a considered divergence (X8): a
+      measured gain, a cost of matching that is more than small, no change in
+      behavior, and a README note and `DIFFERENCES.md` entry?
 - [ ] Which tier gates it — bit-identical, value-identical or backward error — and is that the
       right one for whether arithmetic is reordered?
 - [ ] Is the routine in the provenance slot of the package it derives from?

@@ -9,8 +9,9 @@ count check applies to `base.js`
 gfortran's `SIGN( A, B )` (and `DSIGN`) is C `copysign( |A|, B )`: it follows
 the sign bit of `B`. So `SIGN( 2, -0D0 )` is -2, `SIGN( 2, +0D0 )` is 2 and
 `SIGN( 0, -1 )` is -0. `copysign( a, b )` in `lib/util.js` matches gfortran on
-every combination of signed zeros, infinities and NaNs (`lib/util.test.js`,
-ticket 0153).
+every combination of signed zeros and infinities (`lib/util.test.js`, ticket
+0153). A NaN `B` gives `|A|` whatever its sign bit, which JavaScript does not
+keep stable (ticket 0160).
 
 The forms it replaced each got a zero wrong:
 

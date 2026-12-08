@@ -29,6 +29,12 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dlanv2`, `dlarfg`, `dlartg` and every routine that calls them (`dhseqr`,
+  `dgees`, `dgeev` and the other eigenvalue drivers): with a NaN in the
+  input, the same call could return different results from one call to
+  the next (`dhseqr` gave NaN or 0 in unconverged entries of `WI`), as the
+  code warmed up. Fortran's `SIGN( A, B )` with a NaN `B` now always gives
+  `|A|`.
 - `dtrmv`: without a transpose, an Inf or NaN in a column of `A` whose entry
   of `x` is zero (or a NaN diagonal there) gave NaN where the reference
   returns a finite result, and a -0 in `x` could come back +0; with a

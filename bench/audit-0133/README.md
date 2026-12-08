@@ -64,8 +64,10 @@ tiling. The cost at large sizes, re-timed on a quiet machine
 - **zherk**: the reference skips a zero `A(J,L)` in no-transpose (zherk.f 302,
   326); the shipped kernel does not, so `A = [0; Inf]` gives NaN in C where
   the reference leaves it unchanged. Ticket 0156 is reopened for it.
-- **dnrm2**: entries below `2^-511` go into the medium sum unscaled, not into
-  Blue's small accumulator: a result difference, not only rounding.
+- (The dnrm2 report also calls its handling of entries below `2^-511` a
+  result difference. Checked 2026-12-08: with a medium entry present, a tiny
+  entry's contribution is far below the last bit either way, and the
+  shortest differing inputs contain no tiny entries, so it is rounding order.)
 
 ## Oracles that are not the reference
 
@@ -73,19 +75,23 @@ tiling. The cost at large sizes, re-timed on a quiet machine
 zhemm (side R), dsyr2k (no-transpose), zher2k and dznrm2 differ from gfortran.
 Each report names the fix; `zgemm/ref-fixed.js` is a corrected zgemm oracle.
 
-## Decisions
+## Decision (2026-12-08)
 
-1. **dtrsm (L,T,L) and (R,N,L)** (used by dpotrs lower, the transposed
-   dgetrs solve, dtrtri lower): exact costs 1.45-1.56x at n = 512, still about
-   4x faster than the reference loop. Either accept it, or keep those two
-   branches in the backward-error tier and document them.
-2. **dnrm2 and dznrm2**: exact costs 2.2x and 1.6x. They are O(n) next to the
-   O(n^2) work of their callers (dlarfg), and dnrm2 is the first difference
-   in both the dgehrd (ticket 0120) and dlaqr4 (ticket 0121) bisections.
-3. **Workspace**: several prototypes keep per-call factors in a module-level
-   `Float64Array` that grows as needed (dsyrk family) or allocate O(N)
-   scratch per call (dgemv, zgemv and dsymv row-major). Whether `lib/` accepts
-   either is a convention call.
+No kernel is converted. The project's standard is that behavior matches the
+reference and is correct (Inf/NaN propagation, zero skips, quick returns, no
+translation slips); bit-identity is welcome where it comes cheaply, but a
+rounding-order difference with a good reason (tiling, register blocking) is
+kept and documented. So:
+
+- each of the 20 kernels' README now has "Known divergence from the reference
+  implementation" (module JSDoc Notes), saying which branches sum in another
+  order and that Inf/NaN handling and zero skips match;
+- the real bugs found here are fixed with reference tests (tickets 0156 for
+  zherk, 0157 for dznrm2, 0158 for zgemm);
+- the preserved oracles that did not match gfortran are fixed.
+
+The prototypes stay here: if a caller's test ever needs a bit-exact kernel,
+the work is already done and measured.
 
 ## Impact on tests
 

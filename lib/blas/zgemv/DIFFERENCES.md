@@ -37,6 +37,9 @@ optimization:
   including `{0, 1, general, pure-imaginary}`; column/row/general/negative A
   strides; strided and negative x/y strides; non-square shapes; and M/N
   spanning the 4-wide remainder (0,1,2,3,4,5,7,8,17,33,64,100).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Why safe**: complex multiply remains the faithful 4-mul/2-add form (no
   Gauss/Karatsuba, which would change per-element rounding). Only the order of
   independent summands and the point at which `alpha` is applied change — the

@@ -18,7 +18,13 @@ interleaved storage.
   `bench/dznrm2-opt/check.mjs`. Inputs that take the fallback (any
   over/underflow risk, NaN, Inf in either component) are required to match
   the reference **bit-identically** — the fallback is the unmodified
-  reference loop.
+  reference loop and combine. (Until ticket 0157 the small-plus-medium
+  combine in both `base.js` and the oracle was `ymax*sqrt(1 + r²)` instead of
+  the reference's `sqrt(ymax**2*(1 + r**2))`, so the gate could not see the
+  last-bit difference; the fixtures `smallmed_*` now pin it to gfortran.)
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Why the window is safe**: inside it no partial sum can have overflowed
   (`Inf` fails the upper bound; NaN fails both), and squares lost to
   underflow (< 2^-1074 each) are negligible relative to `1.0e-140`. The

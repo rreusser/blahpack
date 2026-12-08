@@ -26,6 +26,9 @@ the trailing `N % 4` columns. Only the stored triangle is ever read.
   negative-stride layouts, positive/negative/non-unit `x`/`y` strides,
   remainder sizes (N = 0..64), and alpha/beta specials
   (`bench/dsymv-opt/check.mjs`).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Measured**: 2.3-2.4x at n=500 and n=2000 col-major, 2.3-2.7x
   row-major, both `uplo` values (`bench/dsymv-opt/bench.mjs`, interleaved
   min-of-trials).

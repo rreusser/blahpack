@@ -41,6 +41,9 @@ accumulating a **2x2 complex tile** (8 accumulator doubles — within V8's
   The check also asserts A is bit-identical after the call (read-only; the
   untouched triangle is random garbage, so any illegal read shows as a
   mismatch).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Speedup**: ~2.0–2.4x across all modes and sizes (up to ~7.8x for
   row-major B, where the reference's access pattern is cache-hostile);
   measured in `bench/ztrmm-opt/bench.mjs`, which uses a near-identity

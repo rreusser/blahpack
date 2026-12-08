@@ -58,6 +58,9 @@ update) so the inner loop always walks the smaller-stride dimension.
   kernel elementwise at rel. tol. `1e-14 * max(4, K)` over 3000 cases
   spanning transpose modes, layouts, general/negative strides, remainder
   sizes, and alpha/beta specials (`bench/dgemv-opt/check.mjs`).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Measured**: ~2.0-2.6x across square/tall/wide shapes, both layouts,
   both transpose modes (`bench/dgemv-opt/bench.mjs`).
 - **Oracle preserved**: `bench/dgemv-opt/variants/v0-reference.js`.

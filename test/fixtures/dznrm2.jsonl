@@ -8,3 +8,7 @@
 {"name":"large_and_medium","result": 1.41421356237309517E+300}
 {"name":"small_and_medium","result": 1.41421356237309515E+000}
 {"name":"small_dominant","result": 4.49999999999999839E-154}
+{"name":"smallmed_single","result":["200F2E14879D518F"]}
+{"name":"smallmed_small_dominant","result":["200CE19D04BBEF40"]}
+{"name":"smallmed_mixed","result":["2017B37CAF755F68"]}
+{"name":"smallmed_neg_stride","result":["2017B37CAF755F68"]}

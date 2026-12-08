@@ -15,6 +15,9 @@ of the reference scaled algorithm.
   `bench/dnrm2-opt/check.mjs`. Inputs that take the fallback (any
   over/underflow risk, NaN, Inf) are required to match the reference
   **bit-identically** — the fallback is the unmodified reference loop.
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Why the window is safe**: inside it no partial sum can have overflowed
   (`Inf` fails the upper bound; NaN fails both), and squares lost to
   underflow (< 2^-1074 each) are negligible relative to `1.0e-140`.

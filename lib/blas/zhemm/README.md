@@ -233,6 +233,11 @@ for `null`.
 
 -   `zhemm()` corresponds to the reference BLAS routine [`ZHEMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zhemm.f).
 
+### Known divergence from the reference implementation
+
+-   The kernel packs the Hermitian matrix into full rows and forms each element of C as one complex dot product over the whole reduction index (the real diagonal entering as a complex product), scaled by `alpha` once and added to `beta*C` at the end, adding the four real products left to right. The reference splits the sum into a part accumulated into C term by term and a part added at the end, and multiplies the diagonal separately. Results can therefore differ from reference BLAS in the last bits; they agree to within rounding error (the same backward-error bound). The order is kept for speed (ticket 0133).
+-   Whenever `alpha = 0`, results are bit-identical to the reference, as are the quick returns.
+
 </section>
 
 <!-- /.notes -->

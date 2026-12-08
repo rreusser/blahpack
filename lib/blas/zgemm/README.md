@@ -264,6 +264,12 @@ for `null`.
 
 -   `zgemm()` corresponds to the reference BLAS routine [`ZGEMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/zgemm.f).
 
+### Known divergence from the reference implementation
+
+-   With `transa = 'no-transpose'`, the blocked kernel adds the products in a different order from the reference: each element of C is formed as one complex dot product, scaled by `alpha` once and added to `beta*C` at the end, where the reference adds each term into C in turn. Results can therefore differ from reference BLAS in the last bits; they agree to within rounding error (the same backward-error bound). The order is kept for speed (ticket 0133).
+-   With `transa` equal to `'transpose'` or `'conjugate-transpose'`, the sum over K is the reference's, but `alpha*sum + beta*C` adds its four real products left to right instead of as two complex products, so the last bits can differ when `beta` is nonzero; with `beta = 0` the results are bit-identical.
+-   Whenever `alpha = 0`, results are bit-identical to the reference.
+
 </section>
 
 <!-- /.notes -->

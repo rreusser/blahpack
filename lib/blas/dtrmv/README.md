@@ -225,6 +225,11 @@ for `null`.
 
 -   `dtrmv()` corresponds to the reference BLAS routine [`DTRMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dtrmv.f).
 
+### Known divergence from the reference implementation
+
+-   The blocked kernel adds four terms together before adding them to x, where the reference adds one term at a time, and for the lower triangle it sums in ascending order where the reference sums in descending order. Results can therefore differ from reference BLAS in the last bits; they agree to within rounding error (the same backward-error bound). The order is kept for speed (ticket 0133).
+-   The reference's skip of a column when `x(j) = 0` (no transpose) is kept, so an Inf or NaN in a skipped column never reaches the result, as in the reference; such cases match bit for bit, signed zeros included.
+
 </section>
 
 <!-- /.notes -->

@@ -15,6 +15,7 @@
 import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
 import real from '@stdlib/complex/float64/real/lib/index.js';
 import imag from '@stdlib/complex/float64/imag/lib/index.js';
+import mixed from '../../../lib/mixed.js';
 
 
 // MAIN //
@@ -180,13 +181,13 @@ function zhemm( side, uplo, M, N, alpha, A, strideA1, strideA2, offsetA, B, stri
 					tR = ( alphaR * temp2R ) - ( alphaI * temp2I );
 					tI = ( alphaR * temp2I ) + ( alphaI * temp2R );
 					if ( betaR === 0.0 && betaI === 0.0 ) {
-						Cv[ ic ] = ( temp1R * aiiR ) + tR;
-						Cv[ ic + 1 ] = ( temp1I * aiiR ) + tI;
+						Cv[ ic ] = mixed.rmulRe( aiiR, temp1R, temp1I ) + tR;
+						Cv[ ic + 1 ] = mixed.rmulIm( aiiR, temp1R, temp1I ) + tI;
 					} else {
 						cR = Cv[ ic ];
 						cI = Cv[ ic + 1 ];
-						Cv[ ic ] = ( betaR * cR ) - ( betaI * cI ) + ( temp1R * aiiR ) + tR;
-						Cv[ ic + 1 ] = ( betaR * cI ) + ( betaI * cR ) + ( temp1I * aiiR ) + tI;
+						Cv[ ic ] = ( betaR * cR ) - ( betaI * cI ) + mixed.rmulRe( aiiR, temp1R, temp1I ) + tR;
+						Cv[ ic + 1 ] = ( betaR * cI ) + ( betaI * cR ) + mixed.rmulIm( aiiR, temp1R, temp1I ) + tI;
 					}
 				}
 			}
@@ -224,13 +225,13 @@ function zhemm( side, uplo, M, N, alpha, A, strideA1, strideA2, offsetA, B, stri
 					tR = ( alphaR * temp2R ) - ( alphaI * temp2I );
 					tI = ( alphaR * temp2I ) + ( alphaI * temp2R );
 					if ( betaR === 0.0 && betaI === 0.0 ) {
-						Cv[ ic ] = ( temp1R * aiiR ) + tR;
-						Cv[ ic + 1 ] = ( temp1I * aiiR ) + tI;
+						Cv[ ic ] = mixed.rmulRe( aiiR, temp1R, temp1I ) + tR;
+						Cv[ ic + 1 ] = mixed.rmulIm( aiiR, temp1R, temp1I ) + tI;
 					} else {
 						cR = Cv[ ic ];
 						cI = Cv[ ic + 1 ];
-						Cv[ ic ] = ( betaR * cR ) - ( betaI * cI ) + ( temp1R * aiiR ) + tR;
-						Cv[ ic + 1 ] = ( betaR * cI ) + ( betaI * cR ) + ( temp1I * aiiR ) + tI;
+						Cv[ ic ] = ( betaR * cR ) - ( betaI * cI ) + mixed.rmulRe( aiiR, temp1R, temp1I ) + tR;
+						Cv[ ic + 1 ] = ( betaR * cI ) + ( betaI * cR ) + mixed.rmulIm( aiiR, temp1R, temp1I ) + tI;
 					}
 				}
 			}
@@ -243,8 +244,8 @@ function zhemm( side, uplo, M, N, alpha, A, strideA1, strideA2, offsetA, B, stri
 			aiiR = Av[ ia ];
 
 			// temp1 = alpha * aiiR (real scalar times complex)
-			temp1R = alphaR * aiiR;
-			temp1I = alphaI * aiiR;
+			temp1R = mixed.rmulRe( aiiR, alphaR, alphaI );
+			temp1I = mixed.rmulIm( aiiR, alphaR, alphaI );
 			if ( betaR === 0.0 && betaI === 0.0 ) {
 				for ( i = 0; i < M; i++ ) {
 					ic = oC + ( i * sc1 ) + ( j * sc2 );
@@ -266,8 +267,8 @@ function zhemm( side, uplo, M, N, alpha, A, strideA1, strideA2, offsetA, B, stri
 					cI = Cv[ ic + 1 ];
 
 					// C[i,j] = beta*C[i,j] + temp1*B[i,j]
-					Cv[ ic ] = ( betaR * cR ) - ( betaI * cI ) + ( temp1R * bijR ) - ( temp1I * bijI );
-					Cv[ ic + 1 ] = ( betaR * cI ) + ( betaI * cR ) + ( temp1R * bijI ) + ( temp1I * bijR );
+					Cv[ ic ] = ( ( betaR * cR ) - ( betaI * cI ) ) + ( ( temp1R * bijR ) - ( temp1I * bijI ) );
+					Cv[ ic + 1 ] = ( ( betaR * cI ) + ( betaI * cR ) ) + ( ( temp1R * bijI ) + ( temp1I * bijR ) );
 				}
 			}
 			for ( k = 0; k < j; k++ ) {

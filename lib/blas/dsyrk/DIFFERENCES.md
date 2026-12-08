@@ -27,6 +27,9 @@ is never read or written.
   21780 cases spanning uplo/trans, col/row/general strides for `A` and `C`
   independently, sizes 0..33 with `N != K`, and alpha/beta specials
   (`bench/dsyrk-opt/check.mjs`).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Measured**: 2.6-5.4x for col-major and row-major transpose modes,
   11-19x for row-major no-transpose (which has poor cache behavior in the
   reference kernel), at `n = k` in {128, 256, 512}; within ~10% of the

@@ -10,6 +10,8 @@ program test_zher2k
   equivalence (a, a_r)
   equivalence (b, b_r)
   equivalence (c, c_r)
+  complex*16 :: zalphas(5)
+  double precision :: rbetas(4), out(360)
 
   ! Test 1: upper, N (no-transpose), N=3, K=2
   ! C := alpha*A*B^H + conj(alpha)*B*A^H + beta*C, A is 3x2, B is 3x2, C is 3x3
@@ -620,7 +622,42 @@ program test_zher2k
   call print_bits('C', c_r, 18)
   call end_test()
 
+  ! K = 0 with alpha /= 0: the reference still runs its loops. The dot-form
+  ! branches (TRANS = 'C') store ALPHA*TEMP1 + DCONJG(ALPHA)*TEMP2 with
+  ! TEMP1 = TEMP2 = 0 (plus BETA*C; DBLE of it on the diagonal); the no-transpose
+  ! branches scale the triangle by BETA. C holds -0, Inf and NaN in both parts and
+  ! both triangles; every alpha in {(Inf,0), (NaN,0), (2.5,-1.5), (-2.5,0.5), (0,Inf)}
+  ! x beta in {0, 1, 0.5, -1}.
+  zalphas(1) = dcmplx(pinf, zero); zalphas(2) = dcmplx(qnan, zero)
+  zalphas(3) = dcmplx(2.5d0, -1.5d0); zalphas(4) = dcmplx(-2.5d0, 0.5d0)
+  zalphas(5) = dcmplx(zero, pinf)
+  rbetas(1) = zero; rbetas(2) = 1.0d0; rbetas(3) = 0.5d0; rbetas(4) = -1.0d0
+  call kzero('U', 'N', 'k_zero_special_upper_n')
+  call kzero('L', 'N', 'k_zero_special_lower_n')
+  call kzero('U', 'C', 'k_zero_special_upper_c')
+  call kzero('L', 'C', 'k_zero_special_lower_c')
+
 contains
+
+  subroutine kzero(uplo, trans, name)
+    character, intent(in) :: uplo, trans
+    character(*), intent(in) :: name
+    integer :: ia, ib, m
+    do ia = 1, 5
+      do ib = 1, 4
+        c(1) = dcmplx(nz, pinf); c(2) = dcmplx(pinf, nz); c(3) = dcmplx(qnan, pinf)
+        c(4) = dcmplx(qnan, 3.0d0); c(5) = dcmplx(pinf, qnan); c(6) = dcmplx(nz, qnan)
+        c(7) = dcmplx(3.0d0, nz); c(8) = dcmplx(nz, 0.5d0); c(9) = dcmplx(0.5d0, nz)
+        call zher2k(uplo, trans, 3, 0, zalphas(ia), a, 3, b, 3, rbetas(ib), c, 3)
+        do m = 1, 18
+          out(m + 18*((ib-1) + 4*(ia-1))) = c_r(m)
+        end do
+      end do
+    end do
+    call begin_test(name)
+    call print_bits('C', out, 360)
+    call end_test()
+  end subroutine
 
   subroutine print_bits(name, arr, n)
     character(*), intent(in) :: name

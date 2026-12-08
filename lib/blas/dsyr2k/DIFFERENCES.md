@@ -37,6 +37,9 @@ in `bench/dgemm-opt/`).
   independently, sizes 0..33 with `N != K`, and alpha/beta specials; `A` and
   `B` are additionally bit-compared before/after to prove they are never
   written (`bench/dsyr2k-opt/check.mjs`).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Measured**: 2.2-2.5x for col-major no-transpose, 4.2-4.4x for transpose
   modes, and 6.6-9.4x for row-major no-transpose (which has poor cache behavior
   in the reference kernel), at `n = k` in {256, 512}; 2.1-4.2x at `n = k = 128`.

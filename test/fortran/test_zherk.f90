@@ -8,6 +8,12 @@ program test_zherk
   equivalence (a, a_r)
   equivalence (c, c_r)
   integer :: lda, ldc
+  double precision :: pinf, qnan, zero
+  integer :: k, l, it, ia, ib
+  double precision :: zalps(3), zbets(3), kout(162)
+  character(1) :: uplos(4) = (/ 'U', 'L', 'U', 'L' /)
+  character(1) :: transs(4) = (/ 'N', 'N', 'C', 'C' /)
+  character(11) :: knames(4) = (/ 'k_zero_un  ', 'k_zero_ln  ', 'k_zero_uc  ', 'k_zero_lc  ' /)
 
   ! Test 1: upper, N (no-transpose), N=3, K=2
   ! C := alpha*A*A^H + beta*C, A is 3x2, C is 3x3 upper
@@ -253,6 +259,158 @@ program test_zherk
   call begin_test('signed_zeros_upper_n')
   call print_bits('C', c_r, 8)
   call end_test()
+
+  ! Zero-skip cases (ticket 0156): in the no-transpose branches the reference
+  ! updates column J only when A(J,L) is nonzero, so an Inf/NaN in A(I,L)
+  ! does not reach C(I,J) through a zero A(J,L). Special values are made at
+  ! run time so gfortran cannot fold them. Diagonal imaginary parts of C are
+  ! nonzero garbage (the reference ignores them).
+  zero = 0.0d0
+  pinf = huge(1.0d0)
+  pinf = pinf * 2.0d0
+  qnan = pinf - pinf
+
+  ! Upper, N=3, K=2: Inf in A(1,1); A(2,1) = A(3,1) = 0
+  a = (0.0d0, 0.0d0)
+  a(1) = dcmplx(pinf, zero); a(2) = dcmplx(zero, zero); a(3) = dcmplx(zero, zero)
+  a(4) = (1.0d0, 1.0d0); a(5) = (2.0d0, -1.0d0); a(6) = (0.5d0, 0.0d0)
+  do k = 1, 9
+    c(k) = dcmplx(0.5d0 * k, 0.25d0 * k)
+  end do
+  call zherk('U', 'N', 3, 2, 1.0d0, a, 3, 1.0d0, c, 3)
+  call begin_test('skip_upper_inf')
+  call print_bits('c', c_r, 18)
+  call end_test()
+
+  ! Upper, N=3, K=2: NaN in the imaginary part of A(1,1); alpha = 2, beta = 0.5
+  a = (0.0d0, 0.0d0)
+  a(1) = dcmplx(1.0d0, qnan); a(2) = dcmplx(zero, zero); a(3) = dcmplx(zero, zero)
+  a(4) = (1.0d0, 1.0d0); a(5) = (2.0d0, -1.0d0); a(6) = (0.5d0, 0.0d0)
+  do k = 1, 9
+    c(k) = dcmplx(0.5d0 * k, 0.25d0 * k)
+  end do
+  call zherk('U', 'N', 3, 2, 2.0d0, a, 3, 0.5d0, c, 3)
+  call begin_test('skip_upper_nan')
+  call print_bits('c', c_r, 18)
+  call end_test()
+
+  ! Lower, N=3, K=2: Inf in A(3,1); A(1,1) = A(2,1) = 0
+  a = (0.0d0, 0.0d0)
+  a(1) = dcmplx(zero, zero); a(2) = dcmplx(zero, zero); a(3) = dcmplx(pinf, zero)
+  a(4) = (1.0d0, 1.0d0); a(5) = (2.0d0, -1.0d0); a(6) = (0.5d0, 0.0d0)
+  do k = 1, 9
+    c(k) = dcmplx(0.5d0 * k, 0.25d0 * k)
+  end do
+  call zherk('L', 'N', 3, 2, 1.0d0, a, 3, 1.0d0, c, 3)
+  call begin_test('skip_lower_inf')
+  call print_bits('c', c_r, 18)
+  call end_test()
+
+  ! Lower, N=3, K=2: NaN in A(3,2); A(1,2) = A(2,2) = 0, beta = 0
+  a = (0.0d0, 0.0d0)
+  a(1) = (1.0d0, 1.0d0); a(2) = (2.0d0, -1.0d0); a(3) = (0.5d0, 0.0d0)
+  a(4) = dcmplx(zero, zero); a(5) = dcmplx(zero, zero); a(6) = dcmplx(qnan, zero)
+  do k = 1, 9
+    c(k) = dcmplx(0.5d0 * k, 0.25d0 * k)
+  end do
+  call zherk('L', 'N', 3, 2, 1.0d0, a, 3, 0.0d0, c, 3)
+  call begin_test('skip_lower_nan')
+  call print_bits('c', c_r, 18)
+  call end_test()
+
+  ! Infinite alpha, upper, N=3, K=1: TEMP = ALPHA*DCONJG(A(J,L)) is not
+  ! formed for A(J,L) = 0
+  a = (0.0d0, 0.0d0)
+  a(1) = (1.0d0, 0.5d0); a(2) = dcmplx(zero, zero); a(3) = (2.0d0, 0.0d0)
+  do k = 1, 9
+    c(k) = dcmplx(0.5d0 * k, 0.25d0 * k)
+  end do
+  call zherk('U', 'N', 3, 1, pinf, a, 3, 1.0d0, c, 3)
+  call begin_test('skip_alpha_inf')
+  call print_bits('c', c_r, 18)
+  call end_test()
+
+  ! Infinite alpha, lower, N=3, K=1, beta = 0
+  a = (0.0d0, 0.0d0)
+  a(1) = (1.0d0, 0.5d0); a(2) = dcmplx(zero, zero); a(3) = (2.0d0, 0.0d0)
+  do k = 1, 9
+    c(k) = dcmplx(0.5d0 * k, 0.25d0 * k)
+  end do
+  call zherk('L', 'N', 3, 1, pinf, a, 3, 0.0d0, c, 3)
+  call begin_test('skip_alpha_inf_lower')
+  call print_bits('c', c_r, 18)
+  call end_test()
+
+  ! Register-tile sized, upper, N=9, K=3: Inf in A(1,2), A(5,2) = A(7,2) = 0
+  do l = 1, 3
+    do k = 1, 9
+      a(k + (l-1)*9) = dcmplx(0.125d0 * (k + 2*l) - 0.75d0, 0.0625d0 * (k - l))
+    end do
+  end do
+  a(1 + 9) = dcmplx(pinf, zero); a(5 + 9) = dcmplx(zero, zero); a(7 + 9) = dcmplx(zero, zero)
+  do k = 1, 81
+    c(k) = dcmplx(0.25d0 * k, -0.125d0 * k)
+  end do
+  call zherk('U', 'N', 9, 3, 0.5d0, a, 9, 2.0d0, c, 9)
+  call begin_test('skip_tiled_upper_inf')
+  call print_bits('c', c_r, 162)
+  call end_test()
+
+  ! Register-tile sized, lower, N=9, K=3: Inf in A(6,1), A(1,1) = A(3,1) = 0
+  do l = 1, 3
+    do k = 1, 9
+      a(k + (l-1)*9) = dcmplx(0.125d0 * (k + 2*l) - 0.75d0, 0.0625d0 * (k - l))
+    end do
+  end do
+  a(6) = dcmplx(pinf, zero); a(1) = dcmplx(zero, zero); a(3) = dcmplx(zero, zero)
+  do k = 1, 81
+    c(k) = dcmplx(0.25d0 * k, -0.125d0 * k)
+  end do
+  call zherk('L', 'N', 9, 3, 0.5d0, a, 9, 2.0d0, c, 9)
+  call begin_test('skip_tiled_lower_inf')
+  call print_bits('c', c_r, 162)
+  call end_test()
+
+  ! Register-tile sized, lower, N=9, K=3: NaN in A(9,3), A(2,3) = A(6,3) = 0
+  do l = 1, 3
+    do k = 1, 9
+      a(k + (l-1)*9) = dcmplx(0.125d0 * (k + 2*l) - 0.75d0, 0.0625d0 * (k - l))
+    end do
+  end do
+  a(9 + 18) = dcmplx(qnan, zero); a(2 + 18) = dcmplx(zero, zero); a(6 + 18) = dcmplx(zero, zero)
+  do k = 1, 81
+    c(k) = dcmplx(0.25d0 * k, -0.125d0 * k)
+  end do
+  call zherk('L', 'N', 9, 3, 0.5d0, a, 9, 2.0d0, c, 9)
+  call begin_test('skip_tiled_lower_nan')
+  call print_bits('c', c_r, 162)
+  call end_test()
+
+  ! K = 0 (ticket 0156 follow-up): the reference returns early only when
+  ! BETA = 1. Otherwise trans = 'N' scales C by BETA, while trans = 'C' still
+  ! stores ALPHA*TEMP + BETA*C with TEMP = 0 (NaN for a non-finite ALPHA; the
+  ! sign of a zero can change). For each (uplo, trans): alpha in
+  ! {Inf, NaN, -1} x beta in {0, 1, 0.5}, nine 3x3 results concatenated.
+  zalps(1) = pinf; zalps(2) = qnan; zalps(3) = -1.0d0
+  zbets(1) = 0.0d0; zbets(2) = 1.0d0; zbets(3) = 0.5d0
+  nz = -zero
+  do it = 1, 4
+    do ia = 1, 3
+      do ib = 1, 3
+        c(1) = dcmplx(nz, 5.0d0); c(2) = dcmplx(nz, nz); c(3) = dcmplx(pinf, nz)
+        c(4) = dcmplx(nz, nz); c(5) = dcmplx(pinf, qnan); c(6) = dcmplx(qnan, 1.0d0)
+        c(7) = dcmplx(pinf, nz); c(8) = dcmplx(qnan, 1.0d0); c(9) = dcmplx(2.0d0, nz)
+        a = (1.0d0, 1.0d0)
+        call zherk(uplos(it), transs(it), 3, 0, zalps(ia), a, 3, zbets(ib), c, 3)
+        do k = 1, 18
+          kout(k + 18*((ia-1)*3 + ib - 1)) = c_r(k)
+        end do
+      end do
+    end do
+    call begin_test(knames(it))
+    call print_bits('c', kout, 162)
+    call end_test()
+  end do
 
 contains
 

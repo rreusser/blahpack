@@ -79,6 +79,11 @@ dznrm2.strided( N, x, strideX, offsetX ) → number
 
 -   `dznrm2()` corresponds to the reference BLAS routine [`DZNRM2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dznrm2.f90).
 
+### Known divergence from the reference implementation
+
+-   When the sum of squares is safely in range (between 1e-140 and 1e140), the routine accumulates the squares of the real and imaginary parts in four partial sums instead of the reference's single left-to-right sum, and adds components below 2^-511 directly instead of to Blue's small-value accumulator. Results can therefore differ from reference BLAS in the last bits; they agree to within rounding error (the same backward-error bound). The order is kept for speed (ticket 0133).
+-   Otherwise (any risk of overflow or underflow, or an Inf or NaN component) it uses the reference's scaled accumulation (Blue's algorithm), so scaling, overflow and underflow behavior and Inf and NaN results match the reference.
+
 </section>
 
 <!-- /.notes -->

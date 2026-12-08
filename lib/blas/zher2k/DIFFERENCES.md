@@ -37,9 +37,11 @@ the two modes (see below).
   and store `imag = 0`, **ignoring any stored imaginary part** on the diagonal —
   exactly reproducing the reference `DBLE(...)` semantics. The gate injects
   large garbage into the stored-diagonal imaginary parts of C to verify this.
-  The `alpha==0` / `K==0` fast path (scale the triangle by beta) preserves the
-  same rule, and the degenerate no-op `(alpha==0 || K==0) && beta==1` returns C
-  untouched.
+  The `alpha==0` (and `K==0` with trans=N) fast path (scale the triangle by
+  beta) preserves the same rule, and the degenerate no-op
+  `(alpha==0 || K==0) && beta==1` returns C untouched. With `K==0`, trans=C and
+  a nonzero alpha the reference still forms `beta*C + alpha*0 + conj(alpha)*0`
+  (NaN for a non-finite alpha; DBLE on the diagonal), and so does `base.js`.
 - **Triangle restriction**: full 2x2 tiles cover only cells strictly off the
   diagonal; the diagonal-straddling fringe and odd row/column remainders use
   scalar cells with exact triangle bounds. The opposite triangle of C is
@@ -51,6 +53,9 @@ the two modes (see below).
   col/row/general strided+offset layouts for A, B and C independently, N/K
   spanning tile remainders (0,1,2,3,4,5,7,8,17,64), and garbage diagonal
   imaginary parts.
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Speedup**: trans=C a consistent ~1.16–1.74x across sizes/uplo/layouts
   (rising to ~1.7x for large row-major, where the reference's strided access is
   pathological); trans=N held at reference parity (~1.00x). Geomean ~1.15x over

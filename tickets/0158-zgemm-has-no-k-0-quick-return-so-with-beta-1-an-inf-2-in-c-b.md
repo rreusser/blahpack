@@ -15,6 +15,7 @@ Reference ZGEMM returns at once when `(ALPHA = 0 or K = 0) and BETA = (1,0)` (zg
 - `lib/blas/zgemm/lib/base.js` lines 64-75 (quick returns), against zgemm.f 275-276.
 - Ticket 0133 audit (2026-12-07, `bench/audit-0133/zgemm.md`): reproduced on the shipped base.js. `bench/zgemm-opt/variants/v0-reference.js` lacks the same quick return; `bench/audit-0133/zgemm/ref-fixed.js` has it and matches gfortran bit for bit.
 - dgemm has the reference quick return.
+- 2026-12-08: the same class, the other way: dgemm (transa not N), dsyrk and dsyr2k (trans T), zherk and zher2k (trans C) returned `beta*C` for every K = 0, where the reference skips work only for alpha = 0 and its dot-form branches still store `alpha*0 + beta*C` (NaN for an infinite alpha; a zero's sign can change). zsyrk and zsyr2k were already right.
 
 ## Reproduce
 

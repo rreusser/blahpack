@@ -54,6 +54,25 @@ an entry: [docs/changelog.md](docs/changelog.md).
   `(Inf, NaN)` where the reference does not multiply by a complex one:
   `ztrsm` with `alpha = (1,0)`, and `ztrmm` on the right with a transpose
   and `alpha*op(A(k,k)) = (1,0)`.
+- `dznrm2`: when the vector held both tiny components (below about
+  `1.5e-154`) and moderate ones of comparable size, the result could differ
+  from the reference in the last bit; it now combines the two partial sums
+  as the reference does.
+- `zgemm`: with `K = 0` and `beta = (1,0)`, rewrote `C` as `alpha*0 + C`
+  instead of leaving it untouched, so an `(Inf, x)` entry became
+  `(Inf, NaN)` and a `-0` became `+0`.
+- `zherk`: with `trans = 'no-transpose'`, an Inf or NaN in `A(i,l)` (or an
+  infinite `alpha`) gave NaN in `C(i,j)` where the reference skips a zero
+  `A(j,l)` and returns a finite value. With `K = 0`,
+  `trans = 'conjugate-transpose'` and `beta` not 1, returned `beta*C` where
+  the reference forms `alpha*0 + beta*C`, so an infinite or NaN `alpha` left
+  `C` finite instead of NaN, and the sign of a zero could differ.
+- `dgemm` (with `transa` not `'no-transpose'`), `dsyrk` and `dsyr2k` (with
+  `trans = 'transpose'`) and `zher2k` (with
+  `trans = 'conjugate-transpose'`): with `K = 0` and `beta` not 1, returned
+  `beta*C` where the reference forms `alpha*0 + beta*C`, so an infinite or
+  NaN `alpha` left `C` finite instead of NaN, and the sign of a zero could
+  differ.
 - Pivoting factorizations given a negative row stride (or, for the packed
   routines, a negative packed stride): `dgetrf`, `zgetrf`, `dgbtrf`,
   `dsytrf`, `zsytrf`, `zhetrf`, `dsptrf`, `zsptrf` and the rest of

@@ -140,7 +140,7 @@ function dsyr2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 						ib = offsetB + (l * sb2);
 						ic = offsetC + (j * sc2);
 						for ( i = 0; i <= j; i++ ) {
-							C[ ic ] += (A[ ia ] * temp1) + (B[ ib ] * temp2);
+							C[ ic ] = C[ ic ] + ( A[ ia ] * temp1 ) + ( B[ ib ] * temp2 );
 							ia += sa1;
 							ib += sb1;
 							ic += sc1;
@@ -172,7 +172,7 @@ function dsyr2k( uplo, trans, N, K, alpha, A, strideA1, strideA2, offsetA, B, st
 						ib = offsetB + (j * sb1) + (l * sb2);
 						ic = offsetC + (j * sc1) + (j * sc2);
 						for ( i = j; i < N; i++ ) {
-							C[ ic ] += (A[ ia ] * temp1) + (B[ ib ] * temp2);
+							C[ ic ] = C[ ic ] + ( A[ ia ] * temp1 ) + ( B[ ib ] * temp2 );
 							ia += sa1;
 							ib += sb1;
 							ic += sc1;

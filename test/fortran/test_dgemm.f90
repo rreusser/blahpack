@@ -2,6 +2,8 @@ program test_dgemm
   use test_utils
   implicit none
   double precision :: a(20), b(20), c(20)
+  double precision :: pinf, qnan, nz, zero
+  double precision :: alphas(4), betas(4), out(96)
 
   ! Test 1: basic N,N — C = 1.0*A*B + 0.0*C
   ! A = [1 3; 2 4] (2x2, col-major), B = [5 7; 6 8] (2x2)
@@ -99,5 +101,55 @@ program test_dgemm
   call begin_test('tt')
   call print_matrix('C', c, 2, 2, 2)
   call end_test()
+
+  ! K = 0 with alpha /= 0: the reference still runs its loops. Dot-form branches
+  ! (TRANSA = 'T') store ALPHA*0 (+ BETA*C); axpy-form branches scale C by BETA.
+  ! C holds -0, Inf and NaN; every alpha in {Inf, NaN, 2.5, -2.5} x beta in {0, 1, 0.5, -1}.
+  zero = 0.0d0
+  pinf = huge(1.0d0)
+  pinf = pinf * 2.0d0
+  qnan = pinf - pinf
+  nz = -zero
+  alphas(1) = pinf; alphas(2) = qnan; alphas(3) = 2.5d0; alphas(4) = -2.5d0
+  betas(1) = zero; betas(2) = 1.0d0; betas(3) = 0.5d0; betas(4) = -1.0d0
+  call kzero('N', 'N', 'k_zero_nn')
+  call kzero('T', 'N', 'k_zero_tn')
+  call kzero('N', 'T', 'k_zero_nt')
+  call kzero('T', 'T', 'k_zero_tt')
+
+contains
+
+  subroutine kzero(ta, tb, name)
+    character, intent(in) :: ta, tb
+    character(*), intent(in) :: name
+    integer :: ia, ib, k
+    do ia = 1, 4
+      do ib = 1, 4
+        c(1) = nz; c(2) = pinf; c(3) = qnan; c(4) = 3.0d0; c(5) = nz; c(6) = -2.0d0
+        call dgemm(ta, tb, 2, 3, 0, alphas(ia), a, 2, b, 3, betas(ib), c, 2)
+        do k = 1, 6
+          out(k + 6*((ib-1) + 4*(ia-1))) = c(k)
+        end do
+      end do
+    end do
+    call begin_test(name)
+    call print_bits('c', out, 96)
+    call end_test()
+  end subroutine
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: b
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      b = transfer(arr(k), b)
+      write(*, '(A,Z16.16,A)', advance='no') '"', b, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

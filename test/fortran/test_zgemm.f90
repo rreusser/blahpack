@@ -5,6 +5,9 @@ program test_zgemm
   double precision :: c_r(32)
   equivalence (c, c_r)
   integer :: m, n, k, lda, ldb, ldc
+  double precision :: pinf, dnan, nz
+  integer :: it
+  character(1) :: tas(5), tbs(5)
 
   lda = 4
   ldb = 4
@@ -513,7 +516,58 @@ program test_zgemm
   call print_cmatrix('c', c_r, ldc, m, n)
   call end_test()
 
+  ! Tests (ticket 0158): K = 0 and beta = (1,0) is the reference quick return
+  ! (zgemm.f line 276), so C stays untouched even where alpha*0 + 1*C would
+  ! not be C: (Inf, 2) would become (Inf, NaN), -0 would become +0.
+  pinf = huge(1.0d0)
+  pinf = pinf*2.0d0
+  dnan = pinf - pinf
+  nz = 0.0d0
+  nz = -nz
+  tas = (/ 'N', 'N', 'T', 'C', 'C' /)
+  tbs = (/ 'N', 'C', 'N', 'T', 'C' /)
+  do it = 1, 5
+    m = 2
+    n = 2
+    k = 0
+    a = (0.0d0, 0.0d0)
+    b = (0.0d0, 0.0d0)
+    c = (0.0d0, 0.0d0)
+    c(1,1) = dcmplx(pinf, 2.0d0)
+    c(2,1) = dcmplx(nz, nz)
+    c(1,2) = dcmplx(dnan, 3.0d0)
+    c(2,2) = dcmplx(-pinf, nz)
+    alpha = (0.5d0, 0.25d0)
+    beta = (1.0d0, 0.0d0)
+    call zgemm(tas(it), tbs(it), m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)
+    call begin_test('zgemm_k_zero_beta_one_' // tas(it) // tbs(it))
+    call print_cbits('c', c_r, ldc, m, n)
+    call end_test()
+  end do
+
 contains
+  subroutine print_cbits(name, arr, lda_val, m_val, n_val)
+    character(*), intent(in) :: name
+    integer, intent(in) :: lda_val, m_val, n_val
+    double precision, intent(in) :: arr(2*lda_val, *)
+    integer(8) :: bits
+    integer :: i, j, p
+    logical :: first
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    first = .true.
+    do j = 1, n_val
+      do i = 1, m_val
+        do p = 1, 2
+          if (.not. first) write(*, '(A)', advance='no') ','
+          first = .false.
+          bits = transfer(arr(2*(i-1)+p, j), bits)
+          write(*, '(A,Z16.16,A)', advance='no') '"', bits, '"'
+        end do
+      end do
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
+
   subroutine print_cmatrix(name, arr, lda_val, m_val, n_val)
     character(*), intent(in) :: name
     integer, intent(in) :: lda_val, m_val, n_val

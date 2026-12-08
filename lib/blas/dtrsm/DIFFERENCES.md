@@ -20,6 +20,9 @@ cases together. `diag = 'unit'` never reads A's diagonal; A is never written.
   `side x uplo x transa x diag` combos, col/row/general strides for `A` and
   `B`, and sizes 0..33 with `M != N`, using well-conditioned triangular `A`
   (`bench/dtrsm-opt/check.mjs`).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Measured**: 3.1-5.5x col-major and up to 9.9x row-major at
   `n` in {128, 256, 512} (`bench/dtrsm-opt/bench.mjs`). Sits below the dgemm
   roofline (5.2-5.4 vs 8.2 GF/s) because the sequential corner solves cannot

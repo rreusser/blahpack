@@ -21,6 +21,9 @@ overwritten. `diag = 'unit'` never reads A's diagonal; A is never written.
   that `A` is never modified, over 26496 cases spanning all 16
   `side x uplo x transa x diag` combos, col/row/general strides for `A` and
   `B`, and sizes 0..33 with `M != N` (`bench/dtrmm-opt/check.mjs`).
+  Documented for users in the README (module JSDoc Notes, 'Known divergence
+  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
+  found it could be made exact and chose to document it instead.
 - **Measured**: 4.7-6.3x col-major and up to 13.5x row-major at
   `n` in {128, 256, 512}; reaches the shipped register-tiled dgemm roofline
   (8.1 vs 8.0 GF/s at n=512) (`bench/dtrmm-opt/bench.mjs`).

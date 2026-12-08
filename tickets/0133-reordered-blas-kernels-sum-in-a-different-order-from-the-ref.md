@@ -42,6 +42,20 @@ The reorders themselves are considered divergences under CONVENTIONS X8 (2026-12
 - 2026-12-08 decision: convert none of the 20 kernels. Each keeps its order for speed and documents it in its README ("Known divergence from the reference implementation", generated from `lib/index.js`, citing this ticket) and DIFFERENCES.md. Exactness is preferred where it is cheap, but not forced where the order is a deliberate choice (tiling, multiple accumulators). The bugs and oracles above are fixed (tickets 0156, 0157, 0158), and five more K = 0 shortcuts too. The reference-order prototypes in `bench/audit-0133/` stay as the starting point for any later conversion. This ticket stays open while the LAPACK tests above these kernels need tolerances. A fix in the spirit of C6: an exact test mode that swaps in the reference-order kernels (the audit's prototypes), so the LAPACK suite compares bit for bit while the shipped kernels keep their order.
 - Tests: 162 LAPACK test directories cite this ticket. Nearly all reach several reordered kernels, so a tolerance drops only when all of them are exact. With trsm/trmm alone, 4 can drop theirs (zhetrs2, zpotrs, zsytrs2, ztrtri); 14 more with gemm as well; with gemv alone, 6 more plus zla_gerfsx_extended.
 
+### 2026-12-08: conversion (branch `exact-kernels`, CONVENTIONS X8)
+
+- The 2026-12-08 decision above is reversed under X8 (match by default; diverge only where matching costs more than a little). Each kernel was converted from its audit prototype onto the current `base.js`, checked against gfortran (`-O2 -ffp-contract=off -march=armv8-a`) on every branch and layout, pinned with `refOrder_*` Fortran fixtures that fail on the old code, timed old against new, and its bench gate made bit for bit against `v0-reference.js`. Module-level fixed buffers processed in strips replace problem-sized scratch (no per-call allocation, D4).
+- **Bit for bit on every branch:** dtrmv, dtrsv, dgemv, zgemv, zgemm, dsyrk, zherk, zher2k, zhemv, dsymv, dgemm, dsymm, zhemm, dtrmm, ztrmm.
+- **Kept divergent, rounding of nonzero results only** (zero results, signs included, and Inf/NaN match the reference on every branch):
+  - dnrm2, dznrm2: the reference order is 2.2x and 1.6x slower (one chain of rounded adds).
+  - dtrsm (left, lower, transpose) and (right, lower, no-transpose): 1.44-1.56x (a row starts only once the row below is solved).
+  - ztrsm (left, lower, transpose / conjugate-transpose) and (right, lower, no-transpose): the best exact kernel (1x4) costs 3.4-7.6% at n = 512-1024.
+  - dsyr2k `trans = 'no-transpose'`: a fused reference-order tile costs 8-11% at n = 256 and 11-19% at n = 1024 (V8 spills registers in it); kept at `bench/audit-0133/dsyr2k/conv/exact-base.js`.
+- **Signed zeros are behavior (X8(c)).** The tiled kernels multiplied through the reference's `IF (X.NE.ZERO)` skips, and on a reordered branch the summing order alone also decides a zero's sign (`-0 - (-0)` is +0, `-0 - (+0 + -0)` is -0). Every converted or kept kernel now recomputes exactly-zero results in the reference's order (dtrmm, ztrmm, dsyrk, zherk, ztrsm, dtrsm, dsyr2k).
+- **Exact test mode:** `bin/exact-mode.mjs` now also gives the callers of each kept-divergent kernel its `v0-reference.js` (`bin/lib/exact-mode-hooks.mjs`, list `DIVERGENT`), so in `npm run test:exact` every LAPACK routine sees reference-exact BLAS end to end. The kernel's own tests keep the shipped code.
+- **Found on the way:** dgemv/zgemv wrappers took the offset of `x`/`y` from the wrong length with a transpose and a negative stride (fixed, LEARNINGS); NaN-poisoned padding hid dropped offsets behind the non-finite scans' fallback to the reference path (LEARNINGS).
+- **Still open here:** the 162 LAPACK test directories that cite this ticket keep their tolerances until each is tightened: exact in both modes where nothing divergent is on its path, otherwise exact in the reference-exact mode. dlatrs, zsytrs and dgelss are done. The rest follows in its own PR; this ticket closes with it.
+
 ## Reproduce
 
 ```bash

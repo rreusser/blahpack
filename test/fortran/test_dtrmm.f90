@@ -8,6 +8,8 @@ program test_dtrmm
   character(5) :: snames(2), unames(2)
   character(60) :: cname
   integer :: is, iu, it, id, kind, mm, nn, zi, zj
+  ! Reference order (ticket 0133):
+  integer(8) :: seed
 
   ! Test 1: left, upper, no-trans, non-unit, 3x2
   ! A (upper tri 3x3): [2 3 4; 0 5 6; 0 0 7]
@@ -288,7 +290,298 @@ program test_dtrmm
     end do
   end do
 
+  ! a_inf: the zero-skip A with one Inf, at (1,5) and (5,1): the far corner of
+  ! the strict triangle, the last entry of its first row and the first of its
+  ! last column, so a scan of A that missed it would send the left side with
+  ! no transpose to the tiled path, whose 0*Inf the reference skips.
+  ! Left M = 5, N = 4; right M = 4, N = 5.
+  do is = 1, 2
+    do iu = 1, 2
+      do it = 1, 2
+        do id = 1, 2
+          call setup_zero_skip(6, za, zb, pinf, dnan, nz)
+          if (is == 1) then
+            mm = 5
+            nn = 4
+          else
+            mm = 4
+            nn = 5
+          end if
+          zalpha = 1.0d0
+          if (id == 2) zalpha = -2.0d0
+          call dtrmm(sides(is), uplos(iu), transs(it), diags(id), mm, nn, zalpha, za, 5, zb, 5)
+          cname = 'a_inf_' // trim(snames(is)) // '_' // trim(unames(iu)) // '_' // &
+            achar(iachar(transs(it)) + 32) // '_' // achar(iachar(diags(id)) + 32)
+          call begin_test(trim(cname))
+          call print_bits('B', zb, 25)
+          call end_test()
+        end do
+      end do
+    end do
+  end do
+
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Every side, uplo, transa and diag; left M = 11, N = 6,
+  ! right M = 6, N = 11, so the triangle's order 11 has two 4-row tiles, a
+  ! nonempty uniform part and three remainder rows, and the other dimension
+  ! one 4-wide block and two edge columns. Two data classes: 'mixed'
+  ! (magnitudes 1e-4..1e4, alpha = 0.7) and 'cancel' (near-equal entries of
+  ! both signs and magnitudes 1 and 1e8, alpha = 1), so any other order of
+  ! summation shows in the last bits. Two more classes pin the sign of zero
+  ! results, which the reference's zero skips decide: 'zeros' (entries in
+  ! {0, -0, 1, -1, 2, -2}, 80% zeros, alpha = -1) and 'tiny' (entries
+  ! +-2**-1074, +-0 and +-1, alpha = 0.5, so alpha times an entry can round to
+  ! a zero the reference does not skip). The unread triangle, and the diagonal
+  ! when unit, are NaN. Values are assigned at run time and printed as bits.
+  seed = 4242_8
+  do is = 1, 2
+    do iu = 1, 2
+      do it = 1, 2
+        do id = 1, 2
+          call ro_case(sides(is), uplos(iu), transs(it), diags(id), 'mixed', seed, 11, '')
+          call ro_case(sides(is), uplos(iu), transs(it), diags(id), 'cancel', seed, 11, '')
+          call ro_case(sides(is), uplos(iu), transs(it), diags(id), 'zeros', seed, 11, '')
+          call ro_case(sides(is), uplos(iu), transs(it), diags(id), 'tiny', seed, 11, '')
+        end do
+      end do
+    end do
+  end do
+
+  ! The left side without a transpose at order 17, where the JS kernel scales
+  ! B by alpha in place before the tiles (below order 16 it scales where it
+  ! reads): signed zeros with a negative alpha, and entries whose product
+  ! with alpha underflows to a zero the reference does not skip.
+  do iu = 1, 2
+    do id = 1, 2
+      call ro_case('L', uplos(iu), 'N', diags(id), 'zeros', seed, 17, '17')
+      call ro_case('L', uplos(iu), 'N', diags(id), 'tiny', seed, 17, '17')
+    end do
+  end do
+
+  ! refOrder_pre_*: the left side without a transpose at order 130, where the
+  ! JS kernel scales B by alpha in place before the tiles, N = 10, with alpha
+  ! in {0.5, -0.5, -1}.
+  ! A and B are mostly signed zeros and small integers (so many results are
+  ! exact zeros whose sign the reference's skips decide); column 6 of B also
+  ! holds +-2**-1074, whose product with alpha = +-0.5 underflows to a zero
+  ! the reference does not skip (columns 1-5 then take the tiles, 6-10 not). Entries come from integer formulas the JS test
+  ! repeats exactly; only B is printed.
+  do iu = 1, 2
+    do id = 1, 2
+      call ro_pre(uplos(iu), diags(id), 0.5d0, 'p')
+      call ro_pre(uplos(iu), diags(id), -0.5d0, 'm')
+      call ro_pre(uplos(iu), diags(id), -1.0d0, 'n')
+    end do
+  end do
+
+  ! refOrder_big_*: the right side with a triangle of order 4105, longer than
+  ! the JS kernel's strip of alpha*A (4096 entries), M = 5, alpha = 0.7. A and
+  ! B come from integer formulas (one correctly rounded division and a power of
+  ! two per entry), which the JS test repeats exactly; only B is printed.
+  call ro_big('U', 'N')
+  call ro_big('U', 'T')
+  call ro_big('L', 'T')
+
 contains
+
+  double precision function ro_rnd(seed)
+    integer(8), intent(inout) :: seed
+    seed = mod(seed*16807_8, 2147483647_8)
+    ro_rnd = dble(seed) / 2147483647d0
+  end function
+
+  double precision function ro_sgn(seed)
+    integer(8), intent(inout) :: seed
+    ro_sgn = 1d0
+    if (ro_rnd(seed) < 0.5d0) ro_sgn = -1d0
+  end function
+
+  double precision function ro_a(kind, seed)
+    character(*), intent(in) :: kind
+    integer(8), intent(inout) :: seed
+    double precision :: s
+    s = ro_sgn(seed)
+    if (kind == 'zeros' .or. kind == 'tiny') then
+      ro_a = ro_pick(kind, seed)
+    else if (kind == 'mixed') then
+      ro_a = s * 10d0**(8d0*ro_rnd(seed) - 4d0)
+    else
+      ro_a = s * (1d0 + 1d-3*ro_rnd(seed))
+    end if
+  end function
+
+  ! A signed zero (80%), else +-1 or +-2 ('zeros'); +-2**-1074 (40%), a signed
+  ! zero (40%), else +-1 ('tiny').
+  double precision function ro_pick(kind, seed)
+    character(*), intent(in) :: kind
+    integer(8), intent(inout) :: seed
+    double precision :: u, s
+    s = ro_sgn(seed)
+    u = ro_rnd(seed)
+    if (kind == 'zeros') then
+      if (u < 0.8d0) then
+        ro_pick = s * 0d0
+      else if (u < 0.9d0) then
+        ro_pick = s
+      else
+        ro_pick = 2d0 * s
+      end if
+    else
+      if (u < 0.4d0) then
+        ro_pick = s * tiny(1d0) * 2d0**(-52)
+      else if (u < 0.8d0) then
+        ro_pick = s * 0d0
+      else
+        ro_pick = s
+      end if
+    end if
+  end function
+
+  double precision function ro_b(kind, seed)
+    character(*), intent(in) :: kind
+    integer(8), intent(inout) :: seed
+    double precision :: s, m
+    s = ro_sgn(seed)
+    if (kind == 'zeros' .or. kind == 'tiny') then
+      ro_b = ro_pick(kind, seed)
+    else if (kind == 'mixed') then
+      ro_b = s * 10d0**(8d0*ro_rnd(seed) - 4d0)
+    else
+      m = 1d0
+      if (ro_rnd(seed) < 0.5d0) m = 1d8
+      ro_b = s * m * (1d0 + ro_rnd(seed))
+    end if
+  end function
+
+  subroutine ro_case(side, uplo, trans, diag, kind, seed, ord, sfx)
+    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
+    character, intent(in) :: side, uplo, trans, diag
+    character(*), intent(in) :: kind
+    integer(8), intent(inout) :: seed
+    integer, intent(in) :: ord
+    character(*), intent(in) :: sfx
+    double precision, allocatable :: a(:,:), b(:,:), b0(:,:)
+    double precision :: qnan, alpha(1)
+    integer :: i, j, m, n, k
+    qnan = ieee_value(qnan, ieee_quiet_nan)
+    if (side == 'L') then
+      m = ord
+      n = 6
+      k = m
+    else
+      m = 6
+      n = ord
+      k = n
+    end if
+    allocate(a(k,k), b(m,n), b0(m,n))
+    do j = 1, k
+      do i = 1, k
+        if ((uplo == 'U' .and. i > j) .or. (uplo == 'L' .and. i < j) .or. &
+            (i == j .and. diag == 'U')) then
+          a(i,j) = qnan
+        else
+          a(i,j) = ro_a(kind, seed)
+        end if
+      end do
+    end do
+    do j = 1, n
+      do i = 1, m
+        b(i,j) = ro_b(kind, seed)
+      end do
+    end do
+    b0 = b
+    alpha(1) = 0.7d0
+    if (kind == 'cancel') alpha(1) = 1.0d0
+    if (kind == 'zeros') alpha(1) = -1.0d0
+    if (kind == 'tiny') alpha(1) = 0.5d0
+    call dtrmm(side, uplo, trans, diag, m, n, alpha(1), a, k, b, m)
+    call begin_test('refOrder_' // achar(iachar(side)+32) // '_' // achar(iachar(uplo)+32) // &
+      '_' // achar(iachar(trans)+32) // '_' // achar(iachar(diag)+32) // '_' // kind // sfx)
+    call print_int('M', m)
+    call print_int('N', n)
+    call print_bits('alpha', alpha, 1)
+    call print_bits('A', a, k*k)
+    call print_bits('B0', b0, m*n)
+    call print_bits('B', b, m*n)
+    call end_test()
+    deallocate(a, b, b0)
+  end subroutine
+
+  subroutine ro_pre(uplo, diag, alpha, aname)
+    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
+    character, intent(in) :: uplo, diag
+    double precision, intent(in) :: alpha
+    character, intent(in) :: aname
+    integer, parameter :: m = 130, n = 10
+    double precision, allocatable :: a(:,:), b(:,:)
+    double precision :: qnan, s, tny
+    integer :: i, j
+    qnan = ieee_value(qnan, ieee_quiet_nan)
+    tny = tiny(1d0) * 2d0**(-52)
+    allocate(a(m,m), b(m,n))
+    do j = 1, m
+      do i = 1, m
+        s = dble(1 - 2*mod(i + 2*j, 2))
+        if ((uplo == 'U' .and. i > j) .or. (uplo == 'L' .and. i < j) .or. &
+            (i == j .and. diag == 'U')) then
+          a(i,j) = qnan
+        else if (mod(3*i + 5*j, 4) == 0) then
+          a(i,j) = dble(mod(i + j, 5) - 2)
+        else
+          a(i,j) = s * 0d0
+        end if
+      end do
+    end do
+    do j = 1, n
+      do i = 1, m
+        s = dble(1 - 2*mod(i + j, 2))
+        if (j == 6 .and. mod(i, 7) == 3) then
+          b(i,j) = s * tny
+        else if (mod(2*i + j, 3) == 0) then
+          b(i,j) = s
+        else
+          b(i,j) = s * 0d0
+        end if
+      end do
+    end do
+    call dtrmm('L', uplo, 'N', diag, m, n, alpha, a, m, b, m)
+    call begin_test('refOrder_pre_' // achar(iachar(uplo)+32) // '_' // achar(iachar(diag)+32) // '_' // aname)
+    call print_bits('B', b, m*n)
+    call end_test()
+    deallocate(a, b)
+  end subroutine
+
+  subroutine ro_big(uplo, trans)
+    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
+    character, intent(in) :: uplo, trans
+    integer, parameter :: m = 5, n = 4105
+    double precision, allocatable :: a(:,:), b(:,:)
+    double precision :: qnan
+    integer :: i, j
+    qnan = ieee_value(qnan, ieee_quiet_nan)
+    allocate(a(n,n), b(m,n))
+    do j = 1, n
+      do i = 1, n
+        if ((uplo == 'U' .and. i > j) .or. (uplo == 'L' .and. i < j)) then
+          a(i,j) = qnan
+        else
+          a(i,j) = (dble(mod(37*i + 91*j, 1001) - 500) / dble(mod(13*i + 7*j, 97) + 1)) * &
+            2d0**(mod(i + 3*j, 17) - 8)
+        end if
+      end do
+    end do
+    do j = 1, n
+      do i = 1, m
+        b(i,j) = (dble(mod(11*i + 29*j, 503) - 251) / dble(mod(5*i + 17*j, 89) + 3)) * &
+          2d0**(mod(2*i + j, 21) - 10)
+      end do
+    end do
+    call dtrmm('R', uplo, trans, 'N', m, n, 0.7d0, a, n, b, m)
+    call begin_test('refOrder_big_r_' // achar(iachar(uplo)+32) // '_' // achar(iachar(trans)+32))
+    call print_bits('B', b, m*n)
+    call end_test()
+    deallocate(a, b)
+  end subroutine
 
   subroutine setup_zero_skip(kind, a, b, pinf, dnan, nz)
     integer, intent(in) :: kind
@@ -320,6 +613,7 @@ contains
     b(:, 4) = (/ 3.0d0, -1.0d0, 0.5d0, 2.0d0, -4.0d0 /)
     b(:, 5) = (/ 0.0d0, 0.0d0, nz, 0.0d0, 1.0d0 /)
     if (kind == 3) b(3, 4) = pinf
+    if (kind == 6) call sym(a, 1, 5, pinf)
   end subroutine
 
   subroutine sym(a, i, j, v)

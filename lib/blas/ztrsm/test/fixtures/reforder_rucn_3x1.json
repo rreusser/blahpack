@@ -1,0 +1,38 @@
+{
+  "name": "refOrder_rucn_3x1",
+  "side": "R",
+  "uplo": "U",
+  "transa": "C",
+  "diag": "N",
+  "M": 3,
+  "N": 1,
+  "lda": 2,
+  "seed": 2099,
+  "zmode": 0,
+  "alpha": [
+    "3FE6666666666666",
+    "3FD3333333333333"
+  ],
+  "A": [
+    "4020002000001E00",
+    "BF19BD5C74737AB9",
+    "3F50000014400000",
+    "BF5000000EC00000"
+  ],
+  "B0": [
+    "BF3C5C5CBBB8B8BA",
+    "BFF0000000400000",
+    "3FCF92356ABF246C",
+    "3FEBF8799577F0F4",
+    "3FD5F643F56BEC88",
+    "402AE7A58075CF4C"
+  ],
+  "B": [
+    "3FA32DF23CCB91A6",
+    "BFB667519248F2CD",
+    "BF86ED51237CBE54",
+    "3FB5F255ED4BE3F0",
+    "BFDE5CC04645AAD0",
+    "3FF309EFB761F195"
+  ]
+}

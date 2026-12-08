@@ -1,8 +1,10 @@
-// Correctness gate for complex zgemm tile variants vs v0-reference.
+// Correctness gate vs v0-reference, compared over the FULL C storage.
 //
-// Tiling reorders the K-summation, so this is the BACKWARD-ERROR tier
-// (docs/optimization-policy.md): NaN-aware relative tolerance scaled by K,
-// compared over the FULL C storage. Covers all 9 op combos (N/T/C x N/T/C),
+// The shipped kernel (lib/blas/zgemm/lib/base.js) keeps the reference's order
+// in every branch (ticket 0133), so it is gated bit for bit. The historical
+// tile variants (variants/gen-*.js, pack-*.js) reorder the K-summation, so
+// they are gated at the BACKWARD-ERROR tier (docs/optimization-policy.md):
+// NaN-aware relative tolerance scaled by K. Covers all 9 op combos (N/T/C x N/T/C),
 // complex alpha/beta in {0,1,general}, strided/offset/padded layouts,
 // col/row/negative strides for A/B/C, and K spanning tile remainders.
 //
@@ -13,6 +15,7 @@ import { dirname, join } from 'node:path';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import v0 from './variants/v0-reference.js';
+import shipped from './../../lib/blas/zgemm/lib/base.js';
 
 const __dirname = dirname( fileURLToPath( import.meta.url ) );
 
@@ -87,10 +90,18 @@ function runCase( fn, c ) {
 	v0( c.transa, c.transb, c.M, c.N, c.K, c.alpha, A.data, A.s1, A.s2, A.off, B.data, B.s1, B.s2, B.off, c.beta, Cref, C.s1, C.s2, C.off );
 	fn( c.transa, c.transb, c.M, c.N, c.K, c.alpha, A.data, A.s1, A.s2, A.off, B.data, B.s1, B.s2, B.off, c.beta, Cvar, C.s1, C.s2, C.off );
 
-	return maxRelErr( reinterpretFlat( { data: Cref } ), reinterpretFlat( { data: Cvar } ) );
+	const x = reinterpretFlat( { data: Cref } );
+	const y = reinterpretFlat( { data: Cvar } );
+	if ( c.exact ) {
+		for ( let i = 0; i < x.length; i++ ) {
+			if ( !Object.is( x[ i ], y[ i ] ) ) return Infinity;
+		}
+		return 0;
+	}
+	return maxRelErr( x, y );
 }
 
-function check( fn ) {
+function check( fn, exact ) {
 	const modes = [ 'no-transpose', 'transpose', 'conjugate-transpose' ];
 	const layouts = [ 'col', 'row', 'neg' ];
 	const shapes = [
@@ -106,7 +117,8 @@ function check( fn ) {
 		{ M: 13, N: 11, K: 17 },
 		{ M: 1, N: 8, K: 5 },
 		{ M: 8, N: 1, K: 5 },
-		{ M: 16, N: 16, K: 64 }
+		{ M: 16, N: 16, K: 64 },
+		{ M: 3, N: 4, K: 1100 } // K-strip boundary of the shipped axpy form
 	];
 	const scalars = [
 		{ alpha: new Complex128( 1.0, 0.0 ), beta: new Complex128( 0.0, 0.0 ) },
@@ -132,12 +144,12 @@ function check( fn ) {
 		for ( const sh of shapes ) {
 			for ( const pad of [ 0, 2 ] ) {
 				const off = ( pad === 0 ) ? 0 : 3;
-				const tol = BASE_RTOL * ( sh.K + 4 );
+				const tol = exact ? 0 : BASE_RTOL * ( sh.K + 4 );
 				const e = runCase( fn, {
 					transa, transb, la, lb, lc,
 					M: sh.M, N: sh.N, K: sh.K,
 					alpha: scalars[ s ].alpha, beta: scalars[ s ].beta,
-					pad, off
+					pad, off, exact
 				} );
 				ncase += 1;
 				if ( e > worst ) worst = e;
@@ -159,6 +171,9 @@ if ( files.length === 0 ) {
 }
 
 let totalFail = 0;
+const rs = check( shipped, true );
+if ( rs.fail ) totalFail += 1;
+console.log( ( rs.fail ? 'FAIL' : 'PASS' ) + '  lib/blas/zgemm/lib/base.js  bit-identical  cases=' + rs.ncase );
 for ( const f of files ) {
 	const spec = f.charAt( 0 ) === '.' || f.includes( '/' ) ? f : './variants/' + f;
 	const mod = await import( spec );
@@ -167,5 +182,5 @@ for ( const f of files ) {
 	if ( r.fail ) totalFail += 1;
 	console.log( ( r.fail ? 'FAIL' : 'PASS' ) + '  ' + f + '  worstRelErr=' + r.worst.toExponential( 3 ) + '  cases=' + r.ncase );
 }
-console.log( ( totalFail === 0 ? 'PASS' : 'FAIL' ) + ': ' + files.length + ' variants, ' + totalFail + ' failures' );
+console.log( ( totalFail === 0 ? 'PASS' : 'FAIL' ) + ': shipped kernel + ' + files.length + ' variants, ' + totalFail + ' failures' );
 process.exit( totalFail ? 1 : 0 );

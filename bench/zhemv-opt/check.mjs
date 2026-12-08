@@ -1,8 +1,7 @@
-// Correctness gate: v1-blocked vs v0-reference for complex Hermitian mat-vec.
-//
-// The blocked kernel reorders summation, so this is the backward-error tier
-// (docs/optimization-policy.md): elementwise comparison over the FULL y
-// storage at a NaN-aware relative tolerance scaled to the reduction length.
+// Correctness gate: the shipped kernel (lib/blas/zhemv/lib/base.js) vs
+// v0-reference for complex Hermitian mat-vec. The kernel keeps the reference's
+// order of operations (ticket 0133), so the comparison is bit for bit over the
+// FULL y storage.
 //
 // Coverage:
 // - both triangles (uplo upper/lower)
@@ -16,7 +15,7 @@
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-blocked.js';
+import v1 from '../../lib/blas/zhemv/lib/base.js';
 
 function rand( n ) {
 	const a = new Float64Array( n );
@@ -27,7 +26,7 @@ function rand( n ) {
 let ncases = 0;
 let failures = 0;
 
-const sizes = [ 0, 1, 3, 4, 5, 7, 8, 17, 100 ];
+const sizes = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 33, 100 ];
 const strideCombos = ( N ) => [
 	{ sa1: 1, sa2: Math.max( N, 1 ), tag: 'col' },
 	{ sa1: Math.max( N, 1 ), sa2: 1, tag: 'row' },
@@ -81,13 +80,11 @@ for ( const N of sizes ) {
 					v1( uplo, N, alpha, A, sc.sa1, sc.sa2, oa, x, sx, ox, beta, y1, sy, oy );
 					ncases += 1;
 
-					const tol = 1.0e-13 * Math.max( 4, N );
 					let bad = -1;
 					for ( let i = 0; i < y0buf.length; i++ ) {
 						const a = y0buf[ i ];
 						const b = y1buf[ i ];
-						const ok = Number.isNaN( a ) ? Number.isNaN( b ) : Math.abs( a - b ) <= tol * Math.max( 1.0, Math.abs( a ) );
-						if ( !ok ) { bad = i; break; }
+						if ( !Object.is( a, b ) ) { bad = i; break; }
 					}
 					if ( bad >= 0 ) {
 						failures += 1;

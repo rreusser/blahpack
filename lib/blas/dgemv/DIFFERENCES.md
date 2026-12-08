@@ -49,18 +49,29 @@ Functionally equivalent but uses a different code structure.
 ## [OPTIMIZATION] base.js -- Layout-adaptive four-wide register blocking
 
 The reference (BLAS 3.12.1 `dgemv.f`) always iterates rows in the inner
-loop. Our `base.js` treats `B = op(A)` and selects dot form (four rows per
-pass, four accumulators) or axpy form (four columns per pass, fused `y`
-update) so the inner loop always walks the smaller-stride dimension.
+loop. Our `base.js` treats `B = op(A)`, walks B's smaller-stride dimension
+in the inner loop and register-blocks the other dimension four wide, keeping
+the reference's order of operations for each element of y:
 
-- **Verification tier**: backward error (both forms reorder summation; see
-  `docs/optimization-policy.md`). Gated against the preserved reference
-  kernel elementwise at rel. tol. `1e-14 * max(4, K)` over 3000 cases
-  spanning transpose modes, layouts, general/negative strides, remainder
-  sizes, and alpha/beta specials (`bench/dgemv-opt/check.mjs`).
-  Documented for users in the README (module JSDoc Notes, 'Known divergence
-  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
-  found it could be made exact and chose to document it instead.
+- without a transpose, `y(i) = (((y(i) + t(1)*B(i,1)) + t(2)*B(i,2)) + ...)`
+  with `t(j) = alpha*x(j)`, walked down four columns per pass (column-major)
+  or along four rows per pass, seeded with `y(i)` (row-major);
+- with a transpose of column-major A (or any problem under 4096 elements),
+  a dot product from zero scaled by `alpha`, four outputs per pass;
+- with a transpose of row-major A and 4096 or more elements, the dot
+  products for a strip of up to 4096 outputs accumulate from zero in a fixed
+  module-level buffer (`STRIP`, not problem-sized), four columns of B per
+  pass taken left to right, then `y(k) += alpha*w(k)`. This keeps the inner
+  loop unit-stride; walking the large stride instead is about 4x slower at
+  n = 2048.
+
+- **Verification tier**: bit-identical to the reference on every branch
+  (ticket 0133). Pinned by the `refOrder_*` Fortran fixtures (column-major,
+  row-major and general strides, negative vector strides, the strip form and
+  a strip boundary at 5x4099, cancellation before overflow), the
+  layout-invariance fuzz in `test/test.validate.js`, and gated bit for bit
+  against the preserved reference kernel over 3400 cases
+  (`bench/dgemv-opt/check.mjs`).
 - **Measured**: ~2.0-2.6x across square/tall/wide shapes, both layouts,
   both transpose modes (`bench/dgemv-opt/bench.mjs`).
 - **Oracle preserved**: `bench/dgemv-opt/variants/v0-reference.js`.

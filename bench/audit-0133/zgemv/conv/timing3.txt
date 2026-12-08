@@ -1,0 +1,5 @@
+op/layout                n        old        new     ns1024     ns2048     ns4096    new/old
+no-transpose/row      1000      997.4       1009       1023       1001       1019      1.022
+no-transpose/row      4096   1.716e+4   1.911e+4   1.660e+4   1.650e+4   1.677e+4      0.977
+transpose/row         1000       1041      992.6       1037       1040       1042      1.001
+transpose/row         4096   1.750e+4   1.950e+4   1.738e+4   1.729e+4   1.678e+4      0.959

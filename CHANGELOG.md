@@ -10,6 +10,57 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
+- `dtrmv`, `dtrsv`: results now match reference BLAS bit for bit for every
+  `uplo`, `trans`, `diag` and storage layout; before, they could differ from
+  it in the last bits, including the sign of a zero result, and column-major
+  and row-major storage of the same matrix could give different bits.
+- `dgemv`, `zgemv`: results now match reference BLAS bit for bit in every
+  storage layout, with and without a transpose; before, they could differ
+  from it in the last bits (except `dgemv`'s transpose of column-major `A`
+  and `zgemv` with column-major `A`), and a row-major transpose could
+  overflow where the reference's sum cancels first. A row-major transpose
+  is also 6 to 9% faster at order 2048.
+- `zgemm`: results now match reference BLAS bit for bit for every
+  `transa`/`transb`, `alpha`/`beta` and storage layout; before, they could
+  differ from it in the last bits, and with `transa = 'no-transpose'` and
+  `K = 0` a zero result could have the wrong sign. With
+  `transa = 'no-transpose'` it is also 9 to 14% faster at order 512.
+- `dsyrk`, `zherk`, `zher2k`: results now match reference BLAS bit for bit
+  on every branch, signed zeros included (for `zherk`'s conjugate transpose,
+  in the reference-exact mode); before, they could differ from it in the
+  last bits, and a zero result could have the wrong sign when `A` held
+  zeros or `beta = 0`. With `trans = 'no-transpose'`, `dsyrk` and `zher2k`
+  are faster at large orders (`dsyrk` about 2x at order 2048, `zher2k` up
+  to 4x for row-major `C` at order 512); `dsyrk` is up to 11% slower at
+  order 64, and both are up to about 20% slower at order 8.
+- `zhemv`, `dsymv`: results now match reference BLAS bit for bit for both
+  `uplo` values in every storage layout; before, they could differ from it
+  in the last bits (`dsymv` with row-major `A` ran the other triangle's
+  summation order). `zhemv` is 1 to 2% slower.
+- `dgemm`: results now match reference BLAS bit for bit for every
+  `transa`/`transb` combination and storage layout; before, results with
+  `transa = 'no-transpose'`, or with a transpose and `K > 256`, could differ
+  from it in the last bits. At order 8 without a transpose it is about 16%
+  slower.
+- `dsymm`, `zhemm`: results now match reference BLAS bit for bit for every
+  `side` and `uplo` in every storage layout; before, they could differ from
+  it in the last bits. `dsymm` is 5 to 7% slower at order 64 and up to 20%
+  slower at order 8 with `side = 'right'`.
+- `dtrmm`, `ztrmm`: results now match reference BLAS bit for bit for every
+  `side`, `uplo`, `transa` and `diag` in every storage layout, signed zeros
+  included; before, they could differ from it in the last bits, and a zero
+  result could have the wrong sign. Both are up to about 13% (`ztrmm` left
+  without a transpose: 24%) slower at order 8.
+- `dtrsm`, `ztrsm`: results now match reference BLAS bit for bit on every
+  branch except `dtrsm` with (`side = 'left'`, `uplo = 'lower'`,
+  `transa = 'transpose'`) or (`side = 'right'`, `uplo = 'lower'`,
+  `transa = 'no-transpose'`), and `ztrsm` with (`side = 'left'`,
+  `uplo = 'lower'`, a transpose) or (`side = 'right'`, `uplo = 'lower'`,
+  `transa = 'no-transpose'`), where nonzero results can still differ in the
+  last bits; zero results match the reference's sign on every branch.
+  Before, results could differ in the last bits and in the sign of a zero.
+  With `side = 'right'` and a transpose both are up to about 17% slower at
+  order 8.
 - **Breaking:** `zlaswp` takes the same arguments as `dlaswp`, in the
   same order and with the same meaning: `zlaswp( order, N, A, LDA, k1, k2,
   inck, IPIV, strideIPIV )` and `zlaswp.strided( N, A, strideA1, strideA2,
@@ -29,6 +80,16 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dsyr2k`: a zero result could have the wrong sign: with
+  `trans = 'transpose'` and `beta = 0`, a `-0` came out as `+0`; with
+  `trans = 'no-transpose'`, a `-0` could come out as `+0` or the reverse.
+  With `trans = 'transpose'` results now match reference BLAS bit for bit;
+  with `trans = 'no-transpose'` nonzero results can still differ from it in
+  the last bits.
+- `dgemv`, `zgemv`: with `trans` other than `'no-transpose'`, `M` not equal
+  to `N` and a negative `strideX` or `strideY`, started reading `x` (or
+  writing `y`) at the wrong element, because the offset assumed `x` had `N`
+  entries and `y` had `M`; with a transpose they have `M` and `N`.
 - `dlanv2`, `dlarfg`, `dlartg` and every routine that calls them (`dhseqr`,
   `dgees`, `dgeev` and the other eigenvalue drivers): with a NaN in the
   input, the same call could return different results from one call to

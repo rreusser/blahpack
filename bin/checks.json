@@ -571,6 +571,12 @@
 			"of": [
 				"bin/scripts-smoke.sh"
 			]
+		},
+		"npm:dsymm:check": {
+			"kind": "gate"
+		},
+		"npm:zhemm:check": {
+			"kind": "gate"
 		}
 	},
 	"artifacts": {

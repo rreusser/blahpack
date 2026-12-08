@@ -1,12 +1,12 @@
-// Correctness gate: v1-tiled vs v0-reference over a case matrix spanning
-// uplo/trans, layouts (for A and C independently), sizes with remainders,
-// and alpha/beta special values. The tiled kernel reorders summation, so the
-// gate is the backward-error tier (docs/optimization-policy.md): elementwise
-// comparison at a tolerance scaled to the reduction length. The FULL C
+// Correctness gate: the shipped kernel (lib/blas/dsyrk/lib/base.js) vs
+// v0-reference over a case matrix spanning uplo/trans, layouts (for A and C
+// independently), sizes with remainders, and alpha/beta special values. The
+// kernel keeps the reference's order of operations (ticket 0133), so the
+// comparison is bit for bit (Object.is: signed zeros included). The FULL C
 // storage is compared (both triangles plus padding), which also proves the
 // opposite triangle is never touched.
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-tiled.js';
+import v1 from '../../lib/blas/dsyrk/lib/base.js';
 
 function rand( n ) {
 	const a = new Float64Array( n );
@@ -48,10 +48,9 @@ for ( const N of dims ) {
 							v0( uplo, trans, N, K, alpha, A, la.s1, la.s2, oa, beta, C0, lc.s1, lc.s2, oc );
 							v1( uplo, trans, N, K, alpha, A, la.s1, la.s2, oa, beta, C1, lc.s1, lc.s2, oc );
 							ncases += 1;
-							const tol = 1.0e-14 * Math.max( 4, K );
 							let bad = -1;
 							for ( let i = 0; i < C0.length; i++ ) {
-								if ( !( Math.abs( C0[ i ] - C1[ i ] ) <= tol * Math.max( 1.0, Math.abs( C0[ i ] ) ) ) ) { bad = i; break; }
+								if ( !Object.is( C0[ i ], C1[ i ] ) ) { bad = i; break; }
 							}
 							if ( bad >= 0 ) {
 								failures += 1;

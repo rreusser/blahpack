@@ -265,7 +265,250 @@ program test_dtrsm
   end do
 
 
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Every side x uplo x transa, non-unit and unit. The order
+  ! of the triangle (M on the left, N on the right) reaches the 4x4 row tiles
+  ! and every count (0-3) of remainder rows, and orders 16 and up the saved
+  ! first block; the other dimension reaches the 4-column blocks and every
+  ! count (0-3) of remainder columns. A is diagonally dominant:
+  ! fill*2^-10 off the diagonal, +-(8 + fill*2^-12) on it; B is fill, which
+  ! mixes magnitudes 2^-12..2^12 with near-cancelling +-(1 + k*2^-30). Inputs
+  ! are generated at run time from `seed` (printed as IEEE bits for the
+  ! small cases); the result is printed as IEEE bits.
+  call run_case('refOrder_lunn_7x9', 'L', 'U', 'N', 'N', 7, 9, 0.7d0, 101, 0)
+  call run_case('refOrder_lunn_10x11', 'L', 'U', 'N', 'N', 10, 11, 1.0d0, 138, 0)
+  call run_case('refOrder_lunn_33x17', 'L', 'U', 'N', 'N', 33, 17, -1.25d0, 175, 0)
+  call run_case('refOrder_lunn_16x6', 'L', 'U', 'N', 'N', 16, 6, 0.5d0, 212, 0)
+  call run_case('refOrder_lunu_6x13', 'L', 'U', 'N', 'U', 6, 13, 0.375d0, 249, 0)
+  call run_case('refOrder_lunu_20x5', 'L', 'U', 'N', 'U', 20, 5, 1.0d0, 286, 0)
+  call run_case('refOrder_lutn_7x9', 'L', 'U', 'T', 'N', 7, 9, 0.7d0, 323, 0)
+  call run_case('refOrder_lutn_10x11', 'L', 'U', 'T', 'N', 10, 11, 1.0d0, 360, 0)
+  call run_case('refOrder_lutn_33x17', 'L', 'U', 'T', 'N', 33, 17, -1.25d0, 397, 0)
+  call run_case('refOrder_lutn_16x6', 'L', 'U', 'T', 'N', 16, 6, 0.5d0, 434, 0)
+  call run_case('refOrder_lutu_6x13', 'L', 'U', 'T', 'U', 6, 13, 0.375d0, 471, 0)
+  call run_case('refOrder_lutu_20x5', 'L', 'U', 'T', 'U', 20, 5, 1.0d0, 508, 0)
+  call run_case('refOrder_llnn_7x9', 'L', 'L', 'N', 'N', 7, 9, 0.7d0, 545, 0)
+  call run_case('refOrder_llnn_10x11', 'L', 'L', 'N', 'N', 10, 11, 1.0d0, 582, 0)
+  call run_case('refOrder_llnn_33x17', 'L', 'L', 'N', 'N', 33, 17, -1.25d0, 619, 0)
+  call run_case('refOrder_llnn_16x6', 'L', 'L', 'N', 'N', 16, 6, 0.5d0, 656, 0)
+  call run_case('refOrder_llnu_6x13', 'L', 'L', 'N', 'U', 6, 13, 0.375d0, 693, 0)
+  call run_case('refOrder_llnu_20x5', 'L', 'L', 'N', 'U', 20, 5, 1.0d0, 730, 0)
+  call run_case('refOrder_lltn_7x9', 'L', 'L', 'T', 'N', 7, 9, 0.7d0, 767, 0)
+  call run_case('refOrder_lltn_10x11', 'L', 'L', 'T', 'N', 10, 11, 1.0d0, 804, 0)
+  call run_case('refOrder_lltn_33x17', 'L', 'L', 'T', 'N', 33, 17, -1.25d0, 841, 0)
+  call run_case('refOrder_lltn_16x6', 'L', 'L', 'T', 'N', 16, 6, 0.5d0, 878, 0)
+  call run_case('refOrder_lltu_6x13', 'L', 'L', 'T', 'U', 6, 13, 0.375d0, 915, 0)
+  call run_case('refOrder_lltu_20x5', 'L', 'L', 'T', 'U', 20, 5, 1.0d0, 952, 0)
+  call run_case('refOrder_runn_9x7', 'R', 'U', 'N', 'N', 9, 7, 0.7d0, 989, 0)
+  call run_case('refOrder_runn_11x10', 'R', 'U', 'N', 'N', 11, 10, 1.0d0, 1026, 0)
+  call run_case('refOrder_runn_17x33', 'R', 'U', 'N', 'N', 17, 33, -1.25d0, 1063, 0)
+  call run_case('refOrder_runn_6x16', 'R', 'U', 'N', 'N', 6, 16, 0.5d0, 1100, 0)
+  call run_case('refOrder_runu_13x6', 'R', 'U', 'N', 'U', 13, 6, 0.375d0, 1137, 0)
+  call run_case('refOrder_runu_5x20', 'R', 'U', 'N', 'U', 5, 20, 1.0d0, 1174, 0)
+  call run_case('refOrder_rutn_9x7', 'R', 'U', 'T', 'N', 9, 7, 0.7d0, 1211, 0)
+  call run_case('refOrder_rutn_11x10', 'R', 'U', 'T', 'N', 11, 10, 1.0d0, 1248, 0)
+  call run_case('refOrder_rutn_17x33', 'R', 'U', 'T', 'N', 17, 33, -1.25d0, 1285, 0)
+  call run_case('refOrder_rutn_6x16', 'R', 'U', 'T', 'N', 6, 16, 0.5d0, 1322, 0)
+  call run_case('refOrder_rutu_13x6', 'R', 'U', 'T', 'U', 13, 6, 0.375d0, 1359, 0)
+  call run_case('refOrder_rutu_5x20', 'R', 'U', 'T', 'U', 5, 20, 1.0d0, 1396, 0)
+  call run_case('refOrder_rlnn_9x7', 'R', 'L', 'N', 'N', 9, 7, 0.7d0, 1433, 0)
+  call run_case('refOrder_rlnn_11x10', 'R', 'L', 'N', 'N', 11, 10, 1.0d0, 1470, 0)
+  call run_case('refOrder_rlnn_17x33', 'R', 'L', 'N', 'N', 17, 33, -1.25d0, 1507, 0)
+  call run_case('refOrder_rlnn_6x16', 'R', 'L', 'N', 'N', 6, 16, 0.5d0, 1544, 0)
+  call run_case('refOrder_rlnu_13x6', 'R', 'L', 'N', 'U', 13, 6, 0.375d0, 1581, 0)
+  call run_case('refOrder_rlnu_5x20', 'R', 'L', 'N', 'U', 5, 20, 1.0d0, 1618, 0)
+  call run_case('refOrder_rltn_9x7', 'R', 'L', 'T', 'N', 9, 7, 0.7d0, 1655, 0)
+  call run_case('refOrder_rltn_11x10', 'R', 'L', 'T', 'N', 11, 10, 1.0d0, 1692, 0)
+  call run_case('refOrder_rltn_17x33', 'R', 'L', 'T', 'N', 17, 33, -1.25d0, 1729, 0)
+  call run_case('refOrder_rltn_6x16', 'R', 'L', 'T', 'N', 6, 16, 0.5d0, 1766, 0)
+  call run_case('refOrder_rltu_13x6', 'R', 'L', 'T', 'U', 13, 6, 0.375d0, 1803, 0)
+  call run_case('refOrder_rltu_5x20', 'R', 'L', 'T', 'U', 5, 20, 1.0d0, 1840, 0)
+  call run_case('refOrder_lltn_1x3', 'L', 'L', 'T', 'N', 1, 3, 0.7d0, 1877, 0)
+  call run_case('refOrder_lltn_3x1', 'L', 'L', 'T', 'N', 3, 1, -1.25d0, 1914, 0)
+  call run_case('refOrder_lltn_2x5', 'L', 'L', 'T', 'N', 2, 5, 1.0d0, 1951, 0)
+  call run_case('refOrder_rlnn_3x1', 'R', 'L', 'N', 'N', 3, 1, 0.7d0, 1988, 0)
+  call run_case('refOrder_rlnn_1x3', 'R', 'L', 'N', 'N', 1, 3, -1.25d0, 2025, 0)
+  call run_case('refOrder_rlnn_5x2', 'R', 'L', 'N', 'N', 5, 2, 1.0d0, 2062, 0)
+  call run_case('refOrder_lunn_1x3', 'L', 'U', 'N', 'N', 1, 3, 0.7d0, 2099, 0)
+  call run_case('refOrder_lunn_3x1', 'L', 'U', 'N', 'N', 3, 1, -1.25d0, 2136, 0)
+  call run_case('refOrder_lunn_2x5', 'L', 'U', 'N', 'N', 2, 5, 1.0d0, 2173, 0)
+  call run_case('refOrder_rutn_3x1', 'R', 'U', 'T', 'N', 3, 1, 0.7d0, 2210, 0)
+  call run_case('refOrder_rutn_1x3', 'R', 'U', 'T', 'N', 1, 3, -1.25d0, 2247, 0)
+  call run_case('refOrder_rutn_5x2', 'R', 'U', 'T', 'N', 5, 2, 1.0d0, 2284, 0)
+
+  ! zeros (zmode 2): three in five values +-0, the rest +-1..3, a diagonal of
+  ! +-1 and +-2, so every result is exact and many are zeros whose signs the
+  ! reference's skips and its order decide. Every branch, the triangle of
+  ! order 9 (two 4-row tiles and a remainder row) and, non-unit, of order 18
+  ! (the saved first block); zmode 1 (two in five values +-0 among the mixed
+  ! magnitudes) on the unit-diagonal branches.
+  call run_case('refOrder_lunn_zeros_9x6', 'L', 'U', 'N', 'N', 9, 6, 1.0d0, 3001, 2)
+  call run_case('refOrder_lunu_zeros_9x6', 'L', 'U', 'N', 'U', 9, 6, -2.0d0, 3038, 2)
+  call run_case('refOrder_lutn_zeros_9x6', 'L', 'U', 'T', 'N', 9, 6, 1.0d0, 3075, 2)
+  call run_case('refOrder_lutu_zeros_9x6', 'L', 'U', 'T', 'U', 9, 6, -2.0d0, 3119, 2)
+  call run_case('refOrder_llnn_zeros_9x6', 'L', 'L', 'N', 'N', 9, 6, 1.0d0, 3149, 2)
+  call run_case('refOrder_llnu_zeros_9x6', 'L', 'L', 'N', 'U', 9, 6, -2.0d0, 3193, 2)
+  call run_case('refOrder_lltn_zeros_9x6', 'L', 'L', 'T', 'N', 9, 6, 1.0d0, 3230, 2)
+  call run_case('refOrder_lltu_zeros_9x6', 'L', 'L', 'T', 'U', 9, 6, -2.0d0, 3323, 2)
+  call run_case('refOrder_runn_zeros_6x9', 'R', 'U', 'N', 'N', 6, 9, 1.0d0, 3297, 2)
+  call run_case('refOrder_runu_zeros_6x9', 'R', 'U', 'N', 'U', 6, 9, -2.0d0, 3334, 2)
+  call run_case('refOrder_rutn_zeros_6x9', 'R', 'U', 'T', 'N', 6, 9, 1.0d0, 3371, 2)
+  call run_case('refOrder_rutu_zeros_6x9', 'R', 'U', 'T', 'U', 6, 9, -2.0d0, 3408, 2)
+  call run_case('refOrder_rlnn_zeros_6x9', 'R', 'L', 'N', 'N', 6, 9, 1.0d0, 3445, 2)
+  call run_case('refOrder_rlnu_zeros_6x9', 'R', 'L', 'N', 'U', 6, 9, -2.0d0, 3489, 2)
+  call run_case('refOrder_rltn_zeros_6x9', 'R', 'L', 'T', 'N', 6, 9, 1.0d0, 3519, 2)
+  call run_case('refOrder_rltu_zeros_6x9', 'R', 'L', 'T', 'U', 6, 9, -2.0d0, 3556, 2)
+  call run_case('refOrder_lunn_zeros_18x7', 'L', 'U', 'N', 'N', 18, 7, 0.5d0, 3593, 2)
+  call run_case('refOrder_lutn_zeros_18x7', 'L', 'U', 'T', 'N', 18, 7, 0.5d0, 3630, 2)
+  call run_case('refOrder_llnn_zeros_18x7', 'L', 'L', 'N', 'N', 18, 7, 0.5d0, 3667, 2)
+  call run_case('refOrder_lltn_zeros_18x7', 'L', 'L', 'T', 'N', 18, 7, 0.5d0, 3704, 2)
+  call run_case('refOrder_runn_zeros_7x18', 'R', 'U', 'N', 'N', 7, 18, 0.5d0, 3741, 2)
+  call run_case('refOrder_rutn_zeros_7x18', 'R', 'U', 'T', 'N', 7, 18, 0.5d0, 3778, 2)
+  call run_case('refOrder_rlnn_zeros_7x18', 'R', 'L', 'N', 'N', 7, 18, 0.5d0, 3815, 2)
+  call run_case('refOrder_rltn_zeros_7x18', 'R', 'L', 'T', 'N', 7, 18, 0.5d0, 3852, 2)
+  call run_case('refOrder_lunu_zeros1_7x5', 'L', 'U', 'N', 'U', 7, 5, 0.75d0, 3889, 1)
+  call run_case('refOrder_lutu_zeros1_7x5', 'L', 'U', 'T', 'U', 7, 5, 0.75d0, 3926, 1)
+  call run_case('refOrder_llnu_zeros1_7x5', 'L', 'L', 'N', 'U', 7, 5, 0.75d0, 3963, 1)
+  call run_case('refOrder_lltu_zeros1_7x5', 'L', 'L', 'T', 'U', 7, 5, 0.75d0, 4000, 1)
+  call run_case('refOrder_runu_zeros1_5x7', 'R', 'U', 'N', 'U', 5, 7, 0.75d0, 4037, 1)
+  call run_case('refOrder_rutu_zeros1_5x7', 'R', 'U', 'T', 'U', 5, 7, 0.75d0, 4074, 1)
+  call run_case('refOrder_rlnu_zeros1_5x7', 'R', 'L', 'N', 'U', 5, 7, 0.75d0, 4111, 1)
+  call run_case('refOrder_rltu_zeros1_5x7', 'R', 'L', 'T', 'U', 5, 7, 0.75d0, 4148, 1)
+
+  ! tiny (zmode 3): two in five values +-0, one in five +-(1..3)*2^-1074 (the least
+  ! subnormal), the rest +-1..3, a diagonal of +-1024 and +-2048, so solved entries
+  ! underflow to zero in the division. The reference tests B(K,J) before dividing
+  ! (left, no transpose), so such a zero is not skipped. Every side x uplo x
+  ! transa, alpha 1 and 0.5, the triangle of order 9 and 18.
+  call run_case('refOrder_lunn_tiny_9x6', 'L', 'U', 'N', 'N', 9, 6, 1.0d0, 5001, 3)
+  call run_case('refOrder_lunn_tinyh_9x6', 'L', 'U', 'N', 'N', 9, 6, 0.5d0, 5038, 3)
+  call run_case('refOrder_lunn_tiny_18x7', 'L', 'U', 'N', 'N', 18, 7, 1.0d0, 5075, 3)
+  call run_case('refOrder_lutn_tiny_9x6', 'L', 'U', 'T', 'N', 9, 6, 1.0d0, 5112, 3)
+  call run_case('refOrder_lutn_tinyh_9x6', 'L', 'U', 'T', 'N', 9, 6, 0.5d0, 5149, 3)
+  call run_case('refOrder_lutn_tiny_18x7', 'L', 'U', 'T', 'N', 18, 7, 1.0d0, 5186, 3)
+  call run_case('refOrder_llnn_tiny_9x6', 'L', 'L', 'N', 'N', 9, 6, 1.0d0, 5223, 3)
+  call run_case('refOrder_llnn_tinyh_9x6', 'L', 'L', 'N', 'N', 9, 6, 0.5d0, 5260, 3)
+  call run_case('refOrder_llnn_tiny_18x7', 'L', 'L', 'N', 'N', 18, 7, 1.0d0, 5297, 3)
+  call run_case('refOrder_lltn_tiny_9x6', 'L', 'L', 'T', 'N', 9, 6, 1.0d0, 5334, 3)
+  call run_case('refOrder_lltn_tinyh_9x6', 'L', 'L', 'T', 'N', 9, 6, 0.5d0, 5371, 3)
+  call run_case('refOrder_lltn_tiny_18x7', 'L', 'L', 'T', 'N', 18, 7, 1.0d0, 5408, 3)
+  call run_case('refOrder_runn_tiny_6x9', 'R', 'U', 'N', 'N', 6, 9, 1.0d0, 5445, 3)
+  call run_case('refOrder_runn_tinyh_6x9', 'R', 'U', 'N', 'N', 6, 9, 0.5d0, 5482, 3)
+  call run_case('refOrder_runn_tiny_7x18', 'R', 'U', 'N', 'N', 7, 18, 1.0d0, 5519, 3)
+  call run_case('refOrder_rutn_tiny_6x9', 'R', 'U', 'T', 'N', 6, 9, 1.0d0, 5556, 3)
+  call run_case('refOrder_rutn_tinyh_6x9', 'R', 'U', 'T', 'N', 6, 9, 0.5d0, 5593, 3)
+  call run_case('refOrder_rutn_tiny_7x18', 'R', 'U', 'T', 'N', 7, 18, 1.0d0, 5630, 3)
+  call run_case('refOrder_rlnn_tiny_6x9', 'R', 'L', 'N', 'N', 6, 9, 1.0d0, 5667, 3)
+  call run_case('refOrder_rlnn_tinyh_6x9', 'R', 'L', 'N', 'N', 6, 9, 0.5d0, 5704, 3)
+  call run_case('refOrder_rlnn_tiny_7x18', 'R', 'L', 'N', 'N', 7, 18, 1.0d0, 5741, 3)
+  call run_case('refOrder_rltn_tiny_6x9', 'R', 'L', 'T', 'N', 6, 9, 1.0d0, 5778, 3)
+  call run_case('refOrder_rltn_tinyh_6x9', 'R', 'L', 'T', 'N', 6, 9, 0.5d0, 5815, 3)
+  call run_case('refOrder_rltn_tiny_7x18', 'R', 'L', 'T', 'N', 7, 18, 1.0d0, 5852, 3)
+  ! An underflow in the top remainder rows (order 5) with columns after it in the block.
+  call run_case('refOrder_lunn_tiny_5x4', 'L', 'U', 'N', 'N', 5, 4, 1.0d0, 7155, 3)
+
 contains
+
+  subroutine fill(arr, n, seed, zmode)
+    integer, intent(in) :: n, zmode
+    double precision, intent(out) :: arr(n)
+    integer, intent(inout) :: seed
+    integer :: k, e
+    double precision :: u, tiny1
+    tiny1 = 2.0d0**(-1022)
+    tiny1 = tiny1 * 2.0d0**(-52)
+    do k = 1, n
+      seed = int(mod(int(seed, 8) * 16807_8, 2147483647_8))
+      u = dble(seed) / 2147483647.0d0
+      if ((zmode == 1 .and. mod(seed / 5, 5) < 2) .or. (zmode == 2 .and. mod(seed / 5, 5) < 3) .or. &
+          (zmode == 3 .and. mod(seed / 5, 5) < 2)) then
+        if (mod(seed, 2) == 0) then
+          arr(k) = 0.0d0
+        else
+          arr(k) = -0.0d0
+        end if
+        cycle
+      end if
+      if (zmode == 3 .and. mod(seed / 5, 5) == 2) then
+        ! +-1, 2 or 3 times the least subnormal
+        arr(k) = dble(1 + mod(seed / 7, 3)) * tiny1
+        if (mod(seed / 3, 2) == 1) arr(k) = -arr(k)
+        cycle
+      end if
+      if (zmode >= 2) then
+        arr(k) = dble(1 + mod(seed / 7, 3))
+        if (mod(seed / 3, 2) == 1) arr(k) = -arr(k)
+        cycle
+      end if
+      select case (mod(seed / 3, 4))
+      case (0)
+        e = mod(seed / 7, 25) - 12
+        arr(k) = (u - 0.5d0) * 2.0d0**e
+      case (1)
+        arr(k) = 1.0d0 + dble(mod(seed, 97)) * 2.0d0**(-30)
+      case (2)
+        arr(k) = -(1.0d0 + dble(mod(seed, 89)) * 2.0d0**(-30))
+      case default
+        arr(k) = u - 0.5d0
+      end select
+    end do
+  end subroutine
+
+  ! Fills A (K-by-K, lda = K + 1, K = M on the left, N on the right) and then
+  ! B (M-by-N, ldb = M) from `seed`, scales A as described above, runs DTRSM
+  ! and prints all of B.
+  subroutine run_case(name, side, uplo, transa, diag, m, n, alpha, seed0, zmode)
+    character(*), intent(in) :: name
+    character, intent(in) :: side, uplo, transa, diag
+    integer, intent(in) :: m, n, seed0, zmode
+    double precision, intent(in) :: alpha
+    double precision, allocatable :: aa(:), bb(:)
+    double precision :: al(1)
+    integer :: k, lda, i, j, p, seed
+    seed = seed0
+    k = merge(m, n, side == 'L')
+    lda = k + 1
+    allocate(aa(lda * k), bb(m * n))
+    call fill(aa, lda * k, seed, zmode)
+    call fill(bb, m * n, seed, zmode)
+    do j = 1, k
+      do i = 1, lda
+        p = i + (j - 1) * lda
+        if (i == j) then
+          if (zmode == 2) then
+            aa(p) = dble(1 + mod(i, 2))
+          else if (zmode == 3) then
+            aa(p) = 1024.0d0 * dble(1 + mod(i, 2))
+          else
+            aa(p) = 8.0d0 + aa(p) * 2.0d0**(-12)
+          end if
+          if (mod(i, 2) == 0 .or. mod(i, 3) == 0) aa(p) = -aa(p)
+        else if (zmode < 2) then
+          aa(p) = aa(p) * 2.0d0**(-10)
+        end if
+      end do
+    end do
+    al(1) = alpha
+    call begin_test(name)
+    call print_char('side', side)
+    call print_char('uplo', uplo)
+    call print_char('transa', transa)
+    call print_char('diag', diag)
+    call print_int('M', m)
+    call print_int('N', n)
+    call print_int('lda', lda)
+    call print_int('seed', seed0)
+    call print_int('zmode', zmode)
+    call print_bits('alpha', al, 1)
+    if (lda * k + m * n <= 200) then
+      call print_bits('A', aa, lda * k)
+      call print_bits('B0', bb, m * n)
+    end if
+    call dtrsm(side, uplo, transa, diag, m, n, al(1), aa, lda, bb, m)
+    call print_bits('B', bb, m * n)
+    call end_test()
+    deallocate(aa, bb)
+  end subroutine
 
   subroutine setup_big(kind, a, b, pinf, dnan, nz)
     integer, intent(in) :: kind

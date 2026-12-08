@@ -211,6 +211,7 @@ program test_dtrsv
   call zs9_all()
   call zs4_all()
   call zsr_all()
+  call ro_all()
 
 contains
 
@@ -513,6 +514,97 @@ contains
     call print_bits('A', a, 36)
     call print_bits('x0', x0, 6)
     call print_bits('x', x, 6)
+    call end_test()
+  end subroutine
+
+  ! REFERENCE ORDER (ticket 0133): the kernel computes every unknown in the
+  ! reference's order, so its results match bit for bit. Mixed magnitudes and
+  ! near-cancellation make any other order show in the last bits. The sizes
+  ! reach the 4x4 corners, the four-wide rectangles over several blocks, and
+  ! the leftover rows with a remainder of 3, 1, 2 and 0. Inputs are set at run
+  ! time from a generator, so gfortran cannot fold them.
+  subroutine ro_all()
+    character :: uplos(2), transs(2), diags(2)
+    integer :: iu, it, id
+    integer(8) :: seed
+    uplos = (/ 'U', 'L' /)
+    transs = (/ 'N', 'T' /)
+    diags = (/ 'N', 'U' /)
+    seed = 20260133_8
+    do iu = 1, 2
+      do it = 1, 2
+        do id = 1, 2
+          call ro_case(uplos(iu), transs(it), diags(id), 'mixed', 7, seed)
+          call ro_case(uplos(iu), transs(it), diags(id), 'mixed', 13, seed)
+          call ro_case(uplos(iu), transs(it), diags(id), 'cancel', 6, seed)
+          call ro_case(uplos(iu), transs(it), diags(id), 'cancel', 16, seed)
+        end do
+      end do
+    end do
+  end subroutine
+
+  function ro_rnd(seed) result(r)
+    integer(8), intent(inout) :: seed
+    double precision :: r
+    seed = mod(seed*16807_8, 2147483647_8)
+    r = dble(seed) / 2147483647d0
+  end function
+
+  function ro_sgn(seed) result(s)
+    integer(8), intent(inout) :: seed
+    double precision :: s
+    s = 1d0
+    if (ro_rnd(seed) < 0.5d0) s = -1d0
+  end function
+
+  function ro_val(kind, seed) result(v)
+    character(*), intent(in) :: kind
+    integer(8), intent(inout) :: seed
+    double precision :: v, s
+    s = ro_sgn(seed)
+    if (kind == 'mixed') then
+      v = s * 10d0**(8d0*ro_rnd(seed) - 4d0)
+    else
+      v = s * (1d0 + 1d-3*ro_rnd(seed))
+    end if
+  end function
+
+  subroutine ro_case(uplo, trans, diag, kind, n, seed)
+    character, intent(in) :: uplo, trans, diag
+    character(*), intent(in) :: kind
+    integer, intent(in) :: n
+    integer(8), intent(inout) :: seed
+    double precision :: a(n,n), x(n), x0(n)
+    character(len=8) :: tag
+    integer :: i, j
+    do j = 1, n
+      do i = 1, n
+        if (i == j) then
+          a(i,j) = ro_sgn(seed) * (1d0 + 2d0*ro_rnd(seed))
+        else if ((uplo == 'U' .and. i < j) .or. (uplo == 'L' .and. i > j)) then
+          a(i,j) = 0.5d0 * ro_val(kind, seed)
+        else
+          a(i,j) = 0d0
+        end if
+      end do
+    end do
+    do i = 1, n
+      if (kind == 'mixed') then
+        x(i) = ro_val(kind, seed)
+      else
+        x(i) = ro_sgn(seed) * (1d0 + ro_rnd(seed))
+        if (ro_rnd(seed) < 0.5d0) x(i) = 1d8 * x(i)
+      end if
+    end do
+    x0 = x
+    call dtrsv(uplo, trans, diag, n, a, n, x, 1)
+    write(tag, '(I0)') n
+    call begin_test('refOrder_' // achar(iachar(uplo)+32) // '_' // achar(iachar(trans)+32) // '_' // &
+      achar(iachar(diag)+32) // '_' // kind // trim(tag))
+    call print_int('n', n)
+    call print_bits('A', a, n*n)
+    call print_bits('x0', x0, n)
+    call print_bits('x', x, n)
     call end_test()
   end subroutine
 

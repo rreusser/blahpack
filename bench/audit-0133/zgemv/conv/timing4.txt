@@ -1,0 +1,10 @@
+op/layout                n        old     ns1024     ns2048    new/old
+no-transpose/row       512      258.2      247.8      247.6      0.959
+no-transpose/row      2048       4274       4372       3925      0.918
+no-transpose/row      3000       8921       9174       9225      1.034
+transpose/row          512      271.0      258.5      258.7      0.955
+transpose/row         2048       4406       4503       4064      0.922
+transpose/row         3000       9206       9369       9404      1.022
+conjugate-transpose/row   512      266.6      254.9      254.8      0.956
+conjugate-transpose/row  2048       4367       4486       4032      0.923
+conjugate-transpose/row  3000       9227       9681       9101      0.986

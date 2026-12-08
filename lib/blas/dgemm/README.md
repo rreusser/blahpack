@@ -264,11 +264,6 @@ for `null`.
 
 -   `dgemm()` corresponds to the reference BLAS routine [`DGEMM`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dgemm.f).
 
-### Known divergence from the reference implementation
-
--   With `transa = 'no-transpose'`, the blocked kernel adds the products in a different order from the reference: each element of C is formed as one dot product, scaled by `alpha` once and then added to `beta*C`, where the reference adds each term `alpha*B(l,j)*A(i,l)` into C in turn. With `transa = 'transpose'` and `K > 256`, the sum is split into panels of 256 and each panel is added to C separately. Results can therefore differ from reference BLAS in the last bits; they agree to within rounding error (the same backward-error bound). The order is kept for speed (ticket 0133).
--   With `transa = 'transpose'` and `K <= 256`, and whenever `alpha = 0`, results are bit-identical to the reference, as are the quick returns.
-
 </section>
 
 <!-- /.notes -->

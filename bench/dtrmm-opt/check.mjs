@@ -1,15 +1,15 @@
-// Correctness gate: v1-tiled vs v0-reference over the full (side, uplo,
-// transa, diag) case table, col/row/general (and negative) strides for A and
-// B, shapes with M != N, and alpha special values. The tiled kernel reorders
-// summation, so the gate is the backward-error tier
-// (docs/optimization-policy.md): elementwise comparison of the FULL B storage
-// (catching stray writes) at a tolerance scaled to the reduction length.
-// Also verifies A storage is bit-identical after the v1 call (A is
-// read-only, and only the stored triangle may be read — the untouched
+// Correctness gate: the shipped kernel (lib/blas/dtrmm/lib/base.js) vs
+// v0-reference over the full (side, uplo, transa, diag) case table,
+// col/row/general (and negative) strides for A and B, shapes with M != N,
+// and alpha special values. The tiled kernel sums in the reference's order
+// (ticket 0133), so the comparison of the FULL B storage (catching stray
+// writes) is bit for bit (Object.is: signed zeros included; random data has
+// no exact zeros). Also verifies A storage is bit-identical after the call
+// (A is read-only, and only the stored triangle may be read — the untouched
 // triangle is filled with random garbage so any illegal read shows up as a
 // mismatch vs v0).
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-tiled.js';
+import v1 from '../../lib/blas/dtrmm/lib/base.js';
 
 function rand( n ) {
 	const a = new Float64Array( n );
@@ -80,10 +80,9 @@ for ( const side of [ 'left', 'right' ] ) {
 										break;
 									}
 								}
-								const tol = 1.0e-14 * Math.max( 4, Math.max( M, N ) );
 								let bad = -1;
 								for ( let i = 0; i < B0.length; i++ ) {
-									if ( !( Math.abs( B0[ i ] - B1[ i ] ) <= tol * Math.max( 1.0, Math.abs( B0[ i ] ) ) ) ) { bad = i; break; }
+									if ( !Object.is( B0[ i ], B1[ i ] ) ) { bad = i; break; }
 								}
 								if ( bad >= 0 ) {
 									failures += 1;

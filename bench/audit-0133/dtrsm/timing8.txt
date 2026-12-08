@@ -1,0 +1,16 @@
+8 LUN col old=0.199 new=0.196 ratio=.984
+8 LUN row old=0.201 new=0.196 ratio=.975
+8 LLN col old=0.255 new=0.255 ratio=1.000
+8 LLN row old=0.254 new=0.255 ratio=1.003
+8 LUT col old=0.255 new=0.249 ratio=.976
+8 LUT row old=0.249 new=0.244 ratio=.979
+8 LLT col old=0.197 new=0.187 ratio=.949
+8 LLT row old=0.197 new=0.186 ratio=.944
+8 RUN col old=0.245 new=0.228 ratio=.930
+8 RUN row old=0.902 new=0.879 ratio=.974
+8 RLN col old=0.626 new=0.589 ratio=.940
+8 RLN row old=0.197 new=0.170 ratio=.862
+8 RUT col old=0.196 new=0.228 ratio=1.163
+8 RUT row old=0.198 new=0.228 ratio=1.151
+8 RLT col old=0.249 new=0.284 ratio=1.140
+8 RLT row old=0.249 new=0.283 ratio=1.136

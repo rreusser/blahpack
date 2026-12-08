@@ -1,15 +1,20 @@
-// Correctness gate: v1-packed vs v0-reference over a case matrix spanning
-// side (left/right), uplo (upper/lower), layouts (col/row/gen/neg for A/B/C),
-// complex alpha/beta in {0,1,general}, non-square shapes, tile remainders, and
-// GARBAGE stored diagonal imaginary parts on A (the top failure risk: the
-// reference references only DBLE(A(j,j))).
+// Correctness gate: the shipped kernel (lib/blas/zhemm/lib/base.js) vs
+// v0-reference, compared bit for bit over the FULL C storage (padding too),
+// over a case matrix spanning side (left/right), uplo (upper/lower), layouts
+// (col/row/gen/neg for A/B/C), complex alpha/beta in {0,1,general}, non-square
+// shapes, the 2x2 tiles and their leftover row/column, the column panels
+// (N > 32 on the left), the one-pass (M <= 256) and two-pass left-side
+// kernels and the K-panels (the Hermitian dimension above 256), with GARBAGE
+// stored diagonal imaginary parts on A (the reference references only
+// DBLE(A(j,j))). The kernel keeps the reference's order of operations on
+// every branch (ticket 0133); both use lib/mixed.js for the reference's two
+// real-times-complex products, so they agree in either mode (run with
+// `node --import ./bin/exact-mode.mjs` for gfortran's full complex products).
+// Also verifies A and B are never written. variants/v1-packed.js is the
+// earlier kernel, which reordered the sums (backward-error tier); it is kept
+// for the benchmarks only.
 //
-// The tiled kernel reorders the K-summation, so this is the BACKWARD-ERROR tier
-// (docs/optimization-policy.md): NaN-aware relative tolerance scaled by K,
-// compared over the FULL C storage. Also verifies A and B are never written.
-//
-// Usage: node check.mjs [variant-file ...]   (default: all v*.js except v0)
-import { readdirSync } from 'node:fs';
+// Usage: node check.mjs [variant-file ...]   (default: the shipped kernel)
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
@@ -17,8 +22,6 @@ import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import v0 from './variants/v0-reference.js';
 
 const __dirname = dirname( fileURLToPath( import.meta.url ) );
-
-const BASE_RTOL = 2.0e-15; // per-term backward error; scaled by K below
 
 function randArray( n ) {
 	const a = new Float64Array( n );
@@ -60,23 +63,14 @@ const scalars = [
 const dims = [ 0, 1, 2, 3, 4, 5, 7, 8, 17, 64 ];
 const shapes = [];
 for ( const M of dims ) for ( const N of dims ) shapes.push( [ M, N ] );
+shapes.push( [ 257, 5 ], [ 5, 257 ], [ 300, 6 ], [ 6, 300 ], [ 520, 3 ], [ 3, 520 ], [ 9, 70 ], [ 70, 9 ], [ 129, 33 ] );
 
-// NaN-aware combined abs/rel error over interleaved re/im doubles.
-function maxRelErr( x, y ) {
-	let e = 0;
+// Index of the first double that differs bit for bit (any NaN matches any NaN), or -1:
+function firstDiff( x, y ) {
 	for ( let i = 0; i < x.length; i++ ) {
-		const xi = x[ i ];
-		const yi = y[ i ];
-		if ( Number.isNaN( xi ) || Number.isNaN( yi ) ) {
-			if ( Number.isNaN( xi ) !== Number.isNaN( yi ) ) return Infinity;
-			continue;
-		}
-		const d = Math.abs( xi - yi );
-		let rel = d / ( Math.abs( xi ) + Math.abs( yi ) + 1e-300 );
-		if ( d < rel ) rel = d; // min(absolute, relative)
-		if ( rel > e ) e = rel;
+		if ( !Object.is( x[ i ], y[ i ] ) && !( Number.isNaN( x[ i ] ) && Number.isNaN( y[ i ] ) ) ) return i;
 	}
-	return e;
+	return -1;
 }
 
 function flat( c ) {
@@ -84,7 +78,6 @@ function flat( c ) {
 }
 
 function check( fn ) {
-	let worst = 0;
 	let ncase = 0;
 	let failures = 0;
 	for ( const [ M, N ] of shapes ) {
@@ -115,12 +108,10 @@ function check( fn ) {
 						v0( side, uplo, M, N, alpha, Aa.data, sa1, sa2, Aa.off, Bb.data, sb1, sb2, Bb.off, beta, C0, sc1, sc2, Cc.off );
 						fn( side, uplo, M, N, alpha, Aa.data, sa1, sa2, Aa.off, Bb.data, sb1, sb2, Bb.off, beta, C1, sc1, sc2, Cc.off );
 						ncase += 1;
-						const tol = BASE_RTOL * ( Math.max( M, N ) + 4 );
-						const e = maxRelErr( flat( C0 ), flat( C1 ) );
-						if ( e > worst ) worst = e;
-						if ( e > tol ) {
+						const d = firstDiff( flat( C0 ), flat( C1 ) );
+						if ( d >= 0 ) {
 							failures += 1;
-							console.log( `FAIL ${side}/${uplo} M=${M} N=${N} A=${la} B=${lb} C=${lc} a=(${alpha.re},${alpha.im}) b=(${beta.re},${beta.im}) err=${e.toExponential( 3 )}` );
+							console.log( `FAIL ${side}/${uplo} M=${M} N=${N} A=${la} B=${lb} C=${lc} a=(${alpha.re},${alpha.im}) b=(${beta.re},${beta.im}) first differing double ${d}: ${flat( C0 )[ d ]} vs ${flat( C1 )[ d ]}` );
 						}
 					}
 					// A and B must never be written:
@@ -136,14 +127,12 @@ function check( fn ) {
 			}
 		}
 	}
-	return { worst, ncase, failures };
+	return { ncase, failures };
 }
 
 let files = process.argv.slice( 2 );
 if ( files.length === 0 ) {
-	files = readdirSync( join( __dirname, 'variants' ) )
-		.filter( ( f ) => /^v\d.*\.js$/.test( f ) && f !== 'v0-reference.js' )
-		.sort();
+	files = [ join( __dirname, '../../lib/blas/zhemm/lib/base.js' ) ];
 }
 
 let totalFail = 0;
@@ -154,7 +143,7 @@ for ( const f of files ) {
 	const r = check( fn );
 	totalFail += r.failures;
 	totalCases += r.ncase;
-	console.log( ( r.failures ? 'FAIL' : 'PASS' ) + '  ' + f + '  worstRelErr=' + r.worst.toExponential( 3 ) + '  cases=' + r.ncase );
+	console.log( ( r.failures ? 'FAIL' : 'PASS' ) + '  ' + f + '  cases=' + r.ncase );
 }
 console.log( ( totalFail === 0 ? 'PASS' : 'FAIL' ) + ': ' + totalCases + ' cases, ' + totalFail + ' failures' );
 process.exit( totalFail ? 1 : 0 );

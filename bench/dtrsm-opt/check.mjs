@@ -1,14 +1,20 @@
-// Correctness gate: v1-blocked vs v0-reference over a case matrix spanning
-// all 16 (side, uplo, transa, diag) combos, col/row/general/negative strides
-// for A and B, remainder shapes, and alpha special values. The blocked kernel
-// reorders summation, so the gate is the backward-error tier
-// (docs/optimization-policy.md): elementwise comparison at a tolerance scaled
-// to the substitution length. The unstored triangle of A — and the diagonal
+// Correctness gate: the shipped kernel (lib/blas/dtrsm/lib/base.js) vs
+// v0-reference over a case matrix spanning all 16 (side, uplo, transa, diag)
+// combos, col/row/general/negative strides for A and B, remainder shapes, and
+// alpha special values.
+//
+// The kernel keeps the reference's order of operations (ticket 0133) except on
+// (left, lower, transpose) and (right, lower, no-transpose), which keep the
+// 4x4 tile's order (lib/blas/dtrsm/lib/index.js Notes). Those are compared
+// elementwise over the full B storage at a tolerance scaled to the
+// substitution length (the backward-error tier, docs/optimization-policy.md),
+// with a zero of the reference required to come back with its sign; every
+// other branch bit for bit. The unstored triangle of A — and the diagonal
 // when diag='unit' — are poisoned with NaN so any forbidden read propagates
 // and fails the comparison, and A is bit-compared before/after to prove it is
 // never written.
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-blocked.js';
+import v1 from '../../lib/blas/dtrsm/lib/base.js';
 
 function rand() {
 	return ( 2.0 * Math.random() ) - 1.0;
@@ -51,6 +57,20 @@ function makeA( k, uplo, diag, scale, sc ) {
 		}
 	}
 	return A;
+}
+
+// Index of the first entry of B's storage where the kernel (B1) departs from
+// the reference (B0), or -1: bit for bit (Object.is) on the branches in the
+// reference's order; on the two outward branches the same zeros, signs
+// included, and other values within `tol` (relative).
+function firstBad( side, uplo, transa, B0, B1, tol ) {
+	const exact = !( uplo === 'lower' && ( side === 'left' ) !== ( transa === 'no-transpose' ) );
+	for ( let i = 0; i < B0.length; i++ ) {
+		if ( Object.is( B0[ i ], B1[ i ] ) ) { continue; }
+		if ( exact || B0[ i ] === 0.0 || B1[ i ] === 0.0 ) { return i; }
+		if ( !( Math.abs( B0[ i ] - B1[ i ] ) <= tol * Math.max( 1.0, Math.abs( B0[ i ] ) ) ) ) { return i; }
+	}
+	return -1;
 }
 
 let ncases = 0;
@@ -98,11 +118,7 @@ for ( const M of dims ) {
 							}
 
 							// Elementwise compare full B storage:
-							const tol = 1.0e-12 * Math.max( 4, M, N );
-							let bad = -1;
-							for ( let i = 0; i < B0.length; i++ ) {
-								if ( !( Math.abs( B0[ i ] - B1[ i ] ) <= tol * Math.max( 1.0, Math.abs( B0[ i ] ) ) ) ) { bad = i; break; }
-							}
+							const bad = firstBad( side, uplo, transa, B0, B1, 1.0e-12 * Math.max( 4, M, N ) );
 							if ( bad >= 0 ) {
 								failures += 1;
 								console.log( `FAIL ${side} ${uplo} ${transa} ${diag} M=${M} N=${N} A:${tagA} B:${tagB} a=${alpha}: B[${bad}] v0=${B0[ bad ]} v1=${B1[ bad ]}` );
@@ -135,11 +151,7 @@ for ( const alpha of alphas ) {
 					v0( side, uplo, transa, diag, M, N, alpha, A, sa.s1, sa.s2, sa.off, B0, sb.s1, sb.s2, sb.off );
 					v1( side, uplo, transa, diag, M, N, alpha, A, sa.s1, sa.s2, sa.off, B1, sb.s1, sb.s2, sb.off );
 					ncases += 1;
-					const tol = 1.0e-12 * 17;
-					let bad = -1;
-					for ( let i = 0; i < B0.length; i++ ) {
-						if ( !( Math.abs( B0[ i ] - B1[ i ] ) <= tol * Math.max( 1.0, Math.abs( B0[ i ] ) ) ) ) { bad = i; break; }
-					}
+					const bad = firstBad( side, uplo, transa, B0, B1, 1.0e-12 * 17 );
 					if ( bad >= 0 ) {
 						failures += 1;
 						console.log( `FAIL(alpha sweep) ${side} ${uplo} ${transa} ${diag} a=${alpha}: B[${bad}] v0=${B0[ bad ]} v1=${B1[ bad ]}` );

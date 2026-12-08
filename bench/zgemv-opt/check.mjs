@@ -1,15 +1,16 @@
-// Correctness gate: v1-blocked vs v0-reference over a case matrix spanning all
-// three transpose modes (N/T/C), complex alpha/beta (including 0, 1, general),
-// column/row/general/negative A strides, strided & negative x/y strides,
-// non-square shapes, and M/N spanning the 4-wide remainder. The blocked kernel
-// reorders summation, so the gate is the backward-error tier
-// (docs/optimization-policy.md): elementwise comparison over the FULL y storage
-// at a tolerance scaled to the reduction length.
+// Correctness gate: the shipped kernel (lib/blas/zgemv/lib/base.js) vs
+// v0-reference over a case matrix spanning all three transpose modes (N/T/C),
+// complex alpha/beta (including 0, 1, general), column/row/general/negative A
+// strides, strided & negative x/y strides, non-square shapes, M/N spanning the
+// 4-wide remainder, the transposes' strip form (M*N >= 4096) and a strip
+// boundary (a dimension above 2048). The kernel keeps the reference's order of
+// operations in every form (ticket 0133), so the comparison is bit for bit over
+// the FULL y storage.
 import Complex128Array from '@stdlib/array/complex128/lib/index.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import reinterpret from '@stdlib/strided/base/reinterpret-complex128/lib/index.js';
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-blocked.js';
+import v1 from '../../lib/blas/zgemv/lib/base.js';
 
 // Build a Complex128Array of `nc` complex elements with random components in
 // [-1, 1].
@@ -22,7 +23,7 @@ function randz( nc ) {
 let ncases = 0;
 let failures = 0;
 
-const shapes = [ [ 0, 3 ], [ 3, 0 ], [ 1, 1 ], [ 3, 1 ], [ 1, 3 ], [ 2, 3 ], [ 3, 2 ], [ 4, 4 ], [ 5, 4 ], [ 4, 5 ], [ 7, 9 ], [ 8, 8 ], [ 17, 13 ], [ 33, 21 ], [ 64, 64 ], [ 3, 100 ], [ 100, 3 ] ];
+const shapes = [ [ 0, 3 ], [ 3, 0 ], [ 1, 1 ], [ 3, 1 ], [ 1, 3 ], [ 2, 3 ], [ 3, 2 ], [ 4, 4 ], [ 5, 4 ], [ 4, 5 ], [ 7, 9 ], [ 8, 8 ], [ 17, 13 ], [ 33, 21 ], [ 64, 64 ], [ 3, 100 ], [ 100, 3 ], [ 70, 67 ], [ 67, 70 ], [ 5, 2051 ], [ 2051, 5 ] ];
 
 // A strides are in COMPLEX elements.
 const strideCombos = ( M, N ) => [
@@ -68,13 +69,11 @@ for ( const [ M, N ] of shapes ) {
 					ncases += 1;
 					const d0 = reinterpret( y0, 0 );
 					const d1 = reinterpret( y1, 0 );
-					const tol = 1.0e-13 * Math.max( 4, lenx );
 					let bad = -1;
 					for ( let i = 0; i < d0.length; i++ ) {
 						const a = d0[ i ];
 						const b = d1[ i ];
-						const ok = Number.isNaN( a ) ? Number.isNaN( b ) : Math.abs( a - b ) <= tol * Math.max( 1.0, Math.abs( a ) );
-						if ( !ok ) { bad = i; break; }
+						if ( !Object.is( a, b ) ) { bad = i; break; }
 					}
 					if ( bad >= 0 ) {
 						failures += 1;

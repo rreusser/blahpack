@@ -212,12 +212,6 @@ for `null`.
 
 -   `dgemv()` corresponds to the reference BLAS routine [`DGEMV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dgemv.f).
 
-### Known divergence from the reference implementation
-
--   The kernel chooses its loop by storage, not by `trans`, and blocks four rows or columns at a time. Column-major `A` (the smaller stride along a column) with `trans = 'transpose'` is bit-identical to the reference.
--   Column-major without a transpose adds the products of four columns together before adding them to y, where the reference adds them one at a time. Row-major without a transpose forms each element of y as a dot product scaled by `alpha` at the end, where the reference adds `alpha*x(j)*A(i,j)` into y term by term; row-major with a transpose does the opposite. Results can therefore differ from reference BLAS in the last bits; they agree to within rounding error (the same backward-error bound). The order is kept for speed (ticket 0133).
--   The `beta` scaling and the quick returns match the reference.
-
 </section>
 
 <!-- /.notes -->

@@ -138,6 +138,7 @@ program test_dtrmv
   call zs_all()
   call zs9_all()
   call zs4_all()
+  call ro_all()
 
 contains
 
@@ -393,6 +394,103 @@ contains
     call print_bits('A', a, 16)
     call print_bits('x0', x0, 4)
     call print_bits('x', x, 4)
+    call end_test()
+  end subroutine
+
+  ! REFERENCE ORDER (ticket 0133): every output is one left-to-right chain
+  ! from the diagonal product outward, so the bits pin the order of
+  ! summation. Mixed magnitudes (1e-4..1e4, random signs) and near-cancelling
+  ! data (A near +-1, x mixing 1e8 and 1) make any other order show in the
+  ! last bits. N = 11 and 13 reach two or three blocks of four, their 4x4
+  ! corners, the rectangles and a remainder of 3 or 1. Entries the call must
+  ! not read (the other triangle, and the diagonal when unit) are NaN.
+  ! Inputs come from an LCG at run time so gfortran cannot fold them.
+  subroutine ro_all()
+    character :: uplos(2), transs(2), diags(2)
+    integer :: iu, it, id
+    integer(8) :: seed
+    uplos = (/ 'U', 'L' /)
+    transs = (/ 'N', 'T' /)
+    diags = (/ 'N', 'U' /)
+    seed = 4242_8
+    do iu = 1, 2
+      do it = 1, 2
+        do id = 1, 2
+          call ro_case(uplos(iu), transs(it), diags(id), 'mixed', 11, seed)
+          call ro_case(uplos(iu), transs(it), diags(id), 'cancel', 13, seed)
+        end do
+      end do
+    end do
+  end subroutine
+
+  double precision function ro_rnd(seed)
+    integer(8), intent(inout) :: seed
+    seed = mod(seed*16807_8, 2147483647_8)
+    ro_rnd = dble(seed) / 2147483647d0
+  end function
+
+  double precision function ro_sgn(seed)
+    integer(8), intent(inout) :: seed
+    ro_sgn = 1d0
+    if (ro_rnd(seed) < 0.5d0) ro_sgn = -1d0
+  end function
+
+  double precision function ro_a(kind, seed)
+    character(*), intent(in) :: kind
+    integer(8), intent(inout) :: seed
+    double precision :: s
+    s = ro_sgn(seed)
+    if (kind == 'mixed') then
+      ro_a = s * 10d0**(8d0*ro_rnd(seed) - 4d0)
+    else
+      ro_a = s * (1d0 + 1d-3*ro_rnd(seed))
+    end if
+  end function
+
+  double precision function ro_x(kind, seed)
+    character(*), intent(in) :: kind
+    integer(8), intent(inout) :: seed
+    double precision :: s, m
+    s = ro_sgn(seed)
+    if (kind == 'mixed') then
+      ro_x = s * 10d0**(8d0*ro_rnd(seed) - 4d0)
+    else
+      m = 1d0
+      if (ro_rnd(seed) < 0.5d0) m = 1d8
+      ro_x = s * m * (1d0 + ro_rnd(seed))
+    end if
+  end function
+
+  subroutine ro_case(uplo, trans, diag, kind, n, seed)
+    use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
+    character, intent(in) :: uplo, trans, diag
+    character(*), intent(in) :: kind
+    integer, intent(in) :: n
+    integer(8), intent(inout) :: seed
+    double precision :: a(n,n), x(n), x0(n), qnan
+    integer :: i, j
+    qnan = ieee_value(qnan, ieee_quiet_nan)
+    do j = 1, n
+      do i = 1, n
+        if ((uplo == 'U' .and. i > j) .or. (uplo == 'L' .and. i < j) .or. &
+            (i == j .and. diag == 'U')) then
+          a(i,j) = qnan
+        else
+          a(i,j) = ro_a(kind, seed)
+        end if
+      end do
+    end do
+    do i = 1, n
+      x(i) = ro_x(kind, seed)
+    end do
+    x0 = x
+    call dtrmv(uplo, trans, diag, n, a, n, x, 1)
+    call begin_test('refOrder_' // achar(iachar(uplo)+32) // '_' // achar(iachar(trans)+32) // &
+      '_' // achar(iachar(diag)+32) // '_' // kind)
+    call print_int('N', n)
+    call print_bits('A', a, n*n)
+    call print_bits('x0', x0, n)
+    call print_bits('x', x, n)
     call end_test()
   end subroutine
 

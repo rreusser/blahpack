@@ -1,0 +1,6 @@
+512 RUT col old=18405.084 new=19101.771 ratio=1.037
+512 RUT row old=15439.750 new=15490.291 ratio=1.003
+512 RLT col old=26029.083 new=26238.125 ratio=1.008
+512 RLT row old=24978.583 new=25875.208 ratio=1.035
+512 RLN col old=17594.416 new=18241.084 ratio=1.036
+512 RLN row old=16732.687 new=16768.709 ratio=1.002

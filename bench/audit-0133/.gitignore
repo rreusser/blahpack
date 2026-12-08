@@ -1,0 +1,5 @@
+# Build outputs of the audit checks: regenerate by running the check.
+*.bin
+drv
+ftrsv
+ftrmv

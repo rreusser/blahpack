@@ -545,7 +545,143 @@ program test_zgemm
     call end_test()
   end do
 
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Every TRANSA/TRANSB pair; sizes reach the 2x2 tile, the
+  ! odd edge row and edge column, and (op(A) = A) a K-strip boundary
+  ! (K > 1024). BETA is general, zero and one. Data mixes magnitudes
+  ! 2^-12..2^12 with near-cancelling +-(1 + k*2^-30). Inputs are generated at
+  ! run time from `seed` (printed as IEEE bits for the small cases) and the
+  ! result is printed as IEEE bits.
+  call run_case('refOrder_nn_7x5x6', 'N', 'N', 7, 5, 6, (0.7d0, 0.2d0), (0.3d0, -0.1d0), 101)
+  call run_case('refOrder_nn_6x6x9_beta0', 'N', 'N', 6, 6, 9, (-1.25d0, 0.5d0), (0.0d0, 0.0d0), 138)
+  call run_case('refOrder_nn_5x7x4_beta1', 'N', 'N', 5, 7, 4, (0.375d0, -1.0d0), (1.0d0, 0.0d0), 175)
+  call run_case('refOrder_nt_7x5x6', 'N', 'T', 7, 5, 6, (0.7d0, -0.3d0), (0.5d0, 0.5d0), 212)
+  call run_case('refOrder_nc_5x7x9', 'N', 'C', 5, 7, 9, (-0.75d0, 0.25d0), (2.0d0, 1.0d0), 249)
+  call run_case('refOrder_nn_3x3x2050', 'N', 'N', 3, 3, 2050, (0.7d0, 0.2d0), (-0.5d0, 0.0d0), 266)
+  call run_case('refOrder_nc_5x4x1100_beta1', 'N', 'C', 5, 4, 1100, (1.5d0, -0.5d0), (1.0d0, 0.0d0), 286)
+  call run_case('refOrder_nt_4x5x1030_beta0', 'N', 'T', 4, 5, 1030, (0.3d0, 0.9d0), (0.0d0, 0.0d0), 303)
+  call run_case('refOrder_tn_7x5x6', 'T', 'N', 7, 5, 6, (0.7d0, 0.2d0), (0.3d0, -0.1d0), 323)
+  call run_case('refOrder_tt_5x7x9', 'T', 'T', 5, 7, 9, (-1.25d0, 0.5d0), (0.5d0, 0.5d0), 360)
+  call run_case('refOrder_tc_6x5x8_beta0', 'T', 'C', 6, 5, 8, (0.375d0, -1.0d0), (0.0d0, 0.0d0), 397)
+  call run_case('refOrder_cn_7x6x5', 'C', 'N', 7, 6, 5, (0.7d0, -0.3d0), (2.0d0, 1.0d0), 434)
+  call run_case('refOrder_ct_5x5x7', 'C', 'T', 5, 5, 7, (-0.75d0, 0.25d0), (-0.5d0, 0.0d0), 471)
+  call run_case('refOrder_cc_7x7x9', 'C', 'C', 7, 7, 9, (1.5d0, -0.5d0), (0.3d0, -0.1d0), 508)
+  call run_case('refOrder_nn_17x13x33', 'N', 'N', 17, 13, 33, (0.7d0, 0.2d0), (0.3d0, -0.1d0), 545)
+  call run_case('refOrder_cn_13x17x33', 'C', 'N', 13, 17, 33, (0.7d0, 0.2d0), (0.3d0, -0.1d0), 582)
+
 contains
+
+  subroutine fill(arr, nn, seed)
+    integer, intent(in) :: nn
+    double precision, intent(out) :: arr(nn)
+    integer, intent(inout) :: seed
+    integer :: q, e
+    double precision :: u
+    do q = 1, nn
+      seed = int(mod(int(seed, 8) * 16807_8, 2147483647_8))
+      u = dble(seed) / 2147483647.0d0
+      select case (mod(seed / 3, 4))
+      case (0)
+        e = mod(seed / 7, 25) - 12
+        arr(q) = (u - 0.5d0) * 2.0d0**e
+      case (1)
+        arr(q) = 1.0d0 + dble(mod(seed, 97)) * 2.0d0**(-30)
+      case (2)
+        arr(q) = -(1.0d0 + dble(mod(seed, 89)) * 2.0d0**(-30))
+      case default
+        arr(q) = u - 0.5d0
+      end select
+    end do
+  end subroutine
+
+  ! Fills A (column-major, lda = rows + 1), B (ldb = rows + 1) and C
+  ! (ldc = M + 1) from `seed` in that order, two doubles per complex element,
+  ! runs ZGEMM and prints the M x N result. The inputs are printed too when
+  ! A and B have at most 400 elements each.
+  subroutine run_case(name, ta, tb, mm, nn, kk, al, be, seed0)
+    character(*), intent(in) :: name
+    character, intent(in) :: ta, tb
+    integer, intent(in) :: mm, nn, kk, seed0
+    complex*16, intent(in) :: al, be
+    double precision, allocatable :: ar(:), br(:), cr(:), out(:)
+    complex*16, allocatable :: aa(:), bb(:), cc(:)
+    integer :: ra, ca, rb, cb, la, lb, lc, q, i, j, seed
+    seed = seed0
+    if (ta == 'N') then
+      ra = mm
+      ca = kk
+    else
+      ra = kk
+      ca = mm
+    end if
+    if (tb == 'N') then
+      rb = kk
+      cb = nn
+    else
+      rb = nn
+      cb = kk
+    end if
+    la = ra + 1
+    lb = rb + 1
+    lc = mm + 1
+    allocate(ar(2 * la * ca), br(2 * lb * cb), cr(2 * lc * nn), out(2 * mm * nn))
+    allocate(aa(la * ca), bb(lb * cb), cc(lc * nn))
+    call fill(ar, 2 * la * ca, seed)
+    call fill(br, 2 * lb * cb, seed)
+    call fill(cr, 2 * lc * nn, seed)
+    do q = 1, la * ca
+      aa(q) = dcmplx(ar(2 * q - 1), ar(2 * q))
+    end do
+    do q = 1, lb * cb
+      bb(q) = dcmplx(br(2 * q - 1), br(2 * q))
+    end do
+    do q = 1, lc * nn
+      cc(q) = dcmplx(cr(2 * q - 1), cr(2 * q))
+    end do
+    call begin_test(name)
+    call print_char('transa', ta)
+    call print_char('transb', tb)
+    call print_int('M', mm)
+    call print_int('N', nn)
+    call print_int('K', kk)
+    call print_int('lda', la)
+    call print_int('ldb', lb)
+    call print_int('ldc', lc)
+    call print_int('seed', seed0)
+    call print_bits('alpha', (/ dble(al), dimag(al) /), 2)
+    call print_bits('beta', (/ dble(be), dimag(be) /), 2)
+    if (la * ca <= 400 .and. lb * cb <= 400) then
+      call print_bits('A', ar, 2 * la * ca)
+      call print_bits('B', br, 2 * lb * cb)
+      call print_bits('C0', cr, 2 * lc * nn)
+    end if
+    call zgemm(ta, tb, mm, nn, kk, al, aa, la, bb, lb, be, cc, lc)
+    do j = 1, nn
+      do i = 1, mm
+        q = i + (j - 1) * lc
+        out(2 * (i + (j - 1) * mm) - 1) = dble(cc(q))
+        out(2 * (i + (j - 1) * mm)) = dimag(cc(q))
+      end do
+    end do
+    call print_bits('C', out, 2 * mm * nn)
+    call end_test()
+    deallocate(ar, br, cr, out, aa, bb, cc)
+  end subroutine
+
+  subroutine print_bits(name, arr, nn)
+    character(*), intent(in) :: name
+    integer, intent(in) :: nn
+    double precision, intent(in) :: arr(nn)
+    integer(8) :: bits
+    integer :: q
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do q = 1, nn
+      if (q > 1) write(*, '(A)', advance='no') ','
+      bits = transfer(arr(q), bits)
+      write(*, '(A,Z16.16,A)', advance='no') '"', bits, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
   subroutine print_cbits(name, arr, lda_val, m_val, n_val)
     character(*), intent(in) :: name
     integer, intent(in) :: lda_val, m_val, n_val

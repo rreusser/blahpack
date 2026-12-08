@@ -154,23 +154,23 @@ The reference (BLAS 3.12.1 `dtrsv.f`) performs scalar forward/backward
 substitution one unknown at a time. Our `base.js` folds the transpose into
 logical strides (`B = op(A)`, which also flips which triangle `B` occupies)
 and performs **block substitution**: the 4x4 triangular diagonal corner is
-solved with scalar code in reference order (dividing by the diagonal exactly
-as the reference does, never reciprocal-multiplying), and the resulting four
-solved unknowns are folded into the remaining right-hand sides with a fused
-four-wide pass -- whichever of dot or axpy form walks the smaller-stride
-dimension. This is the same recurrence with the updates re-associated, not a
-different solve method. `diag = 'unit'` never reads the diagonal.
+solved with scalar code (dividing by the diagonal exactly as the reference
+does, never reciprocal-multiplying), and the four solved unknowns are folded
+into the remaining right-hand sides with a four-wide pass -- whichever of dot
+or axpy form walks the smaller-stride dimension. Every unknown keeps the
+reference's per-element order (ticket 0133): its right-hand side minus the
+products taken one at a time (columns descending for `B` upper, ascending for
+`B` lower), then divided by the diagonal. The dot form starts each sum from
+the right-hand side and subtracts; the axpy form subtracts the four products
+one at a time. `diag = 'unit'` never reads the diagonal.
 
-- **Verification tier**: backward error (the blocked updates reorder
-  summation; see `docs/optimization-policy.md`). Gated against the preserved
-  reference kernel elementwise at rel. tol. `1e-13 * max(4, N)` over 3168
-  cases spanning all 8 `uplo x trans x diag` combos,
-  col/row/general/negative-stride layouts, `strideX` in {1, 2, -1}, and `N`
-  in 0..64, with well-conditioned triangular `A`
-  (`bench/dtrsv-opt/check.mjs`).
-  Documented for users in the README (module JSDoc Notes, 'Known divergence
-  from the reference implementation'); ticket 0133's audit (bench/audit-0133/)
-  found it could be made exact and chose to document it instead.
+- **Verification tier**: bit-identical. Gated bit for bit against the
+  preserved reference kernel over 3168 cases spanning all 8
+  `uplo x trans x diag` combos, col/row/general/negative-stride layouts,
+  `strideX` in {1, 2, -1}, and `N` in 0..64 (`bench/dtrsv-opt/check.mjs`),
+  and against gfortran by the `refOrder_*` Fortran cases in
+  `test/test.strided.js` (every branch, four `A` layouts, `strideX` in
+  {1, -1, -2}, mixed magnitudes and near-cancellation).
 - **Measured**: 2.0-2.1x col-major and 2.3x row-major at `n` in {500, 2000},
   all `uplo x trans` combos (`bench/dtrsv-opt/bench.mjs`).
 - **Oracle preserved**: `bench/dtrsv-opt/variants/v0-reference.js`.
@@ -187,8 +187,8 @@ diagonal. The kernel keeps those results:
   before its division; if one was, the corner is solved again with the
   reference's skips.
 - **axpy form**: after such a corner the four solved values are folded in
-  one column at a time, leaving out the skipped ones; otherwise fused as
-  before.
+  one column at a time, leaving out the skipped ones; otherwise all four
+  in one pass, as before.
 - **dot form**: once any unknown was skipped, later sums leave out the zero
   entries of `x` (a branch in the inner loop, taken only after a skip).
   Leaving out a zero that the reference did not skip (an unknown that came
@@ -201,4 +201,4 @@ Finite data without zero unknowns takes the same path as before. Verified
 bit for bit (signed zeros included, any NaN equal) against the Fortran
 `zs_*` cases in `test/test.strided.js`, which skip in every position of a
 block and in more than one block, over four `A` layouts and both signs of
-`strideX`; zero signs in transposed calls are still not promised, as above.
+`strideX`, with and without a transpose.

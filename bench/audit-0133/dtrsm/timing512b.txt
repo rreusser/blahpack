@@ -1,0 +1,10 @@
+512 LUN col old=16987.209 new=16886.541 ratio=.994
+512 LUN row old=17322.208 new=17834.875 ratio=1.029
+512 LLT col old=15659.417 new=15713.812 ratio=1.003
+512 LLT row old=18804.875 new=18849.375 ratio=1.002
+512 RLN col old=17491.229 new=18254.312 ratio=1.043
+512 RLN row old=16839.687 new=16997.646 ratio=1.009
+512 RUT col old=18682.458 new=20178.563 ratio=1.080
+512 RUT row old=15733.334 new=15740.437 ratio=1.000
+512 RLT col old=26777.042 new=27442.541 ratio=1.024
+512 RLT row old=25415.042 new=25573.625 ratio=1.006

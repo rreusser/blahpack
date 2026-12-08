@@ -1,13 +1,17 @@
-// Correctness gate: v1-tiled vs v0-reference over a case matrix spanning
-// uplo/trans, layouts (for A, B, and C independently), sizes with remainders,
-// and alpha/beta special values. The tiled kernel reorders summation, so the
-// gate is the backward-error tier (docs/optimization-policy.md): elementwise
-// comparison at a tolerance scaled to the reduction length. The FULL C storage
-// is compared (both triangles plus padding), which also proves the opposite
-// triangle is never touched, and A and B are bit-compared before/after to
-// prove the inputs are never written.
+// Correctness gate: the shipped kernel (lib/blas/dsyr2k/lib/base.js) vs
+// v0-reference over a case matrix spanning uplo/trans, layouts (for A, B, and C
+// independently), sizes with remainders, and alpha/beta special values.
+// Transpose keeps the reference's order of operations (ticket 0133), so it is
+// compared bit for bit (Object.is: signed zeros included). No-transpose keeps
+// its reordered sums (a considered divergence, ticket 0133), so it is the
+// backward-error tier (docs/optimization-policy.md): elementwise comparison at a
+// tolerance scaled to the reduction length, with zero results compared exactly
+// (sign included: the kernel forms them in the reference order). The FULL C storage is compared (both
+// triangles plus padding), which also proves the opposite triangle is never
+// touched, and A and B are bit-compared before/after to prove the inputs are
+// never written.
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-tiled.js';
+import v1 from '../../lib/blas/dsyr2k/lib/base.js';
 
 function rand( n ) {
 	const a = new Float64Array( n );
@@ -69,9 +73,11 @@ for ( const N of dims ) {
 									continue;
 								}
 								const tol = 1.0e-14 * Math.max( 4, K );
+								const exact = ( trans === 'transpose' );
+								// No-transpose: a zero result (in either) must match exactly, sign included.
 								let bad = -1;
 								for ( let i = 0; i < C0.length; i++ ) {
-									if ( !( Math.abs( C0[ i ] - C1[ i ] ) <= tol * Math.max( 1.0, Math.abs( C0[ i ] ) ) ) ) { bad = i; break; }
+									if ( ( exact || C0[ i ] === 0.0 || C1[ i ] === 0.0 ) ? !Object.is( C0[ i ], C1[ i ] ) : !( Math.abs( C0[ i ] - C1[ i ] ) <= tol * Math.max( 1.0, Math.abs( C0[ i ] ) ) ) ) { bad = i; break; }
 								}
 								if ( bad >= 0 ) {
 									failures += 1;

@@ -263,6 +263,10 @@ jobs:
         run: npm run spec:check
       - name: Module READMEs in sync with the code (bin/docs/readme.js)
         run: npm run readme:check
+      - name: dsymm base.js in sync with its generator (bench/dsymm-opt/gen-base.mjs)
+        run: npm run dsymm:check
+      - name: zhemm base.js in sync with its generator (bench/zhemm-opt/gen-base.mjs)
+        run: npm run zhemm:check
       - name: Run conformance checks (fast; structural)
         run: npm run conformance:fast
       - name: Run conformance checks (full; includes per-module ESLint)

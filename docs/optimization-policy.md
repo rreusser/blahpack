@@ -195,7 +195,12 @@ reference's:
    (register tiling, multiple accumulators, a more accurate summation),
    bit-identity is impossible; gate against
    the reference at a documented backward-error tolerance instead (the
-   `dgemm-opt` precedent, `TOL = 1e-9`).
+   `dgemm-opt` precedent, `TOL = 1e-9`). The divergence must not spread
+   tolerances to its callers: the reference-exact mode gives every other
+   module the kernel's `v0-reference.js` in place of its `base.js`
+   (`bin/lib/exact-mode-hooks.mjs`, list `DIVERGENT`), so a caller's tests
+   compare with its fixtures exactly there. A kernel joins that list when it
+   keeps a divergence and leaves it when it stops diverging.
 
 In both tiers the reference is preserved and checked, not discarded:
 

@@ -6059,7 +6059,9 @@
     "build:types": "node bin/build-types.mjs",
     "check:types": "node bin/check-types.mjs",
     "build:esm": "node bin/build-esm.mjs",
-    "check:esm": "node bin/check-esm.mjs"
+    "check:esm": "node bin/check-esm.mjs",
+    "dsymm:check": "node bench/dsymm-opt/gen-base.mjs --check",
+    "zhemm:check": "node bench/zhemm-opt/gen-base.mjs --check"
   },
   "dependencies": {
     "@stdlib/types": "^0.5.1"

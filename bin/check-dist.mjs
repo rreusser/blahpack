@@ -38,10 +38,15 @@ const RUNTIME = '_stdlib.js';
 // constructor to the runtime (28.8 KB) and one file per form, each bundling
 // its routine as every routine file does (total 7.4 MB; a page downloads only
 // the files it imports, so the per-file budget is what a browser sees).
+// Raised again for ticket 0133 (CONVENTIONS X8): the BLAS kernels that now
+// keep the reference's per-element order inside their tiling are larger
+// (minified and gzipped, dsymm 1.5 -> 5.1 KB, zhemm 1.2 -> 4.2 KB, the
+// triangular kernels about 2.4 -> 3.5 KB each), and every routine file
+// bundles its own copy (largest routine zhegvx 46.8 KB, total 9.6 MB).
 const BUDGET = {
 	runtime: 36 * 1024,
-	largestRoutine: 44 * 1024,
-	total: 9.5 * 1024 * 1024
+	largestRoutine: 52 * 1024,
+	total: 10.5 * 1024 * 1024
 };
 
 // CASES (bin/lib/dist-cases.mjs) are shared with bin/check-esm.mjs.

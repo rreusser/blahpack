@@ -1,0 +1,12 @@
+1 64 LU col old 64.81
+1 64 LU col conv 72.02
+1 64 LL col old 64.82
+1 64 LL col conv 71.37
+2 64 LU col old 64.87
+2 64 LU col conv 72.01
+2 64 LL col old 65.01
+2 64 LL col conv 71.17
+3 64 LU col old 64.97
+3 64 LU col conv 72.16
+3 64 LL col old 64.84
+3 64 LL col conv 71.17

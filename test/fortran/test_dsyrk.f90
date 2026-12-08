@@ -3,7 +3,7 @@ program test_dsyrk
   implicit none
   double precision :: a(100), c(100)
   double precision :: pinf, qnan, nz, zero
-  integer :: k, l
+  integer :: k, l, seed
   double precision :: alphas(4), betas(4), out(144)
 
   ! Test 1: upper, no transpose, 3x3, K=2
@@ -273,7 +273,186 @@ program test_dsyrk
   call kzero('U', 'T', 'k_zero_special_upper_t')
   call kzero('L', 'T', 'k_zero_special_lower_t')
 
+  ! refOrder_*: the reference's order of operations, pinned bit for bit
+  ! (ticket 0133). Sizes reach the kernel's 4x4 tiles, the diagonal-straddling
+  ! fringe, the remainder rows and columns, and (K > 256) more than one strip
+  ! of the no-transpose column factors. Data mixes magnitudes 2^-12..2^12 with
+  ! near-cancelling +-(1 + k*2^-30); the _zeros cases add exact zeros to A and
+  ! C (the reference's skip of a zero A(J,L), and with BETA < 0 signed zeros).
+  ! Inputs are generated at run time and printed as IEEE bits with the result
+  ! and the seed (large cases print only the seed).
+  seed = 101
+  call run_case('refOrder_un_9x7', 'U', 'N', 9, 7, 0.7d0, 0.3d0, seed, .false.)
+  seed = 138
+  call run_case('refOrder_ln_9x7', 'L', 'N', 9, 7, 0.7d0, 0.3d0, seed, .false.)
+  seed = 175
+  call run_case('refOrder_un_13x17', 'U', 'N', 13, 17, -1.25d0, -0.5d0, seed, .false.)
+  seed = 212
+  call run_case('refOrder_ln_14x5', 'L', 'N', 14, 5, 0.375d0, 0.0d0, seed, .false.)
+  seed = 249
+  call run_case('refOrder_un_6x3', 'U', 'N', 6, 3, -0.75d0, 1.0d0, seed, .false.)
+  seed = 286
+  call run_case('refOrder_ln_3x4', 'L', 'N', 3, 4, 1.5d0, 2.0d0, seed, .false.)
+  seed = 323
+  call run_case('refOrder_un_12x9_zeros', 'U', 'N', 12, 9, 0.7d0, -1.0d0, seed, .true.)
+  seed = 360
+  call run_case('refOrder_ln_13x9_zeros', 'L', 'N', 13, 9, 0.5d0, -0.5d0, seed, .true.)
+  seed = 397
+  call run_case('refOrder_ln_10x300', 'L', 'N', 10, 300, 0.7d0, 0.3d0, seed, .false.)
+  seed = 434
+  call run_case('refOrder_un_9x260_zeros', 'U', 'N', 9, 260, -0.625d0, -1.0d0, seed, .true.)
+  seed = 471
+  call run_case('refOrder_ut_10x9', 'U', 'T', 10, 9, 0.7d0, -0.5d0, seed, .false.)
+  seed = 508
+  call run_case('refOrder_lt_13x17', 'L', 'T', 13, 17, -1.25d0, 0.0d0, seed, .false.)
+  seed = 545
+  call run_case('refOrder_ut_9x5_zeros', 'U', 'T', 9, 5, -0.75d0, 0.0d0, seed, .true.)
+  seed = 582
+  call run_case('refOrder_lt_6x4_zeros', 'L', 'T', 6, 4, -2.0d0, 0.0d0, seed, .true.)
+
+  ! refOrder_[ul]t_negzero: with BETA = 0 the transpose stores ALPHA*TEMP, so
+  ! a zero TEMP (columns 2 and 4 of A are zero) and ALPHA < 0 give -0.
+  call negzero('U', 'refOrder_ut_negzero')
+  call negzero('L', 'refOrder_lt_negzero')
+
+  ! refOrder_[ul]n_tile_negzero: N = 8, K = 2, C = -0: the full 4x4 tile's
+  ! columns have A(J,2) = 0, which the reference skips, and A(I,1) = -0, so
+  ! the tile's cells stay -0 (an unskipped 0*A(I,2) = +0 would make them +0).
+  call tilez('U', 'refOrder_un_tile_negzero')
+  call tilez('L', 'refOrder_ln_tile_negzero')
+
 contains
+
+  subroutine tilez(uplo, name)
+    character, intent(in) :: uplo
+    character(*), intent(in) :: name
+    integer :: m, jlo, ilo
+    if (uplo == 'U') then
+      jlo = 4; ilo = 0
+    else
+      jlo = 0; ilo = 4
+    end if
+    a = 0.0d0
+    do m = 1, 4
+      a(jlo + m) = 1.0d0
+      a(jlo + m + 8) = 0.0d0
+      a(ilo + m) = nz
+      a(ilo + m + 8) = 1.0d0
+    end do
+    do k = 1, 64
+      c(k) = nz
+    end do
+    call begin_test(name)
+    call print_char('uplo', uplo)
+    call print_char('trans', 'N')
+    call print_int('N', 8)
+    call print_int('K', 2)
+    call print_int('lda', 8)
+    call print_bits('alpha', (/ 1.0d0 /), 1)
+    call print_bits('beta', (/ 1.0d0 /), 1)
+    call print_bits('A', a, 16)
+    call print_bits('C0', c, 64)
+    call dsyrk(uplo, 'N', 8, 2, 1.0d0, a, 8, 1.0d0, c, 8)
+    call print_bits('C', c, 64)
+    call end_test()
+  end subroutine
+
+  subroutine negzero(uplo, name)
+    character, intent(in) :: uplo
+    character(*), intent(in) :: name
+    a = 0.0d0
+    a(1) = 1.5d0; a(2) = -2.0d0; a(3) = 0.25d0
+    a(7) = 3.0d0; a(8) = nz; a(9) = -1.0d0
+    a(13) = 0.5d0; a(14) = 1.0d0; a(15) = -0.75d0
+    do k = 1, 25
+      c(k) = 0.5d0 * k
+    end do
+    call begin_test(name)
+    call print_char('uplo', uplo)
+    call print_char('trans', 'T')
+    call print_int('N', 5)
+    call print_int('K', 3)
+    call print_int('lda', 3)
+    call print_bits('alpha', (/ -2.0d0 /), 1)
+    call print_bits('beta', (/ 0.0d0 /), 1)
+    call print_bits('A', a, 15)
+    call print_bits('C0', c, 25)
+    call dsyrk(uplo, 'T', 5, 3, -2.0d0, a, 3, 0.0d0, c, 5)
+    call print_bits('C', c, 25)
+    call end_test()
+  end subroutine
+
+  subroutine fill(arr, n, seed, zf)
+    integer, intent(in) :: n
+    double precision, intent(out) :: arr(n)
+    integer, intent(inout) :: seed
+    logical, intent(in) :: zf
+    integer :: k, e
+    double precision :: u
+    do k = 1, n
+      seed = int(mod(int(seed, 8) * 16807_8, 2147483647_8))
+      u = dble(seed) / 2147483647.0d0
+      if (zf .and. mod(seed / 11, 5) == 0) then
+        arr(k) = 0.0d0
+        cycle
+      end if
+      select case (mod(seed / 3, 4))
+      case (0)
+        e = mod(seed / 7, 25) - 12
+        arr(k) = (u - 0.5d0) * 2.0d0**e
+      case (1)
+        arr(k) = 1.0d0 + dble(mod(seed, 97)) * 2.0d0**(-30)
+      case (2)
+        arr(k) = -(1.0d0 + dble(mod(seed, 89)) * 2.0d0**(-30))
+      case default
+        arr(k) = u - 0.5d0
+      end select
+    end do
+  end subroutine
+
+  subroutine run_case(name, uplo, trans, n, k, alpha, beta, seed, zf)
+    character(*), intent(in) :: name
+    character, intent(in) :: uplo, trans
+    integer, intent(in) :: n, k
+    double precision, intent(in) :: alpha, beta
+    integer, intent(inout) :: seed
+    logical, intent(in) :: zf
+    double precision :: aa(4000), cc(400)
+    integer :: lda, nra, nca, seed0
+    if (trans == 'N') then
+      nra = n
+      nca = k
+    else
+      nra = k
+      nca = n
+    end if
+    lda = nra + 1
+    seed0 = seed
+    call fill(aa, lda * nca, seed, zf)
+    call fill(cc, n * n, seed, zf)
+    call begin_test(name)
+    call print_char('uplo', uplo)
+    call print_char('trans', trans)
+    call print_int('N', n)
+    call print_int('K', k)
+    call print_int('lda', lda)
+    call print_int('seed', seed0)
+    if (zf) then
+      call print_int('zeros', 1)
+    else
+      call print_int('zeros', 0)
+    end if
+    call print_bits('alpha', (/ alpha /), 1)
+    call print_bits('beta', (/ beta /), 1)
+    ! Large cases omit the inputs: the tests regenerate them from the seed.
+    if (lda * nca <= 400) then
+      call print_bits('A', aa, lda * nca)
+      call print_bits('C0', cc, n * n)
+    end if
+    call dsyrk(uplo, trans, n, k, alpha, aa, lda, beta, cc, n)
+    call print_bits('C', cc, n * n)
+    call end_test()
+  end subroutine
 
   subroutine kzero(uplo, trans, name)
     character, intent(in) :: uplo, trans

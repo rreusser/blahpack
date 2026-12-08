@@ -1,12 +1,14 @@
-// Correctness gate: v1-blocked vs v0-reference over a case matrix spanning
-// uplo values, layouts, general/negative strides, remainders, and
-// alpha/beta special values. The blocked kernel reorders summation, so the
-// gate is the backward-error tier (docs/optimization-policy.md): elementwise
-// comparison at a tolerance scaled to the reduction length. A is filled with
-// a full (non-symmetric) random matrix so that any read of the wrong
-// triangle changes the answer and is caught.
+// Correctness gate: the shipped kernel (lib/blas/dsymv/lib/base.js) vs
+// v0-reference over a case matrix spanning uplo values, layouts,
+// general/negative strides, remainders, and alpha/beta special values. The
+// kernel keeps the reference's order of operations for both uplo values in
+// every layout (ticket 0133), so the comparison is bit for bit. 130 and 517
+// reach the row walk of row-major A (N >= 128), 517 across a strip boundary
+// (strips of 512 columns). A is filled with a full (non-symmetric) random
+// matrix so that any read of the wrong triangle changes the answer and is
+// caught.
 import v0 from './variants/v0-reference.js';
-import v1 from './variants/v1-blocked.js';
+import v1 from '../../lib/blas/dsymv/lib/base.js';
 
 function rand( n ) {
 	const a = new Float64Array( n );
@@ -17,7 +19,7 @@ function rand( n ) {
 let ncases = 0;
 let failures = 0;
 
-const sizes = [ 0, 1, 2, 3, 4, 5, 7, 8, 17, 33, 64 ];
+const sizes = [ 0, 1, 2, 3, 4, 5, 7, 8, 17, 33, 64, 130, 517 ];
 const strideCombos = ( N ) => [
 	{ sa1: 1, sa2: Math.max( N, 1 ), tag: 'col' },
 	{ sa1: Math.max( N, 1 ), sa2: 1, tag: 'row' },
@@ -44,10 +46,9 @@ for ( const N of sizes ) {
 					v0( uplo, N, alpha, A, sc.sa1, sc.sa2, oa, x, sx, ox, beta, y0, sy, oy );
 					v1( uplo, N, alpha, A, sc.sa1, sc.sa2, oa, x, sx, ox, beta, y1, sy, oy );
 					ncases += 1;
-					const tol = 1.0e-14 * Math.max( 4, N );
 					let bad = -1;
 					for ( let i = 0; i < y0.length; i++ ) {
-						if ( !( Math.abs( y0[ i ] - y1[ i ] ) <= tol * Math.max( 1.0, Math.abs( y0[ i ] ) ) ) ) { bad = i; break; }
+						if ( !Object.is( y0[ i ], y1[ i ] ) ) { bad = i; break; }
 					}
 					if ( bad >= 0 ) {
 						failures += 1;

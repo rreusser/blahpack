@@ -211,4 +211,133 @@ program test_dgesvx
     call end_test()
   end do
 
+  ! Tests 11-15 (ticket 0165): FACT='F' with a supplied scale factor that is
+  ! not positive. The reference returns INFO = -11 (R) or -12 (C) before
+  ! touching anything; X, FERR, BERR, RCOND, B keep their values.
+  do itest = 1, 5
+    n = 3
+    nrhs = 1
+    fact = 'N'
+    trans = 'N'
+    equed = 'N'
+    a(1) = 4.0d0; a(2) = 1.0d0; a(3) = 1.0d0
+    a(4) = 1.0d0; a(5) = 3.0d0; a(6) = 1.0d0
+    a(7) = 1.0d0; a(8) = 1.0d0; a(9) = 2.0d0
+    b(1) = 6.0d0; b(2) = 5.0d0; b(3) = 4.0d0
+    call dgesvx(fact, trans, n, nrhs, a, n, af, n, ipiv, equed, &
+                r, c, b, n, x, n, rcond, ferr, berr, work, iwork, info)
+    b(1) = 1.0d0; b(2) = 2.0d0; b(3) = 3.0d0
+    r(1) = 0.5d0; r(2) = 4.0d0; r(3) = 2.0d0
+    c(1) = 3.0d0; c(2) = 0.25d0; c(3) = 1.0d0
+    x(1:3) = -7.0d0; ferr(1) = -7.0d0; berr(1) = -7.0d0; rcond = -7.0d0
+    fact = 'F'
+    select case ( itest )
+    case ( 1 )
+      equed = 'R'; r(2) = 0.0d0
+    case ( 2 )
+      equed = 'R'; r(3) = -1.0d0
+    case ( 3 )
+      equed = 'C'; c(2) = 0.0d0
+    case ( 4 )
+      equed = 'C'; c(1) = -2.0d0
+    case ( 5 )
+      equed = 'B'; r(1) = -1.0d0; c(3) = 0.0d0
+    end select
+    call dgesvx(fact, trans, n, nrhs, a, n, af, n, ipiv, equed, &
+                r, c, b, n, x, n, rcond, ferr, berr, work, iwork, info)
+    select case ( itest )
+    case ( 1 )
+      call begin_test('bad_scale_row_zero')
+    case ( 2 )
+      call begin_test('bad_scale_row_negative')
+    case ( 3 )
+      call begin_test('bad_scale_col_zero')
+    case ( 4 )
+      call begin_test('bad_scale_col_negative')
+    case ( 5 )
+      call begin_test('bad_scale_both')
+    end select
+    call print_int('info', info)
+    call print_char('equed', equed)
+    call print_scalar('rcond', rcond)
+    call print_array('x', x, n)
+    call print_array('b', b, n)
+    call print_array('ferr', ferr, nrhs)
+    call print_array('berr', berr, nrhs)
+    call print_array('r', r, n)
+    call print_array('c', c, n)
+    call end_test()
+  end do
+
+  ! Test 16 (ticket 0039): NRHS = 0, FACT='N'. No quick return: A is still
+  ! factored, RCOND and the reciprocal pivot growth factor are computed.
+  n = 3
+  nrhs = 0
+  fact = 'N'
+  trans = 'N'
+  equed = 'N'
+  a(1) = 2.0d0; a(2) = 4.0d0; a(3) = 1.0d0
+  a(4) = 1.0d0; a(5) = 3.0d0; a(6) = 5.0d0
+  a(7) = 3.0d0; a(8) = 1.0d0; a(9) = 2.0d0
+  af(1:9) = -7.0d0; ipiv(1:3) = 0; rcond = -7.0d0; work(1) = -7.0d0
+  call dgesvx(fact, trans, n, nrhs, a, n, af, n, ipiv, equed, &
+              r, c, b, n, x, n, rcond, ferr, berr, work, iwork, info)
+  call begin_test('nrhs_zero')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('af', af, n*n)
+  call print_int_array('ipiv', ipiv, n)
+  call print_char('equed', equed)
+  call print_scalar('rpvgrw', work(1))
+  call end_test()
+
+  ! Test 17 (ticket 0039): NRHS = 0, FACT='E' on a matrix that equilibrates
+  n = 3
+  nrhs = 0
+  fact = 'E'
+  trans = 'N'
+  equed = 'N'
+  a(1) = 1.0d6; a(2) = 1.0d0; a(3) = 1.0d0
+  a(4) = 1.0d0; a(5) = 1.0d-3; a(6) = 1.0d0
+  a(7) = 1.0d0; a(8) = 1.0d0; a(9) = 1.0d3
+  af(1:9) = -7.0d0; ipiv(1:3) = 0; rcond = -7.0d0; work(1) = -7.0d0
+  call dgesvx(fact, trans, n, nrhs, a, n, af, n, ipiv, equed, &
+              r, c, b, n, x, n, rcond, ferr, berr, work, iwork, info)
+  call begin_test('nrhs_zero_equil')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('a', a, n*n)
+  call print_array('af', af, n*n)
+  call print_int_array('ipiv', ipiv, n)
+  call print_char('equed', equed)
+  call print_array('r', r, n)
+  call print_array('c', c, n)
+  call print_scalar('rpvgrw', work(1))
+  call end_test()
+
+  ! Test 18 (ticket 0039): N = 0, NRHS = 2. RCOND = 1, FERR = BERR = 0,
+  ! WORK(1) = 1.
+  n = 0
+  nrhs = 2
+  fact = 'N'
+  trans = 'N'
+  equed = 'N'
+  ferr(1:2) = -7.0d0; berr(1:2) = -7.0d0; rcond = -7.0d0; work(1) = -7.0d0
+  call dgesvx(fact, trans, n, nrhs, a, 1, af, 1, ipiv, equed, &
+              r, c, b, 1, x, 1, rcond, ferr, berr, work, iwork, info)
+  call begin_test('n_zero_nrhs2')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, nrhs)
+  call print_array('berr', berr, nrhs)
+  call print_scalar('rpvgrw', work(1))
+  call end_test()
+
 end program
+
+! The reference XERBLA prints and STOPs; this one does nothing, so the program
+! can record the INFO of an invalid-argument case and go on.
+subroutine xerbla( srname, info )
+  character(len=*) :: srname
+  integer :: info
+end subroutine xerbla

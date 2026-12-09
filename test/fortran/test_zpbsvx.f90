@@ -328,6 +328,99 @@ program test_zpbsvx
   call print_array('berr', berr, 1)
   call end_test()
 
+  ! bad_scale (ticket 0165): FACT='F', EQUED='Y' with a scale factor that
+  ! is not positive. The reference returns INFO = -11 before touching
+  ! anything; X, FERR, BERR, RCOND keep their sentinels.
+  ab = (0.0d0, 0.0d0); afb = (0.0d0, 0.0d0)
+  ab(1) = (0.0d0, 0.0d0); ab(2) = (4.0d0, 0.0d0)
+  ab(3) = (-1.0d0, 0.5d0); ab(4) = (4.0d0, 0.0d0)
+  ab(5) = (-1.0d0, 0.5d0); ab(6) = (4.0d0, 0.0d0)
+  afb(1:6) = ab(1:6)
+  call zpbtrf('U', 3, 1, afb, 2, info)
+  s = 0.0d0
+  s(1) = 1.0d0; s(2) = 0.0d0; s(3) = 1.0d0
+  b(1) = (1.0d0, 1.0d0); b(2) = (2.0d0, -1.0d0); b(3) = (3.0d0, 0.0d0)
+  x = (-7.0d0, -7.0d0)
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  equed = 'Y'
+  call zpbsvx('F', 'U', 3, 1, 1, ab, 2, afb, 2, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('bad_scale_zero')
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_scalar('rcond', rcond)
+  call print_array('x', x_r, 6)
+  call print_array('b', b_r, 6)
+  call print_array('afb', afb_r, 12)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
+  call end_test()
+
+  s(1) = 1.0d0; s(2) = 2.0d0; s(3) = -0.5d0
+  x = (-7.0d0, -7.0d0)
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  equed = 'Y'
+  call zpbsvx('F', 'U', 3, 1, 1, ab, 2, afb, 2, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('bad_scale_neg')
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_scalar('rcond', rcond)
+  call print_array('x', x_r, 6)
+  call print_array('b', b_r, 6)
+  call print_array('afb', afb_r, 12)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
+  call end_test()
+
+  ! nrhs_zero (ticket 0039): no quick return; still factors and computes RCOND.
+  ab = (0.0d0, 0.0d0); afb = (0.0d0, 0.0d0)
+  ab(1) = (0.0d0, 0.0d0); ab(2) = (4.0d0, 0.0d0)
+  ab(3) = (-1.0d0, 0.5d0); ab(4) = (4.0d0, 0.0d0)
+  ab(5) = (-1.0d0, 0.5d0); ab(6) = (4.0d0, 0.0d0)
+  rcond = -7.0d0
+  equed = 'N'
+  call zpbsvx('N', 'U', 3, 1, 0, ab, 2, afb, 2, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('nrhs_zero')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_char('equed', equed)
+  call print_array('afb', afb_r, 12)
+  call end_test()
+
+  ! nrhs_zero with FACT='E' on a badly scaled matrix (equilibrates):
+  ! diag (100, 1, 0.01), super (1+i, 0.05+0.05i)
+  ab = (0.0d0, 0.0d0); afb = (0.0d0, 0.0d0)
+  ab(1) = (0.0d0, 0.0d0); ab(2) = (100.0d0, 0.0d0)
+  ab(3) = (1.0d0, 1.0d0); ab(4) = (1.0d0, 0.0d0)
+  ab(5) = (0.05d0, 0.05d0); ab(6) = (0.01d0, 0.0d0)
+  s = 0.0d0
+  rcond = -7.0d0
+  equed = 'N'
+  call zpbsvx('E', 'U', 3, 1, 0, ab, 2, afb, 2, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('nrhs_zero_fact_e')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_char('equed', equed)
+  call print_array('s', s, 3)
+  call print_array('ab', ab_r, 12)
+  call print_array('afb', afb_r, 12)
+  call end_test()
+
+  ! n_zero_nrhs2 (ticket 0039): N = 0 sets RCOND = 1 and zeroes FERR/BERR.
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  equed = 'N'
+  call zpbsvx('N', 'U', 0, 0, 2, ab, 1, afb, 1, equed, s, b, 1, x, 1, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('n_zero_nrhs2')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, 2)
+  call print_array('berr', berr, 2)
+  call end_test()
+
 
 contains
 
@@ -347,3 +440,10 @@ contains
   end subroutine
 
 end program
+
+! Replaces the reference XERBLA, which STOPs: the bad_scale cases record
+! the negative INFO the driver returns. Prints nothing (stdout is the fixture).
+subroutine xerbla(srname, info)
+  character(*), intent(in) :: srname
+  integer, intent(in) :: info
+end subroutine

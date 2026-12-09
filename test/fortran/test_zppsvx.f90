@@ -283,6 +283,100 @@ program test_zppsvx
   call print_char('equed', equed)
   call end_test()
 
+  ! bad_scale (ticket 0165): FACT='F', EQUED='Y' with a scale factor that
+  ! is not positive. The reference returns INFO = -8 before touching
+  ! anything; X, FERR, BERR, RCOND keep their sentinels.
+  ap = (0.0d0, 0.0d0); afp = (0.0d0, 0.0d0)
+  ap(1) = (10.0d0, 0.0d0)
+  ap(2) = (3.0d0, -1.0d0); ap(3) = (8.0d0, 0.0d0)
+  ap(4) = (1.0d0, 2.0d0); ap(5) = (2.0d0, -1.0d0); ap(6) = (6.0d0, 0.0d0)
+  afp(1:6) = ap(1:6)
+  call zpptrf('U', 3, afp, info)
+  s = 0.0d0
+  s(1) = 1.0d0; s(2) = 0.0d0; s(3) = 1.0d0
+  b = (0.0d0, 0.0d0)
+  b(1) = (1.0d0, 1.0d0); b(2) = (2.0d0, -1.0d0); b(3) = (3.0d0, 0.5d0)
+  x = (-7.0d0, -7.0d0)
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  equed = 'Y'
+  call zppsvx('F', 'U', 3, 1, ap, afp, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('bad_scale_zero')
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_scalar('rcond', rcond)
+  call print_array('x', x_r, 6)
+  call print_array('b', b_r, 6)
+  call print_array('afp', afp_r, 12)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
+  call end_test()
+
+  s(1) = 1.0d0; s(2) = 2.0d0; s(3) = -0.5d0
+  x = (-7.0d0, -7.0d0)
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  equed = 'Y'
+  call zppsvx('F', 'U', 3, 1, ap, afp, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('bad_scale_neg')
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_scalar('rcond', rcond)
+  call print_array('x', x_r, 6)
+  call print_array('b', b_r, 6)
+  call print_array('afp', afp_r, 12)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
+  call end_test()
+
+  ! nrhs_zero (ticket 0039): no quick return; still factors and computes RCOND.
+  ap = (0.0d0, 0.0d0); afp = (0.0d0, 0.0d0)
+  ap(1) = (10.0d0, 0.0d0)
+  ap(2) = (3.0d0, -1.0d0); ap(3) = (8.0d0, 0.0d0)
+  ap(4) = (1.0d0, 2.0d0); ap(5) = (2.0d0, -1.0d0); ap(6) = (6.0d0, 0.0d0)
+  rcond = -7.0d0
+  equed = 'N'
+  call zppsvx('N', 'U', 3, 0, ap, afp, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('nrhs_zero')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_char('equed', equed)
+  call print_array('afp', afp_r, 12)
+  call end_test()
+
+  ! nrhs_zero with FACT='E' on a badly scaled matrix (equilibrates):
+  ! A = [100 1+i 0.1; 1-i 1 0.05+0.05i; 0.1 0.05-0.05i 0.01], upper packed
+  ap = (0.0d0, 0.0d0); afp = (0.0d0, 0.0d0)
+  ap(1) = (100.0d0, 0.0d0)
+  ap(2) = (1.0d0, 1.0d0); ap(3) = (1.0d0, 0.0d0)
+  ap(4) = (0.1d0, 0.0d0); ap(5) = (0.05d0, 0.05d0); ap(6) = (0.01d0, 0.0d0)
+  s = 0.0d0
+  rcond = -7.0d0
+  equed = 'N'
+  call zppsvx('E', 'U', 3, 0, ap, afp, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('nrhs_zero_fact_e')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_char('equed', equed)
+  call print_array('s', s, 3)
+  call print_array('ap', ap_r, 12)
+  call print_array('afp', afp_r, 12)
+  call end_test()
+
+  ! n_zero_nrhs2 (ticket 0039): N = 0 sets RCOND = 1 and zeroes FERR/BERR.
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  equed = 'N'
+  call zppsvx('N', 'U', 0, 2, ap, afp, equed, s, b, 1, x, 1, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('n_zero_nrhs2')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, 2)
+  call print_array('berr', berr, 2)
+  call end_test()
+
   ! Signed zeros (ticket 0152): gfortran forms S(I)*B(I,J) and S(I)*X(I,J)
   ! with a real S(I) as complex products ( S(I), +0 )*B(I,J). A = I with the
   ! factor -I, already equilibrated and factored (FACT = 'F'), so the solve
@@ -332,3 +426,10 @@ contains
   end subroutine
 
 end program
+
+! Replaces the reference XERBLA, which STOPs: the bad_scale cases record
+! the negative INFO the driver returns. Prints nothing (stdout is the fixture).
+subroutine xerbla(srname, info)
+  character(*), intent(in) :: srname
+  integer, intent(in) :: info
+end subroutine

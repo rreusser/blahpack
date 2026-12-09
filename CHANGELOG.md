@@ -128,6 +128,19 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dgesvx`, `zgesvx`, `dgbsvx`, `zgbsvx`, `dposvx`, `zposvx`, `dpbsvx`,
+  `zpbsvx`, `dppsvx`, `zppsvx`: with `fact = 'factored'` and `equed` set, a
+  scale factor in `r`, `c` or `s` that is zero or negative is now rejected
+  with the reference's negative `info` (for example `-11` for `r` in
+  `dgesvx`), and nothing is written. Before, the routine went on and solved
+  with that factor.
+- `dgesvx`, `zgesvx`, `zgbsvx`, `dposvx`, `zposvx`: with `nrhs = 0`,
+  returned at once with `rcond = 1`: `A` was not equilibrated, and `AF`
+  (with `IPIV` and the reciprocal pivot growth for the `ge`/`gb` drivers)
+  was not computed. They now are, as
+  in the reference, and `info` can be `N+1` or a failed pivot. With `N = 0`,
+  these and `dppsvx`, `zppsvx` now set `ferr` and `berr` to zero (and the
+  reciprocal pivot growth to 1) as the reference does.
 - `dgesvx`, `zgesvx`, `zgbsvx`: with `fact = 'factored'` and `equed` set to
   row, column or both, returned `ferr` as NaN; they did not compute the row
   and column scaling ratios from the caller's `r` and `c`. `x` was correct.

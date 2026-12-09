@@ -118,7 +118,7 @@ zgbsvx(
 
 </details>
 
-**Returns** `integer`: status code (INFO)
+**Returns** `integer`: status code (INFO); `-13` if `r`, or `-14` if `c` has an entry that is not positive (`fact = 'factored'` with `equed` set)
 
 **Throws**
 
@@ -291,7 +291,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 </details>
 
-**Returns** `integer`: status code (INFO)
+**Returns** `integer`: status code (INFO); `-13` if `r`, or `-14` if `c` has an entry that is not positive (`fact = 'factored'` with `equed` set)
 
 **Throws**
 

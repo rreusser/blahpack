@@ -84,7 +84,12 @@ if [ "$PACKAGE" = "blas" ]; then
 elif [ "$PACKAGE" = "lapack" ]; then
   BLAS_DIR="$REF_DIR/BLAS/SRC"
   LAPACK_DIR="$REF_DIR/SRC"
+  # A test program that defines its own XERBLA (one that returns instead of
+  # STOPping, to record a negative INFO) replaces the reference one.
+  OWN_XERBLA=0
+  grep -qiE '^[[:space:]]*subroutine[[:space:]]+xerbla[[:space:]]*\(' "$TEST_SRC" && OWN_XERBLA=1
   for f in "$BLAS_DIR"/*.f; do
+    [ $OWN_XERBLA = 1 ] && [ "$(basename "$f")" = "xerbla.f" ] && continue
     SOURCES+=("$f")
   done
   # Only link specific LAPACK dependencies (not all of LAPACK, which has

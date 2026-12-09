@@ -332,4 +332,162 @@ program test_dgbsvx
   end if
   call end_test()
 
+  ! ============================================================
+  ! Tests 13-17: FACT='F' with a scale factor that is not positive
+  ! (tickets 0165): the reference returns INFO = -13 (R) or -14 (C)
+  ! before touching anything. X, FERR, BERR, RCOND, WORK(1) are preset
+  ! to -7 to show they are untouched.
+  do ITEST = 1, 5
+    call factor_tridiag()
+    R(1) = 0.5d0; R(2) = 4.0d0; R(3) = 0.25d0; R(4) = 2.0d0
+    C(1) = 3.0d0; C(2) = 0.125d0; C(3) = 8.0d0; C(4) = 1.0d0
+    select case ( ITEST )
+    case ( 1 )
+      EQUED = 'R'; R(2) = 0.0d0
+    case ( 2 )
+      EQUED = 'R'; R(3) = -1.0d0
+    case ( 3 )
+      EQUED = 'C'; C(2) = 0.0d0
+    case ( 4 )
+      EQUED = 'C'; C(4) = -2.0d0
+    case ( 5 )
+      EQUED = 'B'; R(1) = -1.0d0; C(3) = 0.0d0
+    end select
+    FACT = 'F'; TRANS = 'N'
+    X = -7.0d0; FERR = -7.0d0; BERR = -7.0d0; RCOND = -7.0d0
+    WORK = -7.0d0; IWORK = 0
+    call DGBSVX(FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, &
+                IPIV, EQUED, R, C, B, NMAX, X, NMAX, RCOND, FERR, BERR, &
+                WORK, IWORK, INFO)
+    select case ( ITEST )
+    case ( 1 )
+      call begin_test('bad_scale_row_zero')
+    case ( 2 )
+      call begin_test('bad_scale_row_negative')
+    case ( 3 )
+      call begin_test('bad_scale_col_zero')
+    case ( 4 )
+      call begin_test('bad_scale_col_negative')
+    case ( 5 )
+      call begin_test('bad_scale_both')
+    end select
+    call print_int('info', INFO)
+    call print_char('equed', EQUED)
+    call print_array('x', X(1,1), N)
+    call print_array('ferr', FERR, NRHS)
+    call print_array('berr', BERR, NRHS)
+    call print_scalar('rcond', RCOND)
+    call print_scalar('rpvgrw', WORK(1))
+    call print_array('b', B(1,1), N)
+    call print_array('r', R, N)
+    call print_array('c', C, N)
+    call print_matrix('afb', AFB, LDAFB, 2*KL+KU+1, N)
+    call end_test()
+  end do
+
+  ! ============================================================
+  ! Test 18: NRHS = 0, FACT='N' (ticket 0039): no quick return; the
+  ! reference still factors A and sets RCOND and the pivot growth.
+  N = 4; KL = 1; KU = 1; NRHS = 0
+  call set_asymmetric()
+  FACT = 'N'; TRANS = 'N'; EQUED = 'N'
+  AFB = 0.0d0; IPIV = 0; R = 0.0d0; C = 0.0d0
+  X = -7.0d0; FERR = -7.0d0; BERR = -7.0d0; RCOND = -7.0d0
+  WORK = 0.0d0; IWORK = 0
+  call DGBSVX(FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, &
+              IPIV, EQUED, R, C, B, NMAX, X, NMAX, RCOND, FERR, BERR, &
+              WORK, IWORK, INFO)
+  call begin_test('nrhs_zero')
+  call print_int('info', INFO)
+  call print_scalar('rcond', RCOND)
+  call print_scalar('rpvgrw', WORK(1))
+  call print_char('equed', EQUED)
+  call print_matrix('afb', AFB, LDAFB, 2*KL+KU+1, N)
+  call print_int_array('ipiv', IPIV, N)
+  call end_test()
+
+  ! ============================================================
+  ! Test 19: NRHS = 0, FACT='E' on a badly row-scaled matrix: the
+  ! reference equilibrates (EQUED = 'R' or 'B'), factors, and sets RCOND.
+  N = 4; KL = 1; KU = 1; NRHS = 0
+  call set_asymmetric()
+  AB(3,1) = AB(3,1) * 1.0d4; AB(2,2) = AB(2,2) * 1.0d4; AB(1,3) = AB(1,3) * 1.0d4
+  AB(3,2) = AB(3,2) * 1.0d-3; AB(2,3) = AB(2,3) * 1.0d-3; AB(1,4) = AB(1,4) * 1.0d-3
+  FACT = 'E'; TRANS = 'N'; EQUED = 'N'
+  AFB = 0.0d0; IPIV = 0; R = 0.0d0; C = 0.0d0
+  X = -7.0d0; FERR = -7.0d0; BERR = -7.0d0; RCOND = -7.0d0
+  WORK = 0.0d0; IWORK = 0
+  call DGBSVX(FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, &
+              IPIV, EQUED, R, C, B, NMAX, X, NMAX, RCOND, FERR, BERR, &
+              WORK, IWORK, INFO)
+  call begin_test('nrhs_zero_equil')
+  call print_int('info', INFO)
+  call print_scalar('rcond', RCOND)
+  call print_scalar('rpvgrw', WORK(1))
+  call print_char('equed', EQUED)
+  call print_array('r', R, N)
+  call print_array('c', C, N)
+  call print_matrix('ab', AB, LDAB, KL+KU+1, N)
+  call print_matrix('afb', AFB, LDAFB, 2*KL+KU+1, N)
+  call print_int_array('ipiv', IPIV, N)
+  call end_test()
+
+  ! ============================================================
+  ! Test 20: N = 0, NRHS = 2 (ticket 0039): RCOND = 1, FERR = BERR = 0,
+  ! WORK(1) = 1. Outputs preset to -7.
+  N = 0; KL = 0; KU = 0; NRHS = 2
+  FACT = 'N'; TRANS = 'N'; EQUED = 'N'
+  X = -7.0d0; FERR = -7.0d0; BERR = -7.0d0; RCOND = -7.0d0
+  WORK = -7.0d0; IWORK = 0
+  call DGBSVX(FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, &
+              IPIV, EQUED, R, C, B, NMAX, X, NMAX, RCOND, FERR, BERR, &
+              WORK, IWORK, INFO)
+  call begin_test('n_zero_nrhs2')
+  call print_int('info', INFO)
+  call print_scalar('rcond', RCOND)
+  call print_array('ferr', FERR, NRHS)
+  call print_array('berr', BERR, NRHS)
+  call print_scalar('rpvgrw', WORK(1))
+  call print_char('equed', EQUED)
+  call end_test()
+
+contains
+
+  ! 4x4 tridiagonal A = [4 -1 ...], factored with FACT='N' into AFB/IPIV;
+  ! leaves B = [5, -8, 0.5, 16] and N, KL, KU, NRHS = 4, 1, 1, 1.
+  subroutine factor_tridiag()
+    N = 4; KL = 1; KU = 1; NRHS = 1
+    AB = 0.0d0
+    AB(1,1) = 0.0d0;  AB(2,1) = 4.0d0;  AB(3,1) = -1.0d0
+    AB(1,2) = -1.0d0; AB(2,2) = 4.0d0;  AB(3,2) = -1.0d0
+    AB(1,3) = -1.0d0; AB(2,3) = 4.0d0;  AB(3,3) = -1.0d0
+    AB(1,4) = -1.0d0; AB(2,4) = 4.0d0;  AB(3,4) = 0.0d0
+    B = 0.0d0
+    B(1,1) = 3.0d0; B(2,1) = 2.0d0; B(3,1) = 2.0d0; B(4,1) = 3.0d0
+    FACT = 'N'; TRANS = 'N'; EQUED = 'N'
+    AFB = 0.0d0; IPIV = 0; R = 0.0d0; C = 0.0d0
+    X = 0.0d0; FERR = 0.0d0; BERR = 0.0d0; WORK = 0.0d0; IWORK = 0
+    call DGBSVX(FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, &
+                IPIV, EQUED, R, C, B, NMAX, X, NMAX, RCOND, FERR, BERR, &
+                WORK, IWORK, INFO)
+    B = 0.0d0
+    B(1,1) = 5.0d0; B(2,1) = -8.0d0; B(3,1) = 0.5d0; B(4,1) = 16.0d0
+  end subroutine
+
+  ! 4x4 asymmetric band A = [2 3 0 0; 1 5 2 0; 0 1 4 3; 0 0 2 6] (KL=KU=1)
+  subroutine set_asymmetric()
+    AB = 0.0d0
+    AB(1,1) = 0.0d0;  AB(2,1) = 2.0d0;  AB(3,1) = 1.0d0
+    AB(1,2) = 3.0d0;  AB(2,2) = 5.0d0;  AB(3,2) = 1.0d0
+    AB(1,3) = 2.0d0;  AB(2,3) = 4.0d0;  AB(3,3) = 2.0d0
+    AB(1,4) = 3.0d0;  AB(2,4) = 6.0d0;  AB(3,4) = 0.0d0
+  end subroutine
+
 end program
+
+! Reference XERBLA prints and STOPs; this one does nothing, so the program
+! can record the INFO of an invalid-argument case and go on.
+subroutine xerbla( srname, info )
+  character(len=*) :: srname
+  integer :: info
+end subroutine xerbla

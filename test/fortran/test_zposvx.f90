@@ -13,6 +13,8 @@ program test_zposvx
   complex*16 :: a(MAXN*MAXN), af(MAXN*MAXN), b(MAXN*MAXN), x(MAXN*MAXN)
   complex*16 :: work(2*MAXN)
   double precision :: a_r(2*MAXN*MAXN), x_r(2*MAXN*MAXN), b_r(2*MAXN*MAXN)
+  double precision :: af_r(2*MAXN*MAXN)
+  equivalence (af, af_r)
   equivalence (a, a_r)
   equivalence (x, x_r)
   equivalence (b, b_r)
@@ -212,6 +214,111 @@ program test_zposvx
   call print_array('s', s, n)
   call end_test()
 
+  ! ============================================================
+  ! bad_scale (ticket 0165): FACT='F', EQUED='Y' with a scale factor
+  ! that is not positive. The reference returns INFO = -10 before
+  ! touching anything; X, FERR, BERR, RCOND keep their sentinels.
+  ! ============================================================
+  n = 3
+  nrhs = 1
+  a = (0.0d0, 0.0d0)
+  a(1) = (4.0d0, 0.0d0);  a(4) = (1.0d0, 1.0d0);  a(7) = (0.0d0, 0.0d0)
+  a(2) = (1.0d0, -1.0d0); a(5) = (3.0d0, 0.0d0);  a(8) = (1.0d0, 0.0d0)
+  a(3) = (0.0d0, 0.0d0);  a(6) = (1.0d0, 0.0d0);  a(9) = (2.0d0, 0.0d0)
+  b(1) = (5.0d0, 1.0d0); b(2) = (5.0d0, -1.0d0); b(3) = (3.0d0, 0.0d0)
+  equed = 'N'
+  call zposvx('N', 'U', n, nrhs, a, n, af, n, equed, s, b, n, x, n, &
+              rcond, ferr, berr, work, rwork, info)
+  b(1) = (5.0d0, 1.0d0); b(2) = (5.0d0, -1.0d0); b(3) = (3.0d0, 0.0d0)
+  x = (-7.0d0, -7.0d0)
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  s(1) = 1.0d0; s(2) = 0.0d0; s(3) = 1.0d0
+  equed = 'Y'
+  call zposvx('F', 'U', n, nrhs, a, n, af, n, equed, s, b, n, x, n, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('bad_scale_zero')
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_scalar('rcond', rcond)
+  call print_array('x', x_r, 2*n)
+  call print_array('b', b_r, 2*n)
+  call print_array('ferr', ferr, nrhs)
+  call print_array('berr', berr, nrhs)
+  call end_test()
+
+  x = (-7.0d0, -7.0d0)
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  s(1) = 1.0d0; s(2) = 2.0d0; s(3) = -0.5d0
+  equed = 'Y'
+  call zposvx('F', 'U', n, nrhs, a, n, af, n, equed, s, b, n, x, n, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('bad_scale_neg')
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_scalar('rcond', rcond)
+  call print_array('x', x_r, 2*n)
+  call print_array('b', b_r, 2*n)
+  call print_array('ferr', ferr, nrhs)
+  call print_array('berr', berr, nrhs)
+  call end_test()
+
+  ! ============================================================
+  ! nrhs_zero (ticket 0039): no quick return; still factors and
+  ! computes RCOND.
+  ! ============================================================
+  n = 3
+  nrhs = 0
+  a = (0.0d0, 0.0d0)
+  a(1) = (4.0d0, 0.0d0);  a(4) = (1.0d0, 1.0d0);  a(7) = (0.0d0, 0.0d0)
+  a(2) = (1.0d0, -1.0d0); a(5) = (3.0d0, 0.0d0);  a(8) = (1.0d0, 0.0d0)
+  a(3) = (0.0d0, 0.0d0);  a(6) = (1.0d0, 0.0d0);  a(9) = (2.0d0, 0.0d0)
+  af = (0.0d0, 0.0d0)
+  rcond = -7.0d0
+  equed = 'N'
+  call zposvx('N', 'U', n, nrhs, a, n, af, n, equed, s, b, n, x, n, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('nrhs_zero')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_char('equed', equed)
+  call print_array('af', af_r, 2*n*n)
+  call end_test()
+
+  n = 3
+  nrhs = 0
+  a = (0.0d0, 0.0d0)
+  a(1) = (100.0d0, 0.0d0);    a(4) = (1.0d0, 1.0d0);       a(7) = (0.1d0, 0.0d0)
+  a(2) = (1.0d0, -1.0d0);     a(5) = (1.0d0, 0.0d0);       a(8) = (0.05d0, 0.05d0)
+  a(3) = (0.1d0, 0.0d0);      a(6) = (0.05d0, -0.05d0);    a(9) = (0.01d0, 0.0d0)
+  af = (0.0d0, 0.0d0)
+  rcond = -7.0d0
+  equed = 'N'
+  call zposvx('E', 'U', n, nrhs, a, n, af, n, equed, s, b, n, x, n, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('nrhs_zero_fact_e')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_char('equed', equed)
+  call print_array('s', s, n)
+  call print_array('a', a_r, 2*n*n)
+  call print_array('af', af_r, 2*n*n)
+  call end_test()
+
+  ! ============================================================
+  ! n_zero_nrhs2 (ticket 0039): N = 0 sets RCOND = 1 and zeroes
+  ! FERR/BERR for each right-hand side.
+  ! ============================================================
+  ferr = -7.0d0; berr = -7.0d0; rcond = -7.0d0
+  equed = 'N'
+  call zposvx('N', 'U', 0, 2, a, 1, af, 1, equed, s, b, 1, x, 1, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('n_zero_nrhs2')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, 2)
+  call print_array('berr', berr, 2)
+  call end_test()
+
   ! Signed zeros (ticket 0152): gfortran forms S(I)*B(I,J) and S(I)*X(I,J)
   ! with a real S(I) as complex products ( S(I), +0 )*B(I,J). A = I with the
   ! factor -I, already equilibrated and factored (FACT = 'F'), so the solve
@@ -261,3 +368,10 @@ contains
   end subroutine
 
 end program
+
+! Replaces the reference XERBLA, which STOPs: the bad_scale cases record
+! the negative INFO the driver returns. Prints nothing (stdout is the fixture).
+subroutine xerbla(srname, info)
+  character(*), intent(in) :: srname
+  integer, intent(in) :: info
+end subroutine

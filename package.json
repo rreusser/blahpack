@@ -6010,7 +6010,7 @@
     "test:tools": "GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 node --test bin/lib/*.test.mjs",
     "test:notebooks": "node --test notebooks/*/*.test.mjs examples/laplace/test.js",
     "mutants:value": "node bin/value-mutants.mjs --changed --check",
-    "check:modules": "node bin/break-mutants.mjs --changed --check && npm run mutants:value && node bin/workspace-guard.mjs --changed --check && node bin/workspace-optimum.mjs --changed --check && node bin/workspace-minimum.mjs --changed --check && node bin/coverage.mjs --changed --check --uncovered && node bin/wrapper-replay.mjs --changed --check && bin/bench-smoke.sh --changed",
+    "check:modules": "node bin/break-mutants.mjs --changed --check && node bin/minmax-sites.mjs --changed --check && npm run mutants:value && node bin/workspace-guard.mjs --changed --check && node bin/workspace-optimum.mjs --changed --check && node bin/workspace-minimum.mjs --changed --check && node bin/coverage.mjs --changed --check --uncovered && node bin/wrapper-replay.mjs --changed --check && bin/bench-smoke.sh --changed",
     "lint": "bash bin/lint.sh",
     "lint:corpus": "node lint/verify-corpus.cjs",
     "lint:escape-hatches": "node lint/verify-no-escape-hatches.cjs",

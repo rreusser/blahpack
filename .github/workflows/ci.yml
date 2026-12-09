@@ -125,6 +125,26 @@ jobs:
       - name: Every early loop exit in a changed module is pinned by a test
         run: node bin/break-mutants.mjs --changed --check
 
+  # NaN in MAX and MIN (CONVENTIONS X9; ticket 0058): in every module this PR
+  # changes, a Math.max/Math.min in base.js that its tests ever call with a
+  # non-integer must be maxnum/minnum, or a hot-loop exception listed with its
+  # benchmark in test/minmax-builtin.json.
+  minmax:
+    name: Floating-point MAX/MIN (changed modules)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Every floating-point MAX/MIN in a changed module ignores NaN
+        run: node bin/minmax-sites.mjs --changed --check
+
   # Computed values (CONVENTIONS T4a; ticket 0093): coverage counts a line a
   # test runs whether or not it checks the result. For every base.js line this
   # PR adds or changes, each value mutant (a `± 1` dropped, a count one short,

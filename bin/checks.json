@@ -17,6 +17,13 @@
 		"bin/break-mutants.mjs": {
 			"kind": "gate"
 		},
+		"bin/minmax-sites-loader.mjs": {
+			"kind": "part",
+			"of": "bin/minmax-sites.mjs"
+		},
+		"bin/minmax-sites.mjs": {
+			"kind": "gate"
+		},
 		"bin/build-dist.mjs": {
 			"kind": "gate"
 		},
@@ -83,6 +90,10 @@
 		"bin/codemod-readme-notes.mjs": {
 			"kind": "tool",
 			"why": "codemod: one-time move of the hand-written README intro/notes into the module JSDoc (ticket 0037)"
+		},
+		"bin/codemod-minmax.mjs": {
+			"kind": "tool",
+			"why": "Rewrites the sites bin/minmax-sites.mjs reports; that check is the gate"
 		},
 		"bin/codemod-strided.mjs": {
 			"kind": "gate"
@@ -385,6 +396,7 @@
 			"kind": "alias",
 			"of": [
 				"bin/break-mutants.mjs",
+				"bin/minmax-sites.mjs",
 				"npm:mutants:value",
 				"bin/workspace-guard.mjs",
 				"bin/workspace-optimum.mjs",

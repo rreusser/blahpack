@@ -1,9 +1,10 @@
 program test_dlartgp
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   implicit none
   double precision :: f, g, cs, sn, r
   double precision :: out(3)
-  double precision :: nz
+  double precision :: nz, nanv
   double precision, parameter :: zero = 0.0d0
 
   ! Test 1: basic rotation, f=3, g=4
@@ -133,6 +134,14 @@ program test_dlartgp
   nz = -zero
   call bits_case('g_zero_neg_zero_f', nz, zero)
   call bits_case('g_neg_zero_neg_zero_f', nz, nz)
+
+  ! Tests 14-16 (ticket 0058): a NaN F or G. gfortran's MAX returns the non-NaN
+  ! operand, so SCALE = MAX( ABS( F1 ), ABS( G1 ) ) picks the scaled branches
+  ! (and their loops end); every output is NaN.
+  nanv = ieee_value( 0.0d0, ieee_quiet_nan )
+  call bits_case('nan_g_large_f', 3.0d200, nanv)
+  call bits_case('nan_f_tiny_g', nanv, 3.0d-200)
+  call bits_case('nan_g_tiny_f', 3.0d-200, nanv)
 
 contains
 

@@ -1,5 +1,6 @@
 program test_zlasyf
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   implicit none
   ! Ticket 0147 case
   complex*16 :: AZ(3, 3), WZ(3, 2), EZ(3)
@@ -7,6 +8,11 @@ program test_zlasyf
   equivalence (AZ, AZ_r)
   equivalence (EZ, EZ_r)
   integer :: IPZ(3), infoz, kbz
+  ! Ticket 0058 cases
+  complex*16 :: AN(4, 4), WN(4, 2)
+  double precision :: AN_r(32), nanv
+  equivalence (AN, AN_r)
+  integer :: IPN(4), infon, kbn
 
   integer, parameter :: MAXN = 10
   double precision :: A_r(2*MAXN*MAXN), W_r(2*MAXN*MAXN)
@@ -323,5 +329,98 @@ program test_zlasyf
   call print_int('info', infoz)
   call print_int('kb', kbz)
   call end_test()
+
+  ! Ticket 0058: 4x4, NB=2, with a NaN that the row search reaches last.
+  ! Upper: A(1,2) = NaN. At K = 4, COLMAX = CABS1( A(2,4) ) = 5 (IMAX = 2),
+  ! ABSAKK = 0.1; ROWMAX = MAX( ROWMAX, CABS1( W( 1, KW-1 ) ) ) = MAX( 5, NaN ).
+  ! gfortran's MAX returns 5, so CABS1( A(2,2) ) = 4 >= ALPHA*ROWMAX picks the
+  ! 1x1 pivot IMAX.
+  nanv = ieee_value( 0.0d0, ieee_quiet_nan )
+  AN = (0.0d0, 0.0d0)
+  AN(1,1) = (1.0d0, 0.0d0)
+  AN(1,2) = dcmplx(nanv, 0.0d0); AN(2,2) = (3.0d0, 1.0d0)
+  AN(1,3) = (0.5d0, 0.0d0); AN(2,3) = (1.0d0, 0.0d0); AN(3,3) = (2.0d0, 0.0d0)
+  AN(1,4) = (1.0d0, 0.0d0); AN(2,4) = (4.0d0, -1.0d0); AN(3,4) = (2.0d0, 0.0d0); AN(4,4) = (0.1d0, 0.0d0)
+  WN = (0.0d0, 0.0d0)
+  IPN = 0
+  call zlasyf('U', 4, 2, kbn, AN, 4, IPN, WN, 4, infon)
+  call begin_test('upper_4x4_nb2_nan_rowmax')
+  call print_masked('A', AN_r, 32)
+  call print_int_array('ipiv', IPN, 4)
+  call print_int('info', infon)
+  call print_int('kb', kbn)
+  call end_test()
+
+  ! Lower mirror: A(4,3) = NaN. At K = 1, COLMAX = CABS1( A(3,1) ) = 5
+  ! (IMAX = 3); ROWMAX = MAX( 5, CABS1( W( 4, K+1 ) ) ) = MAX( 5, NaN ) = 5, so
+  ! CABS1( A(3,3) ) = 4 >= ALPHA*ROWMAX picks the 1x1 pivot IMAX.
+  AN = (0.0d0, 0.0d0)
+  AN(1,1) = (0.1d0, 0.0d0); AN(2,1) = (2.0d0, 0.0d0); AN(3,1) = (4.0d0, -1.0d0); AN(4,1) = (1.0d0, 0.0d0)
+  AN(2,2) = (2.0d0, 0.0d0); AN(3,2) = (1.0d0, 0.0d0); AN(4,2) = (0.5d0, 0.0d0)
+  AN(3,3) = (3.0d0, 1.0d0); AN(4,3) = dcmplx(nanv, 0.0d0)
+  AN(4,4) = (1.0d0, 0.0d0)
+  WN = (0.0d0, 0.0d0)
+  IPN = 0
+  call zlasyf('L', 4, 2, kbn, AN, 4, IPN, WN, 4, infon)
+  call begin_test('lower_4x4_nb2_nan_rowmax')
+  call print_masked('A', AN_r, 32)
+  call print_int_array('ipiv', IPN, 4)
+  call print_int('info', infon)
+  call print_int('kb', kbn)
+  call end_test()
+
+  ! As the two cases above with (6, 2) in place of the NaN, so the last step of
+  ! the row search raises ROWMAX from 5 to 8 and CABS1( A(IMAX,IMAX) ) = 4 <
+  ! ALPHA*ROWMAX: a 2x2 pivot.
+  AN = (0.0d0, 0.0d0)
+  AN(1,1) = (1.0d0, 0.0d0)
+  AN(1,2) = (6.0d0, 2.0d0); AN(2,2) = (3.0d0, 1.0d0)
+  AN(1,3) = (0.5d0, 0.0d0); AN(2,3) = (1.0d0, 0.0d0); AN(3,3) = (2.0d0, 0.0d0)
+  AN(1,4) = (1.0d0, 0.0d0); AN(2,4) = (4.0d0, -1.0d0); AN(3,4) = (2.0d0, 0.0d0); AN(4,4) = (0.1d0, 0.0d0)
+  WN = (0.0d0, 0.0d0)
+  IPN = 0
+  call zlasyf('U', 4, 2, kbn, AN, 4, IPN, WN, 4, infon)
+  call begin_test('upper_4x4_nb2_rowmax_raised')
+  call print_array('A', AN_r, 32)
+  call print_int_array('ipiv', IPN, 4)
+  call print_int('info', infon)
+  call print_int('kb', kbn)
+  call end_test()
+
+  AN = (0.0d0, 0.0d0)
+  AN(1,1) = (0.1d0, 0.0d0); AN(2,1) = (2.0d0, 0.0d0); AN(3,1) = (4.0d0, -1.0d0); AN(4,1) = (1.0d0, 0.0d0)
+  AN(2,2) = (2.0d0, 0.0d0); AN(3,2) = (1.0d0, 0.0d0); AN(4,2) = (0.5d0, 0.0d0)
+  AN(3,3) = (3.0d0, 1.0d0); AN(4,3) = (6.0d0, 2.0d0)
+  AN(4,4) = (1.0d0, 0.0d0)
+  WN = (0.0d0, 0.0d0)
+  IPN = 0
+  call zlasyf('L', 4, 2, kbn, AN, 4, IPN, WN, 4, infon)
+  call begin_test('lower_4x4_nb2_rowmax_raised')
+  call print_array('A', AN_r, 32)
+  call print_int_array('ipiv', IPN, 4)
+  call print_int('info', infon)
+  call print_int('kb', kbn)
+  call end_test()
+
+contains
+
+  ! Prints arr with each NaN as 0, and name_nan: 1 where arr is NaN.
+  subroutine print_masked(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    double precision :: v(n)
+    integer :: mask(n), i
+    do i = 1, n
+      mask(i) = 0
+      v(i) = arr(i)
+      if (arr(i) /= arr(i)) then
+        mask(i) = 1
+        v(i) = 0.0d0
+      end if
+    end do
+    call print_array(name, v, n)
+    call print_int_array(name // '_nan', mask, n)
+  end subroutine
 
 end program

@@ -177,4 +177,67 @@ program test_zppequ
   call print_int('info', info)
   call end_test()
 
+  ! Test: NaN on the diagonal. S(1) = NaN seeds SMIN and AMAX; MIN and MAX
+  ! (fminnm/fmaxnm) drop it, and the later NaN, so SMIN = 4 and AMAX = 9.
+  ap = (0.0d0, 0.0d0)
+  ap(1) = dcmplx(qnan(), 0.0d0); ap(3) = (4.0d0, 0.0d0); ap(6) = dcmplx(qnan(), 0.0d0); ap(10) = (9.0d0, 0.0d0)
+  call zppequ('U', 4, ap, s, scond, amax, info)
+  call begin_test('upper_nan_diag')
+  call print_masked('s', s, 4)
+  call print_scalar('scond', scond)
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
+  ! Test (lower): NaN on the diagonal. S(1) = NaN seeds SMIN and AMAX; MIN and MAX
+  ! (fminnm/fmaxnm) drop it, and the later NaN, so SMIN = 4 and AMAX = 9.
+  ap = (0.0d0, 0.0d0)
+  ap(1) = dcmplx(qnan(), 0.0d0); ap(5) = (4.0d0, 0.0d0); ap(8) = dcmplx(qnan(), 0.0d0); ap(10) = (9.0d0, 0.0d0)
+  call zppequ('L', 4, ap, s, scond, amax, info)
+  call begin_test('lower_nan_diag')
+  call print_masked('s', s, 4)
+  call print_scalar('scond', scond)
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
+  ! Test: NaN first, then a negative diagonal entry: SMIN = -1 (not NaN), so
+  ! the search for a non-positive entry runs and INFO = 2.
+  ap = (0.0d0, 0.0d0)
+  ap(1) = dcmplx(qnan(), 0.0d0); ap(4) = (-1.0d0, 0.0d0); ap(6) = (4.0d0, 0.0d0)
+  call zppequ('L', 3, ap, s, scond, amax, info)
+  call begin_test('nan_diag_nonpos')
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
+contains
+
+  ! A quiet NaN, computed at run time (Inf - Inf).
+  double precision function qnan()
+    double precision :: pinf
+    pinf = huge(1d0)
+    pinf = pinf*2
+    qnan = pinf - pinf
+  end function
+
+  ! Prints ARR with each NaN as 0, and a 0/1 mask NAME_nan flagging them.
+  subroutine print_masked(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    double precision :: v(n)
+    integer :: mask(n), i
+    do i = 1, n
+      mask(i) = 0
+      v(i) = arr(i)
+      if (arr(i) /= arr(i)) then
+        mask(i) = 1
+        v(i) = 0.0d0
+      end if
+    end do
+    call print_array(name, v, n)
+    call print_int_array(name // '_nan', mask, n)
+  end subroutine
+
 end program

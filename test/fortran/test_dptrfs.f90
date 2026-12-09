@@ -143,4 +143,26 @@ program test_dptrfs
   call print_int('info', info)
   call end_test()
 
+  ! ---------------------------------------------------------------
+  ! Test 7: row 3 decoupled (E(2) = E(3) = 0) with B(3) = 0, so X(3) = 0
+  ! and (|A||X|+|B|)(3) = 0: BERR takes the SAFE1 branch.
+  d(1) = 4.0d0; d(2) = 3.0d0; d(3) = 2.0d0; d(4) = 3.0d0; d(5) = 4.0d0
+  e(1) = 2.0d0; e(2) = 0.0d0; e(3) = 0.0d0; e(4) = -0.75d0
+  b(1) = 8.0d0; b(2) = 3.5d0; b(3) = 0.0d0; b(4) = 9.75d0; b(5) = 17.0d0
+  df(1:5) = d(1:5)
+  ef(1:4) = e(1:4)
+  call dpttrf(5, df, ef, info)
+  x(1:5) = b(1:5)
+  call dpttrs(5, 1, df, ef, x, 5, info)
+  call begin_test('safe1')
+  call print_array('df', df, 5)
+  call print_array('ef', ef, 4)
+  call print_array('x0', x, 5)
+  call dptrfs(5, 1, d, e, df, ef, b, 5, x, 5, ferr, berr, work, info)
+  call print_array('x', x, 5)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
+  call print_int('info', info)
+  call end_test()
+
 end program

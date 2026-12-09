@@ -4,3 +4,5 @@
 {"name":"both_zero","result": 0.00000000000000000E+000}
 {"name":"large","result": 1.41421356237309534E+154}
 {"name":"negative","result": 5.00000000000000000E+000}
+{"name":"fractional","result": 1.72626765016320682E+000}
+{"name":"fractional_x_larger","result": 2.25346954716499326E+000}

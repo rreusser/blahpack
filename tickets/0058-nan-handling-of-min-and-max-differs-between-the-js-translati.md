@@ -1,9 +1,10 @@
 ---
 id: 0058
 title: NaN handling of MIN and MAX differs between the JS translations and the gfortran reference
-status: open
+status: resolved
 area: base
 opened: 2026-11-20
+resolved: 2026-12-09
 ---
 
 ## Problem
@@ -19,16 +20,13 @@ Fortran's MIN and MAX with a NaN argument are processor-dependent, and gfortran,
 - 2026-12-09 (branch nan-minmax-0058): rule CONVENTIONS X9 (MAX/MIN of floating-point values use `maxnum`/`minnum`), enforced by `bin/minmax-sites.mjs` (each module's tests run with every `Math.max`/`Math.min` in its `base.js` recorded; a site that sees a non-integer argument fails). The whole corpus has 704 such sites in 149 modules; `bin/codemod-minmax.mjs` converted all of them, and 87 modules pass every per-module gate unchanged and are converted in this branch. Benchmarks in `docs/nan-minmax.md`: no measurable cost except the `dlasq5` dqds sweep (`dlasq1` 1.77× slower at N = 1000), which keeps the builtins as the documented exception.
 - 2026-12-09 (branch nan-minmax-0058b): the other 62 modules converted, each with reference tests or proofs for every mutant its changed lines left; `dlasq2`–`dlasq6` index `z` directly, which removed the measured cost of the helpers (ticket 0164); 27 modules called `Math.max`/`Math.min` through an alias (`const max = Math.max;`) that hid their calls from the runtime check, now direct calls, and `bin/minmax-sites.mjs` fails any indirect reference. The runtime check sees only calls a test reaches; per-module audits against the Fortran found and converted about 90 more float sites that no test reached or that were written as comparisons (`if ( x > s ) { s = x; }`), in the 92 modules of this branch. Found along the way: the `dlasq5`/`dlasq6` early-return zeroing (fixed), ticket 0059 (resolved), tickets 0164, 0165, 0166.
 
-## Left to do
-
-The same audit for the routines outside that branch. A count of each routine's floating-point MAX/MIN calls in the Fortran (from a parse of the reference) against `maxnum(`/`minnum(` calls in its `base.js` still comes out short for 73 routines (Fortran float calls / JS helpers / JS builtins):
-
-dgbrfs 3/2/6, dgbsvx 9/3/3, dgeequ 14/8/0, dgesvx 8/0/0, dggev 4/2/3, dggevx 4/2/4, dhseqr 2/0/2, dla_gbrfsx_extended 6/0/0, dla_gerpvgrw 3/1/0, dla_lin_berr 1/0/0, dla_porpvgrw 6/1/0, dla_syrpvgrw 14/1/1, dlaln2 7/6/1, dlapy2 2/0/2, dlaqr3 4/0/3, dlartgp 3/0/0, dlas2 5/2/5, dlasyf 4/2/2, dpbequ 2/0/0, dpbsvx 4/2/0, dpoequ 2/0/0, dporfs 3/2/1, dppequ 4/0/0, dppsvx 4/2/0, dptrfs 3/2/1, dsbevx 1/0/1, dspevx 1/0/1, dsprfs 3/2/1, dstevr 1/0/1, dstevx 1/0/1, dsyevr 1/0/3, dsyevx 1/0/3, dsyrfs 3/2/1, dtgex2 2/0/0, zgbrfs 3/2/6, zgbsvx 9/0/2, zgeequ 14/8/0, zgesvx 8/0/0, zgtrfs 3/2/1, zhbevx 1/0/1, zheevr 1/0/3, zheevx 1/0/3, zherfs 3/2/1, zhpevx 1/0/1, zhprfs 3/2/1, zhseqr 2/0/2, zla_gbrcond_c 2/0/4, zla_gbrcond_x 2/0/4, zla_gbrfsx_extended 6/0/0, zla_gercond_c 2/0/0, zla_gercond_x 2/0/0, zla_gerpvgrw 3/1/0, zla_hercond_c 2/0/0, zla_hercond_x 2/0/0, zla_herfsx_extended 6/0/0, zla_herpvgrw 14/1/1, zla_lin_berr 1/0/0, zla_porcond_c 2/0/0, zla_porcond_x 2/0/0, zla_porfsx_extended 6/0/0, zla_porpvgrw 6/1/0, zla_syrcond_c 2/0/0, zla_syrcond_x 2/0/0, zla_syrpvgrw 14/1/1, zlasyf 4/2/2, zpbequ 2/0/0, zpbsvx 4/1/1, zpoequ 2/0/0, zporfs 3/2/1, zppequ 4/0/0, zptrfs 3/2/1, zsprfs 3/2/1, ztrrfs 3/2/1
-
-The count is a heuristic (one JS loop can stand for several Fortran statements, and the reference itself writes some maxima as IF tests), so each needs the per-site check: list the Fortran's float MAX/MIN, find each one's JS, convert what isn't `maxnum`/`minnum` (comparisons included), and add a reference test that reaches it. Patterns seen so far: the `*rfs` routines at 3/2/1 miss the SAFE1 branch of the backward error, which no test reaches; the `*equ` routines write RCMAX/RCMIN as comparisons; the `zla_*`/`dla_*` extra-precise refinement helpers have none converted.
 
 ## Reproduce
 
 ```bash
 grep -rc "Math.min\|Math.max" lib/lapack/base/*/lib/base.js | awk -F: '{s+=$2} END {print s}'
 ```
+
+## Resolution
+
+2026-12-09 (branch nan-minmax-0058c). The 73 routines the count flagged were audited site by site against the reference: every floating-point MAX/MIN in them is now `maxnum`/`minnum`, including those written as comparisons, and a reference test reaches each converted site (both mutant gates clean on the changed lines). The audit found six reference disagreements, fixed with tests: `dpoequ`/`zpoequ`/`dpbequ`/`zpbequ`/`dppequ`/`zppequ` (a NaN first diagonal entry), `dlasyf`/`zlasyf` (pivot choice), `dlas2`, `dlaln2`, `dgbsvx`/`zgbsvx` (pivot growth), and one unrelated to NaN: `dgesvx`/`zgesvx`/`zgbsvx` returned FERR as NaN with `FACT = 'F'`. The count still comes out short for 11 routines, each checked and explained: `dgesvx`, `zgesvx`, `dgbsvx`, `zgbsvx` (one helper serves both scale vectors), `dhseqr`, `zhseqr` (the final `WORK(1) = MAX(...)` has no JS counterpart: base.js does not write WORK(1)), `dlaqr3` (its sites are in `dlaqr2`'s shared implementation), `dggev`, `dggevx`, `dla_porpvgrw`, `zla_porpvgrw` (sites already converted, in loops that stand for several Fortran statements). The runtime check's blind spots (unreached sites, comparisons) remain as documented in docs/nan-minmax.md; a new routine's translation is audited by hand.

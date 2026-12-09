@@ -224,6 +224,41 @@ program test_zgesvx
   call print_bits('b_trans', sz_br, 12)
   call print_bits('x_trans', sz_xr, 12)
   call end_test()
+  ! Test: FACT='F', EQUED='B' with supplied R and C: ROWCND and COLCND
+  ! come from R and C (smallest and largest not first), FERR is divided by them
+  do j = 1, 2
+    n = 3; nrhs = 1; fact = 'N'; trans = 'N'; equed = 'N'
+    a(1) = (4.0d0, 1.0d0);   a(2) = (1.0d0, -1.0d0);  a(3) = (0.5d0, 0.2d0)
+    a(4) = (1.0d0, 0.5d0);   a(5) = (3.0d0, 2.0d0);   a(6) = (1.0d0, -0.5d0)
+    a(7) = (0.5d0, 0.1d0);   a(8) = (1.0d0, 0.3d0);   a(9) = (2.0d0, 1.0d0)
+    b(1) = (1.0d0, 0.0d0); b(2) = (1.0d0, 0.0d0); b(3) = (1.0d0, 0.0d0)
+    call zgesvx(fact, trans, n, nrhs, a, n, af, n, ipiv, equed, &
+                r, c, b, n, x, n, rcond, ferr, berr, work, rwork, info)
+    a(1) = (4.0d0, 1.0d0);   a(2) = (1.0d0, -1.0d0);  a(3) = (0.5d0, 0.2d0)
+    a(4) = (1.0d0, 0.5d0);   a(5) = (3.0d0, 2.0d0);   a(6) = (1.0d0, -0.5d0)
+    a(7) = (0.5d0, 0.1d0);   a(8) = (1.0d0, 0.3d0);   a(9) = (2.0d0, 1.0d0)
+    b(1) = (1.0d0, 2.0d0); b(2) = (-1.0d0, 0.5d0); b(3) = (0.25d0, -3.0d0)
+    r(1) = 0.5d0; r(2) = 4.0d0; r(3) = 2.0d0
+    c(1) = 3.0d0; c(2) = 0.25d0; c(3) = 1.0d0
+    fact = 'F'; equed = 'B'
+    if ( j == 2 ) trans = 'C'
+    call zgesvx(fact, trans, n, nrhs, a, n, af, n, ipiv, equed, &
+                r, c, b, n, x, n, rcond, ferr, berr, work, rwork, info)
+    if ( j == 1 ) then
+      call begin_test('fact_F_equed_B_trans_N')
+    else
+      call begin_test('fact_F_equed_B_trans_C')
+    end if
+    call print_array('x', x_r, 2*n)
+    call print_array('ferr', ferr, nrhs)
+    call print_array('berr', berr, nrhs)
+    call print_scalar('rcond', rcond)
+    call print_scalar('rpvgrw', rwork(1))
+    call print_int('info', info)
+    call print_char('equed', equed)
+    call end_test()
+  end do
+
 
 contains
 

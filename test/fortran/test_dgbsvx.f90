@@ -1,5 +1,6 @@
 program test_dgbsvx
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   implicit none
 
   ! Max dimensions
@@ -15,7 +16,7 @@ program test_dgbsvx
   double precision :: WORK(3*NMAX)
   integer :: IWORK(NMAX), IPIV(NMAX)
   double precision :: RCOND
-  integer :: INFO, N, KL, KU, NRHS
+  integer :: INFO, N, KL, KU, NRHS, ITEST
   character :: FACT, TRANS, EQUED
 
   ! ============================================================
@@ -257,6 +258,78 @@ program test_dgbsvx
   call print_int('info', INFO)
   call print_scalar('rcond', RCOND)
   call print_int_array('ipiv', IPIV, N)
+  call end_test()
+  ! ============================================================
+  ! Test 10/11: FACT='F', EQUED='B' with supplied R and C (4x4 tridiag
+  ! factored with FACT='N' first): ROWCND and COLCND come from R and C
+  ! (smallest and largest not first), FERR is divided by them
+  do ITEST = 1, 2
+    N = 4; KL = 1; KU = 1; NRHS = 1
+    AB = 0.0d0
+    AB(1,1) = 0.0d0;  AB(2,1) = 4.0d0;  AB(3,1) = -1.0d0
+    AB(1,2) = -1.0d0; AB(2,2) = 4.0d0;  AB(3,2) = -1.0d0
+    AB(1,3) = -1.0d0; AB(2,3) = 4.0d0;  AB(3,3) = -1.0d0
+    AB(1,4) = -1.0d0; AB(2,4) = 4.0d0;  AB(3,4) = 0.0d0
+    B = 0.0d0
+    B(1,1) = 3.0d0; B(2,1) = 2.0d0; B(3,1) = 2.0d0; B(4,1) = 3.0d0
+    FACT = 'N'; TRANS = 'N'; EQUED = 'N'
+    AFB = 0.0d0; IPIV = 0; R = 0.0d0; C = 0.0d0
+    X = 0.0d0; FERR = 0.0d0; BERR = 0.0d0; WORK = 0.0d0; IWORK = 0
+    call DGBSVX(FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, &
+                IPIV, EQUED, R, C, B, NMAX, X, NMAX, RCOND, FERR, BERR, &
+                WORK, IWORK, INFO)
+    B = 0.0d0
+    B(1,1) = 5.0d0; B(2,1) = -8.0d0; B(3,1) = 0.5d0; B(4,1) = 16.0d0
+    R(1) = 0.5d0; R(2) = 4.0d0; R(3) = 0.25d0; R(4) = 2.0d0
+    C(1) = 3.0d0; C(2) = 0.125d0; C(3) = 8.0d0; C(4) = 1.0d0
+    FACT = 'F'; EQUED = 'B'
+    if ( ITEST == 2 ) TRANS = 'T'
+    X = 0.0d0; FERR = 0.0d0; BERR = 0.0d0; WORK = 0.0d0; IWORK = 0
+    call DGBSVX(FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, &
+                IPIV, EQUED, R, C, B, NMAX, X, NMAX, RCOND, FERR, BERR, &
+                WORK, IWORK, INFO)
+    if ( ITEST == 1 ) then
+      call begin_test('factored_equed_both_notrans')
+    else
+      call begin_test('factored_equed_both_trans')
+    end if
+    call print_array('x', X(1,1), N)
+    call print_array('ferr', FERR, NRHS)
+    call print_array('berr', BERR, NRHS)
+    call print_scalar('rcond', RCOND)
+    call print_scalar('rpvgrw', WORK(1))
+    call print_int('info', INFO)
+    call end_test()
+  end do
+
+  ! ============================================================
+  ! Test 12: zero pivot in column 2 (INFO = 2) with a NaN in column 2 of A
+  ! below the pivot: the reciprocal pivot growth takes the MAX over the
+  ! leading INFO columns of A, and MAX ignores the NaN.
+  ! A = [1 1 0; 2 2 1; 0 NaN 1]: rows swapped, row 2 eliminates to 0.
+  N = 3; KL = 1; KU = 1; NRHS = 1
+  AB = 0.0d0
+  AB(2,1) = 1.0d0;  AB(3,1) = 2.0d0
+  AB(1,2) = 1.0d0;  AB(2,2) = 2.0d0;  AB(3,2) = ieee_value( 0.0d0, ieee_quiet_nan )
+  AB(1,3) = 1.0d0;  AB(2,3) = 1.0d0
+  B = 0.0d0
+  B(1,1) = 1.0d0; B(2,1) = 2.0d0; B(3,1) = 3.0d0
+  FACT = 'N'; TRANS = 'N'; EQUED = 'N'
+  AFB = 0.0d0; IPIV = 0; R = 0.0d0; C = 0.0d0
+  X = 0.0d0; FERR = 0.0d0; BERR = 0.0d0; WORK = 0.0d0; IWORK = 0
+  call DGBSVX(FACT, TRANS, N, KL, KU, NRHS, AB, LDAB, AFB, LDAFB, &
+              IPIV, EQUED, R, C, B, NMAX, X, NMAX, RCOND, FERR, BERR, &
+              WORK, IWORK, INFO)
+  call begin_test('singular_nan_below_pivot')
+  call print_int('info', INFO)
+  call print_scalar('rcond', RCOND)
+  if ( WORK(1) /= WORK(1) ) then
+    call print_scalar('rpvgrw', 0.0d0)
+    call print_int('rpvgrw_nan', 1)
+  else
+    call print_scalar('rpvgrw', WORK(1))
+    call print_int('rpvgrw_nan', 0)
+  end if
   call end_test()
 
 end program

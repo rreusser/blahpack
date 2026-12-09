@@ -9,3 +9,9 @@ dlamch
 zla_heamv
 zla_lin_berr
 zla_wwaddw
+disnan
+dlaisnan
+dlapy2
+zhetf2
+zlahef
+zhetrf

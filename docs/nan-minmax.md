@@ -124,5 +124,4 @@ written as calls, so it fails any other reference to them (an alias such as
 `const max = Math.max;` hid 73 sites in 27 modules). Neither catches a
 maximum written as a comparison (`if ( x > s ) { s = x; }`). When converting
 a routine, list the reference's floating-point MAX/MIN and check each one's
-translation by hand, then add a reference test that reaches it (ticket 0058
-lists the routines still to audit).
+translation by hand, then add a reference test that reaches it (ticket 0167).

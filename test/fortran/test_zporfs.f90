@@ -123,4 +123,57 @@ program test_zporfs
   call print_int('info', info)
   call end_test()
 
+  call safe1('U', 'safe1_upper')
+  call safe1('L', 'safe1_lower')
+
+contains
+
+  subroutine c2r(z, r, m)
+    integer, intent(in) :: m
+    complex*16, intent(in) :: z(m)
+    double precision, intent(out) :: r(2*m)
+    integer :: k
+    do k = 1, m
+      r(2*k-1) = dble(z(k))
+      r(2*k) = dimag(z(k))
+    end do
+  end subroutine c2r
+
+  subroutine safe1(uplo, name)
+    ! Row and column 2 decoupled with B(2) = 0, so X(2) = 0 and
+    ! (|A||X|+|B|)(2) = 0: BERR takes the SAFE1 branch.
+    character, intent(in) :: uplo
+    character(len=*), intent(in) :: name
+    complex*16 :: a(3,3), af(3,3), b(3), x(3), x0(3), wk(6)
+    double precision :: fe(1), be(1), rw(3), r18(18), r6(6)
+    integer :: inf
+    a = (0.0d0, 0.0d0)
+    a(1,1) = (4.0d0, 0.0d0); a(1,3) = (1.0d0, 1.0d0)
+    a(2,2) = (5.0d0, 0.0d0)
+    a(3,1) = (1.0d0, -1.0d0); a(3,3) = (6.0d0, 0.0d0)
+    b = (/ (1.0d0, 0.5d0), (0.0d0, 0.0d0), (2.0d0, -1.0d0) /)
+    af = a
+    call ZPOTRF(uplo, 3, af, 3, inf)
+    if (inf /= 0) stop 'zpotrf failed'
+    x = b
+    call ZPOTRS(uplo, 3, 1, af, 3, x, 3, inf)
+    x0 = x
+    call ZPORFS(uplo, 3, 1, a, 3, af, 3, b, 3, x, 3, fe, be, wk, rw, inf)
+    call begin_test(name)
+    call c2r(a, r18, 9)
+    call print_array('a', r18, 18)
+    call c2r(af, r18, 9)
+    call print_array('af', r18, 18)
+    call c2r(b, r6, 3)
+    call print_array('b', r6, 6)
+    call c2r(x0, r6, 3)
+    call print_array('x0', r6, 6)
+    call c2r(x, r6, 3)
+    call print_array('x', r6, 6)
+    call print_array('ferr', fe, 1)
+    call print_array('berr', be, 1)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine safe1
+
 end program

@@ -17,7 +17,7 @@
 
 // MODULES //
 
-import { reinterpret } from '../../../util.js';
+import { maxnum, reinterpret } from '../../../util.js';
 import Complex128 from '@stdlib/complex/float64/ctor/lib/index.js';
 import izamax from '../../../blas/izamax/lib/base.js';
 import zcopy from '../../../blas/zcopy/lib/base.js';
@@ -135,7 +135,7 @@ function zlahef( uplo, N, nb, kb, A, strideA1, strideA2, offsetA, IPIV, strideIP
 				colmax = 0.0;
 			}
 
-			if ( Math.max( absakk, colmax ) === 0.0 ) {
+			if ( maxnum( absakk, colmax ) === 0.0 ) {
 				if ( info === 0 ) {
 					info = k + 1;
 				}
@@ -169,7 +169,7 @@ function zlahef( uplo, N, nb, kb, A, strideA1, strideA2, offsetA, IPIV, strideIP
 					rowmax = cabs1( wv, oW + (jmax * sw1) + (( kw - 1 ) * sw2) );
 					if ( imax > 0 ) {
 						jmax = izamax( imax, W, strideW1, offsetW + (( kw - 1 ) * strideW2) );
-						rowmax = Math.max( rowmax, cabs1( wv, oW + (jmax * sw1) + (( kw - 1 ) * sw2) ) );
+						rowmax = maxnum( rowmax, cabs1( wv, oW + (jmax * sw1) + (( kw - 1 ) * sw2) ) );
 					}
 
 					if ( absakk >= ALPHA * colmax * ( colmax / rowmax ) ) {
@@ -353,7 +353,7 @@ function zlahef( uplo, N, nb, kb, A, strideA1, strideA2, offsetA, IPIV, strideIP
 			colmax = 0.0;
 		}
 
-		if ( Math.max( absakk, colmax ) === 0.0 ) {
+		if ( maxnum( absakk, colmax ) === 0.0 ) {
 			if ( info === 0 ) {
 				info = k + 1;
 			}
@@ -383,7 +383,7 @@ function zlahef( uplo, N, nb, kb, A, strideA1, strideA2, offsetA, IPIV, strideIP
 				rowmax = cabs1( wv, oW + (jmax * sw1) + (( k + 1 ) * sw2) );
 				if ( imax < N - 1 ) {
 					jmax = imax + 1 + izamax( N - imax - 1, W, strideW1, offsetW + (( imax + 1 ) * strideW1) + (( k + 1 ) * strideW2) );
-					rowmax = Math.max( rowmax, cabs1( wv, oW + (jmax * sw1) + (( k + 1 ) * sw2) ) );
+					rowmax = maxnum( rowmax, cabs1( wv, oW + (jmax * sw1) + (( k + 1 ) * sw2) ) );
 				}
 
 				if ( absakk >= ALPHA * colmax * ( colmax / rowmax ) ) {

@@ -10,6 +10,25 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
+- `ddisna`, `dgbrfs`, `dgbsvx`, `dgeequ`, `dgetc2`, `dggev`, `dggsvd3`,
+  `dla_gerpvgrw`, `dla_porpvgrw`, `dla_syrpvgrw`, `dladiv`, `dlaed2`,
+  `dlaic1`, `dlaln2`, `dlanv2`, `dlapy3`, `dlaqp2`, `dlaqps`, `dlaqtr`,
+  `dlartg`, `dlas2`, `dlasd2`, `dlasd7`, `dlasq1`, `dlasq6`, `dlasy2`,
+  `dlasyf`, `dlasyf_rk`, `dlasyf_rook`, `dpbsvx`, `dporfs`, `dppsvx`,
+  `dptrfs`, `drotg`, `dsaup2`, `dsconv`, `dseupd`, `dsprfs`, `dsyrfs`,
+  `dsytf2_rk`, `dsytf2_rook`, `dtrevc`, `dtrevc3`, `dtrsna`, `dtrsyl`,
+  `zgbequ`, `zgbrfs`, `zgeequ`, `zgetc2`, `zggev`, `zggevx`, `zggsvd3`,
+  `zgtrfs`, `zherfs`, `zhetf2_rk`, `zhetf2_rook`, `zhprfs`, `zla_gerpvgrw`,
+  `zla_herpvgrw`, `zla_porpvgrw`, `zla_syrpvgrw`, `zlaein`, `zlaesy`,
+  `zlahef`, `zlahef_rk`, `zlahef_rook`, `zlaic1`, `zlaqp2`, `zlaqps`,
+  `zlartg`, `zlasyf`, `zlasyf_rk`, `zlasyf_rook`, `zpbsvx`, `zporfs`,
+  `zptrfs`, `zrotg`, `zsprfs`, `zsytf2_rk`, `zsytf2_rook`, `ztgevc`,
+  `ztgex2`, `ztrevc`, `ztrevc3`, `ztrrfs`, `ztrsm`, `ztrsyl`: a
+  floating-point maximum or minimum with one NaN argument now returns the
+  other argument, as the reference compiled with gfortran on arm64 does;
+  before, it returned NaN. On input containing NaN these routines can now
+  take a different branch and return different results (for example, a scale
+  or norm that was NaN is now finite).
 - `zlahqr`, `zhgeqz`, `zlaesy` (and through them `zhseqr`, `zgees`, `zgeev`,
   `zgeevx`, `zgges`, `zggev`, `zggevx`): a complex value multiplied or divided
   by a real one is now computed part by part, like the rest of the library;

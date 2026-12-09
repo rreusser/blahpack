@@ -21,3 +21,5 @@
 {"name":"zlanhe_3x3_one_L","result": 2.00990195135927863E+001}
 {"name":"zlanhe_3x3_inf_L","result": 2.00990195135927863E+001}
 {"name":"zlanhe_3x3_frob_L","result": 1.57480157480236223E+001}
+{"name":"zlanhe_roundoff_frob_U","result": 1.14547064562999594E+001}
+{"name":"zlanhe_roundoff_frob_L","result": 1.14547064562999594E+001}

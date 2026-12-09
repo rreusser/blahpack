@@ -275,4 +275,40 @@ program test_dstebz
   call print_array('w', W, M)
   call end_test()
 
+  ! Splitting test ABS(D(J)*D(J-1))*ULP**2+SAFEMN > E(J-1)**2 uses the product of neighbours: no split here, but D(J)**2 alone would split.
+  N = 3
+  D(1) = 1.0d0
+  D(2) = 1.0d16
+  D(3) = 2.0d0
+  E(1) = 1.0d-4
+  E(2) = 1.0d0
+  call DSTEBZ('A', 'B', N, 0.0d0, 0.0d0, 1, N, ABSTOL, &
+               D, E, M, NSPLIT, W, IBLOCK, ISPLIT, WORK, IWORK, INFO)
+  call begin_test('split_test_product')
+  call print_int('info', INFO)
+  call print_int('m', M)
+  call print_int('nsplit', NSPLIT)
+  call print_array('w', W, M)
+  call print_int_array('iblock', IBLOCK, M)
+  call print_int_array('isplit', ISPLIT, NSPLIT)
+  call end_test()
+
+  ! Zero diagonal and E(1)**2 = 2**-1022 = SAFEMN exactly: the strict > does not split.
+  N = 3
+  D(1) = 0.0d0
+  D(2) = 0.0d0
+  D(3) = 0.0d0
+  E(1) = 2.0d0**(-511)
+  E(2) = 1.0d0
+  call DSTEBZ('A', 'B', N, 0.0d0, 0.0d0, 1, N, ABSTOL, &
+               D, E, M, NSPLIT, W, IBLOCK, ISPLIT, WORK, IWORK, INFO)
+  call begin_test('split_test_tie')
+  call print_int('info', INFO)
+  call print_int('m', M)
+  call print_int('nsplit', NSPLIT)
+  call print_array('w', W, M)
+  call print_int_array('iblock', IBLOCK, M)
+  call print_int_array('isplit', ISPLIT, NSPLIT)
+  call end_test()
+
 end program

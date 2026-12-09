@@ -398,4 +398,60 @@ program test_dlaed2
   call print_int_array('COLTYP', COLTYP, 4)
   call end_test()
 
+  ! ---- Test 9: Close-eigenvalue deflation with non-dyadic data ----
+  ! D(4) and D(5) sit within an ulp of D(1) and D(2), so both pairs deflate by
+  ! a Givens rotation, and D(PJ)*C**2 + D(NJ)*S**2 (C**2 = C*C) rounds
+  ! differently from (D(PJ)*C)*C + (D(NJ)*S)*S.
+  N = 6
+  N1 = 3
+  LDQ = NMAX
+  D = 0.0d0
+  Q = 0.0d0
+  Z = 0.0d0
+  DLAMBDA = 0.0d0
+  W = 0.0d0
+  Q2 = 0.0d0
+  INDX = 0
+  INDXC = 0
+  INDXP = 0
+  COLTYP = 0
+  D(1) = 0.731D0
+  D(2) = 1.93D0
+  D(3) = 3.17D0
+  D(4) = 0.731D0 + 1.0D-16
+  D(5) = 1.93D0 - 1.0D-16
+  D(6) = 5.29D0
+  do J = 1, N
+    Q(J, J) = 1.0D0
+  end do
+  INDXQ(1) = 1
+  INDXQ(2) = 2
+  INDXQ(3) = 3
+  INDXQ(4) = 1
+  INDXQ(5) = 2
+  INDXQ(6) = 3
+  RHO = 0.83D0
+  Z(1) = 0.47D0
+  Z(2) = 0.61D0
+  Z(3) = 0.13D0
+  Z(4) = 0.39D0
+  Z(5) = 0.29D0
+  Z(6) = 0.53D0
+
+  call DLAED2(K, N, N1, D, Q, LDQ, INDXQ, RHO, Z, DLAMBDA, W,       &
+              Q2, INDX, INDXC, INDXP, COLTYP, INFO)
+
+  call begin_test('roundoff_close_eigenvalues')
+  call print_int('N', N)
+  call print_int('N1', N1)
+  call print_int('K', K)
+  call print_int('INFO', INFO)
+  call print_scalar('RHO', RHO)
+  call print_array('D', D, N)
+  call print_array('DLAMBDA', DLAMBDA, N)
+  call print_array('W', W, N)
+  call print_matrix('Q', Q, NMAX, N, N)
+  call print_int_array('COLTYP', COLTYP, 4)
+  call end_test()
+
 end program

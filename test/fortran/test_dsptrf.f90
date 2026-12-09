@@ -172,4 +172,68 @@ program test_dsptrf
   call print_int('info', info)
   call end_test()
 
+  ! 6x6_rank2_upper: 6x6 indefinite, non-dyadic values, small diagonal: 2x2 pivots
+  ! drive the rank-2 update A(i,j) = (A(i,j) - A(i,k)*WK) - A(i,k-1)*WKM1
+  ap = 0.0d0
+  ap(1) = -0.0049985912535333030d0
+  ap(2) = -0.48958330966512831d0
+  ap(3) = 0.0010089579951059813d0
+  ap(4) = -0.90390121389827749d0
+  ap(5) = 0.33229801165047029d0
+  ap(6) = 0.0044126535390562631d0
+  ap(7) = 1.2831714398847762d0
+  ap(8) = -1.0376098565699579d0
+  ap(9) = -1.0088593712816292d0
+  ap(10) = 0.0032447212693489727d0
+  ap(11) = 1.4912383608246400d0
+  ap(12) = -0.55686962027422604d0
+  ap(13) = 1.6922920510835444d0
+  ap(14) = 0.45250256112893233d0
+  ap(15) = 0.0046230943080145370d0
+  ap(16) = 0.12803287612182709d0
+  ap(17) = -1.5514510204556635d0
+  ap(18) = -1.3373007983375811d0
+  ap(19) = 1.4854823402760002d0
+  ap(20) = -1.0983069812638253d0
+  ap(21) = 0.00014747540240524161d0
+  ipiv = 0
+  call dsptrf('U', 6, ap, ipiv, info)
+  call begin_test('6x6_rank2_upper')
+  call print_array('ap', ap, 21)
+  call print_int_array('ipiv', ipiv, 6)
+  call print_int('info', info)
+  call end_test()
+
+  ! 6x6_rank2_lower: 6x6 indefinite, non-dyadic values, small diagonal: 2x2 pivots
+  ! drive the rank-2 update A(i,j) = (A(i,j) - A(i,k)*WK) - A(i,k+1)*WKP1
+  ap = 0.0d0
+  ap(1) = -0.0049985912535333030d0
+  ap(2) = -0.48958330966512831d0
+  ap(3) = -0.90390121389827749d0
+  ap(4) = 1.2831714398847762d0
+  ap(5) = 1.4912383608246400d0
+  ap(6) = 0.12803287612182709d0
+  ap(7) = 0.0010089579951059813d0
+  ap(8) = 0.33229801165047029d0
+  ap(9) = -1.0376098565699579d0
+  ap(10) = -0.55686962027422604d0
+  ap(11) = -1.5514510204556635d0
+  ap(12) = 0.0044126535390562631d0
+  ap(13) = -1.0088593712816292d0
+  ap(14) = 1.6922920510835444d0
+  ap(15) = -1.3373007983375811d0
+  ap(16) = 0.0032447212693489727d0
+  ap(17) = 0.45250256112893233d0
+  ap(18) = 1.4854823402760002d0
+  ap(19) = 0.0046230943080145370d0
+  ap(20) = -1.0983069812638253d0
+  ap(21) = 0.00014747540240524161d0
+  ipiv = 0
+  call dsptrf('L', 6, ap, ipiv, info)
+  call begin_test('6x6_rank2_lower')
+  call print_array('ap', ap, 21)
+  call print_int_array('ipiv', ipiv, 6)
+  call print_int('info', info)
+  call end_test()
+
 end program

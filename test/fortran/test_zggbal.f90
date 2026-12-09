@@ -393,6 +393,104 @@ program test_zggbal
   call print_cmatrix('b', b_r, MAXN, n, n)
   call end_test()
 
+  ! ===== Test: JOB='S', rows/columns scaled by 10**0, 10**37, 10**-23 =====
+  ! The scale factors are SCLFAC**IR with |IR| up to 33, where gfortran's
+  ! integer power (binary exponentiation) differs from a correctly rounded pow.
+  n = 3
+  a = (0.0d0, 0.0d0)
+  b = (0.0d0, 0.0d0)
+  a(1,1) = dcmplx(1.3d0*1.0d0, 0.4d0*1.0d0)
+  b(1,1) = dcmplx(2.3d0*1.0d0, 1.9d0*1.0d0)
+  a(1,2) = dcmplx(2.7d0*1.0d-37, 1.1d0*1.0d-37)
+  b(1,2) = dcmplx(0.6d0*1.0d-37, 0.7d0*1.0d-37)
+  a(1,3) = dcmplx(0.9d0*1.0d23, 2.3d0*1.0d23)
+  b(1,3) = dcmplx(1.1d0*1.0d23, 0.3d0*1.0d23)
+  a(2,1) = dcmplx(3.1d0*1.0d37, 0.6d0*1.0d37)
+  b(2,1) = dcmplx(1.4d0*1.0d37, 2.1d0*1.0d37)
+  a(2,2) = dcmplx(1.7d0*1.0d0, 2.9d0*1.0d0)
+  b(2,2) = dcmplx(3.3d0*1.0d0, 0.9d0*1.0d0)
+  a(2,3) = dcmplx(2.2d0*1.0d60, 1.3d0*1.0d60)
+  b(2,3) = dcmplx(0.8d0*1.0d60, 1.6d0*1.0d60)
+  a(3,1) = dcmplx(0.7d0*1.0d-23, 1.7d0*1.0d-23)
+  b(3,1) = dcmplx(2.6d0*1.0d-23, 0.2d0*1.0d-23)
+  a(3,2) = dcmplx(1.9d0*1.0d-60, 0.3d0*1.0d-60)
+  b(3,2) = dcmplx(1.2d0*1.0d-60, 2.4d0*1.0d-60)
+  a(3,3) = dcmplx(2.9d0*1.0d0, 0.8d0*1.0d0)
+  b(3,3) = dcmplx(1.8d0*1.0d0, 1.1d0*1.0d0)
+  lscale = 0.0d0
+  rscale = 0.0d0
+  call zggbal('S', n, a, MAXN, b, MAXN, ilo, ihi, lscale, rscale, work, info)
+  call begin_test('job_s_wide_range')
+  call print_int('info', info)
+  call print_int('ilo', ilo)
+  call print_int('ihi', ihi)
+  call print_array('lscale', lscale, n)
+  call print_array('rscale', rscale, n)
+  call print_cmatrix('a', a_r, MAXN, n, n)
+  call print_cmatrix('b', b_r, MAXN, n, n)
+  call end_test()
+
+  ! ===== Test: job_s_iter_limit =====
+  n = 3
+  a = (0.0d0, 0.0d0)
+  b = (0.0d0, 0.0d0)
+  a(2,1) = (0.06d0, 0.04d0)
+  a(2,2) = (6.0d0, -4.0d0)
+  a(2,3) = (100.0d0, 0.0d0)
+  a(3,3) = (0.0d0, 100.0d0)
+  b(1,1) = (100.0d0, 0.0d0)
+  b(2,2) = (1.0d5, 0.0d0)
+  b(3,2) = (0.0d0, 1.0d-5)
+  b(2,3) = (6.0d3, 4.0d3)
+  b(3,3) = (-1.0d-6, 0.0d0)
+  lscale = 0.0d0
+  rscale = 0.0d0
+  call zggbal('S', n, a, MAXN, b, MAXN, ilo, ihi, lscale, rscale, work, info)
+  call begin_test('job_s_iter_limit')
+  call print_int('info', info)
+  call print_int('ilo', ilo)
+  call print_int('ihi', ihi)
+  call print_array('lscale', lscale, n)
+  call print_array('rscale', rscale, n)
+  call print_cmatrix('a', a_r, MAXN, n, n)
+  call print_cmatrix('b', b_r, MAXN, n, n)
+  call end_test()
+
+  ! ===== Test: job_s_gamma_zero =====
+  n = 3
+  a = (0.0d0, 0.0d0)
+  b = (0.0d0, 0.0d0)
+  a(1,1) = (1.0d0, 0.0d0)
+  b(1,1) = (0.0d0, 1.0d0)
+  a(1,2) = (0.0d0, -1.0d0)
+  b(1,2) = (1.0d0, 0.0d0)
+  a(1,3) = (1.0d0, 0.0d0)
+  b(1,3) = (0.0d0, -1.0d0)
+  a(2,1) = (0.0d0, -1.0d0)
+  b(2,1) = (1.0d0, 0.0d0)
+  a(2,2) = (1.0d0, 0.0d0)
+  b(2,2) = (0.0d0, -1.0d0)
+  a(2,3) = (0.0d0, 1.0d0)
+  b(2,3) = (1.0d0, 0.0d0)
+  a(3,1) = (1.0d0, 0.0d0)
+  b(3,1) = (0.0d0, -1.0d0)
+  a(3,2) = (0.0d0, 1.0d0)
+  b(3,2) = (1.0d0, 0.0d0)
+  a(3,3) = (-1.0d0, 0.0d0)
+  b(3,3) = (0.0d0, 1.0d0)
+  lscale = 0.0d0
+  rscale = 0.0d0
+  call zggbal('S', n, a, MAXN, b, MAXN, ilo, ihi, lscale, rscale, work, info)
+  call begin_test('job_s_gamma_zero')
+  call print_int('info', info)
+  call print_int('ilo', ilo)
+  call print_int('ihi', ihi)
+  call print_array('lscale', lscale, n)
+  call print_array('rscale', rscale, n)
+  call print_cmatrix('a', a_r, MAXN, n, n)
+  call print_cmatrix('b', b_r, MAXN, n, n)
+  call end_test()
+
 contains
   subroutine print_cmatrix(name, arr, lda_val, m_val, n_val)
     character(*), intent(in) :: name

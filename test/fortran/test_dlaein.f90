@@ -297,4 +297,63 @@ program test_dlaein
   call print_array('vi', VI, N)
   call end_test()
 
+
+  ! ===============================================================
+  ! Tests 11-12: 5x5 non-dyadic Hessenberg, complex eigenvalue (from
+  ! DLAHQR), NOINIT. Exercises the complex elimination with
+  ! |B(i,i)| >= |E| (right) and |B(j,j)| >= |E| (left), where the
+  ! update B = B - XR*B1 + XI*B2 must be evaluated left to right.
+  ! ===============================================================
+  N = 5
+  H = 0.0d0
+  H(1:5,1:5) = reshape( (/ -0.1284d0, 1.6896d0, 0.0d0, 0.0d0, 0.0d0, &
+    1.2296d0, -1.5087d0, 0.0522d0, 0.0d0, 0.0d0, &
+    1.6927d0, 0.754d0, 0.575d0, 0.3097d0, 0.0d0, &
+    1.648d0, 1.6333d0, -0.511d0, -0.6585d0, 1.3487d0, &
+    -0.671d0, -1.3897d0, -0.8094d0, -0.2861d0, -0.8205d0 /), (/ 5, 5 /) )
+  HNORM = DLANHS('I', N, H, LDH, WORK)
+  EPS3 = HNORM * ULP
+  if (EPS3.lt.UNFL*(N/ULP)) EPS3 = UNFL*(N/ULP)
+  SMLNUM = UNFL*(N/ULP)
+  BIGNUM = (1.0d0 - ULP) / SMLNUM
+  WR = -0.4965786136036786d0
+  WI = 0.3390948501339173d0
+  VR = 0.0d0
+  VI = 0.0d0
+  B = 0.0d0
+  WORK = 0.0d0
+  call DLAEIN(.TRUE., .TRUE., N, H, LDH, WR, WI, VR, VI, B, LDB, &
+              WORK, EPS3, SMLNUM, BIGNUM, INFO)
+  call begin_test('right_complex_rand_5x5')
+  call print_int('info', INFO)
+  call print_array('vr', VR, N)
+  call print_array('vi', VI, N)
+  call end_test()
+
+  N = 5
+  H = 0.0d0
+  H(1:5,1:5) = reshape( (/ -0.5042d0, 1.5771d0, 0.0d0, 0.0d0, 0.0d0, &
+    -1.5265d0, -0.043d0, -1.9881d0, 0.0d0, 0.0d0, &
+    1.652d0, 0.5477d0, 1.6885d0, -1.916d0, 0.0d0, &
+    1.6002d0, -1.2475d0, 1.8749d0, 0.2611d0, 0.7175d0, &
+    -0.9349d0, -1.1089d0, -1.1643d0, 0.2576d0, -1.7906d0 /), (/ 5, 5 /) )
+  HNORM = DLANHS('I', N, H, LDH, WORK)
+  EPS3 = HNORM * ULP
+  if (EPS3.lt.UNFL*(N/ULP)) EPS3 = UNFL*(N/ULP)
+  SMLNUM = UNFL*(N/ULP)
+  BIGNUM = (1.0d0 - ULP) / SMLNUM
+  WR = 1.183646115089009d0
+  WI = 2.603267915108963d0
+  VR = 0.0d0
+  VI = 0.0d0
+  B = 0.0d0
+  WORK = 0.0d0
+  call DLAEIN(.FALSE., .TRUE., N, H, LDH, WR, WI, VR, VI, B, LDB, &
+              WORK, EPS3, SMLNUM, BIGNUM, INFO)
+  call begin_test('left_complex_rand_5x5')
+  call print_int('info', INFO)
+  call print_array('vr', VR, N)
+  call print_array('vi', VI, N)
+  call end_test()
+
 end program

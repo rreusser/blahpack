@@ -193,4 +193,70 @@ program test_dpprfs
   call print_array('berr', BERRL, 1)
   call end_test()
 
+  call perturbed('U', 0, 'perturbed_upper')
+  call perturbed('L', 0, 'perturbed_lower')
+  call perturbed('U', 3, 'safe1_upper')
+  call perturbed('L', 3, 'safe1_lower')
+
+contains
+
+  subroutine perturbed(uplo, iz, name)
+    ! N=5 Hermitian positive definite;
+    ! X starts as the true solution plus a perturbation, so the refinement
+    ! loop runs and BERR and FERR depend on every term of |A|*|X| + |B|.
+    ! With iz > 0, row and column iz decouple and X(iz) = B(iz) = 0, so
+    ! (|A||X|+|B|)(iz) = 0 and BERR takes the SAFE1 branch.
+    character, intent(in) :: uplo
+    integer, intent(in) :: iz
+    character(len=*), intent(in) :: name
+    integer, parameter :: nn = 5
+    double precision :: a(nn,nn), abp(nn*(nn+1)/2), afp(nn*(nn+1)/2), bp(nn), xp(nn), x0(nn), xt(nn)
+    double precision :: fe(1), be(1)
+    double precision :: wk(3*nn)
+    integer :: iw(nn)
+    integer :: inf, i, j
+    abp = 0.0d0
+    a = 0.0d0
+    do j = 1, nn
+      do i = 1, j
+        if ( .not. .true. ) cycle
+        if ( i == j ) then
+          a(i,j) = 6.0d0 + dble(i)
+        else
+          a(i,j) = 0.5d0*dble(i) - 0.3d0*dble(j) + 0.75d0
+        end if
+        if ( iz > 0 .and. i /= j .and. ( i == iz .or. j == iz ) ) a(i,j) = 0.0d0
+        if ( i /= j ) a(j,i) = a(i,j)
+      end do
+    end do
+    do j = 1, nn
+      do i = 1, nn
+        if ( uplo == 'U' .and. i <= j ) abp( i + (j*(j-1))/2 ) = a(i,j)
+        if ( uplo == 'L' .and. i >= j ) abp( i + ((j-1)*(2*nn-j))/2 ) = a(i,j)
+      end do
+    end do
+    afp = abp
+    call dpptrf(uplo, nn, afp, inf)
+    if ( inf /= 0 ) stop 'factor failed'
+    xt = (/ 1.0d0, -2.0d0, 3.0d0, -1.5d0, 2.0d0 /)
+    if ( iz > 0 ) xt(iz) = 0.0d0
+    bp = matmul( a, xt )
+    do i = 1, nn
+      xp(i) = xt(i) + 1.0d-3 * dble(i) * (-1.0d0)**i
+    end do
+    if ( iz > 0 ) xp(iz) = 0.0d0
+    x0 = xp
+    call dpprfs(uplo, nn, 1, abp, afp, bp, nn, xp, nn, fe, be, wk, iw, inf)
+    call begin_test(name)
+    call print_array('ap', abp, nn*(nn+1)/2)
+    call print_array('afp', afp, nn*(nn+1)/2)
+    call print_array('b', bp, nn)
+    call print_array('x0', x0, nn)
+    call print_array('x', xp, nn)
+    call print_array('ferr', fe, 1)
+    call print_array('berr', be, 1)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine perturbed
+
 end program

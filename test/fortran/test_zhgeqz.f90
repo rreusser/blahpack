@@ -899,6 +899,59 @@ program test_zhgeqz
   T(4,4) = (0.5d0, 0.0d0)
   call run_hex_case('exceptional_shift_5x5_bits')
 
+  ! ==================================================================
+  ! deflate_ilast_tie, deflate_interior_tie (ticket 0058): ABS1( H(J,J-1) )
+  ! = SAFMIN with H(J,J) = H(J-1,J-1) = 0 equals MAX( SAFMIN, ULP*0 ), and
+  ! the .LE. deflates it (J = ILAST, then J inside the DO 40 scan).
+  ! ==================================================================
+  n = 3
+  ilo = 1
+  ihi = 3
+  lwork = 3
+  H = (0.0d0, 0.0d0)
+  T = (0.0d0, 0.0d0)
+  H(1,1) = (1.0d0, 0.5d0)
+  H(2,1) = (1.0d0, -1.0d0)
+  H(1,2) = (1.0d0, 0.0d0)
+  H(3,2) = (2.2250738585072014d-308, 0.0d0)
+  H(1,3) = (1.0d0, 1.0d0)
+  H(2,3) = (1.0d0, 0.0d0)
+  T(1,1) = (1.0d0, 0.0d0)
+  T(1,2) = (0.5d0, 0.0d0)
+  T(2,2) = (1.0d0, 0.0d0)
+  T(1,3) = (0.25d0, 0.0d0)
+  T(2,3) = (0.5d0, 0.0d0)
+  T(3,3) = (1.0d0, 0.0d0)
+  call run_hex_case('deflate_ilast_tie')
+
+  n = 4
+  ilo = 1
+  ihi = 4
+  lwork = 4
+  H = (0.0d0, 0.0d0)
+  T = (0.0d0, 0.0d0)
+  H(1,1) = (1.0d0, 1.0d0)
+  H(2,1) = (2.0d0, -1.0d0)
+  H(1,2) = (2.0d0, -3.0d0)
+  H(3,2) = (2.2250738585072014d-308, 0.0d0)
+  H(1,3) = (-1.0d0, 3.0d0)
+  H(2,3) = (0.0d0, 3.0d0)
+  H(4,3) = (3.0d0, -1.0d0)
+  H(1,4) = (1.0d0, 2.0d0)
+  H(2,4) = (0.0d0, 1.0d0)
+  H(4,4) = (3.0d0, -1.0d0)
+  T(1,1) = (4.0d0, 0.0d0)
+  T(1,2) = (2.0d0, -3.0d0)
+  T(2,2) = (3.0d0, 0.0d0)
+  T(1,3) = (0.0d0, -2.0d0)
+  T(2,3) = (-2.0d0, 1.0d0)
+  T(3,3) = (3.0d0, 0.0d0)
+  T(1,4) = (2.0d0, 1.0d0)
+  T(2,4) = (0.0d0, -1.0d0)
+  T(3,4) = (3.0d0, 0.0d0)
+  T(4,4) = (3.0d0, 0.0d0)
+  call run_hex_case('deflate_interior_tie')
+
 contains
 
   ! Runs ZHGEQZ('S', 'I', 'I') on the leading n-by-n pencil (H, T) and prints

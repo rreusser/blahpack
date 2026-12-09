@@ -283,4 +283,79 @@ program test_dtbrfs
   call print_int('info', info)
   call end_test()
 
+  ! Perturbed-X cases: N=5, kd=2, every unused band slot (and the diagonal
+  ! slots of a unit triangle) holds junk the reference never reads, and X is
+  ! the true solution plus a perturbation, so BERR and FERR depend on every
+  ! term of |op(A)|*|X| + |B|.
+  call perturbed('U', 'N', 'N', 0, 'perturbed_upper_n_n')
+  call perturbed('U', 'N', 'U', 0, 'perturbed_upper_n_u')
+  call perturbed('U', 'T', 'N', 0, 'perturbed_upper_t_n')
+  call perturbed('U', 'T', 'U', 0, 'perturbed_upper_t_u')
+  call perturbed('L', 'N', 'N', 0, 'perturbed_lower_n_n')
+  call perturbed('L', 'N', 'U', 0, 'perturbed_lower_n_u')
+  call perturbed('L', 'T', 'N', 0, 'perturbed_lower_t_n')
+  call perturbed('L', 'T', 'U', 0, 'perturbed_lower_t_u')
+
+  ! SAFE1 branch: row 5 of an upper triangle has only its diagonal, and
+  ! X(5) = B(5) = 0, so (|op(A)||X|+|B|)(5) = 0 and BERR takes
+  ! (0 + SAFE1) / (0 + SAFE1) = 1.
+  call perturbed('U', 'N', 'N', 5, 'safe1_upper_n_n')
+
+contains
+
+  subroutine perturbed(uplo, trans, diag, iz, name)
+    character, intent(in) :: uplo, trans, diag
+    integer, intent(in) :: iz
+    character(len=*), intent(in) :: name
+    integer, parameter :: nn = 5, kk = 2, ld = 3
+    double precision :: a(nn,nn), abp(ld*nn), bp(nn), xp(nn), xt(nn)
+    double precision :: fe(1), be(1), wk(3*nn)
+    integer :: iw(nn), inf, i, j
+    abp = 7.5d0
+    a = 0.0d0
+    do j = 1, nn
+      do i = 1, nn
+        if ( uplo == 'U' ) then
+          if ( i > j .or. i < j - kk ) cycle
+          if ( i == j ) then
+            a(i,j) = 4.0d0 + dble(i)
+          else
+            a(i,j) = 0.5d0*dble(i) - 0.3d0*dble(j) + 1.25d0
+          end if
+          if ( i /= j .or. diag == 'N' ) abp( kk+1+i-j + (j-1)*ld ) = a(i,j)
+        else
+          if ( i < j .or. i > j + kk ) cycle
+          if ( i == j ) then
+            a(i,j) = 4.0d0 + dble(i)
+          else
+            a(i,j) = 0.5d0*dble(i) - 0.3d0*dble(j) + 1.25d0
+          end if
+          if ( i /= j .or. diag == 'N' ) abp( 1+i-j + (j-1)*ld ) = a(i,j)
+        end if
+        if ( i == j .and. diag == 'U' ) a(i,j) = 1.0d0
+      end do
+    end do
+    xt = (/ 1.0d0, -2.0d0, 3.0d0, -1.5d0, 2.0d0 /)
+    if ( iz > 0 ) xt(iz) = 0.0d0
+    if ( trans == 'N' ) then
+      bp = matmul( a, xt )
+    else
+      bp = matmul( transpose( a ), xt )
+    end if
+    do i = 1, nn
+      xp(i) = xt(i) + 1.0d-3 * dble(i) * (-1.0d0)**i
+    end do
+    if ( iz > 0 ) xp(iz) = 0.0d0
+    call dtbrfs(uplo, trans, diag, nn, kk, 1, abp, ld, bp, nn, xp, nn, &
+                fe, be, wk, iw, inf)
+    call begin_test(name)
+    call print_array('ab', abp, ld*nn)
+    call print_array('b', bp, nn)
+    call print_array('x', xp, nn)
+    call print_array('ferr', fe, 1)
+    call print_array('berr', be, 1)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine perturbed
+
 end program

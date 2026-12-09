@@ -205,4 +205,26 @@ program test_dtrrfs
   call print_int('info', info)
   call end_test()
 
+  ! Inexact X: X is a perturbed solution, so BERR is far from zero. Row and
+  ! column 4 of A are decoupled from the rest; in the second right-hand side
+  ! B(4) = X(4) = 0, so row 4 of |A|*|X| + |B| is zero and BERR takes the
+  ! SAFE1 branch there. Upper, no transpose, non-unit, 4x4, 2 RHS.
+  n = 4; nrhs = 2; lda = 4; ldb = 4; ldx = 4
+  a = 0.0d0; b = 0.0d0; x = 0.0d0
+  a(1) = 2.0d0
+  a(5) = 1.0d0; a(6) = 4.0d0
+  a(9) = 3.0d0; a(10) = 5.0d0; a(11) = 6.0d0
+  a(16) = 7.0d0
+  b(1) = 13.0d0; b(2) = 23.0d0; b(3) = 18.0d0; b(4) = 7.0d0
+  b(5) = 13.0d0; b(6) = 23.0d0; b(7) = 18.0d0; b(8) = 0.0d0
+  x(1) = 1.1d0; x(2) = 1.9d0; x(3) = 3.05d0; x(4) = 0.9d0
+  x(5) = 1.1d0; x(6) = 1.9d0; x(7) = 3.05d0; x(8) = 0.0d0
+  call dtrrfs('U', 'N', 'N', n, nrhs, a, lda, b, ldb, x, ldx, &
+              ferr, berr, work, iwork, info)
+  call begin_test('inexact_x')
+  call print_array('ferr', ferr, nrhs)
+  call print_array('berr', berr, nrhs)
+  call print_int('info', info)
+  call end_test()
+
 end program

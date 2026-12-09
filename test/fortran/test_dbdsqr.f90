@@ -848,6 +848,33 @@ program test_dbdsqr
   call print_masked('vt', vt, n*n)
   call end_test()
 
+  ! Test 29: N*TOL*( SMIN/SMAX ) equals MAX( EPS, HNDRTH*TOL ) = EPS exactly on the first sweep
+  ! (SMAX = 1, SMIN = D(3)*( 0.5/1.5 )), so the .LE. takes the zero shift (ticket 0058).
+  n = 3
+  ncvt = 3
+  nru = 3
+  ncc = 0
+  ldvt = 3
+  ldu = 3
+  ldc = 1
+  d(1:3) = (/ 1.0d0, 1.0d0, 0.010131559020711015d0 /)
+  e(1:2) = (/ 1.0d0, 1.0d0 /)
+  vt = 0.0d0
+  u = 0.0d0
+  vt(1) = 1.0d0; vt(5) = 1.0d0; vt(9) = 1.0d0
+  u(1) = 1.0d0; u(5) = 1.0d0; u(9) = 1.0d0
+  work = 0.0d0
+
+  call dbdsqr('U', n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, work, info)
+
+  call begin_test('zero_shift_tie')
+  call print_int('info', info)
+  call print_masked('d', d, n)
+  call print_masked('e', e, n-1)
+  call print_masked('vt', vt, n*n)
+  call print_masked('u', u, n*n)
+  call end_test()
+
 contains
 
   ! Prints arr with each NaN as 0, and name_nan: 1 where arr is NaN.

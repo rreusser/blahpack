@@ -21,6 +21,12 @@ program test_zsyrfs
   double precision :: Xinit_r(2*NMAX)
   equivalence (Xinit, Xinit_r)
   integer :: IPIV(NMAX), INFO, n, nrhs, i, j
+  complex*16 :: A2(16), AF2(16), B2(8), X2(8)
+  double precision :: A2_r(32), AF2_r(32), B2_r(16), X2_r(16), FERR2(2), BERR2(2)
+  equivalence (A2, A2_r)
+  equivalence (AF2, AF2_r)
+  equivalence (B2, B2_r)
+  equivalence (X2, X2_r)
 
   ! Test 1: Upper, 4x4 symmetric (not Hermitian), 1 RHS
   n = 4
@@ -150,6 +156,38 @@ program test_zsyrfs
   call print_int('info', INFO)
   call print_array('ferr', FERR, 1)
   call print_array('berr', BERR, 1)
+  call end_test()
+
+  ! Inexact factor: AF is the factorization of 4*A, not of A, so each
+  ! refinement step removes only a quarter of the error and BERR stays far
+  ! from zero. Row and column 4 of A are decoupled from the rest; in the
+  ! second right-hand side B(4) = X(4) = 0, so row 4 of |A|*|X| + |B| is
+  ! zero and BERR takes the SAFE1 branch there. Upper, 4x4, 2 RHS.
+  n = 4
+  A2 = (0.0d0, 0.0d0)
+  A2(1) = (4.0d0, 1.0d0)
+  A2(5) = (1.0d0, 2.0d0);  A2(6) = (5.0d0, -1.0d0)
+  A2(9) = (0.5d0, -1.0d0); A2(10) = (2.0d0, 1.0d0); A2(11) = (4.0d0, 2.0d0)
+  A2(16) = (6.0d0, -3.0d0)
+  AF2 = 4.0d0 * A2
+  call ZSYTRF('U', n, AF2, n, IPIV, WORK, LWMAX, INFO)
+  B2(1) = (1.0d0, 0.0d0); B2(2) = (2.0d0, 1.0d0); B2(3) = (-1.0d0, 3.0d0)
+  B2(4) = (0.5d0, -0.5d0)
+  B2(5) = (1.0d0, 0.0d0); B2(6) = (2.0d0, 1.0d0); B2(7) = (-1.0d0, 3.0d0)
+  B2(8) = (0.0d0, 0.0d0)
+  X2(1:7) = (0.5d0, 0.25d0); X2(8) = (0.0d0, 0.0d0)
+  call begin_test('inexact_factor')
+  call print_array('A', A2_r, 32)
+  call print_array('AF', AF2_r, 32)
+  call print_int_array('ipiv', IPIV, n)
+  call print_array('B', B2_r, 16)
+  call print_array('Xinit', X2_r, 16)
+  call ZSYRFS('U', n, 2, A2, n, AF2, n, IPIV, B2, n, X2, n, &
+              FERR2, BERR2, WORK, RWORK, INFO)
+  call print_int('info', INFO)
+  call print_array('X', X2_r, 16)
+  call print_array('ferr', FERR2, 2)
+  call print_array('berr', BERR2, 2)
   call end_test()
 
 end program

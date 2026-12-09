@@ -186,4 +186,57 @@ program test_dgebal
   call print_array('A4', A(1:6,4), N)
   call end_test()
 
+
+  ! ============================================================
+  ! Scaling-loop bounds (ticket 0058): power-of-2 entries near the
+  ! SFMIN2/SFMAX2 bounds, so the convergence tests meet them exactly.
+  ! ============================================================
+  N = 3
+  LDA = 6
+  A = 0.0d0
+  A(2,1) = 2.0d0**(-3)
+  A(1,2) = 2.0d0**(0)
+  A(1,3) = 2.0d0**(1000)
+  A(3,3) = 2.0d0**(1000)
+  call DGEBAL('B', N, A, LDA, ILO, IHI, SCALE, INFO)
+  call begin_test('scale_bound_ra_blocks_undo')
+  call print_int('info', INFO)
+  call print_int('ilo', ILO)
+  call print_int('ihi', IHI)
+  call print_array('scale', SCALE, N)
+  call print_matrix('A', A, LDA, N, N)
+  call end_test()
+
+  N = 3
+  LDA = 6
+  A = 0.0d0
+  A(1,1) = 2.0d0**(-969)
+  A(3,1) = 2.0d0**(969)
+  A(3,2) = 2.0d0**(0)
+  A(1,3) = 2.0d0**(975)
+  A(2,3) = 2.0d0**(-969)
+  call DGEBAL('B', N, A, LDA, ILO, IHI, SCALE, INFO)
+  call begin_test('scale_bound_sfmax2_equal')
+  call print_int('info', INFO)
+  call print_int('ilo', ILO)
+  call print_int('ihi', IHI)
+  call print_array('scale', SCALE, N)
+  call print_matrix('A', A, LDA, N, N)
+  call end_test()
+
+  N = 3
+  LDA = 6
+  A = 0.0d0
+  A(2,1) = 2.0d0**(-970)
+  A(1,2) = 2.0d0**(-968)
+  A(3,2) = 2.0d0**(970)
+  call DGEBAL('B', N, A, LDA, ILO, IHI, SCALE, INFO)
+  call begin_test('scale_bound_sfmin2_equal')
+  call print_int('info', INFO)
+  call print_int('ilo', ILO)
+  call print_int('ihi', IHI)
+  call print_array('scale', SCALE, N)
+  call print_matrix('A', A, LDA, N, N)
+  call end_test()
+
 end program test_dgebal

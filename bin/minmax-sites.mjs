@@ -53,10 +53,34 @@ const TIMEOUT_MS = 600000;
 * @param {string} routine - routine name
 * @returns {Object} result: the sites that received a non-integer argument
 */
+/**
+* Returns the lines of `file` that reference `Math.max`/`Math.min` other than as the callee of a call.
+*
+* @private
+* @param {string} file - path
+* @returns {Array<number>} 1-based line numbers
+*/
+function indirectUses( file ) {
+	if ( !fs.existsSync( file ) ) {
+		return [];
+	}
+	// Blank out comments, keeping newlines so offsets map to the same lines.
+	const src = fs.readFileSync( file, 'utf8' ).replace( /\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, ( c ) => c.replace( /[^\n]/g, ' ' ) );
+	const lines = [];
+	for ( const m of src.matchAll( /\bMath\.(max|min)\b(?!\s*\()/g ) ) {
+		lines.push( src.slice( 0, m.index ).split( '\n' ).length );
+	}
+	return lines;
+}
+
 function analyze( routine ) {
 	const dir = moduleDir( routine );
 	if ( !dir ) {
 		return { 'routine': routine, 'error': 'no module' };
+	}
+	const indirect = indirectUses( path.join( dir, 'lib', 'base.js' ) );
+	if ( indirect.length ) {
+		return { 'routine': routine, 'error': 'Math.max/Math.min referenced other than in a direct call (line ' + indirect.join( ', ' ) + '): an alias such as `const max = Math.max;` hides its calls from this check; call Math.max/Math.min directly' };
 	}
 	const tdir = path.join( dir, 'test' );
 	if ( !fs.existsSync( tdir ) ) {

@@ -132,4 +132,29 @@ program test_dgerfs
   call print_int('info', info)
   call end_test()
 
+  ! Test 8: AF is the LU factorization of 4*A, not of A, so each
+  ! refinement step removes only a quarter of the error and BERR stays far
+  ! from zero. Row and column 4 of A are decoupled from the rest; in the
+  ! second right-hand side B(4) = X(4) = 0, so row 4 of |A|*|X| + |B| is
+  ! zero and BERR takes the SAFE1 branch there.
+  a = 0.0d0; af = 0.0d0; b = 0.0d0; x = 0.0d0
+  a(1) = 4.0d0; a(2) = 2.0d0;  a(3) = 0.5d0
+  a(5) = 1.0d0; a(6) = 3.0d0;  a(7) = -1.0d0
+  a(9) = 0.5d0; a(10) = 1.0d0; a(11) = 2.0d0
+  a(16) = 5.0d0
+  af(1:16) = 4.0d0 * a(1:16)
+  call dgetrf(4, 4, af, 4, ipiv, info)
+  b(1) = 1.0d0; b(2) = 2.0d0; b(3) = 3.0d0; b(4) = 4.0d0
+  b(5) = 1.0d0; b(6) = 2.0d0; b(7) = 3.0d0; b(8) = 0.0d0
+  x(1:4) = 0.5d0
+  x(5:7) = 0.5d0; x(8) = 0.0d0
+  call dgerfs('N', 4, 2, a, 4, af, 4, ipiv, b, 4, x, 4, &
+              ferr, berr, work, iwork, info)
+  call begin_test('inexact_factor')
+  call print_array('x', x, 8)
+  call print_array('ferr', ferr, 2)
+  call print_array('berr', berr, 2)
+  call print_int('info', info)
+  call end_test()
+
 end program

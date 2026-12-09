@@ -141,4 +141,38 @@ program test_zstein
   call print_int_array('ifail', ifail, m)
   call end_test()
 
+  ! Approximate eigenvalues (as from DSTEBZ with a loose ABSTOL), ticket 0058.
+  ! The last row dominates ONENRM: the two shifts are within ORTOL of each
+  ! other only with the last row counted, so the second iterate is
+  ! reorthogonalized against the first.
+  d(1) = 1.0d-3; d(2) = 1.0d-3; d(3) = 1.0d-3; d(4) = 1.0d0
+  e(1) = 1.0d-3; e(2) = 1.0d-3; e(3) = 1.0d-3
+  w(1) = 7.0d-4; w(2) = 1.3d-3
+  m = 2
+  iblock(1) = 1; iblock(2) = 1
+  isplit(1) = 4
+  Z = (0.0d0, 0.0d0)
+  call ZSTEIN(4, d, e, m, w, iblock, isplit, Z, 4, work, iwork, ifail, info)
+  call begin_test('approx_shifts_last_row_dominant')
+  call print_int('info', info)
+  call print_array('Z', Z_r, 2*4*m)
+  call print_int_array('ifail', ifail, m)
+  call end_test()
+
+  ! An interior row dominates ONENRM (through E(I-1)), and the shifts are
+  ! off by up to 1e-3, so the starting-vector scaling uses |U(N,N)| > EPS.
+  d(1) = 0.0d0; d(2) = 1.0d0; d(3) = 0.0d0; d(4) = 1.5d-3
+  e(1) = 1.0d0; e(2) = 1.0d-3; e(3) = 1.0d-3
+  w(1) = -0.618d0; w(2) = -4.0d-4; w(3) = 1.1d-3; w(4) = 1.618d0
+  m = 4
+  iblock(1) = 1; iblock(2) = 1; iblock(3) = 1; iblock(4) = 1
+  isplit(1) = 4
+  Z = (0.0d0, 0.0d0)
+  call ZSTEIN(4, d, e, m, w, iblock, isplit, Z, 4, work, iwork, ifail, info)
+  call begin_test('approx_shifts_interior_row_dominant')
+  call print_int('info', info)
+  call print_array('Z', Z_r, 2*4*m)
+  call print_int_array('ifail', ifail, m)
+  call end_test()
+
 end program

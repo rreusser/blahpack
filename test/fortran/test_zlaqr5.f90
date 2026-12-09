@@ -16,7 +16,8 @@ program test_zlaqr5
   equivalence (Zpk, Zpk_r)
   integer :: n, ktop, kbot, nshfts, kacc22
   integer :: iloz, ihiz, ldh, ldz, ldv, ldu, ldwv, ldwh, nh, nv
-  integer :: i, j
+  integer :: i, j, icase, ip
+  character(len=32) :: tname
 
   ldh = NMAX
   ldz = NMAX
@@ -381,5 +382,77 @@ program test_zlaqr5
   call print_int('n', n)
   call print_array('H', Hpk_r, 2*n*n)
   call end_test()
+
+  ! ==================================================================
+  ! Vigilant deflation (Ahues & Tisseur) tests. H(2,1) = 0 and the zero
+  ! subdiagonals keep every reflector trivial (apart from a phase on
+  ! row/column 1), so the sweep leaves H(3,2) in place until its
+  ! deflation decision: at the 2-by-2 reflection at the bottom for N = 4,
+  ! in the chain of 3-by-3 reflections (K = 2) for N = 5. Case 1 has
+  ! CABS1(H(3,2)) = ULP*TST1 and H21*(H12/SCL) = ULP*TST2 exactly; in
+  ! case 2 H(3,3) is smaller than H(3,2) and H(2,3), H(3,2) <= ULP.
+  ! ==================================================================
+  do icase = 1, 4
+    if (icase <= 2) then
+      n = 4
+    else
+      n = 5
+    end if
+    ip = mod(icase - 1, 2) + 1
+    ktop = 1
+    kbot = n
+    nshfts = 2
+    kacc22 = 0
+    iloz = 1
+    ihiz = n
+    nh = n
+    nv = n
+    H = (0.0d0, 0.0d0)
+    Z = (0.0d0, 0.0d0)
+    S = (0.0d0, 0.0d0)
+    V = (0.0d0, 0.0d0)
+    U = (0.0d0, 0.0d0)
+    WV = (0.0d0, 0.0d0)
+    WH = (0.0d0, 0.0d0)
+    do j = 1, n
+      do i = 1, j
+        H(i,j) = dcmplx(1.0d0 + 0.25d0 * dble(mod((i-1) + 2*(j-1), 5)), &
+                        0.25d0 * dble(mod(2*(i-1) + (j-1), 3)))
+      end do
+      Z(j,j) = (1.0d0, 0.0d0)
+    end do
+    if (ip == 1) then
+      H(2,2) = (1.0d0, 0.0d0)
+      H(2,3) = (0.5d0, 0.0d0)
+      H(3,3) = (0.5d0, 0.5d0)
+      H(3,2) = dcmplx(2.0d0 * 2.0d0**(-52), 0.0d0)
+    else
+      H(2,2) = (1.0d0, 0.0d0)
+      H(2,3) = dcmplx(2.0d0**(-53), 0.0d0)
+      H(3,3) = dcmplx(2.0d0**(-60), 0.0d0)
+      H(3,2) = dcmplx(2.0d0**(-53), 0.0d0)
+    end if
+    S(1) = (1.5d0, 0.5d0)
+    S(2) = (1.5d0, -0.5d0)
+    call ZLAQR5(.TRUE., .TRUE., kacc22, n, ktop, kbot, nshfts, S, &
+                 H, ldh, iloz, ihiz, Z, ldz, V, ldv, U, ldu, nv, &
+                 WV, ldwv, nh, WH, ldwh)
+    do j = 1, n
+      do i = 1, n
+        Hpk((j-1)*n + i) = H(i,j)
+        Zpk((j-1)*n + i) = Z(i,j)
+      end do
+    end do
+    if (n == 4) then
+      write(tname, '(A,I0)') 'vigilant_bmp22_', ip
+    else
+      write(tname, '(A,I0)') 'vigilant_chain_', ip
+    end if
+    call begin_test(trim(tname))
+    call print_int('n', n)
+    call print_array('H', Hpk_r, 2*n*n)
+    call print_array('Z', Zpk_r, 2*n*n)
+    call end_test()
+  end do
 
 end program

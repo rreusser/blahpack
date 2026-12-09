@@ -290,4 +290,84 @@ program test_dlaebz
   call print_int_array('nval', NVAL(1:MOUT), MOUT)
   call end_test()
 
+  ! ============================================================
+  ! Zero pivots: the first Sturm-sequence term is exactly 0 at the
+  ! first midpoint c = 0 (AB symmetric), so MIN( WORK, -PIVMIN ) acts.
+  ! Serial (NBMIN=0) and parallel (NBMIN=1) paths.
+  ! ============================================================
+  D(1) = 0.0d0
+  D(2) = 1.0d0
+  D(3) = 1.0d0
+  D(4) = 0.0d0
+  E(1) = 1.0d0
+  E(2) = 1.0d0
+  E(3) = 1.0d0
+  call run_ijob2('ijob2_zero_pivot_first_serial', 4, 0, ABSTOL, RELTOL, -4.0d0, 4.0d0)
+  call run_ijob2('ijob2_zero_pivot_first_parallel', 4, 1, ABSTOL, RELTOL, -4.0d0, 4.0d0)
+
+  ! An inner Sturm-sequence term is exactly 0 at c = 0.
+  D(1) = 1.0d0
+  D(2) = 1.0d0
+  D(3) = 0.0d0
+  D(4) = 0.0d0
+  call run_ijob2('ijob2_zero_pivot_inner_serial', 4, 0, ABSTOL, RELTOL, -4.0d0, 4.0d0)
+  call run_ijob2('ijob2_zero_pivot_inner_parallel', 4, 1, ABSTOL, RELTOL, -4.0d0, 4.0d0)
+
+  ! Convergence tolerance hit exactly: after one bisection of [0,1] the
+  ! width is 0.5 = ABSTOL, and the strict < does not converge.
+  D(1) = 0.3d0
+  call run_ijob2('ijob2_tol_boundary', 1, 0, 0.5d0, 0.0d0, 0.0d0, 1.0d0)
+
+  ! Caller's counts NAB = (0, 1) are smaller than N(0) = 2: the
+  ! "Ensure N(w) is monotone" clamp MIN( NAB(JI,2), MAX( NAB(JI,1), N(c) ) ) acts.
+  D(1) = 0.0d0
+  D(2) = 1.0d0
+  D(3) = 1.0d0
+  D(4) = 0.0d0
+  do I = 1, 3
+    E2(I) = E(I)**2
+  end do
+  AB(1, 1) = -4.0d0
+  AB(1, 2) = 4.0d0
+  NAB(1, 1) = 0
+  NAB(1, 2) = 1
+  NITMAX = int((log(8.0d0+PIVMIN) - log(PIVMIN)) / log(TWO)) + 2
+  call DLAEBZ(2, NITMAX, 4, MMAX, 1, 0, ABSTOL, RELTOL, PIVMIN, &
+               D, E, E2, NVAL, AB, C, IOUT, NAB, WORK, IWORK, INFO)
+  call begin_test('ijob2_clamp_serial')
+  call print_int('info', INFO)
+  call print_int('mout', IOUT)
+  call print_array('ab1', AB(1:IOUT, 1), IOUT)
+  call print_array('ab2', AB(1:IOUT, 2), IOUT)
+  call print_int_array('nab1', NAB(1:IOUT, 1), IOUT)
+  call print_int_array('nab2', NAB(1:IOUT, 2), IOUT)
+  call end_test()
+
+contains
+
+  subroutine run_ijob2(name, nn, nb, atol, rtol, lo, hi)
+    character(len=*), intent(in) :: name
+    integer, intent(in) :: nn, nb
+    double precision, intent(in) :: atol, rtol, lo, hi
+    integer :: k, mo, io, inf
+    do k = 1, nn - 1
+      E2(k) = E(k)**2
+    end do
+    AB(1, 1) = lo
+    AB(1, 2) = hi
+    call DLAEBZ(1, 0, nn, MMAX, 1, 0, atol, rtol, PIVMIN, &
+                 D, E, E2, NVAL, AB, C, mo, NAB, WORK, IWORK, inf)
+    NITMAX = int((log(hi-lo+PIVMIN) - log(PIVMIN)) / log(TWO)) + 2
+    call DLAEBZ(2, NITMAX, nn, MMAX, 1, nb, atol, rtol, PIVMIN, &
+                 D, E, E2, NVAL, AB, C, io, NAB, WORK, IWORK, inf)
+    call begin_test(name)
+    call print_int('info', inf)
+    call print_int('mout', io)
+    call print_array('ab1', AB(1:io, 1), io)
+    call print_array('ab2', AB(1:io, 2), io)
+    call print_int_array('nab1', NAB(1:io, 1), io)
+    call print_int_array('nab2', NAB(1:io, 2), io)
+    call end_test()
+  end subroutine
+
 end program

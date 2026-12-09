@@ -4,6 +4,8 @@ program test_dlasq6
 
   double precision :: z(40), dmin, dmin1, dmin2, dn, dnm1, dnm2
   integer :: i
+  double precision :: s
+  double precision, external :: dlamch
 
   ! Test 1: basic operation, n=5, pp=0
   z = 0.0d0
@@ -173,5 +175,95 @@ program test_dlasq6
   call print_scalar('dnm1', dnm1)
   call print_scalar('dnm2', dnm2)
   call end_test()
+
+  ! Cases mutation-testing the branches of each step (n0 = 4: one loop
+  ! step and the two unrolled steps). Output slots start at 7 so a
+  ! skipped store shows. A pair q + e that cancels to zero takes the
+  ! zero branch and sets d exactly; s*a == b ties the safe/unsafe test.
+  s = dlamch('S')
+
+  ! Every step's q + e cancels: the zero branch at each step (pp = 0)
+  z = 7.0d0
+  z(1) = 1.0d0; z(3) = -1.0d0; z(5) = 2.0d0; z(7) = -2.0d0
+  z(9) = 3.0d0; z(11) = -3.0d0; z(13) = 5.0d0; z(15) = 0.0d0
+  call run_case('zero_chain_pp0', 0)
+
+  ! Loop step: s*z(5) == z(2) (pp = 0)
+  z = 7.0d0
+  z(1) = 48.0d0*s; z(3) = s; z(5) = 49.0d0; z(7) = 1.0d0
+  z(9) = 2.0d0; z(11) = 0.5d0; z(13) = 3.0d0; z(15) = 0.0d0
+  call run_case('tie_loop_a_pp0', 0)
+
+  ! Loop step: s*z(2) == z(5) (pp = 0)
+  z = 7.0d0
+  z(1) = 48.0d0*1024.0d0; z(3) = 1024.0d0; z(5) = 49.0d0*1024.0d0*s
+  z(7) = 1.0d0; z(9) = 2.0d0; z(11) = 0.5d0; z(13) = 3.0d0; z(15) = 0.0d0
+  call run_case('tie_loop_b_pp0', 0)
+
+  ! First unrolled step: s*z(9) == z(6)
+  z = 7.0d0
+  z(1) = 1.0d0; z(3) = -1.0d0; z(5) = 48.0d0*s; z(7) = s
+  z(9) = 49.0d0; z(11) = 1.0d0; z(13) = 2.0d0; z(15) = 0.0d0
+  call run_case('tie_step1_a_pp0', 0)
+
+  ! First unrolled step: s*z(6) == z(9)
+  z = 7.0d0
+  z(1) = 1.0d0; z(3) = -1.0d0; z(5) = 48.0d0*1024.0d0; z(7) = 1024.0d0
+  z(9) = 49.0d0*1024.0d0*s; z(11) = 1.0d0; z(13) = 2.0d0; z(15) = 0.0d0
+  call run_case('tie_step1_b_pp0', 0)
+
+  ! Second unrolled step: s*z(13) == z(10)
+  z = 7.0d0
+  z(1) = 1.0d0; z(3) = -1.0d0; z(5) = 2.0d0; z(7) = -2.0d0
+  z(9) = 48.0d0*s; z(11) = s; z(13) = 49.0d0; z(15) = 0.0d0
+  call run_case('tie_step2_a_pp0', 0)
+
+  ! Second unrolled step: s*z(10) == z(13)
+  z = 7.0d0
+  z(1) = 1.0d0; z(3) = -1.0d0; z(5) = 2.0d0; z(7) = -2.0d0
+  z(9) = 48.0d0*1024.0d0; z(11) = 1024.0d0; z(13) = 49.0d0*1024.0d0*s
+  z(15) = 0.0d0
+  call run_case('tie_step2_b_pp0', 0)
+
+  ! Loop step zero branch (pp = 1)
+  z = 7.0d0
+  z(2) = 1.0d0; z(4) = -1.0d0; z(6) = 3.0d0; z(8) = 1.0d0
+  z(10) = 2.0d0; z(12) = 0.5d0; z(14) = 3.0d0; z(16) = 0.0d0
+  call run_case('zero_loop_pp1', 1)
+
+  ! Loop step: s*z(6) == z(1) (pp = 1)
+  z = 7.0d0
+  z(2) = 48.0d0*s; z(4) = s; z(6) = 49.0d0; z(8) = 1.0d0
+  z(10) = 2.0d0; z(12) = 0.5d0; z(14) = 3.0d0; z(16) = 0.0d0
+  call run_case('tie_loop_a_pp1', 1)
+
+  ! Loop step: s*z(1) == z(6) (pp = 1)
+  z = 7.0d0
+  z(2) = 48.0d0*1024.0d0; z(4) = 1024.0d0; z(6) = 49.0d0*1024.0d0*s
+  z(8) = 1.0d0; z(10) = 2.0d0; z(12) = 0.5d0; z(14) = 3.0d0; z(16) = 0.0d0
+  call run_case('tie_loop_b_pp1', 1)
+
+contains
+
+  subroutine run_case(name, pp)
+    character(*), intent(in) :: name
+    integer, intent(in) :: pp
+    double precision :: zin(16)
+    zin = z(1:16)
+    dmin = 0.0d0; dmin1 = 0.0d0; dmin2 = 0.0d0
+    dn = 0.0d0; dnm1 = 0.0d0; dnm2 = 0.0d0
+    call dlasq6(1, 4, z, pp, dmin, dmin1, dmin2, dn, dnm1, dnm2)
+    call begin_test(name)
+    call print_int('pp', pp)
+    call print_array('zin', zin, 16)
+    call print_array('z', z, 16)
+    call print_scalar('dmin', dmin)
+    call print_scalar('dmin1', dmin1)
+    call print_scalar('dmin2', dmin2)
+    call print_scalar('dn', dn)
+    call print_scalar('dnm1', dnm1)
+    call print_scalar('dnm2', dnm2)
+    call end_test()
+  end subroutine
 
 end program

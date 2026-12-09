@@ -632,6 +632,12 @@ program test_dlatbs
   call run_given('267_overread', 'L', 'N', 'U', 'N', 3, 1, &
     (/ 7.0d0, 0.0d0, 7.0d0, 9.9792015476736d+291, 7.0d0, 0.0d0 /), &
     (/ 0.0d0, 1.0d0, 0.0d0 /))
+  ! NORMIN = 'Y' with a CNORM that understates column 3 (0, while
+  ! |A(2,3)| = 2**500) and states 2**480 for column 2: GROW = 1/(1+2**480) >
+  ! SMLNUM takes the unscaled solve, which the careful solve would rescale.
+  call run_given('170_del_grow', 'U', 'N', 'U', 'Y', 3, 2, &
+    (/ 0.0d0, 0.0d0, 1.0d0, 0.0d0, 1.0d0, 1.0d0, 0.0d0, 2.0d0**500, 1.0d0 /), &
+    (/ 0.0d0, 0.0d0, 1.0d0 /), (/ 0.0d0, 2.0d0**480, 0.0d0 /))
 
 
 contains
@@ -737,19 +743,24 @@ contains
     call finish(nm, cu, ct, cdg, cnm, n, kd, ab, x0)
   end subroutine
 
-  subroutine finish(tag, cu, ct, cdg, cnm, n, kd, ab, x0)
-    ! Column norms (NORMIN = 'Y') or a stale CNORM (NORMIN = 'N'), solve, print.
+  subroutine finish(tag, cu, ct, cdg, cnm, n, kd, ab, x0, cnv)
+    ! Column norms (NORMIN = 'Y', or CNV when given) or a stale CNORM
+    ! (NORMIN = 'N'), solve, print.
     character(*), intent(in) :: tag
     integer, intent(in) :: n, kd
     character, intent(in) :: cu, ct, cdg, cnm
     double precision, intent(in) :: ab(9, 9), x0(9)
+    double precision, intent(in), optional :: cnv(*)
     double precision :: abp(81), xb(9), cn0(9), cn(9), sc
     double precision :: dasum
     external :: dasum
     integer :: i, j, ldab, inf, jl
     character(len=80) :: nm
     ldab = kd + 1
-    if (cnm == 'Y') then
+    cn0 = 3.0d0
+    if (present(cnv)) then
+      cn0(1:n) = cnv(1:n)
+    else if (cnm == 'Y') then
       do j = 1, n
         if (cu == 'U') then
           jl = min(kd, j - 1)
@@ -791,12 +802,14 @@ contains
     call end_test()
   end subroutine
 
-  subroutine run_given(tag, cu, ct, cdg, cnm, n, kd, abv, xv)
-    ! A case found by mutating base.js (ticket 0110): AB as LDAB*N, column-major.
+  subroutine run_given(tag, cu, ct, cdg, cnm, n, kd, abv, xv, cnv)
+    ! A case found by mutating base.js (ticket 0110): AB as LDAB*N, column-major;
+    ! CNV, when given, is the input CNORM.
     character(*), intent(in) :: tag
     integer, intent(in) :: n, kd
     character, intent(in) :: cu, ct, cdg, cnm
     double precision, intent(in) :: abv(*), xv(*)
+    double precision, intent(in), optional :: cnv(*)
     double precision :: ab(9, 9), x0(9)
     integer :: i, j
     ab = 0.0d0
@@ -807,7 +820,7 @@ contains
       end do
       x0(j) = xv(j)
     end do
-    call finish('_' // tag // '_' // cu // ct // cdg // cnm, cu, ct, cdg, cnm, n, kd, ab, x0)
+    call finish('_' // tag // '_' // cu // ct // cdg // cnm, cu, ct, cdg, cnm, n, kd, ab, x0, cnv)
   end subroutine
 
 end program

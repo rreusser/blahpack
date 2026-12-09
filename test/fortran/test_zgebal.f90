@@ -192,4 +192,63 @@ program test_zgebal
   call print_array('A4', A_r(6*6+1), 2*N)
   call end_test()
 
+  ! ============================================================
+  ! Scaling-loop bounds (ticket 0058): power-of-2 entries (real or
+  ! imaginary) near the SFMIN2/SFMAX2 bounds, so the convergence tests
+  ! meet them exactly.
+  ! ============================================================
+  N = 3
+  LDA = 6
+  A = (0.0d0, 0.0d0)
+  A(2,1) = dcmplx(0.0d0, 2.0d0**(-3))
+  A(1,2) = dcmplx(2.0d0**(0), 0.0d0)
+  A(1,3) = dcmplx(0.0d0, 2.0d0**(1000))
+  A(3,3) = dcmplx(2.0d0**(1000), 0.0d0)
+  call ZGEBAL('B', N, A, LDA, ILO, IHI, SCALE, INFO)
+  call begin_test('scale_bound_ra_blocks_undo')
+  call print_int('info', INFO)
+  call print_int('ilo', ILO)
+  call print_int('ihi', IHI)
+  call print_array('scale', SCALE, N)
+  call print_array('A1', A_r(1), 2*N)
+  call print_array('A2', A_r(2*6+1), 2*N)
+  call print_array('A3', A_r(4*6+1), 2*N)
+  call end_test()
+
+  N = 3
+  LDA = 6
+  A = (0.0d0, 0.0d0)
+  A(1,1) = dcmplx(2.0d0**(-969), 0.0d0)
+  A(3,1) = dcmplx(0.0d0, 2.0d0**(969))
+  A(3,2) = dcmplx(2.0d0**(0), 0.0d0)
+  A(1,3) = dcmplx(2.0d0**(975), 0.0d0)
+  A(2,3) = dcmplx(0.0d0, 2.0d0**(-969))
+  call ZGEBAL('B', N, A, LDA, ILO, IHI, SCALE, INFO)
+  call begin_test('scale_bound_sfmax2_equal')
+  call print_int('info', INFO)
+  call print_int('ilo', ILO)
+  call print_int('ihi', IHI)
+  call print_array('scale', SCALE, N)
+  call print_array('A1', A_r(1), 2*N)
+  call print_array('A2', A_r(2*6+1), 2*N)
+  call print_array('A3', A_r(4*6+1), 2*N)
+  call end_test()
+
+  N = 3
+  LDA = 6
+  A = (0.0d0, 0.0d0)
+  A(2,1) = dcmplx(0.0d0, 2.0d0**(-970))
+  A(1,2) = dcmplx(2.0d0**(-968), 0.0d0)
+  A(3,2) = dcmplx(0.0d0, 2.0d0**(970))
+  call ZGEBAL('B', N, A, LDA, ILO, IHI, SCALE, INFO)
+  call begin_test('scale_bound_sfmin2_equal')
+  call print_int('info', INFO)
+  call print_int('ilo', ILO)
+  call print_int('ihi', IHI)
+  call print_array('scale', SCALE, N)
+  call print_array('A1', A_r(1), 2*N)
+  call print_array('A2', A_r(2*6+1), 2*N)
+  call print_array('A3', A_r(4*6+1), 2*N)
+  call end_test()
+
 end program test_zgebal

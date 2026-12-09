@@ -299,6 +299,15 @@ program test_dlag2
   ! WBIG = SHIFT - R and the WDET branch recomputes WSMALL from it.
   call bits_case('pp_neg_zero', (/ 2.0d0, 1.0d0, 2.0d0, 2.0d0 /), (/ -1.0d0, ZERO, ZERO, -1.0d0 /))
 
+  ! Test 26: HALF*ABS( WBIG ) equals ABS( WSMALL ) exactly (eigenvalues -4 and -2), so
+  ! the strict .GT. keeps WSMALL = SHIFT + DIFF instead of recomputing WDET / WBIG.
+  call bits_case('wsmall_half_wbig', (/ 8.0d0, -2.0d0, -8.0d0, 3.0d0 /), (/ -4.0d0, ZERO, ZERO, 1.0d0 /))
+
+  ! Tests 27-28: B = diag( 1e160, 0 ) perturbs B22 to BMIN, so one eigenvalue is ~1/RTMIN
+  ! and FUZZY1*( WABS*C2+C3 ) > 1: WSIZE > 1 for WR1 (test 27) or for the real WR2 (test 28).
+  call bits_case('wsize_gt1_scale1', (/ 1.0d0, ZERO, ZERO, 2.0d0 /), (/ 1.0d160, ZERO, ZERO, ZERO /))
+  call bits_case('wsize_gt1_scale2', (/ 1.0d0, ZERO, ZERO, 2.0d0 /), (/ ZERO, ZERO, ZERO, 1.0d160 /))
+
 contains
 
   subroutine bits_case(name, AV, BV)

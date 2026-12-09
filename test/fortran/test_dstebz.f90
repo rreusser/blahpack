@@ -311,4 +311,61 @@ program test_dstebz
   call print_int_array('isplit', ISPLIT, NSPLIT)
   call end_test()
 
+  ! RANGE='I': the last row's Gershgorin disc is the rightmost one.
+  N = 4
+  D(1) = 1.0d0
+  D(2) = 2.0d0
+  D(3) = 3.0d0
+  D(4) = 10.0d0
+  E(1) = 1.0d0
+  E(2) = 1.0d0
+  E(3) = 1.0d0
+  call run_case('rangei_last_row_max', 'I', 'E', N, 0.0d0, 0.0d0, 2, 4, ABSTOL)
+
+  ! RANGE='I': the last row's Gershgorin disc is the leftmost one.
+  D(4) = -10.0d0
+  call run_case('rangei_last_row_min', 'I', 'E', N, 0.0d0, 0.0d0, 1, 3, ABSTOL)
+
+  ! Off-diagonals with E**2 > 1 set PIVMIN = SAFEMN*MAX(E**2), which bounds how
+  ! far bisection refines the zero eigenvalue.
+  N = 3
+  D(1) = 0.0d0
+  D(2) = 0.0d0
+  D(3) = 0.0d0
+  E(1) = 1.0d100
+  E(2) = 1.0d100
+  call run_case('large_offdiag_pivmin', 'A', 'E', N, 0.0d0, 0.0d0, 1, N, ABSTOL)
+
+  ! ABSTOL = 0 with two blocks of very different scale: each block's ATOLI is
+  ! ULP times its own Gershgorin bound.
+  N = 4
+  D(1) = 1.0d0
+  D(2) = 1.0d0
+  D(3) = 1.0d10
+  D(4) = 1.0d10
+  E(1) = 0.5d0
+  E(2) = 0.0d0
+  E(3) = 1.0d0
+  call run_case('abstol0_two_scales', 'A', 'B', N, 0.0d0, 0.0d0, 1, N, 0.0d0)
+  call run_case('abstol0_two_scales_rangev', 'V', 'B', N, 0.0d0, 2.0d0, 1, N, 0.0d0)
+
+contains
+
+  subroutine run_case(name, rng, ord, nn, vlo, vhi, ilo, ihi, atol)
+    character(len=*), intent(in) :: name
+    character, intent(in) :: rng, ord
+    integer, intent(in) :: nn, ilo, ihi
+    double precision, intent(in) :: vlo, vhi, atol
+    call DSTEBZ(rng, ord, nn, vlo, vhi, ilo, ihi, atol, &
+                 D, E, M, NSPLIT, W, IBLOCK, ISPLIT, WORK, IWORK, INFO)
+    call begin_test(name)
+    call print_int('info', INFO)
+    call print_int('m', M)
+    call print_int('nsplit', NSPLIT)
+    call print_array('w', W, M)
+    call print_int_array('iblock', IBLOCK, M)
+    call print_int_array('isplit', ISPLIT, NSPLIT)
+    call end_test()
+  end subroutine
+
 end program

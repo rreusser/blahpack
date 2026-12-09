@@ -5,6 +5,10 @@ program test_dgsvj1
   double precision :: eps, sfmin, tol
   integer :: info, i
   integer :: m, n, n1, mv, lda, ldv
+  ! Buffers for the reference cases below, which print inputs and outputs
+  double precision :: aa(400), a0(400), vv(400), v0(400), dd(20), d0(20)
+  double precision :: ss(20), s0(20), ww(20)
+  integer :: nsw
 
   eps = 2.220446049250313d-16
   sfmin = 2.2250738585072014d-308
@@ -171,5 +175,90 @@ program test_dgsvj1
   call print_array('sva', sva, 3)
   call print_int('info', info)
   call end_test()
+
+  ! ---------------------------------------------------------------------
+  ! Reference cases: each prints the inputs (a0, d0, sva0, v0) and every
+  ! output, so a JS test can rerun the exact input and compare A, V, D, SVA
+  ! and INFO.
+  ! ---------------------------------------------------------------------
+  tol = 1.0d-13; nsw = 1
+  ! Fast rotations (|THETA| > BIGTHETA): pair (1,3) has AAPP = 1e9 against
+  ! AAQQ = 1 (SVA(3) shrinks), pair (2,4) AAPP = 1 against AAQQ = 1e9 (AAPP
+  ! shrinks); cosine 0.6, every other pair orthogonal
+  aa = 0.0d0; dd = 1.0d0
+  aa(1) = 1.0d9; aa(6) = 1.0d0; aa(9) = 0.6d0; aa(11) = 0.8d0
+  aa(14) = 6.0d8; aa(16) = 8.0d8
+  call runv('ref1_fast', 'V', 4, 4, 2)
+  ! Gram-Schmidt steps (norm ratio 1e300, beyond 1/SMALL): pair (1,4)
+  ! updates column p, pair (2,3) column q; cosine 0.6
+  aa = 0.0d0
+  aa(1) = 1.0d-150; aa(6) = 1.0d150; aa(10) = 0.6d-150; aa(11) = 0.8d-150
+  aa(13) = 0.6d150; aa(16) = 0.8d150
+  call runv('ref1_gs', 'V', 4, 4, 2)
+  ! The convergence test with MXAAPQ < N*TOL but N*MXAAPQ*MXSINJ >= TOL, so
+  ! that MXSINJ decides it: the run stops at NSWEEP (INFO = NSWEEP-1) rather
+  ! than converging; MXSINJ from a rotation's SN, then from a fast rotation's
+  ! T, which needs N**2*|T| >= 1 with |T| < SQRT(EPS)/2: EPS = 0.01 (an
+  ! argument of DGSVJ1) makes BIGTHETA = 10
+  tol = 0.1d0; nsw = 2
+  call gen(4, 4, 0); dd = 1.0d0
+  call runv('ref2_conv_sn', 'V', 4, 4, 2)
+  eps = 1.0d-2; tol = 0.05d0
+  call gen(7, 5, 12); dd = 1.0d0
+  call runv('ref2_conv_t', 'V', 7, 5, 3)
+  eps = 2.220446049250313d-16
+
+contains
+
+  subroutine gen(mm, nn, seed)
+    integer, intent(in) :: mm, nn, seed
+    integer :: k
+    aa = 0.0d0
+    do k = 0, mm*nn - 1
+      aa(k+1) = dble(mod(k*37 + 11 + seed, 23)) - 11.0d0 + 0.1d0*dble(mod(k, 7))
+    end do
+  end subroutine
+
+  ! Runs DGSVJ1 on aa(1:mm*nn), dd(1:nn), with SVA = ||A(:,j)||*D(j) and
+  ! V = I (JOBV='V').
+  subroutine runv(name, jobv, mm, nn, nn1)
+    character(len=*), intent(in) :: name
+    character(len=1), intent(in) :: jobv
+    integer, intent(in) :: mm, nn, nn1
+    integer :: k, nv
+    double precision :: dnrm2
+    external :: dnrm2
+    do k = 1, nn
+      ss(k) = dnrm2(mm, aa((k-1)*mm+1), 1)*dd(k)
+    end do
+    vv = 0.0d0
+    do k = 1, nn
+      vv((k-1)*nn+k) = 1.0d0
+    end do
+    nv = nn*nn
+    a0(1:mm*nn) = aa(1:mm*nn); d0(1:nn) = dd(1:nn); s0(1:nn) = ss(1:nn)
+    v0(1:nv) = vv(1:nv)
+    ww = 0.0d0
+    call dgsvj1(jobv, mm, nn, nn1, aa, mm, dd, ss, 0, vv, nn, eps, sfmin, &
+                tol, nsw, ww, mm, info)
+    call begin_test(name)
+    call print_char('jobv', jobv)
+    call print_int('M', mm)
+    call print_int('N', nn)
+    call print_int('n1', nn1)
+    call print_int('nsweep', nsw)
+    call print_scalar('tol', tol)
+    call print_scalar('eps', eps)
+    call print_array('a0', a0, mm*nn)
+    call print_array('d0', d0, nn)
+    call print_array('sva0', s0, nn)
+    call print_array('v0', v0, nv)
+    call print_array('a', aa, mm*nn)
+    call print_array('d', dd, nn)
+    call print_array('sva', ss, nn)
+    call print_array('v', vv, nv)
+    call print_int('info', info)
+    call end_test()
+  end subroutine
 
 end program

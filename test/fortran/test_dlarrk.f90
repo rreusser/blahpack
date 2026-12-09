@@ -137,4 +137,18 @@ program test_dlarrk
   call print_scalar('werr', werr)
   call end_test()
 
+  ! Test 8: N=1, RELTOL = 0, PIVMIN = 2^-30: the interval width halves exactly
+  ! until it equals ATOLI = 4*PIVMIN, which is not .LT. ATOLI, so one more
+  ! bisection step runs before convergence
+  n = 1
+  d(1) = 0.5d0
+  gl = -1.0d0
+  gu = 1.0d0
+  call dlarrk(n, 1, gl, gu, d, e2, 2.0d0**(-30), 0.0d0, w, werr, info)
+  call begin_test('n1_width_equals_atoli')
+  call print_int('info', info)
+  call print_scalar('w', w)
+  call print_scalar('werr', werr)
+  call end_test()
+
 end program

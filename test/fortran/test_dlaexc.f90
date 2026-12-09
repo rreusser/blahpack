@@ -337,4 +337,51 @@ program test_dlaexc
   call print_array('Q', Q_packed, N*N)
   call end_test()
 
+
+  ! ==========================================================================
+  ! Tests 13-16 (ticket 0058): the swap-accepted test MAX( ... ).GT.THRESH.
+  ! Test 13 rejects the swap (INFO = 1). In tests 14-16 the largest residual
+  ! equals THRESH exactly, so the strict .GT. accepts the swap; tests 14-15
+  ! are scaled by 2**-970 and 2**-971 so THRESH = SMLNUM.
+  ! ==========================================================================
+  call swap_case('swap_rejected_n1_2_n2_2', 4, (/ 1.0d0, 2.0d0, 0.0d0, 0.0d0, -1.0d0, -2.0d0, 0.0d0, 0.0d0, &
+    1.0d0, 4.0d0, -1.0d0, 0.0d0, 2.0d0, -1.0d0, -2.0d0, -1.0d0 /), 1.0d0, 2, 2)
+  call swap_case('thresh_tie_n1_1_n2_2', 3, (/ 4.0d0, 0.0d0, 0.0d0, -3.0d0, 0.0d0, -3.0d0, -4.0d0, -4.0d0, 2.0d0 /), &
+    2.0d0**(-970), 1, 2)
+  call swap_case('thresh_tie_n1_2_n2_1', 3, (/ -4.0d0, -3.0d0, 0.0d0, 0.0d0, -1.0d0, 0.0d0, 0.0d0, 2.0d0, 1.0d0 /), &
+    2.0d0**(-971), 2, 1)
+  call swap_case('thresh_tie_n1_2_n2_2', 4, (/ -4.0d0, -3.0d0, 0.0d0, 0.0d0, -1.0d0, 1.0d0, 0.0d0, 0.0d0, &
+    0.0d0, 1.0d0, -3.0d0, 1.0d0, -1.0d0, 2.0d0, -2.0d0, 2.0d0 /), 1.0d0, 2, 2)
+
+contains
+
+  ! Runs DLAEXC( .TRUE., NN, T, ... ) at J1 = 1 on T = SC * reshape( TV ) (column-major)
+  ! and Q = I, and prints INFO, T and Q.
+  subroutine swap_case(name, NN, TV, SC, N1, N2)
+    character(*), intent(in) :: name
+    integer, intent(in) :: NN, N1, N2
+    double precision, intent(in) :: TV(*), SC
+    integer :: ii, jj
+    T = 0.0d0
+    Q = 0.0d0
+    do jj = 1, NN
+      do ii = 1, NN
+        T(ii, jj) = SC * TV((jj-1)*NN + ii)
+      end do
+      Q(jj, jj) = 1.0d0
+    end do
+    call DLAEXC(.TRUE., NN, T, MAXN, Q, MAXN, 1, N1, N2, WORK, INFO)
+    do jj = 1, NN
+      do ii = 1, NN
+        T_packed((jj-1)*NN + ii) = T(ii, jj)
+        Q_packed((jj-1)*NN + ii) = Q(ii, jj)
+      end do
+    end do
+    call begin_test(name)
+    call print_int('info', INFO)
+    call print_array('T', T_packed, NN*NN)
+    call print_array('Q', Q_packed, NN*NN)
+    call end_test()
+  end subroutine
+
 end program

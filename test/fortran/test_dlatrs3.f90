@@ -332,6 +332,19 @@ program test_dlatrs3
   call print_array('work', workb, nbaw(n) * max(nbaw(n), min(nrhs, 32)) + nbaw(n)**2)
   call end_test()
 
+  ! Transposed solve of the scaled problem: the block-row updates combine
+  ! WORK(I+KK*LDS) and WORK(J+KK*LDS) for blocks with different local scales.
+  ul = 'U'; tr = 'T'; n = 70; nrhs = 3
+  call gen(n, nrhs, ul, 1)
+  call dlatrs3(ul, tr, 'N', 'N', n, nrhs, ab, n, xb, n, scb, cnb, workb, LWBG, info)
+  call begin_test('blocked_upper_T_n70_scaled')
+  call print_array('x', xb, n*nrhs)
+  call print_array('scale', scb, nrhs)
+  call print_int('info', info)
+  call print_int('lwork_used', nbaw(n) * max(nbaw(n), min(nrhs, 32)) + nbaw(n)**2)
+  call print_array('work', workb, nbaw(n) * max(nbaw(n), min(nrhs, 32)) + nbaw(n)**2)
+  call end_test()
+
   ul = 'U'; tr = 'N'; n = 10; nrhs = 4
   call gen(n, nrhs, ul, 0)
   call dlatrs3(ul, tr, 'N', 'N', n, nrhs, ab, n, xb, n, scb, cnb, workb, LWBG, info)

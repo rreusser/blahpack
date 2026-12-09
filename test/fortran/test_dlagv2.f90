@@ -205,4 +205,42 @@ program test_dlagv2
   call print_scalar('SNR', SNR)
   call end_test()
 
+  ! Real eigenvalues where SCALE1*H1 < ABS( WR1 )*H2 (H1, H2 the row norms of the
+  ! rotated A and B), so the left rotation is computed from As first column
+  A(1,1) = 9d0; A(1,2) = 5d0
+  A(2,1) = -2d0; A(2,2) = -6d0
+  B(1,1) = 9d0; B(1,2) = 5d0
+  B(2,1) = 0.0d0; B(2,2) = 3d0
+  call DLAGV2(A, 2, B, 2, ALPHAR, ALPHAI, BETA, CSL, SNL, CSR, SNR)
+  call begin_test('left_rotation_from_a')
+  call print_array('A', A, 4)
+  call print_array('B', B, 4)
+  call print_array('ALPHAR', ALPHAR, 2)
+  call print_array('ALPHAI', ALPHAI, 2)
+  call print_array('BETA', BETA, 2)
+  call print_scalar('CSL', CSL)
+  call print_scalar('SNL', SNL)
+  call print_scalar('CSR', CSR)
+  call print_scalar('SNR', SNR)
+  call end_test()
+
+  ! Real eigenvalues where SCALE1*H1 >= ABS( WR1 )*H2, so the left rotation is
+  ! computed from Bs first column
+  A(1,1) = -2d0; A(1,2) = -6d0
+  A(2,1) = -6d0; A(2,2) = 3d0
+  B(1,1) = -3d0; B(1,2) = -9d0
+  B(2,1) = 0.0d0; B(2,2) = -1d0
+  call DLAGV2(A, 2, B, 2, ALPHAR, ALPHAI, BETA, CSL, SNL, CSR, SNR)
+  call begin_test('left_rotation_from_b')
+  call print_array('A', A, 4)
+  call print_array('B', B, 4)
+  call print_array('ALPHAR', ALPHAR, 2)
+  call print_array('ALPHAI', ALPHAI, 2)
+  call print_array('BETA', BETA, 2)
+  call print_scalar('CSL', CSL)
+  call print_scalar('SNL', SNL)
+  call print_scalar('CSR', CSR)
+  call print_scalar('SNR', SNR)
+  call end_test()
+
 end program

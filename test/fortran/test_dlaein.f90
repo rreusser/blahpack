@@ -356,4 +356,69 @@ program test_dlaein
   call print_array('vi', VI, N)
   call end_test()
 
+  ! ===============================================================
+  ! Ticket 0058: complex eigenvalue with a supplied initial vector
+  ! (NOINIT = false), which is scaled to norm EPS3*SQRT(N).
+  ! ===============================================================
+  N = 5
+  H = 0.0d0
+  H(1:5,1:5) = reshape( (/ -0.1284d0, 1.6896d0, 0.0d0, 0.0d0, 0.0d0, &
+    1.2296d0, -1.5087d0, 0.0522d0, 0.0d0, 0.0d0, &
+    1.6927d0, 0.754d0, 0.575d0, 0.3097d0, 0.0d0, &
+    1.648d0, 1.6333d0, -0.511d0, -0.6585d0, 1.3487d0, &
+    -0.671d0, -1.3897d0, -0.8094d0, -0.2861d0, -0.8205d0 /), (/ 5, 5 /) )
+  HNORM = DLANHS('I', N, H, LDH, WORK)
+  EPS3 = HNORM * ULP
+  if (EPS3.lt.UNFL*(N/ULP)) EPS3 = UNFL*(N/ULP)
+  SMLNUM = UNFL*(N/ULP)
+  BIGNUM = (1.0d0 - ULP) / SMLNUM
+  WR = -0.4965786136036786d0
+  WI = 0.3390948501339173d0
+  VR = (/ 1.0d0, -2.0d0, 0.5d0, 3.0d0, 1.0d0 /)
+  VI = (/ 0.25d0, 1.0d0, -1.0d0, 0.0d0, 2.0d0 /)
+  B = 0.0d0
+  WORK = 0.0d0
+  call DLAEIN(.TRUE., .FALSE., N, H, LDH, WR, WI, VR, VI, B, LDB, &
+              WORK, EPS3, SMLNUM, BIGNUM, INFO)
+  call begin_test('right_complex_withinit_5x5')
+  call print_int('info', INFO)
+  call print_array('vr', VR, N)
+  call print_array('vi', VI, N)
+  call end_test()
+
+  ! ===============================================================
+  ! Ticket 0058: the same matrix scaled by 2**970, so B's row sums
+  ! WORK(I) exceed BIGNUM/VMAX and the solve rescales the iterate by
+  ! 1/VMAX (VMAX: the largest component so far).
+  ! ===============================================================
+  N = 5
+  H = 0.0d0
+  H(1:5,1:5) = reshape( (/ -0.1284d0, 1.6896d0, 0.0d0, 0.0d0, 0.0d0, &
+    1.2296d0, -1.5087d0, 0.0522d0, 0.0d0, 0.0d0, &
+    1.6927d0, 0.754d0, 0.575d0, 0.3097d0, 0.0d0, &
+    1.648d0, 1.6333d0, -0.511d0, -0.6585d0, 1.3487d0, &
+    -0.671d0, -1.3897d0, -0.8094d0, -0.2861d0, -0.8205d0 /), (/ 5, 5 /) )
+  H = H * 2.0d0**970
+  HNORM = DLANHS('I', N, H, LDH, WORK)
+  EPS3 = HNORM * ULP
+  if (EPS3.lt.UNFL*(N/ULP)) EPS3 = UNFL*(N/ULP)
+  SMLNUM = UNFL*(N/ULP)
+  BIGNUM = (1.0d0 - ULP) / SMLNUM
+  WR = -0.4965786136036786d0 * 2.0d0**970
+  WI = 0.3390948501339173d0 * 2.0d0**970
+  VR = 0.0d0
+  VI = 0.0d0
+  B = 0.0d0
+  WORK = 0.0d0
+  call DLAEIN(.TRUE., .TRUE., N, H, LDH, WR, WI, VR, VI, B, LDB, &
+              WORK, EPS3, SMLNUM, BIGNUM, INFO)
+  call begin_test('right_complex_huge_5x5')
+  call print_int('info', INFO)
+  call print_scalar('eps3', EPS3)
+  call print_scalar('smlnum', SMLNUM)
+  call print_scalar('bignum', BIGNUM)
+  call print_array('vr', VR, N)
+  call print_array('vi', VI, N)
+  call end_test()
+
 end program

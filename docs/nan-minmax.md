@@ -116,3 +116,13 @@ reported; the coverage gate is what makes sites reached.
 node bin/minmax-sites.mjs <routine> --json > sites.json
 node bin/codemod-minmax.mjs sites.json
 ```
+
+The check has two blind spots, and both bit this sweep. It only sees calls
+that some test reaches with a non-integer argument, so a float MAX/MIN that
+no test reaches is never flagged; and it only sees `Math.max(`/`Math.min(`
+written as calls, so it fails any other reference to them (an alias such as
+`const max = Math.max;` hid 73 sites in 27 modules). Neither catches a
+maximum written as a comparison (`if ( x > s ) { s = x; }`). When converting
+a routine, list the reference's floating-point MAX/MIN and check each one's
+translation by hand, then add a reference test that reaches it (ticket 0058
+lists the routines still to audit).

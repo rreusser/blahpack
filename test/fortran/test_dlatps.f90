@@ -304,6 +304,12 @@ program test_dlatps
   call run_given('366-boundary', 'U', 'T', 'N', 'N', 2, &
     (/ 1.0d0, 4.149515568880993d+180, -1.0d0 /), &
     (/ 1.0d0, 4.149515568880993d+180 /))
+  ! NORMIN = 'Y' with a CNORM that understates column 3 (0, while
+  ! |A(2,3)| = 2**500) and states 2**480 for column 2: GROW = 1/(1+2**480) >
+  ! SMLNUM takes the unscaled solve, which the careful solve would rescale.
+  call run_given('177-delete-grow', 'U', 'N', 'U', 'Y', 3, &
+    (/ 1.0d0, 1.0d0, 1.0d0, 0.0d0, 2.0d0**500, 1.0d0 /), &
+    (/ 0.0d0, 0.0d0, 1.0d0 /), (/ 0.0d0, 2.0d0**480, 0.0d0 /))
 
 contains
 
@@ -414,18 +420,23 @@ contains
     call finish(nm, cu, ct, cdg, cnm, n, app, x0)
   end subroutine
 
-  subroutine finish(tag, cu, ct, cdg, cnm, n, app, x0)
-    ! Column norms (NORMIN = 'Y') or a stale CNORM (NORMIN = 'N'), solve, print.
+  subroutine finish(tag, cu, ct, cdg, cnm, n, app, x0, cnv)
+    ! Column norms (NORMIN = 'Y', or CNV when given) or a stale CNORM
+    ! (NORMIN = 'N'), solve, print.
     character(*), intent(in) :: tag
     integer, intent(in) :: n
     character, intent(in) :: cu, ct, cdg, cnm
     double precision, intent(in) :: app(45), x0(9)
+    double precision, intent(in), optional :: cnv(*)
     double precision :: apw(45), xb(9), cn0(9), cn(9), sc
     double precision :: dasum
     external :: dasum
     integer :: j, inf, ip
     character(len=80) :: nm
-    if (cnm == 'Y') then
+    cn0 = 3.0d0
+    if (present(cnv)) then
+      cn0(1:n) = cnv(1:n)
+    else if (cnm == 'Y') then
       ip = 1
       do j = 1, n
         if (cu == 'U') then
@@ -463,12 +474,14 @@ contains
     call end_test()
   end subroutine
 
-  subroutine run_given(tag, cu, ct, cdg, cnm, n, apv, xv)
-    ! A case found by mutating base.js (ticket 0110): AP packed, column-major.
+  subroutine run_given(tag, cu, ct, cdg, cnm, n, apv, xv, cnv)
+    ! A case found by mutating base.js (ticket 0110): AP packed, column-major;
+    ! CNV, when given, is the input CNORM.
     character(*), intent(in) :: tag
     integer, intent(in) :: n
     character, intent(in) :: cu, ct, cdg, cnm
     double precision, intent(in) :: apv(*), xv(*)
+    double precision, intent(in), optional :: cnv(*)
     double precision :: app(45), x0(9)
     integer :: k
     app = 0.0d0
@@ -477,7 +490,7 @@ contains
       app(k) = apv(k)
     end do
     x0(1:n) = xv(1:n)
-    call finish('_' // tag // '_' // cu // ct // cdg // cnm, cu, ct, cdg, cnm, n, app, x0)
+    call finish('_' // tag // '_' // cu // ct // cdg // cnm, cu, ct, cdg, cnm, n, app, x0, cnv)
   end subroutine
 
 end program

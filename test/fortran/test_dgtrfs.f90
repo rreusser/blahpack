@@ -127,4 +127,29 @@ program test_dgtrfs
   call print_array('berr', berr(1:1), 1)
   call end_test()
 
+  ! Inexact factor: DLF, DF, DUF, DU2 factor 4*A, not A, so each
+  ! refinement step removes only a quarter of the error and BERR stays far
+  ! from zero. Row and column 4 of A are decoupled from the rest
+  ! (DL(3) = DU(3) = 0); in the second right-hand side B(4) = X(4) = 0, so
+  ! row 4 of |A|*|X| + |B| is zero and BERR takes the SAFE1 branch there.
+  dl(1) = 3.0d0; dl(2) = 1.0d0; dl(3) = 0.0d0
+  d(1) = 2.0d0; d(2) = 4.0d0; d(3) = 5.0d0; d(4) = 6.0d0
+  du(1) = -1.0d0; du(2) = -2.0d0; du(3) = 0.0d0
+  dlf(1:3) = 4.0d0 * dl(1:3)
+  df(1:4) = 4.0d0 * d(1:4)
+  duf(1:3) = 4.0d0 * du(1:3)
+  call dgttrf(4, dlf, df, duf, du2, ipiv, info)
+  b(1, 1) = 1.0d0; b(2, 1) = 2.0d0; b(3, 1) = 3.0d0; b(4, 1) = 4.0d0
+  b(1, 2) = 1.0d0; b(2, 2) = 2.0d0; b(3, 2) = 3.0d0; b(4, 2) = 0.0d0
+  x(1:4, 1) = 0.5d0
+  x(1:3, 2) = 0.5d0; x(4, 2) = 0.0d0
+  call dgtrfs('N', 4, 2, dl, d, du, dlf, df, duf, du2, ipiv, b, 10, x, 10, &
+              ferr, berr, work, iwork, info)
+  call begin_test('inexact_factor')
+  call print_int('info', info)
+  call print_array('x', x(1:4, 1:2), 8)
+  call print_array('ferr', ferr(1:2), 2)
+  call print_array('berr', berr(1:2), 2)
+  call end_test()
+
 end program

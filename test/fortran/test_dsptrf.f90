@@ -236,4 +236,38 @@ program test_dsptrf
   call print_int('info', info)
   call end_test()
 
+  ! Pivot decided by the off-column part of ROWMAX: at the first step the
+  ! largest entry of row IMAX lies outside the column being eliminated
+  ! (A(2,3) = 10 for UPLO='U', A(3,2) = 10 for UPLO='L'), so ROWMAX = 10
+  ! selects a 2x2 pivot, where the in-column part alone (ROWMAX = 1) would
+  ! select a 1x1 pivot. UPLO='L' is the same matrix with rows and columns
+  ! reversed.
+  ! A = [ 2    0.5  0.2  0.3;
+  !       0.5  3    10   0.4;
+  !       0.2  10   1    1;
+  !       0.3  0.4  1    0.01 ]
+  ap = 0.0d0
+  ap(1) = 2.0d0; ap(2) = 0.5d0; ap(3) = 3.0d0; ap(4) = 0.2d0
+  ap(5) = 10.0d0; ap(6) = 1.0d0; ap(7) = 0.3d0; ap(8) = 0.4d0
+  ap(9) = 1.0d0; ap(10) = 0.01d0
+  ipiv = 0
+  call dsptrf('U', 4, ap, ipiv, info)
+  call begin_test('4x4_offcol_rowmax_upper')
+  call print_array('ap', ap, 10)
+  call print_int_array('ipiv', ipiv, 4)
+  call print_int('info', info)
+  call end_test()
+
+  ap = 0.0d0
+  ap(1) = 0.01d0; ap(2) = 1.0d0; ap(3) = 0.4d0; ap(4) = 0.3d0
+  ap(5) = 1.0d0; ap(6) = 10.0d0; ap(7) = 0.2d0; ap(8) = 3.0d0
+  ap(9) = 0.5d0; ap(10) = 2.0d0
+  ipiv = 0
+  call dsptrf('L', 4, ap, ipiv, info)
+  call begin_test('4x4_offcol_rowmax_lower')
+  call print_array('ap', ap, 10)
+  call print_int_array('ipiv', ipiv, 4)
+  call print_int('info', info)
+  call end_test()
+
 end program

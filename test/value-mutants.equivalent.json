@@ -1272,5 +1272,7 @@
 	"lib/blas/zhemm/lib/base.js#ea334df71ead:boundary": "Tie in a min/max ternary or a clamp: when the two operands are equal both arms give the same value.",
 	"lib/blas/zhemm/lib/base.js#ee52d15aa9a9:boundary": "`kc > 2`: kc is a multiple of 256, never 2.",
 	"lib/blas/zhemm/lib/base.js#f5310c33a093:boundary": "Tie in a min/max ternary or a clamp: when the two operands are equal both arms give the same value.",
-	"lib/blas/zhemm/lib/base.js#fef6474cda02:boundary": "`k < kcEnd`: the extra k = kcEnd entry goes to a PB slot the tiles never read, since they read only k < kcEnd."
+	"lib/blas/zhemm/lib/base.js#fef6474cda02:boundary": "`k < kcEnd`: the extra k = kcEnd entry goes to a PB slot the tiles never read, since they read only k < kcEnd.",
+	"lib/lapack/dbdsqr/lib/base.js#79b5d11bd013:delete-stmt": "Dead code: this is the TOL < 0 branch, and tol = tolmul * eps with tolmul >= 10 is always positive, so the branch never runs (the reference computes TOL the same way).",
+	"lib/lapack/zbdsqr/lib/base.js#79b5d11bd013:delete-stmt": "Dead code: this is the TOL < 0 branch, and tol = tolmul * eps with tolmul >= 10 is always positive, so the branch never runs (the reference computes TOL the same way)."
 }

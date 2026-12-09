@@ -68,6 +68,16 @@ program test_dgeqp3
   call print_int('info', info)
   call end_test()
 
+  ! Test 5b: M=0, N=3 with column 2 fixed: the reference still sets JPVT
+  ! (free columns get J, the fixed column swaps to the front); TAU is untouched
+  JPVT = 0
+  JPVT(2) = 1
+  call dgeqp3(0, 3, A, 1, JPVT, TAU, WORK, LWORK, info)
+  call begin_test('m_zero_jpvt')
+  call print_int('info', info)
+  call print_int_array('jpvt', JPVT, 3)
+  call end_test()
+
   ! Test 6: 1x1 matrix
   A = 0.0d0
   A(1,1) = 5.0d0

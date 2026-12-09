@@ -1,0 +1,13 @@
+{
+  "name": "nrhs_zero_factors",
+  "ap": [
+    -3.5,
+    1.5,
+    2
+  ],
+  "ipiv": [
+    1,
+    2
+  ],
+  "info": 0
+}

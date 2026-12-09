@@ -82,6 +82,25 @@ program test_zla_herfsx_extended
   ithresh = 30
   call run_case('U', 'upper_zero_y')
 
+  ! ============================================================
+  ! Case 4: case 3 with a negative PREC_TYPE. The reference has no
+  ! PREC_TYPE check: it refines exactly as for PREC_TYPE = 1.
+  ! ============================================================
+  call build_a()
+  nrhs = 1
+  call build_b()
+  af = a
+  call zhetrf('U', N, af, N, ipiv, work, 64, info)
+  if (info /= 0) stop 'zhetrf failed upper neg prec'
+  y = (0.0d0, 0.0d0)
+  y0 = y
+  colequ = .false.
+  c = 1.0d0
+  ithresh = 30
+  prec_type = -1
+  call run_case('U', 'upper_neg_prec_type')
+  prec_type = 1
+
 contains
 
   subroutine build_a()

@@ -1,9 +1,10 @@
 ---
 id: 0099
 title: ndarray.js quick returns can skip outputs the reference's quick return sets
-status: open
+status: resolved
 area: wrappers
 opened: 2026-11-25
+resolved: 2026-12-09
 ---
 
 ## Problem
@@ -40,3 +41,7 @@ if(/\n\tif \([^\n]*\) \{\n\t\treturn [^\n]*;\n\t\}/.test(fs.readFileSync(p,"utf8
 
 - The wrapper replay's `zero-size` variant now also compares `ndarray.js` with `base.js` at each zero dimension, with every non-workspace float array filled with the same sentinel. It found that dporfs and dptrfs returned at N = 0 from `ndarray.js` without zeroing FERR and BERR, as the reference does. Both are fixed, with regression tests in `test.ndarray.js`.
 - What's still open: 263 `ndarray.js` files return early at a zero dimension, and the variant samples only the first four recorded calls per module. A skipped output on another path can still hide.
+
+## Resolution
+
+Branch quick-returns-0099. New gate bin/quick-returns.mjs (CI step quick-returns, CONVENTIONS V10): every base.js early return that tests a size the reference's quick returns don't test needs a recorded review in test/quick-returns.reviewed.json (ok / undefined / helper). The audit of all 115 such returns (plus the listed dlaswlq, dlatsqr, dpteqr, dsyev, zheev wrappers) found 26 routines that skipped outputs the reference writes, each fixed with a gfortran reference case: dgesv, zgesv, dposv, zposv, dppsv, zppsv, dptsv, zptsv, dspsv, zspsv, zhpsv (nrhs = 0: factor A); dptsvx, zptsvx, dspsvx, zspsvx, dsysvx, zsysvx, zhesvx, zhpsvx (N = 0: RCOND, FERR, BERR); dgeqp3, zgeqp3 (M = 0: JPVT); dla_lin_berr, zla_lin_berr (N = 0: BERR); zlarzt (N = 0: T); zla_porfsx_extended, zla_herfsx_extended (no PREC_TYPE guard). The expert drivers dgesvx/zgesvx/zgbsvx/dposvx/zposvx/dppsvx/zppsvx were fixed earlier in PR #126 (ticket 0039). The 86 remaining candidates are reviewed: 60 ok (empty loops), 16 where the reference itself is undefined at that size (endless recursion in xgeqrt3/xgelqt3, division by zero in xgsvj0/xgsvj1, out-of-bounds reads in xlaein/xlarf1f/zlaqps, argument errors in zla_ge/herfsx_extended), 10 in helpers. Wrapper early returns are compared with base.js by the wrapper replay's zero-size variant, which zeroes each dimension in turn, so a wrapper return on a zero dimension is reached whichever calls it samples.

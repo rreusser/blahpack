@@ -128,6 +128,24 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dgesv`, `zgesv`, `dposv`, `zposv`, `dppsv`, `zppsv`, `dptsv`, `zptsv`,
+  `dspsv`, `zspsv`, `zhpsv`: with `nrhs = 0`, returned at once without
+  factoring the matrix. They now factor it as the reference does, writing
+  the factors (and `IPIV`), and `info` can report a singular or
+  non-positive-definite matrix.
+- `dptsvx`, `zptsvx`, `dspsvx`, `zspsvx`, `dsysvx`, `zsysvx`, `zhesvx`,
+  `zhpsvx`: with `N = 0`, returned without setting `rcond` to 1 or `ferr`
+  and `berr` to zero, as the reference does. `zsysvx` no longer requires
+  `RWORK` at `N = 0`.
+- `dgeqp3`, `zgeqp3`: with `M = 0` and `N > 0`, returned without setting
+  `jpvt`; the reference still numbers the free columns and moves the fixed
+  ones to the front.
+- `dla_lin_berr`, `zla_lin_berr`: with `N = 0`, left `berr` unchanged
+  instead of setting it to zero.
+- `zlarzt`: with `N = 0`, returned without forming `T` from `tau`.
+- `zla_porfsx_extended`, `zla_herfsx_extended`: with a negative
+  `prec_type`, returned without refining (`zla_herfsx_extended` returned
+  `-1`); the reference has no such check and refines the solution.
 - `dgesvx`, `zgesvx`, `dgbsvx`, `zgbsvx`, `dposvx`, `zposvx`, `dpbsvx`,
   `zpbsvx`, `dppsvx`, `zppsvx`: with `fact = 'factored'` and `equed` set, a
   scale factor in `r`, `c` or `s` that is zero or negative is now rejected

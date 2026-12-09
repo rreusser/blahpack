@@ -80,4 +80,18 @@ program test_dla_lin_berr
   call end_test()
   deallocate(res, ayb, berr)
 
+  ! Test 6: n=0, nrhs=2 (no quick return in the reference: BERR is zeroed)
+  n = 0
+  nz = 0
+  nrhs = 2
+  allocate(res(1, nrhs), ayb(1, nrhs), berr(nrhs))
+  res = 0.0d0
+  ayb = 0.0d0
+  berr = -7.0d0
+  call DLA_LIN_BERR(n, nz, nrhs, res, ayb, berr)
+  call begin_test('n_zero')
+  call print_array('berr', berr, nrhs)
+  call end_test()
+  deallocate(res, ayb, berr)
+
 end program

@@ -247,4 +247,15 @@ program test_zhpsv
   call print_array('x', Bpk_r, 2*n*nrhs)
   call end_test()
 
+  ! Test: NRHS=0 with N>0 still factors A (the reference has no NRHS quick return)
+  AP = (0.0d0, 0.0d0)
+  AP(1) = (1.0d0, 0.0d0); AP(2) = (3.0d0, 1.0d0); AP(3) = (2.0d0, 0.0d0)
+  IPIV = -7
+  call ZHPSV('U', 2, 0, AP, IPIV, B, NMAX, INFO)
+  call begin_test('nrhs_zero_factors')
+  call print_array('ap', AP_r, 6)
+  call print_int_array('ipiv', IPIV, 2)
+  call print_int('info', INFO)
+  call end_test()
+
 end program

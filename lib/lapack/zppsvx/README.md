@@ -94,7 +94,7 @@ zppsvx(
 
 </details>
 
-**Returns** `integer`: info
+**Returns** `integer`: info; `-8` if `S` has an entry that is not positive (`fact = 'factored'` with `equed` set)
 
 **Throws**
 
@@ -207,7 +207,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 </details>
 
-**Returns** `info: integer`: 0 if successful, k>0 if factorization failed, N+1 if rcond < machine epsilon
+**Returns** `info: integer`: 0 if successful, k>0 if factorization failed, N+1 if rcond < machine epsilon; `-8` if `S` has an entry that is not positive (`fact = 'factored'` with `equed` set)
 
 **Throws**
 

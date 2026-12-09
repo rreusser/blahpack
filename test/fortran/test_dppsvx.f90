@@ -273,4 +273,102 @@ program test_dppsvx
   call print_array('berr', berr, 1)
   call end_test()
 
+  ! Test: FACT='F', EQUED='Y' with a zero scale factor: INFO = -8,
+  ! nothing is touched (X, FERR, BERR, RCOND keep their sentinels)
+  ap = 0.0d0; afp = 0.0d0; b = 0.0d0; x = 0.0d0; s = 0.0d0
+  ap(1) = 4.0d0; ap(2) = 2.0d0; ap(3) = 5.0d0
+  ap(4) = 1.0d0; ap(5) = 3.0d0; ap(6) = 6.0d0
+  afp(1:6) = ap(1:6)
+  call dpptrf('U', 3, afp, info)
+  b(1) = 7.0d0; b(2) = 10.0d0; b(3) = 10.0d0
+  s(1) = 1.0d0; s(2) = 0.0d0; s(3) = 1.0d0
+  x(1:3) = -7.0d0
+  ferr(1) = -7.0d0; berr(1) = -7.0d0; rcond = -7.0d0
+  equed = 'Y'
+  call dppsvx('F', 'U', 3, 1, ap, afp, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, iwork, info)
+  call begin_test('bad_scale_zero')
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_array('x', x, 3)
+  call print_array('b', b, 3)
+  call print_array('s', s, 3)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
+  call end_test()
+
+  ! Test: as bad_scale_zero with a negative scale factor
+  b(1) = 7.0d0; b(2) = 10.0d0; b(3) = 10.0d0
+  s(1) = 1.0d0; s(2) = -2.0d0; s(3) = 1.0d0
+  x(1:3) = -7.0d0
+  ferr(1) = -7.0d0; berr(1) = -7.0d0; rcond = -7.0d0
+  equed = 'Y'
+  call dppsvx('F', 'U', 3, 1, ap, afp, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, iwork, info)
+  call begin_test('bad_scale_negative')
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_array('x', x, 3)
+  call print_array('b', b, 3)
+  call print_array('s', s, 3)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
+  call end_test()
+
+  ! Test: NRHS=0, FACT='N': A is still factored and RCOND computed
+  ap = 0.0d0; afp = 0.0d0; b = 0.0d0; x = 0.0d0; s = 0.0d0
+  ap(1) = 4.0d0; ap(2) = 2.0d0; ap(3) = 5.0d0
+  ap(4) = 1.0d0; ap(5) = 3.0d0; ap(6) = 6.0d0
+  equed = 'N'
+  rcond = -7.0d0
+  call dppsvx('N', 'U', 3, 0, ap, afp, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, iwork, info)
+  call begin_test('nrhs_zero')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('afp', afp, 6)
+  call print_char('equed', equed)
+  call end_test()
+
+  ! Test: NRHS=0, FACT='E' on a poorly scaled matrix: AP is equilibrated
+  ! (EQUED='Y'), factored, and RCOND computed
+  ! A = [100 1 0.1; 1 1 0.05; 0.1 0.05 0.01], upper packed
+  ap = 0.0d0; afp = 0.0d0; b = 0.0d0; x = 0.0d0; s = 0.0d0
+  ap(1) = 100.0d0; ap(2) = 1.0d0; ap(3) = 1.0d0
+  ap(4) = 0.1d0; ap(5) = 0.05d0; ap(6) = 0.01d0
+  equed = 'N'
+  rcond = -7.0d0
+  call dppsvx('E', 'U', 3, 0, ap, afp, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, iwork, info)
+  call begin_test('nrhs_zero_e')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('afp', afp, 6)
+  call print_array('ap', ap, 6)
+  call print_array('s', s, 3)
+  call print_char('equed', equed)
+  call end_test()
+
+  ! Test: N=0, NRHS=2: RCOND = 1 and FERR = BERR = 0
+  equed = 'N'
+  rcond = -7.0d0
+  ferr(1:2) = -7.0d0; berr(1:2) = -7.0d0
+  call dppsvx('N', 'U', 0, 2, ap, afp, equed, s, b, 1, x, 1, &
+              rcond, ferr, berr, work, iwork, info)
+  call begin_test('n_zero_nrhs2')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, 2)
+  call print_array('berr', berr, 2)
+  call end_test()
+
 end program
+
+! The reference XERBLA prints and STOPs; this one returns, so the program
+! can record the INFO of an invalid-argument case and go on.
+subroutine xerbla( srname, info )
+  character(len=*) :: srname
+  integer :: info
+end subroutine xerbla

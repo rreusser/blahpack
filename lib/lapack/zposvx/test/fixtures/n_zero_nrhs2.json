@@ -1,0 +1,13 @@
+{
+  "name": "n_zero_nrhs2",
+  "info": 0,
+  "rcond": 1,
+  "ferr": [
+    0,
+    0
+  ],
+  "berr": [
+    0,
+    0
+  ]
+}

@@ -1,5 +1,6 @@
 program test_dbdsqr
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan, ieee_negative_inf
   implicit none
 
   double precision :: d(10), e(10), work(100)
@@ -767,5 +768,105 @@ program test_dbdsqr
   call print_array('d', d, n)
   call print_array('vt', vt, n*n)
   call end_test()
+
+  ! Test 26: iteration limit (ticket 0052). E(1) = 0 splits off D(1); the NaN in D(2) keeps the
+  ! 3-by-3 block below from converging. The reference returns at once (GO TO 200): D(1) keeps its
+  ! sign, nothing is sorted. NaN entries print as 0, flagged in the *_nan masks.
+  n = 4
+  ncvt = 4
+  nru = 4
+  ncc = 0
+  ldvt = 4
+  ldu = 4
+  ldc = 1
+  d(1:4) = (/ -1.5d0, ieee_value( 0.0d0, ieee_quiet_nan ), 0.5d0, 1.5d0 /)
+  e(1:3) = (/ 0.0d0, 0.5d0, 0.5d0 /)
+  vt = 0.0d0
+  u = 0.0d0
+  vt(1) = 1.0d0; vt(6) = 1.0d0; vt(11) = 1.0d0; vt(16) = 1.0d0
+  u(1) = 1.0d0; u(6) = 1.0d0; u(11) = 1.0d0; u(16) = 1.0d0
+  work = 0.0d0
+
+  call dbdsqr('U', n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, work, info)
+
+  call begin_test('iteration_limit_negative_split')
+  call print_int('info', info)
+  call print_masked('d', d, n)
+  call print_masked('e', e, n-1)
+  call print_masked('vt', vt, n*n)
+  call print_masked('u', u, n*n)
+  call end_test()
+
+  ! Test 27: iteration limit, lower. E(3) = 0 splits off D(4:5), which converge to an unsorted
+  ! pair; the -Inf in E(2) keeps the top block from converging.
+  n = 5
+  ncvt = 5
+  nru = 5
+  ncc = 0
+  ldvt = 5
+  ldu = 5
+  ldc = 1
+  d(1:5) = (/ -1.5d0, -0.5d0, 0.5d0, 1.5d0, 2.5d0 /)
+  e(1:4) = (/ 0.5d0, ieee_value( 0.0d0, ieee_negative_inf ), 0.0d0, 0.5d0 /)
+  vt = 0.0d0
+  u = 0.0d0
+  vt(1) = 1.0d0; vt(7) = 1.0d0; vt(13) = 1.0d0; vt(19) = 1.0d0; vt(25) = 1.0d0
+  u(1) = 1.0d0; u(7) = 1.0d0; u(13) = 1.0d0; u(19) = 1.0d0; u(25) = 1.0d0
+  work = 0.0d0
+
+  call dbdsqr('L', n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, work, info)
+
+  call begin_test('iteration_limit_unsorted_lower')
+  call print_int('info', info)
+  call print_masked('d', d, n)
+  call print_masked('e', e, n-1)
+  call print_masked('vt', vt, n*n)
+  call print_masked('u', u, n*n)
+  call end_test()
+
+  ! Test 28: a NaN in E(2) with E(1) = 0. gfortran's MAX returns the non-NaN operand, so THRESH
+  ! stays finite, the zero E(1) splits the matrix and the routine returns (ticket 0058).
+  n = 3
+  ncvt = 3
+  nru = 0
+  ncc = 0
+  ldvt = 3
+  ldu = 1
+  ldc = 1
+  d(1:3) = (/ -1.0d0, 2.0d0, 3.0d0 /)
+  e(1:2) = (/ 0.0d0, ieee_value( 0.0d0, ieee_quiet_nan ) /)
+  vt = 0.0d0
+  vt(1) = 1.0d0; vt(5) = 1.0d0; vt(9) = 1.0d0
+  work = 0.0d0
+
+  call dbdsqr('U', n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, ldc, work, info)
+
+  call begin_test('nan_e_split_converges')
+  call print_int('info', info)
+  call print_masked('d', d, n)
+  call print_masked('e', e, n-1)
+  call print_masked('vt', vt, n*n)
+  call end_test()
+
+contains
+
+  ! Prints arr with each NaN as 0, and name_nan: 1 where arr is NaN.
+  subroutine print_masked(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    double precision :: v(n)
+    integer :: mask(n), i
+    do i = 1, n
+      mask(i) = 0
+      v(i) = arr(i)
+      if (arr(i) /= arr(i)) then
+        mask(i) = 1
+        v(i) = 0.0d0
+      end if
+    end do
+    call print_array(name, v, n)
+    call print_int_array(name // '_nan', mask, n)
+  end subroutine
 
 end program

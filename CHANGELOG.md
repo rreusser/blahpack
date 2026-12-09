@@ -86,6 +86,15 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dbdsqr`, `zbdsqr` (and through them `dgesvd`, `zgesvd`, `dgelss`,
+  `zgelss`, `dpteqr`, `zpteqr`): with a NaN or infinity in `d` or `e`, they
+  could loop forever where the reference returns. When they ran out of
+  iterations (`info > 0`), they also sorted the singular values and flipped
+  their signs, swapping and negating the vectors to match. They now return
+  `d` as the reference does, unsorted and with signs unchanged.
+- `dtgsja`, `ztgsja` (and through them `dggsvd3`, `zggsvd3`): when they did
+  not converge (`info = 1`), `ncycle` was one less than the reference's
+  (40 instead of 41).
 - `dsbmv`, `dspmv`, `zhbmv`, `zhpmv`, `zspmv`: with `uplo = 'upper'`,
   the diagonal update added its two terms before adding them to `y`, where
   reference BLAS adds them to `y` one at a time, so `y` could differ from

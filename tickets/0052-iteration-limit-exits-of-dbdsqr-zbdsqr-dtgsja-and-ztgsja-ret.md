@@ -1,9 +1,10 @@
 ---
 id: 0052
 title: Iteration-limit exits of dbdsqr, zbdsqr, dtgsja and ztgsja return different outputs than the reference
-status: open
+status: resolved
 area: base
 opened: 2026-11-20
+resolved: 2026-12-09
 ---
 
 ## Problem
@@ -20,6 +21,7 @@ What allowed it: iteration-limit paths are not exercised by any test (ticket 005
 - `data/lapack-3.12.0/SRC/dbdsqr.f`: `GO TO 200` (line 446), sort ending `GO TO 220` (817–847), label 200 (851–856).
 - `data/lapack-3.12.0/SRC/dtgsja.f`: label 100 `NCYCLE = KCYCLE` (647–648).
 - Found by break-mutant triage (ticket 0045, wave 2).
+- 2026-12-09 (fixed): `dbdsqr`/`zbdsqr` now return at once on the iteration limit, with D unsorted and signs as they are; `dtgsja`/`ztgsja` set `ncycle = kcycle` (41 after MAXIT cycles, matching the reference). Reaching the limit took a NaN or Inf input, which first needed ticket 0058's MAX/MIN fix in these modules: with `Math.max`, THRESH became NaN and the JS looped forever on inputs the reference finishes (e.g. D = [-1, 2, 3], E = [0, NaN]). New gfortran cases: dbdsqr/zbdsqr `iteration_limit_negative_split`, `iteration_limit_unsorted_lower`, `nan_e_split_converges`; dtgsja/ztgsja `no_convergence` (TOLA = TOLB = -1), `zero_tolerance_l1`. A sweep of 950 inputs (n = 1..5, both `uplo`, NaN/±Inf/1e300/0 in every D and E slot, with and without a split) matches the reference bit for bit in dbdsqr, and in zbdsqr in the reference-exact mode (the default mode differs only in the sign of zero imaginary parts, CONVENTIONS C6), apart from the sign of NaN results.
 
 ## Reproduce
 
@@ -28,3 +30,7 @@ sed -n 851,857p data/lapack-3.12.0/SRC/dbdsqr.f
 grep -n "sortSingularValues" lib/lapack/base/dbdsqr/lib/base.js
 grep -n "ncycle\[ 0 \] = kcycle" lib/lapack/base/dtgsja/lib/base.js lib/lapack/base/ztgsja/lib/base.js
 ```
+
+## Resolution
+
+dbdsqr/zbdsqr return at once on the iteration limit (no sort or sign fix-up), dtgsja/ztgsja set ncycle = kcycle; gfortran cases iteration_limit_*, nan_e_split_converges, no_convergence and zero_tolerance_l1 check it, and fail on the old code

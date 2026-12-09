@@ -606,6 +606,44 @@ program test_zlarfx
   call print_bits('C', bits_r, 6)
   call end_test()
 
+  ! Ticket 0163: SUM = V1*C(1,J) + V2*C(2,J) starts from its first product, so
+  ! when every product's real part is -0 the sum is -0 (not 0 + (-0) = +0), and
+  ! C(1,J) = -0 - SUM*T1 comes out +0
+  C = (0.0d0, 0.0d0); V = (0.0d0, 0.0d0); WORK = (0.0d0, 0.0d0)
+  V(1) = dcmplx(1.0d0, nz); V(2) = dcmplx(1.0d0, nz)
+  TAU = (1.0d0, 0.0d0)
+  C(1,1) = dcmplx(nz, 0.0d0); C(2,1) = dcmplx(nz, 0.0d0)
+  call ZLARFX('L', 2, 1, V, TAU, C, NMAX, WORK)
+  call begin_test('zlarfx_sum_neg_zero_left')
+  bits_r(1) = dble(C(1,1)); bits_r(2) = dimag(C(1,1))
+  bits_r(3) = dble(C(2,1)); bits_r(4) = dimag(C(2,1))
+  call print_bits('C', bits_r, 4)
+  call end_test()
+
+  C = (0.0d0, 0.0d0); V = (0.0d0, 0.0d0); WORK = (0.0d0, 0.0d0)
+  V(1) = (1.0d0, 0.0d0); V(2) = (1.0d0, 0.0d0)
+  TAU = (1.0d0, 0.0d0)
+  C(1,1) = dcmplx(nz, 0.0d0); C(1,2) = dcmplx(nz, 0.0d0)
+  call ZLARFX('R', 1, 2, V, TAU, C, NMAX, WORK)
+  call begin_test('zlarfx_sum_neg_zero_right')
+  bits_r(1) = dble(C(1,1)); bits_r(2) = dimag(C(1,1))
+  bits_r(3) = dble(C(1,2)); bits_r(4) = dimag(C(1,2))
+  call print_bits('C', bits_r, 4)
+  call end_test()
+
+  ! Order 10 is still unrolled (the general ZLARF path gives -0 here)
+  C = (0.0d0, 0.0d0); V = (0.0d0, 0.0d0); WORK = (0.0d0, 0.0d0)
+  V(1:10) = (1.0d0, 0.0d0)
+  TAU = (1.0d0, 0.0d0)
+  C(1,1:10) = dcmplx(nz, 0.0d0)
+  call ZLARFX('R', 1, 10, V, TAU, C, NMAX, WORK)
+  call begin_test('zlarfx_sum_neg_zero_right_n10')
+  do J = 1, 10
+    bits_r(2*J-1) = dble(C(1,J)); bits_r(2*J) = dimag(C(1,J))
+  end do
+  call print_bits('C', bits_r, 20)
+  call end_test()
+
   ! Order 1 with a general V(1): T1 is ( TAU*V(1) )*DCONJG( V(1) ), not TAU*|V(1)|**2
   V(1) = (0.1d0, 0.1d0)
   TAU = (1.1d0, 0.1d0)

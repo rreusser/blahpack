@@ -79,6 +79,8 @@ keep a tolerance (ticket 0162).
 This ticket stays open as the record of the by-design divergence: it closes
 when no kernel is left in `DIVERGENT` (`bin/lib/exact-mode-hooks.mjs`).
 
+- 2026-12-08 (ticket 0161 audit): some non-reference bench variants split complex products inside a longer sum (`yr + ar*xr - ai*xi` instead of `yr + ( ar*xr - ai*xi )`): `bench/zher2k-opt`, `ztrmm-opt`, `zgemm-opt` and `zhemm-opt` v1 and later, `bench/zhemv-opt` v1, and the real sums in `bench/dsymv-opt` v1. Not shipped and not compared bit for bit; a variant promoted into `lib/` must regroup them (or carry them as an X8 divergence).
+
 ## Reproduce
 
 ```bash

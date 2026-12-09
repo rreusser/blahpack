@@ -267,6 +267,16 @@ from the root cause. Never stub a branch with `throw new Error('not yet implemen
 statements. In dtrmm, a linter moved the diagonal multiply before the
 off-diagonal loop and broke results. The order is load-bearing.
 
+**Preserve Fortran evaluation order inside an expression, too** (ticket 0161,
+`docs/fortran-evaluation-order.md`). `Y = Y + A + B` is `(y + a) + b`, never
+`y += a + b`. A complex product is formed whole before it is added:
+`Y = Y + A*X` is `yr += ar*xr - ai*xi`, never `yr = yr + ar*xr - ai*xi`.
+`A*X**2` is `a * ( x * x )`. An integer-variable power `X**N` is
+`powi( x, n )` from `lib/util.js`, not `Math.pow`. Once `base.js` is written,
+`node bin/fortran-order.mjs <routine>` lists the statements of these shapes.
+Check each one's JS, then record a verdict in `test/fortran-order.reviewed.json`
+(CI fails without one).
+
 **Quick-return conditions are subtle.** They're often compound:
 ```javascript
 // WRONG: if (M === 0 || N === 0) return 0;

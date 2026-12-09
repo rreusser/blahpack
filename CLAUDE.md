@@ -61,6 +61,7 @@ docs/                          # Reference documentation
   dependency-conventions.md    #   Calling convention gotchas
   enforcement-architecture.md  #   Plan: per-routine specs, CONVENTIONS.md, one tool per job
   goto-patterns.md             #   Fortran GOTO → JS restructuring
+  fortran-evaluation-order.md  #   Sums, complex products, ** : gfortran's order; bin/fortran-order.mjs gate
   performance-patterns.md      #   Optimization patterns with code examples
   optimization-policy.md       #   What may change when optimizing; faithfulness & provenance rules
   ndarray-layer.md             #   Proposal: ndarray-object API layer + piecemeal CDN distribution

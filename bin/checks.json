@@ -96,6 +96,9 @@
 		"bin/sync-fixtures.mjs": {
 			"kind": "gate"
 		},
+		"bin/fortran-order.mjs": {
+			"kind": "gate"
+		},
 		"bin/codemod-builtin-math.mjs": {
 			"kind": "gate"
 		},
@@ -146,8 +149,8 @@
 			"why": "generator: data/routines.json from the Fortran"
 		},
 		"bin/fetch-reference.sh": {
-			"kind": "tool",
-			"why": "downloads the reference Fortran into data/"
+			"kind": "gate",
+			"why": "downloads the reference Fortran into data/; CI runs it before bin/fortran-order.mjs, and it fails if the release's layout changed"
 		},
 		"bin/fix_wrapper_docs.py": {
 			"kind": "tool",

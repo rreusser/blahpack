@@ -10,6 +10,12 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
+- `zlahqr`, `zhgeqz`, `zlaesy` (and through them `zhseqr`, `zgees`, `zgeev`,
+  `zgeevx`, `zgges`, `zggev`, `zggevx`): a complex value multiplied or divided
+  by a real one is now computed part by part, like the rest of the library;
+  before, these routines used the full complex operation. Results change
+  only in the sign of a zero part. Where that sign picks between equally valid
+  results, the conjugate Schur form can be returned instead.
 - `dtrmv`, `dtrsv`: results now match reference BLAS bit for bit for every
   `uplo`, `trans`, `diag` and storage layout; before, they could differ from
   it in the last bits, including the sign of a zero result, and column-major
@@ -85,6 +91,15 @@ an entry: [docs/changelog.md](docs/changelog.md).
   `sort = 'sort'`, called `selctg` and recounted `sdim`, so `sdim` could be
   nonzero and `info` could become `N+2`. They now return at once with
   `sdim = 0` and `A` and `B` as the QZ step left them, as LAPACK does.
+- `dbdsqr`, `zbdsqr` (and through them `dgesvd`, `zgesvd`, `dgelss`,
+  `zgelss`, `dpteqr`, `zpteqr`): with a NaN or infinity in `d` or `e`, they
+  could loop forever where the reference returns. When they ran out of
+  iterations (`info > 0`), they also sorted the singular values and flipped
+  their signs, swapping and negating the vectors to match. They now return
+  `d` as the reference does, unsorted and with signs unchanged.
+- `dtgsja`, `ztgsja` (and through them `dggsvd3`, `zggsvd3`): when they did
+  not converge (`info = 1`), `ncycle` was one less than the reference's
+  (40 instead of 41).
 - `dsbmv`, `dspmv`, `zhbmv`, `zhpmv`, `zspmv`: with `uplo = 'upper'`,
   the diagonal update added its two terms before adding them to `y`, where
   reference BLAS adds them to `y` one at a time, so `y` could differ from
@@ -125,6 +140,32 @@ an entry: [docs/changelog.md](docs/changelog.md).
   from the reference's `ABS` in the last bit for some inputs, so condition
   estimates (`rcond`, `ferr` of the complex expert drivers) could differ
   from LAPACK's in the last bits.
+- `zsyr2k`, `zsymm`, `zsyrk`: the update of `C` added a complex
+  product to the other terms one real product at a time, and `zsyr2k`'s
+  also grouped its terms in the other order, so results could differ from
+  reference BLAS in the last bits (`zsyr2k` for both `trans` values,
+  `zsymm` with `beta` nonzero, `zsyrk` with `trans = 'transpose'` and
+  `beta` nonzero).
+- `dsptrf` (and so `dspsv`, `dspsvx`): the rank-2 update subtracted the
+  sum of its two products, where LAPACK subtracts them one at a time, so
+  the factors could differ from LAPACK's in the last bits.
+- `dlaein` (and so `dhsein`): for a complex eigenvalue, the update of the
+  upper Hessenberg system grouped its terms differently from LAPACK, so the
+  eigenvector could differ from LAPACK's in the last bits.
+- `dlaed2`, `dspgst`, `dsygs2`, `zhegs2`, `zhpgst` (and the routines
+  built on them: `dstedc`, `dsygst`, `zhegst`, the generalized symmetric
+  and Hermitian eigensolvers): Fortran's `A*B**2` was computed as
+  `(A*B)*B` instead of `A*(B*B)`, so results could differ from LAPACK's in
+  the last bits.
+- `zlarfx`: for reflectors of order 2 to 10, each sum `v1*c1 + v2*c2 + ...`
+  started from `+0`, so a zero entry of `C` could come out `-0` where LAPACK's
+  is `+0` when every product in the sum was `-0`.
+- `zlanhe`, `zlanhf`: the Frobenius norm computed `SUM*(SCALE/ABSA)**2` as
+  `(SUM*R)*R`, so it could differ from LAPACK's in the last bit.
+- `dggbal`, `zggbal`: the scale factors `10**IR` used `Math.pow`, which is
+  correctly rounded, where LAPACK compiled with gfortran multiplies by
+  repeated squaring; for some `|IR| >= 23` (badly scaled pencils) the factors,
+  and so the balanced `A` and `B`, differed from LAPACK's in the last bit.
 - `dsyr2k`: a zero result could have the wrong sign: with
   `trans = 'transpose'` and `beta = 0`, a `-0` came out as `+0`; with
   `trans = 'no-transpose'`, a `-0` could come out as `+0` or the reverse.

@@ -86,6 +86,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dgges`, `zgges`: when the QZ iteration failed (`info` from 1 to
+  `N+1`), they went on to unscale `A`, `B` and the eigenvalues and, with
+  `sort = 'sort'`, called `selctg` and recounted `sdim`, so `sdim` could be
+  nonzero and `info` could become `N+2`. They now return at once with
+  `sdim = 0` and `A` and `B` as the QZ step left them, as LAPACK does.
 - `dbdsqr`, `zbdsqr` (and through them `dgesvd`, `zgesvd`, `dgelss`,
   `zgelss`, `dpteqr`, `zpteqr`): with a NaN or infinity in `d` or `e`, they
   could loop forever where the reference returns. When they ran out of

@@ -1,9 +1,10 @@
 ---
 id: 0083
 title: zgges continues to back-permutation, unscaling and SDIM recount after zhgeqz fails, where the reference skips them
-status: open
+status: resolved
 area: base
 opened: 2026-11-25
+resolved: 2026-12-09
 ---
 
 ## Problem
@@ -21,6 +22,8 @@ Found while bringing zgges to its coverage floor (ticket 0069). The path is reac
 | tiny A (1e-160) | A and ALPHA left scaled | both unscaled |
 
 Because a test asserting the reference behaviour would fail, lines 242-253 have no test. Check whether dgges has the same structure.
+
+- 2026-12-09: a NaN in A makes the real ZHGEQZ fail (no substitution needed): gfortran gives INFO = 2, SDIM = 0 and no SELCTG call (`qz_fail_nan` in `test/fixtures/zgges.jsonl`); the JS gave SDIM = 2. dgges had the same structure (`dgges.f` GO TO 50); no input found makes DHGEQZ fail (NaN and Inf converge or fail later in DTGSEN), so its test substitutes a failing DHGEQZ. The ggev family is right to unscale on failure: its label precedes the unscaling.
 
 ## Reproduce
 
@@ -59,3 +62,7 @@ console.log( 'tiny A (1e-160):  ', run( () => false, 1e-160 ), ' reference: A00 
 ## Direction
 
 Follow the reference: on a ZHGEQZ failure, return with INFO set and SDIM = 0, without finalize(). Then add the substitution test asserting the table above, and check dgges and the other gges/ggev drivers for the same shortcut.
+
+## Resolution
+
+Fixed on branch fix-zgges-0083: dgges and zgges return INFO at once when the QZ step fails, as the reference's GO TO does. zgges's Fortran case qz_fail_nan (a NaN in A) and substituted-failure tests for both drivers check INFO, SDIM = 0, no SELCTG call and A left scaled; all fail on the old code.

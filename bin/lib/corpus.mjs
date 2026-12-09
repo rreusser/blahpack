@@ -90,6 +90,11 @@ function changedRoutines( base ) {
 * positional arguments. Returns null (after printing why) when `--changed`
 * cannot find the merge-base.
 */
+function positional( argv ) {
+	const valued = [ '--base', '--jobs', '--slowest' ];
+	return argv.filter( ( a, i ) => !a.startsWith( '--' ) && !valued.includes( argv[ i - 1 ] ) );
+}
+
 function selectRoutines( argv, tool ) {
 	if ( argv.includes( '--all' ) ) {
 		return allRoutines();
@@ -100,11 +105,13 @@ function selectRoutines( argv, tool ) {
 		const out = changedRoutines( base );
 		if ( out === null ) {
 			console.error( tool + ': cannot find the merge-base with `' + base + '`; fetch it (CI needs full history) or pass --base <ref>' );
+			return out;
 		}
-		return out;
+		// `--changed <routine> ...` keeps the changed-since-base scope but runs only the named routines.
+		const named = positional( argv );
+		return named.length ? out.filter( ( r ) => named.includes( r ) ) : out;
 	}
-	const valued = [ '--base', '--jobs', '--slowest' ];
-	return argv.filter( ( a, i ) => !a.startsWith( '--' ) && !valued.includes( argv[ i - 1 ] ) );
+	return positional( argv );
 }
 
 // --- input hashing ---------------------------------------------------------

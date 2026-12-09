@@ -60,6 +60,8 @@
 *   node bin/value-mutants.mjs --changed [--base <ref>] --check
 *                    CI: in modules changed since the merge-base with <ref>
 *                    (default origin/main), only base.js lines changed since it
+*   node bin/value-mutants.mjs --changed <routine> ... --check
+*                    the same, limited to the named routines
 *   node bin/value-mutants.mjs --all
 *   node bin/value-mutants.mjs --json | --summary  ...
 *   node bin/value-mutants.mjs --check <routine> ...  exit 1 on unexplained

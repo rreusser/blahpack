@@ -1,10 +1,12 @@
 program test_dlasq3
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_positive_inf, ieee_is_nan
   implicit none
 
   double precision :: z(80), dmin, dmin1, dmin2, dn, dn1, dn2
   double precision :: sigma, desig, qmax, tau, g
-  integer :: i0, n0, pp, nfail, iter, ndiv, ttype
+  integer :: i0, n0, pp, nfail, iter, ndiv, ttype, k
+  integer :: znan(16)
   logical :: ieee
 
   ! ============================================================
@@ -324,6 +326,51 @@ program test_dlasq3
   call print_int('ttype', ttype)
   call print_scalar('tau', tau)
   call print_array('z', z, 12)
+  call end_test()
+
+  ! ============================================================
+  ! Test 11: infinite first q (ticket 0058). gfortran's MIN in DLASQ5 returns
+  ! the non-NaN operand, so DMIN is not NaN: DLASQ3 takes a shift (TTYPE = -3,
+  ! TAU = 0.5) and returns DMIN = Inf. NaN entries of Z print as 0, flagged in
+  ! z_nan; DMIN prints as dmin_is_inf.
+  ! ============================================================
+  z = 0.0d0
+  z(1) = ieee_value( 0.0d0, ieee_positive_inf ); z(2) = z(1); z(3) = 1.0d0; z(4) = 1.0d0
+  z(5) = 3.0d0; z(6) = 3.0d0; z(7) = 0.5d0; z(8) = 0.5d0
+  z(9) = 2.0d0; z(10) = 2.0d0; z(11) = 0.25d0; z(12) = 0.25d0
+  z(13) = 1.0d0; z(14) = 1.0d0; z(15) = 0.0d0; z(16) = 0.0d0
+
+  i0 = 1; n0 = 4; pp = 0
+  dmin = 1.0d0; sigma = 1.0d0; desig = 0.25d0; qmax = 10.0d0
+  nfail = 0; iter = 0; ndiv = 0; ieee = .true.
+  ttype = 0; dmin1 = 2.0d0; dmin2 = 1.0d0
+  dn = 1.0d0; dn1 = 2.0d0; dn2 = 3.0d0; g = 0.0d0; tau = 0.0d0
+
+  call dlasq3(i0, n0, z, pp, dmin, sigma, desig, qmax, nfail, &
+              iter, ndiv, ieee, ttype, dmin1, dmin2, dn, dn1, dn2, g, tau)
+
+  do k = 1, 16
+    znan(k) = 0
+    if (ieee_is_nan(z(k))) then
+      znan(k) = 1
+      z(k) = 0.0d0
+    end if
+  end do
+  if (z(1) > 1.0d300) z(1) = -1.0d0
+  if (z(2) > 1.0d300) z(2) = -1.0d0
+
+  call begin_test('inf_q1_minnum')
+  call print_int('n0', n0)
+  call print_int('dmin_is_inf', merge(1, 0, dmin > 1.0d300))
+  call print_scalar('sigma', sigma)
+  call print_scalar('desig', desig)
+  call print_int('nfail', nfail)
+  call print_int('iter', iter)
+  call print_int('ndiv', ndiv)
+  call print_int('ttype', ttype)
+  call print_scalar('tau', tau)
+  call print_array('z', z, 16)
+  call print_int_array('z_nan', znan, 16)
   call end_test()
 
 end program

@@ -308,6 +308,10 @@ The reference documents `INFO` as:
 -   `zgges()` corresponds to the reference LAPACK routine [`ZGGES`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgges.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
+### Known divergence from the reference implementation
+
+-   When `A` or `B` is scaled (its norm is below about 6.7e-139 or above about 1.5e138), `selctg` receives the eigenvalues with the scaling undone, as in ZGGESX and DGGES. The reference ZGGES applies the scaling a second time instead, so its `selctg` sees the eigenvalues multiplied by the square of the scale factor. With `A` and `B` unscaled, nothing differs.
+
 </section>
 
 <!-- /.notes -->

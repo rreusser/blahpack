@@ -1,4 +1,5 @@
 program test_zgges
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   implicit none
 
   integer, parameter :: dp = kind(1.0d0)
@@ -10,6 +11,10 @@ program test_zgges
   double precision :: rwork(8*NMAX)
   logical :: bwork(NMAX)
   character(len=64) :: label
+  integer :: ncalls
+  double precision :: rconde(2), rcondv(2)
+  integer :: iwork(NMAX+2)
+  complex(dp) :: sel_alpha(NMAX)
 
   ! For printing complex arrays as interleaved real/imag
   double precision :: A_r(2*NMAX*NMAX), B_r(2*NMAX*NMAX)
@@ -130,7 +135,67 @@ program test_zgges
   call pack_and_write(label, n, A, B, Ain, Bin, alpha, beta, VSL, VSR, &
                       info, sdim, 'V', 'V')
 
+  ! Ticket 0083: a NaN in A makes ZHGEQZ fail (no QZ iteration converges); ZGGES
+  ! then sets INFO and jumps to the end (GO TO 30): no back-permutation, no
+  ! unscaling, no SDIM recount, so SELCTG is never called and SDIM stays 0
+  n = 2; lda = NMAX; ldb = NMAX; ldvsl = NMAX; ldvsr = NMAX
+  A = (0.0d0, 0.0d0); B = (0.0d0, 0.0d0)
+  A(1,1) = cmplx(ieee_value(1.0d0, ieee_quiet_nan), 0.0d0, kind=dp)
+  A(1,2) = (1.0d0, 0.0d0); A(2,1) = (2.0d0, 0.0d0); A(2,2) = (3.0d0, 0.0d0)
+  B(1,1) = (1.0d0, 0.0d0); B(2,2) = (1.0d0, 0.0d0)
+  ncalls = 0
+  call zgges('V','V','S', selctg_count, n, A, lda, B, ldb, sdim, &
+             alpha, beta, VSL, ldvsl, VSR, ldvsr, &
+             work, lwork, rwork, bwork, info)
+  write(*,'(A,I0,A,I0,A,I0,A)') '{"name":"qz_fail_nan","info":', info, &
+       ',"sdim":', sdim, ',"selctg_calls":', ncalls, '}'
+
+  ! Ticket 0084: with A scaled (norm 3e-160 < SMLNUM), ZGGES "undoes" the
+  ! scaling of ALPHA before SELCTG with ZLASCL( ..., ANRM, ANRMTO, ... ), which
+  ! applies it a second time, so SELCTG sees the eigenvalues times
+  ! (ANRMTO/ANRM)**2. ZGGESX (and DGGES) scale from ANRMTO to ANRM. SELCTG
+  ! selects |ALPHA/BETA| < 2e-160, i.e. the second eigenvalue.
+  n = 2; lda = NMAX; ldb = NMAX; ldvsl = NMAX; ldvsr = NMAX
+  A = (0.0d0, 0.0d0); B = (0.0d0, 0.0d0)
+  A(1,1) = (3.0d-160, 0.0d0); A(2,2) = (1.0d-160, 0.0d0)
+  B(1,1) = (1.0d0, 0.0d0); B(2,2) = (1.0d0, 0.0d0)
+  ncalls = 0
+  call zgges('V','V','S', selctg_small, n, A, lda, B, ldb, sdim, &
+             alpha, beta, VSL, ldvsl, VSR, ldvsr, &
+             work, lwork, rwork, bwork, info)
+  write(*,'(A,I0,A,I0,A,ES25.17E3,A,ES25.17E3,A,ES25.17E3,A,ES25.17E3,A,ES25.17E3,A,ES25.17E3,A)') &
+       '{"name":"sort_scaled_zgges","info":', info, ',"sdim":', sdim, &
+       ',"first_selctg_alpha":[', dble(sel_alpha(1)), ',', dimag(sel_alpha(1)), ',', &
+       dble(sel_alpha(2)), ',', dimag(sel_alpha(2)), '],"alpha":[', &
+       dble(alpha(1)), ',', dble(alpha(2)), ']}'
+
+  A = (0.0d0, 0.0d0); B = (0.0d0, 0.0d0)
+  A(1,1) = (3.0d-160, 0.0d0); A(2,2) = (1.0d-160, 0.0d0)
+  B(1,1) = (1.0d0, 0.0d0); B(2,2) = (1.0d0, 0.0d0)
+  ncalls = 0
+  call zggesx('V','V','S', selctg_small, 'N', n, A, lda, B, ldb, sdim, &
+              alpha, beta, VSL, ldvsl, VSR, ldvsr, rconde, rcondv, &
+              work, lwork, rwork, iwork, NMAX+2, bwork, info)
+  write(*,'(A,I0,A,I0,A,ES25.17E3,A,ES25.17E3,A,ES25.17E3,A,ES25.17E3,A,ES25.17E3,A,ES25.17E3,A)') &
+       '{"name":"sort_scaled_zggesx","info":', info, ',"sdim":', sdim, &
+       ',"first_selctg_alpha":[', dble(sel_alpha(1)), ',', dimag(sel_alpha(1)), ',', &
+       dble(sel_alpha(2)), ',', dimag(sel_alpha(2)), '],"alpha":[', &
+       dble(alpha(1)), ',', dble(alpha(2)), ']}'
+
 contains
+
+  logical function selctg_small(alpha, beta)
+    complex(dp), intent(in) :: alpha, beta
+    ncalls = ncalls + 1
+    if (ncalls <= NMAX) sel_alpha(ncalls) = alpha
+    selctg_small = abs(alpha/beta) < 2.0d-160
+  end function selctg_small
+
+  logical function selctg_count(alpha, beta)
+    complex(dp), intent(in) :: alpha, beta
+    ncalls = ncalls + 1
+    selctg_count = mod(ncalls, 2) == 0
+  end function selctg_count
 
   logical function selctg_dummy(alpha, beta)
     complex(dp), intent(in) :: alpha, beta

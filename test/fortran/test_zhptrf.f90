@@ -189,6 +189,38 @@ program test_zhptrf
   call end_test()
 
 
+  ! Pivot decided by the off-column part of ROWMAX: at the first step the
+  ! largest entry of row IMAX lies outside the column being eliminated
+  ! (A(2,3) for UPLO='U', A(3,2) for UPLO='L'), so ROWMAX = CABS1 = 11
+  ! selects a 2x2 pivot, where the in-column part alone (ROWMAX = 1.5) would
+  ! select a 1x1 pivot. UPLO='L' is the same matrix with rows and columns
+  ! reversed.
+  ap = (0.0d0, 0.0d0)
+  ap(1) = (2.0d0, 0.0d0); ap(2) = (0.5d0, 0.1d0); ap(3) = (3.0d0, 0.0d0)
+  ap(4) = (0.2d0, 0.1d0); ap(5) = (10.0d0, 1.0d0); ap(6) = (1.0d0, 0.0d0)
+  ap(7) = (0.3d0, 0.0d0); ap(8) = (0.4d0, 0.1d0); ap(9) = (1.0d0, 0.5d0)
+  ap(10) = (0.01d0, 0.0d0)
+  ipiv = 0
+  call zhptrf('U', 4, ap, ipiv, info)
+  call begin_test('4x4_offcol_rowmax_upper')
+  call print_array('ap', ap_r, 20)
+  call print_int_array('ipiv', ipiv, 4)
+  call print_int('info', info)
+  call end_test()
+
+  ap = (0.0d0, 0.0d0)
+  ap(1) = (0.01d0, 0.0d0); ap(2) = (1.0d0, 0.5d0); ap(3) = (0.4d0, 0.1d0)
+  ap(4) = (0.3d0, 0.0d0); ap(5) = (1.0d0, 0.0d0); ap(6) = (10.0d0, 1.0d0)
+  ap(7) = (0.2d0, 0.1d0); ap(8) = (3.0d0, 0.0d0); ap(9) = (0.5d0, 0.1d0)
+  ap(10) = (2.0d0, 0.0d0)
+  ipiv = 0
+  call zhptrf('L', 4, ap, ipiv, info)
+  call begin_test('4x4_offcol_rowmax_lower')
+  call print_array('ap', ap_r, 20)
+  call print_int_array('ipiv', ipiv, 4)
+  call print_int('info', info)
+  call end_test()
+
   ! Signed zeros at the mixed real/complex sites (ticket 0152): gfortran
   ! evaluates a DOUBLE PRECISION times or into a COMPLEX*16 value as the
   ! complex operation with ( r, +0 ). Inputs are set at run time and the

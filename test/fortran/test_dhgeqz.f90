@@ -8,6 +8,7 @@ program test_dhgeqz
   double precision :: ALPHAR(MAXN), ALPHAI(MAXN), BETA(MAXN)
   double precision :: WORK(MAXN * 10)
   integer :: INFO, N, ILO, IHI, I, LWORK
+  double precision :: SM
 
   LWORK = MAXN * 10
 
@@ -944,5 +945,95 @@ program test_dhgeqz
   call print_matrix('TT', TT, MAXN, N, N)
   call print_int('info', INFO)
   call end_test()
+
+
+  ! ============================================================
+  ! Tests 34-38 (ticket 0058): the negligibility tests of the
+  ! deflation checks. Each runs JOB='S', COMPQ=COMPZ='I'.
+  ! ============================================================
+  ! H(3,2) = SAFMIN with H(2,2) = H(3,3) = 0: ABS( H(ILAST,ILAST-1) )
+  ! equals MAX( SAFMIN, ULP*0 ), and .LE. deflates it.
+  call qz_case('deflate ilast tie', 3, &
+    (/ 1.0d0, 1.0d0, 0.0d0, 1.0d0, 0.0d0, 2.2250738585072014d-308, 1.0d0, 1.0d0, 0.0d0 /), &
+    (/ 1.0d0, 0.0d0, 0.0d0, 0.5d0, 1.0d0, 0.0d0, 0.25d0, 0.5d0, 1.0d0 /))
+  ! H(3,2) = 0.5 is negligible only next to H(2,2) = 1e16: the
+  ! threshold sums ABS( H(ILAST,ILAST) ) and ABS( H(ILAST-1,ILAST-1) ).
+  call qz_case('deflate ilast big diagonal', 3, &
+    (/ 2.0d0, 1.0d0, 0.0d0, 1.0d0, 1.0d16, 0.5d0, 1.0d0, 1.0d0, 1.0d0 /), &
+    (/ 1.0d0, 0.0d0, 0.0d0, 0.5d0, 1.0d0, 0.0d0, 0.25d0, 0.5d0, 1.0d0 /))
+  ! H(3,2) = SAFMIN with H(2,2) = H(3,3) = 0 inside the scan (DO 60),
+  ! above a bottom 2x2 block with complex eigenvalues.
+  call qz_case('deflate interior tie', 4, &
+    (/ 1.0d0, 1.0d0, 0.0d0, 0.0d0, 1.0d0, 0.0d0, 2.2250738585072014d-308, 0.0d0, &
+       1.0d0, 1.0d0, 0.0d0, -1.0d0, 1.0d0, 1.0d0, 1.0d0, 0.0d0 /), &
+    (/ 1.0d0, 0.0d0, 0.0d0, 0.0d0, 0.5d0, 1.0d0, 0.0d0, 0.0d0, &
+       0.25d0, 0.5d0, 1.0d0, 0.0d0, 0.1d0, 0.2d0, 0.3d0, 1.0d0 /))
+  ! H(3,2) = 0.5 negligible only next to H(2,2) = 1e16 inside the scan.
+  call qz_case('deflate interior big diagonal', 4, &
+    (/ 2.0d0, 1.0d0, 0.0d0, 0.0d0, 1.0d0, 1.0d16, 0.5d0, 0.0d0, &
+       1.0d0, 1.0d0, 1.0d0, -2.0d0, 1.0d0, 1.0d0, 2.0d0, 1.0d0 /), &
+    (/ 1.0d0, 0.0d0, 0.0d0, 0.0d0, 0.5d0, 1.0d0, 0.0d0, 0.0d0, &
+       0.25d0, 0.5d0, 1.0d0, 0.0d0, 0.1d0, 0.2d0, 0.3d0, 1.0d0 /))
+  ! T(3,3) = 0 with H(3,2) = 1e-307, H(3,3) = 0: the ILAZR2 test
+  ! rescales TEMP, TEMP2 by TEMPR = MAX( TEMP, TEMP2 ) so that
+  ! TEMP*( ASCALE*ABS( H(4,3) ) ) does not underflow to 0.
+  call qz_case('ilazr2 rescaled', 4, &
+    (/ 1.0d0, 1.0d0, 0.0d0, 0.0d0, 1.0d0, 0.0d0, 1.0d-307, 0.0d0, &
+       1.0d0, 1.0d0, 0.0d0, 1.0d0, 1.0d20, 1.0d0, 1.0d0, 0.0d0 /), &
+    (/ 1.0d0, 0.0d0, 0.0d0, 0.0d0, 0.5d0, 1.0d0, 0.0d0, 0.0d0, &
+       0.25d0, 0.5d0, 0.0d0, 0.0d0, 0.1d0, 0.2d0, 0.3d0, 1.0d0 /))
+
+  ! Real single shift with ABS( WR ) > MIN( BSCALE, ONE )*( HALF*SAFMAX ):
+  ! T(1,3) = 1e300 makes BNORM huge, so SCALE = MIN( SCALE, TEMP / ABS( WR ) ).
+  call qz_case('shift scaled by wr', 3, &
+    (/ -1.0d0, -3.0d0, 0.0d0, 3.0d0, -1.0d0, -2.0d0, -1.0d0, -2.0d0, 1.0d0 /), &
+    (/ 1.0d290, 0.0d0, 0.0d0, 0.0d0, -1.0d295, 0.0d0, 1.0d300, 0.0d0, 1.0d285 /))
+  ! Double-shift sweep: exercises the T(J+1:J+2,J+1:J+2) pivot choice and
+  ! SCALE = MIN( SCALE, ABS( W11 / U1 ) ).
+  call qz_case('double shift pivot', 4, &
+    (/ 1.0d0, -2.0d0, 0.0d0, 0.0d0, -3.0d0, 0.0d0, 2.0d0, 0.0d0, &
+       2.0d0, -1.0d0, 4.0d0, -4.0d0, -1.0d0, 0.0d0, 0.0d0, 1.0d0 /), &
+    (/ -3.0d0, 0.0d0, 0.0d0, 0.0d0, -4.0d0, 2.0d0, 0.0d0, 0.0d0, &
+       -4.0d0, -1.0d0, -2.0d0, 0.0d0, -3.0d0, 1.0d0, 3.0d0, -2.0d0 /))
+  ! Double-shift sweep whose first reflector leaves T(2:3,2:3) = diag( SAFMIN,
+  ! SAFMIN ) untouched (V(2) = 0 and T(1,3) = -V(3)*SAFMIN), so
+  ! MAX( TEMP, TEMP2 ) equals SAFMIN and the .LT. SAFMIN test is false.
+  SM = 2.2250738585072014d-308
+  call qz_case('double shift safmin tie', 4, &
+    (/ 0.0d0, -2048.0d0*SM, 0.0d0, 0.0d0, 2048.0d0*SM, 0.0d0, 2048.0d0*SM, 0.0d0, &
+       -6144.0d0*SM, -4096.0d0*SM, 0.0d0, 2048.0d0*SM, -4096.0d0*SM, -4096.0d0*SM, -6144.0d0*SM, 0.0d0 /), &
+    (/ 256.0d0*SM, 0.0d0, 0.0d0, 0.0d0, 0.0d0, SM, 0.0d0, 0.0d0, &
+       0.4142135623730949d0*SM, 0.0d0, SM, 0.0d0, 128.0d0*SM, 128.0d0*SM, 0.0d0, 384.0d0*SM /))
+
+contains
+
+  ! Runs DHGEQZ( 'S', 'I', 'I' ) on the NN-by-NN pair given column-major
+  ! in HV, TV, and prints every output.
+  subroutine qz_case(name, NN, HV, TV)
+    character(*), intent(in) :: name
+    integer, intent(in) :: NN
+    double precision, intent(in) :: HV(*), TV(*)
+    integer :: ii, jj
+    H = 0.0d0; TT = 0.0d0; Q = 0.0d0; Z = 0.0d0
+    ALPHAR = 0.0d0; ALPHAI = 0.0d0; BETA = 0.0d0
+    do jj = 1, NN
+      do ii = 1, NN
+        H(ii, jj) = HV((jj-1)*NN + ii)
+        TT(ii, jj) = TV((jj-1)*NN + ii)
+      end do
+    end do
+    call DHGEQZ('S', 'I', 'I', NN, 1, NN, H, MAXN, TT, MAXN, &
+                ALPHAR, ALPHAI, BETA, Q, MAXN, Z, MAXN, WORK, LWORK, INFO)
+    call begin_test(name)
+    call print_array('ALPHAR', ALPHAR, NN)
+    call print_array('ALPHAI', ALPHAI, NN)
+    call print_array('BETA', BETA, NN)
+    call print_matrix('H', H, MAXN, NN, NN)
+    call print_matrix('TT', TT, MAXN, NN, NN)
+    call print_matrix('Q', Q, MAXN, NN, NN)
+    call print_matrix('Z', Z, MAXN, NN, NN)
+    call print_int('info', INFO)
+    call end_test()
+  end subroutine
 
 end program test_dhgeqz

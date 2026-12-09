@@ -139,6 +139,37 @@ program test_dlagts
   call neg_zero_case('neg_zero_diag_job_m1', -1)
   call neg_zero_case('neg_zero_diag_job_m2', -2)
 
+  ! Tests 13-14: JOB = -1, TOL = 0 on entry, N = 3 factor given directly (no
+  ! interchanges). TOL = EPS*MAX(|A(1)|,|A(2)|,|B(1)|,|A(3)|,|B(2)|,|D(1)|), with
+  ! the largest entry B(1) in test 13 and B(2) in test 14.
+  a(1) = 1.0d0; a(2) = 1.0d0; a(3) = 1.0d0
+  b(1) = 10.0d0; b(2) = 1.0d0
+  c(1) = 0.5d0; c(2) = 0.5d0
+  d(1) = 0.0d0
+  in(1) = 0; in(2) = 0; in(3) = 0
+  y(1) = 1.0d0; y(2) = 2.0d0; y(3) = 3.0d0
+  tol = 0.0d0
+  call DLAGTS(-1, 3, a, b, c, d, in, y, tol, info)
+  call begin_test('tol_from_b1')
+  call print_int('info', info)
+  call print_array('y', y, 3)
+  call print_scalar('tol', tol)
+  call end_test()
+
+  a(1) = 1.0d0; a(2) = 1.0d0; a(3) = 1.0d0
+  b(1) = 1.0d0; b(2) = 10.0d0
+  c(1) = 0.5d0; c(2) = 0.5d0
+  d(1) = 0.0d0
+  in(1) = 0; in(2) = 0; in(3) = 0
+  y(1) = 1.0d0; y(2) = 2.0d0; y(3) = 3.0d0
+  tol = 0.0d0
+  call DLAGTS(-1, 3, a, b, c, d, in, y, tol, info)
+  call begin_test('tol_from_b2')
+  call print_int('info', info)
+  call print_array('y', y, 3)
+  call print_scalar('tol', tol)
+  call end_test()
+
 contains
 
   subroutine neg_zero_case(name, job)

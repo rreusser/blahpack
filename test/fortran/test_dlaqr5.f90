@@ -8,7 +8,13 @@ program test_dlaqr5
   double precision :: V(3,MAXN), U(MAXN,MAXN)
   double precision :: WV(MAXN,MAXN), WH(MAXN,MAXN)
   integer :: N, KTOP, KBOT, NSHFTS, NH, NV
-  integer :: i, j
+  integer :: i, j, icase, ip
+  character(len=32) :: tname
+  ! Vigilant-deflation cases: H(2,2), H(2,3), H(3,3), and H(3,2) / 2^-52
+  double precision, parameter :: va(4) = [1.0d0, 0.0d0, 0.0d0, 1.0d0]
+  double precision, parameter :: vb(4) = [0.5d0, 0.5d0, 1.0d0, 2.0d0]
+  double precision, parameter :: vd(4) = [2.0d0, 0.5d0, 0.5d0, 0.5d0]
+  double precision, parameter :: vh(4) = [3.0d0, 0.5d0, 0.5d0, 0.25d0]
 
   ! ============================================================
   ! Test 1: 6x6 Hessenberg, 2 shifts (NS=2), WANTT=true, WANTZ=true, KACC22=0
@@ -527,5 +533,56 @@ program test_dlaqr5
   call begin_test('8x8_5shifts_odd')
   call print_matrix('H', H, MAXN, N, N)
   call end_test()
+
+  ! ============================================================
+  ! Vigilant deflation (Ahues & Tisseur) tests. H(2,1) = 0 makes the
+  ! initial reflector trivial (tau = 0), and the zero subdiagonals keep
+  ! the bulge from being reintroduced, so the sweep leaves H unchanged
+  ! except for the deflation decision on H(3,2). With N = 4 the decision
+  ! is made at the 2-by-2 reflection at the bottom (K = KBOT-2); with
+  ! N = 5 it is made in the chain of 3-by-3 reflections (K = 2).
+  ! Entries are powers of two so the tests can hit their boundaries.
+  ! ============================================================
+  do icase = 1, 8
+    if (icase <= 4) then
+      N = 4
+    else
+      N = 5
+    end if
+    ip = mod(icase - 1, 4) + 1
+    KTOP = 1
+    KBOT = N
+    NSHFTS = 2
+    do j = 1, N
+      do i = 1, N
+        H(i,j) = 0.0d0
+        Z(i,j) = 0.0d0
+      end do
+      Z(j,j) = 1.0d0
+      do i = 1, j
+        H(i,j) = 1.0d0 + 0.25d0 * dble(mod((i-1) + 2*(j-1), 5))
+      end do
+    end do
+    H(2,2) = va(ip)
+    H(2,3) = vb(ip)
+    H(3,3) = vd(ip)
+    H(3,2) = vh(ip) * 2.0d0**(-52)
+    SR(1) = 1.5d0;  SI(1) = 0.5d0
+    SR(2) = 1.5d0;  SI(2) = -0.5d0
+    NH = N
+    NV = N
+    call DLAQR5(.TRUE., .TRUE., 0, N, KTOP, KBOT, NSHFTS, &
+                SR, SI, H, MAXN, 1, N, Z, MAXN, V, 3, U, MAXN, &
+                NV, WV, MAXN, NH, WH, MAXN)
+    if (N == 4) then
+      write(tname, '(A,I0)') 'vigilant_bmp22_', ip
+    else
+      write(tname, '(A,I0)') 'vigilant_chain_', ip
+    end if
+    call begin_test(trim(tname))
+    call print_matrix('H', H, MAXN, N, N)
+    call print_matrix('Z', Z, MAXN, N, N)
+    call end_test()
+  end do
 
 end program

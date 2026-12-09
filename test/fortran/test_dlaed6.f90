@@ -320,4 +320,25 @@ program test_dlaed6
   call print_int('INFO', INFO)
   call end_test()
 
+  ! Test 17: kniter=2, orgati=false, poles 1e-5 apart around 0: the quadratic
+  ! guess is scaled by MAX(|A|,|B|,|C|) (not the half gap, which is negative
+  ! here), and the MIN(|D(1)-TAU|,|D(2)-TAU|) scaling test sees a tiny distance
+  D(1) = -1.0D-5
+  D(2) = 2.0D-5
+  D(3) = 3.0D0
+  Z(1) = 0.3D0
+  Z(2) = 0.4D0
+  Z(3) = 0.5D0
+  RHO = 1.0D0
+  FINIT = RHO + Z(1)/D(1) + Z(2)/D(2) + Z(3)/D(3)
+  call DLAED6(2, .FALSE., RHO, D, Z, FINIT, TAU, INFO)
+  call begin_test('kniter2_orgati_false_tiny_gap')
+  call print_array('D', D, 3)
+  call print_array('Z', Z, 3)
+  call print_scalar('RHO', RHO)
+  call print_scalar('FINIT', FINIT)
+  call print_scalar('TAU', TAU)
+  call print_int('INFO', INFO)
+  call end_test()
+
 end program

@@ -750,6 +750,13 @@ program test_zlatbs
     (/ 0.0d0, 0.0d0, 1.0d0, 0.0d0, &
       3.0d0, 0.0d0, 1.0020841800044864d-292, 0.0d0 /), &
     (/ 0.0d0, 0.0d0, 1.0d0, 0.0d0 /))
+  ! NORMIN = 'Y' with a CNORM that understates column 3 (0, while
+  ! |A(2,3)| = 2**500) and states 2**480 for column 2: GROW = 1/(1+2**480) >
+  ! SMLNUM takes the unscaled solve, which the careful solve would rescale.
+  call run_given('231-delete-grow', 'U', 'N', 'U', 'Y', 3, 2, &
+    (/ 0.0d0, 0.0d0, 0.0d0, 0.0d0, 1.0d0, 0.0d0, 0.0d0, 0.0d0, 1.0d0, 0.0d0, 1.0d0, 0.0d0, &
+      0.0d0, 0.0d0, 2.0d0**500, 0.0d0, 1.0d0, 0.0d0 /), &
+    (/ 0.0d0, 0.0d0, 0.0d0, 0.0d0, 1.0d0, 0.0d0 /), (/ 0.0d0, 2.0d0**480, 0.0d0 /))
 
 
 
@@ -942,12 +949,14 @@ contains
     call finish(nm, cu, ct, cdg, cnm, n, kd, ab, x0)
   end subroutine
 
-  subroutine finish(tag, cu, ct, cdg, cnm, n, kd, ab, x0)
-    ! Column norms (NORMIN = 'Y') or a stale CNORM (NORMIN = 'N'), solve, print.
+  subroutine finish(tag, cu, ct, cdg, cnm, n, kd, ab, x0, cnv)
+    ! Column norms (NORMIN = 'Y', or CNV when given) or a stale CNORM
+    ! (NORMIN = 'N'), solve, print.
     character(*), intent(in) :: tag
     integer, intent(in) :: n, kd
     character, intent(in) :: cu, ct, cdg, cnm
     complex*16, intent(in) :: ab(9, 9), x0(9)
+    double precision, intent(in), optional :: cnv(*)
     complex*16 :: abp(81), xb(9)
     double precision :: abr(162), x0r(18), xbr(18), cn0(9), cn(9), sc
     double precision :: dzasum
@@ -955,7 +964,10 @@ contains
     integer :: i, j, ldab, inf, jl
     character(len=80) :: nm
     ldab = kd + 1
-    if (cnm == 'Y') then
+    cn0 = 3.0d0
+    if (present(cnv)) then
+      cn0(1:n) = cnv(1:n)
+    else if (cnm == 'Y') then
       do j = 1, n
         if (cu == 'U') then
           jl = min(kd, j - 1)
@@ -1004,13 +1016,15 @@ contains
     call end_test()
   end subroutine
 
-  subroutine run_given(tag, cu, ct, cdg, cnm, n, kd, abv, xv)
+  subroutine run_given(tag, cu, ct, cdg, cnm, n, kd, abv, xv, cnv)
     ! A case found by mutating base.js (ticket 0110): AB as LDAB*N complex
-    ! entries, column-major, interleaved (re, im); x likewise.
+    ! entries, column-major, interleaved (re, im); x likewise. CNV, when
+    ! given, is the input CNORM.
     character(*), intent(in) :: tag
     integer, intent(in) :: n, kd
     character, intent(in) :: cu, ct, cdg, cnm
     double precision, intent(in) :: abv(*), xv(*)
+    double precision, intent(in), optional :: cnv(*)
     complex*16 :: ab(9, 9), x0(9)
     integer :: i, j, k
     ab = (0.0d0, 0.0d0)
@@ -1022,7 +1036,7 @@ contains
       end do
       x0(j) = dcmplx(xv(2 * j - 1), xv(2 * j))
     end do
-    call finish('_' // tag // '_' // cu // ct // cdg // cnm, cu, ct, cdg, cnm, n, kd, ab, x0)
+    call finish('_' // tag // '_' // cu // ct // cdg // cnm, cu, ct, cdg, cnm, n, kd, ab, x0, cnv)
   end subroutine
 
 end program

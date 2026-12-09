@@ -840,4 +840,145 @@ program test_dlasq4
   call print_scalar('g', g)
   call end_test()
 
+  ! Cases mutation-testing the ties in the case 4, 5, 7 and 10 tests.
+  ! TAU starts at 0.123: an early RETURN leaves it there.
+
+  ! Case 4 (DMIN = DN1): Z(16) = Z(18) and Z(11) = Z(9) do not return
+  z = 1.0d0
+  z(7) = 0.5d0
+  z(3) = 0.5d0
+  i0 = 1; n0 = 5; pp = 0; n0in = 5
+  dmin = 0.5d0; dmin1 = 2.0d0; dmin2 = 3.0d0
+  dn = 1.0d0; dn1 = 0.5d0; dn2 = 4.0d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case4_equal_ratios')
+
+  ! Case 4: in DO 10 at I4 = 7, A2 = 0.390625 = 100*MAX(B2,B1) exactly, so the
+  ! loop goes on to I4 = 3, where Z(3) > Z(1) returns
+  z = 1.0d0
+  z(16) = 0.384765625d0
+  z(11) = 0.00390625d0
+  z(5) = 2.0d0
+  z(3) = 2.0d0
+  i0 = 1; n0 = 5; pp = 0; n0in = 5
+  dmin = 0.5d0; dmin1 = 2.0d0; dmin2 = 3.0d0
+  dn = 1.0d0; dn1 = 0.5d0; dn2 = 4.0d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case4_hundrd_tie')
+
+  ! Case 4: in DO 10 at I4 = 7, A2 = CNST1 exactly, so the loop goes on to
+  ! I4 = 3, where Z(3) > Z(1) returns
+  z = 1.0d0
+  z(16) = 0.563d0 - 0.75d0
+  z(11) = 0.5d0
+  z(5) = 2.0d0
+  z(3) = 2.0d0
+  i0 = 1; n0 = 5; pp = 0; n0in = 5
+  dmin = 0.5d0; dmin1 = 2.0d0; dmin2 = 3.0d0
+  dn = 1.0d0; dn1 = 0.5d0; dn2 = 4.0d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case4_cnst1_tie')
+
+  ! Case 4: B2 = Z(11)/Z(9) feeds the Rayleigh bound (A2 < CNST1)
+  z = 1.0d0
+  z(16) = 0.01d0
+  z(11) = 0.01d0
+  z(13) = 4.0d0
+  z(7) = 0.1d0
+  z(3) = 0.1d0
+  i0 = 1; n0 = 5; pp = 0; n0in = 5
+  dmin = 0.5d0; dmin1 = 2.0d0; dmin2 = 3.0d0
+  dn = 1.0d0; dn1 = 0.5d0; dn2 = 4.0d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case4_rayleigh_b2')
+
+  ! Case 5: in DO 30 at I4 = 7, A2 = 0.390625 = 100*MAX(B2,B1) exactly, so the
+  ! loop goes on to I4 = 3, where Z(3) > Z(1) returns
+  z = 1.0d0
+  z(16) = 0.384765625d0
+  z(20) = 0.0d0
+  z(11) = 0.00390625d0
+  z(5) = 2.0d0
+  z(3) = 2.0d0
+  i0 = 1; n0 = 6; pp = 0; n0in = 6
+  dmin = 0.5d0; dmin1 = 2.0d0; dmin2 = 3.0d0
+  dn = 1.0d0; dn1 = 2.0d0; dn2 = 0.5d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case5_hundrd_tie')
+
+  ! Case 5: in DO 30 at I4 = 7, A2 = CNST1 exactly, so the loop goes on to
+  ! I4 = 3, where Z(3) > Z(1) returns
+  z = 1.0d0
+  z(16) = 0.563d0 - 0.75d0
+  z(20) = 0.0d0
+  z(11) = 0.5d0
+  z(5) = 2.0d0
+  z(3) = 2.0d0
+  i0 = 1; n0 = 6; pp = 0; n0in = 6
+  dmin = 0.5d0; dmin1 = 2.0d0; dmin2 = 3.0d0
+  dn = 1.0d0; dn1 = 2.0d0; dn2 = 0.5d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case5_cnst1_tie')
+
+  ! Case 7: in DO 50 at I4 = 7, B2 = 0 = 100*MAX(B1,A2) = 100*(-0) exactly, so
+  ! the loop goes on to I4 = 3, where Z(3) > Z(1) returns
+  z = 1.0d0
+  z(11) = -1.0d0
+  z(7) = 0.0d0
+  z(3) = 2.0d0
+  i0 = 1; n0 = 5; pp = 0; n0in = 6
+  dmin = 0.3d0; dmin1 = 0.4d0; dmin2 = 2.0d0
+  dn = 0.5d0; dn1 = 0.4d0; dn2 = 2.0d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case7_hundrd_tie')
+
+  ! Case 10: Z(11) = Z(9) < 0 passes 2*Z(NN-5) < Z(NN-7) and does not return
+  z = 1.0d0
+  z(11) = -1.0d0
+  z(9) = -1.0d0
+  z(7) = 0.5d0
+  z(3) = 0.5d0
+  i0 = 1; n0 = 4; pp = 0; n0in = 6
+  dmin = 0.3d0; dmin1 = 0.4d0; dmin2 = 2.0d0
+  dn = 0.5d0; dn1 = 0.6d0; dn2 = 2.0d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case10_equal_z')
+
+  ! Case 10 with GAP2 <= 0 and A2*(1-CNST2*B2) > DMIN2/3
+  z = 1.0d0
+  z(11) = 0.001d0
+  i0 = 1; n0 = 4; pp = 0; n0in = 6
+  dmin = 0.3d0; dmin1 = 0.4d0; dmin2 = 10.0d0
+  dn = 0.5d0; dn1 = 0.6d0; dn2 = 10.0d0
+  tau = 0.123d0; ttype = 0; g = 0.0d0
+  call run_case('case10_gap2_small')
+
+contains
+
+  subroutine run_case(name)
+    character(*), intent(in) :: name
+    double precision :: tau0, g0
+    integer :: ttype0
+    tau0 = tau; ttype0 = ttype; g0 = g
+    call dlasq4(i0, n0, z, pp, n0in, dmin, dmin1, dmin2, dn, dn1, dn2, tau, ttype, g)
+    call begin_test(name)
+    call print_int('n0', n0)
+    call print_int('pp', pp)
+    call print_int('n0in', n0in)
+    call print_scalar('dmin', dmin)
+    call print_scalar('dmin1', dmin1)
+    call print_scalar('dmin2', dmin2)
+    call print_scalar('dn', dn)
+    call print_scalar('dn1', dn1)
+    call print_scalar('dn2', dn2)
+    call print_scalar('tau0', tau0)
+    call print_int('ttype0', ttype0)
+    call print_scalar('g0', g0)
+    call print_array('zin', z, 28)
+    call print_scalar('tau', tau)
+    call print_int('ttype', ttype)
+    call print_scalar('g', g)
+    call end_test()
+  end subroutine
+
 end program

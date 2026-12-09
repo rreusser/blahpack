@@ -167,4 +167,31 @@ program test_dposvx
   call print_char('equed', equed)
   call end_test()
 
+  ! Test 9: FACT='F' with EQUED='Y': factor and scale with FACT='E' first,
+  ! then solve with the saved A, AF and S (SCOND is computed from S, and
+  ! FERR is divided by it)
+  n = 3
+  nrhs = 1
+  a(1) = 100.0d0; a(2) = 0.0d0; a(3) = 0.0d0
+  a(4) = 1.0d0;   a(5) = 1.0d0; a(6) = 0.0d0
+  a(7) = 0.1d0;   a(8) = 0.05d0; a(9) = 0.01d0
+  b(1) = 101.1d0; b(2) = 1.05d0; b(3) = 0.16d0
+  equed = 'N'
+  call dposvx('E', 'U', n, nrhs, a, n, af, n, equed, &
+              s, b, n, x, n, rcond, ferr, berr, work, iwork, info)
+  ! A now holds the equilibrated matrix diag(S)*A*diag(S), as FACT='F'
+  ! with EQUED='Y' requires
+  b(1) = 1.0d0; b(2) = 2.0d0; b(3) = 3.0d0
+  call dposvx('F', 'U', n, nrhs, a, n, af, n, equed, &
+              s, b, n, x, n, rcond, ferr, berr, work, iwork, info)
+  call begin_test('fact_F_equed_Y')
+  call print_array('x', x, n)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, nrhs)
+  call print_array('berr', berr, nrhs)
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_array('s', s, n)
+  call end_test()
+
 end program

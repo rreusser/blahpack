@@ -283,4 +283,464 @@ program test_dtgevc
   call print_int('info', INFO)
   call end_test()
 
+  ! ============================================================
+  ! Badly scaled pencils (SIDE='B', HOWMNY='A') whose eigenvector
+  ! computation runs through DTGEVC's under/overflow scalings: the
+  ! SAFMIN*|BCOEF| > BSCALE and LSA/LSB scalings, the XMAX bound of a
+  ! complex pair's initial vector, and the BIGNUM*XSCALE overflow check
+  ! of a 2x2 diagonal block of S. S and P are printed so the JS test
+  ! runs on exactly these inputs.
+  ! ============================================================
+  N = 3
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 1d+300
+  S(1,2) = 1.0d0
+  S(1,3) = 1.0d0
+  S(2,2) = 2.0d0
+  S(2,3) = 1.0d0
+  S(3,3) = 1.5d+300
+  P(1,1) = 1d-310
+  P(2,2) = 1d-10
+  P(3,3) = 1d-310
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: LSA/LSB scale bound with subnormal P diagonal, 3x3')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 4
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 1d-306
+  S(1,2) = 1.0d0
+  S(2,2) = 0.0001d0
+  S(2,4) = 1.0d0
+  S(3,3) = 1.0d0
+  S(3,4) = 1.0d0
+  S(4,3) = -1.0d0
+  S(4,4) = 1.0d0
+  P(1,1) = 1d+290
+  P(2,2) = 1.0d0
+  P(3,3) = 1.0d0
+  P(4,4) = 1.0d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: left 2x2 block overflow check via ACOEFA*S column, 4x4')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 4
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 1d+290
+  S(2,2) = 1.0d0
+  S(3,3) = 1.0d0
+  S(3,4) = 1.0d0
+  S(4,3) = -1.0d0
+  S(4,4) = 1.0d0
+  P(1,1) = 1d-306
+  P(1,2) = 1.0d0
+  P(2,2) = 0.0001d0
+  P(2,4) = 1.0d0
+  P(3,3) = 1.0d0
+  P(4,4) = 1.0d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: left 2x2 block overflow check via BCOEFA*P column, 4x4')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 5
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 1.5d0
+  S(1,2) = 0.25d0
+  S(1,3) = 1.5d0
+  S(1,4) = -0.5d0
+  S(2,1) = -1.5d0
+  S(2,2) = 1.5d0
+  S(3,3) = 1.0d0
+  S(4,4) = 0.75d0
+  S(4,5) = 1.5d+305
+  S(5,5) = 2.0d0
+  P(1,1) = 1.0d0
+  P(2,2) = 1.0d0
+  P(2,4) = -1.5d0
+  P(2,5) = 250.0d0
+  P(3,3) = 1.0d0
+  P(3,4) = -0.001d0
+  P(4,4) = -5d+307
+  P(5,5) = -1.5d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: SAFMIN*|BCOEF| > BSCALE and LSB scaling, 5x5')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 4
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 0.5d0
+  S(1,2) = 2.0d0
+  S(1,3) = 1.75d0
+  S(1,4) = 7.5d-101
+  S(2,1) = -0.25d0
+  S(2,2) = 0.5d0
+  S(2,3) = 1.5d-100
+  S(3,3) = 0.75d0
+  S(4,4) = 2.0d0
+  P(1,1) = 0.25d0
+  P(1,3) = -0.75d0
+  P(1,4) = -1.5d+308
+  P(2,2) = 1.25d0
+  P(2,4) = 0.5d0
+  P(3,3) = -0.5d0
+  P(4,4) = 1.7500000000000002d-290
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: left complex pair BSCALE bound and XMAX, 4x4')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 3
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 0.75d0
+  S(1,2) = 1.5d0
+  S(2,1) = -1500.0d0
+  S(2,2) = 0.75d0
+  S(3,3) = 2.0d0
+  P(1,1) = 0.5d0
+  P(1,3) = 2d-300
+  P(2,2) = 1250.0d0
+  P(2,3) = -1d+307
+  P(3,3) = 0.25d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: left complex pair XMAX, 3x3')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 4
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 1.0d0
+  S(1,2) = 1.75d+305
+  S(2,2) = 1.001d0
+  S(2,3) = 250.0d0
+  S(2,4) = 5d+299
+  S(3,3) = 2.5d-51
+  S(3,4) = 2.0d0
+  S(4,3) = -0.5d0
+  S(4,4) = 5d-51
+  P(1,1) = 1.0d0
+  P(1,3) = -1500.0d0
+  P(2,2) = 1.0d0
+  P(3,3) = 0.75d0
+  P(4,4) = 2.0d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: LSB scaling and left 2x2 block overflow check, 4x4')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 4
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 1.25d0
+  S(1,3) = -0.5d0
+  S(1,4) = 0.75d0
+  S(2,2) = 2d-100
+  S(2,4) = 0.5d0
+  S(3,3) = 1.5d-305
+  S(3,4) = 1.5d-305
+  S(4,3) = -1.5d-305
+  S(4,4) = 3d-305
+  P(1,1) = 2.5d-51
+  P(2,2) = -1.0d0
+  P(2,3) = 2.0d0
+  P(3,3) = 1.0d0
+  P(4,4) = 1.75d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: right overflow check bounded by ACOEFA, BCOEFA, 4x4')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 5
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 0.002d0
+  S(1,3) = 1.2499999999999998d-307
+  S(2,2) = 1.0d0
+  S(2,5) = -2.0d0
+  S(3,3) = -1.5d-300
+  S(3,4) = 7.5d-301
+  S(4,3) = -5d-301
+  S(4,4) = -1.5d-300
+  S(5,5) = -1.0d0
+  P(1,1) = 7.5d-101
+  P(1,2) = -2.0d0
+  P(1,4) = 1.5d0
+  P(1,5) = 0.75d0
+  P(2,2) = 1.0d0
+  P(2,5) = 1.0d0
+  P(3,3) = 1.0d0
+  P(3,5) = 1.0d0
+  P(4,4) = 1.25d0
+  P(5,5) = -1.0d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: complex pair XMAX left and right, 5x5')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 4
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = -2d-150
+  S(1,2) = -5d+289
+  S(1,4) = 5d+289
+  S(2,2) = 1.75d0
+  S(2,3) = -1.5d0
+  S(2,4) = 0.25d0
+  S(3,3) = 2.0d0
+  S(3,4) = 1d+300
+  S(4,3) = -1.5d+308
+  S(4,4) = 1.0d0
+  P(1,1) = -7.500000000000001d-291
+  P(1,2) = 1.25d+308
+  P(1,3) = -0.75d0
+  P(1,4) = 0.5d0
+  P(2,2) = 1.25d-150
+  P(2,3) = -2.0d0
+  P(2,4) = 1.75d+305
+  P(3,3) = 5d+149
+  P(4,4) = 2.0d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: left 2x2 block overflow check via P column, 4x4')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 5
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 5d+289
+  S(1,2) = 5d-301
+  S(1,3) = -1.0d0
+  S(1,4) = 1.0d0
+  S(1,5) = -1.0d0
+  S(2,2) = 1.0d0
+  S(2,4) = -1.5d-307
+  S(2,5) = -2.0d0
+  S(3,3) = 7.500000000000001d+49
+  S(3,4) = 0.25d0
+  S(3,5) = 2d+150
+  S(4,3) = -2.0d0
+  S(4,4) = 3.7500000000000003d+49
+  S(5,5) = -0.75d0
+  P(1,1) = -5d+306
+  P(1,2) = 1.25d+308
+  P(1,3) = -7.499999999999999d+149
+  P(1,4) = -2.0d0
+  P(1,5) = 0.25d0
+  P(2,2) = 1.0d0
+  P(2,3) = -1d-100
+  P(2,4) = 2.5d+49
+  P(2,5) = -1.5000000000000001d+100
+  P(3,3) = 1.0d0
+  P(3,5) = 0.5d0
+  P(4,4) = 0.5d0
+  P(4,5) = 1.5d+305
+  P(5,5) = 1d+50
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: right complex pair XMAX, real part, 5x5')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 4
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 2d+200
+  S(1,2) = -5d+307
+  S(2,2) = 5d-301
+  S(2,4) = 0.25d0
+  S(3,3) = 2d-50
+  S(3,4) = 0.75d0
+  S(4,3) = -5d-11
+  S(4,4) = 4d-50
+  P(1,1) = 1.0d0
+  P(1,2) = -2.0d0
+  P(2,2) = -1d+308
+  P(2,3) = 1.7499999999999999d-307
+  P(2,4) = -0.5d0
+  P(3,3) = 1.0d0
+  P(4,4) = 1.0d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: right complex pair XMAX, imaginary part, 4x4')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 4
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 0.5d0
+  S(1,2) = 1.5d0
+  S(1,3) = 2.5d+306
+  S(2,2) = -1d-200
+  S(2,3) = 7.499999999999999d+104
+  S(3,2) = -5d-201
+  S(3,3) = -1d-200
+  S(3,4) = 1.75d+300
+  S(4,4) = -750.0d0
+  P(1,1) = 1.75d0
+  P(1,2) = 0.25d0
+  P(1,3) = 2d+150
+  P(1,4) = 0.5d0
+  P(2,2) = 1d+50
+  P(2,4) = 0.75d0
+  P(3,3) = 2.5d-201
+  P(3,4) = 1.5d0
+  P(4,4) = 7.5d+304
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: right 2x2 block overflow check via S column, 4x4')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 5
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = -1.0d0
+  S(1,2) = 2.0d0
+  S(1,3) = -2.0d0
+  S(1,4) = 1.25d-150
+  S(1,5) = 0.25d0
+  S(2,2) = 7.5d-308
+  S(2,3) = 0.25d0
+  S(2,4) = 2.0d0
+  S(2,5) = 2.5d+199
+  S(3,2) = -0.25d0
+  S(3,3) = 7.5d-308
+  S(3,4) = -1.5d0
+  S(3,5) = 1.5d+305
+  S(4,4) = 5d-11
+  S(4,5) = 1.5d-10
+  S(5,4) = -5d-11
+  S(5,5) = 2.5d-11
+  P(1,1) = -1d-100
+  P(1,2) = 0.75d0
+  P(1,3) = 2.5d+304
+  P(1,4) = 1.25d0
+  P(1,5) = -1.5d0
+  P(2,2) = 1.0d0
+  P(2,4) = 500.0d0
+  P(2,5) = -2d-305
+  P(3,3) = 1.0d0
+  P(3,4) = -5d+307
+  P(3,5) = 1.25d0
+  P(4,4) = -2.0d0
+  P(5,5) = -1.0d0
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: right 2x2 block overflow check via P column, 5x5')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  ! Complex pair whose DLAG2 coefficients have ACOEF ~ 1/SAFMIN and
+  ! BCOEFA just below SAFMIN/ULP: SCALE = MAX( SCALE, (SAFMIN/ULP)/BCOEFA )
+  ! binds (Fortran lines 639 and 977; S block 1e-300, P block 1e+300).
+  N = 3
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 1d-300
+  S(1,2) = 1d-300
+  S(1,3) = 1d-300
+  S(2,1) = -1d-300
+  S(2,2) = 1d-300
+  S(2,3) = 1d-300
+  S(3,3) = 1d-300
+  P(1,1) = 1d+300
+  P(1,3) = 1d+300
+  P(2,2) = 1d+300
+  P(2,3) = 1d+300
+  P(3,3) = 1d+300
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: complex pair BCOEFA underflow scaling (top), 3x3')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
+
+  N = 3
+  S = 0.0d0; P = 0.0d0; VR = 0.0d0; VL = 0.0d0; WORK = 0.0d0
+  S(1,1) = 1d-300
+  S(1,2) = 1d-300
+  S(1,3) = 1d-300
+  S(2,2) = 1d-300
+  S(2,3) = 1d-300
+  S(3,2) = -1d-300
+  S(3,3) = 1d-300
+  P(1,1) = 1d+300
+  P(1,2) = 1d+300
+  P(1,3) = 1d+300
+  P(2,2) = 1d+300
+  P(3,3) = 1d+300
+  call DTGEVC('B', 'A', SELEC, N, S, MAXN, P, MAXN, VL, MAXN, VR, MAXN, N, M, WORK, INFO)
+  call begin_test('scaled pencil: complex pair BCOEFA underflow scaling (bottom), 3x3')
+  call print_matrix('S', S, MAXN, N, N)
+  call print_matrix('P', P, MAXN, N, N)
+  call print_matrix('VR', VR, MAXN, N, N)
+  call print_matrix('VL', VL, MAXN, N, N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call end_test()
 end program test_dtgevc

@@ -25,7 +25,7 @@ if ( process.env.MINMAX_LIB ) {
 
 let lib = null;
 
-const PRELUDE = 'const __minmaxRecord = globalThis.__minmaxRecord || ( globalThis.__minmaxRecord = ( () => { const counts = {}; process.on( \'exit\', () => { process.getBuiltinModule( \'node:fs\' ).appendFileSync( process.env.MINMAX_OUT, JSON.stringify( counts ) + \'\\n\' ); } ); return ( id, fn, ...args ) => { const c = counts[ id ] || ( counts[ id ] = [ 0, 0 ] ); c[ 0 ] += 1; for ( const a of args ) { if ( !Number.isInteger( a ) ) { c[ 1 ] += 1; break; } } return fn( ...args ); }; } )() );\n';
+const PRELUDE = 'const __minmaxRecord = globalThis.__minmaxRecord || ( globalThis.__minmaxRecord = ( () => { const counts = {}; process.on( \'exit\', () => { process.getBuiltinModule( \'node:fs\' ).appendFileSync( process.env.MINMAX_OUT, JSON.stringify( counts ) + \'\\n\' ); } ); return ( id, fn, ...args ) => { const c = counts[ id ] || ( counts[ id ] = [ 0, 0 ] ); c[ 0 ] += 1; for ( const a of args ) { if ( typeof a === \'number\' && !Number.isInteger( a ) ) { c[ 1 ] += 1; break; } } return fn( ...args ); }; } )() );\n';
 
 export async function initialize( data ) {
 	lib = data.lib;

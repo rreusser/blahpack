@@ -17,7 +17,8 @@ program test_zlaqr3
   equivalence (Zpk, Zpk_r)
   integer :: n, ktop, kbot, nw, ns, nd
   integer :: iloz, ihiz, ldh, ldz, ldv, ldt, ldwv, nh, nv, lwork
-  integer :: i, j
+  integer :: i, j, icase
+  character(len=32) :: tname
 
   ldh = NMAX
   ldz = NMAX
@@ -236,5 +237,72 @@ program test_zlaqr3
   call print_array('Z', Zpk_r, 2*n*n)
   call print_array('SH', SH_r, 2*n)
   call end_test()
+
+  ! ==================================================================
+  ! Deflation tests at their boundaries (spike = ULP*FOO exactly):
+  ! N = 4, KTOP = 1, KBOT = 4. Case 1: NW = 1, CABS1(H(4,3)) =
+  ! ULP*CABS1(H(4,4)). Case 2: NW = 2, the window H(3:4,3:4) is upper
+  ! triangular (identity Schur vectors) and CABS1(H(3,2)) =
+  ! ULP*CABS1(H(3,3)). The reference deflates both.
+  ! ==================================================================
+  do icase = 1, 2
+    n = 4
+    ktop = 1
+    kbot = 4
+    nw = icase
+    iloz = 1
+    ihiz = 4
+    nh = nw
+    nv = n
+    lwork = n * n
+    H = (0.0d0, 0.0d0)
+    Z = (0.0d0, 0.0d0)
+    SH = (0.0d0, 0.0d0)
+    V = (0.0d0, 0.0d0)
+    T = (0.0d0, 0.0d0)
+    WV = (0.0d0, 0.0d0)
+    WORK = (0.0d0, 0.0d0)
+    H(1,1) = (5.0d0, 0.0d0)
+    H(1,2) = (2.0d0, 1.0d0)
+    H(1,3) = (0.5d0, 0.0d0)
+    H(1,4) = (0.25d0, 0.0d0)
+    H(2,1) = (1.0d0, 0.0d0)
+    H(2,2) = (4.0d0, 0.0d0)
+    H(2,3) = (1.5d0, 0.0d0)
+    H(2,4) = (0.75d0, -0.25d0)
+    H(3,4) = (1.0d0, 0.0d0)
+    if (icase == 1) then
+      H(3,2) = (0.5d0, 0.0d0)
+      H(3,3) = (3.0d0, 0.0d0)
+      H(4,3) = dcmplx(2.0d0**(-52), 0.0d0)
+      H(4,4) = (1.0d0, 0.0d0)
+    else
+      H(3,2) = dcmplx(2.0d0**(-53), 2.0d0**(-53))
+      H(3,3) = (0.5d0, 0.5d0)
+      H(4,3) = (0.0d0, 0.0d0)
+      H(4,4) = (2.0d0, 1.0d0)
+    end if
+    do i = 1, n
+      Z(i,i) = (1.0d0, 0.0d0)
+    end do
+    call ZLAQR3(.TRUE., .TRUE., n, ktop, kbot, nw, H, ldh, iloz, ihiz, &
+                 Z, ldz, ns, nd, SH, V, ldv, nh, T, ldt, nv, WV, ldwv, &
+                 WORK, lwork)
+    write(tname, '(A,I0)') 'deflation_boundary_', icase
+    call begin_test(trim(tname))
+    call print_int('n', n)
+    call print_int('ns', ns)
+    call print_int('nd', nd)
+    do j = 1, n
+      do i = 1, n
+        Hpk((j-1)*n + i) = H(i,j)
+        Zpk((j-1)*n + i) = Z(i,j)
+      end do
+    end do
+    call print_array('H', Hpk_r, 2*n*n)
+    call print_array('Z', Zpk_r, 2*n*n)
+    call print_array('SH', SH_r, 2*n)
+    call end_test()
+  end do
 
 end program

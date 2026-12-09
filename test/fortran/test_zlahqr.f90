@@ -10,7 +10,7 @@ program test_zlahqr
   double precision :: Htmp(2*NMAX*NMAX), Ztmp(2*NMAX*NMAX)
   integer :: info, n, ilo, ihi, ldh, ldz, iloz, ihiz
   integer :: i, j
-  double precision :: zero, nz
+  double precision :: zero, nz, ep
 
   ldh = NMAX
   ldz = NMAX
@@ -630,6 +630,148 @@ program test_zlahqr
                Z, ldz, info)
 
   call begin_test('complex_subdiagonal_4x4')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  ! ==================================================================
+  ! Tests: real matrices whose H(K,K-1) passes |H(K,K-1)| <= ULP*TST
+  ! and lands on, or within a rounding of, the Ahues-Tisseur deflation
+  ! test (AB, BA, AA, BB) on the first iteration.
+  ! ==================================================================
+  ep = epsilon(1.0d0)
+  n = 3
+  ilo = 1
+  ihi = 3
+  iloz = 1
+  ihiz = 3
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+  H(1,1) = dcmplx(4.0d0, 0.0d0)
+  H(1,2) = dcmplx(3.0d0, 0.0d0)
+  H(1,3) = dcmplx(2.0d0, 0.0d0)
+  H(2,1) = dcmplx(1.0d0, 0.0d0)
+  H(2,2) = dcmplx(1.0d0 + ep, 0.0d0)
+  H(2,3) = dcmplx(ep, 0.0d0)
+  H(3,2) = dcmplx(ep, 0.0d0)
+  H(3,3) = dcmplx(1.0d0, 0.0d0)
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+  call begin_test('deflation_tie_3x3')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  n = 4
+  ilo = 1
+  ihi = 4
+  iloz = 1
+  ihiz = 4
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+  H(1,1) = dcmplx(8.0d0, 0.0d0)
+  H(1,2) = dcmplx(8.0d0, 0.0d0)
+  H(1,3) = dcmplx(8.0d0, 0.0d0)
+  H(1,4) = dcmplx(0.25d0, 0.0d0)
+  H(2,1) = dcmplx(1.5d0, 0.0d0)
+  H(2,2) = dcmplx(1.5d0, 0.0d0)
+  H(2,3) = dcmplx(4.0d0, 0.0d0)
+  H(3,2) = dcmplx(ep/4, 0.0d0)
+  H(3,3) = dcmplx(1.0d0, 0.0d0)
+  H(3,4) = dcmplx(4.0d0, 0.0d0)
+  H(4,3) = dcmplx(8.0d0, 0.0d0)
+  H(4,4) = dcmplx(1.5d0, 0.0d0)
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+  call begin_test('deflation_near_tie_a')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  n = 4
+  ilo = 1
+  ihi = 4
+  iloz = 1
+  ihiz = 4
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+  H(1,1) = dcmplx(1.5d0, 0.0d0)
+  H(1,2) = dcmplx(2.0d0, 0.0d0)
+  H(1,3) = dcmplx(0.25d0, 0.0d0)
+  H(1,4) = dcmplx(1.0d0, 0.0d0)
+  H(2,1) = dcmplx(4.0d0, 0.0d0)
+  H(2,2) = dcmplx(-3.0d0, 0.0d0)
+  H(2,3) = dcmplx(1.0d0, 0.0d0)
+  H(2,4) = dcmplx(ep, 0.0d0)
+  H(3,2) = dcmplx(4*ep, 0.0d0)
+  H(3,3) = dcmplx(1.0d0, 0.0d0)
+  H(4,3) = dcmplx(0.25d0, 0.0d0)
+  H(4,4) = dcmplx(2.0d0, 0.0d0)
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+  call begin_test('deflation_near_tie_b')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
+  n = 4
+  ilo = 1
+  ihi = 4
+  iloz = 1
+  ihiz = 4
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+  H(1,1) = dcmplx(0.25d0, 0.0d0)
+  H(1,2) = dcmplx(0.25d0, 0.0d0)
+  H(1,3) = dcmplx(1.5d0, 0.0d0)
+  H(1,4) = dcmplx(0.25d0, 0.0d0)
+  H(2,1) = dcmplx(8.0d0, 0.0d0)
+  H(2,2) = dcmplx(2.0d0 + 4*ep, 0.0d0)
+  H(2,3) = dcmplx(2*ep, 0.0d0)
+  H(3,2) = dcmplx(4*ep, 0.0d0)
+  H(3,3) = dcmplx(2.0d0, 0.0d0)
+  H(3,4) = dcmplx(0.25d0, 0.0d0)
+  H(4,3) = dcmplx(0.25d0, 0.0d0)
+  H(4,4) = dcmplx(4.0d0, 0.0d0)
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+  call begin_test('deflation_near_tie_c')
   call print_int('info', info)
   call print_int('n', n)
   call print_array('w', W_r, 2*n)

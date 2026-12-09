@@ -65,23 +65,40 @@ that NaN propagates there.
 
 ## Cost of the helpers
 
-Measured 2026-12-09 (Node 24, arm64), with the helpers against `Math.min`
-and `Math.max` on the same input, results bit-identical:
+The helpers cost nothing once V8 inlines them: the NaN tests are never
+taken, so they predict perfectly, and `Math.min`/`Math.max` compile to a
+single branchless instruction. Measured 2026-12-09 (Node 24, arm64), helpers
+against the builtins on the same input, results bit-identical: `dlatrs`
+1.00–1.07×, `dstebz` 1.00–1.01× at N = 10, 100, 1000.
 
-| Routine | N = 10 | N = 100 | N = 1000 |
-| --- | --- | --- | --- |
-| `dlatrs` | 1.04× | 1.07× | 1.00× |
-| `dstebz` | 1.00× | 1.00× | 1.01× |
-| `dlasq1` (helpers in the `dlasq5` and `dlasq6` sweeps) | 1.17× | 1.57× | 1.77× |
-| `dlasq1` (builtins in those sweeps, helpers elsewhere) | 1.07× | 1.07× | 1.03× |
+They are not always inlined. TurboFan always inlines a function of at most
+27 bytes of bytecode (`--max-inlined-bytecode-size-small`); anything larger
+draws on a budget of 920 bytes per optimized function
+(`--max-inlined-bytecode-size-cumulative`), spent hottest call site first,
+and small functions count against it too. `maxnum`/`minnum` are 54 bytes.
+`dlasq5` read and wrote `Z` through 1-based accessor closures (`Z( k )`,
+`setZ( k, v )`) at 80 call sites; inlining those used up the budget, and
+`--trace-turbo-inlining` shows `minnum` considered at every sweep site and
+inlined at none. `dlasq1`, N = 1000:
 
-Rewriting the helper (self-comparison, comparing first, selecting before
-the builtin, fixing up after it) did not close the gap in `dlasq1`. The
-per-element DMIN/EMIN updates in the `dlasq5` dqds sweep are therefore the
-expected exception: they keep the builtins, listed in
-`test/minmax-builtin.json`, with a note in the module README. That module is
-converted with the rest of ticket 0058; the other `dlasq5` sites and every
-other `dqds` routine use the helpers.
+| `dlasq5` | `Math.min` | `minnum` |
+| --- | --- | --- |
+| accessor closures | 31.7 ms | 55.5 ms |
+| accessor closures, cumulative budget raised to 20000 | 19.2 ms | 21.0 ms |
+| direct indexing (`z[ oz + ( k * strideZ ) ]`) | 21.0 ms | 20.3 ms |
+
+Rewriting the helper body does not help: `Number.isNaN` or `x !== x`,
+nested ternaries, testing the arguments before or after `Math.min` all
+measured within noise (all over 27 bytes). The only form under 27 bytes,
+`( y < x || x !== x ) ? y : x`, is inlined but measured 44 ms, since its
+data-dependent branch mispredicts in the sweep, and it returns +0 for
+`minnum( +0, -0 )`. So the fix is in the caller: the dqds routines
+(`dlasq2`–`dlasq6`) index `z` directly, and use the helpers at every site.
+`dlasq1` then runs in 18.8 ms at N = 1000, against 39.1 ms before.
+
+When a helper measures slower in a routine, check `--trace-turbo-inlining`
+for the routine before reaching for the exception: in this corpus the cause
+was budget spent on accessor closures.
 
 ## How it is checked
 
@@ -99,3 +116,13 @@ reported; the coverage gate is what makes sites reached.
 node bin/minmax-sites.mjs <routine> --json > sites.json
 node bin/codemod-minmax.mjs sites.json
 ```
+
+The check has two blind spots, and both bit this sweep. It only sees calls
+that some test reaches with a non-integer argument, so a float MAX/MIN that
+no test reaches is never flagged; and it only sees `Math.max(`/`Math.min(`
+written as calls, so it fails any other reference to them (an alias such as
+`const max = Math.max;` hid 73 sites in 27 modules). Neither catches a
+maximum written as a comparison (`if ( x > s ) { s = x; }`). When converting
+a routine, list the reference's floating-point MAX/MIN and check each one's
+translation by hand, then add a reference test that reaches it (ticket 0058
+lists the routines still to audit).

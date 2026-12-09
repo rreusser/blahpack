@@ -8,7 +8,8 @@ program test_dlaqr2
   double precision :: WORK(2000)
   integer :: N, KTOP, KBOT, NW, NS, ND, ILOZ, IHIZ, NH, NV, LWORK
   logical :: WANTT, WANTZ
-  integer :: i, j
+  integer :: i, j, icase
+  character(len=32) :: tname
 
   ! ---- Test 1: 6x6 upper Hessenberg, NW=3, expect deflation ----
   ! Zero every array first, so nothing printed comes from uninitialized
@@ -510,5 +511,58 @@ program test_dlaqr2
   call print_array('SR', SR, N)
   call print_array('SI', SI, N)
   call end_test()
+
+  ! ---- Deflation tests at their boundaries (|spike| = ULP*FOO exactly) ----
+  ! N = 4, KTOP = 1, KBOT = 4. Case 1: NW = 1, |H(4,3)| = ULP*|H(4,4)|.
+  ! Case 2: NW = 2, the window H(3:4,3:4) is upper triangular, so its
+  ! Schur vectors are the identity and the last test is
+  ! |H(3,2)| = ULP*|H(3,3)|. Case 3: NW = 2, the window is a standardized
+  ! 2-by-2 block (equal diagonal, off-diagonals of opposite sign), so its
+  ! Schur vectors are the identity and |H(3,2)| = ULP*FOO with
+  ! FOO = |T(2,2)| + SQRT(|T(2,1)|)*SQRT(|T(1,2)|) = 4.
+  do icase = 1, 3
+    SR = 0.0d0; SI = 0.0d0
+    N = 4
+    KTOP = 1
+    KBOT = 4
+    WANTT = .true.
+    WANTZ = .true.
+    ILOZ = 1
+    IHIZ = 4
+    NH = 4
+    NV = 4
+    LWORK = 2000
+    H = 0.0d0
+    H(1,1) = 5.0d0; H(1,2) = 2.0d0; H(1,3) = 0.5d0; H(1,4) = 0.25d0
+    H(2,1) = 1.0d0; H(2,2) = 4.0d0; H(2,3) = 1.5d0; H(2,4) = 0.75d0
+    if (icase == 1) then
+      NW = 1
+      H(3,2) = 0.5d0; H(3,3) = 3.0d0; H(3,4) = 1.0d0
+      H(4,3) = 2.0d0**(-52); H(4,4) = 1.0d0
+    else if (icase == 2) then
+      NW = 2
+      H(3,2) = 2.0d0**(-52); H(3,3) = 1.0d0; H(3,4) = 1.0d0
+      H(4,3) = 0.0d0; H(4,4) = 2.0d0
+    else
+      NW = 2
+      H(3,2) = 2.0d0**(-50); H(3,3) = 2.0d0; H(3,4) = -4.0d0
+      H(4,3) = 1.0d0; H(4,4) = 2.0d0
+    end if
+    Z = 0.0d0
+    do i = 1, N
+      Z(i,i) = 1.0d0
+    end do
+    call DLAQR2(WANTT, WANTZ, N, KTOP, KBOT, NW, H, MAXN, ILOZ, IHIZ, &
+                Z, MAXN, NS, ND, SR, SI, V, MAXN, NH, T, MAXN, NV, WV, MAXN, WORK, LWORK)
+    write(tname, '(A,I0)') 'deflation_boundary_', icase
+    call begin_test(trim(tname))
+    call print_int('ns', NS)
+    call print_int('nd', ND)
+    call print_matrix('H', H, MAXN, N, N)
+    call print_matrix('Z', Z, MAXN, N, N)
+    call print_array('SR', SR, N)
+    call print_array('SI', SI, N)
+    call end_test()
+  end do
 
 end program

@@ -193,4 +193,26 @@ program test_dtgsna
   call print_array('DIF', DIF, N)
   call end_test()
 
+  ! ==========================================================================
+  ! Ticket 0058: 2x2 block (complex pair 1 +/- 0.01i) at the top, job='V',
+  ! howmny='A': DIF(KS) = MIN( MAX( ONE, ALPRQT )*DIF(KS), COND ) for the
+  ! pair, where COND (small for a nearly real pair) is the smaller.
+  ! ==========================================================================
+  N = 3
+  A = 0.0d0; B = 0.0d0; VL = 0.0d0; VR = 0.0d0
+  A(1,1) = 1.0d0; A(1,2) = 1.0d0; A(1,3) = 0.1d0
+  A(2,1) = -1.0d-4; A(2,2) = 1.0d0; A(2,3) = 0.2d0
+  A(3,3) = 2.0d0
+  B(1,1) = 1.0d0; B(1,3) = 0.05d0
+  B(2,2) = 1.0d0; B(2,3) = 0.1d0
+  B(3,3) = 1.5d0
+  S = 0.0d0; DIF = 0.0d0
+  call DTGSNA('V', 'A', SELCT, N, A, MAXN, B, MAXN, VL, MAXN, VR, MAXN, &
+              S, DIF, MAXN, M, WORK, 500, IWORK, INFO)
+  call begin_test('pair_vec_all')
+  call print_int('info', INFO)
+  call print_int('M', M)
+  call print_array('DIF', DIF, N)
+  call end_test()
+
 end program

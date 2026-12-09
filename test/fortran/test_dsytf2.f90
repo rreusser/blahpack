@@ -145,4 +145,48 @@ program test_dsytf2
   call print_int('info', info)
   call end_test()
 
+  ! Pivot decided by the off-column part of ROWMAX: at the first step the
+  ! largest entry of row IMAX lies outside the column being eliminated
+  ! (A(2,3) for UPLO='U', A(3,2) for UPLO='L'), so ROWMAX = 10
+  ! selects a 2x2 pivot, where the in-column part alone (ROWMAX = 1) would
+  ! select a 1x1 pivot. UPLO='L' is the same matrix with rows and columns
+  ! reversed.
+  a = 0.0d0
+  a(1) = 2.0d0
+  a(5) = 0.5d0
+  a(6) = 3.0d0
+  a(9) = 0.2d0
+  a(10) = 10.0d0
+  a(11) = 1.0d0
+  a(13) = 0.3d0
+  a(14) = 0.4d0
+  a(15) = 1.0d0
+  a(16) = 0.01d0
+  ipiv = 0
+  call dsytf2('U', 4, a, 4, ipiv, info)
+  call begin_test('4x4_offcol_rowmax_upper')
+  call print_array('a', a, 16)
+  call print_int_array('ipiv', ipiv, 4)
+  call print_int('info', info)
+  call end_test()
+
+  a = 0.0d0
+  a(1) = 0.01d0
+  a(2) = 1.0d0
+  a(3) = 0.4d0
+  a(4) = 0.3d0
+  a(6) = 1.0d0
+  a(7) = 10.0d0
+  a(8) = 0.2d0
+  a(11) = 3.0d0
+  a(12) = 0.5d0
+  a(16) = 2.0d0
+  ipiv = 0
+  call dsytf2('L', 4, a, 4, ipiv, info)
+  call begin_test('4x4_offcol_rowmax_lower')
+  call print_array('a', a, 16)
+  call print_int_array('ipiv', ipiv, 4)
+  call print_int('info', info)
+  call end_test()
+
 end program

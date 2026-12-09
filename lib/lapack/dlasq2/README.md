@@ -2,7 +2,7 @@
 
 # dlasq2
 
-> Computes all the eigenvalues of the symmetric positive definite tridiagonal.
+> Computes all the eigenvalues of the symmetric positive definite tridiagonal matrix associated with the qd array Z.
 
 <section class="usage">
 
@@ -19,6 +19,8 @@ Takes a storage layout (`order`) and leading dimensions, like CBLAS/LAPACKE.
 ```js
 dlasq2( N, z, strideZ ) → integer
 ```
+
+Computes all the eigenvalues of the symmetric positive definite tridiagonal.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -47,6 +49,8 @@ Takes explicit strides and offsets for every array. Use it for views, sub-matric
 ```js
 dlasq2.strided( N, z, strideZ, offsetZ ) → info: integer
 ```
+
+Computes all the eigenvalues of the symmetric positive definite tridiagonal.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -122,6 +126,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlasq2()` corresponds to the reference LAPACK routine [`DLASQ2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasq2.f).
+
+### Known divergence from the reference implementation
+
+-   On the INFO = 2 exit (the dqds iteration limit reached), the routine adds the shift back and repacks the qd array. With several unfinished blocks, the reference repeats this restore pass over the same block, and if a negative split marker under that block stops its search for the previous block, it repeats the pass forever. Where the reference would repeat forever, this routine stops and returns INFO = 2 with the state after the passes the reference makes before it starts repeating. On every INFO = 2 exit where the reference returns, the results match it bit for bit (ticket 0059).
 
 </section>
 

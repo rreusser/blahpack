@@ -186,6 +186,32 @@ program test_zposvx
   call print_char('equed', equed)
   call end_test()
 
+  ! FACT='F' with EQUED='Y': factor and scale with FACT='E' first, then
+  ! solve with the saved A (now diag(S)*A*diag(S)), AF and S. SCOND is
+  ! computed from S, and FERR is divided by it.
+  n = 3
+  nrhs = 1
+  a = (0.0d0, 0.0d0)
+  a(1) = (100.0d0, 0.0d0);    a(4) = (1.0d0, 1.0d0);       a(7) = (0.1d0, 0.0d0)
+  a(2) = (1.0d0, -1.0d0);     a(5) = (1.0d0, 0.0d0);       a(8) = (0.05d0, 0.05d0)
+  a(3) = (0.1d0, 0.0d0);      a(6) = (0.05d0, -0.05d0);    a(9) = (0.01d0, 0.0d0)
+  b(1) = (101.1d0, 1.0d0); b(2) = (1.05d0, -0.95d0); b(3) = (0.16d0, -0.05d0)
+  equed = 'N'
+  call zposvx('E', 'U', n, nrhs, a, n, af, n, equed, s, b, n, x, n, &
+              rcond, ferr, berr, work, rwork, info)
+  b(1) = (1.0d0, 2.0d0); b(2) = (2.0d0, -1.0d0); b(3) = (3.0d0, 0.5d0)
+  call zposvx('F', 'U', n, nrhs, a, n, af, n, equed, s, b, n, x, n, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('fact_F_equed_Y')
+  call print_array('x', x_r, 2*n)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, nrhs)
+  call print_array('berr', berr, nrhs)
+  call print_int('info', info)
+  call print_char('equed', equed)
+  call print_array('s', s, n)
+  call end_test()
+
   ! Signed zeros (ticket 0152): gfortran forms S(I)*B(I,J) and S(I)*X(I,J)
   ! with a real S(I) as complex products ( S(I), +0 )*B(I,J). A = I with the
   ! factor -I, already equilibrated and factored (FACT = 'F'), so the solve

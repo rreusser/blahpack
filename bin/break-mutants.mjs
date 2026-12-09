@@ -38,6 +38,7 @@
 * Usage:
 *   node bin/break-mutants.mjs <routine> [<routine> ...]
 *   node bin/break-mutants.mjs --changed [--base <ref>] --check   CI: modules
+*   node bin/break-mutants.mjs --changed <routine> ... --check   the same, limited to the named routines
 *                    changed since the merge-base with <ref> (default origin/main)
 *   node bin/break-mutants.mjs --all
 *   node bin/break-mutants.mjs --json <routine> ...

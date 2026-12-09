@@ -219,4 +219,28 @@ program test_dgbequ
   call print_int('info', info)
   call end_test()
 
+  ! Test: 4x4 band (KL=1, KU=1) whose unused band slots (top-left and
+  ! bottom-right corners of the LDAB x N array) hold 50, which the reference
+  ! never reads: the row and column loops stop at row MIN( J+KL, M ).
+  m = 4
+  n = 4
+  kl = 1
+  ku = 1
+  ldab = kl + ku + 1
+  ab = 50.0d0
+  ab(2) = 2.0d0; ab(3) = -1.0d0
+  ab(4) = 3.0d0; ab(5) = 4.0d0; ab(6) = 0.5d0
+  ab(7) = -2.0d0; ab(8) = 6.0d0; ab(9) = 1.5d0
+  ab(10) = 0.25d0; ab(11) = 3.0d0
+  call dgbequ(m, n, kl, ku, ab, ldab, r, c, rowcnd, colcnd, amax, info)
+  call begin_test('junk_corners')
+  call print_array('ab', ab, ldab*n)
+  call print_array('r', r, m)
+  call print_array('c', c, n)
+  call print_scalar('rowcnd', rowcnd)
+  call print_scalar('colcnd', colcnd)
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
 end program

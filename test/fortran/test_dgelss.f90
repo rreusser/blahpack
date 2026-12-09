@@ -170,4 +170,87 @@ program test_dgelss
   call print_int('info', info)
   call end_test()
 
+  ! ============================================================
+  ! Rank threshold cases (ticket 0058): RCOND < 0 uses EPS*S(1),
+  ! so a singular value between SFMIN and EPS*S(1) is dropped.
+  ! ============================================================
+
+  ! Path 1 (M >= N, no QR), RCOND < 0, singular value 1e-20
+  A = 0.0d0
+  B = 0.0d0
+  A(1) = 1.0d0; A(2) = 3.0d0; A(4) = 2.0d0; A(5) = 4.0d0; A(9) = 1.0d-20
+  B(1) = 1.0d0; B(2) = 2.0d0; B(3) = 3.0d0
+  call dgelss(3, 3, 1, A, 3, B, 3, S, -1.0d0, rank, WORK, lwork, info)
+  call begin_test('path1_rcond_neg_tiny_sv')
+  call print_array('x', B, 3)
+  call print_array('s', S, 3)
+  call print_int('rank', rank)
+  call print_int('info', info)
+  call end_test()
+
+  ! Path 2 (N >= MNTHR, LQ first), RCOND >= 0
+  A = 0.0d0
+  B = 0.0d0
+  A(1) = 1.0d0; A(3) = 1.0d0
+  A(4) = 1.0d0; A(6) = 1.0d0
+  B(1) = 2.0d0; B(2) = 4.0d0
+  call dgelss(2, 6, 1, A, 2, B, 6, S, 1.0d-3, rank, WORK, lwork, info)
+  call begin_test('path2_rcond_pos')
+  call print_array('x', B, 6)
+  call print_array('s', S, 2)
+  call print_int('rank', rank)
+  call print_int('info', info)
+  call end_test()
+
+  ! Path 2, RCOND < 0, singular value ~1e-20
+  A = 0.0d0
+  B = 0.0d0
+  A(1) = 1.0d0; A(5) = 1.0d0
+  A(4) = 1.0d-20; A(8) = 1.0d-20
+  B(1) = 2.0d0; B(2) = 4.0d0
+  call dgelss(2, 6, 1, A, 2, B, 6, S, -1.0d0, rank, WORK, lwork, info)
+  call begin_test('path2_rcond_neg_tiny_sv')
+  call print_array('x', B, 6)
+  call print_array('s', S, 2)
+  call print_int('rank', rank)
+  call print_int('info', info)
+  call end_test()
+
+  ! Path 3 (M < N < MNTHR, direct bidiagonalization), RCOND >= 0
+  A = 0.0d0
+  B = 0.0d0
+  do i = 1, 20
+    A(i) = dble(mod(i*7, 11) - 5)
+  end do
+  A(1) = A(1) + 10.0d0; A(6) = A(6) + 10.0d0
+  A(11) = A(11) + 10.0d0; A(16) = A(16) + 10.0d0
+  B(1) = 1.0d0; B(2) = 2.0d0; B(3) = 3.0d0; B(4) = 4.0d0
+  call dgelss(4, 5, 1, A, 4, B, 5, S, 1.0d-3, rank, WORK, lwork, info)
+  call begin_test('path3_rcond_pos')
+  call print_array('x', B, 5)
+  call print_array('s', S, 4)
+  call print_int('rank', rank)
+  call print_int('info', info)
+  call end_test()
+
+  ! Path 3, RCOND < 0, last row scaled by 1e-20
+  A = 0.0d0
+  B = 0.0d0
+  do i = 1, 20
+    A(i) = dble(mod(i*7, 11) - 5)
+  end do
+  A(1) = A(1) + 10.0d0; A(6) = A(6) + 10.0d0
+  A(11) = A(11) + 10.0d0; A(16) = A(16) + 10.0d0
+  do i = 4, 20, 4
+    A(i) = A(i) * 1.0d-20
+  end do
+  B(1) = 1.0d0; B(2) = 2.0d0; B(3) = 3.0d0; B(4) = 4.0d0
+  call dgelss(4, 5, 1, A, 4, B, 5, S, -1.0d0, rank, WORK, lwork, info)
+  call begin_test('path3_rcond_neg_tiny_sv')
+  call print_array('x', B, 5)
+  call print_array('s', S, 4)
+  call print_int('rank', rank)
+  call print_int('info', info)
+  call end_test()
+
 end program

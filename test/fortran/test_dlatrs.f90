@@ -462,6 +462,12 @@ program test_dlatrs
       1.0d0 /), &
     (/ 1.0d0, 2.0d0, 3.0d0, &
       4.0d0 /))
+  ! NORMIN = 'Y' with a CNORM that understates column 3 (0, while
+  ! |A(2,3)| = 2**500) and states 2**480 for column 2: GROW = 1/(1+2**480) >
+  ! SMLNUM takes the unscaled solve, which the careful solve would rescale.
+  call run_given('185-del-grow', 'U', 'N', 'U', 'Y', 3, &
+    (/ 1.0d0, 0.0d0, 0.0d0, 1.0d0, 1.0d0, 0.0d0, 0.0d0, 2.0d0**500, 1.0d0 /), &
+    (/ 0.0d0, 0.0d0, 1.0d0 /), (/ 0.0d0, 2.0d0**480, 0.0d0 /))
 
 contains
 

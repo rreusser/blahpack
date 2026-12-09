@@ -10,6 +10,24 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
+- `dbdsqr`, `dgbequ`, `dgebal`, `dgelss`, `dgerfs`, `dggbal`, `dggevx`,
+  `dgsvj0`, `dgsvj1`, `dgtrfs`, `dhgeqz`, `dla_gbrpvgrw`, `dlaebz`,
+  `dlaed6`, `dlaein`, `dlaexc`, `dlag2`, `dlagtf`, `dlagts`, `dlagv2`,
+  `dlahqr`, `dlaqr2`, `dlaqr5`, `dlarrb`, `dlarrd`, `dlarrf`, `dlarrj`,
+  `dlarrk`, `dlasq2`, `dlasq3`, `dlasq4`, `dlasq5`, `dlasq6`, `dlatbs`,
+  `dlatps`, `dlatrs`, `dlatrs3`, `dpbrfs`, `dposvx`, `dpprfs`, `dsptrf`,
+  `dstebz`, `dstein`, `dsytf2`, `dtbrfs`, `dtgevc`, `dtgsna`, `dtprfs`,
+  `dtrrfs`, `zbdsqr`, `zgbequ`, `zgebal`, `zgelss`, `zgerfs`, `zggbal`,
+  `zgsvj0`, `zgsvj1`, `zhetf2`, `zhgeqz`, `zhptrf`, `zla_gbrpvgrw`,
+  `zla_gerfsx_extended`, `zlahqr`, `zlaqr2`, `zlaqr3`, `zlaqr5`, `zlargv`,
+  `zlatbs`, `zlatps`, `zlatrs`, `zpbrfs`, `zposvx`, `zpprfs`, `zppsvx`,
+  `zsptrf`, `zstein`, `zsyrfs`, `zsytf2`, `ztbrfs`, `ztprfs`, `ztrsna`: a
+  floating-point maximum or minimum with one NaN argument now returns the
+  other argument, as the reference compiled with gfortran on arm64 does;
+  before, it returned NaN. This completes the change listed above for the
+  remaining routines, including maxima and minima that were written as
+  comparisons. On input containing NaN these routines can take a different
+  branch and return different results.
 - `ddisna`, `dgbrfs`, `dgbsvx`, `dgeequ`, `dgetc2`, `dggev`, `dggsvd3`,
   `dla_gerpvgrw`, `dla_porpvgrw`, `dla_syrpvgrw`, `dladiv`, `dlaed2`,
   `dlaic1`, `dlaln2`, `dlanv2`, `dlapy3`, `dlaqp2`, `dlaqps`, `dlaqtr`,
@@ -105,6 +123,21 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dlasq2`: when the dqds iteration limit was reached (`info = 2`) with
+  several unfinished blocks, the pass that adds the shift back processed a
+  different block from the reference, so the returned array differed, and
+  when a split taken with a positive shift lay under the last block the call
+  never returned. It now restores the same block the reference does and
+  matches it bit for bit wherever the reference returns; where the reference
+  would repeat that pass forever, it stops and returns `info = 2`. Callers
+  of `dlasq1`, `dbdsqr` and `zbdsqr` could see this when the iteration limit
+  was reached.
+- `dlasq5`, `dlasq6`: with `n0 <= i0 + 1` (nothing to transform) they set
+  `dmin`, `dmin1`, `dmin2`, `dn`, `dnm1` and `dnm2` to 0, where the
+  reference leaves them unchanged; `dlasq5` with `ieee = false` did the same
+  with the outputs it had not reached when it returned early on a negative
+  `d`. Through it, `dlasq3` with `ieee = false` could return 0 for `dmin2`,
+  `dn`, `dn1` and `dn2` instead of the values it had.
 - `dgges`, `zgges`: when the QZ iteration failed (`info` from 1 to
   `N+1`), they went on to unscale `A`, `B` and the eigenvalues and, with
   `sort = 'sort'`, called `selctg` and recounted `sdim`, so `sdim` could be
@@ -373,3 +406,9 @@ an entry: [docs/changelog.md](docs/changelog.md).
   does. Results that were one ulp off now match; through the norm, `ztrsyl`
   with a nearly singular system (`info = 1`) could return a solution that
   differed from the reference by several percent.
+
+### Performance
+
+- `dlasq2`, `dlasq3`, `dlasq4`, `dlasq5`, `dlasq6` (and through them
+  `dlasq1`): about twice as fast; `dlasq1` with N = 1000 went from 39 ms to
+  19 ms. Results are unchanged.

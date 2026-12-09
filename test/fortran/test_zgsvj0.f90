@@ -215,6 +215,42 @@ program test_zgsvj0
     call runv(trim(pfxn(nsw))//'gs_first_else', 'V', 9, 9, 0)
     keepsva = .false.
   end do
+  ! Fast rotations (|THETA| > BIGTHETA) that change AAPP: a column of norm
+  ! 1 against one of norm 1e9 with |cosine| 0.6, the first held in place by
+  ! an overstated SVA on entry; in the diagonal block, then off the diagonal
+  nsw = 1
+  aa = (0.0d0, 0.0d0); dd = (1.0d0, 0.0d0)
+  aa(1) = (1.0d0, 0.0d0); aa(4) = (0.0d0, 6.0d8); aa(5) = (8.0d8, 0.0d0)
+  ss(1) = 1.0d300; ss(2) = 1.0d9
+  keepsva = .true.
+  call runv('ref1_fast_diag', 'V', 3, 2, 0)
+  aa = (0.0d0, 0.0d0); dd = (1.0d0, 0.0d0)
+  do j = 0, 7
+    aa(j*9 + j + 1) = (1.0d0, 0.0d0)
+  end do
+  aa(73) = (0.0d0, 6.0d8); aa(81) = (8.0d8, 0.0d0)
+  ss(1:8) = 1.0d300; ss(9) = 1.0d9
+  call runv('ref1_fast_offdiag', 'V', 9, 9, 0)
+  keepsva = .false.
+  ! The convergence test with MXAAPQ < SQRT(N)*TOL but N*MXAAPQ*MXSINJ >=
+  ! TOL, so that MXSINJ (from a rotation's SN) decides it: the run stops at
+  ! NSWEEP (INFO = NSWEEP-1) rather than converging; in the diagonal block,
+  ! then off the diagonal
+  tol = 0.5d0; nsw = 2
+  call gen(3, 3, 19); dd = (1.0d0, 0.0d0)
+  call runv('ref2_conv_sn_diag', 'V', 3, 3, 0)
+  call gen(12, 9, 7); dd = (1.0d0, 0.0d0)
+  call runv('ref2_conv_sn_offdiag', 'V', 12, 9, 0)
+  ! ... and with MXSINJ from a fast rotation's T, which needs
+  ! N**1.5*|T| >= 1 with |T| < SQRT(EPS)/2: EPS = 0.04 (an argument of
+  ! ZGSVJ0) makes BIGTHETA = 5; in the diagonal block, then off the diagonal
+  eps = 4.0d-2; tol = 0.15d0; nsw = 2
+  call gen(6, 5, 6); dd = (1.0d0, 0.0d0)
+  call runv('ref2_conv_t_diag', 'V', 6, 5, 0)
+  tol = 0.3d0; nsw = 3
+  call gen(9, 9, 0); dd = (1.0d0, 0.0d0)
+  call runv('ref3_conv_t_offdiag', 'V', 9, 9, 0)
+  eps = 2.220446049250313d-16; tol = 1.0d-13; nsw = 30
 
 contains
 
@@ -299,6 +335,7 @@ contains
     call print_int('ldv', ldvv)
     call print_int('nsweep', nsw)
     call print_scalar('tol', tol)
+    if (eps /= 2.220446049250313d-16) call print_scalar('eps', eps)
     call pz('a0', a0, mm*nn)
     call pz('d0', d0, nn)
     call print_array('sva0', s0, nn)

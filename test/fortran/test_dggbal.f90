@@ -470,4 +470,27 @@ program test_dggbal
   call print_matrix('b', b, MAXN, n, n)
   call end_test()
 
+  ! Row of B with a near-overflow entry (ticket 0058): the upper bound
+  ! LSFMAX-LRAB on the row scaling exponent is set by B's largest entry.
+  n = 2
+  a = 0.0d0
+  b = 0.0d0
+  a(1,1) = 2.0d0**100
+  a(1,2) = 2.0d0**(-800)
+  a(2,2) = 2.0d0**600
+  b(2,1) = 1.0d0
+  b(1,2) = 2.0d0**1000
+  lscale = 0.0d0
+  rscale = 0.0d0
+  call dggbal('S', n, a, MAXN, b, MAXN, ilo, ihi, lscale, rscale, work, info)
+  call begin_test('job_s_row_max_in_b')
+  call print_int('info', info)
+  call print_int('ilo', ilo)
+  call print_int('ihi', ihi)
+  call print_array('lscale', lscale, n)
+  call print_array('rscale', rscale, n)
+  call print_matrix('a', a, MAXN, n, n)
+  call print_matrix('b', b, MAXN, n, n)
+  call end_test()
+
 end program

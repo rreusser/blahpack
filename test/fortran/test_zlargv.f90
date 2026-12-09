@@ -266,6 +266,18 @@ program test_zlargv
   call print_bits('c', c, 13)
   call end_test()
 
+  ! Test: |F|**2 equals MAX(|G|**2, 1)*SAFMIN exactly: F = 2**-511, G = (0.5, 0.5),
+  ! so F2 = 2**-1022 = SAFMIN; the .LE. test takes the "F very small" branch
+  x = (0.0d0, 0.0d0); y = (0.0d0, 0.0d0); c = 0.0d0
+  x(1) = dcmplx(2.0d0**(-511), 0.0d0)
+  y(1) = (0.5d0, 0.5d0)
+  call zlargv(1, x, 1, y, 1, c, 1)
+  call begin_test('f2_equals_safmin')
+  call print_bits('x', x_r, 2)
+  call print_bits('y', y_r, 2)
+  call print_bits('c', c, 1)
+  call end_test()
+
 contains
 
   subroutine print_bits(name, arr, n)

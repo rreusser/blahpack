@@ -491,6 +491,29 @@ program test_zggbal
   call print_cmatrix('b', b_r, MAXN, n, n)
   call end_test()
 
+  ! Row of B with a near-overflow entry (ticket 0058): the upper bound
+  ! LSFMAX-LRAB on the row scaling exponent is set by B's largest entry.
+  n = 2
+  a = (0.0d0, 0.0d0)
+  b = (0.0d0, 0.0d0)
+  a(1,1) = dcmplx(2.0d0**100, 0.0d0)
+  a(1,2) = dcmplx(0.0d0, 2.0d0**(-800))
+  a(2,2) = dcmplx(2.0d0**600, 0.0d0)
+  b(2,1) = (1.0d0, 0.0d0)
+  b(1,2) = dcmplx(0.0d0, 2.0d0**1000)
+  lscale = 0.0d0
+  rscale = 0.0d0
+  call zggbal('S', n, a, MAXN, b, MAXN, ilo, ihi, lscale, rscale, work, info)
+  call begin_test('job_s_row_max_in_b')
+  call print_int('info', info)
+  call print_int('ilo', ilo)
+  call print_int('ihi', ihi)
+  call print_array('lscale', lscale, n)
+  call print_array('rscale', rscale, n)
+  call print_cmatrix('a', a_r, MAXN, n, n)
+  call print_cmatrix('b', b_r, MAXN, n, n)
+  call end_test()
+
 contains
   subroutine print_cmatrix(name, arr, lda_val, m_val, n_val)
     character(*), intent(in) :: name

@@ -117,3 +117,12 @@ test( 'runCorpus: a worker is killed only after the idle limit without a heartbe
 		fs.rmSync( path.join( CACHE, tool ), { 'recursive': true, 'force': true } );
 	}
 });
+
+test( 'selectRoutines: --changed with routine names keeps only those of the changed modules', () => {
+	const all = selectRoutines( [ '--changed' ], 'test' );
+	if ( all === null || all.length === 0 ) {
+		return;
+	}
+	assert.deepEqual( selectRoutines( [ '--changed', all[ 0 ], 'not_a_routine' ], 'test' ), [ all[ 0 ] ] );
+	assert.deepEqual( selectRoutines( [ '--changed', '--jobs', '4', all[ 0 ] ], 'test' ), [ all[ 0 ] ] );
+});

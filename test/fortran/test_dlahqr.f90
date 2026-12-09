@@ -7,6 +7,7 @@ program test_dlahqr
   integer, parameter :: LDZ = MAXN
   double precision :: H(LDH, MAXN), Z(LDZ, MAXN), WR(MAXN), WI(MAXN)
   integer :: INFO, i, j, N
+  double precision :: ep
 
   ! ---------------------------------------------------------------
   ! Test 1: 4x4 upper Hessenberg with real eigenvalues
@@ -224,6 +225,92 @@ program test_dlahqr
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_matrix('h', H, LDH, N, N)
+  call end_test()
+
+  ! ---------------------------------------------------------------
+  ! Test 11: the Ahues-Tisseur deflation test holds with equality.
+  ! H(3,2) = H(2,3) = e = ULP and H(2,2) - H(3,3) = e, so
+  ! BA*(AB/S) = ULP*(BB*(AA/S)) exactly and H(3,2) is deflated at once.
+  ! ---------------------------------------------------------------
+  N = 3
+  H = 0.0d0
+  H(1,1) = 4.0d0; H(1,2) = 3.0d0; H(1,3) = 2.0d0
+  H(2,1) = 1.0d0; H(2,2) = 1.0d0 + epsilon(1.0d0); H(2,3) = epsilon(1.0d0)
+  H(3,2) = epsilon(1.0d0); H(3,3) = 1.0d0
+  Z = 0.0d0
+  do i = 1, N
+    Z(i,i) = 1.0d0
+  end do
+  call DLAHQR(.TRUE., .TRUE., N, 1, N, H, LDH, WR, WI, 1, N, Z, LDZ, INFO)
+  call begin_test('deflation_tie_3x3')
+  call print_int('info', INFO)
+  call print_array('wr', WR, N)
+  call print_array('wi', WI, N)
+  call print_matrix('h', H, LDH, N, N)
+  call print_matrix('z', Z, LDZ, N, N)
+  call end_test()
+
+  ! ---------------------------------------------------------------
+  ! Tests 12-14: 4x4 matrices whose H(3,2) passes the first
+  ! deflation test (|H(3,2)| <= ULP*TST) and lands within a rounding
+  ! of the Ahues-Tisseur test (AB, BA, AA, BB), on either side.
+  ! ---------------------------------------------------------------
+  ep = epsilon(1.0d0)
+  N = 4
+  H = 0.0d0
+  H(1,1) = 8.0d0; H(1,2) = 8.0d0; H(1,3) = 8.0d0; H(1,4) = 0.25d0
+  H(2,1) = 1.5d0; H(2,2) = 1.5d0; H(2,3) = 4.0d0; H(2,4) = 0.0d0
+  H(3,2) = ep/4; H(3,3) = 1.0d0; H(3,4) = 4.0d0
+  H(4,3) = 8.0d0; H(4,4) = 1.5d0
+  Z = 0.0d0
+  do i = 1, N
+    Z(i,i) = 1.0d0
+  end do
+  call DLAHQR(.TRUE., .TRUE., N, 1, N, H, LDH, WR, WI, 1, N, Z, LDZ, INFO)
+  call begin_test('deflation_near_tie_a')
+  call print_int('info', INFO)
+  call print_array('wr', WR, N)
+  call print_array('wi', WI, N)
+  call print_matrix('h', H, LDH, N, N)
+  call print_matrix('z', Z, LDZ, N, N)
+  call end_test()
+
+  N = 4
+  H = 0.0d0
+  H(1,1) = 1.5d0; H(1,2) = 2.0d0; H(1,3) = 0.25d0; H(1,4) = 1.0d0
+  H(2,1) = 4.0d0; H(2,2) = -3.0d0; H(2,3) = 1.0d0; H(2,4) = ep
+  H(3,2) = 4*ep; H(3,3) = 1.0d0; H(3,4) = 0.0d0
+  H(4,3) = 0.25d0; H(4,4) = 2.0d0
+  Z = 0.0d0
+  do i = 1, N
+    Z(i,i) = 1.0d0
+  end do
+  call DLAHQR(.TRUE., .TRUE., N, 1, N, H, LDH, WR, WI, 1, N, Z, LDZ, INFO)
+  call begin_test('deflation_near_tie_b')
+  call print_int('info', INFO)
+  call print_array('wr', WR, N)
+  call print_array('wi', WI, N)
+  call print_matrix('h', H, LDH, N, N)
+  call print_matrix('z', Z, LDZ, N, N)
+  call end_test()
+
+  N = 4
+  H = 0.0d0
+  H(1,1) = 0.25d0; H(1,2) = 0.25d0; H(1,3) = 1.5d0; H(1,4) = 0.25d0
+  H(2,1) = 8.0d0; H(2,2) = 2.0d0 + 4*ep; H(2,3) = 2*ep; H(2,4) = 0.0d0
+  H(3,2) = 4*ep; H(3,3) = 2.0d0; H(3,4) = 0.25d0
+  H(4,3) = 0.25d0; H(4,4) = 4.0d0
+  Z = 0.0d0
+  do i = 1, N
+    Z(i,i) = 1.0d0
+  end do
+  call DLAHQR(.TRUE., .TRUE., N, 1, N, H, LDH, WR, WI, 1, N, Z, LDZ, INFO)
+  call begin_test('deflation_near_tie_c')
+  call print_int('info', INFO)
+  call print_array('wr', WR, N)
+  call print_array('wi', WI, N)
+  call print_matrix('h', H, LDH, N, N)
+  call print_matrix('z', Z, LDZ, N, N)
   call end_test()
 
 end program

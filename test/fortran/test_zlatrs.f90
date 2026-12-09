@@ -1193,6 +1193,13 @@ program test_zlatrs
     (/ &
       -1.5447003991345802d+295, 2.7913300653511824d+305, 2.5808068444353775d+296, &
       -5.535626492231212d+295 /))
+  ! NORMIN = 'Y' with a CNORM that understates column 3 (0, while
+  ! |A(2,3)| = 2**500) and states 2**480 for column 2: GROW = 1/(1+2**480) >
+  ! SMLNUM takes the unscaled solve, which the careful solve would rescale.
+  call run_given_cn('340-delete-grow', 'U', 'N', 'U', 'Y', 3, &
+    (/ 1.0d0, 0.0d0, 0.0d0, 0.0d0, 0.0d0, 0.0d0, 1.0d0, 0.0d0, 1.0d0, 0.0d0, 0.0d0, 0.0d0, &
+      0.0d0, 0.0d0, 2.0d0**500, 0.0d0, 1.0d0, 0.0d0 /), &
+    (/ 0.0d0, 0.0d0, 0.0d0, 0.0d0, 1.0d0, 0.0d0 /), (/ 0.0d0, 2.0d0**480, 0.0d0 /), 0)
 
 
   ! Signed zeros (ticket 0152): gfortran forms A(J,J)*TSCAL and -X(J)*TSCAL as
@@ -1518,8 +1525,8 @@ contains
   end subroutine
 
   subroutine run_given_cn(tag, cu, ct, cdg, cnm, n, av, xv, cnv, kcinf)
-    ! As run_given, with the caller's CNORM (NORMIN = 'Y') and CNORM(kcinf)
-    ! set to +Inf: TMAX > overflow sends ZLATRS to the element-wise
+    ! As run_given, with the caller's CNORM (NORMIN = 'Y') and, if kcinf > 0,
+    ! CNORM(kcinf) set to +Inf: TMAX > overflow sends ZLATRS to the element-wise
     ! rescaling, where TSCAL = 1 / ( SMLNUM * TMAX ) exceeds 1 for small A.
     character(*), intent(in) :: tag
     integer, intent(in) :: n, kcinf
@@ -1538,7 +1545,7 @@ contains
       x0(j) = dcmplx(xv(2 * j - 1), xv(2 * j))
       cw(j) = cnv(j)
     end do
-    cw(kcinf) = ieee_value(1.0d0, ieee_positive_inf)
+    if (kcinf > 0) cw(kcinf) = ieee_value(1.0d0, ieee_positive_inf)
     call finish('_' // tag // '_' // cu // ct // cdg // cnm, cu, ct, cdg, cnm, n, a, x0, cw)
   end subroutine
 

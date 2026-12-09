@@ -88,3 +88,17 @@ in-place LAPACK operations with different offsets):
 cxv = reinterpret( cx, 0 );
 cyv = ( cy === cx ) ? cxv : reinterpret( cy, 0 );
 ```
+
+## 8. Index directly instead of through accessor closures
+
+V8's optimizing compiler inlines a callee of at most 27 bytes of bytecode
+unconditionally, and spends a budget of 920 bytes per optimized function on
+the rest, hottest call site first; small callees count against it too. A
+1-based accessor closure (`function Z( k ) { return z[ offsetZ + ( ( k - 1 ) * strideZ ) ]; }`)
+called at dozens of sites can use the whole budget, leaving the routine's other
+calls (`minnum`, `maxnum`, helpers) as real calls. Precompute
+`const oz = offsetZ - strideZ;` and write `z[ oz + ( k * strideZ ) ]`. In
+`dlasq5` this made `dlasq1` 2× faster (docs/nan-minmax.md). Diagnose with
+`node --trace-turbo-inlining`: a callee listed as a candidate but never
+reported as `Inlining ... into` the routine is being starved.
+

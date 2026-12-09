@@ -110,6 +110,9 @@
 		"bin/fortran-order.mjs": {
 			"kind": "gate"
 		},
+		"bin/quick-returns.mjs": {
+			"kind": "gate"
+		},
 		"bin/codemod-builtin-math.mjs": {
 			"kind": "gate"
 		},

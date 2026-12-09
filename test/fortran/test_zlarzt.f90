@@ -157,4 +157,27 @@ program test_zlarzt
   call print_array('TAU', TAU_r, 2*K)
   call end_test()
 
+  ! ============================================================
+  ! Test: N=0, K=3 (no quick return in the reference: T is still set)
+  ! ============================================================
+  K = 3
+  N = 0
+  V = (0.0d0, 0.0d0)
+  T = (-7.0d0, -7.0d0)
+  TAU(1) = (0.5d0, -0.2d0)
+  TAU(2) = (0.0d0, 0.0d0)
+  TAU(3) = (0.3d0, -0.5d0)
+
+  call ZLARZT('B', 'R', N, K, V, KMAX, TAU, T, KMAX)
+
+  call begin_test('n0_k3')
+  do j = 1, K
+    do i = 1, K
+      Tpk(i + (j-1)*K) = T(i,j)
+    end do
+  end do
+  call print_array('T', Tpk_r, 2*K*K)
+  call print_array('TAU', TAU_r, 2*K)
+  call end_test()
+
 end program

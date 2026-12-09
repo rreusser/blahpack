@@ -2,6 +2,11 @@ program test_zla_lin_berr
   use test_utils
   implicit none
 
+  ! Case 7 storage: n=0, nrhs=2
+  complex*16 :: res7(1, 2)
+  double precision :: ayb7(1, 2)
+  double precision :: berr7(2)
+
   ! Case 1 storage: n=4, nrhs=2
   complex*16 :: res1(4, 2)
   double precision :: res1_r(2*4*2)
@@ -136,6 +141,19 @@ program test_zla_lin_berr
   call ZLA_LIN_BERR(n, nz, nrhs, res6, ayb6, berr6)
   call begin_test('safe1_order')
   call print_bits('berr', berr6, 1)
+  call end_test()
+
+
+  ! Test 7: n=0, nrhs=2 (no quick return in the reference: BERR is zeroed)
+  n = 0
+  nz = 0
+  nrhs = 2
+  res7 = (0.0d0, 0.0d0)
+  ayb7 = 0.0d0
+  berr7 = -7.0d0
+  call ZLA_LIN_BERR(n, nz, nrhs, res7, ayb7, berr7)
+  call begin_test('n_zero')
+  call print_array('berr', berr7, 2)
   call end_test()
 
 contains

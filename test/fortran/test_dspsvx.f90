@@ -183,4 +183,18 @@ program test_dspsvx
   call print_array('berr', berr, 2)
   call end_test()
 
+  ! Test: N=0 still sets RCOND = 1 (from the condition estimator) and
+  ! FERR = BERR = 0 (from the refinement routine): the reference has no N=0 quick return
+  rcond = -7.0d0
+  ferr(1:2) = -7.0d0
+  berr(1:2) = -7.0d0
+  call dspsvx('N', 'U', 0, 2, ap, afp, ipiv, b, 1, x, 1, &
+              rcond, ferr, berr, work, iwork, info)
+  call begin_test('n_zero_outputs')
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, 2)
+  call print_array('berr', berr, 2)
+  call end_test()
+
 end program

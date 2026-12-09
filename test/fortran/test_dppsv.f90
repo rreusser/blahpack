@@ -111,4 +111,13 @@ program test_dppsv
   call print_int('info', info)
   call end_test()
 
+  ! Test: NRHS=0 with N>0 still factors A (the reference has no NRHS quick return)
+  ap = 0.0d0
+  ap(1) = 4.0d0; ap(2) = 2.0d0; ap(3) = 5.0d0
+  call dppsv('U', 2, 0, ap, b, 2, info)
+  call begin_test('nrhs_zero_factors')
+  call print_array('ap', ap, 3)
+  call print_int('info', info)
+  call end_test()
+
 end program

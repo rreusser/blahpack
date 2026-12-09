@@ -89,6 +89,8 @@ jobs:
         run: bash bin/fetch-reference.sh
       - name: "Every Fortran statement whose evaluation order a translation can get wrong has a recorded review (ticket 0161; see docs/fortran-evaluation-order.md)"
         run: node bin/fortran-order.mjs --check
+      - name: "Every base.js early return on a size the reference does not return on has a recorded review (ticket 0099; CONVENTIONS V10)"
+        run: node bin/quick-returns.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint

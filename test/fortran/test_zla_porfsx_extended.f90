@@ -282,6 +282,48 @@ program test_zla_porfsx_extended
   call print_array('err_bnds_comp', err_bnds_comp, nrhs*N_ERR_BNDS)
   call end_test()
 
+  ! ============================================================
+  ! Test: negative PREC_TYPE (the reference has no quick return on it)
+  ! Same system as test 1.
+  ! ============================================================
+  n = 3
+  nrhs = 1
+  a = (0.0d0, 0.0d0)
+  a(1) = (4.0d0, 0.0d0);  a(4) = (1.0d0, 1.0d0);  a(7) = (0.0d0, 0.0d0)
+  a(2) = (1.0d0, -1.0d0); a(5) = (3.0d0, 0.0d0);  a(8) = (1.0d0, 0.0d0)
+  a(3) = (0.0d0, 0.0d0);  a(6) = (1.0d0, 0.0d0);  a(9) = (2.0d0, 0.0d0)
+
+  b(1) = (1.0d0, 0.0d0); b(2) = (1.0d0, 0.0d0); b(3) = (1.0d0, 0.0d0)
+
+  af = a
+  call zpotrf('U', n, af, n, info)
+  if (info /= 0) stop 'zpotrf failed neg prec'
+
+  y(1:n) = b(1:n)
+  call zpotrs('U', n, nrhs, af, n, y, n, info)
+  if (info /= 0) stop 'zpotrs failed neg prec'
+
+  do k = 1, n
+    c(k) = 1.0d0
+  end do
+
+  err_bnds_norm = 0.0d0
+  err_bnds_comp = 0.0d0
+  berr_out = -7.0d0
+
+  call zla_porfsx_extended(-1, 'U', n, nrhs, a, n, af, n, &
+       colequ, c, b, n, y, n, berr_out, n_norms, &
+       err_bnds_norm, err_bnds_comp, res, ayb, dy, y_tail, &
+       rcond, ithresh, rthresh, dz_ub, ignore_cwise, info)
+
+  call begin_test('neg_prec_type_upper_3x3')
+  call print_int('info', info)
+  call print_array('y', y_r, 2*n*nrhs)
+  call print_array('berr_out', berr_out, nrhs)
+  call print_array('err_bnds_norm', err_bnds_norm, nrhs*N_ERR_BNDS)
+  call print_array('err_bnds_comp', err_bnds_comp, nrhs*N_ERR_BNDS)
+  call end_test()
+
 end program
 
 ! XBLAS stubs (ticket 0144). The reference ZLA_PORFSX_EXTENDED calls the

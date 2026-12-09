@@ -166,4 +166,15 @@ program test_zspsv
   call print_int('info', info)
   call end_test()
 
+  ! Test: NRHS=0 with N>0 still factors A (the reference has no NRHS quick return)
+  ap = (0.0d0, 0.0d0)
+  ap(1) = (1.0d0, 1.0d0); ap(2) = (3.0d0, 0.0d0); ap(3) = (2.0d0, -1.0d0)
+  ipiv = -7
+  call zspsv('U', 2, 0, ap, ipiv, b, 2, info)
+  call begin_test('nrhs_zero_factors')
+  call print_array('ap', ap_r, 6)
+  call print_int_array('ipiv', ipiv, 2)
+  call print_int('info', info)
+  call end_test()
+
 end program

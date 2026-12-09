@@ -1,0 +1,262 @@
+{
+	"routines": {
+		"dgbsv": {
+			"N === 0": "ok: xGBTRF and xGBTRS return at N = 0; INFO = 0 (ticket 0099 audit)"
+		},
+		"dgbsvx": {
+			"N === 0": "helper: scaleCond helper: ratio 1 for no scale factors, as the reference's N = 0 branch (ticket 0099 audit)"
+		},
+		"dgebd2": {
+			"M === 0 || N === 0": "ok: both reduction loops run 0 times; nothing written (ticket 0099 audit)"
+		},
+		"dgelqt3": {
+			"M === 0": "undefined: reference recurses without end at M = 0 (M1 = 0) (ticket 0099 audit)"
+		},
+		"dgels": {
+			"MN === 0 || nrhs === 0": "ok: reference MIN(M,N,NRHS).EQ.0 zeroes B with xLASET; JS does the same (ticket 0099 audit)"
+		},
+		"dgelss": {
+			"minmn === 0": "helper: workspace-size helper (ticket 0099 audit)"
+		},
+		"dgeqrt2": {
+			"N === 0": "ok: K = MIN(M,N) = 0; loops empty (ticket 0099 audit)"
+		},
+		"dgeqrt3": {
+			"N === 0": "undefined: reference recurses without end at N = 0 (N1 = 0) (ticket 0099 audit)"
+		},
+		"dgesvx": {
+			"N === 0": "helper: scaleCond helper: ratio 1 for no scale factors, as the reference's N = 0 branch (ticket 0099 audit)"
+		},
+		"dggqrf": {
+			"N === 0": "ok: xGEQRF/xGERQF with K = 0 write only WORK(1); TAUA/TAUB untouched (ticket 0099 audit)"
+		},
+		"dggsvd3": {
+			"N === 0": "helper: computeWorkSize helper (ticket 0099 audit)"
+		},
+		"dggsvp3": {
+			"N === 0": "helper: computeWorkSize helper (ticket 0099 audit)"
+		},
+		"dgsvj0": {
+			"N === 0": "undefined: KBL = MIN(8,N) = 0: integer division by zero, SVA(0) written (ticket 0099 audit)"
+		},
+		"dgsvj1": {
+			"N === 0": "undefined: KBL = MIN(8,N) = 0: integer division by zero, SVA(0) written (ticket 0099 audit)"
+		},
+		"dlaein": {
+			"N <= 0": "undefined: reference reads/writes B(0,0) and VR(0) at N = 0 (ticket 0099 audit)"
+		},
+		"dlarf1f": {
+			"M === 0 || N === 0": "undefined: reference reads outside C at M = 0 (DIFFERENCES.md) (ticket 0099 audit)"
+		},
+		"dlarfb_gett": {
+			"M < 0 || N <= 0 || K === 0 || K > N": "ok: same guard as the reference (ticket 0099 audit)"
+		},
+		"dlasy2": {
+			"k === 1": "ok: case dispatch GO TO (10,20,30,50) K, not a quick return (ticket 0099 audit)"
+		},
+		"dormql": {
+			"M === 0 || N === 0 || K === 0": "ok: K = 0 takes the unblocked path, which returns on K = 0 (ticket 0099 audit)"
+		},
+		"dormrq": {
+			"M === 0 || N === 0 || K === 0": "ok: K = 0 takes the unblocked path, which returns on K = 0 (ticket 0099 audit)"
+		},
+		"dspgst": {
+			"N === 0": "ok: only DO 1,N loops (ticket 0099 audit)"
+		},
+		"dsptrf": {
+			"N === 0": "ok: pivot loop exits at once (K < 1 or K > N); nothing written (ticket 0099 audit)"
+		},
+		"dstevr": {
+			"( alleig || test ) && ieeeok === 1 && !wantz": "ok: DSTERF fast path, mirrors GO TO 10/30 (ticket 0099 audit)"
+		},
+		"dsyevr": {
+			"( alleig || ( indeig && il === 1 && iu === N ) ) && ieeeok === 1 && !wantz": "ok: DSTERF fast path, mirrors GO TO 10/30 (ticket 0099 audit)"
+		},
+		"dsygs2": {
+			"N === 0": "ok: only DO 1,N loops (ticket 0099 audit)"
+		},
+		"dsytf2": {
+			"N === 0": "ok: pivot loop exits at once; nothing written (ticket 0099 audit)"
+		},
+		"dsytf2_rk": {
+			"N === 0": "ok: E(1) = 0 / E(N) = 0 at N = 0 is outside E's declared extent N; nothing in bounds written (ticket 0099 audit)"
+		},
+		"dsytf2_rook": {
+			"N === 0": "ok: pivot loop exits at once (label 70) (ticket 0099 audit)"
+		},
+		"dsytrf": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"dsytrf_rk": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"dsytrf_rook": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"dtprfb": {
+			"M <= 0 || N <= 0 || K <= 0 || l < 0": "ok: same guard as the reference (ticket 0099 audit)"
+		},
+		"dtptri": {
+			"N === 0": "ok: singularity scan and inversion loops empty; INFO = 0 (ticket 0099 audit)"
+		},
+		"dtpttr": {
+			"N === 0": "ok: copy loops empty (ticket 0099 audit)"
+		},
+		"dtrti2": {
+			"N === 0": "ok: DO J = 1, N empty (ticket 0099 audit)"
+		},
+		"ilaenv": {
+			"ispec === 1 || ispec === 2 || ispec === 3": "ok: branch, not a quick return (ticket 0099 audit)"
+		},
+		"zgbsv": {
+			"N === 0": "ok: xGBTRF and xGBTRS return at N = 0; INFO = 0 (ticket 0099 audit)"
+		},
+		"zgbsvx": {
+			"N === 0": "helper: scaleCond helper: ratio 1 for no scale factors, as the reference's N = 0 branch (ticket 0099 audit)"
+		},
+		"zgelqt3": {
+			"M === 0": "undefined: reference recurses without end at M = 0 (M1 = 0) (ticket 0099 audit)"
+		},
+		"zgels": {
+			"MN === 0 || nrhs === 0": "ok: reference MIN(M,N,NRHS).EQ.0 zeroes B with xLASET; JS does the same (ticket 0099 audit)"
+		},
+		"zgelss": {
+			"minmn === 0": "helper: workspace-size helper (ticket 0099 audit)"
+		},
+		"zgeqrt2": {
+			"N === 0": "ok: K = MIN(M,N) = 0; loops empty (ticket 0099 audit)"
+		},
+		"zgeqrt3": {
+			"N === 0": "undefined: reference recurses without end at N = 0 (N1 = 0) (ticket 0099 audit)"
+		},
+		"zgesvx": {
+			"N === 0": "helper: scaleCond helper: ratio 1 for no scale factors, as the reference's N = 0 branch (ticket 0099 audit)"
+		},
+		"zggqrf": {
+			"N === 0": "ok: xGEQRF/xGERQF with K = 0 write only WORK(1); TAUA/TAUB untouched (ticket 0099 audit)"
+		},
+		"zggsvd3": {
+			"N === 0": "helper: computeWorkSize helper (ticket 0099 audit)"
+		},
+		"zggsvp3": {
+			"N === 0": "helper: computeWorkSize helper (ticket 0099 audit)"
+		},
+		"zgsvj0": {
+			"N === 0": "undefined: KBL = MIN(8,N) = 0: integer division by zero, SVA(0) written (ticket 0099 audit)"
+		},
+		"zgsvj1": {
+			"N === 0": "undefined: KBL = MIN(8,N) = 0: integer division by zero, SVA(0) written (ticket 0099 audit)"
+		},
+		"zheevr": {
+			"( alleig || ( indeig && il === 1 && iu === N ) ) && ieeeok === 1 && !wantz": "ok: DSTERF fast path, mirrors GO TO 10/30 (ticket 0099 audit)"
+		},
+		"zhegs2": {
+			"N === 0": "ok: only DO 1,N loops (ticket 0099 audit)"
+		},
+		"zhetf2": {
+			"N === 0": "ok: pivot loop exits at once; nothing written (ticket 0099 audit)"
+		},
+		"zhetf2_rk": {
+			"N === 0": "ok: E(1) = 0 / E(N) = 0 at N = 0 is outside E's declared extent N; nothing in bounds written (ticket 0099 audit)"
+		},
+		"zhetf2_rook": {
+			"N === 0": "ok: pivot loop exits at once (label 70) (ticket 0099 audit)"
+		},
+		"zhetrd_he2hb": {
+			"N === 0": "ok: N <= KD+1 branch copies with DO I = 1, N: empty; only WORK(1) (ticket 0099 audit)"
+		},
+		"zhetrf": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"zhetrf_rk": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"zhetrf_rook": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"zhpgst": {
+			"N === 0": "ok: only DO 1,N loops (ticket 0099 audit)"
+		},
+		"zhptrf": {
+			"N === 0": "ok: pivot loop exits at once (K < 1 or K > N); nothing written (ticket 0099 audit)"
+		},
+		"zla_gerfsx_extended": {
+			"N === 0 || nrhs === 0": "undefined: nrhs = 0: the loop is empty; N = 0 with nrhs > 0: the reference calls xGETRS/xHETRS with LDB = 0, an argument error (ticket 0099 audit)"
+		},
+		"zla_herfsx_extended": {
+			"N === 0 || nrhs === 0": "undefined: nrhs = 0: the loop is empty; N = 0 with nrhs > 0: the reference calls xGETRS/xHETRS with LDB = 0, an argument error (ticket 0099 audit)"
+		},
+		"zlacgv": {
+			"N <= 0": "ok: empty loops (ticket 0099 audit)"
+		},
+		"zlaein": {
+			"N <= 0": "undefined: reference reads/writes B(0,0) and VR(0) at N = 0 (ticket 0099 audit)"
+		},
+		"zlantr": {
+			"mn === 0": "ok: reference MIN(M,N).EQ.0 gives VALUE = 0 (ticket 0099 audit)"
+		},
+		"zlaqps": {
+			"M === 0 || N === 0": "undefined: reference indexes A(1,0), JPVT(0) via IDAMAX(0) = 0 (ticket 0099 audit)"
+		},
+		"zlar2v": {
+			"N <= 0": "ok: empty loops (ticket 0099 audit)"
+		},
+		"zlarf1f": {
+			"M === 0 || N === 0": "undefined: reference reads outside C at M = 0 (DIFFERENCES.md) (ticket 0099 audit)"
+		},
+		"zlarf1l": {
+			"M === 0 || N === 0": "undefined: reference reads outside C at M = 0 (DIFFERENCES.md) (ticket 0099 audit)"
+		},
+		"zlarfb_gett": {
+			"M < 0 || N <= 0 || K === 0 || K > N": "ok: same guard as the reference (ticket 0099 audit)"
+		},
+		"zlartv": {
+			"N <= 0": "ok: empty loops (ticket 0099 audit)"
+		},
+		"zlat2c": {
+			"N <= 0": "ok: empty loops; INFO = 0 (ticket 0099 audit)"
+		},
+		"zsptrf": {
+			"N === 0": "ok: pivot loop exits at once (K < 1 or K > N); nothing written (ticket 0099 audit)"
+		},
+		"zsytf2": {
+			"N === 0": "ok: pivot loop exits at once; nothing written (ticket 0099 audit)"
+		},
+		"zsytf2_rk": {
+			"N === 0": "ok: E(1) = 0 / E(N) = 0 at N = 0 is outside E's declared extent N; nothing in bounds written (ticket 0099 audit)"
+		},
+		"zsytf2_rook": {
+			"N === 0": "ok: pivot loop exits at once (label 70) (ticket 0099 audit)"
+		},
+		"zsytrf": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"zsytrf_rk": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"zsytrf_rook": {
+			"N === 0": "ok: only WORK(1) = LWKOPT; blocked loop exits at once (ticket 0099 audit)"
+		},
+		"ztprfb": {
+			"M <= 0 || N <= 0 || K <= 0 || l < 0": "ok: same guard as the reference (ticket 0099 audit)"
+		},
+		"ztptri": {
+			"N === 0": "ok: singularity scan and inversion loops empty; INFO = 0 (ticket 0099 audit)"
+		},
+		"ztpttr": {
+			"N === 0": "ok: copy loops empty (ticket 0099 audit)"
+		},
+		"ztrsen": {
+			"n1 === N || n1 === 0": "ok: mirrors M.EQ.N .OR. M.EQ.0: S = 1, SEP, copy W (ticket 0099 audit)"
+		},
+		"ztrti2": {
+			"N === 0": "ok: DO J = 1, N empty (ticket 0099 audit)"
+		},
+		"zunmql": {
+			"M === 0 || N === 0 || K === 0": "ok: K = 0 takes the unblocked path, which returns on K = 0 (ticket 0099 audit)"
+		},
+		"zunmrq": {
+			"M === 0 || N === 0 || K === 0": "ok: K = 0 takes the unblocked path, which returns on K = 0 (ticket 0099 audit)"
+		}
+	}
+}

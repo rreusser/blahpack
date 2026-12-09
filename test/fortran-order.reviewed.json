@@ -1,0 +1,1236 @@
+{
+	"routines": {
+		"dasum": {
+			"accumulate": {
+				"DTEMP=DTEMP+DABS(DX(I))+DABS(DX(I+1))+DABS(DX(I+2))+DABS(DX(I+3))+DABS(DX(I+4))+DABS(DX(I+5))": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dbdsqr": {
+			"power": {
+				"TOLMUL=MAX(TEN,MIN(HNDRD,EPS**MEIGTH))": "ok: Math.pow with a real exponent matches libm pow here (EPS**(-1/8) checked bit for bit, ticket 0161)"
+			}
+		},
+		"ddot": {
+			"accumulate": {
+				"DTEMP=DTEMP+DX(I)*DY(I)+DX(I+1)*DY(I+1)+DX(I+2)*DY(I+2)+DX(I+3)*DY(I+3)+DX(I+4)*DY(I+4)": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dggbal": {
+			"accumulate": {
+				"WORK(I+4*N)=WORK(I+4*N)-TA-TB": "fixed: summed left to right (PR #119, ticket 0161)",
+				"WORK(J+5*N)=WORK(J+5*N)-TA-TB": "fixed: summed left to right (PR #119, ticket 0161)"
+			},
+			"power": {
+				"GAMMA=COEF*GAMMA-COEF2*(EW**2+EWC**2)-COEF5*(EW-EWC)**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)",
+				"LSCALE(I)=SCLFAC**IR": "fixed: util.powi, libgcc's repeated squaring (PR #119, ticket 0161)",
+				"RSCALE(I)=SCLFAC**JC": "fixed: util.powi, libgcc's repeated squaring (PR #119, ticket 0161)"
+			}
+		},
+		"dlaed2": {
+			"power": {
+				"T=D(PJ)*C**2+D(NJ)*S**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)",
+				"D(NJ)=D(PJ)*S**2+D(NJ)*C**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)"
+			}
+		},
+		"dlaed6": {
+			"power": {
+				"SMALL1=BASE**(INT(LOG(DLAMCH('SAFMIN'))/LOG(BASE)/THREE))": "ok: a power of 2, exact either way (ticket 0161 audit)"
+			}
+		},
+		"dlaein": {
+			"accumulate": {
+				"B(I+1,J)=B(I+1,J)-XR*B(I,J)+XI*B(J+1,I)": "fixed: summed left to right (PR #119, ticket 0161)",
+				"B(I,J-1)=B(I,J-1)-XR*B(I,J)+XI*B(J+1,I)": "fixed: summed left to right (PR #119, ticket 0161)",
+				"XR=XR-B(I,J)*VR(J)+B(J+1,I)*VI(J)": "ok: one statement per component, left to right (ticket 0161 audit)",
+				"XI=XI-B(I,J)*VI(J)-B(J+1,I)*VR(J)": "ok: one statement per component, left to right (ticket 0161 audit)",
+				"XR=XR-B(J,I)*VR(J)+B(I+1,J)*VI(J)": "ok: one statement per component, left to right (ticket 0161 audit)",
+				"XI=XI-B(J,I)*VI(J)-B(I+1,J)*VR(J)": "ok: one statement per component, left to right (ticket 0161 audit)"
+			}
+		},
+		"dlagtm": {
+			"accumulate": {
+				"B(1,J)=B(1,J)+D(1)*X(1,J)+DU(1)*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)+DL(N-1)*X(N-1,J)+D(N)*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)+DL(I-1)*X(I-1,J)+D(I)*X(I,J)+DU(I)*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(1,J)=B(1,J)+D(1)*X(1,J)+DL(1)*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)+DU(N-1)*X(N-1,J)+D(N)*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)+DU(I-1)*X(I-1,J)+D(I)*X(I,J)+DL(I)*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(1,J)=B(1,J)-D(1)*X(1,J)-DU(1)*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)-DL(N-1)*X(N-1,J)-D(N)*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)-DL(I-1)*X(I-1,J)-D(I)*X(I,J)-DU(I)*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(1,J)=B(1,J)-D(1)*X(1,J)-DL(1)*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)-DU(N-1)*X(N-1,J)-D(N)*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)-DU(I-1)*X(I-1,J)-D(I)*X(I,J)-DL(I)*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dlaln2": {
+			"accumulate": {
+				"BR2=BR2-LR21*BR1+LI21*BI1": "ok: the JS adds left to right (ticket 0161 audit)",
+				"BI2=BI2-LI21*BR1-LR21*BI1": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dlansp": {
+			"power": {
+				"SUM=ONE+SUM*(SCALE/ABSA)**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)"
+			}
+		},
+		"dlanv2": {
+			"power": {
+				"SAFMN2=DLAMCH('B')**INT(LOG(SAFMIN/EPS)/LOG(DLAMCH('B'))/TWO)": "ok: a power of 2, exact either way (ticket 0161 audit)"
+			}
+		},
+		"dlaqp2": {
+			"power": {
+				"TEMP2=TEMP*(VN1(J)/VN2(J))**2": "ok: TEMP*Math.pow( r, 2 ), and Math.pow( r, 2 ) is r*r correctly rounded (ticket 0161 audit)"
+			}
+		},
+		"dlaqps": {
+			"power": {
+				"TEMP2=TEMP*(VN1(J)/VN2(J))**2": "ok: TEMP*Math.pow( r, 2 ), and Math.pow( r, 2 ) is r*r correctly rounded (ticket 0161 audit)"
+			}
+		},
+		"dlaqtr": {
+			"accumulate": {
+				"X(1)=X(1)+B(J1)*X(N+J1)+B(J2)*X(N+J2)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"X(N+1)=X(N+1)-B(J1)*X(J1)-B(J2)*X(J2)": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dlarrd": {
+			"accumulate": {
+				"GL=GL-FUDGE*TNORM*EPS*N-FUDGE*TWO*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)",
+				"GU=GU+FUDGE*TNORM*EPS*N+FUDGE*TWO*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)",
+				"GL=GL-FUDGE*TNORM*EPS*IN-FUDGE*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)",
+				"GU=GU+FUDGE*TNORM*EPS*IN+FUDGE*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dlarrf": {
+			"power": {
+				"FACT=DBLE(2**KTRYMAX)": "ok: a power of 2, exact either way (ticket 0161 audit)"
+			}
+		},
+		"dlartgp": {
+			"power": {
+				"SAFMN2=DLAMCH('B')**INT(LOG(SAFMIN/EPS)/LOG(DLAMCH('B'))/TWO)": "ok: a power of 2, exact either way (ticket 0161 audit)"
+			}
+		},
+		"dlasq2": {
+			"accumulate": {
+				"Z(4*K-3)=Z(4*K-3)+SIGMA+TEMPE-Z(4*K-5)": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dpbrfs": {
+			"accumulate": {
+				"WORK(K)=WORK(K)+ABS(AB(KD+1,K))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dporfs": {
+			"accumulate": {
+				"WORK(K)=WORK(K)+ABS(A(K,K))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dpprfs": {
+			"accumulate": {
+				"WORK(K)=WORK(K)+ABS(AP(KK+K-1))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"drotmg": {
+			"power": {
+				"DD1=DD1*GAM**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)",
+				"DD1=DD1/GAM**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)",
+				"DD2=DD2*GAM**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)",
+				"DD2=DD2/GAM**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)"
+			}
+		},
+		"dsbgst": {
+			"accumulate": {
+				"AB(J-K+KA1,K)=AB(J-K+KA1,K)-BB(J-I+KB1,I)*AB(K-I+KA1,I)-BB(K-I+KB1,I)*AB(J-I+KA1,I)+AB(KA1,I)*BB(J-I+KB1,I)*BB(K-I+KB1,I)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"AB(K-J+1,J)=AB(K-J+1,J)-BB(I-J+1,J)*AB(I-K+1,K)-BB(I-K+1,K)*AB(I-J+1,J)+AB(1,I)*BB(I-J+1,J)*BB(I-K+1,K)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"AB(K-J+KA1,J)=AB(K-J+KA1,J)-BB(I-J+KB1,J)*AB(I-K+KA1,K)-BB(I-K+KB1,K)*AB(I-J+KA1,J)+AB(KA1,I)*BB(I-J+KB1,J)*BB(I-K+KB1,K)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"AB(J-K+1,K)=AB(J-K+1,K)-BB(J-I+1,I)*AB(K-I+1,I)-BB(K-I+1,I)*AB(J-I+1,I)+AB(1,I)*BB(J-I+1,I)*BB(K-I+1,I)": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dsbmv": {
+			"accumulate": {
+				"Y(J)=Y(J)+TEMP1*A(KPLUS1,J)+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"Y(JY)=Y(JY)+TEMP1*A(KPLUS1,J)+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dspgst": {
+			"power": {
+				"AKK=AKK/BKK**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)",
+				"AP(KK)=AKK*BKK**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)"
+			}
+		},
+		"dspmv": {
+			"accumulate": {
+				"Y(J)=Y(J)+TEMP1*AP(KK+J-1)+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"Y(JY)=Y(JY)+TEMP1*AP(KK+J-1)+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dspr2": {
+			"accumulate": {
+				"AP(K)=AP(K)+X(I)*TEMP1+Y(I)*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"AP(K)=AP(K)+X(IX)*TEMP1+Y(IY)*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dsprfs": {
+			"accumulate": {
+				"WORK(K)=WORK(K)+ABS(AP(KK+K-1))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dsptrf": {
+			"accumulate": {
+				"AP(I+(J-1)*J/2)=AP(I+(J-1)*J/2)-AP(I+(K-1)*K/2)*WK-AP(I+(K-2)*(K-1)/2)*WKM1": "fixed: summed left to right (PR #119, ticket 0161)",
+				"AP(I+(J-1)*(2*N-J)/2)=AP(I+(J-1)*(2*N-J)/2)-AP(I+(K-1)*(2*N-K)/2)*WK-AP(I+K*(2*N-K-1)/2)*WKP1": "fixed: summed left to right (PR #119, ticket 0161)"
+			}
+		},
+		"dstebz": {
+			"accumulate": {
+				"GL=GL-FUDGE*TNORM*ULP*N-FUDGE*TWO*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)",
+				"GU=GU+FUDGE*TNORM*ULP*N+FUDGE*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)",
+				"GL=GL-FUDGE*BNORM*ULP*IN-FUDGE*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)",
+				"GU=GU+FUDGE*BNORM*ULP*IN+FUDGE*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dsygs2": {
+			"power": {
+				"AKK=AKK/BKK**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)",
+				"A(K,K)=AKK*BKK**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)"
+			}
+		},
+		"dsymv": {
+			"accumulate": {
+				"Y(J)=Y(J)+TEMP1*A(J,J)+ALPHA*TEMP2": "ok: the JS adds left to right (ticket 0161 audit)",
+				"Y(JY)=Y(JY)+TEMP1*A(J,J)+ALPHA*TEMP2": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dsyr2": {
+			"accumulate": {
+				"A(I,J)=A(I,J)+X(I)*TEMP1+Y(I)*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"A(I,J)=A(I,J)+X(IX)*TEMP1+Y(IY)*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dsyr2k": {
+			"accumulate": {
+				"C(I,J)=C(I,J)+A(I,L)*TEMP1+B(I,L)*TEMP2": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dsyrfs": {
+			"accumulate": {
+				"WORK(K)=WORK(K)+ABS(A(K,K))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"dsytf2": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-A(I,K)*WK-A(I,K-1)*WKM1": "ok: the JS adds left to right (ticket 0161 audit)",
+				"A(I,J)=A(I,J)-A(I,K)*WK-A(I,K+1)*WKP1": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dsytf2_rk": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-(A(I,K)/D12)*WK-(A(I,K-1)/D12)*WKM1": "ok: the JS adds left to right (ticket 0161 audit)",
+				"A(I,J)=A(I,J)-(A(I,K)/D21)*WK-(A(I,K+1)/D21)*WKP1": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dsytf2_rook": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-(A(I,K)/D12)*WK-(A(I,K-1)/D12)*WKM1": "ok: the JS adds left to right (ticket 0161 audit)",
+				"A(I,J)=A(I,J)-(A(I,K)/D21)*WK-(A(I,K+1)/D21)*WKP1": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"dtgevc": {
+			"accumulate": {
+				"WORK(2*N+JR)=WORK(2*N+JR)-CREALA*S(JR,J+JA-1)+CREALB*P(JR,J+JA-1)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"WORK(3*N+JR)=WORK(3*N+JR)-CIMAGA*S(JR,J+JA-1)+CIMAGB*P(JR,J+JA-1)": "ok: the JS adds left to right (ticket 0161 audit)"
+			}
+		},
+		"zaxpy": {
+			"complex-term": {
+				"ZY(I)=ZY(I)+ZA*ZX(I)": "ok: yv[iy] += ( zaR*xr - zaI*xi ), product formed whole (one JS loop serves INCX=1 and strided)",
+				"ZY(IY)=ZY(IY)+ZA*ZX(IX)": "ok: yv[iy] += ( zaR*xr - zaI*xi ), product formed whole"
+			}
+		},
+		"zbdsqr": {
+			"power": {
+				"TOLMUL=MAX(TEN,MIN(HNDRD,EPS**MEIGTH))": "ok: Math.pow with a real exponent matches libm pow here (EPS**(-1/8) checked bit for bit, ticket 0161)"
+			}
+		},
+		"zdotc": {
+			"complex-term": {
+				"ZTEMP=ZTEMP+DCONJG(ZX(I))*ZY(I)": "ok: tempR += xr*yr + xi*yi (conj(x)*y real part), product formed whole",
+				"ZTEMP=ZTEMP+DCONJG(ZX(IX))*ZY(IY)": "ok: tempR += xr*yr + xi*yi (conj(x)*y real part), product formed whole (one strided loop serves both)"
+			}
+		},
+		"zdotu": {
+			"complex-term": {
+				"ZTEMP=ZTEMP+ZX(I)*ZY(I)": "ok: temp += xr*yr - xi*yi (compound, product formed whole)",
+				"ZTEMP=ZTEMP+ZX(IX)*ZY(IY)": "ok: temp += xr*yr - xi*yi (compound, product formed whole)"
+			}
+		},
+		"zgbmv": {
+			"complex-term": {
+				"Y(I)=Y(I)+TEMP*A(K+I,J)": "ok: yv[iy] += ( tempR*aijR ) - ( tempI*aijI ), product formed whole (one loop serves both incx paths)",
+				"Y(IY)=Y(IY)+TEMP*A(K+I,J)": "ok: yv[iy] += ( tempR*aijR ) - ( tempI*aijI ), product formed whole (one loop serves both incx paths)",
+				"TEMP=TEMP+A(K+I,J)*X(I)": "ok: tempR += ( aijR*xR ) - ( aijI*xI ), product formed whole",
+				"TEMP=TEMP+DCONJG(A(K+I,J))*X(I)": "ok: aijI negated, tempR += ( aijR*x ) - ( aijI*xi ), conj(A)*X formed whole",
+				"Y(JY)=Y(JY)+ALPHA*TEMP": "ok: yv[jy] += ( alphaR*tempR ) - ( alphaI*tempI ), product formed whole",
+				"TEMP=TEMP+A(K+I,J)*X(IX)": "ok: tempR += ( aijR*xR ) - ( aijI*xI ), product formed whole",
+				"TEMP=TEMP+DCONJG(A(K+I,J))*X(IX)": "ok: aijI negated, tempR += ( aijR*x ) - ( aijI*xi ), conj(A)*X formed whole"
+			}
+		},
+		"zgemm": {
+			"complex-term": {
+				"C(I,J)=C(I,J)+TEMP*A(I,L)": "ok: base.js axpyForm cR += ( tR*aR - tI*aI ) (TEMP = alpha*B or alpha*conj(B) via csb, precomputed in PB), C stored/reloaded between K strips (exact); v0-reference.js Cv[ci] += ( tempR*aR - tempI*aI )",
+				"TEMP=TEMP+DCONJG(A(L,I))*B(L,J)": "ok: base.js dotForm tR += ( aR*bR - aI*bI ) with aI = csa*imag (csa = -1); v0-reference.js same with aI = -imag",
+				"C(I,J)=ALPHA*TEMP+BETA*C(I,J)": "ok: base.js dotForm and v0-reference.js C = ( alpha*temp ) + ( beta*c ), both products formed whole (beta = 0: alpha*temp only, as the reference)",
+				"TEMP=TEMP+A(L,I)*B(L,J)": "ok: tR += ( aR*bR - aI*bI ), product formed whole (base.js dotForm, v0-reference.js)",
+				"TEMP=TEMP+DCONJG(A(L,I))*DCONJG(B(J,L))": "ok: tR += ( aR*bR - aI*bI ) with both imaginary parts negated (csa = csb = -1), product formed whole",
+				"TEMP=TEMP+DCONJG(A(L,I))*B(J,L)": "ok: tR += ( aR*bR - aI*bI ) with aI negated, product formed whole",
+				"TEMP=TEMP+A(L,I)*DCONJG(B(J,L))": "ok: tR += ( aR*bR - aI*bI ) with bI negated, product formed whole",
+				"TEMP=TEMP+A(L,I)*B(J,L)": "ok: tR += ( aR*bR - aI*bI ), product formed whole"
+			}
+		},
+		"zgemmtr": {
+			"complex-term": {
+				"C(I,J)=C(I,J)+TEMP*A(I,L)": "ok: Cv += tempR*aR - tempI*aI (compound, product formed whole)",
+				"TEMP=TEMP+CONJG(A(L,I))*B(L,J)": "ok: temp += aR*bR - aI*bI (compound, product formed whole; conjugation is aI/bI times csa/csb = +-1, exact)",
+				"C(I,J)=ALPHA*TEMP+BETA*C(I,J)": "ok: ( alpha*temp )r + ( beta*c )r, each product formed whole",
+				"TEMP=TEMP+A(L,I)*B(L,J)": "ok: temp += aR*bR - aI*bI (compound, product formed whole; conjugation is aI/bI times csa/csb = +-1, exact)",
+				"TEMP=TEMP+CONJG(A(L,I))*CONJG(B(J,L))": "ok: temp += aR*bR - aI*bI (compound, product formed whole; conjugation is aI/bI times csa/csb = +-1, exact)",
+				"TEMP=TEMP+CONJG(A(L,I))*B(J,L)": "ok: temp += aR*bR - aI*bI (compound, product formed whole; conjugation is aI/bI times csa/csb = +-1, exact)",
+				"TEMP=TEMP+A(L,I)*CONJG(B(J,L))": "ok: temp += aR*bR - aI*bI (compound, product formed whole; conjugation is aI/bI times csa/csb = +-1, exact)",
+				"TEMP=TEMP+A(L,I)*B(J,L)": "ok: temp += aR*bR - aI*bI (compound, product formed whole; conjugation is aI/bI times csa/csb = +-1, exact)"
+			}
+		},
+		"zgemv": {
+			"complex-term": {
+				"Y(I)=Y(I)+TEMP*A(I,J)": "ok: yv[iy] += ( tempR*aR ) - ( tempI*aI ) (v0-reference.js); base.js axpy/seeded-dot forms accumulate y += ( t*b )r per column in column order, product whole",
+				"Y(IY)=Y(IY)+TEMP*A(I,J)": "ok: same strided JS site as Y(I); product formed whole",
+				"TEMP=TEMP+A(I,J)*X(I)": "ok: tempR += ( aR*xr ) - ( aI*xi ) (v0-reference.js); base.js s0r += ( b*x )r, product whole",
+				"TEMP=TEMP+DCONJG(A(I,J))*X(I)": "ok: v0-reference negates aI on load then tempR += ( aR*xr ) - ( (-aI)*xi ); base.js s0r += ( bR*xr ) + ( bI*xi ); conj product formed whole",
+				"Y(JY)=Y(JY)+ALPHA*TEMP": "ok: yv[jy] += ( alphaR*tempR ) - ( alphaI*tempI ), product formed whole (base.js and v0-reference.js)",
+				"TEMP=TEMP+A(I,J)*X(IX)": "ok: same strided JS site; product formed whole",
+				"TEMP=TEMP+DCONJG(A(I,J))*X(IX)": "ok: same strided JS site; conj product formed whole"
+			}
+		},
+		"zgerc": {
+			"complex-term": {
+				"A(I,J)=A(I,J)+X(I)*TEMP": "ok: Av[ia] += ( xr*tr ) - ( xi*ti ), product formed whole (TEMP = ALPHA*DCONJG(Y) formed whole first)",
+				"A(I,J)=A(I,J)+X(IX)*TEMP": "ok: same strided JS site; product formed whole"
+			}
+		},
+		"zgeru": {
+			"complex-term": {
+				"A(I,J)=A(I,J)+X(I)*TEMP": "ok: Av[ia] += ( xr*tr ) - ( xi*ti ), product formed whole (all unrolled copies)",
+				"A(I,J)=A(I,J)+X(IX)*TEMP": "ok: Av[ia] += ( xr*tr ) - ( xi*ti ), product formed whole (all unrolled copies)"
+			}
+		},
+		"zgesc2": {
+			"complex-term": {
+				"RHS(J)=RHS(J)-A(J,I)*RHS(I)": "ok: temp = A*RHS formed whole, then Rv -= temp",
+				"RHS(I)=RHS(I)-RHS(J)*(A(I,J)*TEMP)": "ok: prod = A*TEMP formed whole; Rv -= ( RHS(J)*prod ), product formed whole"
+			}
+		},
+		"zggbal": {
+			"accumulate": {
+				"WORK(I+4*N)=WORK(I+4*N)-TA-TB": "fixed: summed left to right (PR #119, ticket 0161)",
+				"WORK(J+5*N)=WORK(J+5*N)-TA-TB": "fixed: summed left to right (PR #119, ticket 0161)"
+			},
+			"power": {
+				"GAMMA=COEF*GAMMA-COEF2*(EW**2+EWC**2)-COEF5*(EW-EWC)**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)",
+				"LSCALE(I)=SCLFAC**IR": "fixed: util.powi, libgcc's repeated squaring (PR #119, ticket 0161)",
+				"RSCALE(I)=SCLFAC**JC": "fixed: util.powi, libgcc's repeated squaring (PR #119, ticket 0161)"
+			}
+		},
+		"zgtsv": {
+			"complex-term": {
+				"D(K+1)=D(K+1)-MULT*DU(K)": "ok: compound -= with the whole product ( mr*br - mi*bi )",
+				"B(K+1,J)=B(K+1,J)-MULT*B(K,J)": "ok: compound -= with the whole product ( mr*br - mi*bi )",
+				"D(K+1)=DU(K)-MULT*TEMP": "ok: x - ( mr*br - mi*bi ), product formed whole",
+				"B(K+1,J)=TEMP-MULT*B(K+1,J)": "ok: x - ( mr*br - mi*bi ), product formed whole",
+				"B(N-1,J)=(B(N-1,J)-DU(N-1)*B(N,J))/D(N-1)": "ok: compound -= per product (whole), one statement per product, then cmplx.divAt",
+				"B(K,J)=(B(K,J)-DU(K)*B(K+1,J)-DL(K)*B(K+2,J))/D(K)": "ok: compound -= per product (whole), one statement per product, then cmplx.divAt"
+			}
+		},
+		"zgttrf": {
+			"complex-term": {
+				"D(I+1)=D(I+1)-FACT*DU(I)": "ok: dr -= ( fr*dur - fi*dui ), product formed whole",
+				"D(I+1)=TEMP-FACT*D(I+1)": "ok: dr = tr - ( fr*d1r - fi*d1i ), product formed whole"
+			}
+		},
+		"zgtts2": {
+			"complex-term": {
+				"B(I+1,J)=B(I+1,J)-DL(I)*B(I,J)": "ok: bv[ib+sb1] -= ( ar*br - ai*bi ), product formed whole (itrans 0; one JS loop serves both NRHS branches)",
+				"B(I+1,J)=TEMP-DL(I)*B(I,J)": "ok: bv[ib+sb1] = tr - ( ar*br - ai*bi ), product formed whole",
+				"B(N-1,J)=(B(N-1,J)-DU(N-1)*B(N,J))/D(N-1)": "ok: cr = b - ( ar*br - ai*bi ), then cmplx.divTo; product formed whole",
+				"B(I,J)=(B(I,J)-DU(I)*B(I+1,J)-DU2(I)*B(I+2,J))/D(I)": "ok: cr = b - ( DU*B ); cr -= ( DU2*B ); left to right, each product whole, then cmplx.divTo",
+				"B(2,J)=(B(2,J)-DU(1)*B(1,J))/D(2)": "ok: cr = b - ( ar*br - ai*bi ), then cmplx.divTo (itrans 1)",
+				"B(I,J)=(B(I,J)-DU(I-1)*B(I-1,J)-DU2(I-2)*B(I-2,J))/D(I)": "ok: cr = b - ( DU*B ); cr -= ( DU2*B ); each product whole, then cmplx.divTo (itrans 1)",
+				"B(I,J)=B(I,J)-DL(I)*B(I+1,J)": "ok: bv[ib] -= ( ar*br - ai*bi ), product formed whole (itrans 1)",
+				"B(I+1,J)=B(I,J)-DL(I)*TEMP": "ok: bv[ib+sb1] = bv[ib] - ( ar*tr - ai*ti ), product formed whole",
+				"B(2,J)=(B(2,J)-DCONJG(DU(1))*B(1,J))/DCONJG(D(2))": "ok: ai = -DU imag; cr = b - ( ar*br - ai*bi ), conj product whole, then cmplx.divTo by (dr, -di)",
+				"B(I,J)=(B(I,J)-DCONJG(DU(I-1))*B(I-1,J)-DCONJG(DU2(I-2))*B(I-2,J))/DCONJG(D(I))": "ok: cr = b - ( conj(DU)*B ); cr -= ( conj(DU2)*B ); each whole, then divTo by conj(D)",
+				"B(I,J)=B(I,J)-DCONJG(DL(I))*B(I+1,J)": "ok: ai = -DL imag; bv[ib] -= ( ar*br - ai*bi ), conj product formed whole",
+				"B(I+1,J)=B(I,J)-DCONJG(DL(I))*TEMP": "ok: bv[ib+sb1] = bv[ib] - ( ar*tr - ai*ti ) with ai = -DL imag, product formed whole"
+			}
+		},
+		"zhbgst": {
+			"accumulate": {
+				"AB(J-K+KA1,K)=AB(J-K+KA1,K)-BB(J-I+KB1,I)*DCONJG(AB(K-I+KA1,I))-DCONJG(BB(K-I+KB1,I))*AB(J-I+KA1,I)+DBLE(AB(KA1,I))*BB(J-I+KB1,I)*DCONJG(BB(K-I+KB1,I))": "ok: the JS adds left to right (ticket 0161 audit)",
+				"AB(K-J+1,J)=AB(K-J+1,J)-BB(I-J+1,J)*DCONJG(AB(I-K+1,K))-DCONJG(BB(I-K+1,K))*AB(I-J+1,J)+DBLE(AB(1,I))*BB(I-J+1,J)*DCONJG(BB(I-K+1,K))": "ok: the JS adds left to right (ticket 0161 audit)",
+				"AB(K-J+KA1,J)=AB(K-J+KA1,J)-BB(I-J+KB1,J)*DCONJG(AB(I-K+KA1,K))-DCONJG(BB(I-K+KB1,K))*AB(I-J+KA1,J)+DBLE(AB(KA1,I))*BB(I-J+KB1,J)*DCONJG(BB(I-K+KB1,K))": "ok: the JS adds left to right (ticket 0161 audit)",
+				"AB(J-K+1,K)=AB(J-K+1,K)-BB(J-I+1,I)*DCONJG(AB(K-I+1,I))-DCONJG(BB(K-I+1,I))*AB(J-I+1,I)+DBLE(AB(1,I))*BB(J-I+1,I)*DCONJG(BB(K-I+1,I))": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"AB(J-K+KA1,K)=AB(J-K+KA1,K)-BB(J-I+KB1,I)*DCONJG(AB(K-I+KA1,I))-DCONJG(BB(K-I+KB1,I))*AB(J-I+KA1,I)+DBLE(AB(KA1,I))*BB(J-I+KB1,I)*DCONJG(BB(K-I+KB1,I))": "ok: Ab =  ( ( Ab - (BB*conj(AB))r ) - (conj(BB)*AB)r ) + ( (DBLE(AB)*BB)*conj(BB) )r, each product formed whole, DBLE(AB)*BB componentwise (mixed.rmulRe/Im) then times conj(BB), left to right",
+				"AB(J-K+KA1,K)=AB(J-K+KA1,K)-DCONJG(BB(K-I+KB1,I))*AB(J-I+KA1,I)": "ok: Ab = Ab - ( bbr2*tr + bbi2*ti ) (and imag), conj(BB)*AB formed whole",
+				"AB(K-J+KA1,J)=AB(K-J+KA1,J)-BB(K-I+KB1,I)*AB(I-J+KA1,J)": "ok: Ab = Ab - ( bbr*tr - bbi*ti ) (and imag), product formed whole",
+				"WORK(I-K)=RWORK(I-K+KA-M)*T-DCONJG(WORK(I-K+KA-M))*AB(1,I-K+KA)": "ok: WORK = mixed.rmulRe( RWORK, T ) - ( ssr*abr + ssi*abi ): RWORK real times T componentwise, conj(WORK)*AB formed whole",
+				"AB(K-J+1,J)=AB(K-J+1,J)-BB(I-J+1,J)*DCONJG(AB(I-K+1,K))-DCONJG(BB(I-K+1,K))*AB(I-J+1,J)+DBLE(AB(1,I))*BB(I-J+1,J)*DCONJG(BB(I-K+1,K))": "ok: Ab =  ( ( Ab - (BB*conj(AB))r ) - (conj(BB)*AB)r ) + ( (DBLE(AB)*BB)*conj(BB) )r, each product formed whole, DBLE(AB)*BB componentwise (mixed.rmulRe/Im) then times conj(BB), left to right",
+				"AB(K-J+1,J)=AB(K-J+1,J)-DCONJG(BB(I-K+1,K))*AB(I-J+1,J)": "ok: Ab = Ab - ( bbr2*tr + bbi2*ti ) (and imag), conj(BB)*AB formed whole",
+				"AB(J-K+1,K)=AB(J-K+1,K)-BB(I-K+1,K)*AB(J-I+1,I)": "ok: Ab = Ab - ( bbr*tr - bbi*ti ) (and imag), product formed whole",
+				"WORK(I-K)=RWORK(I-K+KA-M)*T-DCONJG(WORK(I-K+KA-M))*AB(KA1,I-K)": "ok: WORK = mixed.rmulRe( RWORK, T ) - ( ssr*abr + ssi*abi ): RWORK real times T componentwise, conj(WORK)*AB formed whole",
+				"AB(K-J+KA1,J)=AB(K-J+KA1,J)-BB(I-J+KB1,J)*DCONJG(AB(I-K+KA1,K))-DCONJG(BB(I-K+KB1,K))*AB(I-J+KA1,J)+DBLE(AB(KA1,I))*BB(I-J+KB1,J)*DCONJG(BB(I-K+KB1,K))": "ok: Ab =  ( ( Ab - (BB*conj(AB))r ) - (conj(BB)*AB)r ) + ( (DBLE(AB)*BB)*conj(BB) )r, each product formed whole, DBLE(AB)*BB componentwise (mixed.rmulRe/Im) then times conj(BB), left to right",
+				"AB(K-J+KA1,J)=AB(K-J+KA1,J)-DCONJG(BB(I-K+KB1,K))*AB(I-J+KA1,J)": "ok: Ab = Ab - ( bbr2*tr + bbi2*ti ) (and imag), conj(BB)*AB formed whole",
+				"AB(J-K+KA1,K)=AB(J-K+KA1,K)-BB(I-K+KB1,K)*AB(J-I+KA1,I)": "ok: Ab = Ab - ( bbr*tr - bbi*ti ) (and imag), product formed whole",
+				"WORK(M-KB+I+K)=RWORK(I+K-KA)*T-DCONJG(WORK(I+K-KA))*AB(1,I+K)": "ok: WORK = mixed.rmulRe( RWORK, T ) - ( ssr*abr + ssi*abi ): RWORK real times T componentwise, conj(WORK)*AB formed whole",
+				"AB(J-K+1,K)=AB(J-K+1,K)-BB(J-I+1,I)*DCONJG(AB(K-I+1,I))-DCONJG(BB(K-I+1,I))*AB(J-I+1,I)+DBLE(AB(1,I))*BB(J-I+1,I)*DCONJG(BB(K-I+1,I))": "ok: Ab =  ( ( Ab - (BB*conj(AB))r ) - (conj(BB)*AB)r ) + ( (DBLE(AB)*BB)*conj(BB) )r, each product formed whole, DBLE(AB)*BB componentwise (mixed.rmulRe/Im) then times conj(BB), left to right",
+				"AB(J-K+1,K)=AB(J-K+1,K)-DCONJG(BB(K-I+1,I))*AB(J-I+1,I)": "ok: Ab = Ab - ( bbr2*tr + bbi2*ti ) (and imag), conj(BB)*AB formed whole",
+				"AB(K-J+1,J)=AB(K-J+1,J)-BB(K-I+1,I)*AB(I-J+1,J)": "ok: Ab = Ab - ( bbr*tr - bbi*ti ) (and imag), product formed whole",
+				"WORK(M-KB+I+K)=RWORK(I+K-KA)*T-DCONJG(WORK(I+K-KA))*AB(KA1,I+K-KA)": "ok: WORK = mixed.rmulRe( RWORK, T ) - ( ssr*abr + ssi*abi ): RWORK real times T componentwise, conj(WORK)*AB formed whole"
+			}
+		},
+		"zhbmv": {
+			"accumulate": {
+				"Y(J)=Y(J)+TEMP1*DBLE(A(KPLUS1,J))+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"Y(JY)=Y(JY)+TEMP1*DBLE(A(KPLUS1,J))+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			},
+			"complex-term": {
+				"Y(I)=Y(I)+TEMP1*A(L+I,J)": "ok: yv[iy] += ( temp1R*aijR ) - ( temp1I*aijI ), product formed whole",
+				"TEMP2=TEMP2+DCONJG(A(L+I,J))*X(I)": "ok: temp2R += ( aijR*xR ) + ( aijI*xI ) (conj(A)*X formed whole)",
+				"Y(J)=Y(J)+TEMP1*DBLE(A(KPLUS1,J))+ALPHA*TEMP2": "ok: ( y + rmulRe( ajj, temp1 ) ) + ( alphaR*temp2R - alphaI*temp2I ): TEMP1*DBLE is real times complex, componentwise; ALPHA*TEMP2 formed whole and added last",
+				"Y(IY)=Y(IY)+TEMP1*A(L+I,J)": "ok: yv[iy] += ( temp1R*aijR ) - ( temp1I*aijI ), product formed whole",
+				"TEMP2=TEMP2+DCONJG(A(L+I,J))*X(IX)": "ok: temp2R += ( aijR*xR ) + ( aijI*xI ) (conj(A)*X formed whole)",
+				"Y(JY)=Y(JY)+TEMP1*DBLE(A(KPLUS1,J))+ALPHA*TEMP2": "ok: ( y + rmulRe( ajj, temp1 ) ) + ( alphaR*temp2R - alphaI*temp2I ): TEMP1*DBLE is real times complex, componentwise; ALPHA*TEMP2 formed whole and added last",
+				"Y(J)=Y(J)+ALPHA*TEMP2": "ok: yv[jy] += ( alphaR*temp2R ) - ( alphaI*temp2I ), product formed whole",
+				"Y(JY)=Y(JY)+ALPHA*TEMP2": "ok: yv[jy] += ( alphaR*temp2R ) - ( alphaI*temp2I ), product formed whole"
+			}
+		},
+		"zhegs2": {
+			"power": {
+				"AKK=AKK/BKK**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)",
+				"A(K,K)=AKK*BKK**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)"
+			}
+		},
+		"zhemm": {
+			"complex-term": {
+				"C(K,J)=C(K,J)+TEMP1*A(K,I)": "ok: base.js cR += ( pR*hR ) - ( pI*hI ) with p = alpha*B formed whole (and packed kernels likewise); v0-reference.js Cv[ic] += ( temp1R*akiR ) - ( temp1I*akiI )",
+				"TEMP2=TEMP2+B(K,J)*DCONJG(A(K,I))": "ok: tR += ( xR*hR ) + ( xI*hI ), B*conj(A) formed whole (base.js and v0-reference.js)",
+				"C(I,J)=TEMP1*DBLE(A(I,I))+ALPHA*TEMP2": "ok: v + u with v = rmul(DBLE(A(I,I)), temp1) (real times complex) and u = alpha*temp2 formed whole (base.js and v0-reference.js)",
+				"C(I,J)=BETA*C(I,J)+TEMP1*DBLE(A(I,I))+ALPHA*TEMP2": "ok: ( ( beta*C formed whole ) + v ) + u, u = alpha*temp2 formed whole (base.js); v0-reference.js ( bR*cR ) - ( bI*cI ) + rmulRe(...) + tR, beta product first, then left to right",
+				"C(I,J)=BETA*C(I,J)+TEMP1*B(I,J)": "ok: ( ( bR*xR ) - ( bI*xI ) ) + vR with v = TEMP1*B formed whole (base.js and v0-reference.js)",
+				"C(I,J)=C(I,J)+TEMP1*B(I,K)": "ok: c += ( pR*bR ) - ( pI*bI ), TEMP1*B formed whole (base.js packed kernels and v0-reference.js)"
+			}
+		},
+		"zhemv": {
+			"accumulate": {
+				"Y(J)=Y(J)+TEMP1*DBLE(A(J,J))+ALPHA*TEMP2": "ok: the JS adds left to right (ticket 0161 audit)",
+				"Y(JY)=Y(JY)+TEMP1*DBLE(A(J,J))+ALPHA*TEMP2": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"Y(I)=Y(I)+TEMP1*A(I,J)": "ok: yv[iy] += ( temp1R*aijR ) - ( temp1I*aijI ) (base.js and v0-reference.js); blocked base.js path is yr + (P0) + (P1) + ..., each product whole, column order",
+				"TEMP2=TEMP2+DCONJG(A(I,J))*X(I)": "ok: temp2R += ( aijR*xr ) + ( aijI*xi ), conj product formed whole (base.js and v0-reference.js)",
+				"Y(J)=Y(J)+TEMP1*DBLE(A(J,J))+ALPHA*TEMP2": "ok: y + rmulRe(ajj, temp1) + ( alpha*temp2 )r, left to right; real times complex componentwise; alpha product whole (base.js and v0-reference.js)",
+				"Y(IY)=Y(IY)+TEMP1*A(I,J)": "ok: same strided JS site as Y(I); product formed whole",
+				"TEMP2=TEMP2+DCONJG(A(I,J))*X(IX)": "ok: same strided JS site; conj product formed whole",
+				"Y(JY)=Y(JY)+TEMP1*DBLE(A(J,J))+ALPHA*TEMP2": "ok: same strided JS site; left to right, products whole",
+				"Y(J)=Y(J)+ALPHA*TEMP2": "ok: yv[jy] += ( alphaR*temp2R ) - ( alphaI*temp2I ), product formed whole (base.js and v0-reference.js)",
+				"Y(JY)=Y(JY)+ALPHA*TEMP2": "ok: same strided JS site; product formed whole"
+			}
+		},
+		"zher": {
+			"complex-term": {
+				"A(I,J)=A(I,J)+X(I)*TEMP": "ok: Av += xr*tr - xi*ti (compound, product formed whole) in every unrolled copy of base.js and in bench/zher-opt/variants/v0-reference.js",
+				"A(I,J)=A(I,J)+X(IX)*TEMP": "ok: Av += xr*tr - xi*ti (compound, product formed whole) in every unrolled copy of base.js and in bench/zher-opt/variants/v0-reference.js"
+			}
+		},
+		"zher2": {
+			"accumulate": {
+				"A(I,J)=A(I,J)+X(I)*TEMP1+Y(I)*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"A(I,J)=A(I,J)+X(IX)*TEMP1+Y(IY)*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			},
+			"complex-term": {
+				"A(I,J)=A(I,J)+X(I)*TEMP1+Y(I)*TEMP2": "ok: A = ( A + (X*TEMP1)r ) + (Y*TEMP2)r, each product formed whole (base.js unrolled tiles and bench v0-reference)",
+				"A(J,J)=DBLE(A(J,J))+DBLE(X(J)*TEMP1+Y(J)*TEMP2)": "ok: A(j,j) += (X*TEMP1)r + (Y*TEMP2)r, i.e. DBLE(A) + DBLE(X*TEMP1 + Y*TEMP2), products formed whole (base.js and bench v0-reference)",
+				"A(I,J)=A(I,J)+X(IX)*TEMP1+Y(IY)*TEMP2": "ok: A = ( A + (X*TEMP1)r ) + (Y*TEMP2)r, each product formed whole (strided path, base.js and bench v0-reference)",
+				"A(J,J)=DBLE(A(J,J))+DBLE(X(JX)*TEMP1+Y(JY)*TEMP2)": "ok: A(j,j) += (X*TEMP1)r + (Y*TEMP2)r, products formed whole (strided path, base.js and bench v0-reference)"
+			}
+		},
+		"zher2k": {
+			"accumulate": {
+				"C(I,J)=C(I,J)+A(I,L)*TEMP1+B(I,L)*TEMP2": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"C(I,J)=C(I,J)+A(I,L)*TEMP1+B(I,L)*TEMP2": "ok: C = ( C + (A*TEMP1)r ) + (B*TEMP2)r, each product formed whole (base.js column/tile kernels; bench v0-reference via p1R/p2R)",
+				"C(J,J)=DBLE(C(J,J))+DBLE(A(J,L)*TEMP1+B(J,L)*TEMP2)": "ok: C(j,j) += (A*TEMP1)r + (B*TEMP2)r, i.e. DBLE(C) + ( DBLE(A*TEMP1) + DBLE(B*TEMP2) ), products formed whole (base.js and bench v0-reference)",
+				"TEMP1=TEMP1+DCONJG(A(L,I))*B(L,J)": "ok: s1R += xR*yR - xI*yI with x = conj(A) (imag negated on load), product formed whole",
+				"TEMP2=TEMP2+DCONJG(B(L,I))*A(L,J)": "ok: s2R += zR*wR - zI*wI with z = conj(B), product formed whole",
+				"C(J,J)=DBLE(ALPHA*TEMP1+DCONJG(ALPHA)*TEMP2)": "ok: store(): q1R + q2R, q1R = (alpha*TEMP1)r and q2R = (conj(alpha)*TEMP2)r each formed whole",
+				"C(J,J)=BETA*DBLE(C(J,J))+DBLE(ALPHA*TEMP1+DCONJG(ALPHA)*TEMP2)": "ok: store(): beta*C + ( q1R + q2R ), products formed whole before the sum",
+				"C(I,J)=ALPHA*TEMP1+DCONJG(ALPHA)*TEMP2": "ok: store(): q1R + q2R (beta = 0), products formed whole",
+				"C(I,J)=BETA*C(I,J)+ALPHA*TEMP1+DCONJG(ALPHA)*TEMP2": "ok: store(): ( beta*C + q1R ) + q2R via mixed.rmulRe/Im (beta real, componentwise), products formed whole"
+			}
+		},
+		"zherfs": {
+			"accumulate": {
+				"RWORK(K)=RWORK(K)+ABS(DBLE(A(K,K)))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"zherk": {
+			"complex-term": {
+				"C(I,J)=C(I,J)+TEMP*A(I,L)": "ok: Cv[ic] += ( tempR*aiR ) - ( tempI*aiI ) with TEMP = ALPHA*DCONJG(A(J,L)) (real alpha, componentwise); diagonal adds only the real part, same form (base.js 98-100, 178; v0-reference.js 183-191, 235-246)",
+				"TEMP=TEMP+DCONJG(A(L,I))*A(L,J)": "ok: imag of A(L,I) negated (csa / on load), tempR += ( aR*bR ) - ( aI*bI ): conj product formed whole (base.js 769-874; v0-reference.js 266, 321)"
+			}
+		},
+		"zhetf2": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-A(I,K)*DCONJG(WK)-A(I,K-1)*DCONJG(WKM1)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"A(I,J)=A(I,J)-A(I,K)*DCONJG(WK)-A(I,K+1)*DCONJG(WKP1)": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"WKM1=D*(D11*A(J,K-1)-DCONJG(D12)*A(J,K))": "ok: t = rmul(d11, A); t -= ( d12R*ar + d12I*ai ) (conj product whole); then real D times t componentwise (D, D11 real)",
+				"WK=D*(D22*A(J,K)-D12*A(J,K-1))": "ok: t = rmul(d22, A); t -= ( d12R*ar - d12I*ai ), product whole; real D times t componentwise",
+				"A(I,J)=A(I,J)-A(I,K)*DCONJG(WK)-A(I,K-1)*DCONJG(WKM1)": "ok: two successive -= , each ( ar*wkR + ai*wkI ) / ( ai*wkR - ar*wkI ): conj product formed whole",
+				"WK=D*(D11*A(J,K)-D21*A(J,K+1))": "ok: t = rmul(d11, A); t -= ( d21*A )r formed whole; real D times t componentwise",
+				"WKP1=D*(D22*A(J,K+1)-DCONJG(D21)*A(J,K))": "ok: t = rmul(d22, A); t -= ( d21R*ar + d21I*ai ) conj product whole; real D times t componentwise",
+				"A(I,J)=A(I,J)-A(I,K)*DCONJG(WK)-A(I,K+1)*DCONJG(WKP1)": "ok: two successive -= , each conj product formed whole"
+			}
+		},
+		"zhetf2_rk": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-(A(I,K)/D)*DCONJG(WK)-(A(I,K-1)/D)*DCONJG(WKM1)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"A(I,J)=A(I,J)-(A(I,K)/D)*DCONJG(WK)-(A(I,K+1)/D)*DCONJG(WKP1)": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"WKM1=TT*(D11*A(J,K-1)-DCONJG(D12)*A(J,K))": "ok: t = rmul(d11, A) (real times complex, C6); t -= ( conj(D12)*A formed whole ); then rmul(tt, t)",
+				"WK=TT*(D22*A(J,K)-D12*A(J,K-1))": "ok: t = rmul(d22, A); t -= ( D12*A formed whole ); then rmul(tt, t)",
+				"A(I,J)=A(I,J)-(A(I,K)/D)*DCONJG(WK)-(A(I,K-1)/D)*DCONJG(WKM1)": "ok: q = rdiv(A, d) (C6); Av -= ( qR*wkR + qI*wkI ) then Av -= ( q*conj(WKM1) ), left to right, each product whole",
+				"WK=TT*(D11*A(J,K)-D21*A(J,K+1))": "ok: t = rmul(d11, A); t -= ( D21*A formed whole ); then rmul(tt, t)",
+				"WKP1=TT*(D22*A(J,K+1)-DCONJG(D21)*A(J,K))": "ok: t = rmul(d22, A); t -= ( conj(D21)*A formed whole ); then rmul(tt, t)",
+				"A(I,J)=A(I,J)-(A(I,K)/D)*DCONJG(WK)-(A(I,K+1)/D)*DCONJG(WKP1)": "ok: Av -= ( q*conj(WK) ); Av -= ( q*conj(WKP1) ), left to right, each product whole"
+			}
+		},
+		"zhetf2_rook": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-(A(I,K)/D)*DCONJG(WK)-(A(I,K-1)/D)*DCONJG(WKM1)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"A(I,J)=A(I,J)-(A(I,K)/D)*DCONJG(WK)-(A(I,K+1)/D)*DCONJG(WKP1)": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"WKM1=TT*(D11*A(J,K-1)-DCONJG(D12)*A(J,K))": "ok: TT, D11 real (componentwise, mixed.rmulRe/Im); rmulRe(d11, A) - ( dR*aR + dI*aI ), conj(D12)*A formed whole",
+				"WK=TT*(D22*A(J,K)-D12*A(J,K-1))": "ok: TT, D22 real (componentwise); rmulRe(d22, A) - ( dR*aR - dI*aI ), D12*A formed whole",
+				"A(I,J)=A(I,J)-(A(I,K)/D)*DCONJG(WK)-(A(I,K-1)/D)*DCONJG(WKM1)": "ok: two successive -= statements, each (A/D)*conj(W) formed whole (D real: A/D componentwise via mixed.rdivRe/Im)",
+				"WK=TT*(D11*A(J,K)-D21*A(J,K+1))": "ok: TT, D11 real (componentwise); rmulRe(d11, A) - ( dR*aR - dI*aI ), D21*A formed whole",
+				"WKP1=TT*(D22*A(J,K+1)-DCONJG(D21)*A(J,K))": "ok: TT, D22 real (componentwise); rmulRe(d22, A) - ( dR*aR + dI*aI ), conj(D21)*A formed whole",
+				"A(I,J)=A(I,J)-(A(I,K)/D)*DCONJG(WK)-(A(I,K+1)/D)*DCONJG(WKP1)": "ok: two successive -= statements, each (A/D)*conj(W) formed whole (D real: A/D componentwise via mixed.rdivRe/Im)"
+			}
+		},
+		"zhetri2x": {
+			"complex-term": {
+				"WORK(I,J)=WORK(I,INVD)*U01_I_J+WORK(I,INVD+1)*U01_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2, written c = P1; c += P2)",
+				"WORK(I+1,J)=WORK(I+1,INVD)*U01_I_J+WORK(I+1,INVD+1)*U01_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2, written c = P1; c += P2)",
+				"WORK(U11+I,J)=WORK(CUT+I,INVD)*WORK(U11+I,J)+WORK(CUT+I,INVD+1)*WORK(U11+I+1,J)": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2, written c = P1; c += P2)",
+				"WORK(U11+I+1,J)=WORK(CUT+I+1,INVD)*U11_I_J+WORK(CUT+I+1,INVD+1)*U11_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2, written c = P1; c += P2)",
+				"WORK(I,J)=WORK(CUT+NNB+I,INVD)*U01_I_J+WORK(CUT+NNB+I,INVD+1)*U01_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2, written c = P1; c += P2)",
+				"WORK(I-1,J)=WORK(CUT+NNB+I-1,INVD+1)*U01_I_J+WORK(CUT+NNB+I-1,INVD)*U01_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2, written c = P1; c += P2)",
+				"WORK(U11+I,J)=WORK(CUT+I,INVD)*WORK(U11+I,J)+WORK(CUT+I,INVD+1)*U11_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2, written c = P1; c += P2)",
+				"WORK(U11+I-1,J)=WORK(CUT+I-1,INVD+1)*U11_I_J+WORK(CUT+I-1,INVD)*U11_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2, written c = P1; c += P2)"
+			}
+		},
+		"zhetri_3x": {
+			"complex-term": {
+				"WORK(I,J)=WORK(I,INVD)*U01_I_J+WORK(I,INVD+1)*U01_IP1_J": "ok: off-diagonal INVD+1 product formed whole in parentheses and the sum is ( first product ) + ( second product ); the diagonal WORK(.,INVD) entry has an exactly zero imaginary part (real/complex via divTo with zero imaginary parts), so JS uses invdR*u for it",
+				"WORK(I+1,J)=WORK(I+1,INVD)*U01_I_J+WORK(I+1,INVD+1)*U01_IP1_J": "ok: off-diagonal INVD+1 product formed whole in parentheses and the sum is ( first product ) + ( second product ); the diagonal WORK(.,INVD) entry has an exactly zero imaginary part (real/complex via divTo with zero imaginary parts), so JS uses invdR*u for it",
+				"WORK(U11+I,J)=WORK(CUT+I,INVD)*WORK(U11+I,J)+WORK(CUT+I,INVD+1)*WORK(U11+I+1,J)": "ok: off-diagonal INVD+1 product formed whole in parentheses and the sum is ( first product ) + ( second product ); the diagonal WORK(.,INVD) entry has an exactly zero imaginary part (real/complex via divTo with zero imaginary parts), so JS uses invdR*u for it",
+				"WORK(U11+I+1,J)=WORK(CUT+I+1,INVD)*U11_I_J+WORK(CUT+I+1,INVD+1)*U11_IP1_J": "ok: off-diagonal INVD+1 product formed whole in parentheses and the sum is ( first product ) + ( second product ); the diagonal WORK(.,INVD) entry has an exactly zero imaginary part (real/complex via divTo with zero imaginary parts), so JS uses invdR*u for it",
+				"WORK(I,J)=WORK(CUT+NNB+I,INVD)*U01_I_J+WORK(CUT+NNB+I,INVD+1)*U01_IP1_J": "ok: off-diagonal INVD+1 product formed whole in parentheses and the sum is ( first product ) + ( second product ); the diagonal WORK(.,INVD) entry has an exactly zero imaginary part (real/complex via divTo with zero imaginary parts), so JS uses invdR*u for it",
+				"WORK(I-1,J)=WORK(CUT+NNB+I-1,INVD+1)*U01_I_J+WORK(CUT+NNB+I-1,INVD)*U01_IP1_J": "ok: off-diagonal INVD+1 product formed whole in parentheses and the sum is ( first product ) + ( second product ); the diagonal WORK(.,INVD) entry has an exactly zero imaginary part (real/complex via divTo with zero imaginary parts), so JS uses invdR*u for it",
+				"WORK(U11+I,J)=WORK(CUT+I,INVD)*WORK(U11+I,J)+WORK(CUT+I,INVD+1)*U11_IP1_J": "ok: off-diagonal INVD+1 product formed whole in parentheses and the sum is ( first product ) + ( second product ); the diagonal WORK(.,INVD) entry has an exactly zero imaginary part (real/complex via divTo with zero imaginary parts), so JS uses invdR*u for it",
+				"WORK(U11+I-1,J)=WORK(CUT+I-1,INVD+1)*U11_I_J+WORK(CUT+I-1,INVD)*U11_IP1_J": "ok: off-diagonal INVD+1 product formed whole in parentheses and the sum is ( first product ) + ( second product ); the diagonal WORK(.,INVD) entry has an exactly zero imaginary part (real/complex via divTo with zero imaginary parts), so JS uses invdR*u for it"
+			}
+		},
+		"zhgeqz": {
+			"complex-term": {
+				"ABI22=AD22-U12*AD21": "ok: abi22 = ad22 - ( u12*ad21 ), product formed whole (base.js computeWilkinsonShift)",
+				"ABI12=AD12-U12*AD11": "ok: abi12 = ad12 - ( u12*ad11 ), product formed whole",
+				"SHIFT=SHIFT-CTEMP*ZLADIV(CTEMP,(X+Y))": "ok: shift -= ( ctemp3*zladiv(...) ) compound assignment, product formed whole (ctemp3 holds CTEMP)",
+				"ESHIFT=ESHIFT+(ASCALE*H(ILAST,ILAST))/(BSCALE*T(ILAST,ILAST))": "ok: real times complex via mixed.rmul (C6); quotient formed whole by cmplx.divTo into ctemp, then eshift += ctemp",
+				"ESHIFT=ESHIFT+(ASCALE*H(ILAST,ILAST-1))/(BSCALE*T(ILAST-1,ILAST-1))": "ok: quotient formed whole by cmplx.divTo into ctemp, then eshift += ctemp",
+				"CTEMP=ASCALE*H(J,J)-SHIFT*(BSCALE*T(J,J))": "ok: mixed.rmul(ascale,H) - ( shift*bt ), product formed whole (ASCALE real: componentwise via mixed.js)",
+				"CTEMP=ASCALE*H(IFIRST,IFIRST)-SHIFT*(BSCALE*T(IFIRST,IFIRST))": "ok: same form at istart: mixed.rmul(ascale,H) - ( shift*bt ), product formed whole",
+				"CTEMP=C*H(J,JC)+S*H(J+1,JC)": "ok: real times complex, componentwise (C is real, via mixed.js); rotPair forms S*H whole: rmul(c,v1) + ( ar*v2r - ai*v2i )",
+				"CTEMP2=C*T(J,JC)+S*T(J+1,JC)": "ok: rotPair on T, rmul(c,v1) + ( S*v2 formed whole )",
+				"CTEMP=C*Q(JR,J)+DCONJG(S)*Q(JR,J+1)": "ok: rotPair(Qv, ..., c, sr, -si, ...): rmul(c,v1) + ( conj(S)*v2 formed whole ); C real",
+				"CTEMP=C*H(JR,J+1)+S*H(JR,J)": "ok: rotPair on H columns (p1 = col j+1, p2 = col j): rmul(c,v1) + ( S*v2 formed whole )",
+				"CTEMP=C*T(JR,J+1)+S*T(JR,J)": "ok: rotPair on T columns, rmul(c,v1) + ( S*v2 formed whole )",
+				"CTEMP=C*Z(JR,J+1)+S*Z(JR,J)": "ok: rotPair on Z columns, rmul(c,v1) + ( S*v2 formed whole )"
+			}
+		},
+		"zhpgst": {
+			"power": {
+				"AKK=AKK/BKK**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)",
+				"AP(KK)=AKK*BKK**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)"
+			}
+		},
+		"zhpmv": {
+			"accumulate": {
+				"Y(J)=Y(J)+TEMP1*DBLE(AP(KK+J-1))+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"Y(JY)=Y(JY)+TEMP1*DBLE(AP(KK+J-1))+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			},
+			"complex-term": {
+				"Y(I)=Y(I)+TEMP1*AP(K)": "ok: yv[iy] += ( temp1R*apkR ) - ( temp1I*apkI ), product formed whole (upper and lower loops)",
+				"TEMP2=TEMP2+DCONJG(AP(K))*X(I)": "ok: temp2R += ( apkR*xr ) + ( apkI*xi ), conj product formed whole",
+				"Y(J)=Y(J)+TEMP1*DBLE(AP(KK+J-1))+ALPHA*TEMP2": "ok: ( y + rmulRe(ajj, temp1) ) + ( alphaR*temp2R - alphaI*temp2I ); TEMP1*DBLE is real times complex, componentwise; alpha product formed whole",
+				"Y(IY)=Y(IY)+TEMP1*AP(K)": "ok: same strided JS site as Y(I) (yv[iy] += product formed whole)",
+				"TEMP2=TEMP2+DCONJG(AP(K))*X(IX)": "ok: same strided JS site as the unit-stride form; conj product formed whole",
+				"Y(JY)=Y(JY)+TEMP1*DBLE(AP(KK+J-1))+ALPHA*TEMP2": "ok: same strided JS site: ( y + rmulRe ) + ( alpha*temp2 )r, products whole, left to right",
+				"Y(J)=Y(J)+ALPHA*TEMP2": "ok: yv[jy] += ( alphaR*temp2R ) - ( alphaI*temp2I ), product formed whole",
+				"Y(JY)=Y(JY)+ALPHA*TEMP2": "ok: same strided JS site, yv[jy] += product formed whole"
+			}
+		},
+		"zhpr": {
+			"complex-term": {
+				"AP(K)=AP(K)+X(I)*TEMP": "ok: APv[k] += ( xiR*tempR ) - ( xiI*tempI ), product formed whole",
+				"AP(K)=AP(K)+X(IX)*TEMP": "ok: APv[k] += ( xiR*tempR ) - ( xiI*tempI ), product formed whole"
+			}
+		},
+		"zhpr2": {
+			"accumulate": {
+				"AP(K)=AP(K)+X(I)*TEMP1+Y(I)*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"AP(K)=AP(K)+X(IX)*TEMP1+Y(IY)*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			},
+			"complex-term": {
+				"AP(K)=AP(K)+X(I)*TEMP1+Y(I)*TEMP2": "ok: ( AP + ( x*temp1 )r ) + ( y*temp2 )r, each product whole, left to right",
+				"AP(KK+J-1)=DBLE(AP(KK+J-1))+DBLE(X(J)*TEMP1+Y(J)*TEMP2)": "ok: AP = AP + ( ( x*temp1 )r + ( y*temp2 )r ), the complex sum formed whole before DBLE and the add",
+				"AP(K)=AP(K)+X(IX)*TEMP1+Y(IY)*TEMP2": "ok: ( AP + ( x*temp1 )r ) + ( y*temp2 )r, each product whole, left to right",
+				"AP(KK+J-1)=DBLE(AP(KK+J-1))+DBLE(X(JX)*TEMP1+Y(JY)*TEMP2)": "ok: AP = AP + ( ( x*temp1 )r + ( y*temp2 )r ), the complex sum formed whole before DBLE and the add",
+				"AP(KK)=DBLE(AP(KK))+DBLE(X(J)*TEMP1+Y(J)*TEMP2)": "ok: AP = AP + ( ( x*temp1 )r + ( y*temp2 )r ), the complex sum formed whole before DBLE and the add",
+				"AP(KK)=DBLE(AP(KK))+DBLE(X(JX)*TEMP1+Y(JY)*TEMP2)": "ok: AP = AP + ( ( x*temp1 )r + ( y*temp2 )r ), the complex sum formed whole before DBLE and the add"
+			}
+		},
+		"zhprfs": {
+			"accumulate": {
+				"RWORK(K)=RWORK(K)+ABS(DBLE(AP(KK+K-1)))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"zhptrf": {
+			"accumulate": {
+				"AP(I+(J-1)*J/2)=AP(I+(J-1)*J/2)-AP(I+(K-1)*K/2)*DCONJG(WK)-AP(I+(K-2)*(K-1)/2)*DCONJG(WKM1)": "ok: the JS adds left to right (ticket 0161 audit)",
+				"AP(I+(J-1)*(2*N-J)/2)=AP(I+(J-1)*(2*N-J)/2)-AP(I+(K-1)*(2*N-K)/2)*DCONJG(WK)-AP(I+K*(2*N-K-1)/2)*DCONJG(WKP1)": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"WKM1=D*(D11*AP(J+(K-2)*(K-1)/2)-DCONJG(D12)*AP(J+(K-1)*K/2))": "ok: D11/D22 times AP is real times complex (mixed.rmul*), then tR -= ( d12R*re -/+ d12I*im ), D12 (or conj) product formed whole; D*( ) real times complex",
+				"WK=D*(D22*AP(J+(K-1)*K/2)-D12*AP(J+(K-2)*(K-1)/2))": "ok: D11/D22 times AP is real times complex (mixed.rmul*), then tR -= ( d12R*re -/+ d12I*im ), D12 (or conj) product formed whole; D*( ) real times complex",
+				"AP(I+(J-1)*J/2)=AP(I+(J-1)*J/2)-AP(I+(K-1)*K/2)*DCONJG(WK)-AP(I+(K-2)*(K-1)/2)*DCONJG(WKM1)": "ok: two successive -= statements, each A*conj(W) product formed whole ( re*wR + im*wI )",
+				"WK=D*(D11*AP(J+(K-1)*(2*N-K)/2)-D21*AP(J+K*(2*N-K-1)/2))": "ok: D11/D22 times AP is real times complex (mixed.rmul*), then tR -= ( d12R*re -/+ d12I*im ), D12 (or conj) product formed whole; D*( ) real times complex",
+				"WKP1=D*(D22*AP(J+K*(2*N-K-1)/2)-DCONJG(D21)*AP(J+(K-1)*(2*N-K)/2))": "ok: D11/D22 times AP is real times complex (mixed.rmul*), then tR -= ( d12R*re -/+ d12I*im ), D12 (or conj) product formed whole; D*( ) real times complex",
+				"AP(I+(J-1)*(2*N-J)/2)=AP(I+(J-1)*(2*N-J)/2)-AP(I+(K-1)*(2*N-K)/2)*DCONJG(WK)-AP(I+K*(2*N-K-1)/2)*DCONJG(WKP1)": "ok: two successive -= statements, each A*conj(W) product formed whole ( re*wR + im*wI )"
+			}
+		},
+		"zlacrt": {
+			"complex-term": {
+				"CTEMP=C*CX(IX)+S*CY(IY)": "ok: ( c*x )r +/- ( s*y )r, each complex product in its own parentheses",
+				"CY(IY)=C*CY(IY)-S*CX(IX)": "ok: ( c*x )r +/- ( s*y )r, each complex product in its own parentheses",
+				"CTEMP=C*CX(I)+S*CY(I)": "ok: ( c*x )r +/- ( s*y )r, each complex product in its own parentheses",
+				"CY(I)=C*CY(I)-S*CX(I)": "ok: ( c*x )r +/- ( s*y )r, each complex product in its own parentheses"
+			}
+		},
+		"zlaein": {
+			"complex-term": {
+				"B(I+1,J)=B(I,J)-X*TEMP": "ok: bv[i1] = bv[i] - ( xR*tR - xI*tI ), product formed whole",
+				"B(I+1,J)=B(I+1,J)-X*B(I,J)": "ok: bv[i1] -= ( xR*b ) - ( xI*bi ), product formed whole",
+				"B(I,J-1)=B(I,J)-X*TEMP": "ok: bv[i1] = bv[i] - ( xR*tR - xI*tI ), product formed whole",
+				"B(I,J-1)=B(I,J-1)-X*B(I,J)": "ok: bv[i1] -= ( xR*b ) - ( xI*bi ), product formed whole"
+			}
+		},
+		"zlaesy": {
+			"complex-term": {
+				"T=SQRT(CONE+SN1*SN1)": "ok: sn1sq = SN1*SN1 formed whole (imag 2*r*i, exactly r*i + i*r), then sqrt of ( 1 + sn1sqr, 0 + sn1sqi )"
+			}
+		},
+		"zlags2": {
+			"complex-term": {
+				"UA11=CSR*A1+DCONJG(D1)*SNR*A2": "ok: CSR, A1 real; t = conj(D1)*SNR via mixed.rmul (C6), p = t*A2 formed whole, ua11 = ( csr*a1 ) + pR, 0 + pI",
+				"VB11=CSL*B1+DCONJG(D1)*SNL*B2": "ok: CSL, B1 real; t = conj(D1)*SNL via mixed.rmul, p = t*B2 formed whole, vb11 = ( csl*b1 ) + pR, 0 + pI"
+			}
+		},
+		"zlagtm": {
+			"accumulate": {
+				"B(1,J)=B(1,J)+D(1)*X(1,J)+DU(1)*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)+DL(N-1)*X(N-1,J)+D(N)*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)+DL(I-1)*X(I-1,J)+D(I)*X(I,J)+DU(I)*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(1,J)=B(1,J)+D(1)*X(1,J)+DL(1)*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)+DU(N-1)*X(N-1,J)+D(N)*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)+DU(I-1)*X(I-1,J)+D(I)*X(I,J)+DL(I)*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(1,J)=B(1,J)+DCONJG(D(1))*X(1,J)+DCONJG(DL(1))*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)+DCONJG(DU(N-1))*X(N-1,J)+DCONJG(D(N))*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)+DCONJG(DU(I-1))*X(I-1,J)+DCONJG(D(I))*X(I,J)+DCONJG(DL(I))*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(1,J)=B(1,J)-D(1)*X(1,J)-DU(1)*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)-DL(N-1)*X(N-1,J)-D(N)*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)-DL(I-1)*X(I-1,J)-D(I)*X(I,J)-DU(I)*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(1,J)=B(1,J)-D(1)*X(1,J)-DL(1)*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)-DU(N-1)*X(N-1,J)-D(N)*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)-DU(I-1)*X(I-1,J)-D(I)*X(I,J)-DL(I)*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(1,J)=B(1,J)-DCONJG(D(1))*X(1,J)-DCONJG(DL(1))*X(2,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(N,J)=B(N,J)-DCONJG(DU(N-1))*X(N-1,J)-DCONJG(D(N))*X(N,J)": "fixed: summed left to right (PR #117, ticket 0161)",
+				"B(I,J)=B(I,J)-DCONJG(DU(I-1))*X(I-1,J)-DCONJG(D(I))*X(I,J)-DCONJG(DL(I))*X(I+1,J)": "fixed: summed left to right (PR #117, ticket 0161)"
+			},
+			"complex-term": {
+				"B(1,J)=B(1,J)+D(1)*X(1,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(1,J)=B(1,J)+D(1)*X(1,J)+DU(1)*X(2,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(N,J)=B(N,J)+DL(N-1)*X(N-1,J)+D(N)*X(N,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(I,J)=B(I,J)+DL(I-1)*X(I-1,J)+D(I)*X(I,J)+DU(I)*X(I+1,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(1,J)=B(1,J)+D(1)*X(1,J)+DL(1)*X(2,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(N,J)=B(N,J)+DU(N-1)*X(N-1,J)+D(N)*X(N,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(I,J)=B(I,J)+DU(I-1)*X(I-1,J)+D(I)*X(I,J)+DL(I)*X(I+1,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(1,J)=B(1,J)+DCONJG(D(1))*X(1,J)": "ok: ai = -imag (exact negation), each conj(.)*x real/imag part formed whole in parentheses, first product added to B then the rest with -=/+= one product at a time (left to right)",
+				"B(1,J)=B(1,J)+DCONJG(D(1))*X(1,J)+DCONJG(DL(1))*X(2,J)": "ok: ai = -imag (exact negation), each conj(.)*x real/imag part formed whole in parentheses, first product added to B then the rest with -=/+= one product at a time (left to right)",
+				"B(N,J)=B(N,J)+DCONJG(DU(N-1))*X(N-1,J)+DCONJG(D(N))*X(N,J)": "ok: ai = -imag (exact negation), each conj(.)*x real/imag part formed whole in parentheses, first product added to B then the rest with -=/+= one product at a time (left to right)",
+				"B(I,J)=B(I,J)+DCONJG(DU(I-1))*X(I-1,J)+DCONJG(D(I))*X(I,J)+DCONJG(DL(I))*X(I+1,J)": "ok: ai = -imag (exact negation), each conj(.)*x real/imag part formed whole in parentheses, first product added to B then the rest with -=/+= one product at a time (left to right)",
+				"B(1,J)=B(1,J)-D(1)*X(1,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(1,J)=B(1,J)-D(1)*X(1,J)-DU(1)*X(2,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(N,J)=B(N,J)-DL(N-1)*X(N-1,J)-D(N)*X(N,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(I,J)=B(I,J)-DL(I-1)*X(I-1,J)-D(I)*X(I,J)-DU(I)*X(I+1,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(1,J)=B(1,J)-D(1)*X(1,J)-DL(1)*X(2,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(N,J)=B(N,J)-DU(N-1)*X(N-1,J)-D(N)*X(N,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(I,J)=B(I,J)-DU(I-1)*X(I-1,J)-D(I)*X(I,J)-DL(I)*X(I+1,J)": "ok: each product formed whole: t = B + ( ar*xr - ai*xi ), then t += / -= ( next product ), left to right",
+				"B(1,J)=B(1,J)-DCONJG(D(1))*X(1,J)": "ok: ai = -imag (exact negation), each conj(.)*x real/imag part formed whole in parentheses, first product added to B then the rest with -=/+= one product at a time (left to right)",
+				"B(1,J)=B(1,J)-DCONJG(D(1))*X(1,J)-DCONJG(DL(1))*X(2,J)": "ok: ai = -imag (exact negation), each conj(.)*x real/imag part formed whole in parentheses, first product added to B then the rest with -=/+= one product at a time (left to right)",
+				"B(N,J)=B(N,J)-DCONJG(DU(N-1))*X(N-1,J)-DCONJG(D(N))*X(N,J)": "ok: ai = -imag (exact negation), each conj(.)*x real/imag part formed whole in parentheses, first product added to B then the rest with -=/+= one product at a time (left to right)",
+				"B(I,J)=B(I,J)-DCONJG(DU(I-1))*X(I-1,J)-DCONJG(D(I))*X(I,J)-DCONJG(DL(I))*X(I+1,J)": "ok: ai = -imag (exact negation), each conj(.)*x real/imag part formed whole in parentheses, first product added to B then the rest with -=/+= one product at a time (left to right)"
+			}
+		},
+		"zlahqr": {
+			"complex-term": {
+				"T=T-U*ZLADIV(U,(X+Y))": "ok: cmul(u, zladiv(...)) into scratch, then tr -= scratch[0]: product formed whole",
+				"H(K+1,J)=H(K+1,J)-SUM*V2": "ok: hk1jr - ( sumr*v2r - sumi*v2i ), product formed whole (base.js 416-417)",
+				"H(J,K+1)=H(J,K+1)-SUM*DCONJG(V2)": "ok: hk1jr - ( sumr*v2r + sumi*v2i ) / hk1ji - ( sumi*v2r - sumr*v2i ), conj product formed whole (base.js 434-435)",
+				"Z(J,K+1)=Z(J,K+1)-SUM*DCONJG(V2)": "ok: zk1 - ( sumr*v2r + sumi*v2i ), conj product formed whole (base.js 448-449)"
+			}
+		},
+		"zlaic1": {
+			"complex-term": {
+				"TMP=DBLE(SQRT(S*DCONJG(S)+C*DCONJG(C)))": "ok: Math.sqrt( ( tR*tR + tI*tI ) + ( cR*cR + cI*cI ) ): each S*conj(S) real part formed whole, imag part is exactly zero for finite data so DBLE(SQRT(z)) = sqrt(Re z)",
+				"TMP=DBLE(SQRT(SINE*DCONJG(SINE)+COSINE*DCONJG(COSINE)))": "ok: Math.sqrt( ( sR*sR + sI*sI ) + ( cR*cR + cI*cI ) ): each product real part formed whole, imag exactly zero"
+			}
+		},
+		"zlanhb": {
+			"power": {
+				"SUM=ONE+SUM*(SCALE/ABSA)**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)"
+			}
+		},
+		"zlanhe": {
+			"power": {
+				"SUM=ONE+SUM*(SCALE/ABSA)**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)"
+			}
+		},
+		"zlanhf": {
+			"power": {
+				"S=ONE+S*(SCALE/AA)**2": "fixed: A*(X*X), not (A*X)*X (PR #119, ticket 0161)"
+			}
+		},
+		"zlanhp": {
+			"power": {
+				"SUM=ONE+SUM*(SCALE/ABSA)**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)"
+			}
+		},
+		"zlansp": {
+			"power": {
+				"SUM=ONE+SUM*(SCALE/ABSA)**2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)"
+			}
+		},
+		"zlaqp2": {
+			"power": {
+				"TEMP2=TEMP*(VN1(J)/VN2(J))**2": "ok: TEMP*Math.pow( r, 2 ), and Math.pow( r, 2 ) is r*r correctly rounded (ticket 0161 audit)"
+			}
+		},
+		"zlaqps": {
+			"power": {
+				"TEMP2=TEMP*(VN1(J)/VN2(J))**2": "ok: TEMP*Math.pow( r, 2 ), and Math.pow( r, 2 ) is r*r correctly rounded (ticket 0161 audit)"
+			}
+		},
+		"zlaqr0": {
+			"complex-term": {
+				"DET=(AA-TR2)*(DD-TR2)-BB*CC": "ok: detR = ( d1R*d2R - d1I*d2I ) - ( bbR*ccR - bbI*ccI ), both products formed whole"
+			}
+		},
+		"zlaqr1": {
+			"complex-term": {
+				"V(1)=H21S*H(1,2)+(H(1,1)-S1)*((H(1,1)-S2)/S)": "ok: u = (H11-S1)*b and a = H21S*H12 formed whole in temporaries, then a + u (commutative two-term sum)",
+				"V(1)=(H(1,1)-S1)*((H(1,1)-S2)/S)+H(1,2)*H21S+H(1,3)*H31S": "ok: u = product; u += ( H12*H21S ); v = u + ( H13*H31S ), left to right, each product whole",
+				"V(2)=H21S*(H(1,1)+H(2,2)-S1-S2)+H(2,3)*H31S": "ok: u = H21S*a and a2 = H23*H31S formed whole, then u + a2",
+				"V(3)=H31S*(H(1,1)+H(3,3)-S1-S2)+H21S*H(3,2)": "ok: u = H31S*a and a2 = H21S*H32 formed whole, then u + a2"
+			}
+		},
+		"zlaqr4": {
+			"complex-term": {
+				"DET=(AA-TR2)*(DD-TR2)-BB*CC": "ok: ( d1r*d2r - d1i*d2i ) - ( bbr*ccr - bbi*cci ), each product whole"
+			}
+		},
+		"zlaqr5": {
+			"complex-term": {
+				"REFSUM=H(J,K+1)+V(2,M22)*H(J,K+2)": "ok: refR = hjk1[0] + ( v2mR*hjk2[0] - v2mI*hjk2[1] ), product formed whole (base.js 262-263)",
+				"H(J,K+1)=H(J,K+1)-REFSUM*T1": "ok: hjk1[0] - ( refR*t1R - refI*t1I ), product formed whole (2x2 loop base.js 266; 3x3 loop 502)",
+				"H(J,K+2)=H(J,K+2)-REFSUM*T2": "ok: hjk2[0] - ( refR*t2R - refI*t2I ), product formed whole (base.js 269; 3x3 loop 503)",
+				"REFSUM=H(K+1,J)+DCONJG(V(2,M22))*H(K+2,J)": "ok: refR = hk1j[0] + ( v2mR*hk2j[0] + v2mI*hk2j[1] ), conj product formed whole (base.js 291-292)",
+				"H(K+1,J)=H(K+1,J)-REFSUM*T1": "ok: hk1j[0] - ( refR*t1R - refI*t1I ) with t1 = conj(V(1)), product formed whole (base.js 293; 3x3 row loop 587)",
+				"H(K+2,J)=H(K+2,J)-REFSUM*T2": "ok: hk2j[0] - ( refR*t2R - refI*t2I ), product formed whole (base.js 294; 3x3 row loop 588)",
+				"REFSUM=V(1,M22)*(U(J,KMS+1)+V(2,M22)*U(J,KMS+2))": "ok: inner U1 + ( v2*U2 ) formed whole, then t1R*inner_r - t1I*inner_i (base.js 337-338)",
+				"U(J,KMS+2)=U(J,KMS+2)-REFSUM*DCONJG(V(2,M22))": "ok: ujk2 - ( refR*v2mR + refI*v2mI ) / ujk2i - ( -refR*v2mI + refI*v2mR ), conj product formed whole (base.js 342)",
+				"REFSUM=V(1,M22)*(Z(J,K+1)+V(2,M22)*Z(J,K+2))": "ok: inner Z1 + ( v2*Z2 ) formed whole, then multiplied by V(1) (base.js 350-351)",
+				"Z(J,K+2)=Z(J,K+2)-REFSUM*DCONJG(V(2,M22))": "ok: zjk2 - ( refR*v2mR + refI*v2mI ), conj product formed whole (base.js 353)",
+				"H(K+3,K+2)=H(K+3,K+2)-REFSUM*T3": "ok: hk3k2[0] - ( refR*t3R - refI*t3I ), product formed whole (base.js 397)",
+				"REFSUM=H(K+1,K)+DCONJG(VT(2))*H(K+2,K)": "ok: refR = hk1k[0] + ( VT[2]*hk2k[0] + VT[3]*hk2k[1] ), conj product formed whole (base.js 435-436)",
+				"H(K+1,K)=H(K+1,K)-REFSUM*T1": "ok: hk1k[0] - ( refR*cT1R - refI*cT1I ), product formed whole (base.js 467-468)",
+				"REFSUM=H(J,K+1)+V(2,M)*H(J,K+2)+V(3,M)*H(J,K+3)": "ok: hjk1c[0] + ( v2*h2 )r + ( v3*h3 )r, left to right, each product formed whole (base.js 500-501)",
+				"H(J,K+3)=H(J,K+3)-REFSUM*T3": "ok: hjk3c[0] - ( refR*t3R - refI*t3I ), product formed whole (base.js 504)",
+				"REFSUM=H(K+1,K+1)+DCONJG(V(2,M))*H(K+2,K+1)+DCONJG(V(3,M))*H(K+3,K+1)": "ok: hk1k1c[0] + ( conj(v2)*h2 )r + ( conj(v3)*h3 )r, left to right, each product formed whole (base.js 522-523)",
+				"H(K+1,K+1)=H(K+1,K+1)-REFSUM*T1": "ok: hk1k1c[0] - ( refR*ct1R - refI*ct1I ), product formed whole (base.js 524)",
+				"H(K+2,K+1)=H(K+2,K+1)-REFSUM*T2": "ok: hk2k1c[0] - ( refR*ct2R - refI*ct2I ), product formed whole (base.js 525)",
+				"H(K+3,K+1)=H(K+3,K+1)-REFSUM*T3": "ok: hk3k1c[0] - ( refR*ct3R - refI*ct3I ), product formed whole (base.js 526)",
+				"REFSUM=H(K+1,J)+DCONJG(V(2,M))*H(K+2,J)+DCONJG(V(3,M))*H(K+3,J)": "ok: hk1jd[0] + ( conj(v2)*h2 )r + ( conj(v3)*h3 )r, left to right, each product formed whole (base.js 585-586)",
+				"H(K+3,J)=H(K+3,J)-REFSUM*T3": "ok: hk3jd[0] - ( refR*ct3R - refI*ct3I ), product formed whole (base.js 589)",
+				"REFSUM=U(J,KMS+1)+V(2,M)*U(J,KMS+2)+V(3,M)*U(J,KMS+3)": "ok: ujk1d[0] + ( v2*u2 )r + ( v3*u3 )r, left to right, each product formed whole (base.js 615-616)",
+				"U(J,KMS+1)=U(J,KMS+1)-REFSUM*T1": "ok: ujk1d[0] - ( refR*t1R - refI*t1I ), product formed whole (base.js 617)",
+				"U(J,KMS+2)=U(J,KMS+2)-REFSUM*T2": "ok: ujk2d[0] - ( refR*t2R - refI*t2I ), product formed whole (base.js 618)",
+				"U(J,KMS+3)=U(J,KMS+3)-REFSUM*T3": "ok: ujk3d[0] - ( refR*t3R - refI*t3I ), product formed whole (base.js 619)",
+				"REFSUM=Z(J,K+1)+V(2,M)*Z(J,K+2)+V(3,M)*Z(J,K+3)": "ok: zjk1d[0] + ( v2*z2 )r + ( v3*z3 )r, left to right, each product formed whole (base.js 639-640)",
+				"Z(J,K+1)=Z(J,K+1)-REFSUM*T1": "ok: zjk1d[0] - ( refR*t1R - refI*t1I ), product formed whole (base.js 641)",
+				"Z(J,K+2)=Z(J,K+2)-REFSUM*T2": "ok: zjk2d[0] - ( refR*t2R - refI*t2I ), product formed whole (base.js 642)",
+				"Z(J,K+3)=Z(J,K+3)-REFSUM*T3": "ok: zjk3d[0] - ( refR*t3R - refI*t3I ), product formed whole (base.js 643)"
+			}
+		},
+		"zlar2v": {
+			"complex-term": {
+				"Z(IX)=CI*T3+DCONJG(SI)*DCMPLX(T6,T1I)": "ok: CI is real (componentwise rmulRe(ci, t3)); conj(SI)*(T6,T1I) formed whole as ( sir*t6 + sii*t1i ) / ( (-sii*t6) + sir*t1i ), then added (base.js 127-128)"
+			}
+		},
+		"zlarf1f": {
+			"complex-term": {
+				"C(1,I)=C(1,I)-TAU*DCONJG(WORK(I))": "ok: Cv[ic] = cR - ( ( tauR*wR ) - ( tauI*wI ) ) with wI negated, product formed whole"
+			}
+		},
+		"zlarf1l": {
+			"complex-term": {
+				"C(LASTV,J)=C(LASTV,J)-TAU*CONJG(WORK(J))": "ok: wI = -WORK imag (conj); C = cR - ( tauR*wR - tauI*wI ), product formed whole"
+			}
+		},
+		"zlarfx": {
+			"complex-term": {
+				"T1=ONE-TAU*V(1)*DCONJG(V(1))": "ok: TAU*V(1) formed whole (vr, tiI), then times conj(V(1)) formed whole inside 1 - ( ... ) and 0 - ( ... ) (base.js both sides)",
+				"SUM=V1*C(1,J)+V2*C(2,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(1,J)=C(1,J)-SUM*T1": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"C(2,J)=C(2,J)-SUM*T2": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(1,J)+V2*C(2,J)+V3*C(3,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(3,J)=C(3,J)-SUM*T3": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(1,J)+V2*C(2,J)+V3*C(3,J)+V4*C(4,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(4,J)=C(4,J)-SUM*T4": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(1,J)+V2*C(2,J)+V3*C(3,J)+V4*C(4,J)+V5*C(5,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(5,J)=C(5,J)-SUM*T5": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(1,J)+V2*C(2,J)+V3*C(3,J)+V4*C(4,J)+V5*C(5,J)+V6*C(6,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(6,J)=C(6,J)-SUM*T6": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(1,J)+V2*C(2,J)+V3*C(3,J)+V4*C(4,J)+V5*C(5,J)+V6*C(6,J)+V7*C(7,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(7,J)=C(7,J)-SUM*T7": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(1,J)+V2*C(2,J)+V3*C(3,J)+V4*C(4,J)+V5*C(5,J)+V6*C(6,J)+V7*C(7,J)+V8*C(8,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(8,J)=C(8,J)-SUM*T8": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(1,J)+V2*C(2,J)+V3*C(3,J)+V4*C(4,J)+V5*C(5,J)+V6*C(6,J)+V7*C(7,J)+V8*C(8,J)+V9*C(9,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(9,J)=C(9,J)-SUM*T9": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(1,J)+V2*C(2,J)+V3*C(3,J)+V4*C(4,J)+V5*C(5,J)+V6*C(6,J)+V7*C(7,J)+V8*C(8,J)+V9*C(9,J)+V10*C(10,J)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(10,J)=C(10,J)-SUM*T10": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,1)=C(J,1)-SUM*T1": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"C(J,2)=C(J,2)-SUM*T2": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)+V3*C(J,3)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,3)=C(J,3)-SUM*T3": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)+V3*C(J,3)+V4*C(J,4)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,4)=C(J,4)-SUM*T4": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)+V3*C(J,3)+V4*C(J,4)+V5*C(J,5)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,5)=C(J,5)-SUM*T5": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)+V3*C(J,3)+V4*C(J,4)+V5*C(J,5)+V6*C(J,6)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,6)=C(J,6)-SUM*T6": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)+V3*C(J,3)+V4*C(J,4)+V5*C(J,5)+V6*C(J,6)+V7*C(J,7)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,7)=C(J,7)-SUM*T7": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)+V3*C(J,3)+V4*C(J,4)+V5*C(J,5)+V6*C(J,6)+V7*C(J,7)+V8*C(J,8)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,8)=C(J,8)-SUM*T8": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)+V3*C(J,3)+V4*C(J,4)+V5*C(J,5)+V6*C(J,6)+V7*C(J,7)+V8*C(J,8)+V9*C(J,9)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,9)=C(J,9)-SUM*T9": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole",
+				"SUM=V1*C(J,1)+V2*C(J,2)+V3*C(J,3)+V4*C(J,4)+V5*C(J,5)+V6*C(J,6)+V7*C(J,7)+V8*C(J,8)+V9*C(J,9)+V10*C(J,10)": "ok: generic loop sumR += ( viR*cR ) - ( viI*cI ) left to right from zero, each conj(V)*C (left) / V*C (right) product formed whole",
+				"C(J,10)=C(J,10)-SUM*T10": "ok: cv[ic] -= ( sumR*tiR ) - ( sumI*tiI ), SUM*T formed whole; T = TAU*V(k) (left) / TAU*conj(V(k)) (right) precomputed whole"
+			}
+		},
+		"zlargv": {
+			"complex-term": {
+				"R=CS*F+SN*G": "ok: mixed.rmulRe( cs, f ) + ( sr*gr - si*gi ): CS real (componentwise), SN*G formed whole"
+			},
+			"power": {
+				"SAFMN2=DLAMCH('B')**INT(LOG(SAFMIN/EPS)/LOG(DLAMCH('B'))/TWO)": "ok: a power of 2, exact either way (ticket 0161 audit)"
+			}
+		},
+		"zlartg": {
+			"power": {
+				"H2=F2*W**2+G2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)"
+			}
+		},
+		"zlartv": {
+			"complex-term": {
+				"X(IX)=C(IC)*XI+S(IC)*YI": "ok: mixed.rmulRe( c, x ) + ( sr*yr - si*yi ): C is real (componentwise), S*Y formed whole",
+				"Y(IY)=C(IC)*YI-DCONJG(S(IC))*XI": "ok: mixed.rmulRe( c, y ) - ( sr*xr + si*xi ): real times complex componentwise, conj(s)*x formed whole"
+			}
+		},
+		"zlatbs": {
+			"complex-term": {
+				"CSUMJ=CSUMJ+(AB(KD+I-JLEN,J)*USCAL)*X(J-JLEN-1+I)": "ok: ur/ui = AB*USCAL formed whole, then csumj_re += ur*xr - ui*xi, product formed whole",
+				"CSUMJ=CSUMJ+(AB(I+1,J)*USCAL)*X(J+I)": "ok: ur/ui = AB*USCAL formed whole, then csumj_re += ur*xr - ui*xi, product formed whole",
+				"CSUMJ=CSUMJ+(DCONJG(AB(KD+I-JLEN,J))*USCAL)*X(J-JLEN-1+I)": "ok: ar, ai = conj(AB) (imag negated); ur/ui = conj(AB)*USCAL formed whole, then csumj_re += ur*xr - ui*xi",
+				"CSUMJ=CSUMJ+(DCONJG(AB(I+1,J))*USCAL)*X(J+I)": "ok: ar, ai = conj(AB) (imag negated); ur/ui = conj(AB)*USCAL formed whole, then csumj_re += ur*xr - ui*xi"
+			}
+		},
+		"zlatdf": {
+			"complex-term": {
+				"WORK(I)=WORK(I)-WORK(K)*(Z(I,K)*TEMP)": "ok: d = Z(I,K)*TEMP formed whole first, then wv -= ( w*dR - wi*dI ): products formed whole",
+				"RHS(I)=RHS(I)-RHS(K)*(Z(I,K)*TEMP)": "ok: same d = Z(I,K)*TEMP, then Rv -= ( r*dR - ri*dI ): products formed whole"
+			}
+		},
+		"zlatps": {
+			"complex-term": {
+				"CSUMJ=CSUMJ+(AP(IP-J+I)*USCAL)*X(I)": "ok: u = AP*uscal formed whole (conj via ai = -imag), then csumj += ( u*x )r, compound, product whole",
+				"CSUMJ=CSUMJ+(AP(IP+I)*USCAL)*X(J+I)": "ok: u = AP*uscal formed whole (conj via ai = -imag), then csumj += ( u*x )r, compound, product whole",
+				"CSUMJ=CSUMJ+(DCONJG(AP(IP-J+I))*USCAL)*X(I)": "ok: u = AP*uscal formed whole (conj via ai = -imag), then csumj += ( u*x )r, compound, product whole",
+				"CSUMJ=CSUMJ+(DCONJG(AP(IP+I))*USCAL)*X(J+I)": "ok: u = AP*uscal formed whole (conj via ai = -imag), then csumj += ( u*x )r, compound, product whole"
+			}
+		},
+		"zlatrs": {
+			"complex-term": {
+				"CSUMJ=CSUMJ+(A(I,J)*USCAL)*X(I)": "ok: u = A*USCAL (conj negates ai) formed whole, then csumjR += ur*xr - ui*xi, product formed whole (computeTransposeSum)",
+				"CSUMJ=CSUMJ+(DCONJG(A(I,J))*USCAL)*X(I)": "ok: u = A*USCAL (conj negates ai) formed whole, then csumjR += ur*xr - ui*xi, product formed whole (computeTransposeSum)"
+			}
+		},
+		"zpbrfs": {
+			"accumulate": {
+				"RWORK(K)=RWORK(K)+ABS(DBLE(AB(KD+1,K)))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"zporfs": {
+			"accumulate": {
+				"RWORK(K)=RWORK(K)+ABS(DBLE(A(K,K)))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"zpprfs": {
+			"accumulate": {
+				"RWORK(K)=RWORK(K)+ABS(DBLE(AP(KK+K-1)))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"zpttrf": {
+			"accumulate": {
+				"D(I+1)=D(I+1)-F*EIR-G*EII": "fixed: summed left to right (PR #117, ticket 0161)",
+				"D(I+2)=D(I+2)-F*EIR-G*EII": "fixed: summed left to right (PR #117, ticket 0161)",
+				"D(I+3)=D(I+3)-F*EIR-G*EII": "fixed: summed left to right (PR #117, ticket 0161)",
+				"D(I+4)=D(I+4)-F*EIR-G*EII": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"zptts2": {
+			"complex-term": {
+				"B(I,J)=B(I,J)-B(I-1,J)*DCONJG(E(I-1))": "ok: ei negated on load, bv -= ( br*er ) - ( bi*ei ), conj product formed whole",
+				"B(I,J)=B(I,J)-B(I+1,J)*E(I)": "ok: JS uses the NRHS>2 form (divide, then) bv[k] -= ( br*er ) - ( bi*ei ); the quotient B/D(I) does not depend on the subtraction, so both Fortran forms give the same bits; product formed whole",
+				"B(I,J)=B(I,J)/D(I)-B(I+1,J)*E(I)": "ok: bv[k] = rdiv( B, D ); bv[k] -= ( br*er ) - ( bi*ei ): quotient then whole product subtracted",
+				"B(I,J)=B(I,J)-B(I-1,J)*E(I-1)": "ok: bv -= ( br*er ) - ( bi*ei ), product formed whole",
+				"B(I,J)=B(I,J)-B(I+1,J)*DCONJG(E(I))": "ok: ei negated on load; JS uses the NRHS>2 form (divide, then subtract), same bits; product formed whole",
+				"B(I,J)=B(I,J)/D(I)-B(I+1,J)*DCONJG(E(I))": "ok: rdiv quotient, then bv[k] -= ( br*er ) - ( bi*ei ) with ei negated; conj product formed whole"
+			}
+		},
+		"zrot": {
+			"complex-term": {
+				"STEMP=C*CX(IX)+S*CY(IY)": "ok: rmulRe( c, cx ) (real times complex) + ( ( sr*cyr ) - ( si*cyi ) ), S*CY formed whole",
+				"CY(IY)=C*CY(IY)-DCONJG(S)*CX(IX)": "ok: rmulRe( c, cy ) - ( ( sr*cxr ) - ( -si*cxi ) ), conj(S)*CX formed whole",
+				"STEMP=C*CX(I)+S*CY(I)": "ok: rmulRe( c, cx ) (real times complex) + ( ( sr*cyr ) - ( si*cyi ) ), S*CY formed whole",
+				"CY(I)=C*CY(I)-DCONJG(S)*CX(I)": "ok: rmulRe( c, cy ) - ( ( sr*cxr ) - ( -si*cxi ) ), conj(S)*CX formed whole"
+			}
+		},
+		"zrotg": {
+			"power": {
+				"H2=F2*W**2+G2": "ok: the JS multiplies the power out first, A*(X*X) (ticket 0161 audit)"
+			}
+		},
+		"zspmv": {
+			"accumulate": {
+				"Y(J)=Y(J)+TEMP1*AP(KK+J-1)+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)",
+				"Y(JY)=Y(JY)+TEMP1*AP(KK+J-1)+ALPHA*TEMP2": "fixed: summed left to right (PR #117, ticket 0161)"
+			},
+			"complex-term": {
+				"Y(I)=Y(I)+TEMP1*AP(K)": "ok: compound += with the whole product on the right ( aR*bR - aI*bI ), product formed whole",
+				"TEMP2=TEMP2+AP(K)*X(I)": "ok: compound += with the whole product on the right ( aR*bR - aI*bI ), product formed whole",
+				"Y(J)=Y(J)+TEMP1*AP(KK+J-1)+ALPHA*TEMP2": "ok: y = ( y + ( temp1*ajj )r ) + ( alpha*temp2 )r, each product whole, left to right",
+				"Y(IY)=Y(IY)+TEMP1*AP(K)": "ok: compound += with the whole product on the right ( aR*bR - aI*bI ), product formed whole",
+				"TEMP2=TEMP2+AP(K)*X(IX)": "ok: compound += with the whole product on the right ( aR*bR - aI*bI ), product formed whole",
+				"Y(JY)=Y(JY)+TEMP1*AP(KK+J-1)+ALPHA*TEMP2": "ok: y = ( y + ( temp1*ajj )r ) + ( alpha*temp2 )r, each product whole, left to right",
+				"Y(J)=Y(J)+TEMP1*AP(KK)": "ok: compound += with the whole product on the right ( aR*bR - aI*bI ), product formed whole",
+				"Y(J)=Y(J)+ALPHA*TEMP2": "ok: compound += with the whole product on the right ( aR*bR - aI*bI ), product formed whole",
+				"Y(JY)=Y(JY)+TEMP1*AP(KK)": "ok: compound += with the whole product on the right ( aR*bR - aI*bI ), product formed whole",
+				"Y(JY)=Y(JY)+ALPHA*TEMP2": "ok: compound += with the whole product on the right ( aR*bR - aI*bI ), product formed whole"
+			}
+		},
+		"zspr": {
+			"complex-term": {
+				"AP(K)=AP(K)+X(I)*TEMP": "ok: APv[k] += ( xiR*tempR - xiI*tempI ), product formed whole",
+				"AP(KK+J-1)=AP(KK+J-1)+X(J)*TEMP": "ok: APv[k] += ( xjR*tempR - xjI*tempI ), product formed whole",
+				"AP(K)=AP(K)+X(IX)*TEMP": "ok: APv[k] += ( xiR*tempR - xiI*tempI ), product formed whole (one JS loop serves INCX=1 and strided)",
+				"AP(KK+J-1)=AP(KK+J-1)+X(JX)*TEMP": "ok: APv[k] += ( xjR*tempR - xjI*tempI ), product formed whole",
+				"AP(KK)=AP(KK)+TEMP*X(J)": "ok: APv[kk] += ( tempR*xjR - tempI*xjI ), product formed whole",
+				"AP(KK)=AP(KK)+TEMP*X(JX)": "ok: APv[kk] += ( tempR*xjR - tempI*xjI ), product formed whole"
+			}
+		},
+		"zsprfs": {
+			"accumulate": {
+				"RWORK(K)=RWORK(K)+CABS1(AP(KK+K-1))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"zsptrf": {
+			"accumulate": {
+				"AP(I+(J-1)*J/2)=AP(I+(J-1)*J/2)-AP(I+(K-1)*K/2)*WK-AP(I+(K-2)*(K-1)/2)*WKM1": "fixed: summed left to right (PR #117, ticket 0161)",
+				"AP(I+(J-1)*(2*N-J)/2)=AP(I+(J-1)*(2*N-J)/2)-AP(I+(K-1)*(2*N-K)/2)*WK-AP(I+K*(2*N-K-1)/2)*WKP1": "fixed: summed left to right (PR #117, ticket 0161)"
+			},
+			"complex-term": {
+				"AP(I+(J-1)*J/2)=AP(I+(J-1)*J/2)-AP(I+(K-1)*K/2)*WK-AP(I+(K-2)*(K-1)/2)*WKM1": "ok: tr = AP - ( AP(i,k)*WK ); tr -= ( AP(i,k-1)*WKM1 ), left to right, each product whole",
+				"AP(I+(J-1)*(2*N-J)/2)=AP(I+(J-1)*(2*N-J)/2)-AP(I+(K-1)*(2*N-K)/2)*WK-AP(I+K*(2*N-K-1)/2)*WKP1": "ok: tr = AP - ( AP(i,k)*WK ); tr -= ( AP(i,k+1)*WKP1 ), left to right, each product whole"
+			}
+		},
+		"zsymm": {
+			"complex-term": {
+				"C(K,J)=C(K,J)+TEMP1*A(K,I)": "ok: Cr += temp1R*akiR - temp1I*akiI, product formed whole",
+				"TEMP2=TEMP2+B(K,J)*A(K,I)": "ok: temp2R += bkjR*akiR - bkjI*akiI, product formed whole",
+				"C(I,J)=TEMP1*A(I,I)+ALPHA*TEMP2": "ok: C = ( temp1R*aiiR - temp1I*aiiI ) + tR with tR = (ALPHA*TEMP2)r: product first, each formed whole",
+				"C(I,J)=BETA*C(I,J)+TEMP1*A(I,I)+ALPHA*TEMP2": "ok: C = ( (BETA*C)r + (TEMP1*A)r ) + tR, each product formed whole, left to right",
+				"C(I,J)=BETA*C(I,J)+TEMP1*B(I,J)": "ok: C = (BETA*C)r + (TEMP1*B)r, each product formed whole",
+				"C(I,J)=C(I,J)+TEMP1*B(I,K)": "ok: Cr += temp1R*bkjR - temp1I*bkjI, product formed whole"
+			}
+		},
+		"zsymv": {
+			"accumulate": {
+				"Y(J)=Y(J)+TEMP1*A(J,J)+ALPHA*TEMP2": "ok: the JS adds left to right (ticket 0161 audit)",
+				"Y(JY)=Y(JY)+TEMP1*A(J,J)+ALPHA*TEMP2": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"Y(I)=Y(I)+TEMP1*A(I,J)": "ok: yr += temp1R*aR - temp1I*aI, product formed whole",
+				"TEMP2=TEMP2+A(I,J)*X(I)": "ok: temp2R += aR*xR - aI*xI, product formed whole",
+				"Y(J)=Y(J)+TEMP1*A(J,J)+ALPHA*TEMP2": "ok: two successive += statements, (Y + TEMP1*A) + ALPHA*TEMP2, each product formed whole",
+				"Y(IY)=Y(IY)+TEMP1*A(I,J)": "ok: yr += temp1R*aR - temp1I*aI, product formed whole (strided loop shared with the unit-stride case)",
+				"TEMP2=TEMP2+A(I,J)*X(IX)": "ok: temp2R += aR*xR - aI*xI, product formed whole",
+				"Y(JY)=Y(JY)+TEMP1*A(J,J)+ALPHA*TEMP2": "ok: two successive += statements, (Y + TEMP1*A) + ALPHA*TEMP2, each product formed whole",
+				"Y(J)=Y(J)+TEMP1*A(J,J)": "ok: yr += temp1R*aR - temp1I*aI, product formed whole",
+				"Y(J)=Y(J)+ALPHA*TEMP2": "ok: yr += alphaR*temp2R - alphaI*temp2I, product formed whole",
+				"Y(JY)=Y(JY)+TEMP1*A(J,J)": "ok: yr += temp1R*aR - temp1I*aI, product formed whole",
+				"Y(JY)=Y(JY)+ALPHA*TEMP2": "ok: yr += alphaR*temp2R - alphaI*temp2I, product formed whole"
+			}
+		},
+		"zsyr": {
+			"complex-term": {
+				"A(I,J)=A(I,J)+X(I)*TEMP": "ok: Ar += xr*tempR - xi*tempI, product formed whole",
+				"A(I,J)=A(I,J)+X(IX)*TEMP": "ok: Ar += xr*tempR - xi*tempI, product formed whole (one strided loop serves both)"
+			}
+		},
+		"zsyr2k": {
+			"accumulate": {
+				"C(I,J)=C(I,J)+A(I,L)*TEMP1+B(I,L)*TEMP2": "fixed: summed left to right (PR #119, ticket 0161)"
+			},
+			"complex-term": {
+				"C(I,J)=C(I,J)+A(I,L)*TEMP1+B(I,L)*TEMP2": "ok: Cv = ( Cv + ( A*temp1 ) ) + ( B*temp2 ), both trans branches, each product whole (fixed earlier on this branch)",
+				"TEMP1=TEMP1+A(L,I)*B(L,J)": "ok: temp1R += ( aiR*bjR - aiI*bjI ), product formed whole",
+				"TEMP2=TEMP2+B(L,I)*A(L,J)": "ok: temp2R += ( biR*ajR - biI*ajI ), product formed whole",
+				"C(I,J)=ALPHA*TEMP1+ALPHA*TEMP2": "ok: tR = alpha*temp1 and uR = alpha*temp2 formed whole, then tR + uR",
+				"C(I,J)=BETA*C(I,J)+ALPHA*TEMP1+ALPHA*TEMP2": "ok: ( ( beta*c ) + tR ) + uR, each product whole, left to right"
+			}
+		},
+		"zsyrfs": {
+			"accumulate": {
+				"RWORK(K)=RWORK(K)+CABS1(A(K,K))*XK+S": "fixed: summed left to right (PR #117, ticket 0161)"
+			}
+		},
+		"zsyrk": {
+			"complex-term": {
+				"C(I,J)=C(I,J)+TEMP*A(I,L)": "ok: Cv[ic] += ( tempR*aiR - tempI*aiI ), product formed whole",
+				"TEMP=TEMP+A(L,I)*A(L,J)": "ok: tempR += ( aiR*ajR - aiI*ajI ), product formed whole",
+				"C(I,J)=ALPHA*TEMP+BETA*C(I,J)": "ok: Cv = ( alpha*temp ) + ( beta*c ), both products whole"
+			}
+		},
+		"zsytf2": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-A(I,K)*WK-A(I,K-1)*WKM1": "fixed: summed left to right (PR #117, ticket 0161)",
+				"A(I,J)=A(I,J)-A(I,K)*WK-A(I,K+1)*WKP1": "fixed: summed left to right (PR #117, ticket 0161)"
+			},
+			"complex-term": {
+				"A(I,J)=A(I,J)-A(I,K)*WK-A(I,K-1)*WKM1": "ok: t = A - ( A(I,K)*WK )r, then t -= ( A(I,K-1/K+1)*WKM1/WKP1 )r, each product whole, left to right",
+				"A(I,J)=A(I,J)-A(I,K)*WK-A(I,K+1)*WKP1": "ok: t = A - ( A(I,K)*WK )r, then t -= ( A(I,K-1/K+1)*WKM1/WKP1 )r, each product whole, left to right"
+			}
+		},
+		"zsytf2_rk": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-(A(I,K)/D12)*WK-(A(I,K-1)/D12)*WKM1": "ok: the JS adds left to right (ticket 0161 audit)",
+				"A(I,J)=A(I,J)-(A(I,K)/D21)*WK-(A(I,K+1)/D21)*WKP1": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"A(I,J)=A(I,J)-(A(I,K)/D12)*WK-(A(I,K-1)/D12)*WKM1": "ok: quotient via cmplx.divTo, then two successive -= ( q*wk )r: products formed whole",
+				"A(I,J)=A(I,J)-(A(I,K)/D21)*WK-(A(I,K+1)/D21)*WKP1": "ok: quotient via cmplx.divTo, then two successive -= ( q*wkp1 )r: products formed whole"
+			}
+		},
+		"zsytf2_rook": {
+			"accumulate": {
+				"A(I,J)=A(I,J)-(A(I,K)/D12)*WK-(A(I,K-1)/D12)*WKM1": "ok: the JS adds left to right (ticket 0161 audit)",
+				"A(I,J)=A(I,J)-(A(I,K)/D21)*WK-(A(I,K+1)/D21)*WKP1": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"A(I,J)=A(I,J)-(A(I,K)/D12)*WK-(A(I,K-1)/D12)*WKM1": "ok: quotient by cmplx.divTo, then tr = quotient*W formed whole, two successive -= statements",
+				"A(I,J)=A(I,J)-(A(I,K)/D21)*WK-(A(I,K+1)/D21)*WKP1": "ok: quotient by cmplx.divTo, then tr = quotient*W formed whole, two successive -= statements"
+			}
+		},
+		"zsytri2x": {
+			"complex-term": {
+				"WORK(I,J)=WORK(I,INVD)*U01_I_J+WORK(I,INVD+1)*U01_IP1_J": "ok: cmul() forms each product whole into cr/ci and tmp, then WORK = cr + tmp[0] (two-term sum)",
+				"WORK(I+1,J)=WORK(I+1,INVD)*U01_I_J+WORK(I+1,INVD+1)*U01_IP1_J": "ok: cmul() forms each product whole into cr/ci and tmp, then WORK = cr + tmp[0] (two-term sum)",
+				"WORK(U11+I,J)=WORK(CUT+I,INVD)*WORK(U11+I,J)+WORK(CUT+I,INVD+1)*WORK(U11+I+1,J)": "ok: cmul() forms each product whole into cr/ci and tmp, then WORK = cr + tmp[0] (two-term sum)",
+				"WORK(U11+I+1,J)=WORK(CUT+I+1,INVD)*U11_I_J+WORK(CUT+I+1,INVD+1)*U11_IP1_J": "ok: cmul() forms each product whole into cr/ci and tmp, then WORK = cr + tmp[0] (two-term sum)",
+				"WORK(I,J)=WORK(CUT+NNB+I,INVD)*U01_I_J+WORK(CUT+NNB+I,INVD+1)*U01_IP1_J": "ok: cmul() forms each product whole into cr/ci and tmp, then WORK = cr + tmp[0] (two-term sum)",
+				"WORK(I-1,J)=WORK(CUT+NNB+I-1,INVD+1)*U01_I_J+WORK(CUT+NNB+I-1,INVD)*U01_IP1_J": "ok: cmul() forms each product whole into cr/ci and tmp, then WORK = cr + tmp[0] (two-term sum)",
+				"WORK(U11+I,J)=WORK(CUT+I,INVD)*WORK(U11+I,J)+WORK(CUT+I,INVD+1)*U11_IP1_J": "ok: cmul() forms each product whole into cr/ci and tmp, then WORK = cr + tmp[0] (two-term sum)",
+				"WORK(U11+I-1,J)=WORK(CUT+I-1,INVD+1)*U11_I_J+WORK(CUT+I-1,INVD)*U11_IP1_J": "ok: cmul() forms each product whole into cr/ci and tmp, then WORK = cr + tmp[0] (two-term sum)"
+			}
+		},
+		"zsytri_3x": {
+			"complex-term": {
+				"WORK(I,J)=WORK(I,INVD)*U01_I_J+WORK(I,INVD+1)*U01_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2)",
+				"WORK(I+1,J)=WORK(I+1,INVD)*U01_I_J+WORK(I+1,INVD+1)*U01_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2)",
+				"WORK(U11+I,J)=WORK(CUT+I,INVD)*WORK(U11+I,J)+WORK(CUT+I,INVD+1)*WORK(U11+I+1,J)": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2)",
+				"WORK(U11+I+1,J)=WORK(CUT+I+1,INVD)*U11_I_J+WORK(CUT+I+1,INVD+1)*U11_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2)",
+				"WORK(I,J)=WORK(CUT+NNB+I,INVD)*U01_I_J+WORK(CUT+NNB+I,INVD+1)*U01_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2)",
+				"WORK(I-1,J)=WORK(CUT+NNB+I-1,INVD+1)*U01_I_J+WORK(CUT+NNB+I-1,INVD)*U01_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2)",
+				"WORK(U11+I,J)=WORK(CUT+I,INVD)*WORK(U11+I,J)+WORK(CUT+I,INVD+1)*U11_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2)",
+				"WORK(U11+I-1,J)=WORK(CUT+I-1,INVD+1)*U11_I_J+WORK(CUT+I-1,INVD)*U11_IP1_J": "ok: both complex products formed whole (cmul into a temporary, then c = p1 + p2)"
+			}
+		},
+		"ztbmv": {
+			"complex-term": {
+				"X(I)=X(I)+TEMP*A(L+I,J)": "ok: compound += with the whole product; conj via ai = -imag, exact",
+				"X(IX)=X(IX)+TEMP*A(L+I,J)": "ok: compound += with the whole product; conj via ai = -imag, exact",
+				"TEMP=TEMP+A(L+I,J)*X(I)": "ok: compound += with the whole product; conj via ai = -imag, exact",
+				"TEMP=TEMP+DCONJG(A(L+I,J))*X(I)": "ok: compound += with the whole product; conj via ai = -imag, exact",
+				"TEMP=TEMP+A(L+I,J)*X(IX)": "ok: compound += with the whole product; conj via ai = -imag, exact",
+				"TEMP=TEMP+DCONJG(A(L+I,J))*X(IX)": "ok: compound += with the whole product; conj via ai = -imag, exact"
+			}
+		},
+		"ztbsv": {
+			"complex-term": {
+				"X(I)=X(I)-TEMP*A(L+I,J)": "ok: xv[ix] -= ( tempR*ar ) - ( tempI*ai ), product formed whole",
+				"X(IX)=X(IX)-TEMP*A(L+I,J)": "ok: xv[ix] -= ( tempR*ar ) - ( tempI*ai ), product formed whole",
+				"TEMP=TEMP-A(L+I,J)*X(I)": "ok: tempR -= ( ar*xr ) - ( ai*xi ), product formed whole",
+				"TEMP=TEMP-DCONJG(A(L+I,J))*X(I)": "ok: ai negated, tempR -= ( ar*xr ) - ( ai*xi ), conj(A)*X formed whole",
+				"TEMP=TEMP-A(L+I,J)*X(IX)": "ok: tempR -= ( ar*xr ) - ( ai*xi ), product formed whole",
+				"TEMP=TEMP-DCONJG(A(L+I,J))*X(IX)": "ok: ai negated, tempR -= ( ar*xr ) - ( ai*xi ), conj(A)*X formed whole"
+			}
+		},
+		"ztgevc": {
+			"accumulate": {
+				"WORK(JR)=WORK(JR)+CA*S(JR,J)-CB*P(JR,J)": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"SUMA=SUMA+DCONJG(S(JR,J))*WORK(JR)": "ok: sumaRe += sr*wr - si*wi with si = -S imag (conj), product formed whole",
+				"SUMB=SUMB+DCONJG(P(JR,J))*WORK(JR)": "ok: sumbRe += pr*wr - pi*wi with pi = -P imag (conj), product formed whole",
+				"SUM=ACOEFF*SUMA-DCONJG(BCOEFF)*SUMB": "ok: mixed.rmulRe( acoeff, suma ) - ( bR*sumbR + bI*sumbI ): ACOEFF real (componentwise), conj(BCOEFF)*SUMB formed whole",
+				"D=DCONJG(ACOEFF*S(J,J)-BCOEFF*P(J,J))": "ok: dr = rmulRe(acoeff, S) - ( bR*pR - bI*pI ), di likewise, then d = (dr, -di); ACOEFF real, BCOEFF*P formed whole",
+				"WORK(JR)=ACOEFF*S(JR,JE)-BCOEFF*P(JR,JE)": "ok: rmulRe(acoeff, S) - ( bR*pR - bI*pI ): ACOEFF real, BCOEFF*P formed whole",
+				"D=ACOEFF*S(J,J)-BCOEFF*P(J,J)": "ok: rmulRe(acoeff, S) - ( bR*pR - bI*pI ): ACOEFF real, BCOEFF*P formed whole",
+				"WORK(JR)=WORK(JR)+CA*S(JR,J)-CB*P(JR,J)": "ok: WORK = ( WORK + (CA*S)r ) - (CB*P)r, each product formed whole, left to right"
+			}
+		},
+		"ztgex2": {
+			"complex-term": {
+				"F=S(2,2)*T(1,1)-T(2,2)*S(1,1)": "ok: fr = ( S22*T11 )r - ( T22*S11 )r, both products formed whole",
+				"G=S(2,2)*T(1,2)-T(2,2)*S(1,2)": "ok: gr = ( S22*T12 )r - ( T22*S12 )r, both products formed whole"
+			}
+		},
+		"ztgsy2": {
+			"accumulate": {
+				"F(I,K)=F(I,K)+RHS(1)*DCONJG(B(K,J))+RHS(2)*DCONJG(E(K,J))": "ok: the JS adds left to right (ticket 0161 audit)",
+				"C(K,J)=C(K,J)-DCONJG(A(I,K))*RHS(1)-DCONJG(D(I,K))*RHS(2)": "ok: the JS adds left to right (ticket 0161 audit)"
+			},
+			"complex-term": {
+				"F(I,K)=F(I,K)+RHS(1)*DCONJG(B(K,J))+RHS(2)*DCONJG(E(K,J))": "ok: two successive += , each ( r0*bR + r1*bI ) / ( -(r0*bI) + r1*bR ): conj product formed whole",
+				"C(K,J)=C(K,J)-DCONJG(A(I,K))*RHS(1)-DCONJG(D(I,K))*RHS(2)": "ok: two successive -= , each ( aR*r0 + aI*r1 ) / ( -(aI*r0) + aR*r1 ): conj product formed whole"
+			}
+		},
+		"ztplqt2": {
+			"complex-term": {
+				"A(I+J,I)=A(I+J,I)+ALPHA*(T(M,J))": "ok: Av[aIdx] += ( alphaR*tmiR ) - ( alphaI*tmiI ), product formed whole (base.js 129-130)"
+			}
+		},
+		"ztpmv": {
+			"complex-term": {
+				"X(I)=X(I)+TEMP*AP(K)": "ok: xv[ix] += ( xr*ar ) - ( xi*ai ), product formed whole (upper and lower)",
+				"X(IX)=X(IX)+TEMP*AP(K)": "ok: same strided JS site; product formed whole",
+				"TEMP=TEMP+AP(K)*X(I)": "ok: tr += ( ar*xr ) - ( ai*xi ), product formed whole",
+				"TEMP=TEMP+DCONJG(AP(K))*X(I)": "ok: ai negated on load, tr += ( ar*xr ) - ( ai*xi ); conj product formed whole",
+				"TEMP=TEMP+AP(K)*X(IX)": "ok: same strided JS site; product formed whole",
+				"TEMP=TEMP+DCONJG(AP(K))*X(IX)": "ok: same strided JS site; conj product formed whole"
+			}
+		},
+		"ztpqrt2": {
+			"complex-term": {
+				"A(I,I+J)=A(I,I+J)+ALPHA*CONJG(T(J,N))": "ok: twjI negated, Av[a] += ( alphaR*twjR ) - ( alphaI*twjI ), product formed whole"
+			}
+		},
+		"ztpsv": {
+			"complex-term": {
+				"X(I)=X(I)-TEMP*AP(K)": "ok: xv[ix] -= ( tr*ar - ti*ai ), product formed whole (one JS loop serves INCX=1 and strided)",
+				"X(IX)=X(IX)-TEMP*AP(K)": "ok: xv[ix] -= ( tr*ar - ti*ai ), product formed whole",
+				"TEMP=TEMP-AP(K)*X(I)": "ok: tr -= ( ar*xr - ai*xi ), product formed whole",
+				"TEMP=TEMP-DCONJG(AP(K))*X(I)": "ok: ai = -imag(AP); tr -= ( ar*xr - ai*xi ), conj product formed whole",
+				"TEMP=TEMP-AP(K)*X(IX)": "ok: tr -= ( ar*xr - ai*xi ), product formed whole",
+				"TEMP=TEMP-DCONJG(AP(K))*X(IX)": "ok: ai = -imag(AP); tr -= ( ar*xr - ai*xi ), product formed whole"
+			}
+		},
+		"ztrmm": {
+			"complex-term": {
+				"B(I,J)=B(I,J)+TEMP*A(I,K)": "ok: Bv[ib] += ( tempR*ar ) - ( tempI*ai ), product formed whole (base.js reference path, base.js left-side helper 629-639, v0-reference.js)",
+				"TEMP=TEMP+A(K,I)*B(K,J)": "ok: tempR += ( ar*br ) - ( ai*bi ), product formed whole (base.js and v0-reference.js; tiled path c += ( a*e )r)",
+				"TEMP=TEMP+DCONJG(A(K,I))*B(K,J)": "ok: ai negated (or scaled by conjSign) on load, tempR += ( ar*br ) - ( ai*bi ); conj product formed whole",
+				"B(I,J)=B(I,J)+TEMP*B(I,K)": "ok: Bv[ib] += ( tr*bR ) - ( ti*bI ) with TEMP = ALPHA*A(K,J) (or conj), product formed whole (base.js and v0-reference.js)"
+			}
+		},
+		"ztrmv": {
+			"complex-term": {
+				"X(I)=X(I)+TEMP*A(I,J)": "ok: xr += xr_j*ar - xi_j*ai, product formed whole",
+				"X(IX)=X(IX)+TEMP*A(I,J)": "ok: xr += xr_j*ar - xi_j*ai, product formed whole (one strided loop serves both)",
+				"TEMP=TEMP+A(I,J)*X(I)": "ok: tr += ar*xr - ai*xi, product formed whole",
+				"TEMP=TEMP+DCONJG(A(I,J))*X(I)": "ok: tr += ar*xr - ai*xi with ai = -A imag (conj), product formed whole",
+				"TEMP=TEMP+A(I,J)*X(IX)": "ok: tr += ar*xr - ai*xi, product formed whole (one strided loop serves both)",
+				"TEMP=TEMP+DCONJG(A(I,J))*X(IX)": "ok: tr += ar*xr - ai*xi with ai = -A imag (conj), product formed whole"
+			}
+		},
+		"ztrsm": {
+			"complex-term": {
+				"B(I,J)=B(I,J)-B(K,J)*A(I,K)": "ok: referenceOrder and v0-reference Br -= br*ar - bi*ai; the tiles (left, no-transpose, both triangles summed far to near) c -= a*b, each product formed whole",
+				"TEMP=TEMP-A(K,I)*B(K,J)": "ok: upper (322): tiles and referenceOrder tempR -= ar*br - ai*bi, product formed whole; lower (340): base.js keeps a reordered sum on this branch by design (X8, ticket 0133); v0-reference.js forms the product whole",
+				"TEMP=TEMP-DCONJG(A(K,I))*B(K,J)": "ok: upper (327): tiles and referenceOrder tempR -= ar*br - ai*bi with ai = -A imag (conj, cs = -1), product formed whole; lower (345): base.js keeps a reordered sum on this branch by design (X8, ticket 0133); v0-reference.js forms the product whole",
+				"B(I,J)=B(I,J)-A(K,J)*B(I,K)": "ok: upper (369): tiles and referenceOrder Br -= ar*br - ai*bi, product formed whole; lower (390): base.js keeps a reordered sum on this branch by design (X8, ticket 0133); v0-reference.js forms the product whole",
+				"B(I,J)=B(I,J)-TEMP*B(I,K)": "ok: tiles (right, transpose, summed far to near) and referenceOrder/v0-reference Br -= tempR*br - tempI*bi, product formed whole"
+			}
+		},
+		"ztrsv": {
+			"complex-term": {
+				"X(I)=X(I)-TEMP*A(I,J)": "ok: compound -= with the whole product ( ar*xr - ai*xi ); conj via ai = -imag, exact",
+				"X(IX)=X(IX)-TEMP*A(I,J)": "ok: compound -= with the whole product ( ar*xr - ai*xi ); conj via ai = -imag, exact",
+				"TEMP=TEMP-A(I,J)*X(I)": "ok: compound -= with the whole product ( ar*xr - ai*xi ); conj via ai = -imag, exact",
+				"TEMP=TEMP-DCONJG(A(I,J))*X(I)": "ok: compound -= with the whole product ( ar*xr - ai*xi ); conj via ai = -imag, exact",
+				"TEMP=TEMP-A(I,J)*X(IX)": "ok: compound -= with the whole product ( ar*xr - ai*xi ); conj via ai = -imag, exact",
+				"TEMP=TEMP-DCONJG(A(I,J))*X(IX)": "ok: compound -= with the whole product ( ar*xr - ai*xi ); conj via ai = -imag, exact"
+			}
+		}
+	}
+}

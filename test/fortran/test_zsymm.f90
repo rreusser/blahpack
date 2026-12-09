@@ -6,6 +6,7 @@ program test_zsymm
   equivalence (a, a_r)
   equivalence (b, b_r)
   equivalence (c, c_r)
+  complex*16 :: zal, zbe
 
   ! Test 1: SIDE='L', UPLO='U', basic 3x2
   ! A is 3x3 symmetric (upper stored), B is 3x2, C is 3x2
@@ -184,5 +185,58 @@ program test_zsymm
   call begin_test('right_upper_nonzero_beta')
   call print_array('C', c_r, 12)
   call end_test()
+
+  ! Non-dyadic inputs, so the order of the update's additions shows in the last bits (ticket 0161)
+  call fill_roundoff()
+  call zsymm('L', 'U', 3, 4, zal, a, 3, b, 3, zbe, c, 3)
+  call begin_test('roundoff_left_upper')
+  call print_bits('C', c_r, 24)
+  call end_test()
+
+  call fill_roundoff()
+  call zsymm('L', 'L', 3, 4, zal, a, 3, b, 3, zbe, c, 3)
+  call begin_test('roundoff_left_lower')
+  call print_bits('C', c_r, 24)
+  call end_test()
+
+  call fill_roundoff()
+  call zsymm('R', 'U', 3, 4, zal, a, 4, b, 3, zbe, c, 3)
+  call begin_test('roundoff_right_upper')
+  call print_bits('C', c_r, 24)
+  call end_test()
+
+  call fill_roundoff()
+  call zsymm('R', 'L', 3, 4, zal, a, 4, b, 3, zbe, c, 3)
+  call begin_test('roundoff_right_lower')
+  call print_bits('C', c_r, 24)
+  call end_test()
+
+contains
+
+  subroutine fill_roundoff()
+    integer :: k
+    do k = 1, 16
+      a(k) = dcmplx(dble(k)/7.0d0 - 0.3d0, 0.45d0 - dble(k)/11.0d0)
+      b(k) = dcmplx(dble(17-k)/9.0d0 - 0.6d0, dble(k)/13.0d0 + 0.1d0)
+      c(k) = dcmplx(dble(k)/3.0d0 - 2.0d0, 1.0d0 - dble(k)/17.0d0)
+    end do
+    zal = dcmplx(0.7d0, -0.3d0)
+    zbe = dcmplx(1.1d0, 0.2d0)
+  end subroutine
+
+  subroutine print_bits(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    integer(8) :: bits
+    integer :: k
+    write(*, '(A,A,A)', advance='no') ',"', trim(name), '":['
+    do k = 1, n
+      if (k > 1) write(*, '(A)', advance='no') ','
+      bits = transfer(arr(k), bits)
+      write(*, '(A,Z16.16,A)', advance='no') '"', bits, '"'
+    end do
+    write(*, '(A)', advance='no') ']'
+  end subroutine
 
 end program

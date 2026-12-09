@@ -303,7 +303,46 @@ program test_zsyr2k
   call print_bits('C', c_r, 18)
   call end_test()
 
+  ! Non-dyadic inputs, so the order of the update's additions shows in the last bits (ticket 0161)
+  call fill_roundoff()
+  call zsyr2k('U', 'N', 4, 3, zal, a, 4, b, 4, zbe, c, 4)
+  call begin_test('roundoff_upper_no_trans')
+  call print_bits('C', c_r, 32)
+  call end_test()
+
+  call fill_roundoff()
+  call zsyr2k('L', 'N', 4, 3, zal, a, 4, b, 4, zbe, c, 4)
+  call begin_test('roundoff_lower_no_trans')
+  call print_bits('C', c_r, 32)
+  call end_test()
+
+  call fill_roundoff()
+  call zsyr2k('U', 'T', 4, 3, zal, a, 3, b, 3, zbe, c, 4)
+  call begin_test('roundoff_upper_trans')
+  call print_bits('C', c_r, 32)
+  call end_test()
+
+  call fill_roundoff()
+  zbe = (0.0d0, 0.0d0)
+  call zsyr2k('L', 'T', 4, 3, zal, a, 3, b, 3, zbe, c, 4)
+  call begin_test('roundoff_lower_trans_beta_zero')
+  call print_bits('C', c_r, 32)
+  call end_test()
+
 contains
+
+  subroutine fill_roundoff()
+    integer :: k
+    do k = 1, 12
+      a(k) = dcmplx(dble(k)/7.0d0 - 0.3d0, 0.45d0 - dble(k)/11.0d0)
+      b(k) = dcmplx(dble(13-k)/9.0d0 - 0.6d0, dble(k)/13.0d0 + 0.1d0)
+    end do
+    do k = 1, 16
+      c(k) = dcmplx(dble(k)/3.0d0 - 2.0d0, 1.0d0 - dble(k)/17.0d0)
+    end do
+    zal = dcmplx(0.7d0, -0.3d0)
+    zbe = dcmplx(1.1d0, 0.2d0)
+  end subroutine
 
   subroutine print_bits(name, arr, n)
     character(*), intent(in) :: name

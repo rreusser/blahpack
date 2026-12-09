@@ -593,6 +593,52 @@ program test_zlahqr
   call print_array('Z', Ztmp, 2*n*n)
   call end_test()
 
+  ! ==================================================================
+  ! Test: every subdiagonal entry has nonzero real and imaginary parts,
+  ! so SC = H( I, I-1 ) / CABS1( H( I, I-1 ) ) and SC = DCONJG( SC )/ABS( SC )
+  ! rotate each one onto the positive real axis (ticket 0152)
+  ! ==================================================================
+  n = 4
+  ilo = 1
+  ihi = 4
+  iloz = 1
+  ihiz = 4
+
+  H = (0.0d0, 0.0d0)
+  Z = (0.0d0, 0.0d0)
+  W = (0.0d0, 0.0d0)
+
+  H(1,1) = (2.0d0, 1.0d0)
+  H(1,2) = (-1.0d0, 0.5d0)
+  H(1,3) = (0.25d0, -2.0d0)
+  H(1,4) = (1.5d0, 0.75d0)
+  H(2,1) = (1.0d0, 0.5d0)
+  H(2,2) = (-3.0d0, 2.0d0)
+  H(2,3) = (1.0d0, 1.0d0)
+  H(2,4) = (-0.5d0, 2.5d0)
+  H(3,2) = (-0.75d0, 2.0d0)
+  H(3,3) = (0.5d0, -1.0d0)
+  H(3,4) = (2.0d0, -0.25d0)
+  H(4,3) = (0.25d0, -1.5d0)
+  H(4,4) = (-1.0d0, -2.0d0)
+
+  do i = 1, n
+    Z(i,i) = (1.0d0, 0.0d0)
+  end do
+
+  call ZLAHQR(.TRUE., .TRUE., n, ilo, ihi, H, ldh, W, iloz, ihiz, &
+               Z, ldz, info)
+
+  call begin_test('complex_subdiagonal_4x4')
+  call print_int('info', info)
+  call print_int('n', n)
+  call print_array('w', W_r, 2*n)
+  call copy_submatrix(H, NMAX, n, Htmp)
+  call print_array('H', Htmp, 2*n*n)
+  call copy_submatrix(Z, NMAX, n, Ztmp)
+  call print_array('Z', Ztmp, 2*n*n)
+  call end_test()
+
 contains
 
   subroutine copy_submatrix(A, lda, n, Aflat)

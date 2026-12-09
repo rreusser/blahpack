@@ -178,4 +178,43 @@ program test_zptrfs
   call print_int('info', info)
   call end_test()
 
+  call safe1('U', 'safe1_upper')
+  call safe1('L', 'safe1_lower')
+
+contains
+
+  subroutine safe1(uplo, name)
+    ! Row 3 decoupled (E(2) = E(3) = 0) with B(3) = 0, so X(3) = 0 and
+    ! (|A||X|+|B|)(3) = 0: BERR takes the SAFE1 branch.
+    character, intent(in) :: uplo
+    character(len=*), intent(in) :: name
+    double precision :: d(5), df(5), fe(1), be(1), rw(5)
+    complex*16 :: e(4), ef(4), b(5), x(5), wk(5)
+    double precision :: e_r(8), ef_r(8), b_r(10), x_r(10)
+    equivalence (e, e_r)
+    equivalence (ef, ef_r)
+    equivalence (b, b_r)
+    equivalence (x, x_r)
+    integer :: inf
+    d = (/ 4.0d0, 3.0d0, 2.0d0, 5.0d0, 4.0d0 /)
+    e = (/ dcmplx(0.5d0, 0.1d0), (0.0d0, 0.0d0), (0.0d0, 0.0d0), dcmplx(-0.2d0, 0.3d0) /)
+    b = (/ dcmplx(1.0d0, 2.0d0), dcmplx(-0.5d0, 1.5d0), (0.0d0, 0.0d0), dcmplx(3.0d0, -1.0d0), dcmplx(0.25d0, 0.75d0) /)
+    df = d
+    ef = e
+    call zpttrf(5, df, ef, inf)
+    x = b
+    call zpttrs(uplo, 5, 1, df, ef, x, 5, inf)
+    call begin_test(name)
+    call print_array('df', df, 5)
+    call print_array('ef', ef_r, 8)
+    call print_array('b', b_r, 10)
+    call print_array('x0', x_r, 10)
+    call zptrfs(uplo, 5, 1, d, e, df, ef, b, 5, x, 5, fe, be, wk, rw, inf)
+    call print_array('x', x_r, 10)
+    call print_array('ferr', fe, 1)
+    call print_array('berr', be, 1)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine safe1
+
 end program

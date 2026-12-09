@@ -132,4 +132,60 @@ program test_dsyrfs
   call print_int('info', info)
   call end_test()
 
+  call safe1('U', 'safe1_upper')
+  call safe1('L', 'safe1_lower')
+
+contains
+
+  subroutine safe1(uplo, name)
+
+  ! N=5; row and column 3 decouple and X(3) = B(3) = 0, so
+  ! (|op(A)||X|+|B|)(3) = 0 and BERR takes the SAFE1 branch (BERR = 1).
+  ! X starts as the true solution plus a perturbation.
+    character, intent(in) :: uplo
+    character(len=*), intent(in) :: name
+    integer, parameter :: nn = 5, iz = 3, np = nn*(nn+1)/2
+    double precision :: a(nn,nn), af(nn,nn), ap(np), afp(np), bb(nn), xx(nn), x0(nn), xt(nn)
+    double precision :: fe(1), be(1)
+    double precision :: wk(3*nn)
+    integer :: iw(nn)
+    integer :: ipv(nn), inf, i, j
+    a = 0.0d0
+    ap = 0.0d0
+    do j = 1, nn
+      do i = 1, j
+        if ( i == j ) then
+          a(i,j) = 6.0d0 + dble(i)
+        else
+          a(i,j) = 0.5d0*dble(i) - 0.3d0*dble(j) + 0.75d0
+        end if
+        if ( i /= j .and. ( i == iz .or. j == iz ) ) a(i,j) = 0.0d0
+        if ( i /= j ) a(j,i) = a(i,j)
+      end do
+    end do
+    af = a
+    call dsytf2(uplo, nn, af, nn, ipv, inf)
+    if ( inf /= 0 ) stop 'factor failed'
+    xt = (/ 1.0d0, -2.0d0, 3.0d0, -1.5d0, 2.0d0 /)
+    xt(iz) = 0.0d0
+    bb = matmul( a, xt )
+    do i = 1, nn
+      xx(i) = xt(i) + 1.0d-3 * dble(i) * (-1.0d0)**i
+    end do
+    xx(iz) = 0.0d0
+    x0 = xx
+    call dsyrfs(uplo, nn, 1, a, nn, af, nn, ipv, bb, nn, xx, nn, fe, be, wk, iw, inf)
+    call begin_test(name)
+    call print_array('a', a, nn*nn)
+    call print_array('af', af, nn*nn)
+    call print_int_array('ipiv', ipv, nn)
+    call print_array('b', bb, nn)
+    call print_array('x0', x0, nn)
+    call print_array('x', xx, nn)
+    call print_array('ferr', fe, 1)
+    call print_array('berr', be, 1)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine safe1
+
 end program

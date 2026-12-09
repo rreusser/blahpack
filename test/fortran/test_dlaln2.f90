@@ -1,8 +1,10 @@
 program test_dlaln2
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   implicit none
   double precision :: A(2,2), B(2,2), X(2,2), SCALE, XNORM, SMIN, CA
   double precision :: D1, D2, WR, WI
+  double precision :: NANV
   integer :: INFO, NA, NW
   logical :: LTRANS
   ! Battery (ticket 0110): every LTRANS x NA x NW over input families chosen
@@ -232,6 +234,50 @@ program test_dlaln2
   call print_scalar('X2re', X(2,1))
   call print_scalar('X1im', X(1,2))
   call print_scalar('X2im', X(2,2))
+  call print_scalar('SCALE', SCALE)
+  call print_scalar('XNORM', XNORM)
+  call print_int('INFO', INFO)
+  call end_test()
+
+  ! Test 13b: 2x2 real, C = 0 (CA = 0, WR = 0), so CMAX < SMINI and
+  ! BNORM = MAX( ABS( B( 1, 1 ) ), ABS( B( 2, 1 ) ) ) sets XNORM
+  NA = 2; NW = 1; LTRANS = .FALSE.
+  CA = 0.0d0; SMIN = 0.0d0
+  A = 0.0d0; A(1,1) = 1.0d0; A(2,2) = 1.0d0
+  D1 = 1.0d0; D2 = 1.0d0
+  B = 0.0d0; B(1,1) = 0.5d0; B(2,1) = -2.5d0
+  WR = 0.0d0; WI = 0.0d0
+  X = 0.0d0
+  call DLALN2(LTRANS, NA, NW, SMIN, CA, A, 2, D1, D2, B, 2, WR, WI, X, 2, SCALE, XNORM, INFO)
+  call begin_test('2x2_real_all_small_bnorm')
+  call print_scalar('X1', X(1,1))
+  call print_scalar('X2', X(2,1))
+  call print_scalar('SCALE', SCALE)
+  call print_scalar('XNORM', XNORM)
+  call print_int('INFO', INFO)
+  call end_test()
+
+  ! Test 13c (ticket 0058): as 13b with B( 1, 1 ) = NaN. gfortran's MAX returns
+  ! the non-NaN operand, so BNORM = 0.75 and XNORM is finite; X1 is NaN
+  ! (printed as 0, flagged by X1_nan).
+  NANV = ieee_value( 0.0d0, ieee_quiet_nan )
+  NA = 2; NW = 1; LTRANS = .FALSE.
+  CA = 0.0d0; SMIN = 0.0d0
+  A = 0.0d0; A(1,1) = 1.0d0; A(2,2) = 1.0d0
+  D1 = 1.0d0; D2 = 1.0d0
+  B = 0.0d0; B(1,1) = NANV; B(2,1) = 0.75d0
+  WR = 0.0d0; WI = 0.0d0
+  X = 0.0d0
+  call DLALN2(LTRANS, NA, NW, SMIN, CA, A, 2, D1, D2, B, 2, WR, WI, X, 2, SCALE, XNORM, INFO)
+  call begin_test('2x2_real_all_small_nan_b')
+  if (X(1,1) /= X(1,1)) then
+    call print_scalar('X1', 0.0d0)
+    call print_int('X1_nan', 1)
+  else
+    call print_scalar('X1', X(1,1))
+    call print_int('X1_nan', 0)
+  end if
+  call print_scalar('X2', X(2,1))
   call print_scalar('SCALE', SCALE)
   call print_scalar('XNORM', XNORM)
   call print_int('INFO', INFO)

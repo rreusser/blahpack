@@ -94,4 +94,73 @@ program test_zgeequ
   call print_int('info', info)
   call end_test()
 
+  ! Test: NaN entries (column-major A = [2 1 NaN; NaN 4 1; 1 NaN 8]). MAX
+  ! (fmaxnm) skips |NaN| and |NaN|*R(I), so R, C and AMAX hold no NaN.
+  m = 3; n = 3
+  a(1) = (2.0d0, 0.0d0); a(2) = dcmplx(qnan(), 1.0d0); a(3) = (1.0d0, 0.0d0)
+  a(4) = (1.0d0, 0.0d0); a(5) = (4.0d0, 0.0d0); a(6) = dcmplx(qnan(), 1.0d0)
+  a(7) = dcmplx(qnan(), 1.0d0); a(8) = (1.0d0, 0.0d0); a(9) = (8.0d0, 0.0d0)
+  call zgeequ(m, n, a, m, r, c, rowcnd, colcnd, amax, info)
+  call begin_test('nan_entries')
+  call print_array('r', r, m)
+  call print_array('c', c, n)
+  call print_scalar('rowcnd', rowcnd)
+  call print_scalar('colcnd', colcnd)
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
+  ! Test: row 2 holds only NaN, so R(2) = MAX( 0, |NaN| ) = 0 and INFO = 2.
+  m = 3; n = 2
+  a(1) = (1.0d0, 0.0d0); a(2) = dcmplx(qnan(), 1.0d0); a(3) = (2.0d0, 0.0d0)
+  a(4) = (3.0d0, 0.0d0); a(5) = dcmplx(qnan(), 1.0d0); a(6) = (4.0d0, 0.0d0)
+  call zgeequ(m, n, a, m, r, c, rowcnd, colcnd, amax, info)
+  call begin_test('nan_row')
+  call print_array('r', r, m)
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
+  ! Test: column 2 holds only NaN, so C(2) = 0 and INFO = M + 2 = 4.
+  m = 2; n = 3
+  a(1) = (1.0d0, 0.0d0); a(2) = (2.0d0, 0.0d0); a(3) = dcmplx(qnan(), 1.0d0)
+  a(4) = dcmplx(qnan(), 1.0d0); a(5) = (3.0d0, 0.0d0); a(6) = (4.0d0, 0.0d0)
+  call zgeequ(m, n, a, m, r, c, rowcnd, colcnd, amax, info)
+  call begin_test('nan_col')
+  call print_array('r', r, m)
+  call print_array('c', c, n)
+  call print_scalar('rowcnd', rowcnd)
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
+contains
+
+  ! A quiet NaN, computed at run time (Inf - Inf).
+  double precision function qnan()
+    double precision :: pinf
+    pinf = huge(1d0)
+    pinf = pinf*2
+    qnan = pinf - pinf
+  end function
+
+  ! Prints ARR with each NaN as 0, and a 0/1 mask NAME_nan flagging them.
+  subroutine print_masked(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    double precision :: v(n)
+    integer :: mask(n), i
+    do i = 1, n
+      mask(i) = 0
+      v(i) = arr(i)
+      if (arr(i) /= arr(i)) then
+        mask(i) = 1
+        v(i) = 0.0d0
+      end if
+    end do
+    call print_array(name, v, n)
+    call print_int_array(name // '_nan', mask, n)
+  end subroutine
+
 end program

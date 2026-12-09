@@ -170,4 +170,37 @@ program test_zgtrfs
   call print_array('berr', berr, nrhs)
   call end_test()
 
+  call safe1('N', 'safe1_notrans')
+  call safe1('C', 'safe1_conjtrans')
+
+contains
+
+  subroutine safe1(trans, name)
+    ! Row and column 3 decoupled (DL(2) = DU(2) = DL(3) = DU(3) = 0) with
+    ! B(3) = 0, so X(3) = 0 and (|op(A)||X|+|B|)(3) = 0: BERR takes the
+    ! SAFE1 branch.
+    character, intent(in) :: trans
+    character(len=*), intent(in) :: name
+    complex*16 :: dl(3), d(4), du(3), dlf(3), df(4), duf(3), du2(2), b(4), x(4), wk(8)
+    double precision :: x_r(8), fe(1), be(1), rw(4)
+    equivalence (x, x_r)
+    integer :: ip(4), inf
+    dl = (/ (2.0d0, 1.0d0), (0.0d0, 0.0d0), (0.0d0, 0.0d0) /)
+    d = (/ (4.0d0, 1.0d0), (5.0d0, 2.0d0), (3.0d0, 1.0d0), (6.0d0, -1.0d0) /)
+    du = (/ (1.0d0, 0.5d0), (0.0d0, 0.0d0), (0.0d0, 0.0d0) /)
+    b = (/ (5.0d0, 1.5d0), (6.0d0, 4.0d0), (0.0d0, 0.0d0), (9.0d0, -0.5d0) /)
+    dlf = dl; df = d; duf = du
+    call ZGTTRF(4, dlf, df, duf, du2, ip, inf)
+    x = b
+    call ZGTTRS(trans, 4, 1, dlf, df, duf, du2, ip, x, 4, inf)
+    call ZGTRFS(trans, 4, 1, dl, d, du, dlf, df, duf, du2, ip, &
+                b, 4, x, 4, fe, be, wk, rw, inf)
+    call begin_test(name)
+    call print_int('info', inf)
+    call print_array('x', x_r, 8)
+    call print_array('ferr', fe, 1)
+    call print_array('berr', be, 1)
+    call end_test()
+  end subroutine safe1
+
 end program

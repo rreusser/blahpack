@@ -199,4 +199,39 @@ program test_dgbrfs
   call print_int('info', info)
   call end_test()
 
+  ! ============================================================
+  ! Tests 8-9: tridiag with row/column 3 decoupled and B(3) = 0, so
+  ! X(3) = 0 and (|A||X|+|B|)(3) = 0: BERR takes the SAFE1 branch.
+  call safe1('N', 'safe1_notrans')
+  call safe1('T', 'safe1_trans')
+
+contains
+
+  subroutine safe1(trans, name)
+    character, intent(in) :: trans
+    character(len=*), intent(in) :: name
+    double precision :: ab(6,4), afb(6,4), b(4,1), x(4,1)
+    double precision :: ferr(1), berr(1), work(12)
+    integer :: ipiv(4), iwork(4), info
+    ab = 0.0d0
+    ab(2,1) = 4.0d0;  ab(3,1) = -1.0d0
+    ab(1,2) = 0.5d0;  ab(2,2) = 4.0d0;  ab(3,2) = 0.0d0
+    ab(1,3) = 0.0d0;  ab(2,3) = 4.0d0;  ab(3,3) = 0.0d0
+    ab(1,4) = 0.0d0;  ab(2,4) = 4.0d0
+    b(:,1) = (/ 1.0d0, 2.0d0, 0.0d0, 4.0d0 /)
+    afb = 0.0d0
+    afb(2:4,:) = ab(1:3,:)
+    call DGBTRF(4, 4, 1, 1, afb, 6, ipiv, info)
+    x = b
+    call DGBTRS(trans, 4, 1, 1, 1, afb, 6, ipiv, x, 4, info)
+    call DGBRFS(trans, 4, 1, 1, 1, ab, 6, afb, 6, ipiv, b, 4, x, 4, &
+                ferr, berr, work, iwork, info)
+    call begin_test(name)
+    call print_array('x', x(1:4,1), 4)
+    call print_array('ferr', ferr, 1)
+    call print_array('berr', berr, 1)
+    call print_int('info', info)
+    call end_test()
+  end subroutine safe1
+
 end program

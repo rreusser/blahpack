@@ -80,4 +80,57 @@ program test_dpoequ
   call print_int('info', info)
   call end_test()
 
+  ! Test: NaN on the diagonal. S(1) = NaN seeds SMIN and AMAX; MIN and MAX
+  ! (fminnm/fmaxnm) drop it, and the later NaN, so SMIN = 4 and AMAX = 9.
+  n = 4
+  a = 0.0d0
+  a(1) = qnan(); a(6) = 4.0d0; a(11) = qnan(); a(16) = 9.0d0
+  call dpoequ(n, a, n, s, scond, amax, info)
+  call begin_test('nan_diag')
+  call print_masked('s', s, n)
+  call print_scalar('scond', scond)
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
+  ! Test: NaN first, then a negative diagonal entry: SMIN = -1 (not NaN), so
+  ! the search for a non-positive entry runs and INFO = 2.
+  n = 3
+  a = 0.0d0
+  a(1) = qnan(); a(5) = -1.0d0; a(9) = 4.0d0
+  call dpoequ(n, a, n, s, scond, amax, info)
+  call begin_test('nan_diag_nonpos')
+  call print_scalar('amax', amax)
+  call print_int('info', info)
+  call end_test()
+
+contains
+
+  ! A quiet NaN, computed at run time (Inf - Inf).
+  double precision function qnan()
+    double precision :: pinf
+    pinf = huge(1d0)
+    pinf = pinf*2
+    qnan = pinf - pinf
+  end function
+
+  ! Prints ARR with each NaN as 0, and a 0/1 mask NAME_nan flagging them.
+  subroutine print_masked(name, arr, n)
+    character(*), intent(in) :: name
+    integer, intent(in) :: n
+    double precision, intent(in) :: arr(n)
+    double precision :: v(n)
+    integer :: mask(n), i
+    do i = 1, n
+      mask(i) = 0
+      v(i) = arr(i)
+      if (arr(i) /= arr(i)) then
+        mask(i) = 1
+        v(i) = 0.0d0
+      end if
+    end do
+    call print_array(name, v, n)
+    call print_int_array(name // '_nan', mask, n)
+  end subroutine
+
 end program

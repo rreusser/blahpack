@@ -10,6 +10,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
+- `dgbrfs`, `zgbrfs`, `dporfs`, `zporfs`, `dptrfs`, `zptrfs`, `zgtrfs`,
+  `dsprfs`, `zsprfs`, `dsyrfs`, `zherfs`, `zhprfs`, `ztrrfs`: in the
+  backward error, a component whose denominator is tiny (the reference's
+  SAFE1 branch) now ignores a NaN as the reference does, instead of
+  returning NaN for `berr`.
 - `dbdsqr`, `dgbequ`, `dgebal`, `dgelss`, `dgerfs`, `dggbal`, `dggevx`,
   `dgsvj0`, `dgsvj1`, `dgtrfs`, `dhgeqz`, `dla_gbrpvgrw`, `dlaebz`,
   `dlaed6`, `dlaein`, `dlaexc`, `dlag2`, `dlagtf`, `dlagts`, `dlagv2`,
@@ -123,6 +128,22 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dgesvx`, `zgesvx`, `zgbsvx`: with `fact = 'factored'` and `equed` set to
+  row, column or both, returned `ferr` as NaN; they did not compute the row
+  and column scaling ratios from the caller's `r` and `c`. `x` was correct.
+- `dgbsvx`, `zgbsvx`: on a singular matrix (`info > 0`) with a NaN below the
+  pivot, returned the reciprocal pivot growth as NaN; the reference ignores
+  the NaN.
+- `dpoequ`, `zpoequ`, `dpbequ`, `zpbequ`, `dppequ`, `zppequ`: with a NaN as
+  the first diagonal entry, returned `scond` and `amax` as NaN, and `info =
+  0` even when a later diagonal entry was not positive.
+- `dlasyf`, `zlasyf`: when the pivot search's row maximum read a NaN, chose
+  a 2-by-2 pivot where the reference chooses a 1-by-1, giving a different
+  factorization.
+- `dlas2`: with `f = 0` and `g` NaN, returned NaN for the larger singular
+  value; the reference returns the finite value it computes from `h`.
+- `dlaln2`: for a 2-by-2 system that is nearly singular, a NaN in `b` gave
+  NaN for `xnorm` instead of the reference's finite value.
 - `dlasq2`: when the dqds iteration limit was reached (`info = 2`) with
   several unfinished blocks, the pass that adds the shift back processed a
   different block from the reference, so the returned array differed, and

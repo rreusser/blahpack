@@ -964,7 +964,24 @@ async function replayModule( dir, options ) {
 	Object.keys( optionValues ).forEach( ( k ) => {
 		optionValues[ k ] = [ ...optionValues[ k ] ];
 	});
-	for ( const rec of sample( recs ) ) {
+	// An evenly spread sample can miss every recorded call of one storage
+	// order when tests add calls of the other (zgbrfs's SAFE1 cases did):
+	// for a routine whose matrices the transposed variant cannot copy (band,
+	// packed), the recorded row-major calls are what reach the wrapper's
+	// row-major branch, and losing them silently drops it from coverage. So
+	// the sample keeps at least one call of each recorded order.
+	const sampled = sample( recs );
+	if ( sampled.length < recs.length ) {
+		const orderOfRec = ( rec ) => ( ( rec.length === baseNames.length ) ? orderOf( groups, rec.map( decode ) ) : null );
+		const have = new Set( sampled.map( orderOfRec ) );
+		[ 'column-major', 'row-major' ].forEach( function eachOrder( o ) {
+			const extra = have.has( o ) ? null : recs.find( ( rec ) => orderOfRec( rec ) === o );
+			if ( extra ) {
+				sampled.push( extra );
+			}
+		});
+	}
+	for ( const rec of sampled ) {
 		if ( rec.length !== baseNames.length ) {
 			skip( 'argument count differs from the spec' );
 			continue;

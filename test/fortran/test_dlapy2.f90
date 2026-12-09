@@ -40,4 +40,16 @@ program test_dlapy2
   call print_scalar('result', result)
   call end_test()
 
+  ! Test 7: non-integer values, |Y| > |X| (W = MAX( XABS, YABS ) = |Y|, Z = MIN( XABS, YABS ) = |X|)
+  result = DLAPY2(0.3d0, -1.7d0)
+  call begin_test('fractional')
+  call print_scalar('result', result)
+  call end_test()
+
+  ! Test 8: non-integer values, |X| > |Y|
+  result = DLAPY2(-2.25d0, 0.125d0)
+  call begin_test('fractional_x_larger')
+  call print_scalar('result', result)
+  call end_test()
+
 end program

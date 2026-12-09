@@ -396,4 +396,45 @@ program test_dla_syrpvgrw
   call print_array('WORK', WORK, 2*N)
   call end_test()
 
+  ! =========================================================
+  ! Upper, INFO > N: NCOLS = INFO, so the first upper loop
+  ! (K = N down while K < NCOLS) runs. Hand-built IPIV: 2x2
+  ! pivot at K = 3,2 (KP = 1), then 1x1 at K = 1. AF(3,3)
+  ! dominates its column (diagonal update after the 2x2 loop).
+  ! Column 3 of AF exceeds column 2 row by row, so WORK(K) and
+  ! WORK(K-1) differ at every step of the 2x2 loop.
+  ! =========================================================
+  N = 3
+  A = 0.0D+0
+  A(1,1) = 1.0D+0
+  A(1,2) = 2.0D+0
+  A(1,3) = 3.0D+0
+  A(2,2) = 4.0D+0
+  A(2,3) = 5.0D+0
+  A(3,3) = 6.0D+0
+  AF = 0.0D+0
+  AF(1,1) = 1.5D+0
+  AF(1,2) = 0.75D+0
+  AF(2,2) = -0.5D+0
+  AF(1,3) = 3.0D+0
+  AF(2,3) = 1.0D+0
+  AF(3,3) = 7.0D+0
+  IPIV(1) = 1
+  IPIV(2) = -1
+  IPIV(3) = -1
+  INFO = N + 1
+
+  WORK = 0.0D+0
+  RPVGRW = DLA_SYRPVGRW('U', N, INFO, A, NMAX, AF, NMAX, IPIV, WORK)
+
+  call begin_test('upper_info_gt_n')
+  call print_int('N', N)
+  call print_int('INFO', INFO)
+  call print_scalar('rpvgrw', RPVGRW)
+  call print_matrix('A', A, NMAX, N, N)
+  call print_matrix('AF', AF, NMAX, N, N)
+  call print_int_array('IPIV', IPIV, N)
+  call print_array('WORK', WORK, 2*N)
+  call end_test()
+
 end program

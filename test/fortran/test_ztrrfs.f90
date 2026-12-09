@@ -240,4 +240,77 @@ program test_ztrrfs
   call print_int('info', info)
   call end_test()
 
+  call safe1('U', 'N', 'safe1_upper')
+  call safe1('L', 'C', 'safe1_lower')
+
+contains
+
+  subroutine safe1(uplo, tr, name)
+
+  ! N=5; row and column 3 decouple and X(3) = B(3) = 0, so
+  ! (|op(A)||X|+|B|)(3) = 0 and BERR takes the SAFE1 branch (BERR = 1).
+  ! X starts as the true solution plus a perturbation.
+    character, intent(in) :: uplo, tr
+    character(len=*), intent(in) :: name
+    integer, parameter :: nn = 5, iz = 3, np = nn*(nn+1)/2
+    complex*16 :: a(nn,nn), af(nn,nn), ap(np), afp(np), bb(nn), xx(nn), x0(nn), xt(nn)
+    double precision :: fe(1), be(1)
+    complex*16 :: wk(2*nn)
+    double precision :: rwk(nn), fl(2*nn*nn)
+    integer :: ipv(nn), inf, i, j
+    a = 0.0d0
+    ap = 0.0d0
+    do j = 1, nn
+      do i = 1, j
+        if ( i == j ) then
+          a(i,j) = dcmplx(2.0d0 + dble(i), 0.5d0)
+        else
+          a(i,j) = dcmplx(0.5d0*dble(i) - 0.3d0*dble(j) + 0.75d0, 0.2d0*dble(i) - 0.1d0*dble(j) + 0.3d0)
+        end if
+        if ( i /= j .and. ( i == iz .or. j == iz ) ) a(i,j) = 0.0d0
+        if ( uplo == 'L' .and. i /= j ) then
+          a(j,i) = a(i,j)
+          a(i,j) = 0.0d0
+        end if
+      end do
+    end do
+    xt = (/ (1.0d0,0.5d0), (-2.0d0,1.0d0), (3.0d0,-0.25d0), (-1.5d0,-1.0d0), (2.0d0,0.75d0) /)
+    xt(iz) = 0.0d0
+    if ( tr == 'N' ) then
+      bb = matmul( a, xt )
+    else
+      bb = matmul( conjg( transpose( a ) ), xt )
+    end if
+    do i = 1, nn
+      xx(i) = xt(i) + 1.0d-3 * dble(i) * (-1.0d0)**i
+    end do
+    xx(iz) = 0.0d0
+    x0 = xx
+    call ztrrfs(uplo, tr, 'N', nn, 1, a, nn, bb, nn, xx, nn, fe, be, wk, rwk, inf)
+    call begin_test(name)
+    call zflat(a, fl, nn*nn)
+    call print_array('a', fl, 2*nn*nn)
+    call zflat(bb, fl, nn)
+    call print_array('b', fl, 2*nn)
+    call zflat(x0, fl, nn)
+    call print_array('x0', fl, 2*nn)
+    call zflat(xx, fl, nn)
+    call print_array('x', fl, 2*nn)
+    call print_array('ferr', fe, 1)
+    call print_array('berr', be, 1)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine safe1
+
+  subroutine zflat(z, r, n)
+    integer, intent(in) :: n
+    complex*16, intent(in) :: z(n)
+    double precision, intent(out) :: r(2*n)
+    integer :: k
+    do k = 1, n
+      r(2*k-1) = dble(z(k))
+      r(2*k) = dimag(z(k))
+    end do
+  end subroutine zflat
+
 end program

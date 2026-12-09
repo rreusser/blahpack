@@ -1,0 +1,7 @@
+{
+  "name": "singular_nan_below_pivot",
+  "info": 2,
+  "rcond": 0,
+  "rpvgrw": 1,
+  "rpvgrw_nan": 0
+}

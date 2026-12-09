@@ -1,5 +1,6 @@
 program test_zgbsvx
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   implicit none
   ! Signed-zero case (ticket 0152)
   complex*16 :: sz_a(9), sz_af(9), sz_b(6), sz_x(6), sz_z(6), sz_work(20)
@@ -19,6 +20,12 @@ program test_zgbsvx
   integer :: ipiv(2), info
   character :: equed
   external :: zgbsvx
+  ! FACT='F' with EQUED='B', and the NaN singular pivot-growth case (ticket 0058)
+  complex*16 :: e_ab(3, 4), e_afb(4, 4), e_b(4, 1), e_x(4, 1), e_work(8)
+  double precision :: e_xr(8), e_r(4), e_c(4), e_ferr(1), e_berr(1), e_rwork(4), e_rcond
+  equivalence (e_x, e_xr)
+  integer :: e_ipiv(4), e_info, e_j, e_k
+  character :: e_eq, e_tr
 
   ab = (0.0d0, 0.0d0)
   ab(1, 1) = dcmplx( 2.21d57, 2.21d57 )
@@ -76,6 +83,71 @@ program test_zgbsvx
   call print_bits('b_trans', sz_br, 12)
   call print_bits('x_trans', sz_xr, 12)
   call end_test()
+  ! FACT='F', EQUED='B' with supplied R and C (4x4 tridiagonal A factored
+  ! with FACT='N' first): ROWCND and COLCND come from R and C (smallest and
+  ! largest not first), FERR is divided by them. TRANS = 'N' and 'C'.
+  do e_k = 1, 2
+    e_ab = (0.0d0, 0.0d0)
+    do e_j = 1, 4
+      e_ab(1, e_j) = (0.5d0, -1.0d0)
+      e_ab(2, e_j) = (4.0d0, 1.0d0)
+      e_ab(3, e_j) = (-1.0d0, 0.5d0)
+    end do
+    e_ab(1, 1) = (0.0d0, 0.0d0); e_ab(3, 4) = (0.0d0, 0.0d0)
+    e_b = (1.0d0, 0.0d0)
+    e_eq = 'N'
+    call zgbsvx( 'N', 'N', 4, 1, 1, 1, e_ab, 3, e_afb, 4, e_ipiv, e_eq, e_r, e_c, &
+                 e_b, 4, e_x, 4, e_rcond, e_ferr, e_berr, e_work, e_rwork, e_info )
+    e_b(1, 1) = (5.0d0, 1.0d0); e_b(2, 1) = (-8.0d0, 2.0d0)
+    e_b(3, 1) = (0.5d0, -3.0d0); e_b(4, 1) = (16.0d0, 0.25d0)
+    e_r(1) = 0.5d0; e_r(2) = 4.0d0; e_r(3) = 0.25d0; e_r(4) = 2.0d0
+    e_c(1) = 3.0d0; e_c(2) = 0.125d0; e_c(3) = 8.0d0; e_c(4) = 1.0d0
+    e_eq = 'B'
+    e_tr = 'N'
+    if ( e_k == 2 ) e_tr = 'C'
+    e_x = (0.0d0, 0.0d0)
+    call zgbsvx( 'F', e_tr, 4, 1, 1, 1, e_ab, 3, e_afb, 4, e_ipiv, e_eq, e_r, e_c, &
+                 e_b, 4, e_x, 4, e_rcond, e_ferr, e_berr, e_work, e_rwork, e_info )
+    if ( e_k == 1 ) then
+      call begin_test('factored_equed_both_notrans')
+    else
+      call begin_test('factored_equed_both_conjtrans')
+    end if
+    call print_array('x', e_xr, 8)
+    call print_array('ferr', e_ferr, 1)
+    call print_array('berr', e_berr, 1)
+    call print_scalar('rcond', e_rcond)
+    call print_scalar('rpvgrw', e_rwork(1))
+    call print_int('info', e_info)
+    call end_test()
+  end do
+
+  ! Zero pivot in column 2 (INFO = 2) with a NaN in column 2 of A below the
+  ! pivot: the reciprocal pivot growth takes the MAX over the leading INFO
+  ! columns of A, and MAX ignores the NaN.
+  ! A = [1 1 0; 2 2 1; 0 NaN 1]: rows swapped, row 2 eliminates to 0.
+  e_ab = (0.0d0, 0.0d0)
+  e_ab(2, 1) = (1.0d0, 0.0d0); e_ab(3, 1) = (2.0d0, 0.0d0)
+  e_ab(1, 2) = (1.0d0, 0.0d0); e_ab(2, 2) = (2.0d0, 0.0d0)
+  e_ab(3, 2) = dcmplx( ieee_value( 0.0d0, ieee_quiet_nan ), 0.0d0 )
+  e_ab(1, 3) = (1.0d0, 0.0d0); e_ab(2, 3) = (1.0d0, 0.0d0)
+  e_b = (1.0d0, 0.0d0)
+  e_eq = 'N'
+  e_rwork = 0.0d0
+  call zgbsvx( 'N', 'N', 3, 1, 1, 1, e_ab, 3, e_afb, 4, e_ipiv, e_eq, e_r, e_c, &
+               e_b, 4, e_x, 4, e_rcond, e_ferr, e_berr, e_work, e_rwork, e_info )
+  call begin_test('singular_nan_below_pivot')
+  call print_int('info', e_info)
+  call print_scalar('rcond', e_rcond)
+  if ( e_rwork(1) /= e_rwork(1) ) then
+    call print_scalar('rpvgrw', 0.0d0)
+    call print_int('rpvgrw_nan', 1)
+  else
+    call print_scalar('rpvgrw', e_rwork(1))
+    call print_int('rpvgrw_nan', 0)
+  end if
+  call end_test()
+
 
 contains
 

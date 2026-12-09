@@ -306,6 +306,28 @@ program test_zpbsvx
   call print_bits('b', sz_br, 12)
   call print_bits('x', sz_xr, 12)
   call end_test()
+  ! FACT='F', EQUED='Y', UPLO='U', KD=1: SCOND comes from the supplied S
+  ! (smallest and largest not first), FERR is divided by it
+  ab = (0.0d0, 0.0d0); afb = (0.0d0, 0.0d0); x = (0.0d0, 0.0d0)
+  ab(1) = (0.0d0, 0.0d0); ab(2) = (4.0d0, 0.0d0)
+  ab(3) = (-1.0d0, 0.5d0); ab(4) = (4.0d0, 0.0d0)
+  ab(5) = (-1.0d0, 0.5d0); ab(6) = (4.0d0, 0.0d0)
+  afb(1:6) = ab(1:6)
+  call zpbtrf('U', 3, 1, afb, 2, info)
+  s = 0.0d0
+  s(1) = 0.5d0; s(2) = 4.0d0; s(3) = 0.25d0
+  b(1) = (1.0d0, 1.0d0); b(2) = (2.0d0, -1.0d0); b(3) = (3.0d0, 0.0d0)
+  equed = 'Y'
+  call zpbsvx('F', 'U', 3, 1, 1, ab, 2, afb, 2, equed, s, b, 3, x, 3, &
+              rcond, ferr, berr, work, rwork, info)
+  call begin_test('fact_f_equed_y_upper')
+  call print_array('x', x_r, 6)
+  call print_int('info', info)
+  call print_scalar('rcond', rcond)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
+  call end_test()
+
 
 contains
 

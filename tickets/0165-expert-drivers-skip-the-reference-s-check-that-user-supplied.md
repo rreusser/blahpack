@@ -8,7 +8,7 @@ opened: 2026-12-09
 
 ## Problem
 
-With `FACT = 'F'` and the matrix already equilibrated (`EQUED` set), the reference expert drivers check the scale factors the caller supplies and return a negative INFO if any is not positive (for example zppsvx: `IF( SMIN.LE.ZERO ) INFO = -8`; dgesvx/dgbsvx check R and C the same way). None of the JS translations does: they go on and compute SCOND (or ROWCND/COLCND) from the zero or negative factors and solve with them, where the reference rejects the call.
+With `FACT = 'F'` and the matrix already equilibrated (`EQUED` set), the reference expert drivers check the scale factors the caller supplies and return a negative INFO if any is not positive (for example zppsvx: `IF( SMIN.LE.ZERO ) INFO = -8`; dgesvx/dgbsvx check R and C the same way). None of the JS translations does: they go on and compute SCOND (or ROWCND/COLCND) from the zero or negative factors and solve with them, where the reference rejects the call. (Until branch nan-minmax-0058c, dgesvx, zgesvx and zgbsvx did not compute ROWCND/COLCND at all with `FACT = 'F'`, and returned FERR as NaN; they now do, as dgbsvx did.)
 
 ## Evidence
 

@@ -158,4 +158,37 @@ program test_dporfs
   call print_array('berr', BERRL, 1)
   call end_test()
 
+  call safe1('U', 'safe1_upper')
+  call safe1('L', 'safe1_lower')
+
+contains
+
+  subroutine safe1(uplo, name)
+    ! Row and column 2 decoupled with B(2) = 0, so X(2) = 0 and
+    ! (|A||X|+|B|)(2) = 0: BERR takes the SAFE1 branch.
+    character, intent(in) :: uplo
+    character(len=*), intent(in) :: name
+    double precision :: a(3,3), af(3,3), b(3), x(3), x0(3), fe(1), be(1), wk(9)
+    integer :: iw(3), inf
+    a = reshape( (/ 4.0d0, 0.0d0, 1.0d0, 0.0d0, 5.0d0, 0.0d0, 1.0d0, 0.0d0, 6.0d0 /), (/ 3, 3 /) )
+    b = (/ 1.0d0, 0.0d0, 2.0d0 /)
+    af = a
+    call DPOTRF(uplo, 3, af, 3, inf)
+    if (inf /= 0) stop 'dpotrf failed'
+    x = b
+    call DPOTRS(uplo, 3, 1, af, 3, x, 3, inf)
+    x0 = x
+    call DPORFS(uplo, 3, 1, a, 3, af, 3, b, 3, x, 3, fe, be, wk, iw, inf)
+    call begin_test(name)
+    call print_array('a', a, 9)
+    call print_array('af', af, 9)
+    call print_array('b', b, 3)
+    call print_array('x0', x0, 3)
+    call print_array('x', x, 3)
+    call print_array('ferr', fe, 1)
+    call print_array('berr', be, 1)
+    call print_int('info', inf)
+    call end_test()
+  end subroutine safe1
+
 end program

@@ -6,6 +6,7 @@ program test_dgesvx
   integer :: ipiv(10), iwork(10), info, n, nrhs
   double precision :: rcond
   character :: fact, trans, equed
+  integer :: itest
 
   ! Test 1: FACT='N', TRANS='N', 3x3 well-conditioned, 1 RHS
   n = 3
@@ -169,5 +170,45 @@ program test_dgesvx
   call print_int('info', info)
   call print_char('equed', equed)
   call end_test()
+
+  ! Test 9/10: FACT='F', EQUED='B' with supplied R and C: ROWCND and COLCND
+  ! come from R and C (smallest and largest not first), FERR is divided by them
+  do itest = 1, 2
+    n = 3
+    nrhs = 1
+    fact = 'N'
+    trans = 'N'
+    equed = 'N'
+    a(1) = 4.0d0; a(2) = 1.0d0; a(3) = 1.0d0
+    a(4) = 1.0d0; a(5) = 3.0d0; a(6) = 1.0d0
+    a(7) = 1.0d0; a(8) = 1.0d0; a(9) = 2.0d0
+    b(1) = 6.0d0; b(2) = 5.0d0; b(3) = 4.0d0
+    call dgesvx(fact, trans, n, nrhs, a, n, af, n, ipiv, equed, &
+                r, c, b, n, x, n, rcond, ferr, berr, work, iwork, info)
+    a(1) = 4.0d0; a(2) = 1.0d0; a(3) = 1.0d0
+    a(4) = 1.0d0; a(5) = 3.0d0; a(6) = 1.0d0
+    a(7) = 1.0d0; a(8) = 1.0d0; a(9) = 2.0d0
+    b(1) = 1.0d0; b(2) = 2.0d0; b(3) = 3.0d0
+    r(1) = 0.5d0; r(2) = 4.0d0; r(3) = 2.0d0
+    c(1) = 3.0d0; c(2) = 0.25d0; c(3) = 1.0d0
+    fact = 'F'
+    equed = 'B'
+    if ( itest == 2 ) trans = 'T'
+    call dgesvx(fact, trans, n, nrhs, a, n, af, n, ipiv, equed, &
+                r, c, b, n, x, n, rcond, ferr, berr, work, iwork, info)
+    if ( itest == 1 ) then
+      call begin_test('fact_F_equed_B_trans_N')
+    else
+      call begin_test('fact_F_equed_B_trans_T')
+    end if
+    call print_array('x', x, n)
+    call print_array('ferr', ferr, nrhs)
+    call print_array('berr', berr, nrhs)
+    call print_scalar('rcond', rcond)
+    call print_scalar('rpvgrw', work(1))
+    call print_int('info', info)
+    call print_char('equed', equed)
+    call end_test()
+  end do
 
 end program

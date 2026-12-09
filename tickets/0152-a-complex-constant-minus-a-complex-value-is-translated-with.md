@@ -38,6 +38,7 @@ Since cmplx.divTo and cmplx.sqrtTo honor signed zeros (tickets 0143 and 0149), a
 - A lint rule enforcing C6 (a componentwise complex × real or complex / real written inline in a z-routine).
 - zlar1v uses `Math.abs( re )` for `ABS( Z )` and `zr*zr` for `DBLE( Z*Z )`, equal only while the imaginary parts are ±0.
 - The published bundles' exact build is ticket 0155.
+- A COMPLEX workspace entry that holds a real value (`WORK( K, INVD ) = ONE / DBLE( A( K, K ) )`, zhetri_3x.f lines 279, 462) is stored with a +0 imaginary part and multiplied as a full complex number; `lib/lapack/zhetri_3x/lib/base.js` drops that zero part (`invd00R * u` only), so `d*ui + 0*ur` loses gfortran's +0. Found 2026-12-08 in the 0133 test sweep: in the lower fixture cases `4x4_lower_def`, `4x4_lower_indef` and `5x5_lower_mixed` one diagonal imaginary part is -0 where the reference has +0, in both modes. Not a DOUBLE operand, so the scanner does not see it; the test compares it with a tolerance that ignores zero signs.
 
 ## Reproduce
 

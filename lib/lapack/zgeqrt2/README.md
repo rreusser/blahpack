@@ -231,7 +231,6 @@ where $V^H$ is the conjugate transpose of V.
 
 -   Other precisions: [`dgeqrt2`](../dgeqrt2)
 -   Calls: [`zgemv`](../../blas/zgemv), [`zgerc`](../../blas/zgerc), [`zlarfg`](../zlarfg), [`ztrmv`](../../blas/ztrmv)
--   Called by: [`zgeqrt`](../zgeqrt)
 
 </section>
 

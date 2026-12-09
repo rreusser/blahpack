@@ -228,6 +228,7 @@ For details of the algorithm, see Elmroth and Gustavson (cited above).
 
 -   Other precisions: [`zgeqrt3`](../zgeqrt3)
 -   Calls: [`dgemm`](../../blas/dgemm), [`dlarfg`](../dlarfg), [`dtrmm`](../../blas/dtrmm)
+-   Called by: [`dgeqrt`](../dgeqrt)
 
 </section>
 

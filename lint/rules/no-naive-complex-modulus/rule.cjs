@@ -18,7 +18,8 @@
 //   - `v[ k ]` and `v[ k + 1 ]` on the same array (an interleaved Float64 view).
 // A real-valued `SQRT( A*A + B*B )` that the reference itself writes (dlaic1's
 // `SQRT( S1*S1+S2*S2 )`, dorbdb1's norms `n1`/`n2`) is a faithful translation
-// and does not match.
+// and does not match. Importing stdlib's `cabs` is rejected too: it is not
+// libm's `cabs` and differs from the reference in the last bit.
 
 var rule = {
 	'meta': {
@@ -26,6 +27,7 @@ var rule = {
 			'description': 'disallow `Math.sqrt( re*re + im*im )` as the modulus of a complex number'
 		},
 		'messages': {
+			'stdlibCabs': '`@stdlib/math/base/special/cabs` differs from the reference\'s ABS (libm `cabs`) in the last bit for ordinary inputs, and needs a Complex128 per call. Use `hypot( re, im )` from lib/util.js, which matches it bit for bit (ticket 0150).',
 			'mathHypot': '`Math.hypot( {{re}}, {{im}} )` differs from the reference\'s ABS (libm `cabs`) in the last bit for ordinary inputs (ticket 0146). Use `hypot( {{re}}, {{im}} )` from lib/util.js, which matches it bit for bit (ticket 0150).',
 			'naive': '`Math.sqrt( {{re}}*{{re}} + {{im}}*{{im}} )` is the modulus of a complex number computed by squaring, which underflows to 0 below about 1e-154 and overflows above about 1e154 where Fortran\'s ABS (a scaled `cabs`) does not. Use `hypot( {{re}}, {{im}} )` from lib/util.js, which matches the reference\'s ABS bit for bit.'
 		},
@@ -96,6 +98,14 @@ var rule = {
 		}
 
 		return {
+			'ImportDeclaration': function onImport( node ) {
+				if ( /^@stdlib\/math\/base\/special\/cabs(\/|$)/.test( node.source.value ) ) {
+					context.report({
+						'node': node,
+						'messageId': 'stdlibCabs'
+					});
+				}
+			},
 			'CallExpression': function onCall( node ) {
 				var arg;
 				var x;

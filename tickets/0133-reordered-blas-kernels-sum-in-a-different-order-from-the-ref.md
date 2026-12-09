@@ -1,6 +1,6 @@
 ---
 id: 0133
-title: Reordered BLAS kernels sum in a different order from the reference, so LAPACK has no bit-exact Fortran oracle
+title: Five BLAS kernels keep a reordered summation by design (X8), so LAPACK through them is bit-exact only in exact mode
 status: open
 area: accuracy
 opened: 2026-11-28
@@ -55,6 +55,29 @@ The reorders themselves are considered divergences under CONVENTIONS X8 (2026-12
 - **Exact test mode:** `bin/exact-mode.mjs` now also gives the callers of each kept-divergent kernel its `v0-reference.js` (`bin/lib/exact-mode-hooks.mjs`, list `DIVERGENT`), so in `npm run test:exact` every LAPACK routine sees reference-exact BLAS end to end. The kernel's own tests keep the shipped code.
 - **Found on the way:** dgemv/zgemv wrappers took the offset of `x`/`y` from the wrong length with a transpose and a negative stride (fixed, LEARNINGS); NaN-poisoned padding hid dropped offsets behind the non-finite scans' fallback to the reference path (LEARNINGS).
 - **Still open here:** the 162 LAPACK test directories that cite this ticket keep their tolerances until each is tightened: exact in both modes where nothing divergent is on its path, otherwise exact in the reference-exact mode. dlatrs, zsytrs and dgelss are done. The rest follows in its own PR; this ticket closes with it.
+
+## 2026-12-08: LAPACK test sweep (branch `tighten-0133`)
+
+The 97 LAPACK test dirs that cited this ticket were re-examined. Each fixture
+comparison is now exact against the Fortran reference in both modes, unless
+its call path reaches a kernel that still diverges by design (`dnrm2`,
+`dznrm2`, `dsyr2k` no-transpose, the outward `dtrsm`/`ztrsm` branches); those
+compare bit for bit in the reference-exact mode and keep a normwise tolerance
+in the default mode, citing this ticket and naming the kernel. 40 test dirs
+still cite it, all for that reason.
+
+Making the comparisons exact exposed faithfulness defects the tolerances had
+hidden, fixed in the same PR: regrouped `Y = Y + A + B` sums in 27 routines
+(ticket 0161), stdlib `cabs` in place of gfortran's `ABS` in 4 (lint rule
+`no-naive-complex-modulus` now rejects it), `dgeqrt`/`zgeqrt` calling the
+unblocked panel kernel where LAPACK uses the recursive one, and several test
+inputs that did not reproduce the Fortran test's (WORK too small for the
+blocked path in `dormrq`/`dormql`, a wrong `ULP` in `dlaein`, `zpprfs`
+refining from the fixture's answer). Inputs built with `Math.sin`/`Math.cos`
+keep a tolerance (ticket 0162).
+
+This ticket stays open as the record of the by-design divergence: it closes
+when no kernel is left in `DIVERGENT` (`bin/lib/exact-mode-hooks.mjs`).
 
 ## Reproduce
 

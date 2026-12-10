@@ -368,7 +368,7 @@ Normal execution of ZSTEMR may create NaNs and infinities and hence may abort du
 ## See also
 
 -   Other precisions: [`dsyevr`](../dsyevr)
--   Calls: [`dcopy`](../../blas/dcopy), [`dlamch`](../dlamch), [`dscal`](../../blas/dscal), [`dstebz`](../dstebz), [`dsterf`](../dsterf), [`ilaenv`](../ilaenv), [`zdscal`](../../blas/zdscal), [`zhetrd`](../zhetrd), [`zlanhe`](../zlanhe), [`zstein`](../zstein), [`zswap`](../../blas/zswap), [`zunmtr`](../zunmtr)
+-   Calls: [`dcopy`](../../blas/dcopy), [`dlamch`](../dlamch), [`dscal`](../../blas/dscal), [`dstebz`](../dstebz), [`dsterf`](../dsterf), [`ilaenv`](../ilaenv), [`zdscal`](../../blas/zdscal), [`zhetrd`](../zhetrd), [`zlansy`](../zlansy), [`zstein`](../zstein), [`zswap`](../../blas/zswap), [`zunmtr`](../zunmtr)
 
 </section>
 

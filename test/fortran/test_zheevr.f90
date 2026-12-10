@@ -252,4 +252,30 @@ program test_zheevr
   end if
   call end_test()
 
+  ! =====================================================
+  ! Ticket 0168: the scaling norm is ZLANSY('M'), which takes |A(1,1)| with
+  ! its imaginary part (ZLANHE would use DBLE(A(1,1)) only). Here that puts
+  ! ANRM above RMAX (about 8e76), so the reference scales A.
+  ! =====================================================
+  N = 2
+  A = dcmplx(0.0d0, 0.0d0)
+  A(1,1) = dcmplx(1.0d76, 1.0d77)
+  A(2,1) = dcmplx(3.0d75, 1.0d75); A(1,2) = dcmplx(3.0d75, -1.0d75)
+  A(2,2) = dcmplx(2.0d76, 0.0d0)
+  call ZHEEVR('V', 'A', 'L', N, A, NMAX, VL, VU, IL, IU, ABSTOL, &
+              M, W, Z, NMAX, ISUPPZ, WORK, LWORK, RWORK, LRWORK, &
+              IWORK, LIWORK, INFO)
+  call begin_test('imag_diag_scale')
+  call print_int('N', N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call print_array('w', W, M)
+  do j = 1, M
+    do i = 1, N
+      Zflat((j-1)*N + i) = Z(i,j)
+    end do
+  end do
+  call print_array('Z', Zflat_r, 2*N*M)
+  call end_test()
+
 end program

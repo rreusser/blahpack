@@ -214,7 +214,7 @@ where norm1 denotes the one norm of a matrix (maximum column sum), normI denotes
 ## See also
 
 -   Calls: [`zlassq`](../zlassq)
--   Called by: [`zheev`](../zheev), [`zheevr`](../zheevr), [`zheevx`](../zheevx), [`zhesvx`](../zhesvx), [`zposvx`](../zposvx)
+-   Called by: [`zheev`](../zheev), [`zheevx`](../zheevx), [`zhesvx`](../zhesvx), [`zposvx`](../zposvx)
 
 </section>
 

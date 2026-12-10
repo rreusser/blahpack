@@ -218,7 +218,7 @@ where norm1 denotes the one norm of a matrix (maximum column sum), normI denotes
 
 -   Other precisions: [`dlansy`](../dlansy)
 -   Calls: [`zlassq`](../zlassq)
--   Called by: [`zsysvx`](../zsysvx)
+-   Called by: [`zheevr`](../zheevr), [`zsysvx`](../zsysvx)
 
 </section>
 

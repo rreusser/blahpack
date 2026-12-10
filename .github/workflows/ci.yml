@@ -302,6 +302,8 @@ jobs:
         run: npm run spec:check
       - name: Module READMEs in sync with the code (bin/docs/readme.js)
         run: npm run readme:check
+      - name: Worked examples run and their claims hold (docs/worked-examples.md)
+        run: npm run docs:worked
       - name: dsymm base.js in sync with its generator (bench/dsymm-opt/gen-base.mjs)
         run: npm run dsymm:check
       - name: zhemm base.js in sync with its generator (bench/zhemm-opt/gen-base.mjs)

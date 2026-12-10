@@ -113,6 +113,29 @@ function signatureSection( sig, routineDescription ) {
 }
 
 /**
+* Renders a worked example (Markdown with KaTeX math and ```js blocks): the
+* code blocks get the site's highlighting and copy button, the prose
+* `markdownMath`. Links to other modules are written relative to the module
+* directory, as the README needs (`../dgetrs`, `../../blas/ddot`); on the site
+* they point at the routine pages.
+*
+* @private
+* @param {string} src - Markdown
+* @returns {string} HTML
+*/
+function workedHTML( src ) {
+	src = src.replace( /\]\(\.\.\/(?:\.\.\/(\w+)\/)?(\w+)\/?\)/g, ( _, pkg, name ) => '](' + ( pkg ? '../' + pkg + '/' : '' ) + name + '.html)' );
+	let html = '';
+	let last = 0;
+	for ( const m of src.matchAll( /^```(\w*)\n([\s\S]*?)\n```$/gm ) ) {
+		html += markdownMath( src.slice( last, m.index ) );
+		html += codeBlock( m[ 2 ], m[ 1 ] || 'js' );
+		last = m.index + m[ 0 ].length;
+	}
+	return html + markdownMath( src.slice( last ) );
+}
+
+/**
 * Renders the routine page.
 *
 * @param {Object} r - routine IR
@@ -156,6 +179,11 @@ export function routineHTML( r, ctx ) {
 	if ( r.notes ) {
 		toc.push([ 'notes', 'Notes' ]);
 		body += '<section id="notes"><h2><a class="anchor" href="#notes">Notes</a></h2>' + markdownMath( r.notes ) + '</section>';
+	}
+
+	if ( r.worked ) {
+		toc.push([ 'worked-example', 'Worked example' ]);
+		body += '<section id="worked-example" class="worked-example"><h2><a class="anchor" href="#worked-example">Worked example</a></h2>' + workedHTML( r.worked ) + '</section>';
 	}
 
 	if ( r.exampleFile || r.examples.length ) {
@@ -338,6 +366,7 @@ function markdownParts( r, opts ) {
 	}
 
 	parts.notes = ( r.notes || '' ).trim();
+	parts.worked = ( r.worked || '' ).trim();
 	parts.example = r.exampleFile ? '```js\n' + r.exampleFile + '\n```' : '';
 	parts.snippets = r.examples.map( ( e ) => '```js\n' + e + '\n```' ).join( '\n\n' );
 	parts.reference = r.reference ? r.reference.markdown : '';
@@ -375,6 +404,9 @@ export function routineMarkdown( r, ctx ) {
 	}
 	if ( parts.notes ) {
 		out.push( '## Notes', '', parts.notes, '' );
+	}
+	if ( parts.worked ) {
+		out.push( '## Worked example', '', parts.worked, '' );
 	}
 	if ( parts.example || parts.snippets ) {
 		out.push( '## Examples', '', parts.example || parts.snippets, '' );
@@ -457,6 +489,9 @@ export function routineReadme( r, ctx ) {
 	}
 	if ( notes.length > 2 ) {
 		out.push( ...section( 'notes', notes.join( '\n' ) ) );
+	}
+	if ( parts.worked ) {
+		out.push( ...section( 'worked-example', '## Worked example\n\n' + parts.worked ) );
 	}
 	if ( parts.example || parts.snippets ) {
 		out.push( ...section( 'examples', '## Examples\n\n' + ( parts.example || parts.snippets ) ) );

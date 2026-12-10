@@ -6053,6 +6053,7 @@
     "docs:build": "node bin/docs/build.js",
     "docs:serve": "node bin/docs/build.js && node bin/docs/serve.js",
     "docs:examples": "node bin/docs/run-examples.js",
+    "docs:worked": "node bin/docs/run-examples.js --worked",
     "build:dist": "node bin/build-dist.mjs",
     "check:dist": "node bin/check-dist.mjs",
     "prepack": "npm run build:dist && npm run build:esm && npm run build:types",

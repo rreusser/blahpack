@@ -233,5 +233,5 @@ function dropUnusedLets( s ) {
 	return s.replace( /^(\t+let )([^;\n]+);$/gm, ( all, head, names ) => {
 		const keep = names.split( ', ' ).filter( ( v ) => /=/.test( v ) || new RegExp( '\\b' + v + '\\b' ).test( s.replace( all, '' ) ) );
 		return keep.length ? head + keep.join( ', ' ) + ';' : '\u0000LINE';
-	} ).replace( /\n\u0000LINE(?=\n)/g, '' );
+	} ).replace( /\n[\t ]*\/\*\* @type [^\n]*\*\/\n\u0000LINE(?=\n)/g, '' ).replace( /\n\u0000LINE(?=\n)/g, '' ); // a dropped let takes its own @type comment
 }

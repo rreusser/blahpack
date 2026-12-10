@@ -162,7 +162,7 @@ for ( const f of files ) {
 		if ( ast.body.some( ( b ) => b.type === 'VariableDeclaration' && b.declarations.some( ( x ) => x.id.name === name ) ) || decls.some( ( x ) => x.startsWith( 'const ' + name + ' ' ) ) ) { why( v + ' clashes with a module-level name' ); return; }
 		decls.push( 'const ' + name + ' = new Complex128Array( ' + a0.value + ' ); // scratch, zeroed where it was allocated' );
 		edits.push( { s: d.start, e: d.end, t: 'reinterpret( ' + name + ', 0 ).fill( 0.0 );' } );
-		if ( asAssign ) { scratchDone.add( fn.start + ':' + v ); const [ q, ld ] = letDecl; if ( ld.declarations.length === 1 ) edits.push( { s: src.lastIndexOf( '\n', ld.start ), e: ld.end, t: '' } ); else { const i = ld.declarations.indexOf( q ); const nx = ld.declarations[ i + 1 ], pv = ld.declarations[ i - 1 ]; edits.push( nx ? { s: q.start, e: nx.start, t: '' } : { s: pv.end, e: q.end, t: '' } ); } }
+		if ( asAssign ) { scratchDone.add( fn.start + ':' + v ); const [ q, ld ] = letDecl; if ( ld.declarations.length === 1 ) { let st = src.lastIndexOf( '\n', ld.start ); const prevLine = src.slice( src.lastIndexOf( '\n', st - 1 ) + 1, st ); if ( /^\s*\/\*\* @type .*\*\/$/.test( prevLine ) ) st = src.lastIndexOf( '\n', st - 1 ); edits.push( { s: st, e: ld.end, t: '' } ); /* with the line's own @type comment */ } else { const i = ld.declarations.indexOf( q ); const nx = ld.declarations[ i + 1 ], pv = ld.declarations[ i - 1 ]; edits.push( nx ? { s: q.start, e: nx.start, t: '' } : { s: pv.end, e: q.end, t: '' } ); } }
 		needReinterpret = true; nScratch++;
 	} );
 

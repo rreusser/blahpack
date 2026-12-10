@@ -1,9 +1,10 @@
 ---
 id: 0169
 title: dlaqr2: H and Z differ from the reference by up to 1e-7 in windows with small graded subdiagonals
-status: open
+status: resolved
 area: base
 opened: 2026-12-10
+resolved: 2026-12-10
 ---
 
 ## Problem
@@ -22,6 +23,13 @@ For 3 of 6000 generated `dlaqr2` inputs, the JS output differs from reference DL
 
   Other parameters: 585 has NH = 9, NV = 3; 2177 has ILOZ = 1, IHIZ = 11, NH = 5, NV = 3; 4335 has NH = NV = 7.
 
+- 2026-12-10 (bisected). An instrumented reference DLAQR2 (gfortran `-O2 -ffp-contract=off -march=armv8-a`, dumps of T and V after each stage) against an instrumented copy of the JS, same inputs and leading dimension 30:
+  - After DLAHQR, and after deflation detection and sorting (T, V): bit for bit in all three cases.
+  - The first difference is DLARFG of the spike reflector, on a bit-identical input (row 1 of V): BETA and TAU are one ulp apart. Its DNRM2 is the cause: on the same `x`, the reference `dnrm2.f90` gives 9.55652465543254337E-01 (585), 8.52592530746300703E-01 (2177), 8.78661827368651505E-01 (4335), and the JS `dnrm2` 9.55652465543254226e-1, 8.52592530746300814e-1, 8.78661827368651394e-1: one ulp each, from the shipped four-accumulator sum (ticket 0133, documented in dnrm2's README and DIFFERENCES.md).
+  - The three DLARF1F then differ by up to 4.4e-16; DGEHRD of these windows (small graded subdiagonals) grows that to 1.0e-7 in T, DORMHR to 7e-8 in V, and the slab updates carry it into H and Z.
+  - With `node --import ./bin/exact-mode.mjs` (reference-order dnrm2), every stage and the final H and Z match the reference bit for bit in all three cases. The only other difference, WORK(1) after DLARFG (the JS passes WORK(1) as ALPHA, the reference a separate BETA), is scratch: DLARF1F does not read v(1), DGEHRD overwrites it, and the outputs are identical.
+  - So this is not a translation bug: it is ticket 0133's reordering amplified by an ill-conditioned reduction, as 0133 already records for dgehrd (ticket 0120) and dlaqr4 (ticket 0121).
+
 ## Reproduce
 
 1. In `test/fortran/test_dlaqr2.f90`, run the battery loop to 6000 (`do icase = 1, 6000`) and delete `if (.not. any(KEEP == icase)) cycle`. The random sequence doesn't depend on `KEEP`.
@@ -32,3 +40,7 @@ For 3 of 6000 generated `dlaqr2` inputs, the JS output differs from reference DL
 ```
 
 3. For cases `battery_585`, `battery_2177` and `battery_4335`, run JS `dlaqr2` with the same inputs as the battery test in `lib/lapack/dlaqr2/test/test.strided.js`: H = H0 column-major (LDH = N), Z(i,j) = 1/(i+j) 1-based, T/V/WV of size (N+2)² filled with 7.0 (leading dimension N+2), WORK of length 2000. Compare H and Z with the fixture.
+
+## Resolution
+
+Not a translation bug. Bisected stage by stage against an instrumented reference: the first difference is DNRM2 inside the spike reflector's DLARFG, one ulp from the shipped four-accumulator sum (ticket 0133, a documented divergence), which DGEHRD of these ill-conditioned windows grows to 1e-7. In the exact mode (reference-order dnrm2) all three cases match the reference bit for bit. They are now a regression test (`battery_dnrm2.json`, `test.strided.js`): bit for bit in `npm run test:exact`, within 5e-7 in the default mode, with ns, nd, SR and SI bit for bit in both.

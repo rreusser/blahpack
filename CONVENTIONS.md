@@ -285,7 +285,7 @@ the prose has been corrected.
 | strided.js signature = base "minus internal workspace" (review guidelines, `fortran-signature` README "elided") | S3/D4: exact equality; workspace is always a param. |
 | `<routine>.js` always validates `order` (review/scaffold skills) | D1/V6: only when it takes a non-workspace matrix. |
 | `<routine>.js` has "no strides/offsets" (translate skill) | D2/D3: vectors keep strides; only offsets are dropped. |
-| strided.js should not validate (`CHECKLIST.template.md`) | V1/V3: `strided.js` validates (fail-level gate). |
+| strided.js should not validate (the former `CHECKLIST.template.md`) | V1/V3: `strided.js` validates (fail-level gate). |
 | Wrapper "commonly" accepts `null` (D5 text) | D5c: **must** (`work-autoalloc` is fail-level). |
 | `setReadOnly` vs plain assignment (`module-exports` once accepted both) | F3: `setReadOnly`; `module-exports` and `index-setreadonly` both require it (ticket 0124). |
 | `isMatrixTranspose` vs `isTransposeOperation` | V9: `isTransposeOperation`. |

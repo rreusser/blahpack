@@ -28,7 +28,8 @@ TurboFan inlines a callee of at most 27 bytes of bytecode unconditionally and sp
   | dsapps n=10000 kev=40 np=40 | 12.9 | 12.9 | 1.00 |
 
 - 2026-12-10: `dlaqr5` (the bulge-chasing sweep inside `dhseqr`) indexed through module-level `get2d`/`set2d`/`idx2d` at 196 call sites, which the nested-function grep below does not find. `bin/codemod-inline-accessors.mjs` (module-helper mode) replaced them with precomputed 1-based bases (`const bH = oH - sH1 - sH2;`). Against main before this work, medians of 5 alternating runs, outputs bit-identical: `dhseqr` schur N=100 27.1 → 5.0 ms, N=200 67.0 → 30.6 ms, N=400 177.9 → 98.2 ms.
-- Still open: `zlansf`'s value accessor `cab( ii, jj )` (49 sites) remains. Module-level index helpers like dlaqr5's are not yet surveyed across the corpus. Nothing yet stops a new module from adding an index accessor.
+- 2026-12-10: `zlansf`'s value accessor `cab( ii, jj )` (49 sites, two statements, so outside the codemod) and its `cabs` wrapper around `hypot` were inlined by hand: `ip = oA + ( 2 * ( ( ii + ( jj * lda ) ) * sa ) ); ab = hypot( Av[ ip ], Av[ ip + 1 ] );`. zlansf, all 16 variants, N = 500: 18.7 ms on main, 15.1 ms after `fp`/`wi`, 12.6 ms now; bit-identical.
+- Still open: module-level index helpers like dlaqr5's are not yet surveyed across the corpus. Nothing yet stops a new module from adding an index accessor.
 
 ## Reproduce
 

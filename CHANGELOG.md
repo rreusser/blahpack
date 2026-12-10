@@ -483,7 +483,7 @@ an entry: [docs/changelog.md](docs/changelog.md).
   `zlansf`, `dsapps`: index arrays directly instead of through helper
   functions. `dhseqr` (and through it `dgees`, `dgeev`) is 1.8 to 5.4 times
   as fast for N = 400 down to 100 (27 ms to 5 ms at N = 100), `dlansf` 41%
-  faster and `zlansf` 20% faster at N = 1000 and 500. Results are unchanged.
+  faster and `zlansf` 33% faster at N = 1000 and 500. Results are unchanged.
 - `dlasq2`, `dlasq3`, `dlasq4`, `dlasq5`, `dlasq6` (and through them
   `dlasq1`): about twice as fast; `dlasq1` with N = 1000 went from 39 ms to
   19 ms. Results are unchanged.

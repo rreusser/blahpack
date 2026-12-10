@@ -76,6 +76,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { importRenames, canonicalTokens } from './lib/builtin-renames.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as espree from 'espree';
 import { moduleDir, selectRoutines, isWorker, workerMain, heartbeat, runCorpus } from './lib/corpus.mjs';
@@ -110,8 +111,9 @@ function text( src, n ) {
 	return src.slice( n.range[ 0 ], n.range[ 1 ] );
 }
 
-function toks( s ) {
-	return espree.tokenize( s, { 'ecmaVersion': 2022, 'sourceType': 'module' } ).map( ( t ) => t.value ).join( ' ' );
+function toks( s, renames ) {
+	// A codemod that only swaps a stdlib import for its builtin does not change the key (ticket 0138).
+	return canonicalTokens( s, renames );
 }
 
 function isOne( n ) {
@@ -267,9 +269,10 @@ function enumerate( src, file ) {
 	}
 
 	raw.sort( ( a, b ) => ( a.start - b.start ) || ( a.end - b.end ) );
+	const renames = importRenames( src );
 	const seen = new Map();
 	return raw.map( ( m ) => {
-		const id = fingerprint( m.op, m.anchor, text( src, m.node ) );
+		const id = fingerprint( m.op, m.anchor, text( src, m.node ), renames );
 		const n = seen.get( id ) || 0;
 		seen.set( id, n + 1 );
 		const mutated = src.slice( 0, m.start ) + m.repl + src.slice( m.end );
@@ -291,8 +294,10 @@ function enumerate( src, file ) {
 // tokens only (comments and whitespace do not count), plus an index among
 // identical ones in the file. A key survives line moves and unrelated edits,
 // and changes when the code a proof is about changes.
-function fingerprint( op, anchor, node ) {
-	return createHash( 'sha1' ).update( op + '\n' + toks( anchor ) + '\n' + toks( node ) ).digest( 'hex' ).slice( 0, 12 );
+// A rename that cannot change behaviour (a stdlib import swapped for its
+// builtin, bin/codemod-builtin-math.mjs) is undone first (ticket 0138).
+function fingerprint( op, anchor, node, renames ) {
+	return createHash( 'sha1' ).update( op + '\n' + toks( anchor, renames ) + '\n' + toks( node, renames ) ).digest( 'hex' ).slice( 0, 12 );
 }
 
 function snippet( s ) {

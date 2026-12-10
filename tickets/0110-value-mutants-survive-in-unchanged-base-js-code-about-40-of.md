@@ -12,6 +12,8 @@ opened: 2026-11-27
 
 ## Evidence
 
+- 2026-12-10 (ticket 0138 work, `node bin/value-mutants.mjs --check dlarrf` on all of base.js): two leftovers of the ticket 0058 sweep, which the diff-scoped CI run did not see. (1) The RRR2 `delete-stmt` proof `dlarrf/lib/base.js#a85301551b4f` assumed the right-shift loop leaves `tmp = |work[N-1]|`; the sweep folded that `tmp` into `max2 = maxnum( max2, Math.abs( ... ) )`, so the tests now kill the mutant and the proof was false: removed. (2) Survivor at base.js:206, RRR1's `tmp = Math.abs( dplus[ N-1 ] )` with `N - 1` -> `N`: the out-of-range read is NaN, which `maxnum` now ignores (`Math.max` propagated it), so only a reference case where |DPLUS(N)| dominates RRR1's maximum kills it; none exists yet.
+
 Survey of 2026-11-27, whole-module mode, 55 modules: the 25 that PR #58 touched, plus 30 chosen by hash across BLAS levels 1, 2 and 3, LAPACK drivers and computational routines, real and complex (`ztbmv` … `dspsv`, listed in ticket 0093's evidence).
 
 - 4548 mutants: 2756 killed (60.6%; 72 by timeout), 5 proven equivalent, 1787 survive.

@@ -60,6 +60,10 @@ var SOURCE_RULES = {
 	// bit for bit, signed zeros included; ticket 0149).
 	'no-local-complex-sqrt': 'error',
 
+	// Index arrays directly, not through small stride-arithmetic helpers, which
+	// crowd out V8's inlining in hot loops (X10, ticket 0164).
+	'no-index-accessor': 'error',
+
 	// Every Fortran SIGN( A, B ) is util.copysign( A, B ), which follows the sign bit of B
 	// as gfortran does; hand-written forms take -0 (or +0) as the wrong sign (ticket 0153).
 	'fortran-sign-copysign': 'error',

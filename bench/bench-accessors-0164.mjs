@@ -180,6 +180,7 @@ async function run() {
 	var dtrexc = await load( 'lapack', 'dtrexc' );
 	var dlansf = await load( 'lapack', 'dlansf' );
 	var zlansf = await load( 'lapack', 'zlansf' );
+	var zlanhf = await load( 'lapack', 'zlanhf' );
 	var dsapps = await load( 'arpack', 'dsapps' );
 	var zhseqr = await load( 'lapack', 'zhseqr' );
 	var dsbgst = await load( 'lapack', 'dsbgst' );
@@ -245,8 +246,8 @@ async function run() {
 		});
 	});
 
-	// dlansf / zlansf: every norm, transr and uplo on an RFP matrix.
-	[ [ 'dlansf', 1000 ], [ 'zlansf', 500 ] ].forEach( function each( p ) {
+	// dlansf / zlansf / zlanhf: every norm, transr and uplo on an RFP matrix.
+	[ [ 'dlansf', 1000 ], [ 'zlansf', 500 ], [ 'zlanhf', 500 ] ].forEach( function each( p ) {
 		var N = p[ 1 ];
 		cases.push({
 			'name': p[ 0 ] + ' all 16 variants N=' + N,
@@ -269,7 +270,7 @@ async function run() {
 				} else {
 					A = new Complex128Array( len );
 					v = new Float64Array( A.buffer );
-					fnc = zlansf;
+					fnc = ( p[ 0 ] === 'zlansf' ) ? zlansf : zlanhf;
 					trans = 'conjugate-transpose';
 				}
 				for ( j = 0; j < v.length; j++ ) {

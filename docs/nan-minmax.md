@@ -117,11 +117,24 @@ node bin/minmax-sites.mjs <routine> --json > sites.json
 node bin/codemod-minmax.mjs sites.json
 ```
 
-The check has two blind spots, and both bit this sweep. It only sees calls
-that some test reaches with a non-integer argument, so a float MAX/MIN that
-no test reaches is never flagged; and it only sees `Math.max(`/`Math.min(`
-written as calls, so it fails any other reference to them (an alias such as
-`const max = Math.max;` hid 73 sites in 27 modules). Neither catches a
-maximum written as a comparison (`if ( x > s ) { s = x; }`). When converting
-a routine, list the reference's floating-point MAX/MIN and check each one's
-translation by hand, then add a reference test that reaches it (ticket 0167).
+The runtime check has two blind spots. It only sees calls that some test
+reaches with a non-integer argument, so a float MAX/MIN that no test reaches
+is never flagged; and it only sees `Math.max(`/`Math.min(` written as calls,
+so a maximum written as a comparison (`if ( x > s ) { s = x; }`) is invisible
+to it. (It does fail any other reference to them: an alias such as
+`const max = Math.max;` hid 73 sites in 27 modules.)
+
+`bin/minmax-static.mjs` closes both statically (ticket 0167). It counts the
+floating-point MAX and MIN operations in each routine's reference Fortran
+(types from the declarations; a call with k arguments counts k-1) and the
+`maxnum(`/`minnum(` calls in its `lib/base.js`, and fails a routine whose JS
+count is short of the Fortran's, MAX and MIN apart. CI runs it on every
+routine (`node bin/minmax-static.mjs --check`). A count is a heuristic: one
+JS helper or loop can stand for several Fortran statements, so a routine
+whose shortfall has been checked site by site is listed in
+`test/minmax-static.reviewed.json` with the counts it was checked at and the
+reason; the entry goes stale when either count changes. The reverse also
+holds: where the JS has more calls than the Fortran (an inlined statement
+function, a helper), a comparison-form site could hide behind the extra, so
+`--list <routine>` prints each Fortran site to check by hand when converting
+a routine.

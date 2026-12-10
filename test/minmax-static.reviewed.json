@@ -1,0 +1,126 @@
+{
+	"_comment": "Routines whose maxnum/minnum count in lib/base.js is short of the reference floating-point MAX/MIN count, each checked site by site (bin/minmax-static.mjs, CONVENTIONS X9, ticket 0167). js and fortran are [max, min] at the time of the check; an entry goes stale when either changes.",
+	"routines": {
+		"dgbsvx": {
+			"js": [
+				3,
+				3
+			],
+			"fortran": [
+				5,
+				4
+			],
+			"why": "one helper computes ROWCND and COLCND for both scale vectors, so the Fortran R and C loops are one maxnum/minnum set in the JS (ticket 0058)."
+		},
+		"dgesvx": {
+			"js": [
+				2,
+				3
+			],
+			"fortran": [
+				4,
+				4
+			],
+			"why": "one helper computes ROWCND and COLCND for both scale vectors, so the Fortran R and C loops are one maxnum/minnum set in the JS (ticket 0058)."
+		},
+		"dggev": {
+			"js": [
+				2,
+				0
+			],
+			"fortran": [
+				4,
+				0
+			],
+			"why": "one normalization loop serves both VL and VR, so the Fortran sites at lines 512/516 and 544/548 are two maxnum calls in the JS (ticket 0058)."
+		},
+		"dggevx": {
+			"js": [
+				2,
+				0
+			],
+			"fortran": [
+				4,
+				0
+			],
+			"why": "one normalization loop serves both VL and VR, so the Fortran VL and VR sites are two maxnum calls in the JS (ticket 0058)."
+		},
+		"dhseqr": {
+			"js": [
+				1,
+				0
+			],
+			"fortran": [
+				2,
+				0
+			],
+			"why": "the two WORK(1) = MAX( ... ) sites (lines 420 and 514: the workspace query and the exit) are one maxnum in the JS: base.js does not write WORK(1), and the optimal size comes from one helper, computeOptimalWorkSize, over dlaqr0's (ticket 0058)."
+		},
+		"dla_porpvgrw": {
+			"js": [
+				4,
+				1
+			],
+			"fortran": [
+				4,
+				2
+			],
+			"why": "the MIN( AMAX/UMAX, RPVGRW ) of the two UPLO branches is one minnum after the branches (ticket 0058)."
+		},
+		"dlaqr3": {
+			"js": [
+				0,
+				0
+			],
+			"fortran": [
+				4,
+				0
+			],
+			"why": "its floating-point MAX sites are in dlaqr2/lib/base.js, whose dlaqr23impl both routines run (ticket 0058)."
+		},
+		"zgbsvx": {
+			"js": [
+				3,
+				3
+			],
+			"fortran": [
+				5,
+				4
+			],
+			"why": "one helper computes ROWCND and COLCND for both scale vectors, so the Fortran R and C loops are one maxnum/minnum set in the JS (ticket 0058)."
+		},
+		"zgesvx": {
+			"js": [
+				2,
+				3
+			],
+			"fortran": [
+				4,
+				4
+			],
+			"why": "one helper computes ROWCND and COLCND for both scale vectors, so the Fortran R and C loops are one maxnum/minnum set in the JS (ticket 0058)."
+		},
+		"zhseqr": {
+			"js": [
+				1,
+				0
+			],
+			"fortran": [
+				2,
+				0
+			],
+			"why": "the two WORK(1) = MAX( ... ) sites (lines 406 and 496: the workspace query and the exit) are one maxnum in the JS: base.js does not write WORK(1), and the optimal size comes from one helper, computeOptimalWorkSize, over zlaqr0's (ticket 0058)."
+		},
+		"zla_porpvgrw": {
+			"js": [
+				4,
+				1
+			],
+			"fortran": [
+				4,
+				2
+			],
+			"why": "the MIN( AMAX/UMAX, RPVGRW ) of the two UPLO branches is one minnum after the branches (ticket 0058)."
+		}
+	}
+}

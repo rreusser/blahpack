@@ -1,6 +1,6 @@
 {
   "name": "@rreusser/blahpack",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "JavaScript implementations of BLAS and LAPACK routines, translated from the Fortran reference implementations",
   "license": "MIT",
   "author": {

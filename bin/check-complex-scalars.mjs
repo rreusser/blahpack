@@ -11,6 +11,14 @@
 *   2. every base.js routine that takes a `{Complex128}` parameter only reads its `.re`/`.im` (or
 *      `real()`/`imag()`), or passes it on, so no callee keeps the object past the call.
 *
+* Module-level Float64Array/Int32Array scratch (ticket 0171) is safe under the same import-graph condition and:
+*
+*   3. no function that uses such an array is on a call cycle within its module (directly or through the
+*      module's other functions, nested ones included), so a recursive call cannot overwrite it while live;
+*   4. a module that takes a callback (`@param {Function}`) has none, since user code could re-enter it;
+*   5. no base.js function stores a parameter where it outlives the call: in a module-level binding, an
+*      object property, or an object or array literal.
+*
 * Usage: node bin/check-complex-scalars.mjs
 * Exit status 1 when a condition fails.
 */
@@ -103,7 +111,64 @@ for ( const f of fs.globSync( 'lib/*/*/lib/base.js' ) ) {
 	}
 }
 
-console.log( `modules ${graph.size}, import edges ${[ ...graph.values() ].reduce( ( s, x ) => s + x.size, 0 )}, Complex128 parameters ${params}` );
+// 3-5. module-level real scratch
+const REAL = /^const (\w+) = new (?:Float64|Int32)Array\( \d+ \);/gm;
+const isFnNode = ( n ) => /^Function(Declaration|Expression)$|^ArrowFunctionExpression$/.test( n.type );
+let realArrays = 0;
+for ( const f of fs.globSync( 'lib/*/*/lib/base.js' ) ) {
+	const src = fs.readFileSync( f, 'utf8' );
+	const ast = parse( src, { 'ecmaVersion': 'latest', 'sourceType': 'module', 'locations': true } );
+	const moduleBindings = new Set( ast.body.filter( ( b ) => b.type === 'VariableDeclaration' ).flatMap( ( b ) => b.declarations.map( ( d ) => d.id.name ) ) );
+	// 5
+	walk.fullAncestor( ast, ( fn, anc ) => {
+		if ( fn.type !== 'FunctionDeclaration' ) return;
+		// array parameters: indexed somewhere in the function (a scalar stored anywhere is a copy)
+		const indexed = new Set(); walk.simple( fn.body, { MemberExpression( m ) { if ( m.computed && m.object.type === 'Identifier' ) indexed.add( m.object.name ); } } );
+		const ps = new Set( fn.params.filter( ( p ) => p.type === 'Identifier' && indexed.has( p.name ) ).map( ( p ) => p.name ) );
+		walk.fullAncestor( fn.body, ( id, a2 ) => {
+			if ( id.type !== 'Identifier' || !ps.has( id.name ) ) return;
+			const q = a2[ a2.length - 2 ];
+			if ( a2.slice( 0, -1 ).some( ( x ) => isFnNode( x ) && x.params.some( ( p ) => p.type === 'Identifier' && p.name === id.name ) ) ) return; // a nested function's own parameter
+			let how = null;
+			if ( q.type === 'AssignmentExpression' && q.right === id && ( ( q.left.type === 'MemberExpression' && !q.left.computed ) || ( q.left.type === 'Identifier' && moduleBindings.has( q.left.name ) ) ) ) how = 'stored in ' + src.slice( q.left.start, q.left.end );
+			else if ( q.type === 'Property' && q.value === id ) how = 'put in an object literal';
+			else if ( q.type === 'ArrayExpression' ) how = 'put in an array literal';
+			if ( how ) problems.push( `${f}:${id.loc.start.line}: parameter ${id.name} of ${fn.id.name} is ${how}` );
+		} );
+		void anc;
+	} );
+	const objs = new Set( [ ...src.matchAll( REAL ) ].map( ( m ) => m[ 1 ] ) );
+	if ( !objs.size ) continue;
+	realArrays += objs.size;
+	// functions (module-level and nested declarations) and which of them use an array
+	const fns = [];
+	walk.full( ast, ( n ) => { if ( n.type === 'FunctionDeclaration' ) fns.push( n ); } );
+	const names = new Set( fns.map( ( g ) => g.id.name ) );
+	const calls = new Map( fns.map( ( g ) => [ g.id.name, new Set() ] ) );
+	const uses = new Map( fns.map( ( g ) => [ g.id.name, new Set() ] ) );
+	for ( const g of fns ) {
+		walk.full( g.body, ( n ) => {
+			if ( n.type === 'CallExpression' && n.callee.type === 'Identifier' && names.has( n.callee.name ) ) calls.get( g.id.name ).add( n.callee.name );
+			if ( n.type === 'Identifier' && objs.has( n.name ) ) uses.get( g.id.name ).add( n.name );
+		} );
+	}
+	const reaches = ( a, b, seen = new Set() ) => { for ( const x of calls.get( a ) || [] ) { if ( x === b ) return true; if ( !seen.has( x ) ) { seen.add( x ); if ( reaches( x, b, seen ) ) return true; } } return false; };
+	// on a cycle, every array's uses must sit in one run of statements with no call back into the cycle
+	const cycleCall = ( node, g ) => { let r = false; walk.full( node, ( n ) => { if ( n.type === 'CallExpression' && n.callee.type === 'Identifier' && names.has( n.callee.name ) && reaches( n.callee.name, g.id.name ) ) r = true; } ); return r; };
+	const confined = ( g, x ) => {
+		const refAnc = []; walk.fullAncestor( g.body, ( n, anc ) => { if ( n.type === 'Identifier' && n.name === x ) refAnc.push( anc.slice() ); } );
+		let list = null;
+		for ( let d = 0; ; d++ ) { const a = refAnc[ 0 ][ d ]; if ( !a || !refAnc.every( ( r ) => r[ d ] === a ) ) break; if ( a.type === 'BlockStatement' ) list = [ a.body, d ]; }
+		if ( !list ) return false;
+		const [ body, d ] = list;
+		const idx = refAnc.map( ( r ) => body.indexOf( r[ d + 1 ] ) );
+		return !body.slice( Math.min( ...idx ), Math.max( ...idx ) + 1 ).some( ( st ) => cycleCall( st, g ) );
+	};
+	for ( const g of fns ) if ( uses.get( g.id.name ).size && reaches( g.id.name, g.id.name ) && ![ ...uses.get( g.id.name ) ].every( ( x ) => confined( g, x ) ) ) problems.push( `${f}:${g.loc.start.line}: ${g.id.name} uses module-level scratch ${[ ...uses.get( g.id.name ) ].join( ', ' )} and is on a call cycle` );
+	if ( /@param \{Function\}/.test( src ) && fns.some( ( g ) => uses.get( g.id.name ).size ) ) problems.push( `${f}: takes a callback and uses module-level scratch ${[ ...objs ].join( ', ' )}` );
+}
+
+console.log( `modules ${graph.size}, import edges ${[ ...graph.values() ].reduce( ( s, x ) => s + x.size, 0 )}, Complex128 parameters ${params}, module-level real scratch arrays ${realArrays}` );
 if ( problems.length ) {
 	problems.forEach( ( p ) => console.log( '  ' + p ) );
 	console.log( `${problems.length} problem(s)` );

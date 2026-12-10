@@ -280,6 +280,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
   used internally and small scratch arrays are reused instead. `ztrevc3` is
   25% faster at N = 200, `zgees` 7% and `zgeev` 5% faster at N = 100, and
   other complex drivers 1–2% faster. Results are unchanged.
+- Real routines no longer allocate small `Float64Array` and `Int32Array`
+  out-parameters and scratch (such as the rotation outputs of `dlartg` or
+  the scale of `dlaln2`) on every call: they are reused instead. `dgeev`
+  is 12% faster at N = 8 and 7% faster at N = 30 and 100, `dggev` 12%
+  faster at N = 10, and `dsyev` 3% faster at N = 10. Results are unchanged.
 - `dlaqr0`, `dlaqr2`, `dlaqr4`, `dlaqr5`, `dtrexc`, `dlaexc`, `dlansf`,
   `zlansf`, `dsapps`: index arrays directly instead of through helper
   functions. `dhseqr` (and through it `dgees`, `dgeev`) is 1.8 to 5.4 times

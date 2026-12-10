@@ -28,6 +28,10 @@
 			"kind": "tool",
 			"why": "codemod: after codemod-complex-scalars/codemod-zdot-assign, turns constant scalar arguments into module constants and real ones into RSCALAR, and drops dead DOT stores and +0 part writes (ticket 0170); bit-identical, checked by the modules tests"
 		},
+		"bin/codemod-real-scratch.mjs": {
+			"kind": "tool",
+			"why": "codemod: moves small per-call Float64Array/Int32Array scratch in base.js to module level, zeroed where it was allocated unless a definite-assignment pass proves every element is written first (ticket 0171); lint:no-per-call-scratch-alloc and bin/check-complex-scalars.mjs check the result"
+		},
 		"bin/codemod-zdot-assign.mjs": {
 			"kind": "tool",
 			"why": "codemod: rewrites internal zdotc/zdotu callers to the non-allocating zdotcAssign/zdotuAssign (ticket 0170); lint:no-per-call-complex-alloc checks the result"

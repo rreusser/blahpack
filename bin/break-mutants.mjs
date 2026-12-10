@@ -52,6 +52,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { importRenames, canonicalTokens } from './lib/builtin-renames.mjs';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as espree from 'espree';
@@ -279,8 +280,12 @@ function loadEquivalent() {
 // plus the mutant kind and, for a per-break mutant, the break's index. A key
 // survives unrelated edits (a codemod elsewhere in the file) and changes exactly
 // when the code a proof is about changes, which is when it must be re-checked.
+// A rename that cannot change behaviour (a stdlib import swapped for its
+// builtin, bin/codemod-builtin-math.mjs) is undone first (ticket 0138).
 function fingerprint( src, site ) {
-	const toks = ( n ) => espree.tokenize( src.slice( n.range[ 0 ], n.range[ 1 ] ), { 'ecmaVersion': 2022, 'sourceType': 'module' } ).map( ( t ) => t.value ).join( ' ' );
+	// A codemod that only swaps a stdlib import for its builtin does not change the key (ticket 0138).
+	const renames = importRenames( src );
+	const toks = ( n ) => canonicalTokens( src.slice( n.range[ 0 ], n.range[ 1 ] ), renames );
 	return createHash( 'sha1' ).update( toks( site.loop ) + '\n' + toks( site.next ) ).digest( 'hex' ).slice( 0, 12 );
 }
 

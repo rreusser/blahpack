@@ -43,6 +43,7 @@ import path from 'node:path';
 import * as espree from 'espree';
 import * as eslintScope from 'eslint-scope';
 import * as vk from 'eslint-visitor-keys';
+import { BUILTIN, moduleOf } from './lib/builtin-renames.mjs';
 
 const ROOT = path.resolve( import.meta.dirname, '..' );
 const argv = process.argv.slice( 2 );
@@ -53,24 +54,8 @@ const only = new Set( argv.filter( ( a ) => !a.startsWith( '-' ) && !a.endsWith(
 // Explicit files (lint rule fixtures, written as module code).
 const paths = argv.filter( ( a ) => a.endsWith( '.js' ) ).map( ( a ) => path.resolve( a ) );
 
-const MAP = {
-	'@stdlib/math/base/special/abs': 'Math.abs',
-	'@stdlib/math/base/special/sqrt': 'Math.sqrt',
-	'@stdlib/math/base/special/floor': 'Math.floor',
-	'@stdlib/math/base/special/trunc': 'Math.trunc',
-	'@stdlib/math/base/special/max': 'Math.max',
-	'@stdlib/math/base/special/min': 'Math.min',
-	'@stdlib/math/base/special/fast/max': 'Math.max',
-	'@stdlib/math/base/special/fast/min': 'Math.min',
-	'@stdlib/number/float64/base/to-float32': 'Math.fround',
-	'@stdlib/math/base/assert/is-nan': 'Number.isNaN',
-	'@stdlib/constants/float64/eps': 'Number.EPSILON',
-	'@stdlib/constants/float64/max': 'Number.MAX_VALUE'
-};
-
-function moduleOf( spec ) {
-	return spec.replace( /\/lib\/index\.js$/, '' );
-}
+// The table is shared with the mutant gates, which undo this rename when they fingerprint code (ticket 0138).
+const MAP = BUILTIN;
 
 function files() {
 	const out = paths.map( ( file ) => ( { routine: null, file, base: path.basename( file ) === 'base.js' } ) );

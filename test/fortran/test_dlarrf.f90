@@ -816,7 +816,7 @@ contains
     dp = 0.125d0
     lp = 0.125d0
     wk = transfer(-2251799813685248_8, 1.0d0)
-    sg = 0.0d0
+    sg = -7.0d0 ! sentinel: on INFO = 1 the reference leaves SIGMA unassigned (ticket 0080)
     call DLARRF(n, dd, ll, lld, cs, ce, ww, wwg, wwe, spd, cgl, cgr, pmn, sg, &
                 dp, lp, wk, inf)
     call begin_test('given_' // tag)

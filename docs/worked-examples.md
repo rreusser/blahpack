@@ -117,8 +117,8 @@ Tier 1, a full worked example:
 
 Tier 2, the short form above: `ddot` ✓, `daxpy` ✓,
 `dscal` ✓, `dnrm2` ✓, `idamax` ✓, `dasum` ✓, `drotg`/`drot` ✓, `dgemv` ✓, `dgemm` ✓,
-`dtrsv` ✓, `dtrsm` ✓, `dsyrk` ✓, `dger` ✓, `dsyevx`/`dsyevr`, `dgeqp3`, `dgelss`,
-`dpstrf`, `dtrsyl`, `dgetri`/`dpotri`, `dlange`, `dlamch`, `dgesvx`/`dposvx`.
+`dtrsv` ✓, `dtrsm` ✓, `dsyrk` ✓, `dger` ✓, `dsyevx`/`dsyevr` ✓, `dgeqp3` ✓, `dgelss` ✓,
+`dpstrf` ✓, `dtrsyl` ✓, `dgetri`/`dpotri` ✓, `dlange` ✓, `dlamch` ✓, `dgesvx`/`dposvx` ✓.
 
 Not candidates: the auxiliary `dla*`/`zla*` routines, the unblocked `*2`
 variants, internals (`dlaed*`, `dlaqp*`, the ARPACK `dsaitr`/`dsapps`/…),

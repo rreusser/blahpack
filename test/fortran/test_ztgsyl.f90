@@ -508,6 +508,50 @@ program test_ztgsyl
   call print_array('F', Fpk_r, 2*M*N)
   call end_test()
 
+  ! Blocked (MB = NB = 2), huge C(2,2) in the first row block: its solve (the last
+  ! of column block 1) rescales the already-solved rows 3..6 of that column block.
+  TR = 'N'; IJ = 0; M = 6; N = 4
+  call gen(M, N)
+  C(2, 2) = (1.0d300, 0.0d0)
+  call ZTGSYL(TR, IJ, M, N, A, MAXN, B, MAXN, C, MAXN, &
+              D, MAXN, E, MAXN, F, MAXN, SCALE, DIF, WORK, LWORK, &
+              IWORK, INFO)
+  do j = 1, N
+    do i = 1, M
+      idx = i + (j-1)*M
+      Cpk(idx) = C(i, j)
+      Fpk(idx) = F(i, j)
+    end do
+  end do
+  call begin_test('notrans_6x4_blocked_rescale_below')
+  call print_int('info', INFO)
+  call print_scalar('scale', SCALE)
+  call print_array('C', Cpk_r, 2*M*N)
+  call print_array('F', Fpk_r, 2*M*N)
+  call end_test()
+
+  ! Blocked, conjugate-transpose, huge C(6,1) in the last row block: its solve
+  ! rescales the already-solved rows 1..4 of column block 1.
+  TR = 'C'; IJ = 0; M = 6; N = 4
+  call gen(M, N)
+  C(6, 1) = (1.0d300, 0.0d0)
+  call ZTGSYL(TR, IJ, M, N, A, MAXN, B, MAXN, C, MAXN, &
+              D, MAXN, E, MAXN, F, MAXN, SCALE, DIF, WORK, LWORK, &
+              IWORK, INFO)
+  do j = 1, N
+    do i = 1, M
+      idx = i + (j-1)*M
+      Cpk(idx) = C(i, j)
+      Fpk(idx) = F(i, j)
+    end do
+  end do
+  call begin_test('conjtrans_6x4_blocked_rescale_above')
+  call print_int('info', INFO)
+  call print_scalar('scale', SCALE)
+  call print_array('C', Cpk_r, 2*M*N)
+  call print_array('F', Fpk_r, 2*M*N)
+  call end_test()
+
 contains
 
   ! Upper triangular (A,D) and (B,E) in complex Schur form.

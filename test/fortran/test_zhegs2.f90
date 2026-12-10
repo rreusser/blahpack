@@ -161,6 +161,38 @@ program test_zhegs2
   call print_array('A', a_r, 18)
   call end_test()
 
+  ! Test 6b: ITYPE=1, UPLO='U', N=3, with the storage past A(3,3) and B(3,3)
+  ! (the next column, were LDA = 3) holding nonzero values that must stay unchanged
+  b = (0.0d0, 0.0d0)
+  b(1) = (4.0d0, 0.0d0)
+  b(2) = (1.0d0, -1.0d0)
+  b(4) = (1.0d0, 1.0d0)
+  b(5) = (5.0d0, 0.0d0)
+  b(6) = (2.0d0, 1.0d0)
+  b(8) = (2.0d0, -1.0d0)
+  b(9) = (6.0d0, 0.0d0)
+  call zpotrf('U', 3, b, 3, info)
+  b(10) = (0.5d0, 0.25d0)
+  b(11) = (-0.75d0, 1.5d0)
+  b(12) = (1.25d0, -0.5d0)
+
+  a = (0.0d0, 0.0d0)
+  a(1) = (10.0d0, 0.0d0)
+  a(4) = (2.0d0, 1.0d0)
+  a(5) = (8.0d0, 0.0d0)
+  a(7) = (1.0d0, -2.0d0)
+  a(8) = (3.0d0, 1.0d0)
+  a(9) = (7.0d0, 0.0d0)
+  a(10) = (3.0d0, -1.0d0)
+  a(11) = (-2.0d0, 0.5d0)
+  a(12) = (1.5d0, 2.5d0)
+
+  call zhegs2(1, 'U', 3, a, 3, b, 3, info)
+  call begin_test('itype1_upper_pad')
+  call print_int('info', info)
+  call print_array('A', a_r, 24)
+  call end_test()
+
   ! Test 7: N=0 quick return
   call zhegs2(1, 'U', 0, a, 1, b, 1, info)
   call begin_test('n_zero')

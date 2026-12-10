@@ -70,6 +70,33 @@ program test_zhptrd
   call end_test()
 
   ! ============================================================
+  ! Test 2b: as Test 2, with TAU(4) (past TAU(N-1)) holding a value
+  ! that must stay unchanged
+  ! ============================================================
+  AP(1) = (4.0d0, 0.0d0)
+  AP(2) = (1.0d0, 1.0d0)
+  AP(3) = (-2.0d0, -1.0d0)
+  AP(4) = (2.0d0, 0.0d0)
+  AP(5) = (2.0d0, 0.0d0)
+  AP(6) = (0.0d0, 0.0d0)
+  AP(7) = (1.0d0, -1.0d0)
+  AP(8) = (3.0d0, 0.0d0)
+  AP(9) = (-2.0d0, 1.0d0)
+  AP(10) = (-1.0d0, 0.0d0)
+  TAU = (0.0d0, 0.0d0)
+  TAU(4) = (9.5d0, -3.25d0)
+
+  call ZHPTRD('L', 4, AP, D, E, TAU, INFO)
+
+  call begin_test('zhptrd_4x4_lower_tau_pad')
+  call print_int('info', INFO)
+  call print_array('D', D, 4)
+  call print_array('E', E, 3)
+  call print_array('TAU', TAU_r, 8)
+  call print_array('AP', AP_r, 20)
+  call end_test()
+
+  ! ============================================================
   ! Test 3: N=1
   ! ============================================================
   AP(1) = (5.0d0, 0.0d0)

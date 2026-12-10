@@ -270,6 +270,16 @@ program test_zgsvj1
   call gen(7, 5, 14); dd = (1.0d0, 0.0d0)
   call runv('ref2_conv_t', 'V', 7, 5, 3)
   eps = 2.220446049250313d-16
+  ! Gram-Schmidt steps on dense complex columns (norm ratio 1e300): pair
+  ! (1,4) updates column p with -CONJG(AAPQ), pair (2,3) column q with
+  ! -AAPQ; every entry is nonzero and AAPQ has a nonzero imaginary part
+  tol = 1.0d-13; nsw = 1
+  call gen(4, 4, 5); dd = (1.0d0, 0.0d0)
+  aa(1:4) = aa(1:4) * 1.0d-150
+  aa(5:8) = aa(5:8) * 1.0d150
+  aa(9:12) = aa(9:12) * 1.0d-150
+  aa(13:16) = aa(13:16) * 1.0d150
+  call runv('ref3_gs_dense', 'V', 4, 4, 2)
 
 contains
 

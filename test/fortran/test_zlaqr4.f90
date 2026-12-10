@@ -288,4 +288,32 @@ program test_zlaqr4
   call print_array('w', WB_r, 2*nb)
   call end_test()
 
+  ! ---- 40x40 cyclic permutation with a dyadic imaginary diagonal ----
+  ! Slow convergence: AED deflates little, the window shrinks below NS/2 and
+  ! the shifts come from the trailing NS-by-NS submatrix (ZLAHQR on a copy).
+  nb = 40
+  do i = 1, 2
+    HB = (0.0d0, 0.0d0)
+    do j = 1, nb
+      HB(j, j) = dcmplx(0.0d0, dble(mod((j-1)*5, 7) - 3) / 256.0d0)
+      if (j > 1) HB(j, j-1) = (1.0d0, 0.0d0)
+    end do
+    HB(1, nb) = (1.0d0, 0.0d0)
+    ZB = (0.0d0, 0.0d0)
+    do j = 1, nb
+      ZB(j, j) = (1.0d0, 0.0d0)
+    end do
+    WB = (0.0d0, 0.0d0)
+    if (i == 1) then
+      call ZLAQR4(.FALSE., .FALSE., nb, 1, nb, HB, NBIG, WB, 1, nb, ZB, NBIG, WORKB, 20000, info)
+      call begin_test('40x40_cyclic_eig')
+    else
+      call ZLAQR4(.TRUE., .TRUE., nb, 1, nb, HB, NBIG, WB, 1, nb, ZB, NBIG, WORKB, 20000, info)
+      call begin_test('40x40_cyclic_schur')
+    end if
+    call print_int('info', info)
+    call print_array('w', WB_r, 2*nb)
+    call end_test()
+  end do
+
 end program

@@ -197,4 +197,29 @@ program test_zsytf2
   call print_int_array('ipiv', IPIV, n)
   call end_test()
 
+  ! Lower, 5x5, diagonally dominant (1x1 pivots) with every entry outside the
+  ! lower triangle, including padding row NMAX, set to garbage. Prints the
+  ! input as A0 and the whole NMAX-by-NMAX output: the reference never
+  ! touches the unreferenced entries, so any read/write past row N shows.
+  n = 5
+  do j = 1, NMAX
+    do i = 1, NMAX
+      A(i,j) = dcmplx(100.0d0 + i, -50.0d0 - j)
+    end do
+  end do
+  do j = 1, n
+    A(j,j) = dcmplx(3.0d0 + j, 0.5d0 - 0.2d0*j)
+    do i = j+1, n
+      A(i,j) = dcmplx(0.1d0*(i + 2*j), 0.05d0*(i - j))
+    end do
+  end do
+  call begin_test('lower_pad_5x5')
+  call print_int('n', n)
+  call print_array('A0', A_r, 2*NMAX*NMAX)
+  call ZSYTF2('L', n, A, NMAX, IPIV, INFO)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*NMAX)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
 end program

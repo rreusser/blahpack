@@ -84,6 +84,30 @@ program test_zgbbrd
   call end_test()
 
   ! ============================================================
+  ! Test 3b: the same 6x4 band, vect='N' with ncc=2: C is updated without Q
+  ! (the diagonal phases scale C by conjg(T) with no preceding Q scaling)
+  m = 6; n = 4; kl = 1; ku = 1; ldab = 3; ncc = 2
+  AB = (0.0d0, 0.0d0); Q = (0.0d0, 0.0d0); C = (0.0d0, 0.0d0)
+  AB(2,1) = ( 3.0d0, 0.1d0); AB(3,1) = (-1.0d0, 0.2d0)
+  AB(1,2) = (-1.0d0,-0.2d0); AB(2,2) = ( 3.0d0,-0.3d0); AB(3,2) = (-1.0d0, 0.4d0)
+  AB(1,3) = (-1.0d0,-0.4d0); AB(2,3) = ( 3.0d0, 0.5d0); AB(3,3) = (-1.0d0,-0.1d0)
+  AB(1,4) = (-1.0d0, 0.1d0); AB(2,4) = ( 3.0d0, 0.0d0); AB(3,4) = (-1.0d0, 0.3d0)
+  C(1,1) = ( 1.0d0, 0.1d0); C(1,2) = ( 2.0d0,-0.1d0)
+  C(2,1) = ( 3.0d0,-0.2d0); C(2,2) = ( 4.0d0, 0.2d0)
+  C(3,1) = ( 5.0d0, 0.3d0); C(3,2) = ( 6.0d0,-0.3d0)
+  C(4,1) = ( 7.0d0,-0.4d0); C(4,2) = ( 8.0d0, 0.4d0)
+  C(5,1) = ( 9.0d0, 0.5d0); C(5,2) = (10.0d0,-0.5d0)
+  C(6,1) = (11.0d0,-0.6d0); C(6,2) = (12.0d0, 0.6d0)
+  D = 0.0d0; E = 0.0d0
+  call ZGBBRD('N', m, n, ncc, kl, ku, AB, 10, D, E, Q, 10, PT, 10, C, 10, WORK, RWORK, info)
+  call begin_test('tall_6x4_N_ncc')
+  call print_array('D', D, min(m,n))
+  call print_array('E', E, min(m,n)-1)
+  call print_matrix('C', C_r, 20, 2*m, ncc)
+  call print_int('info', info)
+  call end_test()
+
+  ! ============================================================
   ! Test 4: 4x6 wide complex bidiagonal (kl=0, ku=1), vect='P'
   m = 4; n = 6; kl = 0; ku = 1; ldab = 2; ncc = 0
   AB = (0.0d0, 0.0d0); PT = (0.0d0, 0.0d0)

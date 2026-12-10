@@ -12,7 +12,7 @@
 - zhetrd does NOT take WORK/LWORK parameters -- it allocates internally. This differs from the Fortran interface which takes WORK and LWORK.
 - zdscal takes strides and offsets in complex elements (not doubles).
 - zswap takes strides and offsets in complex elements.
-- zlanhe (not zlansy) is the correct function for Hermitian norm, using Complex128Array with complex-element strides.
+- The scaling norm is zlansy('max'), as in the reference (ZHEEVR calls ZLANSY, not ZLANHE): it counts an imaginary part on the diagonal, which zlanhe ignores, and that decides whether A is scaled (ticket 0168).
 - zstein outputs into a Complex128Array Z with complex-element strides.
 - dstebz uses long-form strings ('all'/'value'/'index', 'block'/'entire') but its M and nsplit outputs are Int32Array (M[0], nsplit[0]).
 

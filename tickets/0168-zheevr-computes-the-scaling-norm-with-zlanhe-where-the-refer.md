@@ -1,9 +1,10 @@
 ---
 id: 0168
 title: zheevr computes the scaling norm with zlanhe where the reference calls ZLANSY
-status: open
+status: resolved
 area: translation
 opened: 2026-12-10
+resolved: 2026-12-10
 ---
 
 ## Problem
@@ -24,3 +25,7 @@ grep -n "ZLANSY( 'M'" data/lapack-3.12.1/SRC/zheevr.f; grep -n "zlanhe( 'max'" l
 ## Direction
 
 Build that input in test/fortran/test_zheevr.f90 and compare; if the outputs differ, call zlansy (lib/lapack/zlansy exists) as the reference does and update the LEARNINGS note.
+
+## Resolution
+
+zheevr now calls zlansy('max') as the reference does (zheevr.f:547). New Fortran case imag_diag_scale: a 2x2 with A(1,1) = 1e76 + 1e77i, whose ZLANSY norm (~1.005e77) is above RMAX (~8.2e76) while the zlanhe norm (1e76) is not, so the reference scales A. With zlanhe the JS eigenvalues differed from the reference in the last digits; with zlansy they match bit for bit (the test compares W bit for bit and each eigenvector up to a unit-modulus factor, since the vectors come from inverse iteration rather than the reference's MRRR: ticket 0105). The module's LEARNINGS note, which called zlanhe correct, is corrected.

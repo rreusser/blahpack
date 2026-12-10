@@ -14,9 +14,9 @@ program test_dgeevx
 
   LWORK = 8*NMAX*NMAX + 32*NMAX
 
-  ! print_matrix prints NMAX columns at leading dimension N, so the padding
-  ! of VL, VR and ACOPY reaches the fixture: start every array at zero so
-  ! the fixture does not depend on uninitialized memory (ticket 0121).
+  ! VL, VR and ACOPY are printed as their leading N x N block (LDA = NMAX;
+  ! ticket 0119). Every array starts at zero all the same, so nothing in the
+  ! fixture can depend on uninitialized memory (ticket 0121).
   A = 0.0D0; ACOPY = 0.0D0; VL = 0.0D0; VR = 0.0D0
   WR = 0.0D0; WI = 0.0D0; SCALE = 0.0D0; RCONDE = 0.0D0; RCONDV = 0.0D0
   WORK = 0.0D0; IWORK = 0
@@ -43,9 +43,9 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('scale', SCALE, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -70,9 +70,9 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('scale', SCALE, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -97,7 +97,7 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('scale', SCALE, N)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -121,8 +121,8 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('scale', SCALE, N)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -146,8 +146,8 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('scale', SCALE, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -167,8 +167,8 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('scale', SCALE, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -193,9 +193,9 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('scale', SCALE, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -220,9 +220,9 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('scale', SCALE, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -244,7 +244,7 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('rconde', RCONDE, N)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -266,7 +266,7 @@ program test_dgeevx
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
   call print_array('rcondv', RCONDV, N)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -289,7 +289,7 @@ program test_dgeevx
   call print_array('wi', WI, N)
   call print_array('rconde', RCONDE, N)
   call print_array('rcondv', RCONDV, N)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================

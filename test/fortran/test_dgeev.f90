@@ -39,9 +39,9 @@ program test_dgeev
   call print_int('n', N)
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -62,9 +62,9 @@ program test_dgeev
   call print_int('n', N)
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -85,7 +85,7 @@ program test_dgeev
   call print_int('n', N)
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -105,8 +105,8 @@ program test_dgeev
   call print_int('n', N)
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -126,8 +126,8 @@ program test_dgeev
   call print_int('n', N)
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -143,8 +143,8 @@ program test_dgeev
   call print_int('n', N)
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -176,9 +176,9 @@ program test_dgeev
   call print_int('n', N)
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
-  call print_matrix('vl', VL, N, N, NMAX)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vl', VL, NMAX, N, N)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
   ! ================================================
@@ -198,8 +198,8 @@ program test_dgeev
   call print_int('n', N)
   call print_array('wr', WR, N)
   call print_array('wi', WI, N)
-  call print_matrix('vr', VR, N, N, NMAX)
-  call print_matrix('a_input', ACOPY, N, N, NMAX)
+  call print_matrix('vr', VR, NMAX, N, N)
+  call print_matrix('a_input', ACOPY, NMAX, N, N)
   call end_test()
 
 end program

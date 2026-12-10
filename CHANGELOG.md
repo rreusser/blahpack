@@ -128,6 +128,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `zheevr`: decided whether to scale `A` from a norm that ignored the
+  imaginary parts of its diagonal, where the reference counts them. With
+  such a diagonal near the overflow or underflow threshold it skipped a
+  scaling the reference does (or the reverse), and the eigenvalues came
+  out different in the last digits.
 - `dlaqtr`: with `lreal = false` and a NaN in `b`, took the largest finite
   `|b(i)|` into its norm, where the reference drops `b` from it. A NaN in
   the unused `b(0)` with a large `b(i)` elsewhere then perturbed a small

@@ -234,8 +234,8 @@
 				"N"
 			],
 			"length": {
-				"fortran": "N",
-				"js": "N"
+				"fortran": "MAX(N,4)",
+				"js": "max( N, 4 )"
 			},
 			"reference": "During execution, a label which will indicate which of the following types a column in the `Q2` matrix is: 1 : non-zero in the upper half only; 2 : dense; 3 : non-zero in the lower half only; 4 : deflated. On exit, `COLTYP(i)` is the number of columns of type i, for $i=1$ to 4 only."
 		},
@@ -290,6 +290,15 @@
 				"params.Q2.length": {
 					"fortran": "N*N",
 					"js": "N * N"
+				}
+			}
+		},
+		{
+			"reason": "COLTYP is documented as (N), but dlaed2.f always writes COLTYP(1:4) (COLTYP( J ) = CTOT( J ), J = 1..4, near line 528), so for N < 4 it writes past N. The JS wrapper sizes it by what the code touches, max(N,4) (ticket 0068).",
+			"set": {
+				"params.COLTYP.length": {
+					"fortran": "MAX(N,4)",
+					"js": "max( N, 4 )"
 				}
 			}
 		}

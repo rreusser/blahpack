@@ -63,7 +63,7 @@ dlaed2(
 | ↳ `strideINDXC` | `integer` | Stride length for `INDXC` |
 | `INDXP` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based permutation placing the deflated values at the end (length N) |
 | ↳ `strideINDXP` | `integer` | Stride length for `INDXP` |
-| `COLTYP` | `Int32Array`<br><sub>length N</sub> | **out** · Output column types (length max(N,4)) |
+| `COLTYP` | `Int32Array`<br><sub>length max(N, 4)</sub> | **out** · Output column types (length max(N,4)) |
 | ↳ `strideCOLTYP` | `integer` | Stride length for `COLTYP` |
 
 <details>
@@ -162,7 +162,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `INDXP` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based permutation placing the deflated values at the end (length N) |
 | ↳ `strideINDXP` | `integer` | Stride length for `INDXP` |
 | ↳ `offsetINDXP` | `NonNegativeInteger` | Starting index for `INDXP` |
-| `COLTYP` | `Int32Array`<br><sub>length N</sub> | **out** · Output: column type labels (length N) |
+| `COLTYP` | `Int32Array`<br><sub>length max(N, 4)</sub> | **out** · Output: column type labels (length N) |
 | ↳ `strideCOLTYP` | `integer` | Stride length for `COLTYP` |
 | ↳ `offsetCOLTYP` | `NonNegativeInteger` | Starting index for `COLTYP` |
 

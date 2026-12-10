@@ -1,9 +1,10 @@
 ---
 id: 0068
 title: Wrappers compute negative-stride vector offsets from a length that can be wrong, and nothing checks it
-status: open
+status: resolved
 area: wrappers
 opened: 2026-11-23
+resolved: 2026-12-10
 ---
 
 ## Problem
@@ -44,3 +45,18 @@ dlaed2's `COLTYP`: the reference documents dimension N, but it always writes `CO
 - `lib/lapack/base/dlaed2/lib/ndarray.js:59` documents length N.
 
 This is the same pattern as dlaed2's Q2, which the reference writes past its documented size (ticket 0022 PR).
+
+## Resolution
+
+Fixed on branch `wrapper-lengths` (2026-12-10). The wrapper replay's length audit was already clean, but it sees only the calls the tests make, so a length that depends on a flag or on K < N the tests never use slips past it. `bin/wrapper-lengths.mjs` (CI gate) now checks every `stride2offset( n, strideX )` in every wrapper against the dimension the reference documents for X: unconditional dimensions are evaluated at sample sizes and must agree with `n`; a dimension that depends on an option (`(M-1) if SIDE = 'L' (N-1) if SIDE = 'R'`) needs an `n` that does too. Differences that are right (the reference documents less than it touches, as dlaed2's COLTYP and dlarrb's WGAP; an output-sized vector, as dlaqps's TAU; related sizes, as dlasd2's N = NL + NR + 1) are reviewed in `test/wrapper-lengths.reviewed.json`, each keyed to the wrapper line it was reviewed for.
+
+It found 18 wrappers with a wrong length, all fixed, each with a regression test that calls the wrapper with a negative stride on an exactly sized vector and compares with `base.js` bit for bit (each test fails on the old line):
+- TAU has K elements, not N: dorg2l, dorg2r, dorgql, dorgqr, zung2l, zungql (NaN results with K < N).
+- x has N-1 elements: dlarfg, dlarfgp, zlarfg.
+- C and S have N-1 elements when side = 'right': dlasr.
+- TAU has min(M,N) elements: dlaqp2, zlaqp2; at most nb: dlaqps, zlaqps.
+- COLTYP has max(N,4) elements: dlaed2 (the reference always writes COLTYP(1:4)).
+- ISUPPZ has 2*max(1,M) elements, up to 2N: dsyevr, zheevr, dstevr. Only the N = 1 path writes ISUPPZ in dsyevr and zheevr, and dstevr never writes it (it uses dstebz/dstein instead of dstemr, ticket 0105), so dstevr has no test.
+
+dlaed2's COLTYP also gets a spec override (`max( N, 4 )`, as Q2 got N*N), which the wrapper replay compares against; the regenerated ndarray form now allocates max(N, 4) elements for COLTYP, where it allocated N and lost the counts past N for N < 4. The spec's other flattened lengths (ticket 0062) are not changed here.
+

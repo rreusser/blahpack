@@ -95,6 +95,19 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- With a negative vector stride, 17 `<routine>.js` wrappers started the
+  vector at the wrong element, because they sized it with the wrong length:
+  `dorg2l`, `dorg2r`, `dorgql`, `dorgqr`, `zung2l` and `zungql` (TAU has K
+  elements, not N), `dlarfg`, `dlarfgp` and `zlarfg` (x has N-1 elements),
+  `dlasr` (C and S have N-1 elements when `side = 'right'`), `dlaqp2` and
+  `zlaqp2` (TAU has min(M,N) elements), `dlaqps` and `zlaqps` (TAU has at
+  most `nb` elements), `dlaed2` (COLTYP has max(N,4) elements), and
+  `dsyevr` and `zheevr` (ISUPPZ has up to 2N elements). Callers
+  got NaN or wrong results, or outputs written outside the array; positive
+  strides were not affected.
+- `dlaed2`: the ndarray form allocated `COLTYP` with N elements when none
+  was given, so for N < 4 the counts of the column types past N were lost
+  (the routine always writes four counts).
 - `dstebz`: with `range = 'index'`, when the index-range discard found no
   eigenvalue left to discard, wrote 0 into the element before `IBLOCK`
   (the reference writes `IBLOCK(0)`), overwriting the caller's data when

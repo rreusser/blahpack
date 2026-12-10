@@ -1,0 +1,99 @@
+{
+	"_comment": "bin/wrapper-lengths.mjs: wrapper vector lengths (stride2offset's n) that differ from the reference's documented dimension and are right. Key `<routine> <PARAM>`; `n` is the wrapper's length expression the entry was reviewed for, so the entry goes stale when it changes (ticket 0068).",
+	"dhsein IFAILL": {
+		"n": "mm",
+		"why": "The dimension is (MM) whatever SIDE is; the `if SIDE = 'L' or 'B'` that follows describes the contents, not another dimension."
+	},
+	"dhsein IFAILR": {
+		"n": "mm",
+		"why": "The dimension is (MM) whatever SIDE is; the `if SIDE = 'L' or 'B'` that follows describes the contents, not another dimension."
+	},
+	"zhsein IFAILL": {
+		"n": "mm",
+		"why": "The dimension is (MM) whatever SIDE is; the `if SIDE = 'L' or 'B'` that follows describes the contents, not another dimension."
+	},
+	"zhsein IFAILR": {
+		"n": "mm",
+		"why": "The dimension is (MM) whatever SIDE is; the `if SIDE = 'L' or 'B'` that follows describes the contents, not another dimension."
+	},
+	"dlaed2 COLTYP": {
+		"n": "Math.max( N, 4 )",
+		"why": "The reference documents (N) but always writes COLTYP(1:4) (dlaed2.f: COLTYP( J ) = CTOT( J ), J = 1..4), so the vector has max(N, 4) elements."
+	},
+	"dlaqps TAU": {
+		"n": "nb",
+		"why": "KB is an output (KB <= NB), unknown when the offset is computed; nb is the most TAU elements the call can touch."
+	},
+	"zlaqps TAU": {
+		"n": "nb",
+		"why": "KB is an output (KB <= NB), unknown when the offset is computed; nb is the most TAU elements the call can touch."
+	},
+	"dlaqz1 V": {
+		"n": "3",
+		"why": "The reference documents (N) but writes only V(1:3): the first column of the double-shift polynomial."
+	},
+	"dlarrb WGAP": {
+		"n": "N",
+		"why": "The reference documents (N-1) but reads WGAP(II) for II up to ILAST <= N."
+	},
+	"dlasd2 D": {
+		"n": "NL + NR + 1",
+		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
+	},
+	"dlasd2 Z": {
+		"n": "NL + NR + 1",
+		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
+	},
+	"dlasd2 DSIGMA": {
+		"n": "NL + NR + 1",
+		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
+	},
+	"dlasd2 IDXP": {
+		"n": "NL + NR + 1",
+		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
+	},
+	"dlasd2 IDX": {
+		"n": "NL + NR + 1",
+		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
+	},
+	"dlasd2 IDXC": {
+		"n": "NL + NR + 1",
+		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
+	},
+	"dlasd2 IDXQ": {
+		"n": "NL + NR + 1",
+		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
+	},
+	"dlasd2 COLTYP": {
+		"n": "NL + NR + 1",
+		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
+	},
+	"dlasq5 Z": {
+		"n": "4 * n0",
+		"why": "The routine has no N argument: Z is indexed up to Z(4*N0), so 4*N0 elements."
+	},
+	"dlasq6 Z": {
+		"n": "4 * n0",
+		"why": "The routine has no N argument: Z is indexed up to Z(4*N0), so 4*N0 elements."
+	},
+	"dlaswp IPIV": {
+		"n": "k2 + 1",
+		"why": "k1 and k2 are 0-based here; IPIV is indexed k1..k2, so k2 + 1 elements from its start (ticket 0022 PR)."
+	},
+	"zlaswp IPIV": {
+		"n": "k2 + 1",
+		"why": "k1 and k2 are 0-based here; IPIV is indexed k1..k2, so k2 + 1 elements from its start (ticket 0022 PR)."
+	},
+	"dsbgvx IFAIL": {
+		"n": "N",
+		"why": "The reference documents (M), but M is an output (M <= N); N is the most IFAIL elements the call can touch, as in the other *vx drivers."
+	},
+	"dsfrk C": {
+		"n": "( N * ( N + 1 ) ) / 2",
+		"why": "NT = N*(N+1)/2 (dsfrk.f)."
+	},
+	"dtrttf ARF": {
+		"n": "( N * ( N + 1 ) ) / 2",
+		"why": "NT = N*(N+1)/2 (dtrttf.f)."
+	}
+}

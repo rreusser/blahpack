@@ -24,7 +24,10 @@ Pilots: [`dgesv`](../lib/lapack/dgesv/docs/worked-example.md),
   statement, and `// name => <value>` for a variable (including names
   destructured from a result). Values may be nested arrays
   (`[ [ 1 ], [ -2 ] ]`, as `ndarray2array` returns); `~0.26795` means "equal
-  to the digits shown". Exact-looking values pass within a relative 1e-12.
+  to the digits shown". Exact-looking values pass within a relative 1e-12, so
+  write an exact `0`, never `~0` (which accepts anything below 0.5). Complex
+  values are written `1-2i`, `~0.70711+0.70711i` or `3i` (`~` covers both
+  parts) and match the `Complex128` that `ndarray2array` and `.get()` return.
 
 ## Format
 
@@ -40,6 +43,11 @@ Pilots: [`dgesv`](../lib/lapack/dgesv/docs/worked-example.md),
    are, with links. Use the standalone package names a reader would install:
    the runner maps them onto the installed `@stdlib/ndarray` namespace, and
    runs this package's imports from `lib/`, so no build is needed.
+   For a complex routine, build each input from an interleaved
+   `Complex128Array` (`@stdlib/array-complex128`) with a `shape`:
+   `array( new Complex128Array( [ re, im, … ] ), { 'shape': [ M, N ] } )`. Do not
+   pass nested `Complex128` values to `array()`: they need an unsafe cast,
+   which silently yields zeros.
    Fall back to the layout API only when the routine has no `lib/ndarray.js`
    (banded, packed, reverse communication), and say so.
 4. **A short paragraph on reading the output**: what is overwritten, how

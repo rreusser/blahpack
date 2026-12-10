@@ -14,7 +14,8 @@
 * true/false/null, 'strings', and `[ … ]` arrays of those, optionally typed
 * (`<Float64Array>[ … ]`, `<Complex128Array>[ re, im, … ]`). Arrays may nest
 * (`[ [ 1, 2 ], [ 3, 4 ] ]`, as `ndarray2array` returns); they compare
-* flattened. Anything else (`{ info: 0, … }`, `<integer>`, `...`) is not a
+* flattened. A complex value is written `1-2i`, `~0.70711+0.70711i` or `3i`
+* (`~` applies to both parts) and matches a Complex128/Complex64. Anything else (`{ info: 0, … }`, `<integer>`, `...`) is not a
 * checkable claim and fails.
 *
 * With --worked, runs instead each module's docs/worked-example.md
@@ -59,17 +60,29 @@ function parseValue( src ) {
 	}
 	if ( /^\[[\s\S]*\]$/.test( s ) ) {
 		const inner = s.slice( 1, -1 ).replace( /[[\]]/g, '' ).replace( /,\s*,/g, ',' ).trim().replace( /,$/, '' );
-		const items = inner ? inner.split( ',' ).map( ( x ) => scalar( x.trim() ) ) : [];
+		const items = inner ? inner.split( ',' ).flatMap( ( x ) => {
+			const v = scalar( x.trim() );
+			return ( v.kind === 'complex' ) ? v.items : [ v ];
+		}) : [];
 		return { 'kind': 'array', type, items };
 	}
 	if ( type && type !== 'number' && type !== 'boolean' ) {
 		throw new Error( 'typed non-array annotation <' + type + '>' );
 	}
-	return scalar( s );
+	const v = scalar( s );
+	return ( v.kind === 'complex' ) ? { 'kind': 'array', 'type': null, 'items': v.items } : v;
 }
 
 function scalar( s ) {
-	let m;
+	let m = /^(~)?\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)?\s*(?:([+-])\s*)?((?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)?i$/i.exec( s );
+	if ( m && ( m[ 3 ] || ( m[ 2 ] === void 0 ) !== ( m[ 4 ] === void 0 ) ) ) {
+		// A complex value, `a+bi`, `a-bi` or `bi`: its real and imaginary parts.
+		const t = m[ 1 ] || '';
+		const re = m[ 3 ] ? ( m[ 2 ] || '0' ) : '0';
+		const im = m[ 3 ] ? ( ( m[ 3 ] === '-' ? '-' : '' ) + ( m[ 4 ] || '1' ) ) : ( m[ 2 ] || m[ 4 ] );
+		return { 'kind': 'complex', 'items': [ scalar( t + re ), scalar( t + im ) ] };
+	}
+	m = null;
 	if ( s === 'true' || s === 'false' ) {
 		return { 'kind': 'exact', 'value': s === 'true' };
 	}
@@ -187,12 +200,14 @@ function __num( a, e ) {
 	if ( e.value === Infinity || e.value === -Infinity ) { return a === e.value; }
 	return Math.abs( a - e.value ) <= e.tol;
 }
+function __cplx( a ) { return !!( a && a.constructor && /^Complex(128|64)$/.test( a.constructor.name ) ); }
 function __flat( a ) {
+	if ( __cplx( a ) ) { return [ a.re, a.im ]; }
 	if ( a && a.constructor && /^Complex(128|64)Array$/.test( a.constructor.name ) ) {
 		const F = a.constructor.name === 'Complex64Array' ? Float32Array : Float64Array;
 		return Array.from( new F( a.buffer, a.byteOffset, a.length * 2 ) );
 	}
-	return Array.from( a ).flatMap( ( x ) => ( x && typeof x === 'object' && 'length' in x ) ? __flat( x ) : [ x ] );
+	return Array.from( a ).flatMap( ( x ) => ( x && typeof x === 'object' && ( 'length' in x || __cplx( x ) ) ) ? __flat( x ) : [ x ] );
 }
 function __show( a ) {
 	try { return ( a && typeof a === 'object' && 'length' in a ) ? '[ ' + __flat( a ).join( ', ' ) + ' ]' : String( a ); } catch ( e ) { return String( a ); }
@@ -201,7 +216,7 @@ function __check( src, get, e, line ) {
 	let a;
 	try { a = get(); } catch ( err ) { __errors.push( 'line ' + line + ': ' + src + ' threw ' + err.message ); return; }
 	if ( e.kind === 'array' ) {
-		const ok = a && typeof a === 'object' && 'length' in a && ( !e.type || a.constructor.name === e.type || ( e.type === 'Array' && Array.isArray( a ) ) );
+		const ok = a && typeof a === 'object' && ( 'length' in a || __cplx( a ) ) && ( !e.type || a.constructor.name === e.type || ( e.type === 'Array' && Array.isArray( a ) ) );
 		const f = ok ? __flat( a ) : null;
 		if ( !ok || f.length !== e.items.length || e.items.some( ( x, i ) => !__num( f[ i ], x ) ) ) {
 			__errors.push( 'line ' + line + ': ' + src + ' is ' + ( a && a.constructor ? '<' + a.constructor.name + '>' : '' ) + __show( a ) );

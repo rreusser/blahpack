@@ -25,6 +25,12 @@ program test_zlatdf
   equivalence (Rpk, Rpk_r)
 
   integer :: i, is
+  integer :: icase, j, seed, ijob
+  character(len=32) :: cname
+  complex*16 :: Z0(NMAX,NMAX), RHS0(NMAX)
+  double precision :: Z0_r(2*NMAX*NMAX), RHS0_r(2*NMAX)
+  equivalence (Z0, Z0_r)
+  equivalence (RHS0, RHS0_r)
   double precision :: sc
 
   CONE = (1.0d0, 0.0d0)
@@ -316,6 +322,56 @@ program test_zlatdf
   call print_bits('rdsum', (/ RDSUM /), 1)
   call print_bits('rdscal', (/ RDSCAL /), 1)
   call end_test()
+
+  ! Battery (ticket 0152): real integer matrices stored as complex, right-hand
+  ! sides of +-1 and +-2 with zero imaginary parts of either sign, both IJOB.
+  ! The reference's -CONE (PMONE, and ZAXPY( N, -CONE, XM, ... )) is (-1, -0),
+  ! and with real data the sign of each zero imaginary part of RHS depends on it.
+  seed = 4242
+  do icase = 1, 48
+    ! IJOB = 2 only for N = 2: the reference's XM and XP are MAXDIM = 2 long.
+    N = 2 + mod(icase - 1, 3)
+    ijob = 5
+    if (mod(icase, 4) == 0) then
+      ijob = 2
+      N = 2
+    end if
+    Z0 = (0.0d0, 0.0d0)
+    do j = 1, N
+      do i = 1, N
+        seed = mod(seed * 1103515245 + 12345, 2147483647); if (seed < 0) seed = seed + 2147483647
+        Z0(i, j) = dcmplx(dble(mod(seed / 13, 7) - 3), 0.0d0)
+      end do
+    end do
+    RHS0 = (0.0d0, 0.0d0)
+    do i = 1, N
+      seed = mod(seed * 1103515245 + 12345, 2147483647); if (seed < 0) seed = seed + 2147483647
+      nz = 0.0d0
+      if (mod(seed / 101, 2) == 1) nz = -0.0d0
+      RHS0(i) = dcmplx(dble(mod(seed / 13, 2) + 1) * dble(1 - 2 * mod(seed / 7, 2)), nz)
+    end do
+    Z = Z0
+    call ZGETC2(N, Z, NMAX, IPIV, JPIV, INFO)
+    Z0 = Z
+    RHS = RHS0
+    RDSUM = 0.0d0; RDSCAL = 1.0d0
+    call ZLATDF(ijob, N, Z, NMAX, RHS, RDSUM, RDSCAL, IPIV, JPIV)
+    write(cname, '(a,i0)') 'real_battery_', icase
+    call begin_test(trim(cname))
+    call print_int('ijob', ijob)
+    call print_int('n', N)
+    call print_array('z', Z0_r, 2*NMAX*NMAX)
+    call print_int_array('ipiv', IPIV, N)
+    call print_int_array('jpiv', JPIV, N)
+    call print_array('rhs_in', RHS0_r, 2*N)
+    do i = 1, N
+      bits_r(2*i-1) = dble(RHS(i)); bits_r(2*i) = dimag(RHS(i))
+    end do
+    call print_bits('rhs', bits_r, 2*N)
+    call print_bits('rdsum', (/ RDSUM /), 1)
+    call print_bits('rdscal', (/ RDSCAL /), 1)
+    call end_test()
+  end do
 
 contains
 

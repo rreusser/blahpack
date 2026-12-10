@@ -9,6 +9,10 @@ program test_zhetri_3x
   equivalence (A, A_r)
   equivalence (E, E_r)
   integer :: IPIV(NMAX), INFO, n, LWORK_RK, nb
+  integer :: icase, i, j, seed
+  integer, parameter :: NBS(4) = (/ 1, 2, 3, 6 /)
+  character(len=1) :: uplo
+  character(len=32) :: cname
 
   LWORK_RK = NMAX * 32
 
@@ -163,6 +167,82 @@ program test_zhetri_3x
   call print_array('e', E_r, 2*n)
   call print_int_array('ipiv', IPIV, n)
   nb = 2
+  call ZHETRI_3X('L', n, A, NMAX, E, IPIV, WORK_3X, nb, INFO)
+  call print_int('info', INFO)
+  call print_array('a_inv', A_r, 2*NMAX*n)
+  call end_test()
+
+  ! Battery: real symmetric indefinite matrices stored as complex (every
+  ! imaginary part +0), n = 6, nb = 1, 2, 3 and 6 (one block), both
+  ! triangles. Small integer
+  ! entries and a sparse diagonal force 2x2 pivots, many with D < 0, whose
+  ! inv(D) diagonal then has a -0 imaginary part; with real data the sign
+  ! of every zero in A_inv depends on it (ticket 0152).
+  seed = 12345
+  n = 6
+  do icase = 1, 48
+    if (mod(icase, 2) == 1) then
+      uplo = 'U'
+    else
+      uplo = 'L'
+    end if
+    nb = NBS(1 + mod((icase - 1) / 2, 4))
+    A = (0.0d0, 0.0d0)
+    do j = 1, n
+      do i = 1, j
+        seed = mod(seed * 1103515245 + 12345, 2147483647)
+        if (seed < 0) seed = seed + 2147483647
+        if (i == j) then
+          if (mod(seed / 7, 3) == 0) then
+            A(i, i) = dcmplx(dble(mod(seed / 13, 7) - 3), 0.0d0)
+          end if
+        else if (uplo == 'U') then
+          A(i, j) = dcmplx(dble(mod(seed / 13, 7) - 3), 0.0d0)
+        else
+          A(j, i) = dcmplx(dble(mod(seed / 13, 7) - 3), 0.0d0)
+        end if
+      end do
+    end do
+    call ZHETRF_RK(uplo, n, A, NMAX, E, IPIV, WORK_RK, LWORK_RK, INFO)
+    if (INFO /= 0) cycle
+    write(cname, '(a,a,a,i0,a,i0)') 'real_', uplo, '_nb', nb, '_', icase
+    call begin_test(trim(cname))
+    if (uplo == 'U') then
+      call print_int('upper', 1)
+    else
+      call print_int('upper', 0)
+    end if
+    call print_int('n', n)
+    call print_int('nb', nb)
+    call print_int('info_trf', INFO)
+    call print_array('a_factored', A_r, 2*NMAX*n)
+    call print_array('e', E_r, 2*n)
+    call print_int_array('ipiv', IPIV, n)
+    call ZHETRI_3X(uplo, n, A, NMAX, E, IPIV, WORK_3X, nb, INFO)
+    call print_int('info', INFO)
+    call print_array('a_inv', A_r, 2*NMAX*n)
+    call end_test()
+  end do
+
+  ! Lower, one block (nb = 6 >= n = 4), ending in a 2x2 pivot with D < 0:
+  ! the lower pass runs the block bottom-up, so that pivot's inv(D) is read
+  ! first (ticket 0152).
+  n = 4
+  A = (0.0d0, 0.0d0)
+  A(1,1) = (5.0d0, 0.0d0)
+  A(2,1) = (1.0d0, 0.0d0);  A(2,2) = (4.0d0, 0.0d0)
+  A(3,1) = (0.0d0, 0.0d0);  A(3,2) = (-1.0d0, 0.0d0); A(3,3) = (0.0d0, 0.0d0)
+  A(4,1) = (1.0d0, 0.0d0);  A(4,2) = (0.0d0, 0.0d0);  A(4,3) = (3.0d0, 0.0d0); A(4,4) = (0.0d0, 0.0d0)
+  call ZHETRF_RK('L', n, A, NMAX, E, IPIV, WORK_RK, LWORK_RK, INFO)
+  call begin_test('real_L_nb6_tail2x2')
+  call print_int('upper', 0)
+  call print_int('n', n)
+  call print_int('nb', 6)
+  call print_int('info_trf', INFO)
+  call print_array('a_factored', A_r, 2*NMAX*n)
+  call print_array('e', E_r, 2*n)
+  call print_int_array('ipiv', IPIV, n)
+  nb = 6
   call ZHETRI_3X('L', n, A, NMAX, E, IPIV, WORK_3X, nb, INFO)
   call print_int('info', INFO)
   call print_array('a_inv', A_r, 2*NMAX*n)

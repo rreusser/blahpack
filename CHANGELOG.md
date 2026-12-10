@@ -128,6 +128,18 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `ztrti2`, `ztptri`, and through them `ztrtri`, `ztftri`, `zpptri`,
+  `zpotri`, `zgetri` and the `zhetri*`/`zsytri*` inverses: with a unit
+  diagonal, scaled each column by (-1, +0) where the reference uses
+  `-ONE` = (-1, -0). With real data stored as complex, zero imaginary parts
+  of the inverse came out with the opposite sign to the reference's.
+- `zhetri_3x`: multiplied by the inverse of the block diagonal `D` using
+  only the real part of its diagonal entries, where the reference
+  multiplies the full complex value. Zero imaginary parts of the result,
+  on the diagonal and with real data elsewhere, could take the wrong sign.
+- `zlatdf`: wrote `-CONE` as (-1, +0) where the reference has (-1, -0).
+  With `ijob = 2` and zero imaginary parts in `RHS`, the result could have
+  a zero imaginary part of the wrong sign.
 - `dlaqr0`: with `ihi < N` and a negative `strideWR` or `strideWI`, started
   `WR` and `WI` at element `N - 1` instead of `ihi - 1`. The eigenvalues
   landed one or more elements away from where the reference puts them, and

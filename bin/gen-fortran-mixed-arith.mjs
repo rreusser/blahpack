@@ -333,7 +333,9 @@ Parser.prototype.primary = function primary() {
 			return { 'type': 'R' };
 		}
 		if ( name === 'CMPLX' || name === 'DCMPLX' ) {
-			return { 'type': 'C' };
+			// DCMPLX( R ) and DCMPLX( R, 0 ) are ( R, +0 ), which a complex
+			// operation then uses like a zero-imaginary PARAMETER (`VEC*DCMPLX( S )`).
+			return { 'type': 'C', 'kzero': ( args.length === 1 && args[ 0 ].type !== 'C' ) || ( args.length === 2 && isZero( args[ 1 ] ) ) };
 		}
 		if ( INTRINSICS[ name ] ) {
 			return { 'type': INTRINSICS[ name ] };

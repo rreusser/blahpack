@@ -164,7 +164,7 @@ function instrument( code ) {
 			prev = m[ 1 ];
 		} else if ( /^\s*(?:var|let|const)\b/.test( line ) ) {
 			prev = null; // a destructuring declaration: claim its names with `// name => …`
-		} else if ( /;\s*$/.test( line ) && !/^\s*(import|export)\b/.test( line ) && !/^\s*[}\])]/.test( line ) ) {
+		} else if ( /;\s*$/.test( line ) && !/^\s*(import|export|return|throw|break|continue)\b/.test( line ) && !/^\s*[}\])]/.test( line ) ) {
 			line = '__v = ( ' + line.replace( /;\s*$/, '' ) + ' );';
 			prev = '__v';
 		} else {

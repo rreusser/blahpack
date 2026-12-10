@@ -58,69 +58,6 @@ an entry: [docs/changelog.md](docs/changelog.md).
   before, these routines used the full complex operation. Results change
   only in the sign of a zero part. Where that sign picks between equally valid
   results, the conjugate Schur form can be returned instead.
-- `dtrmv`, `dtrsv`: results now match reference BLAS bit for bit for every
-  `uplo`, `trans`, `diag` and storage layout; before, they could differ from
-  it in the last bits, including the sign of a zero result, and column-major
-  and row-major storage of the same matrix could give different bits.
-- `dgemv`, `zgemv`: results now match reference BLAS bit for bit in every
-  storage layout, with and without a transpose; before, they could differ
-  from it in the last bits (except `dgemv`'s transpose of column-major `A`
-  and `zgemv` with column-major `A`), and a row-major transpose could
-  overflow where the reference's sum cancels first. A row-major transpose
-  is also 6 to 9% faster at order 2048.
-- `zgemm`: results now match reference BLAS bit for bit for every
-  `transa`/`transb`, `alpha`/`beta` and storage layout; before, they could
-  differ from it in the last bits, and with `transa = 'no-transpose'` and
-  `K = 0` a zero result could have the wrong sign. With
-  `transa = 'no-transpose'` it is also 9 to 14% faster at order 512.
-- `dsyrk`, `zherk`, `zher2k`: results now match reference BLAS bit for bit
-  on every branch, signed zeros included (for `zherk`'s conjugate transpose,
-  in the reference-exact mode); before, they could differ from it in the
-  last bits, and a zero result could have the wrong sign when `A` held
-  zeros or `beta = 0`. With `trans = 'no-transpose'`, `dsyrk` and `zher2k`
-  are faster at large orders (`dsyrk` about 2x at order 2048, `zher2k` up
-  to 4x for row-major `C` at order 512); `dsyrk` is up to 11% slower at
-  order 64, and both are up to about 20% slower at order 8.
-- `zhemv`, `dsymv`: results now match reference BLAS bit for bit for both
-  `uplo` values in every storage layout; before, they could differ from it
-  in the last bits (`dsymv` with row-major `A` ran the other triangle's
-  summation order). `zhemv` is 1 to 2% slower.
-- `dgemm`: results now match reference BLAS bit for bit for every
-  `transa`/`transb` combination and storage layout; before, results with
-  `transa = 'no-transpose'`, or with a transpose and `K > 256`, could differ
-  from it in the last bits. At order 8 without a transpose it is about 16%
-  slower.
-- `dsymm`, `zhemm`: results now match reference BLAS bit for bit for every
-  `side` and `uplo` in every storage layout; before, they could differ from
-  it in the last bits. `dsymm` is 5 to 7% slower at order 64 and up to 20%
-  slower at order 8 with `side = 'right'`.
-- `dtrmm`, `ztrmm`: results now match reference BLAS bit for bit for every
-  `side`, `uplo`, `transa` and `diag` in every storage layout, signed zeros
-  included; before, they could differ from it in the last bits, and a zero
-  result could have the wrong sign. Both are up to about 13% (`ztrmm` left
-  without a transpose: 24%) slower at order 8.
-- `dtrsm`, `ztrsm`: results now match reference BLAS bit for bit on every
-  branch except `dtrsm` with (`side = 'left'`, `uplo = 'lower'`,
-  `transa = 'transpose'`) or (`side = 'right'`, `uplo = 'lower'`,
-  `transa = 'no-transpose'`), and `ztrsm` with (`side = 'left'`,
-  `uplo = 'lower'`, a transpose) or (`side = 'right'`, `uplo = 'lower'`,
-  `transa = 'no-transpose'`), where nonzero results can still differ in the
-  last bits; zero results match the reference's sign on every branch.
-  Before, results could differ in the last bits and in the sign of a zero.
-  With `side = 'right'` and a transpose both are up to about 17% slower at
-  order 8.
-- **Breaking:** `zlaswp` takes the same arguments as `dlaswp`, in the
-  same order and with the same meaning: `zlaswp( order, N, A, LDA, k1, k2,
-  inck, IPIV, strideIPIV )` and `zlaswp.strided( N, A, strideA1, strideA2,
-  offsetA, k1, k2, inck, IPIV, strideIPIV, offsetIPIV )`, with the direction
-  `inck` before `IPIV` (it was last, named `incx`). As in `dlaswp`,
-  `k1 <= k2` for both directions, the pivot for row `k` is at
-  `IPIV[ offsetIPIV + k*strideIPIV ]`, and `inck = 0` applies the pivots
-  in order where it was a no-op.
-- **Breaking:** `dlamrg` returns 0-based indices in `INDEX`, as its
-  documentation said; it returned the reference's 1-based ones. The
-  `IDX` workspace of `dlasd2` and `dlasd7`, which holds `dlamrg`'s output,
-  is one lower in entries 2 to N accordingly; their results are unchanged.
 - **Breaking:** every integer array that holds positions is now 0-based,
   and holds `-1` where the reference stores 0 to mean "none" (CONVENTIONS
   S12; each module's README lists its 0-based arguments under "Known
@@ -155,10 +92,6 @@ an entry: [docs/changelog.md](docs/changelog.md).
   - The ndarray forms allocate an index output whose "none" is `-1`
     (`IFAIL`, `IFAILL`, `IFAILR`, `IN`) filled with `-1`, so entries the
     routine does not write do not read as position 0.
-- `dasum`, `dzasum`, `idamax` and `izamax`: a negative stride now walks
-  the vector, as in stdlib, instead of returning `0` (`dasum`, `dzasum`) or
-  `-1` (`idamax`, `izamax`) as reference BLAS does; a zero stride uses the
-  one element `N` times. Results for positive strides are unchanged.
 
 ### Fixed
 
@@ -339,6 +272,106 @@ an entry: [docs/changelog.md](docs/changelog.md).
   correctly rounded, where LAPACK compiled with gfortran multiplies by
   repeated squaring; for some `|IR| >= 23` (badly scaled pencils) the factors,
   and so the balanced `A` and `B`, differed from LAPACK's in the last bit.
+
+### Performance
+
+- Complex routines no longer allocate a `Complex128` or a small
+  `Complex128Array` on every call: scalar arguments, `zdotc`/`zdotu` results
+  used internally and small scratch arrays are reused instead. `ztrevc3` is
+  25% faster at N = 200, `zgees` 7% and `zgeev` 5% faster at N = 100, and
+  other complex drivers 1–2% faster. Results are unchanged.
+- `dlaqr0`, `dlaqr2`, `dlaqr4`, `dlaqr5`, `dtrexc`, `dlaexc`, `dlansf`,
+  `zlansf`, `dsapps`: index arrays directly instead of through helper
+  functions. `dhseqr` (and through it `dgees`, `dgeev`) is 1.8 to 5.4 times
+  as fast for N = 400 down to 100 (27 ms to 5 ms at N = 100), `dlansf` 41%
+  faster and `zlansf` 33% faster at N = 1000 and 500. Results are unchanged.
+- `zlaqr5`, `dsbgst`, `zhbgst`: index arrays directly instead of through
+  helper functions; `zlaqr5` no longer allocates an array for every element
+  it reads. `zhseqr` (and through it `zgees`, `zgeev`) is 20–36% faster for
+  N = 200 down to 100, `dsbgst` about 5% faster. Results are unchanged.
+- Complex routines no longer allocate a new `Float64Array` view each time they
+  read a whole complex array, and `zlarfg`, `zlarfgp`, `zlahqr` no longer build
+  a new complex number for every vector they scale. `zhseqr` (and through it
+  `zgees`, `zgeev`) is 22–41% faster for N = 200 down to 100, `zhbgst` 35%
+  faster. Results are unchanged.
+- `dlasq2`, `dlasq3`, `dlasq4`, `dlasq5`, `dlasq6` (and through them
+  `dlasq1`): about twice as fast; `dlasq1` with N = 1000 went from 39 ms to
+  19 ms. Results are unchanged.
+
+## [0.1.1] - 2026-12-08
+
+### Changed
+
+- `dtrmv`, `dtrsv`: results now match reference BLAS bit for bit for every
+  `uplo`, `trans`, `diag` and storage layout; before, they could differ from
+  it in the last bits, including the sign of a zero result, and column-major
+  and row-major storage of the same matrix could give different bits.
+- `dgemv`, `zgemv`: results now match reference BLAS bit for bit in every
+  storage layout, with and without a transpose; before, they could differ
+  from it in the last bits (except `dgemv`'s transpose of column-major `A`
+  and `zgemv` with column-major `A`), and a row-major transpose could
+  overflow where the reference's sum cancels first. A row-major transpose
+  is also 6 to 9% faster at order 2048.
+- `zgemm`: results now match reference BLAS bit for bit for every
+  `transa`/`transb`, `alpha`/`beta` and storage layout; before, they could
+  differ from it in the last bits, and with `transa = 'no-transpose'` and
+  `K = 0` a zero result could have the wrong sign. With
+  `transa = 'no-transpose'` it is also 9 to 14% faster at order 512.
+- `dsyrk`, `zherk`, `zher2k`: results now match reference BLAS bit for bit
+  on every branch, signed zeros included (for `zherk`'s conjugate transpose,
+  in the reference-exact mode); before, they could differ from it in the
+  last bits, and a zero result could have the wrong sign when `A` held
+  zeros or `beta = 0`. With `trans = 'no-transpose'`, `dsyrk` and `zher2k`
+  are faster at large orders (`dsyrk` about 2x at order 2048, `zher2k` up
+  to 4x for row-major `C` at order 512); `dsyrk` is up to 11% slower at
+  order 64, and both are up to about 20% slower at order 8.
+- `zhemv`, `dsymv`: results now match reference BLAS bit for bit for both
+  `uplo` values in every storage layout; before, they could differ from it
+  in the last bits (`dsymv` with row-major `A` ran the other triangle's
+  summation order). `zhemv` is 1 to 2% slower.
+- `dgemm`: results now match reference BLAS bit for bit for every
+  `transa`/`transb` combination and storage layout; before, results with
+  `transa = 'no-transpose'`, or with a transpose and `K > 256`, could differ
+  from it in the last bits. At order 8 without a transpose it is about 16%
+  slower.
+- `dsymm`, `zhemm`: results now match reference BLAS bit for bit for every
+  `side` and `uplo` in every storage layout; before, they could differ from
+  it in the last bits. `dsymm` is 5 to 7% slower at order 64 and up to 20%
+  slower at order 8 with `side = 'right'`.
+- `dtrmm`, `ztrmm`: results now match reference BLAS bit for bit for every
+  `side`, `uplo`, `transa` and `diag` in every storage layout, signed zeros
+  included; before, they could differ from it in the last bits, and a zero
+  result could have the wrong sign. Both are up to about 13% (`ztrmm` left
+  without a transpose: 24%) slower at order 8.
+- `dtrsm`, `ztrsm`: results now match reference BLAS bit for bit on every
+  branch except `dtrsm` with (`side = 'left'`, `uplo = 'lower'`,
+  `transa = 'transpose'`) or (`side = 'right'`, `uplo = 'lower'`,
+  `transa = 'no-transpose'`), and `ztrsm` with (`side = 'left'`,
+  `uplo = 'lower'`, a transpose) or (`side = 'right'`, `uplo = 'lower'`,
+  `transa = 'no-transpose'`), where nonzero results can still differ in the
+  last bits; zero results match the reference's sign on every branch.
+  Before, results could differ in the last bits and in the sign of a zero.
+  With `side = 'right'` and a transpose both are up to about 17% slower at
+  order 8.
+- **Breaking:** `zlaswp` takes the same arguments as `dlaswp`, in the
+  same order and with the same meaning: `zlaswp( order, N, A, LDA, k1, k2,
+  inck, IPIV, strideIPIV )` and `zlaswp.strided( N, A, strideA1, strideA2,
+  offsetA, k1, k2, inck, IPIV, strideIPIV, offsetIPIV )`, with the direction
+  `inck` before `IPIV` (it was last, named `incx`). As in `dlaswp`,
+  `k1 <= k2` for both directions, the pivot for row `k` is at
+  `IPIV[ offsetIPIV + k*strideIPIV ]`, and `inck = 0` applies the pivots
+  in order where it was a no-op.
+- **Breaking:** `dlamrg` returns 0-based indices in `INDEX`, as its
+  documentation said; it returned the reference's 1-based ones. The
+  `IDX` workspace of `dlasd2` and `dlasd7`, which holds `dlamrg`'s output,
+  is one lower in entries 2 to N accordingly; their results are unchanged.
+- `dasum`, `dzasum`, `idamax` and `izamax`: a negative stride now walks
+  the vector, as in stdlib, instead of returning `0` (`dasum`, `dzasum`) or
+  `-1` (`idamax`, `izamax`) as reference BLAS does; a zero stride uses the
+  one element `N` times. Results for positive strides are unchanged.
+
+### Fixed
+
 - `dsyr2k`: a zero result could have the wrong sign: with
   `trans = 'transpose'` and `beta = 0`, a `-0` came out as `+0`; with
   `trans = 'no-transpose'`, a `-0` could come out as `+0` or the reverse.
@@ -412,7 +445,6 @@ an entry: [docs/changelog.md](docs/changelog.md).
   example `dlangt( 'frobenius', ... )`).
 - `dlarrd` with `range = 'index'` and `offsetIBLOCK > 0` could overwrite
   the element just before `IBLOCK` with `0`.
-
 - `dsteqr` and `zsteqr`, and through them `dsyev`, `dstev`, `dsbev`,
   `dspev`, `dpteqr`, `zheev`, `zhbev`, `zhpev` and the other symmetric and
   Hermitian eigensolvers that call them: when two adjacent diagonal entries
@@ -527,28 +559,3 @@ an entry: [docs/changelog.md](docs/changelog.md).
   does. Results that were one ulp off now match; through the norm, `ztrsyl`
   with a nearly singular system (`info = 1`) could return a solution that
   differed from the reference by several percent.
-
-### Performance
-
-- Complex routines no longer allocate a `Complex128` or a small
-  `Complex128Array` on every call: scalar arguments, `zdotc`/`zdotu` results
-  used internally and small scratch arrays are reused instead. `ztrevc3` is
-  25% faster at N = 200, `zgees` 7% and `zgeev` 5% faster at N = 100, and
-  other complex drivers 1–2% faster. Results are unchanged.
-- `dlaqr0`, `dlaqr2`, `dlaqr4`, `dlaqr5`, `dtrexc`, `dlaexc`, `dlansf`,
-  `zlansf`, `dsapps`: index arrays directly instead of through helper
-  functions. `dhseqr` (and through it `dgees`, `dgeev`) is 1.8 to 5.4 times
-  as fast for N = 400 down to 100 (27 ms to 5 ms at N = 100), `dlansf` 41%
-  faster and `zlansf` 33% faster at N = 1000 and 500. Results are unchanged.
-- `zlaqr5`, `dsbgst`, `zhbgst`: index arrays directly instead of through
-  helper functions; `zlaqr5` no longer allocates an array for every element
-  it reads. `zhseqr` (and through it `zgees`, `zgeev`) is 20–36% faster for
-  N = 200 down to 100, `dsbgst` about 5% faster. Results are unchanged.
-- Complex routines no longer allocate a new `Float64Array` view each time they
-  read a whole complex array, and `zlarfg`, `zlarfgp`, `zlahqr` no longer build
-  a new complex number for every vector they scale. `zhseqr` (and through it
-  `zgees`, `zgeev`) is 22–41% faster for N = 200 down to 100, `zhbgst` 35%
-  faster. Results are unchanged.
-- `dlasq2`, `dlasq3`, `dlasq4`, `dlasq5`, `dlasq6` (and through them
-  `dlasq1`): about twice as fast; `dlasq1` with N = 1000 went from 39 ms to
-  19 ms. Results are unchanged.

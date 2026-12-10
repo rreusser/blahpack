@@ -488,6 +488,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
   helper functions; `zlaqr5` no longer allocates an array for every element
   it reads. `zhseqr` (and through it `zgees`, `zgeev`) is 20–36% faster for
   N = 200 down to 100, `dsbgst` about 5% faster. Results are unchanged.
+- Complex routines no longer allocate a new `Float64Array` view each time they
+  read a whole complex array, and `zlarfg`, `zlarfgp`, `zlahqr` no longer build
+  a new complex number for every vector they scale. `zhseqr` (and through it
+  `zgees`, `zgeev`) is 22–41% faster for N = 200 down to 100, `zhbgst` 35%
+  faster. Results are unchanged.
 - `dlasq2`, `dlasq3`, `dlasq4`, `dlasq5`, `dlasq6` (and through them
   `dlasq1`): about twice as fast; `dlasq1` with N = 1000 went from 39 ms to
   19 ms. Results are unchanged.

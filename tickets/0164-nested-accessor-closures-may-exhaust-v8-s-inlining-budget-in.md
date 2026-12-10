@@ -34,7 +34,8 @@ TurboFan inlines a callee of at most 27 bytes of bytecode unconditionally and sp
   - `zlaqr5` (the sweep inside `zhseqr`) `cget( v, s1, s2, o, i, j )` (30 sites) returns a new `[ re, im ]` array on every call, inside the bulge-chase update loops; `cset( v, s1, s2, o, i, j, re, im )` 36 sites. The allocation likely costs more than the call.
   - Packed-storage offsets `ilow`/`iupp` in `dsptrf` (13), `zsptrf` (9), `zhptrf` (22), and `diagIP` in `dlatps` (4): few calls, outside inner loops; low priority.
   - Not index helpers: about 60 complex modules define `cabs1( v, idx )` / `cabs( v, idx )` value helpers that take an already computed index (one expression, under V8's 27-byte inline limit); `zlanhf` `cabs` has 56 sites like zlansf's `cab` did.
-- Still open: the helpers above. Nothing yet stops a new module from adding an index accessor.
+- 2026-12-10: converted `dsbgst`/`zhbgst` `idx2` (codemod, new 0-based mode: `bA` when both index arguments end in ` - 1`, else `oA`) and `zlaqr5` `cget`/`cset` (one-off: `cget` results became `xR`/`xI` scalar snapshots). Medians of 5 against the previous commit, bit-identical: zhseqr schur N=100 26.7 → 17.1 ms, N=200 140.2 → 112.4 ms; dsbgst N=300 ka=12 kb=6 5.89 → 5.62 ms; zhbgst 14.4 → 14.5 ms (no change).
+- Still open: the packed-offset helpers (`ilow`/`iupp`/`diagIP`, low priority) and `zlanhf`'s `cabs` (56 sites). Nothing yet stops a new module from adding an index accessor.
 
 ## Reproduce
 

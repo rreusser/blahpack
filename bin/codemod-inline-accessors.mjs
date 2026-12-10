@@ -23,6 +23,8 @@
 //   declaration the codemod adds `const bX = oX - s1 - s2;` once per
 //   (strides, offset) set, and rewrites each call to `A[ bX + ( i * s1 ) + ( j * s2 ) ]`,
 //   `A[ ... ] = val;` or `bX + ...`. The helper and its JSDoc are removed.
+//   A 0-based helper, `o + ( i * s1 ) + ( j * s2 )`, uses `bX` with the
+//   ` - 1` dropped when both index arguments end in ` - 1`, and `oX` otherwise.
 //
 // Every index stays an exact integer, so results are bit-identical.
 
@@ -231,6 +233,23 @@ function linearCall( lin, base, args ) {
 }
 
 // Module-level helper taking ( [A,] s1, s2, o, i, j[, val] ); see the header.
+// `e - 1` at the top level of a sum (no lower-precedence operator): `e`; else null.
+function minusOne( a ) {
+	var m = /^(.*\S) - 1$/.exec( a );
+	var depth = 0;
+	var k;
+	if ( !m || /[?:<>=|&,]/.test( m[ 1 ] ) ) {
+		return null;
+	}
+	for ( k = 0; k < m[ 1 ].length; k++ ) {
+		depth += ( m[ 1 ][ k ] === '(' || m[ 1 ][ k ] === '[' ) ? 1 : ( m[ 1 ][ k ] === ')' || m[ 1 ][ k ] === ']' ) ? -1 : 0;
+		if ( depth < 0 ) {
+			return null;
+		}
+	}
+	return ( depth === 0 && !/^-/.test( m[ 1 ] ) ) ? m[ 1 ] : null;
+}
+
 function helper( text, name ) {
 	var defRe = new RegExp( '(\\n/\\*\\*(?:(?!\\*/)[\\s\\S])*\\*/)?\\nfunction ' + name + '\\(\\s*([^)]*?)\\s*\\)\\s*\\{\\s*(return\\s+)?([^;]+);\\s*\\}\\n' );
 	var m = defRe.exec( text );
@@ -247,6 +266,10 @@ function helper( text, name ) {
 	var args;
 	var expr;
 	var key;
+	var ia;
+	var ja;
+	var useBase;
+	var zero;
 	var t;
 	if ( !m ) {
 		throw new Error( FILE + ': no single-statement module-level function `' + name + '`' );
@@ -254,8 +277,14 @@ function helper( text, name ) {
 	params = m[ 2 ].split( /\s*,\s*/ );
 	body = m[ 4 ].replace( /\s+/g, '' );
 	t = /^(?:(\w+)\[)?(\w+)\+\(?\((\w+)-1\)\*(\w+)\)?\+\(?\((\w+)-1\)\*(\w+)\)?(?:\])?(?:=(\w+))?$/.exec( body );
+	zero = false;
 	if ( !t ) {
-		throw new Error( FILE + ': `' + name + '` is not a 1-based linear index helper' );
+		// 0-based: off + ( i * s1 ) + ( j * s2 )
+		t = /^(?:(\w+)\[)?(\w+)\+\(?(\w+)\*(\w+)\)?\+\(?(\w+)\*(\w+)\)?(?:\])?(?:=(\w+))?$/.exec( body );
+		zero = true;
+	}
+	if ( !t ) {
+		throw new Error( FILE + ': `' + name + '` is not a linear index helper' );
 	}
 	shape = {
 		'arr': t[ 1 ] ? params.indexOf( t[ 1 ] ) : -1,
@@ -292,10 +321,25 @@ function helper( text, name ) {
 				'off': args[ shape.off ]
 			};
 		}
-		expr = bases[ key ].name + [ [ shape.i, shape.s1 ], [ shape.j, shape.s2 ] ].map( function term( p ) {
-			var a = args[ p[ 0 ] ];
+		// A 0-based helper whose two index arguments both end in ` - 1` uses
+		// the 1-based base with the ` - 1` dropped; otherwise the offset itself.
+		ia = args[ shape.i ];
+		ja = args[ shape.j ];
+		useBase = !zero || ( minusOne( ia ) !== null && minusOne( ja ) !== null );
+		if ( zero && useBase ) {
+			ia = minusOne( ia );
+			ja = minusOne( ja );
+		}
+		expr = ( useBase ? bases[ key ].name : args[ shape.off ] ) + [ [ ia, shape.s1 ], [ ja, shape.s2 ] ].map( function term( p ) {
+			var a = p[ 0 ];
+			if ( !useBase && a === '0' ) {
+				return '';
+			}
 			return ( a === '1' ) ? ' + ' + args[ p[ 1 ] ] : ' + ( ' + paren( a ) + ' * ' + args[ p[ 1 ] ] + ' )';
 		}).join( '' );
+		if ( useBase ) {
+			bases[ key ].used = true;
+		}
 		if ( shape.arr >= 0 ) {
 			expr = args[ shape.arr ] + '[ ' + expr + ' ]';
 		}
@@ -312,8 +356,19 @@ function helper( text, name ) {
 	text = out + text.slice( last );
 	Object.keys( bases ).forEach( function declare( k ) {
 		var b = bases[ k ];
-		var decl = new RegExp( '\\n(\\t+)const ' + b.off + ' = [^;]+;\\n' ).exec( text );
-		if ( !decl ) {
+		var decl;
+		if ( !b.used ) {
+			return;
+		}
+		// After the last of the offset's and strides' declarations (when declared here).
+		decl = null;
+		[ b.off, b.s1, b.s2 ].forEach( function find( v ) {
+			var d = new RegExp( '\\n(\\t+)(?:const|let|var) ' + v + ' = [^;]+;\\n' ).exec( text );
+			if ( d && ( !decl || d.index > decl.index ) ) {
+				decl = d;
+			}
+		});
+		if ( !decl || !new RegExp( 'const ' + b.off + ' = ' ).test( text ) ) {
 			throw new Error( FILE + ': no `const ' + b.off + '` declaration' );
 		}
 		if ( new RegExp( 'const ' + b.name + ' = ' ).test( text ) ) {

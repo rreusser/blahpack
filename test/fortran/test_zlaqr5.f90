@@ -18,6 +18,8 @@ program test_zlaqr5
   integer :: iloz, ihiz, ldh, ldz, ldv, ldu, ldwv, ldwh, nh, nv
   integer :: i, j, icase, ip
   character(len=32) :: tname
+  logical :: wt, wz
+  double precision :: tiny_sub, negz
 
   ldh = NMAX
   ldz = NMAX
@@ -452,6 +454,158 @@ program test_zlaqr5
     call print_int('n', n)
     call print_array('H', Hpk_r, 2*n*n)
     call print_array('Z', Zpk_r, 2*n*n)
+    call end_test()
+  end do
+
+  ! ============================================================
+  ! Mutant-gate cases (ticket 0164); inputs are printed (H0, Z0, S0)
+  ! along with the outputs. Entries are 0, +-1, 2, dyadic or tiny
+  ! (1e-300, 2^-60, the smallest subnormal), mostly with zero shifts.
+  ! gate_cover_*: the trash clear H(KTOP+2,KTOP), the bottom 2-by-2
+  ! deflation test and the replaced (recomputed) bulge.
+  ! collapse_keep / collapse_replace: a collapsed bulge whose fresh
+  ! reflector is rejected / accepted; either way H(K+3,K) ends +0.
+  ! bmp22_negzero: H(3,2) = (2^-51, -0) deflates at the bottom 2-by-2
+  ! reflection and is set to (+0, +0).
+  ! ============================================================
+  tiny_sub = transfer(1_8, 0.0d0)
+  negz = sign(0.0d0, -1.0d0)
+  do icase = 1, 5
+    H = (0.0d0, 0.0d0)
+    Z = (0.0d0, 0.0d0)
+    S = (0.0d0, 0.0d0)
+    V = (0.0d0, 0.0d0)
+    U = (0.0d0, 0.0d0)
+    WV = (0.0d0, 0.0d0)
+    WH = (0.0d0, 0.0d0)
+    select case (icase)
+    case (1)
+      tname = 'gate_cover_1'
+      n = 4; ktop = 1; kbot = 4; nshfts = 4; kacc22 = 1
+      wt = .TRUE.; wz = .TRUE.
+      iloz = 2; ihiz = 4; nh = 1; nv = 4
+      H(2,1) = dcmplx(2.5d-1, 0.0d0)
+      H(3,1) = dcmplx(6.25d-1, 1.25d-1)
+      H(1,2) = dcmplx(5d-1, 1d0)
+      H(3,2) = dcmplx(-1d-300, 0.0d0)
+      H(1,3) = dcmplx(5d-1, -2d0)
+      H(4,3) = dcmplx(0.0d0, -tiny_sub)
+      H(2,4) = dcmplx(0.0d0, -8.75d-1)
+      H(3,4) = dcmplx(-1.1102230246251565d-16, -5d-1)
+      Z(1,1) = dcmplx(1d0, 0.0d0)
+      Z(2,2) = dcmplx(1d0, 0.0d0)
+      Z(3,3) = dcmplx(1d0, 0.0d0)
+      Z(4,4) = dcmplx(1d0, 0.0d0)
+      S(1) = dcmplx(0.0d0, 5d-1)
+      S(2) = dcmplx(0.0d0, -1.25d-1)
+      S(3) = dcmplx(0.0d0, 5d-1)
+    case (2)
+      tname = 'gate_cover_2'
+      n = 5; ktop = 1; kbot = 5; nshfts = 2; kacc22 = 0
+      wt = .FALSE.; wz = .TRUE.
+      iloz = 1; ihiz = 5; nh = 5; nv = 2
+      H(3,2) = dcmplx(-1d0, 2d0)
+      H(3,3) = dcmplx(1d0, 0.0d0)
+      H(4,3) = dcmplx(-8.673617379884035d-19, 0.0d0)
+      H(1,4) = dcmplx(-2d0, 5d-1)
+      H(2,4) = dcmplx(0.0d0, -1d-300)
+      H(5,4) = dcmplx(-tiny_sub, 0.0d0)
+      H(1,5) = dcmplx(tiny_sub, 0.0d0)
+      H(3,5) = dcmplx(1.1102230246251565d-16, 2d0)
+      H(4,5) = dcmplx(2d0, 0.0d0)
+      H(5,5) = dcmplx(-7.5d-1, 0.0d0)
+      Z(1,1) = dcmplx(1d0, 0.0d0)
+      Z(2,2) = dcmplx(1d0, 0.0d0)
+      Z(3,3) = dcmplx(1d0, 0.0d0)
+      Z(4,4) = dcmplx(1d0, 0.0d0)
+      Z(5,5) = dcmplx(1d0, 0.0d0)
+      S(1) = dcmplx(-2d0, 0.0d0)
+    case (3)
+      tname = 'collapse_keep'
+      n = 4; ktop = 1; kbot = 4; nshfts = 2; kacc22 = 0
+      wt = .TRUE.; wz = .TRUE.
+      iloz = 1; ihiz = 4; nh = 1; nv = 2
+      H(2,1) = dcmplx(1.25d-1, 5d-1)
+      H(1,2) = dcmplx(2d0, -5d-1)
+      H(3,2) = dcmplx(-tiny_sub, 0.0d0)
+      H(2,3) = dcmplx(-1d-20, 0.0d0)
+      H(4,3) = dcmplx(-2d0, 0.0d0)
+      H(1,4) = dcmplx(-6.25d-1, 0.0d0)
+      H(2,4) = dcmplx(3.75d-1, 0.0d0)
+      H(3,4) = dcmplx(-2d0, 0.0d0)
+      Z(1,1) = dcmplx(1d0, 0.0d0)
+      Z(2,2) = dcmplx(1d0, 0.0d0)
+      Z(3,3) = dcmplx(1d0, 0.0d0)
+      Z(4,4) = dcmplx(1d0, 0.0d0)
+    case (4)
+      tname = 'collapse_replace'
+      n = 4; ktop = 1; kbot = 4; nshfts = 2; kacc22 = 0
+      wt = .FALSE.; wz = .TRUE.
+      iloz = 1; ihiz = 3; nh = 1; nv = 2
+      H(3,1) = dcmplx(5d-1, -1d0)
+      H(1,3) = dcmplx(-8.673617379884035d-19, 0.0d0)
+      H(4,3) = dcmplx(5d-1, 0.0d0)
+      Z(1,1) = dcmplx(1d0, 0.0d0)
+      Z(2,2) = dcmplx(1d0, 0.0d0)
+      Z(3,3) = dcmplx(1d0, 0.0d0)
+      Z(4,4) = dcmplx(1d0, 0.0d0)
+      S(1) = dcmplx(8.75d-1, -3.75d-1)
+    case (5)
+      tname = 'bmp22_negzero'
+      n = 4; ktop = 1; kbot = 4; nshfts = 2; kacc22 = 0
+      wt = .TRUE.; wz = .TRUE.
+      iloz = 1; ihiz = 4; nh = 4; nv = 4
+      H(1,1) = dcmplx(1d0, 0.0d0)
+      H(1,2) = dcmplx(1.5d0, 2.5d-1)
+      H(2,2) = dcmplx(1d0, 0.0d0)
+      H(3,2) = dcmplx(4.440892098500626d-16, negz)
+      H(1,3) = dcmplx(2d0, 5d-1)
+      H(2,3) = dcmplx(5d-1, 0.0d0)
+      H(3,3) = dcmplx(5d-1, 5d-1)
+      H(1,4) = dcmplx(1.25d0, 0.0d0)
+      H(2,4) = dcmplx(1.5d0, 5d-1)
+      H(3,4) = dcmplx(1.75d0, 2.5d-1)
+      H(4,4) = dcmplx(2d0, 0.0d0)
+      Z(1,1) = dcmplx(1d0, 0.0d0)
+      Z(2,2) = dcmplx(1d0, 0.0d0)
+      Z(3,3) = dcmplx(1d0, 0.0d0)
+      Z(4,4) = dcmplx(1d0, 0.0d0)
+      S(1) = dcmplx(1.5d0, 5d-1)
+      S(2) = dcmplx(1.5d0, -5d-1)
+    end select
+    do j = 1, n
+      do i = 1, n
+        Hpk((j-1)*n + i) = H(i,j)
+        Zpk((j-1)*n + i) = Z(i,j)
+      end do
+    end do
+    call begin_test(trim(tname))
+    call print_int('n', n)
+    call print_int('ktop', ktop)
+    call print_int('kbot', kbot)
+    call print_int('nshfts', nshfts)
+    call print_int('kacc22', kacc22)
+    call print_int('wantt', merge(1, 0, wt))
+    call print_int('wantz', merge(1, 0, wz))
+    call print_int('iloz', iloz)
+    call print_int('ihiz', ihiz)
+    call print_int('nh', nh)
+    call print_int('nv', nv)
+    call print_array('H0', Hpk_r, 2*n*n)
+    call print_array('Z0', Zpk_r, 2*n*n)
+    call print_array('S0', S_r, 2*nshfts)
+    call ZLAQR5(wt, wz, kacc22, n, ktop, kbot, nshfts, S, &
+                 H, ldh, iloz, ihiz, Z, ldz, V, ldv, U, ldu, nv, &
+                 WV, ldwv, nh, WH, ldwh)
+    do j = 1, n
+      do i = 1, n
+        Hpk((j-1)*n + i) = H(i,j)
+        Zpk((j-1)*n + i) = Z(i,j)
+      end do
+    end do
+    call print_array('H', Hpk_r, 2*n*n)
+    call print_array('Z', Zpk_r, 2*n*n)
+    call print_array('S', S_r, 2*nshfts)
     call end_test()
   end do
 

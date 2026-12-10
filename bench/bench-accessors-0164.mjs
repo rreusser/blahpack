@@ -181,6 +181,9 @@ async function run() {
 	var dlansf = await load( 'lapack', 'dlansf' );
 	var zlansf = await load( 'lapack', 'zlansf' );
 	var dsapps = await load( 'arpack', 'dsapps' );
+	var zhseqr = await load( 'lapack', 'zhseqr' );
+	var dsbgst = await load( 'lapack', 'dsbgst' );
+	var zhbgst = await load( 'lapack', 'zhbgst' );
 	var Complex128Array = ( await import( '@stdlib/array/complex128/lib/index.js' ) ).default;
 	var cases = [];
 	var out = [];
@@ -335,6 +338,89 @@ async function run() {
 						dsapps( n, kev, np, shift, 1, 0, V, 1, n, 0, H, 1, m, 0, R, 1, 0, Q, 1, m, 0, workd, 1, 0 );
 					},
 					'outputs': [ V, H, R, Q ]
+				};
+			}
+		});
+	});
+
+	// zhseqr: complex Schur form; sweeps run zlaqr5.
+	[ 100, 200 ].forEach( function each( N ) {
+		cases.push({
+			'name': 'zhseqr schur N=' + N,
+			'budget': 1500,
+			'setup': function setup() {
+				var H0 = new Complex128Array( N * N );
+				var h0 = new Float64Array( H0.buffer );
+				var Hb = new Float64Array( hessenberg( N, N ).buffer );
+				var im = hessenberg( N, N + 1 );
+				var H = new Complex128Array( N * N );
+				var Z = new Complex128Array( N * N );
+				var w = new Complex128Array( N );
+				var work = new Complex128Array( N * N );
+				var j;
+				for ( j = 0; j < N * N; j++ ) {
+					h0[ 2 * j ] = Hb[ j ];
+					h0[ ( 2 * j ) + 1 ] = im[ j ];
+				}
+				return {
+					'fn': function fn() {
+						H.set( H0 );
+						zhseqr( 'schur', 'initialize', N, 1, N, H, 1, N, 0, w, 1, 0, Z, 1, N, 0, work, 1, 0 );
+					},
+					'outputs': [ new Float64Array( H.buffer ), new Float64Array( Z.buffer ), new Float64Array( w.buffer ) ]
+				};
+			}
+		});
+	});
+
+	// dsbgst / zhbgst: reduce a banded definite pencil to standard form
+	// (vect = 'update', so X is formed too).
+	[ [ 'dsbgst', 300, 12, 6 ], [ 'zhbgst', 300, 12, 6 ] ].forEach( function each( p ) {
+		var cx = ( p[ 0 ] === 'zhbgst' );
+		var N = p[ 1 ];
+		var ka = p[ 2 ];
+		var kb = p[ 3 ];
+		cases.push({
+			'name': p[ 0 ] + ' N=' + N + ' ka=' + ka + ' kb=' + kb,
+			'budget': 1500,
+			'setup': function setup() {
+				var r = rng( N + ka );
+				var w = cx ? 2 : 1;
+				var A0 = new Float64Array( w * ( ka + 1 ) * N );
+				var B0 = new Float64Array( w * ( kb + 1 ) * N );
+				var A = new Float64Array( A0.length );
+				var B = new Float64Array( B0.length );
+				var X = new Float64Array( w * N * N );
+				var work = new Float64Array( 2 * N * w );
+				var rwork = new Float64Array( N );
+				var j;
+				var i;
+				// Upper band storage: diagonal in row ka (kb); real diagonals.
+				for ( j = 0; j < N; j++ ) {
+					for ( i = 0; i <= ka; i++ ) {
+						A0[ w * ( i + ( j * ( ka + 1 ) ) ) ] = ( i === ka ) ? 4.0 + r() : r() - 0.5;
+						if ( cx && i !== ka ) {
+							A0[ ( w * ( i + ( j * ( ka + 1 ) ) ) ) + 1 ] = r() - 0.5;
+						}
+					}
+					for ( i = 0; i <= kb; i++ ) {
+						B0[ w * ( i + ( j * ( kb + 1 ) ) ) ] = ( i === kb ) ? 2.0 + r() : 0.1 * ( r() - 0.5 );
+						if ( cx && i !== kb ) {
+							B0[ ( w * ( i + ( j * ( kb + 1 ) ) ) ) + 1 ] = 0.1 * ( r() - 0.5 );
+						}
+					}
+				}
+				return {
+					'fn': function fn() {
+						A.set( A0 );
+						B.set( B0 );
+						if ( cx ) {
+							zhbgst( 'update', 'upper', N, ka, kb, new Complex128Array( A.buffer ), 1, ka + 1, 0, new Complex128Array( B.buffer ), 1, kb + 1, 0, new Complex128Array( X.buffer ), 1, N, 0, new Complex128Array( work.buffer ), 1, 0, rwork, 1, 0 );
+						} else {
+							dsbgst( 'update', 'upper', N, ka, kb, A, 1, ka + 1, 0, B, 1, kb + 1, 0, X, 1, N, 0, work, 1, 0 );
+						}
+					},
+					'outputs': [ A, B, X ]
 				};
 			}
 		});

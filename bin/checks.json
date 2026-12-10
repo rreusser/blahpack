@@ -346,6 +346,9 @@
 		"bin/value-mutants.mjs": {
 			"kind": "gate"
 		},
+		"bin/wrapper-lengths.mjs": {
+			"kind": "gate"
+		},
 		"bin/workspace-guard-loader.mjs": {
 			"kind": "part",
 			"of": "bin/workspace-guard.mjs"

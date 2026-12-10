@@ -8,7 +8,7 @@ of a `base.js` function (CONVENTIONS X11).
 Building a scalar argument with `new Complex128( tauR, -tauI )`, or one-element
 scratch with `new Complex128Array( 1 )`, is a heap allocation on every call,
 and these sites often sit inside loops. Removing them (ticket 0170) made
-`ztrevc3` about 24% faster and `zgees` and `zgeev` about 4% faster, with
+`ztrevc3` 25% faster, `zgees` 14% and `zgeev` 5% faster, with
 bit-identical results. Use a module-level object instead and set its parts
 just before the call that reads it:
 

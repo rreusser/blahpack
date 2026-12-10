@@ -24,6 +24,10 @@
 			"kind": "tool",
 			"why": "codemod: replaces per-call Complex128 arguments and small Complex128Array scratch in base.js with module-level objects (ticket 0170); lint:no-per-call-complex-alloc and bin/check-complex-scalars.mjs check the result"
 		},
+		"bin/codemod-complex-tidy.mjs": {
+			"kind": "tool",
+			"why": "codemod: after codemod-complex-scalars/codemod-zdot-assign, turns constant scalar arguments into module constants and real ones into RSCALAR, and drops dead DOT stores and +0 part writes (ticket 0170); bit-identical, checked by the modules tests"
+		},
 		"bin/codemod-zdot-assign.mjs": {
 			"kind": "tool",
 			"why": "codemod: rewrites internal zdotc/zdotu callers to the non-allocating zdotcAssign/zdotuAssign (ticket 0170); lint:no-per-call-complex-alloc checks the result"

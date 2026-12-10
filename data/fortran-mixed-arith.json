@@ -4790,6 +4790,13 @@
 			"text": "A11 = A( K, K ) + SGN*B( L, L )"
 		},
 		{
+			"line": 282,
+			"kinds": [
+				"kmul"
+			],
+			"text": "X11 = ZLADIV( VEC*DCMPLX( SCALOC ), A11 )"
+		},
+		{
 			"line": 314,
 			"kinds": [
 				"mul"
@@ -4802,6 +4809,13 @@
 				"mul"
 			],
 			"text": "A11 = DCONJG( A( K, K ) ) + SGN*B( L, L )"
+		},
+		{
+			"line": 330,
+			"kinds": [
+				"kmul"
+			],
+			"text": "X11 = ZLADIV( VEC*DCMPLX( SCALOC ), A11 )"
 		},
 		{
 			"line": 366,
@@ -4818,6 +4832,13 @@
 			"text": "A11 = DCONJG( A( K, K )+SGN*B( L, L ) )"
 		},
 		{
+			"line": 382,
+			"kinds": [
+				"kmul"
+			],
+			"text": "X11 = ZLADIV( VEC*DCMPLX( SCALOC ), A11 )"
+		},
+		{
 			"line": 416,
 			"kinds": [
 				"mul"
@@ -4830,6 +4851,13 @@
 				"mul"
 			],
 			"text": "A11 = A( K, K ) + SGN*DCONJG( B( L, L ) )"
+		},
+		{
+			"line": 432,
+			"kinds": [
+				"kmul"
+			],
+			"text": "X11 = ZLADIV( VEC*DCMPLX( SCALOC ), A11 )"
 		}
 	],
 	"zunbdb5": [

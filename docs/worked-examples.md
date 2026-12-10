@@ -28,6 +28,8 @@ Pilots: [`dgesv`](../lib/lapack/dgesv/docs/worked-example.md),
   write an exact `0`, never `~0` (which accepts anything below 0.5). Complex
   values are written `1-2i`, `~0.70711+0.70711i` or `3i` (`~` covers both
   parts) and match the `Complex128` that `ndarray2array` and `.get()` return.
+  A complex result with a zero imaginary part is still written as complex
+  (`~0.8165+0i`): a real-looking value does not match it.
 
 ## Format
 
@@ -75,20 +77,20 @@ Tier 1, a full worked example:
 | `dgtsv` ✓ | 1D Poisson / steady heat, $-u'' = f$ |
 | `dptsv` ✓ | cubic-spline second derivatives |
 | `dgels` ✓ | least-squares polynomial fit |
-| `dgetrf` | $PA = LU$; determinant from the diagonal and pivot sign |
+| `dgetrf` ✓ | $PA = LU$; determinant from the diagonal and pivot sign |
 | `dpotrf` ✓ | $A = LL^\mathsf{T}$: SPD test, correlated Gaussian samples |
-| `dgeqrf` + `dorgqr` | orthonormal basis of a column set |
-| `dgecon` | Hilbert matrix condition number |
+| `dgeqrf` + `dorgqr` ✓ | orthonormal basis of a column set |
+| `dgecon` ✓ | Hilbert matrix condition number |
 | `dsyev` ✓ | principal axes of a covariance matrix |
 | `dstev` ✓ | string modes / discrete Laplacian |
 | `dsygv` ✓ | mass–spring modes, $Kx = \omega^2 Mx$ |
-| `dgeev` | Markov chain stationary distribution; rotation's conjugate pair |
+| `dgeev` ✓ | Markov chain stationary distribution; rotation's conjugate pair |
 | `dggev` ✓ | damped oscillator; massless limit, $\beta = 0$ |
-| `dgees` | Schur form $A = QTQ^\mathsf{T}$ |
+| `dgees` ✓ | Schur form $A = QTQ^\mathsf{T}$ |
 | `dgesvd` ✓ | low-rank approximation; numerical rank |
 | `dsband`, `dsaupd`/`dseupd` | a few eigenvalues of a large sparse operator (layout API; the reverse-communication loop) |
-| `zgesv` | AC circuit with complex impedances |
-| `zheev` | Hermitian 2×2 (spin Hamiltonian) |
+| `zgesv` ✓ | AC circuit with complex impedances |
+| `zheev` ✓ | Hermitian 2×2 (spin Hamiltonian) |
 
 Tier 2, a short example (a few lines and one sentence): `ddot`, `daxpy`,
 `dscal`, `dnrm2`, `idamax`, `dasum`, `drotg`/`drot`, `dgemv`, `dgemm`,

@@ -70,6 +70,10 @@ var SOURCE_RULES = {
 	// { re, im } scalars and scratch instead (X11, ticket 0170).
 	'no-per-call-complex-alloc': 'error',
 
+	// No per-call small Float64Array/Int32Array in base.js: module-level
+	// scratch instead (X12, ticket 0171).
+	'no-per-call-scratch-alloc': 'error',
+
 	// Every Fortran SIGN( A, B ) is util.copysign( A, B ), which follows the sign bit of B
 	// as gfortran does; hand-written forms take -0 (or +0) as the wrong sign (ticket 0153).
 	'fortran-sign-copysign': 'error',

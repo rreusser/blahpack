@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
-* Rewrites internal callers of zdotc/zdotu to the non-allocating zdotcAssign/zdotuAssign forms.
+* Rewrites internal callers of zdotc/zdotu to the non-allocating zdotcAssign/zdotuAssign forms (ticket 0170).
 *
 *   v = zdotc( args );   ...real( v )...imag( v )...   ->   zdotcAssign( args, DOT, 0 ); vR = DOT[ 0 ]; vI = DOT[ 1 ];   ...vR...vI...
 *   x = real( zdotc( args ) );                          ->   zdotcAssign( args, DOT, 0 ); x = DOT[ 0 ];

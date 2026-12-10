@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
-* Removes per-call `new Complex128( re, im )` from base.js functions (ticket 0171):
+* Removes per-call `new Complex128( re, im )` from base.js functions (ticket 0170):
 *
 *   1. A direct argument of an imported routine:     zscal( n, new Complex128( a, b ), ... );
 *        -> SCALAR.re = a; SCALAR.im = b; zscal( n, SCALAR, ... );           (SCALAR2, ... for a second argument)

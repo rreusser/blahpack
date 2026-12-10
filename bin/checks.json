@@ -17,6 +17,17 @@
 		"bin/break-mutants.mjs": {
 			"kind": "gate"
 		},
+		"bin/check-complex-scalars.mjs": {
+			"kind": "gate"
+		},
+		"bin/codemod-complex-scalars.mjs": {
+			"kind": "tool",
+			"why": "codemod: replaces per-call Complex128 arguments and small Complex128Array scratch in base.js with module-level objects (ticket 0170); lint:no-per-call-complex-alloc and bin/check-complex-scalars.mjs check the result"
+		},
+		"bin/codemod-zdot-assign.mjs": {
+			"kind": "tool",
+			"why": "codemod: rewrites internal zdotc/zdotu callers to the non-allocating zdotcAssign/zdotuAssign (ticket 0170); lint:no-per-call-complex-alloc checks the result"
+		},
 		"bin/minmax-sites-loader.mjs": {
 			"kind": "part",
 			"of": "bin/minmax-sites.mjs"

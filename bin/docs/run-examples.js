@@ -125,6 +125,7 @@ function instrument( code ) {
 	const out = [];
 	let claims = 0;
 	let prev = null; // name of the previous statement's value
+	let label = null; // how a failure names it (the statement, for `__v`)
 	for ( let i = 0; i < lines.length; i++ ) {
 		let line = lines[ i ];
 		let m = /^(.*?;)\s*\/\/\s*returns\s+(.+)$/.exec( line );
@@ -133,7 +134,7 @@ function instrument( code ) {
 			const d = /^\s*(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=/.exec( m[ 1 ] );
 			const stmt = d ? m[ 1 ] : '__v = ( ' + m[ 1 ].replace( /;\s*$/, '' ) + ' );';
 			out.push( stmt );
-			out.push( check( d ? d[ 1 ] : '__v', m[ 2 ], i ) );
+			out.push( check( d ? d[ 1 ] : '__v', m[ 2 ], i, d ? d[ 1 ] : m[ 1 ].replace( /;\s*$/, '' ).trim() ) );
 			claims += 1;
 			prev = null;
 			continue;
@@ -143,7 +144,7 @@ function instrument( code ) {
 			if ( !prev ) {
 				out.push( fail( 'a `// returns` with no statement before it', i ) );
 			} else {
-				out.push( check( prev, m[ 1 ], i ) );
+				out.push( check( prev, m[ 1 ], i, label ) );
 			}
 			claims += 1;
 			continue;
@@ -162,9 +163,11 @@ function instrument( code ) {
 		m = /^\s*(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=/.exec( line );
 		if ( m ) {
 			prev = m[ 1 ];
+			label = prev;
 		} else if ( /^\s*(?:var|let|const)\b/.test( line ) ) {
 			prev = null; // a destructuring declaration: claim its names with `// name => …`
 		} else if ( /;\s*$/.test( line ) && !/^\s*(import|export|return|throw|break|continue)\b/.test( line ) && !/^\s*[}\])]/.test( line ) ) {
+			label = line.replace( /;\s*$/, '' ).trim();
 			line = '__v = ( ' + line.replace( /;\s*$/, '' ) + ' );';
 			prev = '__v';
 		} else {
@@ -175,14 +178,16 @@ function instrument( code ) {
 	return { 'code': out.join( '\n' ), claims };
 }
 
-function check( expr, value, line ) {
+function check( expr, value, line, label ) {
 	let exp;
 	try {
 		exp = parseValue( value );
 	} catch ( err ) {
 		return fail( 'line ' + ( line + 1 ) + ': ' + err.message, line );
 	}
-	return '__check( ' + JSON.stringify( expr ) + ', () => ( ' + expr + ' ), ' + JSON.stringify( exp ) + ', ' + ( line + 1 ) + ' );';
+	// JSON has no Infinity: write it out as code.
+	const e = JSON.stringify( exp, ( k, v ) => ( ( v === Infinity || v === -Infinity ) ? String( v ) + '@INF' : v ) ).replace( /"(-?Infinity)@INF"/g, '$1' );
+	return '__check( ' + JSON.stringify( label || expr ) + ', () => ( ' + expr + ' ), ' + e + ', ' + ( line + 1 ) + ' );';
 }
 
 function fail( msg, line ) {

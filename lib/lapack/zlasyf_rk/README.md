@@ -42,7 +42,7 @@ Computes a partial factorization of a complex symmetric matrix using the bounded
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
 | `e` | `Complex128Array`<br><sub>length N</sub> | **out** · Output vector for 2x2 pivot off-diagonals |
 | ↳ `strideE` | `integer` | Stride length for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `W` | `Complex128Array`<br><sub>N × nb</sub> | **out** · Workspace matrix (`N x nb`) |
 | ↳ `LDW` | `PositiveInteger` | Leading dimension of `W` |
@@ -150,7 +150,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `e` | `Complex128Array`<br><sub>length N</sub> | **out** · Output vector for 2x2 pivot off-diagonals |
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `W` | `Complex128Array`<br><sub>N × nb</sub> | **out** · Workspace matrix (`N x nb`) |
@@ -304,6 +304,10 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 
 -   `zlasyf_rk()` corresponds to the reference LAPACK routine [`ZLASYF_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlasyf_rk.f).
 -   See LAPACK reference documentation for full algorithmic details.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

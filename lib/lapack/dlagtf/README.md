@@ -42,7 +42,7 @@ dlagtf(
 | `tol` | `number` | On entry, a relative tolerance used to indicate whether or not the matrix (T - lambda\*I) is nearly singular. |
 | `d` | `Float64Array`<br><sub>length N - 2</sub> | **out** · On exit, D is overwritten by the (n-2) second super-diagonal elements of the matrix U of the factorization of T. |
 | ↳ `strideD` | `integer` | Stride length for `d` |
-| `IN` | `Int32Array`<br><sub>length N</sub> | **out** · On exit, IN contains details of the permutation matrix P (0-based). |
+| `IN` | `Int32Array`<br><sub>length N</sub> | **out** · On exit, the interchange flags and the small-pivot position, length N: for 0 <= k < N-1, IN[k] = 1 if rows k and k+1 were interchanged at step k, else 0 (as the reference); IN[N-1] is the 0-based index j of the first diagonal element of U with \|u(j,j)\| <= norm(row j of (T - lambda\*I)) \* max(tol, eps), or -1 if there is none (the reference's IN(N) is 1-based, with 0 for none) |
 | ↳ `strideIN` | `integer` | Stride length for `IN` |
 
 <details>
@@ -118,7 +118,7 @@ matrix with at most two non-zero super-diagonal elements per column.
 | `d` | `Float64Array`<br><sub>length N - 2</sub> | **out** · Second super-diagonal of U, length N-2 |
 | ↳ `strideD` | `integer` | Stride for d |
 | ↳ `offsetD` | `NonNegativeInteger` | Offset for d |
-| `IN` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot/info array, length N |
+| `IN` | `Int32Array`<br><sub>length N</sub> | **out** · On exit, the interchange flags and the small-pivot position, length N: for 0 <= k < N-1, IN[k] = 1 if rows k and k+1 were interchanged at step k, else 0 (as the reference); IN[N-1] is the 0-based index j of the first diagonal element of U with \|u(j,j)\| <= norm(row j of (T - lambda\*I)) \* max(tol, eps), or -1 if there is none (the reference's IN(N) is 1-based, with 0 for none) |
 | ↳ `strideIN` | `integer` | Stride for IN |
 | ↳ `offsetIN` | `NonNegativeInteger` | Offset for IN |
 
@@ -219,6 +219,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlagtf()` corresponds to the reference LAPACK routine [`DLAGTF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlagtf.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The last entry of `IN` is a 0-based index where the reference's is 1-based; its other entries are flags, as in the reference. Where the reference stores 0 in `IN` (in a position entry) to mean "none", the JS stores `-1`. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

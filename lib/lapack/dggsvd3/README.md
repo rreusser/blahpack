@@ -61,7 +61,7 @@ dggsvd3(
 | `Q` | `Float64Array`<br><sub>N × N</sub> | **out** · If `jobq === 'compute-Q'`, Q contains the N-by-N orthogonal matrix Q. |
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q`<br>Rejects `ldq < 1 \|\| (jobq === 'compute-Q' && ldq < N)` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ 1</sub> | **out** · Workspace of length at least `N + W` (WORK(1:N) holds TAU and `dggsvp3` gets the rest), where W is `dggsvp3`'s minimum: `max(1, 3*N+1, P if jobv = 'compute-V', M if jobu = 'compute-U' or (P > 0 and N > 1))` when `M + P > 0`, else 1; 0 when `N = 0`; for optimum performance the reference's LWKOPT, `max(2*N, N + LWKOPT(DGGSVP3))` with `LWKOPT(DGGSVP3) = max(2*N + (N+1)*NB, M, min(N,P), P if jobv = 'compute-V', N if jobq = 'compute-Q')` (`NB = 32`), which enables `dgeqp3`'s blocked path; if `null`, LWKOPT elements are allocated |
-| `IWORK` | `Int32Array \| null`<br><sub>length ≥ N</sub> | **out** · Caller-provided workspace of at least `N` elements |
+| `IWORK` | `Int32Array \| null`<br><sub>length ≥ N</sub> | **out** · Integer array of length at least `N`; on exit, the sorting information, 0-based: for `i = K, ..., min(M,K+L)-1`, swapping `ALPHA[i]` with `ALPHA[IWORK[i]]` sorts the generalized singular values in decreasing order (the reference stores the same positions 1-based), or `null` to allocate it |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -225,7 +225,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `WORK` | `Float64Array`<br><sub>length ≥ 1</sub> | **out** · Workspace of length at least `N + W` (WORK(1:N) holds TAU and `dggsvp3` gets the rest), where W is `dggsvp3`'s minimum: `max(1, 3*N+1, P if jobv = 'compute-V', M if jobu = 'compute-U' or (P > 0 and N > 1))` when `M + P > 0`, else 1; 0 when `N = 0`; for optimum performance the reference's LWKOPT, `max(2*N, N + LWKOPT(DGGSVP3))` with `LWKOPT(DGGSVP3) = max(2*N + (N+1)*NB, M, min(N,P), P if jobv = 'compute-V', N if jobq = 'compute-Q')` (`NB = 32`), which enables `dgeqp3`'s blocked path |
 | ↳ `strideWork` | `integer` | Stride for WORK |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK |
-| `IWORK` | `Int32Array`<br><sub>length ≥ N</sub> | **out** · Integer workspace of length N |
+| `IWORK` | `Int32Array`<br><sub>length ≥ N</sub> | **out** · Integer array of length at least `N`; on exit, the sorting information, 0-based: for `i = K, ..., min(M,K+L)-1`, swapping `ALPHA[i]` with `ALPHA[IWORK[i]]` sorts the generalized singular values in decreasing order (the reference stores the same positions 1-based) |
 | ↳ `strideIWork` | `integer` | Stride for IWORK |
 | ↳ `offsetIWork` | `NonNegativeInteger` | Starting index for IWORK |
 

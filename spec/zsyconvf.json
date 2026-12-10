@@ -96,6 +96,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"blocks": true,
 			"reference": "1) If `WAY ='C'`: On entry, details of the interchanges and the block structure of D in the format used in ZSYTRF. On exit, details of the interchanges and the block structure of D in the format used in ZSYTRF\\_RK ( or ZSYTRF\\_BK).\n\n1) If `WAY ='R'`: On entry, details of the interchanges and the block structure of D in the format used in ZSYTRF\\_RK ( or ZSYTRF\\_BK). On exit, details of the interchanges and the block structure of D in the format used in ZSYTRF."
 		},
 		{

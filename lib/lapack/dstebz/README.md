@@ -51,9 +51,9 @@ dstebz(
 | `nsplit` | `Int32Array` | **out** · The number of diagonal blocks in the matrix T. 1 <= NSPLIT <= N. |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · On exit, the first M elements of W will contain the eigenvalues. |
 | ↳ `strideW` | `integer` | Stride length for `w` |
-| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | **out** · At each row/column j where E(j) is zero or small, the matrix T is considered to split into a block diagonal matrix (0-based). |
+| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | **out** · 0-based block number of each eigenvalue `w[i]` (the reference's values are 1-based); when info is 1 or 3, an eigenvalue that did not converge in 0-based block `b` is marked `~b` (that is, `-(b+1)`: the reference's `-JB`, unchanged) |
 | ↳ `strideIBLOCK` | `integer` | Stride length for `IBLOCK` |
-| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | **out** · The splitting points, at which T breaks up into submatrices (0-based). |
+| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | **out** · 0-based index of the last row of each block (the reference's values are 1-based); only the first `nsplit[0]` entries are set |
 | ↳ `strideISPLIT` | `integer` | Stride length for `ISPLIT` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ 4 * N</sub> | **out** · Caller-provided workspace of at least `4 * N` elements |
 | `IWORK` | `Int32Array \| null`<br><sub>length ≥ 3 * N</sub> | **out** · Caller-provided workspace of at least `3 * N` elements |
@@ -142,10 +142,10 @@ by bisection.
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output: eigenvalues, length N |
 | ↳ `strideW` | `integer` | Stride for w |
 | ↳ `offsetW` | `NonNegativeInteger` | Starting index for w |
-| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | **out** · Output: block indices for eigenvalues |
+| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based block number of each eigenvalue `w[i]` (the reference's values are 1-based); when info is 1 or 3, an eigenvalue that did not converge in 0-based block `b` is marked `~b` (that is, `-(b+1)`: the reference's `-JB`, unchanged) |
 | ↳ `strideIBLOCK` | `integer` | Stride for IBLOCK |
 | ↳ `offsetIBLOCK` | `NonNegativeInteger` | Starting index for IBLOCK |
-| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | **out** · Output: splitting points |
+| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based index of the last row of each block (the reference's values are 1-based); only the first `nsplit[0]` entries are set |
 | ↳ `strideISPLIT` | `integer` | Stride for ISPLIT |
 | ↳ `offsetISPLIT` | `NonNegativeInteger` | Starting index for ISPLIT |
 | `WORK` | `Float64Array`<br><sub>length ≥ 4 * N</sub> | **out** · Workspace, length 4\*N |
@@ -273,6 +273,10 @@ The reference documents `INFO` as:
 
 -   `dstebz()` corresponds to the reference LAPACK routine [`DSTEBZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstebz.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IBLOCK` and `ISPLIT` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -298,7 +302,8 @@ const IWORK = new Int32Array( 3 * N );
 
 // Using the standard interface:
 let info = dstebz( 'all', 'entire', N, 0.0, 0.0, 1, N, 0.0, d, 1, e, 1, M, nsplit, w, 1, IBLOCK, 1, ISPLIT, 1, WORK, IWORK );
-console.log( info, M[ 0 ], w );
+// IBLOCK: 0-based block number of each eigenvalue; ISPLIT: 0-based last row of each block
+console.log( info, M[ 0 ], w, IBLOCK, ISPLIT.subarray( 0, nsplit[ 0 ] ) );
 
 // Using the strided interface:
 info = dstebz.strided( 'all', 'entire', N, 0.0, 0.0, 1, N, 0.0, d, 1, 0, e, 1, 0, M, nsplit, w, 1, 0, IBLOCK, 1, 0, ISPLIT, 1, 0, WORK, 1, 0, IWORK, 1, 0 );

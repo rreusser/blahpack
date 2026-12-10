@@ -61,7 +61,7 @@ dsbgvx(
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z`<br>Rejects `ldz < 1 \|\| (jobz === 'compute-vectors' && ldz < N)` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ 7 * N</sub> | **out** · Workspace |
 | `IWORK` | `Int32Array \| null`<br><sub>length ≥ 5 * N</sub> | **out** · Integer workspace |
-| `IFAIL` | `Int32Array`<br><sub>length m</sub> | **out** · Output failure indices |
+| `IFAIL` | `Int32Array`<br><sub>length m</sub> | **out** · Output (if `jobz` computes vectors): 0-based indices of the eigenvectors that failed to converge, in the first `info` entries when `0 < info <= N`; -1 elsewhere in the first M entries (or all N when every eigenvalue is found by the QL/QR path), where the reference stores 0 ('none') |
 | ↳ `strideIFAIL` | `integer` | Stride for `IFAIL` |
 
 <details>
@@ -195,7 +195,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `IWORK` | `Int32Array`<br><sub>length ≥ 5 * N</sub> | **out** · Integer workspace (length >= 5\*N) |
 | ↳ `strideIWork` | `integer` | Stride for IWORK |
 | ↳ `offsetIWork` | `NonNegativeInteger` | Starting index for IWORK |
-| `IFAIL` | `Int32Array`<br><sub>length m</sub> | **out** · Output: indices of non-converged eigenvectors (length N) |
+| `IFAIL` | `Int32Array`<br><sub>length m</sub> | **out** · Output (if `jobz` computes vectors): 0-based indices of the eigenvectors that failed to converge, in the first `info` entries when `0 < info <= N`; -1 elsewhere in the first M entries (or all N when every eigenvalue is found by the QL/QR path), where the reference stores 0 ('none') |
 | ↳ `strideIFAIL` | `integer` | Stride for IFAIL |
 | ↳ `offsetIFAIL` | `NonNegativeInteger` | Starting index for IFAIL |
 
@@ -279,6 +279,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dsbgvx()` corresponds to the reference LAPACK routine [`DSBGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsbgvx.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IFAIL` holds 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `IFAIL` to mean "none", the JS stores `-1`. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

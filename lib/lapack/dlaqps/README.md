@@ -43,7 +43,7 @@ dlaqps(
 | `kb` | `Int32Array` | **out** · Output (length-1 array): the number of columns actually factorized |
 | `A` | `Float64Array`<br><sub>M × N</sub> | **in/out** · On entry, the M-by-N matrix A. On exit, block A(OFFSET+1:M,1:KB) is the triangular factor obtained and block A(1:OFFSET,1:N) has been accordingly pivoted, but no factorized. |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · JPVT(I) = K <==> Column K of the full matrix A has been permuted into position I in AP (0-based). |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation, 0-based, updated in place: `JPVT[i] = k` means column `k` of the full matrix `A` is in position `i` of `A*P`; columns swapped here have their entries swapped |
 | ↳ `strideJPVT` | `integer` | Stride length for `JPVT` |
 | `TAU` | `Float64Array`<br><sub>length kb</sub> | **out** · The scalar factors of the elementary reflectors. |
 | ↳ `strideTAU` | `integer` | Stride length for `TAU` |
@@ -123,7 +123,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | First dim stride of A |
 | ↳ `strideA2` | `integer` | Second dim stride of A |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for A |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation, 0-based, updated in place: `JPVT[i] = k` means column `k` of the full matrix `A` is in position `i` of `A*P`; columns swapped here have their entries swapped |
 | ↳ `strideJPVT` | `integer` | Stride for JPVT |
 | ↳ `offsetJPVT` | `NonNegativeInteger` | Starting index for JPVT |
 | `TAU` | `Float64Array`<br><sub>length kb</sub> | **out** · Reflector scalars |
@@ -172,6 +172,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `dlaqps()` corresponds to the reference LAPACK routine [`DLAQPS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqps.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `JPVT` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

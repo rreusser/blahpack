@@ -40,7 +40,7 @@ dla_syrcond(
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `AF` | `Float64Array`<br><sub>N × N</sub> | Input matrix |
 | ↳ `LDAF` | `PositiveInteger` | Leading dimension of `AF`<br>Requires `LDAF ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `cmode` | `integer` | Determines op2(C) in the formula op(A) \* op2(C) as follows: CMODE = 1 op2(C) = C CMODE = 0 op2(C) = I CMODE = -1 op2(C) = inv(C) |
 | `c` | `Float64Array`<br><sub>length N</sub> | Input array |
@@ -113,7 +113,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAF1` | `integer` | Stride of the first dimension of `AF` |
 | ↳ `strideAF2` | `integer` | Stride of the second dimension of `AF` |
 | ↳ `offsetAF` | `NonNegativeInteger` | Starting index for `AF` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `cmode` | `integer` | Determines op2(C) in the formula op(A) \* op2(C) as follows: CMODE = 1 op2(C) = C CMODE = 0 op2(C) = I CMODE = -1 op2(C) = inv(C) |
@@ -177,7 +177,7 @@ for `null`.
 | `uplo` | `MatrixTriangle` | Specifies the operation type |
 | `A` | `float64ndarray`<br><sub>N × N</sub> | Input matrix |
 | `AF` | `float64ndarray`<br><sub>N × N</sub> | Input matrix |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array (0-based) |
 | `cmode` | `integer` | Determines op2(C) in the formula op(A) \* op2(C) as follows: CMODE = 1 op2(C) = C CMODE = 0 op2(C) = I CMODE = -1 op2(C) = inv(C) |
 | `c` | `float64ndarray`<br><sub>length N</sub> | Input array |
 
@@ -220,6 +220,10 @@ for `null`.
 -   The routine uses the factorization `A = U*D*U^T` or `A = L*D*L^T` computed by `dsytrf`.
 -   Uses `dlacn2` reverse communication for condition number estimation.
 -   The returned value is the reciprocal of the Skeel condition number.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

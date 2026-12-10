@@ -10,8 +10,9 @@
     iparam(5) is the converged Ritz-value count and iparam(3) the iteration
     count; extract eigenvectors with dseupd.
 
-    The workd pointers ipntr(1:3) are 0-based offsets into `workd`, while the
-    workl pointers ipntr(4:7,11) are ARPACK's 1-based offsets into `workl`.
+    Every ipntr entry is a 0-based element offset into its array: ipntr[0..2]
+    into `workd`, ipntr[3..6] and ipntr[10] into `workl` (e.g. the Ritz values
+    start at workl[ipntr[5]]); the reference's IPNTR is 1-based.
 
     Parameters
     ----------
@@ -52,7 +53,8 @@
             Input/output parameters (length 11; in/out).
 
         ipntr: Int32Array
-            Workspace pointers (length 11; out).
+            Workspace pointers (length 11; out), 0-based offsets into `workd`
+            (entries 0-2) and `workl` (entries 3-6, 10).
 
         workd: Float64Array
             Reverse-communication workspace (length >= 3*N).

@@ -238,6 +238,8 @@
 				"fortran": "MM",
 				"js": "mm"
 			},
+			"base": 0,
+			"none": -1,
 			"reference": "If `SIDE = 'L'` or 'B', $\\mathrm{IFAILL}(i) = j > 0$ if the left eigenvector in the i-th column of `VL` (corresponding to the eigenvalue w(j)) failed to converge; `IFAILL(i) = 0` if the eigenvector converged satisfactorily. If the i-th and (i+1)th columns of `VL` hold a complex eigenvector, then `IFAILL(i)` and `IFAILL(i+1)` are set to the same value. If `SIDE = 'R'`, `IFAILL` is not referenced."
 		},
 		{
@@ -254,6 +256,8 @@
 				"fortran": "MM",
 				"js": "mm"
 			},
+			"base": 0,
+			"none": -1,
 			"reference": "If `SIDE = 'R'` or 'B', $\\mathrm{IFAILR}(i) = j > 0$ if the right eigenvector in the i-th column of `VR` (corresponding to the eigenvalue w(j)) failed to converge; `IFAILR(i) = 0` if the eigenvector converged satisfactorily. If the i-th and (i+1)th columns of `VR` hold a complex eigenvector, then `IFAILR(i)` and `IFAILR(i+1)` are set to the same value. If `SIDE = 'L'`, `IFAILR` is not referenced."
 		},
 		{

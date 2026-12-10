@@ -42,7 +42,7 @@ zla_gbrcond_c(
 | ↳ `LDAB` | `PositiveInteger` | Leading dimension of `AB`<br>Column-major requires `LDAB ≥ kl + ku + 1`<br>Row-major requires `LDAB ≥ max(1, N)` |
 | `AFB` | `Complex128Array`<br><sub>(2 * kl + ku + 1) × N</sub> | LU factored banded matrix from `zgbtrf` |
 | ↳ `LDAFB` | `PositiveInteger` | Leading dimension of `AFB`<br>Column-major requires `LDAFB ≥ 2 * kl + ku + 1`<br>Row-major requires `LDAFB ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zgbtrf` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zgbtrf` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `c` | `Float64Array`<br><sub>length N</sub> | Real scaling vector of length `N` |
 | ↳ `strideC` | `integer` | Stride length for `c` |
@@ -184,7 +184,7 @@ for `null`.
 | `ku` | `NonNegativeInteger` | Number of superdiagonals<br>Rejects `ku < 0 \|\| ku > N - 1` |
 | `AB` | `complex128ndarray`<br><sub>(kl + ku + 1) × N</sub> | Original banded matrix in band storage |
 | `AFB` | `complex128ndarray`<br><sub>(2 * kl + ku + 1) × N</sub> | LU factored banded matrix from `zgbtrf` |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zgbtrf` |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zgbtrf` (0-based) |
 | `c` | `float64ndarray`<br><sub>length N</sub> | Real scaling vector of length `N` |
 | `capply` | `boolean` | If `true`, scale by `inv(diag(C))` |
 
@@ -226,6 +226,10 @@ for `null`.
 -   `WORK` must have at least `2*N` complex elements. `RWORK` must have at least `N` real elements.
 -   `trans` must be `'no-transpose'` or `'conjugate-transpose'`.
 -   Returns `0` if the matrix is singular or zero.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

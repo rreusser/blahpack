@@ -26,7 +26,7 @@ zhptri( order, uplo, N, AP, IPIV, strideIPIV, WORK ) → integer
 | `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangle is stored (`'upper'` or `'lower'`) |
 | `N` | `NonNegativeInteger` | Order of the matrix<br>Requires `N ≥ 0` |
 | `AP` | `Complex128Array`<br><sub>length trunc(N * (N + 1) / 2)</sub> | **in/out** · Packed Hermitian matrix (overwritten with inverse) |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from zhptrf |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from zhptrf (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `WORK` | `Complex128Array \| null`<br><sub>length ≥ N</sub> | **out** · Workspace array of length `N` |
 
@@ -78,7 +78,7 @@ zhptri.strided(
 | `AP` | `Complex128Array`<br><sub>length trunc(N * (N + 1) / 2)</sub> | **in/out** · Packed Hermitian matrix (overwritten with inverse) |
 | ↳ `strideAP` | `integer` | Stride length for `AP` (in complex elements) |
 | ↳ `offsetAP` | `NonNegativeInteger` | Starting index for `AP` (in complex elements) |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from zhptrf |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from zhptrf (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `WORK` | `Complex128Array`<br><sub>length ≥ N</sub> | **out** · Workspace array of length `N` |
@@ -130,6 +130,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zhptri()` corresponds to the reference LAPACK routine [`ZHPTRI`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhptri.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

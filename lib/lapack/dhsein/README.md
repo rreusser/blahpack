@@ -57,9 +57,9 @@ dhsein(
 | `mm` | `NonNegativeInteger` | The number of columns in the arrays VL and/or VR. |
 | `M` | `Int32Array` | **out** · Input/output (length-1 array): number of rows |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ (N + 2) * N</sub> | **out** · Input array |
-| `IFAILL` | `Int32Array`<br><sub>length mm</sub> | **out** · Input array |
+| `IFAILL` | `Int32Array`<br><sub>length mm</sub> | **out** · On exit, if side is 'left' or 'both': for each column i of `VL` holding a computed left eigenvector (0 <= i < M), the 0-based index k of the eigenvalue (WR[k], WI[k]) whose left eigenvector failed to converge, or -1 where it converged (the reference stores the 1-based index, with 0 for converged); both columns of a complex pair get the same value; entries M..mm-1 are not written, and IFAILL is not referenced if side is 'right' (length mm) |
 | ↳ `strideIFAILL` | `integer` | Stride length for `IFAILL` |
-| `IFAILR` | `Int32Array`<br><sub>length mm</sub> | **out** · Output array |
+| `IFAILR` | `Int32Array`<br><sub>length mm</sub> | **out** · On exit, if side is 'right' or 'both': for each column i of `VR` holding a computed right eigenvector (0 <= i < M), the 0-based index k of the eigenvalue (WR[k], WI[k]) whose right eigenvector failed to converge, or -1 where it converged (the reference stores the 1-based index, with 0 for converged); both columns of a complex pair get the same value; entries M..mm-1 are not written, and IFAILR is not referenced if side is 'left' (length mm) |
 | ↳ `strideIFAILR` | `integer` | Stride length for `IFAILR` |
 
 <details>
@@ -165,10 +165,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `WORK` | `Float64Array`<br><sub>length ≥ (N + 2) * N</sub> | **out** · Input array |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` |
-| `IFAILL` | `Int32Array`<br><sub>length mm</sub> | **out** · Input array |
+| `IFAILL` | `Int32Array`<br><sub>length mm</sub> | **out** · On exit, if side is 'left' or 'both': for each column i of `VL` holding a computed left eigenvector (0 <= i < M), the 0-based index k of the eigenvalue (WR[k], WI[k]) whose left eigenvector failed to converge, or -1 where it converged (the reference stores the 1-based index, with 0 for converged); both columns of a complex pair get the same value; entries M..mm-1 are not written, and IFAILL is not referenced if side is 'right' (length mm) |
 | ↳ `strideIFAILL` | `integer` | Stride length for `IFAILL` |
 | ↳ `offsetIFAILL` | `NonNegativeInteger` | Starting index for `IFAILL` |
-| `IFAILR` | `Int32Array`<br><sub>length mm</sub> | **out** · Output array |
+| `IFAILR` | `Int32Array`<br><sub>length mm</sub> | **out** · On exit, if side is 'right' or 'both': for each column i of `VR` holding a computed right eigenvector (0 <= i < M), the 0-based index k of the eigenvalue (WR[k], WI[k]) whose right eigenvector failed to converge, or -1 where it converged (the reference stores the 1-based index, with 0 for converged); both columns of a complex pair get the same value; entries M..mm-1 are not written, and IFAILR is not referenced if side is 'left' (length mm) |
 | ↳ `strideIFAILR` | `integer` | Stride length for `IFAILR` |
 | ↳ `offsetIFAILR` | `NonNegativeInteger` | Starting index for `IFAILR` |
 
@@ -290,6 +290,10 @@ The reference documents `INFO` as:
 -   `SELECT` is a Uint8Array (or Array) of length `N` where `SELECT[i] !== 0` selects the eigenvector corresponding to `wr[i] + i*wi[i]`. For complex conjugate pairs, if either member is selected both are computed and `SELECT` is updated so only the first is marked.
 -   The function returns an object `{ info, m }`, where `m` is the number of eigenvectors actually computed (columns of `VL`/`VR`).
 -   `WORK` must be at least `(N+2)*N` doubles.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IFAILL` and `IFAILR` hold 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `IFAILL` and `IFAILR` to mean "none", the JS stores `-1`. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

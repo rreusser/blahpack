@@ -201,6 +201,7 @@
 				"fortran": "2",
 				"js": "2"
 			},
+			"base": 0,
 			"reference": "The support of the vector in Z, i.e., the vector Z is nonzero only in elements `ISUPPZ(1)` through ISUPPZ( 2 )."
 		},
 		{

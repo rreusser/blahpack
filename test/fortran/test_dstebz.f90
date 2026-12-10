@@ -1,5 +1,6 @@
 program test_dstebz
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   implicit none
 
   integer, parameter :: NMAX = 20
@@ -348,6 +349,26 @@ program test_dstebz
   E(3) = 1.0d0
   call run_case('abstol0_two_scales', 'A', 'B', N, 0.0d0, 0.0d0, 1, N, 0.0d0)
   call run_case('abstol0_two_scales_rangev', 'V', 'B', N, 0.0d0, 2.0d0, 1, N, 0.0d0)
+
+
+  ! A NaN on the diagonal makes the Sturm counts for RANGE='I' inconsistent:
+  ! INFO = 4 returns after the splitting points are set (M and W unset).
+  ! E = 0 splits rows 2, 3 and 4 off; D(1) = NaN does not split from D(2).
+  N = 4
+  D(1) = ieee_value(1.0d0, ieee_quiet_nan)
+  D(2) = 1.0d0
+  D(3) = 1.0d0
+  D(4) = 1.0d0
+  E(1) = 0.0d0
+  E(2) = 0.0d0
+  E(3) = 0.0d0
+  call DSTEBZ('I', 'B', N, 0.0d0, 0.0d0, 1, 2, 0.0d0, &
+               D, E, M, NSPLIT, W, IBLOCK, ISPLIT, WORK, IWORK, INFO)
+  call begin_test('nan_rangei_info4')
+  call print_int('info', INFO)
+  call print_int('nsplit', NSPLIT)
+  call print_int_array('isplit', ISPLIT, NSPLIT)
+  call end_test()
 
 contains
 

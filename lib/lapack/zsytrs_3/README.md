@@ -38,7 +38,7 @@ zsytrs_3(
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `e` | `Complex128Array`<br><sub>length N</sub> | Super- or sub-diagonal entries of the block diagonal matrix `D` |
 | ↳ `strideE` | `integer` | Stride length for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | **in/out** · Input/output right-hand side / solution matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of `B`<br>Column-major requires `LDB ≥ max(1, N)`<br>Row-major requires `LDB ≥ max(1, nrhs)` |
@@ -105,7 +105,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `e` | `Complex128Array`<br><sub>length N</sub> | Super- or sub-diagonal entries of the block diagonal matrix `D` |
 | ↳ `strideE` | `integer` | Stride length for `e` (in complex elements) |
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `e` (in complex elements) |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | **in/out** · Input/output right-hand side / solution matrix |
@@ -161,7 +161,7 @@ for `null`.
 | `uplo` | `MatrixTriangle` | `'upper'` or `'lower'`, must match the factorization |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | Factored matrix from `zsytrf_rk` |
 | `e` | `complex128ndarray`<br><sub>length N</sub> | Super- or sub-diagonal entries of the block diagonal matrix `D` |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` (0-based) |
 | `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · Input/output right-hand side / solution matrix |
 
 <details>
@@ -208,6 +208,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zsytrs_3()` corresponds to the reference LAPACK routine [`ZSYTRS_3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytrs_3.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -169,6 +169,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "If `FACT = 'F'`, then `IPIV` is an input argument and on entry contains the pivot indices from the LU factorization of A as computed by DGTTRF.\n\nIf `FACT = 'N'`, then `IPIV` is an output argument and on exit contains the pivot indices from the LU factorization of A; row i of the matrix was interchanged with row `IPIV(i)`. `IPIV(i)` will always be either i or i+1; `IPIV(i) = i` indicates a row interchange was not required."
 		},
 		{

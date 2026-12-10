@@ -27,7 +27,7 @@ zhetrf_rook( order, uplo, N, A, LDA, IPIV, strideIPIV, WORK ) → info: integer
 | `N` | `NonNegativeInteger` | Order of the matrix `A`<br>Requires `N ≥ 0` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input/output Hermitian matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output pivot index array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output pivot index array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for `IPIV` |
 | `WORK` | `Complex128Array \| null`<br><sub>length ≥ 1</sub> | **out** · Caller-provided workspace (length at least `1`; a length of at least `N*NB`, with `NB` from `ilaenv` (64), enables the full blocked algorithm, and a shorter one a smaller block size or the unblocked algorithm); `null` allocates the optimal size `max(1,N*NB)` |
 
@@ -96,7 +96,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` (in complex elements) |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` (in complex elements) |
 | ↳ `offsetA` | `NonNegativeInteger` | Complex-element offset for `A` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output pivot index array, length `N` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output pivot index array, length `N` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for `IPIV` |
 | `WORK` | `Complex128Array`<br><sub>length ≥ 1</sub> | **out** · Caller-owned workspace (length from `offsetWork` at least `1`; a length of at least `N*NB` (`NB = 64`, from `ilaenv`) enables the full blocked algorithm, and a shorter one a smaller block size or the unblocked algorithm) |
@@ -202,6 +202,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zhetrf_rook()` corresponds to the reference LAPACK routine [`ZHETRF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhetrf_rook.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

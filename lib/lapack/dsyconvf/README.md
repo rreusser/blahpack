@@ -32,7 +32,7 @@ Converts the factorization output format used in `dsytrf` to the format used in 
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `E` | `Float64Array`<br><sub>length N</sub> | **in/out** · Auxiliary array of length `N` |
 | ↳ `strideE` | `integer` | Stride length for `E` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Pivot indices (length `N`) |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Pivot indices (length `N`) (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 
 <details>
@@ -133,7 +133,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `E` | `Float64Array`<br><sub>length N</sub> | **in/out** · Auxiliary array of length `N` |
 | ↳ `strideE` | `integer` | Stride length for `E` |
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `E` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Pivot indices (length `N`) |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Pivot indices (length `N`) (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 
@@ -217,7 +217,7 @@ for `null`.
 | `way` | `"convert" \| "revert"` | `'convert'` or `'revert'` |
 | `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix |
 | `e` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Auxiliary array of length `N` |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Pivot indices (length `N`) |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Pivot indices (length `N`) (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -297,6 +297,10 @@ The reference documents `INFO` as:
 -   `dsyconvf()` corresponds to the reference LAPACK routine [`DSYCONVF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyconvf.f).
 -   `IPIV` uses 0-based indices. A negative entry `v` encodes the upper (or lower) element of a 2x2 pivot block and represents the 0-based row index `~v` (bitwise NOT).
 -   When `way = 'convert'`, the routine extracts the off-diagonal entries of the block-diagonal factor `D` into `E` and rewrites `IPIV` into the `dsytrf_rk` format. When `way = 'revert'`, it performs the inverse transformation.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -36,6 +36,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -59,6 +60,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -101,6 +103,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -126,6 +129,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -149,6 +153,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -172,6 +177,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -197,6 +203,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -225,6 +232,7 @@ program test_dspgvx
   call begin_test('n_zero')
   call print_int('info', INFO)
   call print_int('M', M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -251,6 +259,7 @@ program test_dspgvx
               ABSTOL, M, W, Z, LDZ, WORK, IWORK, IFAIL, INFO)
   call begin_test('not_posdef')
   call print_int('info', INFO)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -275,6 +284,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -307,6 +317,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -336,6 +347,7 @@ program test_dspgvx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
 end program test_dspgvx

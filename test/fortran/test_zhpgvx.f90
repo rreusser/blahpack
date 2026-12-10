@@ -63,6 +63,7 @@ program test_zhpgvx
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -98,6 +99,7 @@ program test_zhpgvx
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -160,6 +162,7 @@ program test_zhpgvx
     end do
     call print_array('Z', Zflat_r, 2*N*M)
   end if
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -194,6 +197,7 @@ program test_zhpgvx
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -226,6 +230,7 @@ program test_zhpgvx
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -258,6 +263,7 @@ program test_zhpgvx
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -292,6 +298,7 @@ program test_zhpgvx
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -351,6 +358,7 @@ program test_zhpgvx
               ABSTOL, M, W, Z, LDZ, WORK, RWORK, IWORK, IFAIL, INFO)
   call begin_test('not_posdef')
   call print_int('info', INFO)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -384,6 +392,7 @@ program test_zhpgvx
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
 end program test_zhpgvx

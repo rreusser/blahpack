@@ -37,7 +37,7 @@ interface Routine {
 	* @param V - Lanczos basis (column-major; out)
 	* @param ldv - leading dimension of `V`
 	* @param iparam - input/output parameters (length 11; in/out)
-	* @param ipntr - workspace pointers (length 11; out)
+	* @param ipntr - workspace pointers (length 11; out), 0-based offsets into `workd` (entries 0-2) and `workl` (entries 3-6, 10)
 	* @param workd - reverse-communication workspace (length >= 3*N)
 	* @param workl - private workspace (length >= ncv^2 + 8*ncv)
 	* @param lworkl - length of `workl`
@@ -67,7 +67,7 @@ interface Routine {
 	* @param iparam - input/output parameters (length 11; in/out)
 	* @param strideIparam - stride length for `iparam`
 	* @param offsetIparam - starting index for `iparam`
-	* @param ipntr - workspace pointers (length 11; out)
+	* @param ipntr - workspace pointers (length 11; out), 0-based offsets into `workd` (entries 0-2) and `workl` (entries 3-6, 10)
 	* @param strideIpntr - stride length for `ipntr`
 	* @param offsetIpntr - starting index for `ipntr`
 	* @param workd - reverse-communication workspace (length >= 3*N)

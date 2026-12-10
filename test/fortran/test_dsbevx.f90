@@ -37,6 +37,7 @@ program test_dsbevx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -65,6 +66,7 @@ program test_dsbevx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -116,6 +118,7 @@ program test_dsbevx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -145,6 +148,7 @@ program test_dsbevx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -255,6 +259,7 @@ program test_dsbevx
   call begin_test('n0')
   call print_int('info', INFO)
   call print_int('M', M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -283,6 +288,7 @@ program test_dsbevx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -311,6 +317,7 @@ program test_dsbevx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -357,6 +364,7 @@ program test_dsbevx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -404,6 +412,7 @@ program test_dsbevx
     end do
   end do
   call print_array('Z', Zflat, N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
 end program test_dsbevx

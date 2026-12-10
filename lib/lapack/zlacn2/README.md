@@ -29,7 +29,7 @@ zlacn2( N, V, strideV, X, strideX, EST, KASE, ISAVE, strideISAVE ) → Int32Arra
 | ↳ `strideX` | `integer` | Stride length for `X` |
 | `EST` | `Float64Array` | **in/out** · On entry with KASE = 1 or 2 and ISAVE(1) = 3, EST should be unchanged from the previous call to ZLACN2. On exit, EST is an estimate (a lower bound) for norm(A). |
 | `KASE` | `Int32Array` | **in/out** · On the initial call to ZLACN2, KASE should be 0. |
-| `ISAVE` | `Int32Array`<br><sub>length 3</sub> | **in/out** · ISAVE is used to save variables between calls to ZLACN2 (0-based). |
+| `ISAVE` | `Int32Array`<br><sub>length 3</sub> | **in/out** · ISAVE is used to save variables between calls to ZLACN2. |
 | ↳ `strideISAVE` | `integer` | Stride length for `ISAVE` |
 
 <details>

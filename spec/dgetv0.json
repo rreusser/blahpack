@@ -125,7 +125,8 @@
 			"length": {
 				"fortran": "3",
 				"js": "3"
-			}
+			},
+			"base": 0
 		},
 		{
 			"name": "WORKD",

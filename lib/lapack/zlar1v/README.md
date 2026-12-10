@@ -44,8 +44,8 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Order of the matrix |
-| `b1` | `integer` | (1-based) first index of the submatrix |
-| `bn` | `integer` | (1-based) last index of the submatrix |
+| `b1` | `integer` | First row of the submatrix, 1-based as in the reference (unlike `ISUPPZ`) |
+| `bn` | `integer` | Last row of the submatrix, 1-based as in the reference (unlike `ISUPPZ`) |
 | `lambda` | `number` | Shift (approximate eigenvalue) |
 | `D` | `Float64Array`<br><sub>length N</sub> | Diagonal of `L*D*L^T` |
 | ↳ `strideD` | `integer` | Stride length for `D` |
@@ -63,8 +63,8 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 | `negcnt` | `Int32Array` | **out** · Output (length >= 1) |
 | `ztz` | `Float64Array` | **out** · Output (length >= 1) |
 | `mingma` | `Float64Array` | **out** · Output (length >= 1) |
-| `r` | `Int32Array` | **in/out** · In/out (length >= 1) |
-| `ISUPPZ` | `Int32Array`<br><sub>length 2</sub> | **out** · Output (length >= 2) |
+| `r` | `Int32Array` | **in/out** · In/out (length >= 1): 1-based twist index, as in the reference (unlike `ISUPPZ`, which is 0-based); if `0` on input, the routine selects the best twist |
+| `ISUPPZ` | `Int32Array`<br><sub>length 2</sub> | **out** · Output (length >= 2): 0-based support of `Z`: `ISUPPZ[0]` and `ISUPPZ[1]` are the first and last nonzero rows (the reference stores 1-based rows; unlike `ISUPPZ`, the scalars `b1`, `bn` and `r` keep the reference's 1-origin) |
 | ↳ `strideISUPPZ` | `integer` | Stride length for `ISUPPZ` |
 | `nrminv` | `Float64Array` | **out** · Output (length >= 1) |
 | `resid` | `Float64Array` | **out** · Output (length >= 1) |
@@ -135,8 +135,8 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Order of the matrix |
-| `b1` | `integer` | (1-based) first index of the submatrix |
-| `bn` | `integer` | (1-based) last index of the submatrix |
+| `b1` | `integer` | First row of the submatrix, 1-based as in the reference (unlike `ISUPPZ`) |
+| `bn` | `integer` | Last row of the submatrix, 1-based as in the reference (unlike `ISUPPZ`) |
 | `lambda` | `number` | Shift (approximate eigenvalue) |
 | `D` | `Float64Array`<br><sub>length N</sub> | Diagonal of `L*D*L^T` |
 | ↳ `strideD` | `integer` | Stride length for `D` |
@@ -159,8 +159,8 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 | `negcnt` | `Int32Array` | **out** · Output (length >= 1) |
 | `ztz` | `Float64Array` | **out** · Output (length >= 1) |
 | `mingma` | `Float64Array` | **out** · Output (length >= 1) |
-| `r` | `Int32Array` | **in/out** · In/out (length >= 1) |
-| `ISUPPZ` | `Int32Array`<br><sub>length 2</sub> | **out** · Output (length >= 2) |
+| `r` | `Int32Array` | **in/out** · In/out (length >= 1): 1-based twist index, as in the reference (unlike `ISUPPZ`, which is 0-based); if `0` on input, the routine selects the best twist |
+| `ISUPPZ` | `Int32Array`<br><sub>length 2</sub> | **out** · Output (length >= 2): 0-based support of `Z`: `ISUPPZ[0]` and `ISUPPZ[1]` are the first and last nonzero rows (the reference stores 1-based rows; unlike `ISUPPZ`, the scalars `b1`, `bn` and `r` keep the reference's 1-origin) |
 | ↳ `strideISUPPZ` | `integer` | Stride length for `ISUPPZ` |
 | ↳ `offsetISUPPZ` | `NonNegativeInteger` | Starting index for `ISUPPZ` |
 | `nrminv` | `Float64Array` | **out** · Output (length >= 1) |
@@ -220,6 +220,10 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
     twist.
 -   Scalar outputs (`negcnt`, `ztz`, `mingma`, `r`, `nrminv`, `resid`,
     `rqcorr`) are written to caller-supplied length-1 typed arrays.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ISUPPZ` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

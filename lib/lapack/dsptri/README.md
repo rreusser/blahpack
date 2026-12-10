@@ -35,7 +35,7 @@ dsptri( order, uplo, N, AP, IPIV, strideIPIV, WORK ) → info: integer
 | `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangular part of `A` is packed ('upper' or 'lower') |
 | `N` | `NonNegativeInteger` | Order of the matrix A<br>Requires `N ≥ 0` |
 | `AP` | `Float64Array`<br><sub>length trunc(N * (N + 1) / 2)</sub> | **in/out** · Packed symmetric matrix containing the factorization from dsptrf, length N\*(N+1)/2 |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot index array from dsptrf, length N |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot index array from dsptrf, length N (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ N</sub> | **out** · Workspace of length at least `N` (allocated internally when `null`) |
 
@@ -89,7 +89,7 @@ Computes the inverse of a real symmetric matrix in packed storage using the fact
 | `AP` | `Float64Array`<br><sub>length trunc(N * (N + 1) / 2)</sub> | **in/out** · Input array |
 | ↳ `strideAP` | `integer` | Stride length for `AP` |
 | ↳ `offsetAP` | `NonNegativeInteger` | Starting index for `AP` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `WORK` | `Float64Array`<br><sub>length ≥ N</sub> | **out** · Output array |
@@ -141,6 +141,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dsptri()` corresponds to the reference LAPACK routine [`DSPTRI`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsptri.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

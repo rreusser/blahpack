@@ -51,7 +51,7 @@ zhprfs(
 | `nrhs` | `NonNegativeInteger` | Number of right-hand sides<br>Requires `nrhs ≥ 0` |
 | `AP` | `Complex128Array`<br><sub>length trunc(N * (N + 1) / 2)</sub> | Original Hermitian packed matrix |
 | `AFP` | `Complex128Array`<br><sub>length trunc(N * (N + 1) / 2)</sub> | Factored packed matrix from zhptrf |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from zhptrf |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from zhptrf (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | Right-hand side matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of B<br>Column-major requires `LDB ≥ max(1, N)`<br>Row-major requires `LDB ≥ max(1, nrhs)` |
@@ -131,7 +131,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `AFP` | `Complex128Array`<br><sub>length trunc(N * (N + 1) / 2)</sub> | Input array |
 | ↳ `strideAFP` | `integer` | Stride length for `AFP` |
 | ↳ `offsetAFP` | `NonNegativeInteger` | Starting index for `AFP` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | Input matrix |
@@ -202,6 +202,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zhprfs()` corresponds to the reference LAPACK routine [`ZHPRFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhprfs.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

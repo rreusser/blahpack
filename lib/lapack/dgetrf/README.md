@@ -74,7 +74,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of A |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of A |
 | ↳ `offsetA` | `NonNegativeInteger` | Index offset for A |
-| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Pivot index output array, length min(M,N) |
+| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Pivot index output array, length min(M,N) (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for IPIV |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for IPIV |
 
@@ -147,6 +147,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dgetrf()` corresponds to the reference LAPACK routine [`DGETRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetrf.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

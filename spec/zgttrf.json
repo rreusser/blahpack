@@ -94,6 +94,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The pivot indices; for $1 \\le i \\le n$, row i of the matrix was interchanged with row `IPIV(i)`. `IPIV(i)` will always be either i or i+1; `IPIV(i) = i` indicates a row interchange was not required."
 		},
 		{

@@ -41,7 +41,7 @@ dgetf2( order, M, N, A, LDA, IPIV, strideIPIV ) → info: integer
 | `N` | `NonNegativeInteger` | Number of columns of matrix A<br>Requires `N ≥ 0` |
 | `A` | `Float64Array`<br><sub>M × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Pivot index output array, length min(M,N) |
+| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Pivot index output array, length min(M,N) (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 
 <details>
@@ -88,7 +88,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for `A` |
-| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Output array |
+| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 
@@ -161,6 +161,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dgetf2()` corresponds to the reference LAPACK routine [`DGETF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetf2.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

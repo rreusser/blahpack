@@ -29,7 +29,7 @@ zgbtf2( order, M, N, kl, ku, AB, LDAB, IPIV, strideIPIV ) → integer
 | `ku` | `NonNegativeInteger` | Number of superdiagonals<br>Requires `ku ≥ 0` |
 | `AB` | `Complex128Array`<br><sub>(kl + (ku + kl) + 1) × N</sub> | **in/out** · Input matrix |
 | ↳ `LDAB` | `PositiveInteger` | Leading dimension of `AB`<br>Column-major requires `LDAB ≥ kl + (ku + kl) + 1`<br>Row-major requires `LDAB ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Input array |
+| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 
 <details>
@@ -82,7 +82,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAB1` | `integer` | Stride of the first dimension of AB (in complex elements) |
 | ↳ `strideAB2` | `integer` | Stride of the second dimension of AB (in complex elements) |
 | ↳ `offsetAB` | `NonNegativeInteger` | Starting index for AB (in complex elements) |
-| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Pivot index output array, length min(M,N) |
+| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Pivot index output array, length min(M,N) (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for IPIV |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for IPIV |
 
@@ -128,6 +128,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgbtf2()` corresponds to the reference LAPACK routine [`ZGBTF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgbtf2.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

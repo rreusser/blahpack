@@ -89,6 +89,7 @@
 				"fortran": "MIN(M,N)",
 				"js": "min( M, N )"
 			},
+			"base": 0,
 			"reference": "The pivot indices; for $1 \\le i \\le \\min (M,N)$, row i of the matrix was interchanged with row `IPIV(i)`."
 		},
 		{

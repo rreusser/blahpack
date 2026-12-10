@@ -30,7 +30,7 @@ zgbtrs( order, trans, N, kl, ku, nrhs, AB, LDAB, IPIV, strideIPIV, B, LDB ) → 
 | `nrhs` | `NonNegativeInteger` | Number of right-hand sides<br>Requires `nrhs ≥ 0` |
 | `AB` | `Complex128Array`<br><sub>(2 * kl + ku + 1) × N</sub> | Input matrix |
 | ↳ `LDAB` | `PositiveInteger` | Leading dimension of `AB`<br>Column-major requires `LDAB ≥ 2 * kl + ku + 1`<br>Row-major requires `LDAB ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | **in/out** · Input matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of `B`<br>Column-major requires `LDB ≥ max(1, N)`<br>Row-major requires `LDB ≥ max(1, nrhs)` |
@@ -97,7 +97,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAB1` | `integer` | Stride of the first dimension of `AB` |
 | ↳ `strideAB2` | `integer` | Stride of the second dimension of `AB` |
 | ↳ `offsetAB` | `NonNegativeInteger` | Starting index for `AB` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | **in/out** · Output matrix |
@@ -151,6 +151,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgbtrs()` corresponds to the reference LAPACK routine [`ZGBTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgbtrs.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

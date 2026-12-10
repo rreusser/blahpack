@@ -446,6 +446,10 @@ The reference documents `INFO` as:
 -   `zla_gbrfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_GBRFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_gbrfsx_extended.f).
 -   Extended-precision residual paths (`BLAS_ZGBMV_X`, `BLAS_ZGBMV2_X`) are not available in this build; the routine always uses the standard `zgbmv` residual. The `prec_type` parameter is accepted for API compatibility but has no effect.
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->

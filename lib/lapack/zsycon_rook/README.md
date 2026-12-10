@@ -27,7 +27,7 @@ zsycon_rook( order, uplo, N, A, LDA, IPIV, strideIPIV, anorm, rcond, WORK ) → 
 | `N` | `NonNegativeInteger` | Order of the matrix `A`<br>Requires `N ≥ 0` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | Factored matrix from `zsytrf_rook` |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `anorm` | `number` | The 1-norm of the original matrix `A`<br>Rejects `anorm < 0` |
 | `rcond` | `Float64Array` | **out** · Output: `rcond[0]` receives the reciprocal condition number |
@@ -143,7 +143,7 @@ for `null`.
 |---|---|---|
 | `uplo` | `MatrixTriangle` | Specifies the storage triangle<br>One of `'lower'`, `'upper'`. |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | Factored matrix from `zsytrf_rook` |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array (0-based) |
 | `anorm` | `number` | The 1-norm of the original matrix `A`<br>Rejects `anorm < 0` |
 
 <details>
@@ -186,6 +186,10 @@ The reference documents `INFO` as:
 -   `zsycon_rook()` corresponds to the reference LAPACK routine [`ZSYCON_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsycon_rook.f).
 -   IPIV uses the same Fortran 1-based encoding as `zsytrf_rook`: positive values are 1x1 pivots; negative values encode 2x2 pivots.
 -   The matrix is treated as complex symmetric (`A = A^T`), not Hermitian — diagonal values are fully complex.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

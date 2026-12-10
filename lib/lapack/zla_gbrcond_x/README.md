@@ -41,7 +41,7 @@ zla_gbrcond_x(
 | ↳ `LDAB` | `PositiveInteger` | Leading dimension of `AB`<br>Column-major requires `LDAB ≥ kl + ku + 1`<br>Row-major requires `LDAB ≥ max(1, N)` |
 | `AFB` | `Complex128Array`<br><sub>(2 * kl + ku + 1) × N</sub> | Input matrix |
 | ↳ `LDAFB` | `PositiveInteger` | Leading dimension of `AFB`<br>Column-major requires `LDAFB ≥ 2 * kl + ku + 1`<br>Row-major requires `LDAFB ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `x` | `Complex128Array`<br><sub>length N</sub> | Input array |
 | ↳ `strideX` | `integer` | Stride length for `x` |
@@ -115,7 +115,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAFB1` | `integer` | Stride of the first dimension of `AFB` |
 | ↳ `strideAFB2` | `integer` | Stride of the second dimension of `AFB` |
 | ↳ `offsetAFB` | `NonNegativeInteger` | Starting index for `AFB` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `x` | `Complex128Array`<br><sub>length N</sub> | Input array |
@@ -178,7 +178,7 @@ for `null`.
 | `ku` | `NonNegativeInteger` | The number of superdiagonals within the band of A.<br>Rejects `ku < 0 \|\| ku > N - 1` |
 | `AB` | `complex128ndarray`<br><sub>(kl + ku + 1) × N</sub> | Input matrix |
 | `AFB` | `complex128ndarray`<br><sub>(2 * kl + ku + 1) × N</sub> | Input matrix |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array (0-based) |
 | `x` | `complex128ndarray`<br><sub>length N</sub> | Input array |
 
 <details>
@@ -217,6 +217,10 @@ for `null`.
 -   `AB` is the original banded matrix and must be stored with leading dimension `KL+KU+1`.
 -   `AFB` is the LU-factored band matrix from `zgbtrf` and must use leading dimension `2*KL+KU+1`.
 -   `WORK` must provide at least `2*N` complex elements, and `RWORK` at least `N` real elements.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

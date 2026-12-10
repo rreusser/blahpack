@@ -66,4 +66,23 @@ program test_dlagtf
   call print_int_array('in', in, 2)
   call end_test()
 
+  ! Test 5: N=2, no interchange (PIV1 = 1 > PIV2 = 0.5) and no small pivot
+  ! in the loop (MAX(PIV1,PIV2) = 1 > TL = 0.5), then the final test
+  ! ABS(A(N)) = 1 equals SCALE1*TL = 2*0.5 exactly: the .LE. sets IN(N) = N
+  a(1) = 1.0d0
+  a(2) = 1.0d0
+  b(1) = 0.0d0
+  c(1) = 1.0d0
+  in(1) = -9
+  in(2) = -9
+  call DLAGTF(2, a, 0.0d0, b, c, 0.5d0, d, in, info)
+
+  call begin_test('last_pivot_equals_tol')
+  call print_int('info', info)
+  call print_array('a', a, 2)
+  call print_array('b', b, 1)
+  call print_array('c', c, 1)
+  call print_int_array('in', in, 2)
+  call end_test()
+
 end program

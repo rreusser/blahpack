@@ -81,6 +81,7 @@
 				"fortran": "M",
 				"js": "M"
 			},
+			"base": 0,
 			"reference": "On entry, K contains the permutation vector. K is used as internal workspace, but reset to its original value on output."
 		}
 	],

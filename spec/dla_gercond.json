@@ -104,6 +104,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The pivot indices from the factorization $A = P \\, L \\, U$ as computed by DGETRF; row i of the matrix was interchanged with row `IPIV(i)`."
 		},
 		{

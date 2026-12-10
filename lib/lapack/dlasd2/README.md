@@ -60,13 +60,13 @@ dlasd2(
 | ↳ `LDU2` | `PositiveInteger` | Leading dimension of U2<br>Requires `LDU2 ≥ nl + nr + 1` |
 | `VT2` | `Float64Array`<br><sub>(nl + nr + 1 + sqre) × (nl + nr + 1)</sub> | **out** · Output right singular vectors copy (M x M) |
 | ↳ `LDVT2` | `PositiveInteger` | Leading dimension of VT2<br>Column-major requires `LDVT2 ≥ nl + nr + 1 + sqre`<br>Row-major requires `LDVT2 ≥ max(1, nl + nr + 1)` |
-| `IDXP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutation array (length N) |
+| `IDXP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: 0-based permutation placing the non-deflated values of `d` first and the deflated ones last, in entries 1 to N-1 (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDXP` | `integer` | Stride length for `IDXP` |
-| `IDX` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutation array (length N) |
+| `IDX` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: in entries 1 to N-1, the 0-based permutation (from `dlamrg`) that sorts entries 1 to N-1 of `DSIGMA`, counted from entry 1, so `IDX[i]` names entry `IDX[i] + 1` (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDX` | `integer` | Stride length for `IDX` |
-| `IDXC` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutation array (length N) |
+| `IDXC` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: 0-based permutation arranging the columns of `U` (rows of `VT`) by type, in entries 1 to N-1 (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDXC` | `integer` | Stride length for `IDXC` |
-| `IDXQ` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **in/out** · Permutation array (length N) |
+| `IDXQ` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **in/out** · Input/output: 0-based permutation sorting each sub-problem (the reference's is 1-based): entries 0 to NL-1 sort the upper block and entries NL+1 to N-1 the lower one, each counting from 0 within its block; overwritten |
 | ↳ `strideIDXQ` | `integer` | Stride length for `IDXQ` |
 | `COLTYP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Column type array (length max(N,4)) |
 | ↳ `strideCOLTYP` | `integer` | Stride length for `COLTYP` |
@@ -181,16 +181,16 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideVT21` | `integer` | Stride of the first dimension of `VT2` |
 | ↳ `strideVT22` | `integer` | Stride of the second dimension of `VT2` |
 | ↳ `offsetVT2` | `NonNegativeInteger` | Starting index for `VT2` |
-| `IDXP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Input array |
+| `IDXP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: 0-based permutation placing the non-deflated values of `d` first and the deflated ones last, in entries 1 to N-1 (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDXP` | `integer` | Stride length for `IDXP` |
 | ↳ `offsetIDXP` | `NonNegativeInteger` | Starting index for `IDXP` |
-| `IDX` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Input array |
+| `IDX` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: in entries 1 to N-1, the 0-based permutation (from `dlamrg`) that sorts entries 1 to N-1 of `DSIGMA`, counted from entry 1, so `IDX[i]` names entry `IDX[i] + 1` (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDX` | `integer` | Stride length for `IDX` |
 | ↳ `offsetIDX` | `NonNegativeInteger` | Starting index for `IDX` |
-| `IDXC` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Input array |
+| `IDXC` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: 0-based permutation arranging the columns of `U` (rows of `VT`) by type, in entries 1 to N-1 (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDXC` | `integer` | Stride length for `IDXC` |
 | ↳ `offsetIDXC` | `NonNegativeInteger` | Starting index for `IDXC` |
-| `IDXQ` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **in/out** · Input array |
+| `IDXQ` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **in/out** · Input/output: 0-based permutation sorting each sub-problem (the reference's is 1-based): entries 0 to NL-1 sort the upper block and entries NL+1 to N-1 the lower one, each counting from 0 within its block; overwritten |
 | ↳ `strideIDXQ` | `integer` | Stride length for `IDXQ` |
 | ↳ `offsetIDXQ` | `NonNegativeInteger` | Starting index for `IDXQ` |
 | `COLTYP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output array |
@@ -255,6 +255,10 @@ The reference documents `INFO` as:
 
 -   `dlasd2()` corresponds to the reference LAPACK routine [`DLASD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasd2.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IDXP`, `IDX`, `IDXC` and `IDXQ` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -293,7 +297,7 @@ let D = new Float64Array( [ 1.0, 3.0, 0.0, 2.0, 4.0 ] );
 let Z = new Float64Array( M );
 let U = eye( N );
 let VT = eye( M );
-let IDXQ = new Int32Array( [ 1, 2, 0, 1, 2 ] ); // sorting permutations of each block (1-based)
+let IDXQ = new Int32Array( [ 0, 1, 0, 0, 1 ] ); // sorting permutations of each block (0-based)
 const K = new Int32Array( 1 );
 const DSIGMA = new Float64Array( N );
 const U2 = new Float64Array( N * N );
@@ -312,7 +316,7 @@ D = new Float64Array( [ 1.0, 3.0, 0.0, 2.0, 4.0 ] );
 Z = new Float64Array( M );
 U = eye( N );
 VT = eye( M );
-IDXQ = new Int32Array( [ 1, 2, 0, 1, 2 ] );
+IDXQ = new Int32Array( [ 0, 1, 0, 0, 1 ] );
 info = dlasd2.strided( NL, NR, SQRE, K, D, 1, 0, Z, 1, 0, 0.5, 0.7, U, 1, N, 0, VT, 1, M, 0, DSIGMA, 1, 0, U2, 1, N, 0, VT2, 1, M, 0, IDXP, 1, 0, IDX, 1, 0, IDXC, 1, 0, IDXQ, 1, 0, COLTYP, 1, 0 );
 console.log( info, K[ 0 ], DSIGMA, Z ); // eslint-disable-line no-console
 ```

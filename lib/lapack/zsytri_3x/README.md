@@ -29,7 +29,7 @@ zsytri_3x( order, uplo, N, A, LDA, e, strideE, IPIV, strideIPIV, WORK, nb ) → 
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `e` | `Complex128Array`<br><sub>length N</sub> | Super- or sub-diagonal of the block diagonal matrix `D` |
 | ↳ `strideE` | `integer` | Stride length for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `WORK` | `Complex128Array \| null`<br><sub>(N + nb + 1) × (nb + 3)</sub> | **out** · Workspace |
 | `nb` | `NonNegativeInteger` | Block size |
@@ -103,7 +103,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `e` | `Complex128Array`<br><sub>length N</sub> | Super- or sub-diagonal of the block diagonal matrix `D` |
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `WORK` | `Complex128Array`<br><sub>(N + nb + 1) × (nb + 3)</sub> | **out** · Workspace |
@@ -166,7 +166,7 @@ for `null`.
 | `uplo` | `MatrixTriangle` | `'upper'` or `'lower'`, must match the factorization |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix (factored form from `zsytrf_rk`) |
 | `e` | `complex128ndarray`<br><sub>length N</sub> | Super- or sub-diagonal of the block diagonal matrix `D` |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zsytrf_rk` (0-based) |
 | `nb` | `NonNegativeInteger` | Block size |
 
 <details>
@@ -223,6 +223,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zsytri_3x()` corresponds to the reference LAPACK routine [`ZSYTRI_3X`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytri_3x.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

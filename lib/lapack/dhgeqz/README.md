@@ -285,6 +285,10 @@ The reference documents `INFO` as:
 -   `H` must be in upper Hessenberg form and `T` must be in upper triangular form on entry.
 -   The function returns INFO: 0 on success, j+1 if the j-th eigenvalue failed to converge, N+1 or N+2 for unexpected failures.
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->

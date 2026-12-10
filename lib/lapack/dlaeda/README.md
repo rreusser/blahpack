@@ -47,19 +47,19 @@ Computes the Z vector determining the rank-one modification of the diagonal matr
 | `tlvls` | `integer` | Total number of merging levels in the divide-and-conquer tree |
 | `curlvl` | `integer` | Current level in the merge routine |
 | `curpbm` | `integer` | Current problem in the current level |
-| `PRMPTR` | `Int32Array`<br><sub>length NLGN</sub> | Pointers into `PERM` (1-based) |
+| `PRMPTR` | `Int32Array`<br><sub>length NLGN</sub> | 0-based offsets into `PERM`, one per sub-problem of the merge tree (the reference's are 1-based); differences between consecutive entries are the sub-problem sizes |
 | ↳ `stridePRMPTR` | `integer` | Stride length for `PRMPTR` |
-| `PERM` | `Int32Array`<br><sub>length NLGN</sub> | Permutations from deflation and sorting (1-based) |
+| `PERM` | `Int32Array`<br><sub>length NLGN</sub> | 0-based permutations of the rows of each sub-problem from deflation and sorting (the reference's are 1-based) |
 | ↳ `stridePERM` | `integer` | Stride length for `PERM` |
-| `GIVPTR` | `Int32Array`<br><sub>length NLGN</sub> | Pointers into `GIVCOL` (1-based) |
+| `GIVPTR` | `Int32Array`<br><sub>length NLGN</sub> | 0-based offsets into the columns of `GIVCOL`/`GIVNUM`, one per sub-problem (the reference's are 1-based); differences between consecutive entries are the numbers of rotations |
 | ↳ `strideGIVPTR` | `integer` | Stride length for `GIVPTR` |
-| `GIVCOL` | `Int32Array`<br><sub>2 × NLGN</sub> | 2-by-\* matrix of column pairs for Givens rotations (1-based) |
+| `GIVCOL` | `Int32Array`<br><sub>2 × NLGN</sub> | 2-by-\* matrix of the 0-based row pairs (within each sub-problem) of the Givens rotations in the merge tree (the reference's are 1-based) |
 | ↳ `LDGIVCOL` | `PositiveInteger` | Leading dimension of `GIVCOL` |
 | `GIVNUM` | `Float64Array`<br><sub>2 × NLGN</sub> | 2-by-\* matrix of Givens rotation C and S values |
 | ↳ `LDGIVNUM` | `PositiveInteger` | Leading dimension of `GIVNUM` |
 | `q` | `Float64Array`<br><sub>length N**2</sub> | Eigenblocks from previous levels |
 | ↳ `strideQ` | `integer` | Stride length for `q` |
-| `QPTR` | `Int32Array`<br><sub>length N + 2</sub> | Pointers into `q` (1-based) |
+| `QPTR` | `Int32Array`<br><sub>length N + 2</sub> | 0-based offsets into `q`, one per sub-block (the reference's are 1-based); differences between consecutive entries are the sub-block sizes squared |
 | ↳ `strideQPTR` | `integer` | Stride length for `QPTR` |
 | `z` | `Float64Array`<br><sub>length N</sub> | **out** · Output updating vector, length `N` |
 | ↳ `strideZ` | `integer` | Stride length for `z` |
@@ -121,16 +121,16 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `tlvls` | `integer` | The total number of merging levels in the overall divide and conquer tree. |
 | `curlvl` | `integer` | The current level in the overall merge routine, 0 <= curlvl <= tlvls. |
 | `curpbm` | `integer` | The current problem in the current level in the overall merge routine (counting from upper left to lower right). |
-| `PRMPTR` | `Int32Array`<br><sub>length NLGN</sub> | Input array |
+| `PRMPTR` | `Int32Array`<br><sub>length NLGN</sub> | 0-based offsets into `PERM`, one per sub-problem of the merge tree (the reference's are 1-based); differences between consecutive entries are the sub-problem sizes |
 | ↳ `stridePRMPTR` | `integer` | Stride length for `PRMPTR` |
 | ↳ `offsetPRMPTR` | `NonNegativeInteger` | Starting index for `PRMPTR` |
-| `PERM` | `Int32Array`<br><sub>length NLGN</sub> | Input array |
+| `PERM` | `Int32Array`<br><sub>length NLGN</sub> | 0-based permutations of the rows of each sub-problem from deflation and sorting (the reference's are 1-based) |
 | ↳ `stridePERM` | `integer` | Stride length for `PERM` |
 | ↳ `offsetPERM` | `NonNegativeInteger` | Starting index for `PERM` |
-| `GIVPTR` | `Int32Array`<br><sub>length NLGN</sub> | Input array |
+| `GIVPTR` | `Int32Array`<br><sub>length NLGN</sub> | 0-based offsets into the columns of `GIVCOL`/`GIVNUM`, one per sub-problem (the reference's are 1-based); differences between consecutive entries are the numbers of rotations |
 | ↳ `strideGIVPTR` | `integer` | Stride length for `GIVPTR` |
 | ↳ `offsetGIVPTR` | `NonNegativeInteger` | Starting index for `GIVPTR` |
-| `GIVCOL` | `Int32Array`<br><sub>2 × NLGN</sub> | Input matrix |
+| `GIVCOL` | `Int32Array`<br><sub>2 × NLGN</sub> | 2-by-\* matrix of the 0-based row pairs (within each sub-problem) of the Givens rotations in the merge tree (the reference's are 1-based) |
 | ↳ `strideGIVCOL1` | `integer` | Stride of the first dimension of `GIVCOL` |
 | ↳ `strideGIVCOL2` | `integer` | Stride of the second dimension of `GIVCOL` |
 | ↳ `offsetGIVCOL` | `NonNegativeInteger` | Starting index for `GIVCOL` |
@@ -141,7 +141,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `q` | `Float64Array`<br><sub>length N**2</sub> | Input array |
 | ↳ `strideQ` | `integer` | Stride length for `q` |
 | ↳ `offsetQ` | `NonNegativeInteger` | Starting index for `q` |
-| `QPTR` | `Int32Array`<br><sub>length N + 2</sub> | Input array |
+| `QPTR` | `Int32Array`<br><sub>length N + 2</sub> | 0-based offsets into `q`, one per sub-block (the reference's are 1-based); differences between consecutive entries are the sub-block sizes squared |
 | ↳ `strideQPTR` | `integer` | Stride length for `QPTR` |
 | ↳ `offsetQPTR` | `NonNegativeInteger` | Starting index for `QPTR` |
 | `z` | `Float64Array`<br><sub>length N</sub> | **out** · Input array |
@@ -194,6 +194,10 @@ The reference documents `INFO` as:
 
 -   `dlaeda()` corresponds to the reference LAPACK routine [`DLAEDA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaeda.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `PRMPTR`, `PERM`, `GIVPTR`, `GIVCOL` and `QPTR` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -207,8 +211,8 @@ import dlaeda from '@rreusser/blahpack/lapack/dlaeda';
 
 // Single-level merge: two 2x2 orthogonal sub-blocks packed into Q.
 
-// QPTR's 1-based offsets point at successive sub-blocks of Q.
-const QPTR = new Int32Array( [ 1, 5, 9 ] );
+// QPTR's 0-based offsets point at successive sub-blocks of Q.
+const QPTR = new Int32Array( [ 0, 4, 8 ] );
 const q = new Float64Array( [ 1, 2, 3, 4, 5, 6, 7, 8 ] );
 
 const z = new Float64Array( 4 );

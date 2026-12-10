@@ -62,6 +62,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The pivot indices from DGETRF; for $1 \\le i \\le N$, row i of the matrix was interchanged with row `IPIV(i)`."
 		},
 		{

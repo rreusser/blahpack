@@ -37,7 +37,7 @@ zlaqp2(
 | `offset` | `NonNegativeInteger` | Number of rows already factored |
 | `A` | `Complex128Array`<br><sub>M × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Input array |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation, 0-based, updated in place: `JPVT[i] = k` means column `k` of the full matrix `A` is in position `i` of `A*P`; columns swapped here have their entries swapped |
 | ↳ `strideJPVT` | `integer` | `JPVT` stride length |
 | `TAU` | `Complex128Array`<br><sub>length min(M, N)</sub> | **out** · Input array |
 | ↳ `strideTAU` | `integer` | `TAU` stride length |
@@ -94,7 +94,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of A (complex elements) |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of A (complex elements) |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for A (complex elements) |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation array (length >= N) |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation, 0-based, updated in place: `JPVT[i] = k` means column `k` of the full matrix `A` is in position `i` of `A*P`; columns swapped here have their entries swapped |
 | ↳ `strideJPVT` | `integer` | Stride for JPVT |
 | ↳ `offsetJPVT` | `NonNegativeInteger` | Starting index for JPVT |
 | `TAU` | `Complex128Array`<br><sub>length min(M, N)</sub> | **out** · Output reflector scalars |
@@ -140,6 +140,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `zlaqp2()` corresponds to the reference LAPACK routine [`ZLAQP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqp2.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `JPVT` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

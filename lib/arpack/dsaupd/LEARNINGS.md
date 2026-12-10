@@ -4,25 +4,25 @@ dsaupd is the top-level reverse-communication driver for the symmetric
 eigenproblem. It is a thin wrapper: argument checking, `workl` partitioning,
 `ipntr` setup, then a straight pass-through to `dsaup2` on every call.
 
-## The mixed ipntr convention
+## ipntr is 0-based throughout (CONVENTIONS S12, ticket 0098)
 
-The single `ipntr` array carries two different index conventions, and both
-must be honored to interoperate with the rest of the closure:
+Every `ipntr` entry is a 0-based element offset into its array:
 
--   `ipntr(1:3)` (array indices 0..2) are **0-based** offsets into `workd`,
-    written by `dsaup2`/`dsaitr`/`dgetv0`. The caller uses these directly to
-    index `workd` when applying OP/B, so 0-based is the natural JS convention.
--   `ipntr(4:7,11)` (array indices 3..6, 10) are ARPACK's **1-based** offsets
-    into `workl`, written here in `dsaupd` and read by `dseupd` (which does its
-    own `-1` when indexing). `dseupd` was translated first and already assumes
-    1-based here, so `dsaupd` must match: write `ih=1`, `ritz=1+2*ncv`, etc.,
-    not their 0-based equivalents.
+-   `ipntr[0..2]` into `workd`, written by `dsaup2`/`dsaitr`/`dgetv0`; the
+    caller applies OP/B at `workd[ ipntr[0] ]` / `workd[ ipntr[1] ]`.
+-   `ipntr[3..6]` and `ipntr[10]` into `workl`, written here and read by
+    `dseupd`. The partitioning arithmetic keeps ARPACK's 1-based `ih=1`,
+    `ritz=1+2*ncv`, ... (they also feed the `dsaup2` slice offsets as
+    `ptr-1`), and the values are stored minus 1.
+
+Until ticket 0098 the workl pointers were 1-based (the mixed convention);
+`dseupd` and every caller now read them as 0-based offsets.
 
 ## Passing workl slices to dsaup2
 
 `dsaup2` takes `H`, `ritz`, `bounds`, `Q`, and its shift workspace as separate
 strided arrays. Here they are all slices of the SAME `workl` buffer, passed as
-`workl` with different offsets (`offsetWorkl + (ptr-1)*strideWorkl`). `H` and
+`workl` with different offsets (`offsetWorkl + (ptr-1)*strideWorkl`, `ptr` the 1-based pointer). `H` and
 `Q` are column-major with leading dimension `ldh = ldq = ncv`, so their column
 stride passed to `dsaup2` is `ncv*strideWorkl` (two strides, not a scalar
 `lda`).

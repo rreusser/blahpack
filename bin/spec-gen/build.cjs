@@ -32,6 +32,29 @@ function referenceMarkdown( name, lines, names ) {
 }
 
 var WORKSPACE_RE = /^[A-Z]?WORK[A-Z0-9]*$/;
+
+// Integer arrays that hold positions (rows, columns, elements, blocks,
+// pointers into another array). CONVENTIONS S12: the JS stores them 0-based,
+// where the reference stores them 1-based, and `none: -1` marks an array whose
+// reference value 0 means "none" (no failure, a free column, an unused entry):
+// the JS stores -1 there. The spec records both as `base` and `none`; the
+// README's divergence notes are generated from them. Integer arrays not listed
+// (ISEED, IPARAM, ISGN, ISAVE, COLTYP, NVAL, NDIML, NDIMR) hold no positions.
+var INDEX_POSITIONS = {
+	'IPIV': {}, 'JPIV': {}, 'PIV': {}, 'K': {}, 'PERM': {}, 'INDEX': {},
+	'IFAIL': { 'none': -1 }, 'IFAILL': { 'none': -1 }, 'IFAILR': { 'none': -1 },
+	// JPVT: -1 marks a free column on entry to dgeqp3/zgeqp3; the laqp2/laqps
+	// kernels take it as a plain permutation.
+	'JPVT': { 'none': -1, 'noneIn': /geqp3$/ },
+	'ISUPPZ': {}, 'ISPLIT': {}, 'IBLOCK': {}, 'INDEXW': {},
+	'IPNTR': {}, 'PRMPTR': {}, 'GIVPTR': {}, 'QPTR': {},
+	'INDX': {}, 'INDXC': {}, 'INDXP': {}, 'INDXQ': {},
+	'IDX': {}, 'IDXC': {}, 'IDXP': {}, 'IDXQ': {}, 'INODE': {},
+	// Integer matrices: the columns of each Givens rotation (dlaeda, dlasd7).
+	'GIVCOL': {},
+	// dlagtf/dlagts: IN(1:N-1) are 0/1 interchange flags; IN(N) is a position, 0 for none.
+	'IN': { 'none': -1, 'positions': 'last' }
+};
 var WORKSIZE_RE = /^L[A-Z]*WORK[A-Z0-9]*$/;
 var LD_RE = /^LD[A-Z0-9]*$/;
 var INC_RE = /^INC[A-Z0-9]*$/;
@@ -594,6 +617,28 @@ function build( routine, sig, facts, options ) {
 		}
 		return out;
 	}
+
+	// Pass 2b: the base of index arrays that hold positions (S12).
+	params.forEach( function each( p ) {
+		var pos;
+		if ( !( p.role === 'index' || ( p.role === 'matrix' && p.dtype === 'int32' ) ) || !Object.prototype.hasOwnProperty.call( INDEX_POSITIONS, p.fortran ) ) {
+			return;
+		}
+		pos = INDEX_POSITIONS[ p.fortran ];
+		p.base = 0;
+		if ( pos.none !== void 0 && ( !pos.noneIn || pos.noneIn.test( routine ) ) ) {
+			p.none = pos.none;
+		}
+		if ( pos.positions ) {
+			p.positions = pos.positions;
+		}
+		// Symmetric-indefinite pivots: a negative entry marks a 2-by-2 block and
+		// is the reference's -KP, which the JS writes as ~kp (kp 0-based): the
+		// same number, so only nonnegative entries shift by one.
+		if ( p.fortran === 'IPIV' && /^[a-z](sy|he|sp|hp|lasyf|lahef)/.test( routine ) && !/_aa/.test( routine ) ) {
+			p.blocks = true;
+		}
+	});
 
 	// Pass 3: shapes.
 	params.forEach( function each( p ) {

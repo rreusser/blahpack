@@ -29,7 +29,7 @@ zlasyf_aa( order, uplo, j1, M, nb, A, LDA, IPIV, strideIPIV, H, LDH, WORK ) → 
 | `nb` | `NonNegativeInteger` | Panel width |
 | `A` | `Complex128Array`<br><sub>M × M</sub> | **in/out** · Input/output matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
-| `IPIV` | `Int32Array`<br><sub>length M</sub> | **out** · Output pivot vector |
+| `IPIV` | `Int32Array`<br><sub>length M</sub> | **out** · Output pivot vector (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `H` | `Complex128Array`<br><sub>M × nb</sub> | **in/out** · Workspace matrix |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H` |
@@ -93,7 +93,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` (in complex elements) |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` (in complex elements) |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for `A` (in complex elements) |
-| `IPIV` | `Int32Array`<br><sub>length M</sub> | **out** · Output pivot vector |
+| `IPIV` | `Int32Array`<br><sub>length M</sub> | **out** · Output pivot vector (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `H` | `Complex128Array`<br><sub>M × nb</sub> | **in/out** · Workspace matrix |
@@ -142,6 +142,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 -   The panel kernel is intended to be invoked by the higher-level `zsytrf_aa` driver, which is responsible for initializing the first column of the workspace `H` to the corresponding column (or row, for `'upper'`) of `A`.
 -   `IPIV` entries are stored as 0-based row/column indices.
 -   Unlike Hermitian variants (`zhetrf_aa`), all arithmetic is fully complex with no conjugation at mirror reads or real-only-diagonal forcing.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

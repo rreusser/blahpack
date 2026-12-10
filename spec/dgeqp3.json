@@ -71,6 +71,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"none": -1,
 			"reference": "On entry, if $\\mathrm{JPVT}(J) \\ne 0$, the J-th column of A is permuted to the front of $A \\, P$ (a leading column); if `JPVT(J)=0`, the J-th column of A is a free column. On exit, if `JPVT(J)=K`, then the J-th column of $A \\, P$ was the the K-th column of A."
 		},
 		{

@@ -40,7 +40,7 @@ dlarra(
 | `spltol` | `number` | Splitting threshold |
 | `tnrm` | `number` | Norm of the matrix |
 | `nsplit` | `Int32Array` | **out** · Output: number of blocks (nsplit[0]) |
-| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | **out** · Output: splitting points array |
+| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | **out** · Output: splitting points, 0-based (`ISPLIT[k]` is the last row of block `k`) |
 | ↳ `strideISPLIT` | `integer` | Stride length for `ISPLIT` |
 
 <details>
@@ -90,7 +90,7 @@ dlarra.strided(
 | `spltol` | `number` | Splitting threshold |
 | `tnrm` | `number` | Norm of the matrix |
 | `nsplit` | `Int32Array` | **out** · Output: number of blocks (nsplit[0]) |
-| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | **out** · Output: splitting points array |
+| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | **out** · Output: splitting points, 0-based (`ISPLIT[k]` is the last row of block `k`) |
 | ↳ `strideISPLIT` | `integer` | Stride length for `ISPLIT` |
 | ↳ `offsetISPLIT` | `NonNegativeInteger` | Starting index for `ISPLIT` |
 
@@ -168,6 +168,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlarra()` corresponds to the reference LAPACK routine [`DLARRA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarra.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ISPLIT` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

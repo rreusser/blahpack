@@ -32,7 +32,7 @@ Converts the factorization output format used in zsytrf_rook for complex symmetr
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `e` | `Complex128Array`<br><sub>length N</sub> | **in/out** · Input array |
 | ↳ `strideE` | `integer` | Stride length for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 
 <details>
@@ -211,7 +211,7 @@ for `null`.
 | `way` | `"convert" \| "revert"` | Specifies the operation type<br>One of `'convert'`, `'revert'`. |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `e` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input array |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Output array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Output array (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -293,6 +293,10 @@ The reference documents `INFO` as:
 -   `way = 'convert'` extracts the off-diagonal entries of 2x2 diagonal blocks of `D` into `E` and then applies the rook pivoting permutations to the triangular factor. `way = 'revert'` undoes both steps in reverse order.
 -   `IPIV` is used in-place and is NOT reformatted by this routine.
 -   `IPIV` is 0-based in the JavaScript API. Rook 2x2 pivots are encoded with both elements of the pair negative; decode the partner row via `~IPIV[i]`.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

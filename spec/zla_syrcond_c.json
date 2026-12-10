@@ -104,6 +104,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "Details of the interchanges and the block structure of D as determined by ZSYTRF."
 		},
 		{

@@ -65,7 +65,7 @@ dseupd(
 | ↳ `LDV` | `PositiveInteger` | Leading dimension of `v` |
 | `iparam` | `Int32Array`<br><sub>length 7</sub> | ARPACK parameter array (`iparam[4]`=nconv, `iparam[6]`=mode) |
 | ↳ `strideIparam` | `integer` | Stride length for `iparam` |
-| `ipntr` | `Int32Array`<br><sub>length 11</sub> | **in/out** · ARPACK pointer array into `workl` |
+| `ipntr` | `Int32Array`<br><sub>length 11</sub> | **in/out** · Workspace pointers from `dsaupd` (length 11; in/out), each a 0-based element offset into `workl` (`ipntr[4]`: H, `ipntr[5]`: Ritz values, `ipntr[6]`: Ritz estimates, `ipntr[10]`: work area); on exit `ipntr[3]`, `ipntr[7]`, `ipntr[8]`, `ipntr[9]` hold the 0-based offsets of the next free slot, the Ritz values of the original system, their estimates and the eigenvector matrix of H; the reference's IPNTR is 1-based |
 | ↳ `strideIpntr` | `integer` | Stride length for `ipntr` |
 | `workd` | `Float64Array \| null`<br><sub>length ≥ 2 * N</sub> | Work array of length `2*N` |
 | `workl` | `Float64Array \| null` | **in/out** · Private work array set by `dsaupd` (length `lworkl`); modified on exit |
@@ -146,7 +146,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `iparam` | `Int32Array`<br><sub>length 7</sub> | ARPACK parameter array (`iparam[4]`=nconv, `iparam[6]`=mode) |
 | ↳ `strideIparam` | `integer` | Stride length for `iparam` |
 | ↳ `offsetIparam` | `NonNegativeInteger` | Starting index for `iparam` |
-| `ipntr` | `Int32Array`<br><sub>length 11</sub> | **in/out** · ARPACK pointer array into `workl` |
+| `ipntr` | `Int32Array`<br><sub>length 11</sub> | **in/out** · Workspace pointers from `dsaupd` (length 11; in/out), each a 0-based element offset into `workl` (`ipntr[4]`: H, `ipntr[5]`: Ritz values, `ipntr[6]`: Ritz estimates, `ipntr[10]`: work area); on exit `ipntr[3]`, `ipntr[7]`, `ipntr[8]`, `ipntr[9]` hold the 0-based offsets of the next free slot, the Ritz values of the original system, their estimates and the eigenvector matrix of H; the reference's IPNTR is 1-based |
 | ↳ `strideIpntr` | `integer` | Stride length for `ipntr` |
 | ↳ `offsetIpntr` | `NonNegativeInteger` | Starting index for `ipntr` |
 | `workd` | `Float64Array`<br><sub>length ≥ 2 * N</sub> | Work array of length `2*N` |
@@ -177,6 +177,18 @@ An `info` status code: `0` on success. A positive value reports a numerical cond
 </section>
 
 <!-- /.usage -->
+
+<section class="notes">
+
+## Notes
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPNTR` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
+</section>
+
+<!-- /.notes -->
 
 <section class="examples">
 

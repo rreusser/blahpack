@@ -121,6 +121,40 @@ an entry: [docs/changelog.md](docs/changelog.md).
   documentation said; it returned the reference's 1-based ones. The
   `IDX` workspace of `dlasd2` and `dlasd7`, which holds `dlamrg`'s output,
   is one lower in entries 2 to N accordingly; their results are unchanged.
+- **Breaking:** every integer array that holds positions is now 0-based,
+  and holds `-1` where the reference stores 0 to mean "none" (CONVENTIONS
+  S12; each module's README lists its 0-based arguments under "Known
+  divergence from the reference implementation"). The returned `info` keeps
+  the reference's values. Routines that returned or took 1-based values:
+  - `dstebz`: `IBLOCK` and `ISPLIT` are 0-based (block numbers count from
+    0). A non-converged eigenvalue's negative `IBLOCK` stays the reference's
+    value, `~b` for the 0-based block `b`.
+  - `dstein`, `zstein`: take 0-based `IBLOCK` and `ISPLIT`, as `dstebz`
+    returns them, and return 0-based `IFAIL` with `-1` for each eigenvector
+    that converged.
+  - `dsyevx`, `dstevx`, `dspevx`, `dsbevx`, `dsygvx`, `dspgvx`, `dsbgvx`,
+    `zheevx`, `zhpevx`, `zhbevx`, `zhegvx`, `zhpgvx`, `zhbgvx`: `IFAIL` is
+    0-based, and `-1` where it was 0.
+  - `dgeqp3`, `zgeqp3`: on entry `JPVT[j] = -1` marks a free column and any
+    other value a fixed one, where 0 meant free; a zero-filled `JPVT` now
+    fixes every column. On exit `JPVT` is 0-based.
+  - `dhsein`, `zhsein`: `IFAILL` and `IFAILR` hold the 0-based index of the
+    eigenvalue whose eigenvector failed to converge, and `-1` where they
+    held 0.
+  - `dlagtf`: the last entry of `IN` is the 0-based index of the first
+    small pivot, or `-1` when there is none (it was 1-based, 0 for none);
+    its other entries are the 0/1 interchange flags as before.
+  - `dlarra`, `dlarrd`, `dlar1v`, `zlar1v`: `ISPLIT`, `IBLOCK`, `INDEXW` and
+    `ISUPPZ` are 0-based.
+  - `dlaed2`, `dlaeda`, `dlasd2`, `dlasd7`: their permutations and pointers
+    (`INDXQ`, `INDX`, `INDXC`, `INDXP`, `PRMPTR`, `PERM`, `GIVPTR`, `QPTR`,
+    `GIVCOL`, `IDXP`, `IDXC`, `IDXQ`) are 0-based.
+  - `dsaupd`, `dseupd`: every `ipntr` entry is a 0-based offset into
+    `workd` or `workl`; the `workl` pointers (`ipntr[3]` to `ipntr[10]`)
+    were 1-based.
+  - The ndarray forms allocate an index output whose "none" is `-1`
+    (`IFAIL`, `IFAILL`, `IFAILR`, `IN`) filled with `-1`, so entries the
+    routine does not write do not read as position 0.
 - `dasum`, `dzasum`, `idamax` and `izamax`: a negative stride now walks
   the vector, as in stdlib, instead of returning `0` (`dasum`, `dzasum`) or
   `-1` (`idamax`, `izamax`) as reference BLAS does; a zero stride uses the
@@ -128,6 +162,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dstebz`: with `range = 'index'`, when the index-range discard found no
+  eigenvalue left to discard, wrote 0 into the element before `IBLOCK`
+  (the reference writes `IBLOCK(0)`), overwriting the caller's data when
+  `offsetIBLOCK > 0`. Reached, for example, by N = 4,
+  `d = [ 1, 0.5, -0.5, 0 ]`, `e = [ 0, 0, -0.5 ]`, `il = iu = 4`.
 - `ztrti2`, `ztptri`, and through them `ztrtri`, `ztftri`, `zpptri`,
   `zpotri`, `zgetri` and the `zhetri*`/`zsytri*` inverses: with a unit
   diagonal, scaled each column by (-1, +0) where the reference uses

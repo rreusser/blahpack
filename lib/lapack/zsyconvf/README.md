@@ -30,7 +30,7 @@ zsyconvf( order, uplo, way, N, A, LDA, e, strideE, IPIV, strideIPIV ) → intege
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `e` | `Complex128Array`<br><sub>length N</sub> | **in/out** · Input array |
 | ↳ `strideE` | `integer` | Stride length for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 
 <details>
@@ -123,7 +123,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `e` | `Complex128Array`<br><sub>length N</sub> | **in/out** · Input array |
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 
@@ -207,7 +207,7 @@ for `null`.
 | `way` | `"convert" \| "revert"` | Specifies the operation type<br>One of `'convert'`, `'revert'`. |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `e` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Input array |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Output array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Output array (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -289,6 +289,10 @@ The reference documents `INFO` as:
 -   When `way='revert'`, the routine performs the inverse operation, reinserting `E` into `A` and restoring the original `IPIV` encoding.
 -   `A` and `E` are `Complex128Array`s; `IPIV` is an `Int32Array` of 0-based indices where negative values encode 2x2 pivot blocks.
 -   No conjugation is performed: this routine treats `A` as symmetric, not Hermitian.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -26,9 +26,9 @@ zgetc2( order, N, A, LDA, IPIV, strideIPIV, JPIV, strideJPIV ) → info: integer
 | `N` | `NonNegativeInteger` | Order of the matrix |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · N-by-N complex matrix (overwritten with L and U) |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of A |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Row pivot indices (length N) |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Row pivot indices (length N) (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for IPIV |
-| `JPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Column pivot indices (length N) |
+| `JPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Column pivot indices (length N) (0-based) |
 | ↳ `strideJPIV` | `integer` | Stride for JPIV |
 
 <details>
@@ -147,6 +147,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgetc2()` corresponds to the reference LAPACK routine [`ZGETC2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgetc2.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` and `JPIV` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

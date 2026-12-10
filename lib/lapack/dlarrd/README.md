@@ -62,7 +62,7 @@ Computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy.
 | ↳ `strideE2` | `integer` | Stride for E2 |
 | `pivmin` | `number` | Minimum pivot |
 | `nsplit` | `integer` | Number of diagonal blocks |
-| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | Splitting points, length nsplit |
+| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | Splitting points, 0-based: `ISPLIT[k]` is the last row of block `k` (the reference stores 1-based rows), length nsplit |
 | ↳ `strideISPLIT` | `integer` | Stride for ISPLIT |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the actual number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output eigenvalues, length N |
@@ -71,9 +71,9 @@ Computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy.
 | ↳ `strideWERR` | `integer` | Stride for WERR |
 | `wl` | `Float64Array` | **out** · Output (length-1 array): `wl` |
 | `wu` | `Float64Array` | **out** · Output (length-1 array): the interval (WL, WU] contains all the wanted eigenvalues |
-| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | **out** · Output block indices, length N |
+| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based block number of each eigenvalue (the reference stores 1-based), length N |
 | ↳ `strideIBLOCK` | `integer` | Stride for IBLOCK |
-| `INDEXW` | `Int32Array`<br><sub>length N</sub> | **out** · Output within-block indices, length N |
+| `INDEXW` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based index of each eigenvalue within its block (the reference stores 1-based), length N |
 | ↳ `strideINDEXW` | `integer` | Stride for INDEXW |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ 4 * N</sub> | **out** · Workspace, length >= 4\*N; if `null`, allocated internally |
 | `IWORK` | `Int32Array \| null`<br><sub>length ≥ 3 * N</sub> | **out** · Integer workspace, length >= 3\*N; if `null`, allocated internally |
@@ -180,7 +180,7 @@ Computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy.
 | ↳ `offsetE2` | `NonNegativeInteger` | Offset for E2 |
 | `pivmin` | `number` | Minimum pivot |
 | `nsplit` | `integer` | Number of blocks |
-| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | Splitting points |
+| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | Splitting points, 0-based: `ISPLIT[k]` is the last row of block `k` (the reference stores 1-based rows), length nsplit |
 | ↳ `strideISPLIT` | `integer` | Stride for ISPLIT |
 | ↳ `offsetISPLIT` | `NonNegativeInteger` | Offset for ISPLIT |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the actual number of eigenvalues found |
@@ -192,10 +192,10 @@ Computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy.
 | ↳ `offsetWERR` | `NonNegativeInteger` | Offset for WERR |
 | `wl` | `Float64Array` | **out** · Output (length-1 array): `wl` |
 | `wu` | `Float64Array` | **out** · Output (length-1 array): the interval (WL, WU] contains all the wanted eigenvalues |
-| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | **out** · Output block indices |
+| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based block number of each eigenvalue (the reference stores 1-based), length N |
 | ↳ `strideIBLOCK` | `integer` | Stride for IBLOCK |
 | ↳ `offsetIBLOCK` | `NonNegativeInteger` | Offset for IBLOCK |
-| `INDEXW` | `Int32Array`<br><sub>length N</sub> | **out** · Output within-block indices |
+| `INDEXW` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based index of each eigenvalue within its block (the reference stores 1-based), length N |
 | ↳ `strideINDEXW` | `integer` | Stride for INDEXW |
 | ↳ `offsetINDEXW` | `NonNegativeInteger` | Offset for INDEXW |
 | `WORK` | `Float64Array`<br><sub>length ≥ 4 * N</sub> | **out** · Workspace, length >= 4\*N |
@@ -294,7 +294,7 @@ for `null`.
 | `E2` | `float64ndarray`<br><sub>length N - 1</sub> | Squared off-diagonal elements, length N-1 |
 | `pivmin` | `number` | Minimum pivot |
 | `nsplit` | `integer` | Number of diagonal blocks |
-| `ISPLIT` | `int32ndarray`<br><sub>length N</sub> | Splitting points, length nsplit |
+| `ISPLIT` | `int32ndarray`<br><sub>length N</sub> | Splitting points, 0-based: `ISPLIT[k]` is the last row of block `k` (the reference stores 1-based rows), length nsplit |
 | `out` | `{w: float64ndarray, WERR: float64ndarray, IBLOCK: int32ndarray, INDEXW: int32ndarray}` | Output arrays to reuse (`w`, `WERR`, `IBLOCK`, `INDEXW`); each one absent is allocated<br>Optional. |
 
 <details>
@@ -353,6 +353,10 @@ The reference documents `INFO` as:
 -   `dlarrd()` corresponds to the reference LAPACK routine [`DLARRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrd.f).
 -   See LAPACK reference documentation for full algorithmic details.
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK` and `INDEXW` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -373,7 +377,7 @@ const d = new Float64Array( [ 2.0, -1.0, 3.0, 0.5 ] );
 const e = new Float64Array( [ 1.0, 1.0, 1.0, 0.0 ] );
 const E2 = new Float64Array( [ 1.0, 1.0, 1.0, 0.0 ] );
 const GERS = new Float64Array( [ 1.0, 3.0, -3.0, 1.0, 1.0, 5.0, -0.5, 1.5 ] );
-const ISPLIT = new Int32Array( [ N ] );
+const ISPLIT = new Int32Array( [ N - 1 ] ); // 0-based last row of the one block
 const w = new Float64Array( N );
 const WERR = new Float64Array( N );
 const IBLOCK = new Int32Array( N );

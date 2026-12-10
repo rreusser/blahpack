@@ -256,6 +256,38 @@ program test_zgeevx
   call print_bits('vr2', VR_r(2*NMAX+1:2*NMAX+2*N), 2*N)
   call end_test()
 
+  ! Test 12: the n3_sense_b input again, printing every output bit for bit
+  ! (ticket 0061): the Schur form T, VL, VR, W, SCALE, RCONDE and RCONDV.
+  N = 3
+  A = (0.0d0, 0.0d0)
+  A(1,1) = dcmplx(1.0d0, 0.5d0)
+  A(1,2) = dcmplx(2.0d0, 0.0d0)
+  A(1,3) = dcmplx(0.5d0, -1.0d0)
+  A(2,1) = dcmplx(0.0d0, 1.0d0)
+  A(2,2) = dcmplx(3.0d0, 0.0d0)
+  A(2,3) = dcmplx(1.0d0, 0.0d0)
+  A(3,1) = dcmplx(0.5d0, 0.0d0)
+  A(3,2) = dcmplx(0.0d0, 0.5d0)
+  A(3,3) = dcmplx(5.0d0, -1.0d0)
+  call ZGEEVX('B', 'V', 'V', 'B', N, A, NMAX, W, VL, NMAX, VR, NMAX, &
+              ILO, IHI, SCALE, ABNRM, RCONDE, RCONDV, WORK, LWORK, RWORK, INFO)
+  call begin_test('n3_sense_b_bits')
+  call print_int('info', INFO)
+  call print_bits('w', W_r, 2*N)
+  call print_bits('t1', A_r(1:2*N), 2*N)
+  call print_bits('t2', A_r(2*NMAX+1:2*NMAX+2*N), 2*N)
+  call print_bits('t3', A_r(4*NMAX+1:4*NMAX+2*N), 2*N)
+  call print_bits('vl1', VL_r(1:2*N), 2*N)
+  call print_bits('vl2', VL_r(2*NMAX+1:2*NMAX+2*N), 2*N)
+  call print_bits('vl3', VL_r(4*NMAX+1:4*NMAX+2*N), 2*N)
+  call print_bits('vr1', VR_r(1:2*N), 2*N)
+  call print_bits('vr2', VR_r(2*NMAX+1:2*NMAX+2*N), 2*N)
+  call print_bits('vr3', VR_r(4*NMAX+1:4*NMAX+2*N), 2*N)
+  call print_bits('scale', SCALE, N)
+  call print_bits('rconde', RCONDE, N)
+  call print_bits('rcondv', RCONDV, N)
+  call end_test()
+
 contains
 
   subroutine print_bits(name, arr, n)

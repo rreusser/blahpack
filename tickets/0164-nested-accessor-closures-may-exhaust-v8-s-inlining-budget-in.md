@@ -29,7 +29,12 @@ TurboFan inlines a callee of at most 27 bytes of bytecode unconditionally and sp
 
 - 2026-12-10: `dlaqr5` (the bulge-chasing sweep inside `dhseqr`) indexed through module-level `get2d`/`set2d`/`idx2d` at 196 call sites, which the nested-function grep below does not find. `bin/codemod-inline-accessors.mjs` (module-helper mode) replaced them with precomputed 1-based bases (`const bH = oH - sH1 - sH2;`). Against main before this work, medians of 5 alternating runs, outputs bit-identical: `dhseqr` schur N=100 27.1 → 5.0 ms, N=200 67.0 → 30.6 ms, N=400 177.9 → 98.2 ms.
 - 2026-12-10: `zlansf`'s value accessor `cab( ii, jj )` (49 sites, two statements, so outside the codemod) and its `cabs` wrapper around `hypot` were inlined by hand: `ip = oA + ( 2 * ( ( ii + ( jj * lda ) ) * sa ) ); ab = hypot( Av[ ip ], Av[ ip + 1 ] );`. zlansf, all 16 variants, N = 500: 18.7 ms on main, 15.1 ms after `fp`/`wi`, 12.6 ms now; bit-identical.
-- Still open: module-level index helpers like dlaqr5's are not yet surveyed across the corpus. Nothing yet stops a new module from adding an index accessor.
+- 2026-12-10 survey: short functions (at most 4 statements) in every lib/*/*/lib/*.js (4693 files) that do stride or index arithmetic on their arguments. Index helpers that remain:
+  - `dsbgst` `idx2( o, s1, s2, i, j )`, 0-based, 192 call sites (156 on A, 36 on B); `zhbgst` the same helper, 88 sites.
+  - `zlaqr5` (the sweep inside `zhseqr`) `cget( v, s1, s2, o, i, j )` (30 sites) returns a new `[ re, im ]` array on every call, inside the bulge-chase update loops; `cset( v, s1, s2, o, i, j, re, im )` 36 sites. The allocation likely costs more than the call.
+  - Packed-storage offsets `ilow`/`iupp` in `dsptrf` (13), `zsptrf` (9), `zhptrf` (22), and `diagIP` in `dlatps` (4): few calls, outside inner loops; low priority.
+  - Not index helpers: about 60 complex modules define `cabs1( v, idx )` / `cabs( v, idx )` value helpers that take an already computed index (one expression, under V8's 27-byte inline limit); `zlanhf` `cabs` has 56 sites like zlansf's `cab` did.
+- Still open: the helpers above. Nothing yet stops a new module from adding an index accessor.
 
 ## Reproduce
 

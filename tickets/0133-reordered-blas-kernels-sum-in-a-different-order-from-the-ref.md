@@ -30,6 +30,10 @@ The reorders themselves are considered divergences under CONVENTIONS X8 (2026-12
 
 - Their fixture tests compare with `max(|expected|, 1)` as the denominator, so the backward errors and error bounds (all near 1e-17) are only checked to 1e-12 or 1e-13 absolute: any value that size passes. Made truly relative, zla_gbrfsx_extended and dla_gbrfsx_extended match their fixtures bit for bit (they call zgbmv and dgbmv, which are not reordered). zla_porfsx_extended (zhemv) and zla_gerfsx_extended (zgemv) do not: Y is one ulp off (porfsx `y[1]` −0.18749999999999994 against −0.1875; gerfsx `Y[0]` in three cases), and the backward error then differs by 20% (6.17e-18 against 5.05e-18; 3.34e-17 against 3.84e-17). This was so before ticket 0144's change as well. That fits the reordered zhemv and zgemv, but was not bisected. Their comparators were left as they were (ticket 0145).
 
+### 2026-12-09 (ticket 0061): zgeevx RCONDE
+
+- zgeevx's `sense = 'both'` test had been weakened to "finite and positive", with a comment blaming a rotated Schur form. Bisected with hex dumps: T, VL and VR match the reference bit for bit at the ZTRSNA call; RCONDE(3) is one ulp off because ZTRSNA's DZNRM2 of the unnormalized right eigenvector gives 0x3FEF3CD0AEC2D7D2 against the reference's ...D7D1. The test now compares every output with a bit-level fixture (`n3_sense_b_bits`): bit for bit in the exact mode, within 4 eps otherwise.
+
 ### 2026-12-08: audit of all 20 kernels (`bench/audit-0133/`)
 
 - Every reordered kernel (the 19 above plus dgemm) can get the reference's per-element order back while keeping its tiling. Each has a prototype that matches gfortran bit for bit on every branch, over sizes 0..33, 64 and 129 and several layouts. Reports, prototypes, Fortran drivers and benches are in `bench/audit-0133/`; its README has the table.

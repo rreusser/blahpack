@@ -14,7 +14,8 @@
 * true/false/null, 'strings', and `[ … ]` arrays of those, optionally typed
 * (`<Float64Array>[ … ]`, `<Complex128Array>[ re, im, … ]`). Arrays may nest
 * (`[ [ 1, 2 ], [ 3, 4 ] ]`, as `ndarray2array` returns); they compare
-* flattened. Anything else (`{ info: 0, … }`, `<integer>`, `...`) is not a
+* flattened. A complex value is written `1-2i`, `~0.70711+0.70711i` or `3i`
+* (`~` applies to both parts) and matches a Complex128/Complex64. Anything else (`{ info: 0, … }`, `<integer>`, `...`) is not a
 * checkable claim and fails.
 *
 * With --worked, runs instead each module's docs/worked-example.md
@@ -59,17 +60,29 @@ function parseValue( src ) {
 	}
 	if ( /^\[[\s\S]*\]$/.test( s ) ) {
 		const inner = s.slice( 1, -1 ).replace( /[[\]]/g, '' ).replace( /,\s*,/g, ',' ).trim().replace( /,$/, '' );
-		const items = inner ? inner.split( ',' ).map( ( x ) => scalar( x.trim() ) ) : [];
+		const items = inner ? inner.split( ',' ).flatMap( ( x ) => {
+			const v = scalar( x.trim() );
+			return ( v.kind === 'complex' ) ? v.items : [ v ];
+		}) : [];
 		return { 'kind': 'array', type, items };
 	}
 	if ( type && type !== 'number' && type !== 'boolean' ) {
 		throw new Error( 'typed non-array annotation <' + type + '>' );
 	}
-	return scalar( s );
+	const v = scalar( s );
+	return ( v.kind === 'complex' ) ? { 'kind': 'array', 'type': null, 'items': v.items } : v;
 }
 
 function scalar( s ) {
-	let m;
+	let m = /^(~)?\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)?\s*(?:([+-])\s*)?((?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)?i$/i.exec( s );
+	if ( m && ( m[ 3 ] || ( m[ 2 ] === void 0 ) !== ( m[ 4 ] === void 0 ) ) ) {
+		// A complex value, `a+bi`, `a-bi` or `bi`: its real and imaginary parts.
+		const t = m[ 1 ] || '';
+		const re = m[ 3 ] ? ( m[ 2 ] || '0' ) : '0';
+		const im = m[ 3 ] ? ( ( m[ 3 ] === '-' ? '-' : '' ) + ( m[ 4 ] || '1' ) ) : ( m[ 2 ] || m[ 4 ] );
+		return { 'kind': 'complex', 'items': [ scalar( t + re ), scalar( t + im ) ] };
+	}
+	m = null;
 	if ( s === 'true' || s === 'false' ) {
 		return { 'kind': 'exact', 'value': s === 'true' };
 	}
@@ -112,6 +125,7 @@ function instrument( code ) {
 	const out = [];
 	let claims = 0;
 	let prev = null; // name of the previous statement's value
+	let label = null; // how a failure names it (the statement, for `__v`)
 	for ( let i = 0; i < lines.length; i++ ) {
 		let line = lines[ i ];
 		let m = /^(.*?;)\s*\/\/\s*returns\s+(.+)$/.exec( line );
@@ -120,7 +134,7 @@ function instrument( code ) {
 			const d = /^\s*(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=/.exec( m[ 1 ] );
 			const stmt = d ? m[ 1 ] : '__v = ( ' + m[ 1 ].replace( /;\s*$/, '' ) + ' );';
 			out.push( stmt );
-			out.push( check( d ? d[ 1 ] : '__v', m[ 2 ], i ) );
+			out.push( check( d ? d[ 1 ] : '__v', m[ 2 ], i, d ? d[ 1 ] : m[ 1 ].replace( /;\s*$/, '' ).trim() ) );
 			claims += 1;
 			prev = null;
 			continue;
@@ -130,7 +144,7 @@ function instrument( code ) {
 			if ( !prev ) {
 				out.push( fail( 'a `// returns` with no statement before it', i ) );
 			} else {
-				out.push( check( prev, m[ 1 ], i ) );
+				out.push( check( prev, m[ 1 ], i, label ) );
 			}
 			claims += 1;
 			continue;
@@ -149,9 +163,11 @@ function instrument( code ) {
 		m = /^\s*(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=/.exec( line );
 		if ( m ) {
 			prev = m[ 1 ];
+			label = prev;
 		} else if ( /^\s*(?:var|let|const)\b/.test( line ) ) {
 			prev = null; // a destructuring declaration: claim its names with `// name => …`
-		} else if ( /;\s*$/.test( line ) && !/^\s*(import|export)\b/.test( line ) && !/^\s*[}\])]/.test( line ) ) {
+		} else if ( /;\s*$/.test( line ) && !/^\s*(import|export|return|throw|break|continue)\b/.test( line ) && !/^\s*[}\])]/.test( line ) ) {
+			label = line.replace( /;\s*$/, '' ).trim();
 			line = '__v = ( ' + line.replace( /;\s*$/, '' ) + ' );';
 			prev = '__v';
 		} else {
@@ -162,14 +178,16 @@ function instrument( code ) {
 	return { 'code': out.join( '\n' ), claims };
 }
 
-function check( expr, value, line ) {
+function check( expr, value, line, label ) {
 	let exp;
 	try {
 		exp = parseValue( value );
 	} catch ( err ) {
 		return fail( 'line ' + ( line + 1 ) + ': ' + err.message, line );
 	}
-	return '__check( ' + JSON.stringify( expr ) + ', () => ( ' + expr + ' ), ' + JSON.stringify( exp ) + ', ' + ( line + 1 ) + ' );';
+	// JSON has no Infinity: write it out as code.
+	const e = JSON.stringify( exp, ( k, v ) => ( ( v === Infinity || v === -Infinity ) ? String( v ) + '@INF' : v ) ).replace( /"(-?Infinity)@INF"/g, '$1' );
+	return '__check( ' + JSON.stringify( label || expr ) + ', () => ( ' + expr + ' ), ' + e + ', ' + ( line + 1 ) + ' );';
 }
 
 function fail( msg, line ) {
@@ -187,12 +205,14 @@ function __num( a, e ) {
 	if ( e.value === Infinity || e.value === -Infinity ) { return a === e.value; }
 	return Math.abs( a - e.value ) <= e.tol;
 }
+function __cplx( a ) { return !!( a && a.constructor && /^Complex(128|64)$/.test( a.constructor.name ) ); }
 function __flat( a ) {
+	if ( __cplx( a ) ) { return [ a.re, a.im ]; }
 	if ( a && a.constructor && /^Complex(128|64)Array$/.test( a.constructor.name ) ) {
 		const F = a.constructor.name === 'Complex64Array' ? Float32Array : Float64Array;
 		return Array.from( new F( a.buffer, a.byteOffset, a.length * 2 ) );
 	}
-	return Array.from( a ).flatMap( ( x ) => ( x && typeof x === 'object' && 'length' in x ) ? __flat( x ) : [ x ] );
+	return Array.from( a ).flatMap( ( x ) => ( x && typeof x === 'object' && ( 'length' in x || __cplx( x ) ) ) ? __flat( x ) : [ x ] );
 }
 function __show( a ) {
 	try { return ( a && typeof a === 'object' && 'length' in a ) ? '[ ' + __flat( a ).join( ', ' ) + ' ]' : String( a ); } catch ( e ) { return String( a ); }
@@ -201,7 +221,7 @@ function __check( src, get, e, line ) {
 	let a;
 	try { a = get(); } catch ( err ) { __errors.push( 'line ' + line + ': ' + src + ' threw ' + err.message ); return; }
 	if ( e.kind === 'array' ) {
-		const ok = a && typeof a === 'object' && 'length' in a && ( !e.type || a.constructor.name === e.type || ( e.type === 'Array' && Array.isArray( a ) ) );
+		const ok = a && typeof a === 'object' && ( 'length' in a || __cplx( a ) ) && ( !e.type || a.constructor.name === e.type || ( e.type === 'Array' && Array.isArray( a ) ) );
 		const f = ok ? __flat( a ) : null;
 		if ( !ok || f.length !== e.items.length || e.items.some( ( x, i ) => !__num( f[ i ], x ) ) ) {
 			__errors.push( 'line ' + line + ': ' + src + ' is ' + ( a && a.constructor ? '<' + a.constructor.name + '>' : '' ) + __show( a ) );

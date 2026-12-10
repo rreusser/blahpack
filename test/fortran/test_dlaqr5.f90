@@ -12,6 +12,13 @@ program test_dlaqr5
   character(len=32) :: tname
   logical :: wt, wz
   integer :: kacc
+  ! Mutant-gate cases: NSHFTS up to 8 needs KDU = 16 and LDWH >= 16
+  integer, parameter :: MAXW = 16
+  double precision :: H2(MAXN,MAXN), Z2(MAXN,MAXN)
+  double precision :: V2(3,MAXW), U2(MAXW,MAXW)
+  double precision :: WV2(MAXN,MAXW), WH2(MAXW,MAXN)
+  double precision :: tiny_sub
+  integer :: ILOZ, IHIZ
   ! Vigilant-deflation cases: H(2,2), H(2,3), H(3,3), and H(3,2) / 2^-52
   double precision, parameter :: va(4) = [1.0d0, 0.0d0, 0.0d0, 1.0d0]
   double precision, parameter :: vb(4) = [0.5d0, 0.5d0, 1.0d0, 2.0d0]
@@ -666,5 +673,216 @@ program test_dlaqr5
     call print_matrix('Z', Z, MAXN, N, N)
     call end_test()
   end do
+
+  ! ============================================================
+  ! Mutant-gate cases (ticket 0164). zerodiag_*: zero-diagonal
+  ! weighted permutation-like Hessenberg matrices (entries 0, +-1, 2,
+  ! tiny), mostly with zero shifts, so the reflectors are exact and
+  ! TST1 = |H(K,K)|+|H(K+1,K+1)| is zero in the convergence tests:
+  ! each neighbour that augments TST1 decides a deflation. Also the
+  ! trash clear H(KTOP+2,KTOP) and partial ILOZ:IHIZ, small NH/NV.
+  ! collapse_underflow: H(4,3) is the smallest subnormal, so the
+  ! bulge collapses (destructive underflow) and the old reflector is
+  ! kept (non-negligible fill). collapse_window: H(2,1) = 2^-19 and
+  ! H(2,2) = 64 put the fill of the reintroduced bulge between
+  ! ULP*(|H11|+|H12|+|H33|) and ULP*(|H11|+|H22|+|H33|).
+  ! Inputs are printed (H0, Z0, SR0, SI0) along with the outputs.
+  ! ============================================================
+  tiny_sub = transfer(1_8, 0.0d0)
+  do icase = 1, 8
+    H2 = 0.0d0
+    Z2 = 0.0d0
+    SR(1:8) = 0.0d0
+    SI(1:8) = 0.0d0
+    select case (icase)
+    case (1)
+      write(tname, '(A,I0)') 'zerodiag_', 1
+      N = 7; KTOP = 1; KBOT = 7; NSHFTS = 4; kacc = 2
+      wt = .FALSE.; wz = .TRUE.
+      ILOZ = 1; IHIZ = 7; NH = 2; NV = 7
+      H2(2,1) = 1.1102230246251565d-16
+      H2(1,2) = -1.0d0
+      H2(3,2) = -1.0d0
+      H2(2,3) = -1.0d0
+      H2(4,3) = 1.0d0
+      H2(5,4) = 1.1102230246251565d-16
+      H2(1,5) = 1.1102230246251565d-16
+      H2(2,5) = 1.1102230246251565d-16
+      H2(6,5) = 1.1102230246251565d-16
+      H2(2,6) = 1.0d0
+      H2(3,6) = 1.0d0
+      H2(7,6) = 1.1102230246251565d-16
+      H2(1,7) = -1.0d0
+      H2(2,7) = -1.0d0
+      H2(5,7) = 1.0d0
+      do i = 1, N
+        Z2(i,i) = 1.0d0
+      end do
+    case (2)
+      write(tname, '(A,I0)') 'zerodiag_', 2
+      N = 4; KTOP = 1; KBOT = 4; NSHFTS = 4; kacc = 1
+      wt = .FALSE.; wz = .TRUE.
+      ILOZ = 1; IHIZ = 3; NH = 4; NV = 4
+      H2(3,1) = -0.35565533342568917d0
+      H2(4,1) = 0.1324004263767975d0
+      H2(1,2) = 8.470329472543003d-22
+      H2(3,2) = 1.0d0
+      H2(1,3) = 8.470329472543003d-22
+      H2(4,3) = -1.0d0
+      H2(1,4) = -1.0d0
+      H2(2,4) = 8.470329472543003d-22
+      Z2(1,1) = 0.6535015158138711d0
+      Z2(2,1) = 0.399976283730928d0
+      Z2(3,1) = 0.40140066570667576d0
+      Z2(4,1) = 0.3409885321003332d0
+      Z2(1,2) = -0.005740989700770471d0
+      Z2(2,2) = 0.5111860991507704d0
+      Z2(3,2) = -0.4952315730020551d0
+      Z2(4,2) = -0.35704744553987283d0
+      Z2(1,3) = 0.10358281135725922d0
+      Z2(2,3) = -0.08368951854467838d0
+      Z2(3,3) = 1.4302618195909362d0
+      Z2(4,3) = 0.4104018648669132d0
+      Z2(1,4) = -0.37585718178928695d0
+      Z2(2,4) = -0.0316543325463563d0
+      Z2(3,4) = -0.014367106610148728d0
+      Z2(4,4) = 0.5320392032303098d0
+    case (3)
+      write(tname, '(A,I0)') 'zerodiag_', 3
+      N = 4; KTOP = 1; KBOT = 4; NSHFTS = 4; kacc = 0
+      wt = .TRUE.; wz = .TRUE.
+      ILOZ = 1; IHIZ = 4; NH = 4; NV = 2
+      H2(2,1) = 1.0d0
+      H2(3,1) = -0.26234162867178284d0
+      H2(1,2) = 1.1102230246251565d-16
+      H2(3,2) = 1.1102230246251565d-16
+      H2(1,4) = 1.0d0
+      H2(2,4) = 1.0d0
+      do i = 1, N
+        Z2(i,i) = 1.0d0
+      end do
+      SR(1) = 0.610336518665001d0
+      SI(1) = 1.0d0
+      SR(2) = 0.610336518665001d0
+      SI(2) = -1.0d0
+      SI(3) = 1.0d0
+      SI(4) = -1.0d0
+    case (4)
+      write(tname, '(A,I0)') 'zerodiag_', 4
+      N = 6; KTOP = 1; KBOT = 6; NSHFTS = 4; kacc = 2
+      wt = .TRUE.; wz = .TRUE.
+      ILOZ = 1; IHIZ = 5; NH = 6; NV = 6
+      H2(2,1) = 1.0d-20
+      H2(3,1) = -0.02337595053174346d0
+      H2(5,1) = 0.16322211207040682d0
+      H2(3,2) = 1.0d-20
+      H2(4,2) = 0.06625983890437515d0
+      H2(5,2) = 0.49321325355824697d0
+      H2(4,3) = 1.0d-20
+      H2(5,3) = -0.10914299153217255d0
+      H2(6,3) = 0.29034467078295756d0
+      H2(3,4) = 1.0d-20
+      H2(5,4) = 1.0d0
+      H2(6,5) = 1.0d-20
+      H2(1,6) = 1.0d0
+      H2(3,6) = -1.0d0
+      H2(4,6) = 1.0d0
+      H2(5,6) = 1.0d-20
+      H2(6,6) = 1.0d0
+      do i = 1, N
+        Z2(i,i) = 1.0d0
+      end do
+      SI(1) = 0.6206918114892634d0
+      SI(2) = -0.6206918114892634d0
+      SI(3) = 0.5d0
+      SI(4) = -0.5d0
+    case (5)
+      write(tname, '(A,I0)') 'zerodiag_', 5
+      N = 5; KTOP = 1; KBOT = 5; NSHFTS = 4; kacc = 0
+      wt = .TRUE.; wz = .TRUE.
+      ILOZ = 2; IHIZ = 4; NH = 5; NV = 5
+      H2(2,1) = 2.0d0
+      H2(3,2) = 1.0d0
+      H2(1,3) = -1.0d0
+      H2(4,3) = 1.1102230246251565d-16
+      H2(1,4) = 1.1102230246251565d-16
+      H2(3,4) = 1.1102230246251565d-16
+      H2(5,4) = 1.1102230246251565d-16
+      do i = 1, N
+        Z2(i,i) = 1.0d0
+      end do
+    case (6)
+      write(tname, '(A,I0)') 'zerodiag_', 6
+      N = 6; KTOP = 1; KBOT = 6; NSHFTS = 8; kacc = 2
+      wt = .FALSE.; wz = .TRUE.
+      ILOZ = 2; IHIZ = 6; NH = 2; NV = 6
+      H2(2,1) = 1.0d0
+      H2(3,2) = 1.0d0
+      H2(4,3) = -1.0d0
+      H2(2,4) = -1.0d0
+      H2(5,4) = 2.0d0
+      H2(3,5) = 1.0d-20
+      H2(6,5) = 1.0d-20
+      H2(3,6) = 1.0d0
+      do i = 1, N
+        Z2(i,i) = 1.0d0
+      end do
+    case (7)
+      tname = 'collapse_underflow'
+      N = 6; KTOP = 1; KBOT = 6; NSHFTS = 2; kacc = 0
+      wt = .TRUE.; wz = .TRUE.
+      ILOZ = 1; IHIZ = 6; NH = 6; NV = 6
+      do j = 1, N
+        do i = 1, min(j+1, N)
+          H2(i,j) = 1.0d0 + 0.25d0 * dble(mod(3*(i-1) + 7*(j-1), 5))
+        end do
+        Z2(j,j) = 1.0d0
+      end do
+      H2(4,3) = tiny_sub
+      SR(1) = 0.5d0; SI(1) = 0.25d0
+      SR(2) = 0.5d0; SI(2) = -0.25d0
+    case (8)
+      tname = 'collapse_window'
+      N = 6; KTOP = 1; KBOT = 6; NSHFTS = 2; kacc = 0
+      wt = .TRUE.; wz = .TRUE.
+      ILOZ = 1; IHIZ = 6; NH = 6; NV = 6
+      do j = 1, N
+        do i = 1, min(j+1, N)
+          H2(i,j) = 1.0d0 + 0.25d0 * dble(mod(3*(i-1) + 7*(j-1), 5))
+        end do
+        Z2(j,j) = 1.0d0
+      end do
+      H2(4,3) = tiny_sub
+      H2(2,1) = 2.0d0**(-19)
+      H2(2,2) = 64.0d0
+      SR(1) = 0.5d0; SI(1) = 0.25d0
+      SR(2) = 0.5d0; SI(2) = -0.25d0
+    end select
+    call begin_test(trim(tname))
+    call print_int('N', N)
+    call print_int('ktop', KTOP)
+    call print_int('kbot', KBOT)
+    call print_int('nshfts', NSHFTS)
+    call print_int('kacc22', kacc)
+    call print_int('wantt', merge(1, 0, wt))
+    call print_int('wantz', merge(1, 0, wz))
+    call print_int('iloz', ILOZ)
+    call print_int('ihiz', IHIZ)
+    call print_int('nh', NH)
+    call print_int('nv', NV)
+    call print_matrix('H0', H2, MAXN, N, N)
+    call print_matrix('Z0', Z2, MAXN, N, N)
+    call print_array('SR0', SR, NSHFTS)
+    call print_array('SI0', SI, NSHFTS)
+    call DLAQR5(wt, wz, kacc, N, KTOP, KBOT, NSHFTS, &
+                SR, SI, H2, MAXN, ILOZ, IHIZ, Z2, MAXN, V2, 3, U2, MAXW, &
+                NV, WV2, MAXN, NH, WH2, MAXW)
+    call print_matrix('H', H2, MAXN, N, N)
+    call print_matrix('Z', Z2, MAXN, N, N)
+    call print_array('SR', SR, NSHFTS)
+    call print_array('SI', SI, NSHFTS)
+    call end_test()
+  end do
+
 
 end program

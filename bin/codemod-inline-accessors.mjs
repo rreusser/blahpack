@@ -15,6 +15,15 @@
 // - Any other single-expression body: each call is replaced by the body with
 //   its parameters substituted (parenthesized unless they are simple).
 //
+// - A module-level helper that takes the array, strides and offset as
+//   arguments, `function name( A, s1, s2, o, i, j[, val] )` whose body is
+//   `return A[ o + ( i - 1 ) * s1 + ( j - 1 ) * s2 ]` (read),
+//   `A[ ... ] = val` (store) or `return o + ...` (index): every call must pass
+//   an offset `oX` declared as `const oX = ...;` in the caller. After that
+//   declaration the codemod adds `const bX = oX - s1 - s2;` once per
+//   (strides, offset) set, and rewrites each call to `A[ bX + ( i * s1 ) + ( j * s2 ) ]`,
+//   `A[ ... ] = val;` or `bX + ...`. The helper and its JSDoc are removed.
+//
 // Every index stays an exact integer, so results are bit-identical.
 
 import fs from 'node:fs';
@@ -35,8 +44,9 @@ var src = fs.readFileSync( FILE, 'utf8' );
 var orig = src;
 var n;
 for ( n of NAMES ) {
-	src = inline( src, n );
+	src = ( new RegExp( '\\nfunction ' + n + '\\(' ).test( src ) ) ? helper( src, n ) : inline( src, n );
 }
+src = src.replace( /\n\/\/ FUNCTIONS \/\/\n\n+(?=\/\/ [A-Z]+ \/\/)/, '\n' );
 if ( CHECK ) {
 	process.exit( ( src === orig ) ? 0 : 1 );
 }
@@ -218,4 +228,101 @@ function linearCall( lin, base, args ) {
 		return ' + ( ' + paren( a ) + ' * ' + lin.strides[ j ] + ' )';
 	}).join( '' );
 	return lin.arr ? lin.arr + '[ ' + expr + ' ]' : expr;
+}
+
+// Module-level helper taking ( [A,] s1, s2, o, i, j[, val] ); see the header.
+function helper( text, name ) {
+	var defRe = new RegExp( '(\\n/\\*\\*(?:(?!\\*/)[\\s\\S])*\\*/)?\\nfunction ' + name + '\\(\\s*([^)]*?)\\s*\\)\\s*\\{\\s*(return\\s+)?([^;]+);\\s*\\}\\n' );
+	var m = defRe.exec( text );
+	var callRe;
+	var params;
+	var bases;
+	var shape;
+	var body;
+	var out;
+	var last;
+	var c;
+	var open;
+	var end;
+	var args;
+	var expr;
+	var key;
+	var t;
+	if ( !m ) {
+		throw new Error( FILE + ': no single-statement module-level function `' + name + '`' );
+	}
+	params = m[ 2 ].split( /\s*,\s*/ );
+	body = m[ 4 ].replace( /\s+/g, '' );
+	t = /^(?:(\w+)\[)?(\w+)\+\(?\((\w+)-1\)\*(\w+)\)?\+\(?\((\w+)-1\)\*(\w+)\)?(?:\])?(?:=(\w+))?$/.exec( body );
+	if ( !t ) {
+		throw new Error( FILE + ': `' + name + '` is not a 1-based linear index helper' );
+	}
+	shape = {
+		'arr': t[ 1 ] ? params.indexOf( t[ 1 ] ) : -1,
+		'off': params.indexOf( t[ 2 ] ),
+		'i': params.indexOf( t[ 3 ] ),
+		's1': params.indexOf( t[ 4 ] ),
+		'j': params.indexOf( t[ 5 ] ),
+		's2': params.indexOf( t[ 6 ] ),
+		'val': t[ 7 ] ? params.indexOf( t[ 7 ] ) : -1,
+		'ret': !!m[ 3 ]
+	};
+	text = text.slice( 0, m.index ) + text.slice( m.index + m[ 0 ].length - 1 );
+	bases = {};
+	callRe = new RegExp( '(?<![\\w.])' + name + '\\(', 'g' );
+	out = '';
+	last = 0;
+	c = callRe.exec( text );
+	while ( c ) {
+		open = c.index + name.length;
+		end = closing( text, open );
+		args = splitArgs( text.slice( open + 1, end ) );
+		if ( args.length !== params.length ) {
+			throw new Error( FILE + ': `' + name + '` called with ' + args.length + ' arguments' );
+		}
+		if ( !/^o\w+$/.test( args[ shape.off ] ) ) {
+			throw new Error( FILE + ': `' + name + '` offset `' + args[ shape.off ] + '` is not an `oX` constant' );
+		}
+		key = args[ shape.s1 ] + ',' + args[ shape.s2 ] + ',' + args[ shape.off ];
+		if ( !bases[ key ] ) {
+			bases[ key ] = {
+				'name': 'b' + args[ shape.off ].slice( 1 ),
+				's1': args[ shape.s1 ],
+				's2': args[ shape.s2 ],
+				'off': args[ shape.off ]
+			};
+		}
+		expr = bases[ key ].name + [ [ shape.i, shape.s1 ], [ shape.j, shape.s2 ] ].map( function term( p ) {
+			var a = args[ p[ 0 ] ];
+			return ( a === '1' ) ? ' + ' + args[ p[ 1 ] ] : ' + ( ' + paren( a ) + ' * ' + args[ p[ 1 ] ] + ' )';
+		}).join( '' );
+		if ( shape.arr >= 0 ) {
+			expr = args[ shape.arr ] + '[ ' + expr + ' ]';
+		}
+		if ( shape.val >= 0 ) {
+			expr += ' = ' + args[ shape.val ];
+		} else {
+			expr = wrap( expr, text, c.index, end + 1 );
+		}
+		out += text.slice( last, c.index ) + expr;
+		last = end + 1;
+		callRe.lastIndex = last;
+		c = callRe.exec( text );
+	}
+	text = out + text.slice( last );
+	Object.keys( bases ).forEach( function declare( k ) {
+		var b = bases[ k ];
+		var decl = new RegExp( '\\n(\\t+)const ' + b.off + ' = [^;]+;\\n' ).exec( text );
+		if ( !decl ) {
+			throw new Error( FILE + ': no `const ' + b.off + '` declaration' );
+		}
+		if ( new RegExp( 'const ' + b.name + ' = ' ).test( text ) ) {
+			return;
+		}
+		if ( new RegExp( '\\b' + b.name + '\\b' ).test( text.replace( new RegExp( '\\b' + b.name + ' \\+', 'g' ), '' ) ) ) {
+			throw new Error( FILE + ': `' + b.name + '` is already declared' );
+		}
+		text = text.slice( 0, decl.index + decl[ 0 ].length ) + decl[ 1 ] + 'const ' + b.name + ' = ' + b.off + ' - ' + b.s1 + ' - ' + b.s2 + '; // 1-based ( i, j ): ' + b.name + ' + ( i * ' + b.s1 + ' ) + ( j * ' + b.s2 + ' )\n' + text.slice( decl.index + decl[ 0 ].length );
+	});
+	return text;
 }

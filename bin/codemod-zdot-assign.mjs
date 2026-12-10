@@ -123,7 +123,8 @@ for ( const f of files ) {
 	}
 	const block = '// zdotc/zdotu results: filled by zdot?Assign and read back right after the call\nconst DOT = new Float64Array( 2 );\n';
 	if ( src.includes( '// VARIABLES //\n' ) ) src = src.replace( '// VARIABLES //\n', '// VARIABLES //\n\n' + block );
-	else src = src.replace( '\n// MAIN //\n', '\n// VARIABLES //\n\n' + block + '\n\n// MAIN //\n' );
+	else if ( src.includes( '\n// MAIN //\n' ) ) src = src.replace( '\n// MAIN //\n', '\n// VARIABLES //\n\n' + block + '\n\n// MAIN //\n' );
+	else { const imps = [ ...src.matchAll( /^import .*;$/gm ) ]; const at = imps.length ? imps[ imps.length - 1 ].index + imps[ imps.length - 1 ][ 0 ].length + 1 : 0; src = src.slice( 0, at ) + '\n\n// VARIABLES //\n\n' + block + src.slice( at ); }
 	// drop real/imag imports nothing uses now
 	for ( const nm of [ 'real', 'imag' ] ) {
 		const body = src.replace( /^import .*$/gm, '' ).replace( /\/\*[\s\S]*?\*\//g, '' ).replace( /\/\/.*$/gm, '' );

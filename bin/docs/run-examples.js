@@ -12,21 +12,32 @@
 *
 * Values: numbers (`~0.973` means "equal to the digits shown"), NaN, Infinity,
 * true/false/null, 'strings', and `[ … ]` arrays of those, optionally typed
-* (`<Float64Array>[ … ]`, `<Complex128Array>[ re, im, … ]`). Anything else
-* (`{ info: 0, … }`, `<integer>`, `...`) is not a checkable claim and fails.
+* (`<Float64Array>[ … ]`, `<Complex128Array>[ re, im, … ]`). Arrays may nest
+* (`[ [ 1, 2 ], [ 3, 4 ] ]`, as `ndarray2array` returns); they compare
+* flattened. Anything else (`{ info: 0, … }`, `<integer>`, `...`) is not a
+* checkable claim and fails.
+*
+* With --worked, runs instead each module's docs/worked-example.md
+* (docs/worked-examples.md): its ```js blocks, in order, as one module. A
+* standalone stdlib package import (`@stdlib/ndarray-array`, what a reader
+* installs) runs as the same package inside the installed namespace
+* (`@stdlib/ndarray/array/lib/index.js`), and an import of this package runs
+* its `lib/` source, so no build is needed. A worked example must make at least
+* one claim.
 *
 * Examples run from test/build/doctest/<pid>/ (inside the package, so the
 * self-import `@rreusser/blahpack/...` resolves through package.json "exports").
 *
-* Usage: node bin/docs/run-examples.js [--verbose] [routine ...]
+* Usage: node bin/docs/run-examples.js [--verbose] [--worked] [routine ...]
 *
 * @module bin/docs/run-examples
 */
 
-import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { extractAll, ROOT } from './extract.js';
+import { pathToFileURL } from 'node:url';
+import { extractAll, ROOT, PACKAGE_JSON } from './extract.js';
 
 
 // ANNOTATIONS //
@@ -47,7 +58,7 @@ function parseValue( src ) {
 		s = s.slice( t[ 0 ].length );
 	}
 	if ( /^\[[\s\S]*\]$/.test( s ) ) {
-		const inner = s.slice( 1, -1 ).trim();
+		const inner = s.slice( 1, -1 ).replace( /[[\]]/g, '' ).replace( /,\s*,/g, ',' ).trim().replace( /,$/, '' );
 		const items = inner ? inner.split( ',' ).map( ( x ) => scalar( x.trim() ) ) : [];
 		return { 'kind': 'array', type, items };
 	}
@@ -138,6 +149,8 @@ function instrument( code ) {
 		m = /^\s*(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=/.exec( line );
 		if ( m ) {
 			prev = m[ 1 ];
+		} else if ( /^\s*(?:var|let|const)\b/.test( line ) ) {
+			prev = null; // a destructuring declaration: claim its names with `// name => …`
 		} else if ( /;\s*$/.test( line ) && !/^\s*(import|export)\b/.test( line ) && !/^\s*[}\])]/.test( line ) ) {
 			line = '__v = ( ' + line.replace( /;\s*$/, '' ) + ' );';
 			prev = '__v';
@@ -179,7 +192,7 @@ function __flat( a ) {
 		const F = a.constructor.name === 'Complex64Array' ? Float32Array : Float64Array;
 		return Array.from( new F( a.buffer, a.byteOffset, a.length * 2 ) );
 	}
-	return Array.from( a );
+	return Array.from( a ).flatMap( ( x ) => ( x && typeof x === 'object' && 'length' in x ) ? __flat( x ) : [ x ] );
 }
 function __show( a ) {
 	try { return ( a && typeof a === 'object' && 'length' in a ) ? '[ ' + __flat( a ).join( ', ' ) + ' ]' : String( a ); } catch ( e ) { return String( a ); }
@@ -205,10 +218,33 @@ if ( __errors.length ) { console.error( 'CLAIMS: ' + __errors.join( ' | ' ) ); p
 `;
 
 
+/**
+* Returns a worked example's runnable code: its ```js blocks joined, imports
+* first, standalone stdlib packages mapped into the installed namespace, and
+* this package's routines (`@rreusser/blahpack/lapack/dgesv/ndarray`) mapped to
+* their `lib/` source, which the package exports only once built (dist/esm).
+*
+* @private
+* @param {string} src - docs/worked-example.md
+* @returns {string} code
+*/
+function workedCode( src ) {
+	const blocks = [ ...src.matchAll( /^```js\n([\s\S]*?)\n```$/gm ) ].map( ( m ) => m[ 1 ] );
+	const lines = blocks.join( '\n' ).split( '\n' );
+	const imports = lines.filter( ( l ) => /^\s*import\s/.test( l ) ).map( ( l ) => l.replace( /(['"])@stdlib\/([a-z0-9]+)-([a-z0-9-]+)\1/, ( m, q, ns, name ) => ( existsSync( join( ROOT, 'node_modules', '@stdlib', ns, name ) ) ? q + '@stdlib/' + ns + '/' + name + '/lib/index.js' + q : m ) ) );
+	const self = new RegExp( '([\'"])' + PACKAGE_JSON.name.replace( /[/]/g, '\\/' ) + '\\/(\\w+)\\/(\\w+)(\\/ndarray)?\\1' );
+	for ( let i = 0; i < imports.length; i++ ) {
+		imports[ i ] = imports[ i ].replace( self, ( _, q, pkg, name, nd ) => q + pathToFileURL( join( ROOT, 'lib', pkg, name, 'lib', nd ? 'ndarray.js' : 'index.js' ) ).href + q );
+	}
+	return imports.concat( lines.filter( ( l ) => !/^\s*import\s/.test( l ) ) ).join( '\n' );
+}
+
+
 // MAIN //
 
 const args = process.argv.slice( 2 );
 const verbose = args.includes( '--verbose' );
+const worked = args.includes( '--worked' );
 const only = args.filter( ( a ) => !a.startsWith( '--' ) );
 
 // One directory per run, so concurrent runs never delete each other's files.
@@ -224,9 +260,13 @@ let ran = 0;
 let claims = 0;
 const failures = [];
 for ( const r of extractAll( only.length ? { only } : {} ) ) {
-	r.examples.forEach( ( code, i ) => {
+	const sources = worked ? ( r.worked ? [ workedCode( r.worked ) ] : [] ) : r.examples;
+	sources.forEach( ( code, i ) => {
 		const file = join( dir, r.name + '.' + i + '.mjs' );
 		const inst = instrument( code );
+		if ( worked && inst.claims === 0 ) {
+			failures.push( r.name + ' (worked example): makes no checkable claim' );
+		}
 		// Imports must stay first in a module; the prelude goes after them.
 		const lines = inst.code.split( '\n' );
 		const k = lines.reduce( ( last, l, j ) => ( /^\s*import\s/.test( l ) ? j + 1 : last ), 0 );
@@ -241,7 +281,7 @@ for ( const r of extractAll( only.length ? { only } : {} ) ) {
 		}
 	});
 }
-console.log( 'examples run: ' + ran + ', claims checked: ' + claims + ', failed: ' + failures.length );
+console.log( ( worked ? 'worked examples run: ' : 'examples run: ' ) + ran + ', claims checked: ' + claims + ', failed: ' + failures.length );
 for ( const f of failures ) {
 	console.log( '  ' + f );
 }

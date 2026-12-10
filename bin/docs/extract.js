@@ -10,8 +10,11 @@
 *   3. `lib/base.js` imports: the call graph.
 *   4. `data/fortran-routine-docs.json`: the reference's routine-level
 *      documentation (bin/fortran-docs.mjs), and `examples/index.js`.
+*   5. `docs/worked-example.md`, where present: a hand-written worked example
+*      (docs/worked-examples.md) whose code bin/docs/run-examples.js runs and
+*      whose claims it checks.
 *
-* Nothing here is hand-written prose about a routine. The site is a pure function
+* Apart from the worked example, nothing here is hand-written prose about a routine. The site is a pure function
 * of the code, so it can be deleted and rebuilt at any time.
 *
 * @module bin/docs/extract
@@ -521,6 +524,10 @@ export function extractRoutine( pkg, name ) {
 			.trim();
 	}
 
+	// The worked example (docs/worked-example.md): prose, KaTeX math and runnable
+	// ```js blocks, shown after the API docs (bin/docs/run-examples.js --worked runs it).
+	const worked = ( read( join( ROOT, dir, 'docs', 'worked-example.md' ) ) || '' ).trim();
+
 	const exportKey = './' + pkg + '/' + name;
 	return {
 		name,
@@ -536,6 +543,7 @@ export function extractRoutine( pkg, name ) {
 		reference,
 		'referenceSource': ROUTINE_DOCS[ name ] ? ROUTINE_DOCS[ name ].source : null,
 		notes,
+		worked,
 		exampleFile,
 		'returns': spec ? spec.returns : null,
 		'infoReference': spec ? ( ( spec.params.find( ( q ) => q.role === 'info' ) || {} ).reference || null ) : null,

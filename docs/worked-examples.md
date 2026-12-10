@@ -66,6 +66,27 @@ variants. Write it once, for the representative routine of a family. The
 other precisions, and the banded and packed forms, link to it rather than
 repeating it.
 
+## Short form (Tier 2)
+
+Simple kernels, mostly BLAS, and the less central LAPACK routines get a
+short worked example in the same file and with the same checking:
+
+1. **One sentence** saying what the routine computes, in math
+   ($y \leftarrow \alpha x + y$, $\lVert x \rVert_2$).
+2. **One small, meaningful use**, in one or two sentences with a formula if it
+   helps: the angle between two vectors (`ddot`), Newton's step
+   (`dgemv`), a Gram matrix (`dsyrk`). Not a full derivation.
+3. **One code block** of about 5–15 lines, with checked claims.
+4. **One or two sentences** on the output (what is overwritten, what is
+   returned) and an onward link if there is an obvious one.
+
+No `**Example: …**` heading is needed if the use fits in the first
+paragraph. Mention `@stdlib/ndarray-array` and `@stdlib/ndarray-to-array`
+with links once, as the long form does. When a routine has no ndarray form,
+call the default export (the layout API: `order`, then leading dimensions and
+strides) with plain typed arrays, and say in a clause that it has no ndarray
+form.
+
 ## Candidates
 
 Tier 1, a full worked example:
@@ -92,7 +113,7 @@ Tier 1, a full worked example:
 | `zgesv` ✓ | AC circuit with complex impedances |
 | `zheev` ✓ | Hermitian 2×2 (spin Hamiltonian) |
 
-Tier 2, a short example (a few lines and one sentence): `ddot`, `daxpy`,
+Tier 2, the short form above: `ddot`, `daxpy`,
 `dscal`, `dnrm2`, `idamax`, `dasum`, `drotg`/`drot`, `dgemv`, `dgemm`,
 `dtrsv`, `dtrsm`, `dsyrk`, `dger`, `dsyevx`/`dsyevr`, `dgeqp3`, `dgelss`,
 `dpstrf`, `dtrsyl`, `dgetri`/`dpotri`, `dlange`, `dlamch`, `dgesvx`/`dposvx`.

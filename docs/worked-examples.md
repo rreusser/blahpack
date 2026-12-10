@@ -73,9 +73,11 @@ short worked example in the same file and with the same checking:
 
 1. **One sentence** saying what the routine computes, in math
    ($y \leftarrow \alpha x + y$, $\lVert x \rVert_2$).
-2. **One small, meaningful use**, in one or two sentences with a formula if it
-   helps: the angle between two vectors (`ddot`), Newton's step
-   (`dgemv`), a Gram matrix (`dsyrk`). Not a full derivation.
+2. **A plain example is fine.** Do not invent a physical scenario for a
+   simple kernel: `ddot` of two small vectors, with the sum written out, is
+   enough. Show a use only when it is the routine's natural purpose, in a
+   sentence or two: the residual  - Ax$ (`dgemv`), a Gram matrix (`dsyrk`),
+   overflow-safe length (`dnrm2`), zeroing an entry (`drotg`).
 3. **One code block** of about 5–15 lines, with checked claims.
 4. **One or two sentences** on the output (what is overwritten, what is
    returned) and an onward link if there is an obvious one.
@@ -113,9 +115,9 @@ Tier 1, a full worked example:
 | `zgesv` ✓ | AC circuit with complex impedances |
 | `zheev` ✓ | Hermitian 2×2 (spin Hamiltonian) |
 
-Tier 2, the short form above: `ddot`, `daxpy`,
-`dscal`, `dnrm2`, `idamax`, `dasum`, `drotg`/`drot`, `dgemv`, `dgemm`,
-`dtrsv`, `dtrsm`, `dsyrk`, `dger`, `dsyevx`/`dsyevr`, `dgeqp3`, `dgelss`,
+Tier 2, the short form above: `ddot` ✓, `daxpy` ✓,
+`dscal` ✓, `dnrm2` ✓, `idamax` ✓, `dasum` ✓, `drotg`/`drot` ✓, `dgemv` ✓, `dgemm` ✓,
+`dtrsv` ✓, `dtrsm` ✓, `dsyrk` ✓, `dger` ✓, `dsyevx`/`dsyevr`, `dgeqp3`, `dgelss`,
 `dpstrf`, `dtrsyl`, `dgetri`/`dpotri`, `dlange`, `dlamch`, `dgesvx`/`dposvx`.
 
 Not candidates: the auxiliary `dla*`/`zla*` routines, the unblocked `*2`

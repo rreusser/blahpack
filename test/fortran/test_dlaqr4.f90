@@ -294,4 +294,80 @@ program test_dlaqr4
   call print_int('info', INFO)
   call end_test()
 
+  ! ==== LWORK = 3 (NWMAX = 1, NSMAX = 2) with a 2x2 active block of complex
+  ! eigenvalues: AED never deflates, shifts come from DLAHQR on the copied
+  ! trailing 2x2, and every KEXSH-th iteration the exceptional shifts take
+  ! the KS = KTOP branch; ends at ITMAX with INFO = KBOT ====
+  call fill_triu(16)
+  H(15,15) = 1.0d0
+  H(15,16) = 2.0d0
+  H(16,15) = -3.0d0
+  H(16,16) = 4.0d0
+  call run_case('complex2x2_lwork3', 16, 15, 16, 3)
+
+  ! ==== LWORK = 3, 2x2 block [0 1; 1 0]: the two real shifts +1, -1 are
+  ! equally far from H(KBOT,KBOT) = 0 (tie keeps WR(KBOT-1)) ====
+  call fill_triu(16)
+  H(15,15) = 0.0d0
+  H(15,16) = 1.0d0
+  H(16,15) = 1.0d0
+  H(16,16) = 0.0d0
+  call run_case('tie2x2_lwork3', 16, 15, 16, 3)
+
+  ! ==== LWORK = 3, 2x2 block [10 1; 1 11] at ILO = 14, IHI = 15 < N: the
+  ! shift WR(KBOT) is the nearer one to H(KBOT,KBOT) ====
+  call fill_triu(16)
+  H(14,14) = 10.0d0
+  H(14,15) = 1.0d0
+  H(15,14) = 1.0d0
+  H(15,15) = 11.0d0
+  call run_case('real2x2_ihi15_lwork3', 16, 14, 15, 3)
+
+contains
+
+  subroutine fill_triu(nn)
+    integer, intent(in) :: nn
+    integer :: ii, jj
+    H = 0.0d0
+    do ii = 1, nn
+      do jj = ii, nn
+        H(ii,jj) = 1.0d0 / dble(ii + jj)
+      end do
+    end do
+  end subroutine
+
+  ! Runs DLAQR4 (WANTT, WANTZ, Z = I, ILOZ = 1, IHIZ = NN) on H(1:NN,1:NN)
+  ! and prints INFO, WR, WI and the packed NN x NN H and Z.
+  subroutine run_case(cname, nn, lo, hi, lw)
+    character(len=*), intent(in) :: cname
+    integer, intent(in) :: nn, lo, hi, lw
+    double precision :: packed(MAXN*MAXN)
+    integer :: ii, jj
+    Z = 0.0d0
+    do ii = 1, nn
+      Z(ii,ii) = 1.0d0
+    end do
+    WR = 0.0d0
+    WI = 0.0d0
+    call DLAQR4(.TRUE., .TRUE., nn, lo, hi, H, MAXN, WR, WI, &
+                1, nn, Z, MAXN, WORK, lw, INFO)
+    call begin_test(cname)
+    call print_int('info', INFO)
+    call print_array('wr', WR, nn)
+    call print_array('wi', WI, nn)
+    do jj = 1, nn
+      do ii = 1, nn
+        packed(ii + (jj-1)*nn) = H(ii,jj)
+      end do
+    end do
+    call print_array('H', packed, nn*nn)
+    do jj = 1, nn
+      do ii = 1, nn
+        packed(ii + (jj-1)*nn) = Z(ii,jj)
+      end do
+    end do
+    call print_array('Z', packed, nn*nn)
+    call end_test()
+  end subroutine
+
 end program

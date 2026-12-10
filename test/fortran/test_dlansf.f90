@@ -16,6 +16,9 @@ program test_dlansf
   ! Larger odd N=7 for extra coverage
   call test_all_combos(7, 'odd7')
 
+  ! One-norm battery: every column in turn holds the largest column sum
+  call test_battery()
+
 contains
 
   subroutine test_all_combos(n, prefix)
@@ -144,6 +147,80 @@ contains
     call print_array('input', rfp, 1)
     call print_scalar('result', result)
     call end_test()
+  end subroutine
+
+  ! One-norm battery. For N = 3..6, every transr/uplo, and every entry (p,q)
+  ! with p <= q, A has small entries everywhere, a dominant entry 16 at (p,q)
+  ! and (q,p), and, when p < q, a boost of 8 on the diagonal of column b
+  ! (b = p or b = q), so that column b holds the largest column sum and every
+  ! WORK accumulation decides the result in some case.
+  subroutine test_battery()
+    double precision :: full(20,20), rfp(500), work(50), result, dlansf
+    character :: transr, uplo
+    character(len=40) :: label
+    integer :: n, p, q, ib, b, it, iu, info, k
+    external :: dlansf
+
+    k = 0
+    do n = 3, 6
+      do q = 1, n
+        do p = 1, q
+          do ib = 1, 2
+            if (p == q .and. ib == 2) cycle
+            if (p == q) then
+              b = 0
+            else if (ib == 1) then
+              b = p
+            else
+              b = q
+            end if
+            call build_battery_matrix(n, p, q, b, full)
+            do it = 1, 2
+              do iu = 1, 2
+                transr = 'N'
+                if (it == 2) transr = 'T'
+                uplo = 'L'
+                if (iu == 2) uplo = 'U'
+                call dtrttf(transr, uplo, n, full, 20, rfp, info)
+                result = dlansf('1', transr, uplo, n, rfp, work)
+                k = k + 1
+                write(label, '("battery_",I0)') k
+                call begin_test(trim(label))
+                call print_int('N', n)
+                call print_int('p', p)
+                call print_int('q', q)
+                call print_int('b', b)
+                call print_char('transr', transr)
+                call print_char('uplo', uplo)
+                call print_scalar('result', result)
+                call end_test()
+              end do
+            end do
+          end do
+        end do
+      end do
+    end do
+  end subroutine
+
+  subroutine build_battery_matrix(n, p, q, b, h)
+    integer, intent(in) :: n, p, q, b
+    double precision, intent(out) :: h(20,20)
+    integer :: i, j
+
+    h = 0.0d0
+    do j = 1, n
+      do i = 1, j
+        if (i == j) then
+          h(i,j) = 0.03125d0 * dble(mod(3*i, 7) + 1)
+        else
+          h(i,j) = 0.0625d0 * dble(mod(5*i + 3*j, 13) + 1) * (-1.0d0)**(i+j)
+        end if
+        h(j,i) = h(i,j)
+      end do
+    end do
+    h(p,q) = 16.0d0
+    h(q,p) = 16.0d0
+    if (b > 0) h(b,b) = h(b,b) + 8.0d0
   end subroutine
 
 end program

@@ -128,6 +128,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dlaqr0`: with `ihi < N` and a negative `strideWR` or `strideWI`, started
+  `WR` and `WI` at element `N - 1` instead of `ihi - 1`. The eigenvalues
+  landed one or more elements away from where the reference puts them, and
+  an array of the reference's length `ihi` lost the ones written past its
+  end.
 - `zheevr`: decided whether to scale `A` from a norm that ignored the
   imaginary parts of its diagonal, where the reference counts them. With
   such a diagonal near the overflow or underflow threshold it skipped a
@@ -474,6 +479,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Performance
 
+- `dlaqr0`, `dlaqr2`, `dlaqr4`, `dlaqr5`, `dtrexc`, `dlaexc`, `dlansf`,
+  `zlansf`, `dsapps`: index arrays directly instead of through helper
+  functions. `dhseqr` (and through it `dgees`, `dgeev`) is 16–31% faster for
+  N = 100 to 400, `dlansf` 39% faster and `zlansf` 19% faster at N = 1000 and
+  500. Results are unchanged.
 - `dlasq2`, `dlasq3`, `dlasq4`, `dlasq5`, `dlasq6` (and through them
   `dlasq1`): about twice as fast; `dlasq1` with N = 1000 went from 39 ms to
   19 ms. Results are unchanged.

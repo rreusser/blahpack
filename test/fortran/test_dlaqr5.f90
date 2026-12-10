@@ -10,6 +10,8 @@ program test_dlaqr5
   integer :: N, KTOP, KBOT, NSHFTS, NH, NV
   integer :: i, j, icase, ip
   character(len=32) :: tname
+  logical :: wt, wz
+  integer :: kacc
   ! Vigilant-deflation cases: H(2,2), H(2,3), H(3,3), and H(3,2) / 2^-52
   double precision, parameter :: va(4) = [1.0d0, 0.0d0, 0.0d0, 1.0d0]
   double precision, parameter :: vb(4) = [0.5d0, 0.5d0, 1.0d0, 2.0d0]
@@ -579,6 +581,86 @@ program test_dlaqr5
     else
       write(tname, '(A,I0)') 'vigilant_chain_', ip
     end if
+    call begin_test(trim(tname))
+    call print_matrix('H', H, MAXN, N, N)
+    call print_matrix('Z', Z, MAXN, N, N)
+    call end_test()
+  end do
+
+  ! ============================================================
+  ! Shift-sensitive cases (ticket 0164). The initial reflector of a
+  ! bulge comes from a pair of shifts, SR(2M-1:2M), SI(2M-1:2M).
+  ! Distinct real shifts (and complex pairs) make the result depend
+  ! on reading each shift of the pair.
+  !   tt_*:       KBOT = KTOP+1, so the only reflector is the 2-by-2
+  !               one at the bottom generated from the shifts
+  !               (K = KTOP-1 in the BMP22 branch).
+  !   collapse_*: H(2,1) = 0, so the first bulge is trivial and then
+  !               collapses (H(4,1) = H(4,2) = 0, H(4,3) /= 0); it is
+  !               reintroduced from the shifts with zero fill.
+  ! H(i,j) = 0.5 + MOD(3i+7j, 11)/8 on and above the subdiagonal.
+  ! ============================================================
+  do icase = 1, 9
+    SI(1:4) = 0.0d0
+    wt = .TRUE.
+    wz = .TRUE.
+    kacc = 0
+    select case (icase)
+    case (1)
+      tname = 'tt_real_ns2'
+      N = 4; KTOP = 2; KBOT = 3; NSHFTS = 2
+      SR(1) = 1.25d0; SR(2) = -0.75d0
+    case (2)
+      tname = 'tt_cplx_ns2'
+      N = 4; KTOP = 2; KBOT = 3; NSHFTS = 2
+      SR(1) = 1.25d0; SR(2) = 1.25d0; SI(1) = 0.5d0; SI(2) = -0.5d0
+    case (3)
+      tname = 'tt_real_ns4_kacc22_2'
+      N = 4; KTOP = 2; KBOT = 3; NSHFTS = 4; kacc = 2
+      SR(1) = 2.0d0; SR(2) = -1.0d0; SR(3) = 1.25d0; SR(4) = -0.75d0
+    case (4)
+      tname = 'tt_real_ns4_kacc22_1_nott'
+      N = 4; KTOP = 2; KBOT = 3; NSHFTS = 4; kacc = 1
+      wt = .FALSE.; wz = .FALSE.
+      SR(1) = 2.0d0; SR(2) = -1.0d0; SR(3) = 1.25d0; SR(4) = -0.75d0
+    case (5)
+      tname = 'tt_real_ns2_ktop1'
+      N = 3; KTOP = 1; KBOT = 2; NSHFTS = 2
+      SR(1) = 1.25d0; SR(2) = -0.75d0
+    case (6)
+      tname = 'collapse_real_ns2'
+      N = 6; KTOP = 1; KBOT = 6; NSHFTS = 2
+      SR(1) = 1.25d0; SR(2) = -0.5d0
+    case (7)
+      tname = 'collapse_cplx_ns2'
+      N = 6; KTOP = 1; KBOT = 6; NSHFTS = 2
+      SR(1) = 1.0d0; SR(2) = 1.0d0; SI(1) = 0.5d0; SI(2) = -0.5d0
+    case (8)
+      tname = 'collapse_real_ns4_kacc22_1'
+      N = 6; KTOP = 1; KBOT = 6; NSHFTS = 4; kacc = 1
+      SR(1) = 2.0d0; SR(2) = -1.0d0; SR(3) = 1.25d0; SR(4) = -0.5d0
+    case (9)
+      tname = 'collapse_real_ns4_kacc22_2'
+      N = 6; KTOP = 1; KBOT = 6; NSHFTS = 4; kacc = 2
+      SR(1) = 2.0d0; SR(2) = -1.0d0; SR(3) = 1.25d0; SR(4) = -0.5d0
+    end select
+    do j = 1, N
+      do i = 1, N
+        H(i,j) = 0.0d0
+        Z(i,j) = 0.0d0
+      end do
+      Z(j,j) = 1.0d0
+      do i = 1, min(j+1, N)
+        H(i,j) = 0.5d0 + 0.125d0 * dble(mod(3*i + 7*j, 11))
+      end do
+    end do
+    if (KTOP > 1) H(KTOP,KTOP-1) = 0.0d0
+    if (icase >= 6) H(2,1) = 0.0d0
+    NH = N
+    NV = N
+    call DLAQR5(wt, wz, kacc, N, KTOP, KBOT, NSHFTS, &
+                SR, SI, H, MAXN, 1, N, Z, MAXN, V, 3, U, MAXN, &
+                NV, WV, MAXN, NH, WH, MAXN)
     call begin_test(trim(tname))
     call print_matrix('H', H, MAXN, N, N)
     call print_matrix('Z', Z, MAXN, N, N)

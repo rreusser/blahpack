@@ -70,6 +70,65 @@ program test_dsapps
   call print_matrix('q', q, LDQ, kplusp, kplusp)
   call end_test()
 
+  ! ------------------------------------------------------------------
+  ! Case 5: h(3,1) = epsmch*(|h(2,2)|+|h(3,2)|) exactly (2^-51 = 2^-53*4):
+  ! the in-loop deflation test `h(i+1,1) <= epsmch*big` holds with
+  ! equality, so h(3,1) = h(kev+1,1) is zeroed and the block splits.
+  n = 6; kev = 2; np = 2; kplusp = kev + np
+  call fill_inputs(n, kplusp, v, h, resid, q)
+  workd = 0.0d0
+  h(1,2) = 2.0d0; h(2,2) = 1.0d0; h(3,2) = 3.0d0; h(4,2) = 0.5d0
+  h(2,1) = 1.0d0; h(3,1) = 2.0d0**(-51); h(4,1) = 1.5d0
+  shift(1) = 1.5d0; shift(2) = 4.0d0
+  call dsapps(n, kev, np, shift, v, LDV, h, LDH, resid, q, LDQ, workd)
+  call begin_test('eqtol_n6_k2_p2')
+  call print_int('n', n); call print_int('kev', kev); call print_int('np', np)
+  call print_matrix('v', v, LDV, n, kplusp)
+  call print_matrix('h', h, LDH, kplusp, 2)
+  call print_array('resid', resid, n)
+  call print_matrix('q', q, LDQ, kplusp, kplusp)
+  call print_array('workd', workd, 2*n)
+  call end_test()
+
+  ! ------------------------------------------------------------------
+  ! Case 6: h(kev+1,1) = 0 exactly (split at kev): the (kev+1)-st column
+  ! of V*Q is neither computed into workd(n+1:2n) nor copied into v.
+  n = 6; kev = 2; np = 2; kplusp = kev + np
+  call fill_inputs(n, kplusp, v, h, resid, q)
+  workd = 0.0d0
+  h(1,2) = 2.0d0; h(2,2) = 1.0d0; h(3,2) = 3.0d0; h(4,2) = 0.5d0
+  h(2,1) = 1.0d0; h(3,1) = 0.0d0; h(4,1) = 1.5d0
+  shift(1) = 1.5d0; shift(2) = 4.0d0
+  call dsapps(n, kev, np, shift, v, LDV, h, LDH, resid, q, LDQ, workd)
+  call begin_test('splitkev_n6_k2_p2')
+  call print_int('n', n); call print_int('kev', kev); call print_int('np', np)
+  call print_matrix('v', v, LDV, n, kplusp)
+  call print_matrix('h', h, LDH, kplusp, 2)
+  call print_array('resid', resid, n)
+  call print_matrix('q', q, LDQ, kplusp, kplusp)
+  call print_array('workd', workd, 2*n)
+  call end_test()
+
+  ! ------------------------------------------------------------------
+  ! Case 7: a near-exact shift leaves h(2,1) exactly equal to
+  ! epsmch*(|h(1,2)|+|h(2,2)|) after the sweep, so the post-shift
+  ! deflation test holds with equality and zeros it.
+  n = 3; kev = 1; np = 1; kplusp = kev + np
+  call fill_inputs(n, kplusp, v, h, resid, q)
+  workd = 0.0d0
+  h(1,2) = 1.0d0; h(2,2) = 3.25d0
+  h(2,1) = 0.5d0
+  shift(1) = 0.89389277477548701d0
+  call dsapps(n, kev, np, shift, v, LDV, h, LDH, resid, q, LDQ, workd)
+  call begin_test('posteq_n3_k1_p1')
+  call print_int('n', n); call print_int('kev', kev); call print_int('np', np)
+  call print_matrix('v', v, LDV, n, kplusp)
+  call print_matrix('h', h, LDH, kplusp, 2)
+  call print_array('resid', resid, n)
+  call print_matrix('q', q, LDQ, kplusp, kplusp)
+  call print_array('workd', workd, 2*n)
+  call end_test()
+
 contains
 
   subroutine fill_inputs(n, kplusp, v, h, resid, q)

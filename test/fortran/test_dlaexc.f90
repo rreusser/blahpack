@@ -353,6 +353,20 @@ program test_dlaexc
   call swap_case('thresh_tie_n1_2_n2_2', 4, (/ -4.0d0, -3.0d0, 0.0d0, 0.0d0, -1.0d0, 1.0d0, 0.0d0, 0.0d0, &
     0.0d0, 1.0d0, -3.0d0, 1.0d0, -1.0d0, 2.0d0, -2.0d0, 2.0d0 /), 1.0d0, 2, 2)
 
+  ! ==========================================================================
+  ! Tests 17-21: each (N1, N2) at J1 = 3 of N = 7, so rows and columns on both
+  ! sides of the block are updated; a general (non-identity) Q; and column
+  ! N+1 of T and Q (inside LDT = LDQ = MAXN) holds sentinels that DLAEXC must
+  ! not touch. T and Q are printed as N-by-(N+1).
+  ! ==========================================================================
+  call pad_case('interior_n1_1_n2_1', 7, 3, 1, 1, 1.5d0, -0.75d0)
+  call pad_case('interior_n1_1_n2_2', 7, 3, 1, 2, 1.5d0, -0.75d0)
+  call pad_case('interior_n1_2_n2_1', 7, 3, 2, 1, 1.5d0, -0.75d0)
+  call pad_case('interior_n1_2_n2_2', 7, 3, 2, 2, 1.5d0, -0.75d0)
+  ! Test 21: as test 20 with b = 1, c = -1, where the rounded T(J1+2:J1+3, J1+1)
+  ! that DLAEXC sets to zero are both nonzero before it does.
+  call pad_case('interior_n1_2_n2_2_b1', 7, 3, 2, 2, 1.0d0, -1.0d0)
+
 contains
 
   ! Runs DLAEXC( .TRUE., NN, T, ... ) at J1 = 1 on T = SC * reshape( TV ) (column-major)
@@ -381,6 +395,53 @@ contains
     call print_int('info', INFO)
     call print_array('T', T_packed, NN*NN)
     call print_array('Q', Q_packed, NN*NN)
+    call end_test()
+  end subroutine
+
+  ! Runs DLAEXC( .TRUE., NN, T, ... ) at J1 on an upper quasi-triangular T with
+  ! diagonal I, 1x1 blocks except 2x2 blocks (a = d = K+0.5, b = BB, c = CC) for
+  ! an order-2 first or second block, and Q(I,J) = 1/(I+J-1) + [I=J]. Column
+  ! NN+1 of T and Q holds sentinels. Prints INFO, T and Q as NN-by-(NN+1).
+  subroutine pad_case(name, NN, J1, N1, N2, BB, CC)
+    character(*), intent(in) :: name
+    integer, intent(in) :: NN, J1, N1, N2
+    double precision, intent(in) :: BB, CC
+    integer :: ii, jj, kk
+    T = 0.0d0
+    Q = 0.0d0
+    do jj = 1, NN
+      do ii = 1, jj - 1
+        T(ii, jj) = 0.1d0*dble(ii) + 0.05d0*dble(jj)
+      end do
+      T(jj, jj) = dble(jj)
+      do ii = 1, NN
+        Q(ii, jj) = 1.0d0 / dble(ii + jj - 1)
+      end do
+      Q(jj, jj) = Q(jj, jj) + 1.0d0
+    end do
+    do ii = 1, NN
+      T(ii, NN+1) = 10.0d0 + dble(ii)
+      Q(ii, NN+1) = 20.0d0 + dble(ii)
+    end do
+    if (N1 == 2) then
+      kk = J1
+      T(kk, kk) = dble(kk) + 0.5d0
+      T(kk+1, kk+1) = dble(kk) + 0.5d0
+      T(kk, kk+1) = BB
+      T(kk+1, kk) = CC
+    end if
+    if (N2 == 2) then
+      kk = J1 + N1
+      T(kk, kk) = dble(kk) + 0.5d0
+      T(kk+1, kk+1) = dble(kk) + 0.5d0
+      T(kk, kk+1) = BB
+      T(kk+1, kk) = CC
+    end if
+    call DLAEXC(.TRUE., NN, T, MAXN, Q, MAXN, J1, N1, N2, WORK, INFO)
+    call begin_test(name)
+    call print_int('info', INFO)
+    call print_matrix('T', T, MAXN, NN, NN+1)
+    call print_matrix('Q', Q, MAXN, NN, NN+1)
     call end_test()
   end subroutine
 

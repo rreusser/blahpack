@@ -5,6 +5,8 @@
 //
 // A JSONL line whose sanitized "name" matches an existing JSON file refreshes its numbers;
 // the file keeps its layout (indented, as the original split wrote, or one compact line).
+// An aggregate file (an array of named cases, one per line, such as battery.json) has each case
+// refreshed the same way (ticket 0166).
 // Only existing JSON files are touched: a module keeps the cases it chose, and a
 // hand-written JSON file with no JSONL counterpart is left alone (ticket 0121).
 //
@@ -41,6 +43,19 @@ function serialize( data, like ) {
 	const indent = ( like.trimEnd().includes( '\n' ) ) ? '  ' : void 0;
 	const s = JSON.stringify( data, ( k, v ) => ( Object.is( v, -0 ) ? NEG_ZERO : v ), indent );
 	return s.split( JSON.stringify( NEG_ZERO ) ).join( '-0' ) + ( ( like.endsWith( '\n' ) ) ? '\n' : '' );
+}
+
+function sameBits( a, b ) {
+	// Deep equality that tells -0 from 0 and NaN from NaN.
+	if ( typeof a === 'number' || typeof b === 'number' ) {
+		return Object.is( a, b );
+	}
+	if ( a === null || b === null || typeof a !== 'object' || typeof b !== 'object' ) {
+		return a === b;
+	}
+	const ka = Object.keys( a );
+	const kb = Object.keys( b );
+	return ka.length === kb.length && ka.every( ( k ) => Object.prototype.hasOwnProperty.call( b, k ) && sameBits( a[ k ], b[ k ] ) );
 }
 
 function modules() {
@@ -86,14 +101,29 @@ for ( const mod of ( targets.length ? targets : modules() ) ) {
 		if ( !f.endsWith( '.json' ) ) {
 			continue;
 		}
+		const p = path.join( fixDir, f );
 		const data = cases.get( f.slice( 0, -5 ) );
-		if ( !data ) {
-			continue;
+		let have;
+		let want;
+		if ( data ) {
+			have = fs.readFileSync( p, 'utf8' );
+			want = serialize( merge( JSON.parse( have ), data ), have );
+		} else {
+			// An aggregate file (e.g. battery.json): an array of named cases, one per line (ticket 0166).
+			have = fs.readFileSync( p, 'utf8' );
+			if ( !have.startsWith( '[\n{' ) ) {
+				continue;
+			}
+			const list = JSON.parse( have );
+			if ( !list.length || !list.every( ( c ) => c && cases.has( sanitize( String( c.name ) ) ) ) ) {
+				continue;
+			}
+			const merged = list.map( ( c ) => merge( c, cases.get( sanitize( String( c.name ) ) ) ) );
+			// Compared by value, bit for bit: these files were written by several tools (0.0 against 0, e-08
+			// against e-8), and only a changed number is worth a rewrite.
+			want = ( sameBits( list, merged ) ) ? have : '[\n' + merged.map( ( c ) => serialize( c, '' ) ).join( ',\n' ) + '\n]\n';
 		}
 		files += 1;
-		const p = path.join( fixDir, f );
-		const have = fs.readFileSync( p, 'utf8' );
-		const want = serialize( merge( JSON.parse( have ), data ), have );
 		if ( have === want ) {
 			continue;
 		}

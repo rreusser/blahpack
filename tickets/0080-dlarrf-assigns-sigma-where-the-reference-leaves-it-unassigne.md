@@ -1,9 +1,10 @@
 ---
 id: 0080
 title: dlarrf assigns SIGMA where the reference leaves it unassigned
-status: open
+status: resolved
 area: translation
 opened: 2026-11-23
+resolved: 2026-12-10
 ---
 
 ## Problem
@@ -19,3 +20,7 @@ opened: 2026-11-23
 ```bash
 grep -n "sigma\[ 0 \]" lib/lapack/base/dlarrf/lib/base.js
 ```
+
+## Resolution
+
+base.js no longer writes sigma on entry or on INFO = 1; SIGMA keeps the caller's value at N = 0 and on failure, as in the reference. The Fortran program's run_given cases now start SIGMA at a sentinel (-7), so the 9 INFO = 1 cases record the untouched value and the test compares it bit for bit; the n_zero test also checks sigma. JSDoc and README say when sigma is left unchanged.

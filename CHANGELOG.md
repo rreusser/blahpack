@@ -128,6 +128,9 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dlarrf`: set `sigma[0]` to 0 on entry and on failure (`info = 1`), and
+  so at `N = 0` too. It now leaves `sigma` as the caller passed it in those
+  cases, as the reference does, and writes it only when a shift is accepted.
 - `dgesv`, `zgesv`, `dposv`, `zposv`, `dppsv`, `zppsv`, `dptsv`, `zptsv`,
   `dspsv`, `zspsv`, `zhpsv`: with `nrhs = 0`, returned at once without
   factoring the matrix. They now factor it as the reference does, writing

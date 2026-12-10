@@ -57,7 +57,7 @@ Finds a new relatively robust representation (RRR) for a tridiagonal cluster.
 | `clgapl` | `number` | Left gap of the cluster |
 | `clgapr` | `number` | Right gap of the cluster |
 | `pivmin` | `number` | Minimum pivot allowed in the Sturm sequence |
-| `sigma` | `Float64Array` | **out** · Output (length 1): `sigma[0]` receives the chosen shift |
+| `sigma` | `Float64Array` | **out** · Output (length 1): `sigma[0]` receives the chosen shift; left unchanged when `N = 0` or no shift is accepted (`info = 1`) |
 | `dplus` | `Float64Array`<br><sub>length N</sub> | **out** · Output: diagonal of the new RRR |
 | ↳ `strideDPLUS` | `integer` | Stride length for `dplus` |
 | `lplus` | `Float64Array`<br><sub>length N - 1</sub> | **out** · Output: subdiagonal of the new RRR |
@@ -143,7 +143,7 @@ Finds a new relatively robust representation (RRR) for a tridiagonal cluster.
 | `clgapl` | `number` | Left gap of the cluster |
 | `clgapr` | `number` | Right gap of the cluster |
 | `pivmin` | `number` | Minimum pivot allowed in the Sturm sequence |
-| `sigma` | `Float64Array` | **out** · Output (length 1): `sigma[0]` receives the chosen shift |
+| `sigma` | `Float64Array` | **out** · Output (length 1): `sigma[0]` receives the chosen shift; left unchanged when `N = 0` or no shift is accepted (`info = 1`) |
 | `dplus` | `Float64Array`<br><sub>length N</sub> | **out** · Output: diagonal of the new RRR |
 | ↳ `strideDPLUS` | `integer` | Stride length for `dplus` |
 | ↳ `offsetDPLUS` | `NonNegativeInteger` | Starting index for `dplus` |

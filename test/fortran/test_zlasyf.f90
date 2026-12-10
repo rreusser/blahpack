@@ -19,7 +19,7 @@ program test_zlasyf
   complex*16 :: A(MAXN,MAXN), W(MAXN,MAXN)
   equivalence (A, A_r)
   equivalence (W, W_r)
-  integer :: ipiv(MAXN), info, kb, n, nb, lda, ldw
+  integer :: ipiv(MAXN), info, kb, n, nb, lda, ldw, ii, jj
 
   ! ZLASYF: partial factorization of complex symmetric matrix
   ! using Bunch-Kaufman diagonal pivoting
@@ -400,6 +400,36 @@ program test_zlasyf
   call print_int_array('ipiv', IPN, 4)
   call print_int('info', infon)
   call print_int('kb', kbn)
+  call end_test()
+
+  ! Lower, 6x6, nb=3, LDA=MAXN: diagonally dominant (1x1 pivots) with every
+  ! entry outside the lower triangle, including the padding rows N+1..MAXN,
+  ! set to garbage. Prints the input as A0 and the whole LDA-by-N output:
+  ! the reference never touches the unreferenced entries.
+  n = 6
+  nb = 3
+  lda = MAXN
+  ldw = MAXN
+  do jj = 1, MAXN
+    do ii = 1, MAXN
+      A(ii,jj) = dcmplx(100.0d0 + ii, -50.0d0 - jj)
+    end do
+  end do
+  do jj = 1, n
+    A(jj,jj) = dcmplx(3.0d0 + jj, 0.5d0 - 0.2d0*jj)
+    do ii = jj+1, n
+      A(ii,jj) = dcmplx(0.1d0*(ii + 2*jj), 0.05d0*(ii - jj))
+    end do
+  end do
+  W = (0.0d0, 0.0d0)
+  ipiv = 0
+  call begin_test('lower_pad_6x6_nb3')
+  call print_array('A0', A_r, 2*lda*n)
+  call zlasyf('L', n, nb, kb, A, lda, ipiv, W, ldw, info)
+  call print_array('A', A_r, 2*lda*n)
+  call print_int_array('ipiv', ipiv, n)
+  call print_int('info', info)
+  call print_int('kb', kb)
   call end_test()
 
 contains

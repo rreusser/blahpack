@@ -6,7 +6,8 @@ program test_zsytf2_rook
   complex*16 :: A(NMAX, NMAX)
   double precision :: A_r(2*NMAX*NMAX)
   equivalence (A, A_r)
-  integer :: IPIV(NMAX), INFO, n
+  integer :: IPIV(NMAX), INFO, n, i, j
+  double precision :: s
 
   ! Test 1: Upper, 4x4 complex symmetric (A = A^T, no conjugation)
   n = 4
@@ -170,6 +171,85 @@ program test_zsytf2_rook
   call print_int('n', n)
   call print_int('info', INFO)
   call print_array('A', A_r, 2*NMAX*n)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
+  ! Tests 9-11 fill every entry outside the referenced triangle (including
+  ! the padding row N+1..NMAX of each column) with garbage, print the input
+  ! as A0 and the whole NMAX-by-NMAX output: the reference never touches
+  ! the unreferenced entries, so any read/write past row N shows.
+
+  ! Test 9: Lower, 5x5, diagonally dominant (1x1 pivots, normal R1 branch)
+  n = 5
+  do j = 1, NMAX
+    do i = 1, NMAX
+      A(i,j) = dcmplx(100.0d0 + i, -50.0d0 - j)
+    end do
+  end do
+  do j = 1, n
+    A(j,j) = dcmplx(3.0d0 + j, 0.5d0 - 0.2d0*j)
+    do i = j+1, n
+      A(i,j) = dcmplx(0.1d0*(i + 2*j), 0.05d0*(i - j))
+    end do
+  end do
+  call begin_test('lower_pad_5x5')
+  call print_int('n', n)
+  call print_array('A0', A_r, 2*NMAX*NMAX)
+  call ZSYTF2_ROOK('L', n, A, NMAX, IPIV, INFO)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*NMAX)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
+  ! Test 10: Lower, 5x5, same pattern scaled to subnormal magnitude so that
+  ! every 1x1 pivot has CABS1(A(k,k)) < SFMIN (column-divide branch)
+  n = 5
+  s = 1.0d-309
+  do j = 1, NMAX
+    do i = 1, NMAX
+      A(i,j) = dcmplx(100.0d0 + i, -50.0d0 - j)
+    end do
+  end do
+  do j = 1, n
+    A(j,j) = dcmplx((3.0d0 + j)*s, (0.5d0 - 0.2d0*j)*s)
+    do i = j+1, n
+      A(i,j) = dcmplx(0.1d0*(i + 2*j)*s, 0.05d0*(i - j)*s)
+    end do
+  end do
+  ! Padding row NMAX huge: a rank-1 update one row too long reads A(NMAX,k)
+  ! and adds -A(NMAX,k)**2 / A(k,k) (about 0.1*A(NMAX,k) here) to A(NMAX,NMAX).
+  do j = 1, NMAX
+    A(NMAX,j) = dcmplx(1.0d307, -2.0d307)
+  end do
+  call begin_test('lower_tiny_pad_5x5')
+  call print_int('n', n)
+  call print_array('A0', A_r, 2*NMAX*NMAX)
+  call ZSYTF2_ROOK('L', n, A, NMAX, IPIV, INFO)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*NMAX)
+  call print_int_array('ipiv', IPIV, n)
+  call end_test()
+
+  ! Test 11: Upper, 5x5, subnormal magnitude (column-divide branch, upper)
+  n = 5
+  s = 1.0d-309
+  do j = 1, NMAX
+    do i = 1, NMAX
+      A(i,j) = dcmplx(100.0d0 + i, -50.0d0 - j)
+    end do
+  end do
+  do j = 1, n
+    A(j,j) = dcmplx((3.0d0 + j)*s, (0.5d0 - 0.2d0*j)*s)
+    do i = j+1, n
+      A(j,i) = dcmplx(0.1d0*(i + 2*j)*s, 0.05d0*(i - j)*s)
+    end do
+  end do
+  call begin_test('upper_tiny_pad_5x5')
+  call print_int('n', n)
+  call print_array('A0', A_r, 2*NMAX*NMAX)
+  call ZSYTF2_ROOK('U', n, A, NMAX, IPIV, INFO)
+  call print_int('info', INFO)
+  call print_array('A', A_r, 2*NMAX*NMAX)
   call print_int_array('ipiv', IPIV, n)
   call end_test()
 

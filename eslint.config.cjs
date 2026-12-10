@@ -66,6 +66,10 @@ var SOURCE_RULES = {
 	// crowd out V8's inlining in hot loops (X10, ticket 0164).
 	'no-index-accessor': 'error',
 
+	// No per-call Complex128 or small Complex128Array in base.js: module-level
+	// { re, im } scalars and scratch instead (X11, ticket 0170).
+	'no-per-call-complex-alloc': 'error',
+
 	// Every Fortran SIGN( A, B ) is util.copysign( A, B ), which follows the sign bit of B
 	// as gfortran does; hand-written forms take -0 (or +0) as the wrong sign (ticket 0153).
 	'fortran-sign-copysign': 'error',

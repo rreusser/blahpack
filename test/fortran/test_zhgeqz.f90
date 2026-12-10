@@ -341,6 +341,76 @@ program test_zhgeqz
   call end_test()
 
   ! ==================================================================
+  ! Test 7b: ILO=2 with a complex T(1,1) and COMPQ=COMPZ='V' on dense Q, Z:
+  ! the eigenvalue below ILO is normalized and column 1 of Z (all N rows)
+  ! is scaled by conjg(T(1,1))/|T(1,1)|
+  ! ==================================================================
+  n = 4
+  ilo = 2
+  ihi = 3
+  lwork = 4
+
+  H = (0.0d0, 0.0d0)
+  T = (0.0d0, 0.0d0)
+  ALPHA = (0.0d0, 0.0d0)
+  BETA = (0.0d0, 0.0d0)
+
+  H(1,1) = (1.0d0, 0.0d0)
+  H(1,2) = (0.5d0, 0.5d0)
+  H(1,3) = (0.0d0, 1.0d0)
+  H(1,4) = (0.5d0, 0.0d0)
+  H(2,2) = (2.0d0, 1.0d0)
+  H(2,3) = (1.0d0, -0.5d0)
+  H(2,4) = (0.5d0, 0.5d0)
+  H(3,2) = (0.8d0, 0.3d0)
+  H(3,3) = (3.0d0, 0.0d0)
+  H(3,4) = (1.0d0, 1.0d0)
+  H(4,4) = (4.0d0, -1.0d0)
+
+  T(1,1) = (2.0d0, 1.0d0)
+  T(1,2) = (0.5d0, 0.0d0)
+  T(1,3) = (0.0d0, 0.5d0)
+  T(1,4) = (1.0d0, 0.0d0)
+  T(2,2) = (1.0d0, 0.5d0)
+  T(2,3) = (0.5d0, 0.0d0)
+  T(2,4) = (0.0d0, 0.5d0)
+  T(3,3) = (3.0d0, 0.0d0)
+  T(3,4) = (1.0d0, -0.5d0)
+  T(4,4) = (1.0d0, 0.0d0)
+
+  do j = 1, n
+    do i = 1, n
+      Q(i,j) = dcmplx(0.1d0*i + 0.3d0*j, 0.2d0*i - 0.1d0*j)
+      Z(i,j) = dcmplx(0.2d0*i - 0.1d0*j, 0.1d0*i + 0.4d0*j)
+    end do
+  end do
+
+  call ZHGEQZ('S', 'V', 'V', n, ilo, ihi, H, ldh, T, ldt, &
+               ALPHA, BETA, Q, ldq, Z, ldz, WORK, lwork, RWORK, info)
+
+  call begin_test('partial_4x4_accumulate')
+  call print_int('info', info)
+  call print_array('alpha', ALPHA_r(1), 2*n)
+  call print_array('beta', BETA_r(1), 2*n)
+  call print_array('H_col1', H_r(1), 2*n)
+  call print_array('H_col2', H_r(2*ldh+1), 2*n)
+  call print_array('H_col3', H_r(4*ldh+1), 2*n)
+  call print_array('H_col4', H_r(6*ldh+1), 2*n)
+  call print_array('T_col1', T_r(1), 2*n)
+  call print_array('T_col2', T_r(2*ldt+1), 2*n)
+  call print_array('T_col3', T_r(4*ldt+1), 2*n)
+  call print_array('T_col4', T_r(6*ldt+1), 2*n)
+  call print_array('Q_col1', Q_r(1), 2*n)
+  call print_array('Q_col2', Q_r(2*ldq+1), 2*n)
+  call print_array('Q_col3', Q_r(4*ldq+1), 2*n)
+  call print_array('Q_col4', Q_r(6*ldq+1), 2*n)
+  call print_array('Z_col1', Z_r(1), 2*n)
+  call print_array('Z_col2', Z_r(2*ldz+1), 2*n)
+  call print_array('Z_col3', Z_r(4*ldz+1), 2*n)
+  call print_array('Z_col4', Z_r(6*ldz+1), 2*n)
+  call end_test()
+
+  ! ==================================================================
   ! Test 8: JOB='E' with COMPQ='N', COMPZ='N' on 4x4
   ! Only eigenvalues, no Schur vectors
   ! ==================================================================

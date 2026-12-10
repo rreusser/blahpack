@@ -23,6 +23,11 @@ program test_zlabrd
   equivalence (Y, Y_r)
   equivalence (TAUQ, TAUQ_r)
   equivalence (TAUP, TAUP_r)
+  ! X and Y with one padding row (LDX = M+1, LDY = N+1)
+  complex*16 :: XP(12), YP(12)
+  double precision :: XP_r(24), YP_r(24)
+  equivalence (XP, XP_r)
+  equivalence (YP, YP_r)
 
   ! -------------------------------------------------------
   ! Test 1: M=5, N=4, NB=2 (M >= N => upper bidiagonal)
@@ -112,6 +117,102 @@ program test_zlabrd
   call print_array('TAUP', TAUP_r, 2*2)
   call print_array('X', X_r, 2*4*2)
   call print_array('Y', Y_r, 2*5*2)
+  call end_test()
+
+  ! -------------------------------------------------------
+  ! m_ge_n_5x4_nb2_pad: as above, with LDX = 6 and LDY = 5; the padding
+  ! row of X and Y holds (5,-3), which must stay unchanged
+  ! -------------------------------------------------------
+  A = (0.0d0, 0.0d0)
+  A(1) = (1.0d0, 0.5d0)
+  A(2) = (2.0d0, -1.0d0)
+  A(3) = (-0.5d0, 0.3d0)
+  A(4) = (0.7d0, -0.2d0)
+  A(5) = (1.5d0, 0.8d0)
+  A(6) = (0.3d0, 0.4d0)
+  A(7) = (-1.0d0, 0.5d0)
+  A(8) = (0.6d0, -0.7d0)
+  A(9) = (1.2d0, 0.1d0)
+  A(10) = (-0.3d0, 0.9d0)
+  A(11) = (0.5d0, -0.1d0)
+  A(12) = (0.8d0, 0.2d0)
+  A(13) = (-0.4d0, 1.0d0)
+  A(14) = (0.2d0, -0.5d0)
+  A(15) = (1.1d0, 0.3d0)
+  A(16) = (-0.2d0, 0.6d0)
+  A(17) = (0.4d0, -0.3d0)
+  A(18) = (0.9d0, 0.1d0)
+  A(19) = (-0.6d0, 0.8d0)
+  A(20) = (0.3d0, -0.4d0)
+  XP = (0.0d0, 0.0d0)
+  YP = (0.0d0, 0.0d0)
+  XP(6) = (5.0d0, -3.0d0)
+  YP(5) = (5.0d0, -3.0d0)
+  XP(12) = (5.0d0, -3.0d0)
+  YP(10) = (5.0d0, -3.0d0)
+  TAUQ = (0.0d0, 0.0d0)
+  TAUP = (0.0d0, 0.0d0)
+  D = 0.0d0
+  E = 0.0d0
+
+  call zlabrd(5, 4, 2, A, 5, D, E, TAUQ, TAUP, XP, 6, YP, 5)
+
+  call begin_test('m_ge_n_5x4_nb2_pad')
+  call print_array('A', A_r, 2*5*4)
+  call print_array('D', D, 2)
+  call print_array('E', E, 2)
+  call print_array('TAUQ', TAUQ_r, 2*2)
+  call print_array('TAUP', TAUP_r, 2*2)
+  call print_array('X', XP_r, 2*6*2)
+  call print_array('Y', YP_r, 2*5*2)
+  call end_test()
+
+  ! -------------------------------------------------------
+  ! m_lt_n_4x5_nb2_pad: as above, with LDX = 5 and LDY = 6; the padding
+  ! row of X and Y holds (5,-3), which must stay unchanged
+  ! -------------------------------------------------------
+  A = (0.0d0, 0.0d0)
+  A(1) = (1.0d0, 0.5d0)
+  A(2) = (2.0d0, -1.0d0)
+  A(3) = (-0.5d0, 0.3d0)
+  A(4) = (0.7d0, -0.2d0)
+  A(5) = (0.3d0, 0.4d0)
+  A(6) = (-1.0d0, 0.5d0)
+  A(7) = (0.6d0, -0.7d0)
+  A(8) = (1.2d0, 0.1d0)
+  A(9) = (0.5d0, -0.1d0)
+  A(10) = (0.8d0, 0.2d0)
+  A(11) = (-0.4d0, 1.0d0)
+  A(12) = (0.2d0, -0.5d0)
+  A(13) = (-0.2d0, 0.6d0)
+  A(14) = (0.4d0, -0.3d0)
+  A(15) = (0.9d0, 0.1d0)
+  A(16) = (-0.6d0, 0.8d0)
+  A(17) = (1.5d0, 0.8d0)
+  A(18) = (-0.3d0, 0.9d0)
+  A(19) = (1.1d0, 0.3d0)
+  A(20) = (0.3d0, -0.4d0)
+  XP = (0.0d0, 0.0d0)
+  YP = (0.0d0, 0.0d0)
+  XP(5) = (5.0d0, -3.0d0)
+  YP(6) = (5.0d0, -3.0d0)
+  XP(10) = (5.0d0, -3.0d0)
+  YP(12) = (5.0d0, -3.0d0)
+  TAUQ = (0.0d0, 0.0d0)
+  TAUP = (0.0d0, 0.0d0)
+  D = 0.0d0
+  E = 0.0d0
+
+  call zlabrd(4, 5, 2, A, 4, D, E, TAUQ, TAUP, XP, 5, YP, 6)
+
+  call begin_test('m_lt_n_4x5_nb2_pad')
+  call print_array('A', A_r, 2*4*5)
+  call print_array('D', D, 2)
+  call print_array('E', E, 2)
+  call print_array('TAUQ', TAUQ_r, 2*2)
+  call print_array('TAUP', TAUP_r, 2*2)
+  call print_array('X', XP_r, 2*5*2)
+  call print_array('Y', YP_r, 2*6*2)
   call end_test()
 
   ! -------------------------------------------------------

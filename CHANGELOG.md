@@ -275,6 +275,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Performance
 
+- Complex routines no longer allocate a `Complex128` or a small
+  `Complex128Array` on every call: scalar arguments, `zdotc`/`zdotu` results
+  used internally and small scratch arrays are reused instead. `ztrevc3` is
+  25% faster at N = 200, `zgees` 7% and `zgeev` 5% faster at N = 100, and
+  other complex drivers 1–2% faster. Results are unchanged.
 - `dlaqr0`, `dlaqr2`, `dlaqr4`, `dlaqr5`, `dtrexc`, `dlaexc`, `dlansf`,
   `zlansf`, `dsapps`: index arrays directly instead of through helper
   functions. `dhseqr` (and through it `dgees`, `dgeev`) is 1.8 to 5.4 times

@@ -1,5 +1,6 @@
 program test_zrscl
   use test_utils
+  use, intrinsic :: ieee_arithmetic
   implicit none
 
   integer, parameter :: MAXN = 20
@@ -193,6 +194,27 @@ program test_zrscl
   a = (1.0d+200, 1.0d0)
   call zrscl(n, a, zx, 1)
   call begin_test('general_overflow_absr_ge_absi')
+  call print_array('x', zx_r, 2*n)
+  call end_test()
+
+  ! Test 17: purely imaginary, |AI| < SAFMIN, with tiny x so the result is finite
+  n = 2
+  zx(1) = (1.0d-300, 2.0d-300)
+  zx(2) = (3.0d-300, -4.0d-300)
+  a = (0.0d0, 1.0d-310)
+  call zrscl(n, a, zx, 1)
+  call begin_test('imag_small_finite')
+  call print_array('x', zx_r, 2*n)
+  call end_test()
+
+  ! Test 18: general complex, AR infinite, AI finite => ABSR > OV branch (scale by 1/UR, -1/UI)
+  n = 3
+  zx(1) = (1.0d0, 2.0d0)
+  zx(2) = (3.0d0, -4.0d0)
+  zx(3) = (5.0d0, 6.0d0)
+  a = dcmplx(ieee_value(1.0d0, ieee_positive_inf), 1.0d0)
+  call zrscl(n, a, zx, 1)
+  call begin_test('general_inf')
   call print_array('x', zx_r, 2*n)
   call end_test()
 

@@ -295,6 +295,21 @@ program test_zlarf1l
   call print_array('v', v_real, 2)
   call end_test()
 
+  ! Order-1 reflector, right side, with a tau unlike the previous case's
+  v = (0.0d0, 0.0d0)
+  v(1) = (999.0d0, 999.0d0)
+  C = (0.0d0, 0.0d0)
+  C(1) = (1.8300d0, -0.2100d0)
+  C(2) = (2.5300d0, -0.0100d0)
+  C(3) = (3.2300d0, 0.1900d0)
+  tau = (0.6d0, 0.9d0)
+  work = (0.0d0, 0.0d0)
+  call zlarf1l('R', 3, 1, v, 1, tau, C, 3, work)
+  call begin_test('right_n1_tau2')
+  call print_array('C', C_real, 6)
+  call print_array('v', v_real, 2)
+  call end_test()
+
   v = (0.0d0, 0.0d0)
   v(1) = (0.5d0, 0.5d0)
   v(2) = (-0.3d0, 0.2d0)

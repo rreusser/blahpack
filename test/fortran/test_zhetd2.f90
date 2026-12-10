@@ -132,4 +132,33 @@ program test_zhetd2
   call print_array('tau', TAU_r, 4)
   call end_test()
 
+  ! Test 8: UPLO='L', 4x4 as Test 2, with TAU(4) (past TAU(N-1)) holding a
+  ! value that must stay unchanged
+  A4(1,1) = dcmplx(4.0d0, 0.0d0)
+  A4(1,2) = dcmplx(1.0d0, 1.0d0)
+  A4(1,3) = dcmplx(2.0d0, -1.0d0)
+  A4(1,4) = dcmplx(0.5d0, 0.5d0)
+  A4(2,1) = dcmplx(1.0d0, -1.0d0)
+  A4(2,2) = dcmplx(5.0d0, 0.0d0)
+  A4(2,3) = dcmplx(1.0d0, 2.0d0)
+  A4(2,4) = dcmplx(1.0d0, -1.0d0)
+  A4(3,1) = dcmplx(2.0d0, 1.0d0)
+  A4(3,2) = dcmplx(1.0d0, -2.0d0)
+  A4(3,3) = dcmplx(6.0d0, 0.0d0)
+  A4(3,4) = dcmplx(2.0d0, 1.0d0)
+  A4(4,1) = dcmplx(0.5d0, -0.5d0)
+  A4(4,2) = dcmplx(1.0d0, 1.0d0)
+  A4(4,3) = dcmplx(2.0d0, -1.0d0)
+  A4(4,4) = dcmplx(7.0d0, 0.0d0)
+  D = 0.0d0; E = 0.0d0; TAU = dcmplx(0.0d0, 0.0d0)
+  TAU(4) = dcmplx(9.5d0, -3.25d0)
+  call ZHETD2('L', 4, A4, 4, D, E, TAU, INFO)
+  call begin_test('lower_4x4_tau_pad')
+  call print_int('info', INFO)
+  call print_array('A', A4_r, 32)
+  call print_array('d', D, 4)
+  call print_array('e', E, 3)
+  call print_array('tau', TAU_r, 8)
+  call end_test()
+
 end program

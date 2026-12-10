@@ -470,7 +470,7 @@ program test_zlaqr5
   ! ============================================================
   tiny_sub = transfer(1_8, 0.0d0)
   negz = sign(0.0d0, -1.0d0)
-  do icase = 1, 5
+  do icase = 1, 7
     H = (0.0d0, 0.0d0)
     Z = (0.0d0, 0.0d0)
     S = (0.0d0, 0.0d0)
@@ -572,6 +572,60 @@ program test_zlaqr5
       Z(4,4) = dcmplx(1d0, 0.0d0)
       S(1) = dcmplx(1.5d0, 5d-1)
       S(2) = dcmplx(1.5d0, -5d-1)
+    case (6)
+      ! bump_2x2_top: a 2-by-2 active block (KBOT = KTOP+1) with 4 shifts:
+      ! the bulge is introduced as the bottom 2-by-2 reflection (BMP22 at
+      ! K = KTOP-1) from ZLAQR1 on shifts S(2*M22-1), S(2*M22).
+      tname = 'bump_2x2_top'
+      n = 4; ktop = 2; kbot = 3; nshfts = 4; kacc22 = 0
+      wt = .TRUE.; wz = .TRUE.
+      iloz = 1; ihiz = 4; nh = 4; nv = 4
+      H(1,1) = dcmplx(1d0, 5d-1); H(1,2) = dcmplx(5d-1, -2.5d-1)
+      H(1,3) = dcmplx(2.5d-1, 0.0d0); H(1,4) = dcmplx(-5d-1, 1.25d-1)
+      H(2,1) = dcmplx(7.5d-1, 0.0d0); H(2,2) = dcmplx(2d0, 2.5d-1)
+      H(2,3) = dcmplx(1d0, -5d-1); H(2,4) = dcmplx(3.75d-1, 2.5d-1)
+      H(3,2) = dcmplx(5d-1, 2.5d-1); H(3,3) = dcmplx(-1d0, 7.5d-1)
+      H(3,4) = dcmplx(6.25d-1, -1.25d-1)
+      H(4,3) = dcmplx(2.5d-1, -5d-1); H(4,4) = dcmplx(1.5d0, 0.0d0)
+      do i = 1, n
+        Z(i,i) = dcmplx(1d0, 0.0d0)
+      end do
+      S(1) = dcmplx(7.5d-1, -2.5d-1)
+      S(2) = dcmplx(-5d-1, 3.75d-1)
+      S(3) = dcmplx(1.25d0, 5d-1)
+      S(4) = dcmplx(1.25d-1, -6.25d-1)
+    case (7)
+      ! collapse_two_bulges: 4 shifts (two bulges) on a 7-by-7 block with
+      ! zero subdiagonals H(2,1) and H(6,5): a collapsed bulge is replaced
+      ! by a fresh one from ZLAQR1 on its own shift pair S(2*M-1), S(2*M),
+      ! after the other bulge's shifts were used.
+      tname = 'collapse_two_bulges'
+      n = 7; ktop = 1; kbot = 7; nshfts = 4; kacc22 = 0
+      wt = .TRUE.; wz = .TRUE.
+      iloz = 1; ihiz = 7; nh = 7; nv = 7
+      H(1,1) = dcmplx(0.875d0, 0.5d0); H(1,2) = dcmplx(0.375d0, 0.625d0)
+      H(2,2) = dcmplx(0.0d0, 0.375d0); H(3,2) = dcmplx(-1.0d0, -0.375d0)
+      H(1,3) = dcmplx(0.0d0, 1.0d0); H(2,3) = dcmplx(0.75d0, 0.625d0)
+      H(3,3) = dcmplx(-0.625d0, 0.375d0); H(4,3) = dcmplx(-0.125d0, 0.0d0)
+      H(1,4) = dcmplx(1.0d0, 0.875d0); H(2,4) = dcmplx(0.875d0, -1.0d0)
+      H(3,4) = dcmplx(0.875d0, -0.75d0); H(4,4) = dcmplx(0.375d0, 0.625d0)
+      H(5,4) = dcmplx(0.75d0, 0.25d0); H(1,5) = dcmplx(-0.25d0, -0.375d0)
+      H(2,5) = dcmplx(0.875d0, 0.25d0); H(3,5) = dcmplx(0.375d0, 0.5d0)
+      H(4,5) = dcmplx(-0.625d0, -0.25d0); H(5,5) = dcmplx(0.375d0, 0.875d0)
+      H(1,6) = dcmplx(-0.125d0, 0.75d0); H(2,6) = dcmplx(0.75d0, 0.5d0)
+      H(3,6) = dcmplx(0.0d0, -0.625d0); H(4,6) = dcmplx(1.0d0, 0.25d0)
+      H(5,6) = dcmplx(-0.125d0, 0.0d0); H(6,6) = dcmplx(-0.75d0, 0.375d0)
+      H(7,6) = dcmplx(0.875d0, 0.875d0); H(1,7) = dcmplx(-0.5d0, 0.5d0)
+      H(2,7) = dcmplx(0.5d0, -0.875d0); H(3,7) = dcmplx(-0.5d0, 0.125d0)
+      H(4,7) = dcmplx(0.25d0, -0.125d0); H(5,7) = dcmplx(-0.875d0, 0.0d0)
+      H(6,7) = dcmplx(-0.125d0, -0.25d0); H(7,7) = dcmplx(-0.625d0, 0.0d0)
+      do i = 1, n
+        Z(i,i) = dcmplx(1d0, 0.0d0)
+      end do
+      S(1) = dcmplx(0.75d0, -0.75d0)
+      S(2) = dcmplx(0.25d0, 0.875d0)
+      S(3) = dcmplx(0.5d0, 0.5d0)
+      S(4) = dcmplx(-0.375d0, -0.375d0)
     end select
     do j = 1, n
       do i = 1, n

@@ -36,6 +36,21 @@ program test_zlaunhr_col_getrfnp2
   call print_int('info', info)
   call end_test()
 
+  ! Test 2b: as Test 2, with LDA = 5; the padding row holds (5,-3), which
+  ! must stay unchanged (the trailing 2x1 block takes the one-column branch)
+  a = (0.0d0, 0.0d0)
+  d = (0.0d0, 0.0d0)
+  a(1) = (0.3d0, 0.2d0); a(2) = (0.1d0, -0.4d0); a(3) = (-0.2d0, 0.3d0); a(4) = (0.4d0, 0.1d0)
+  a(6) = (-0.1d0, 0.5d0); a(7) = (0.5d0, -0.2d0); a(8) = (0.2d0, 0.3d0); a(9) = (-0.3d0, 0.1d0)
+  a(11) = (0.2d0, -0.2d0); a(12) = (-0.4d0, 0.2d0); a(13) = (0.6d0, 0.1d0); a(14) = (0.1d0, -0.3d0)
+  a(5) = (5.0d0, -3.0d0); a(10) = (5.0d0, -3.0d0); a(15) = (5.0d0, -3.0d0)
+  call zlaunhr_col_getrfnp2(4, 3, a, 5, d, info)
+  call begin_test('4x3_lda5')
+  call print_array('a', a_r, 30)
+  call print_array('d', d_r, 6)
+  call print_int('info', info)
+  call end_test()
+
   ! Test 3: 3x4 wide matrix (M < N)
   a = (0.0d0, 0.0d0)
   d = (0.0d0, 0.0d0)

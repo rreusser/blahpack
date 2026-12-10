@@ -113,6 +113,9 @@
 		"bin/quick-returns.mjs": {
 			"kind": "gate"
 		},
+		"bin/minmax-static.mjs": {
+			"kind": "gate"
+		},
 		"bin/codemod-builtin-math.mjs": {
 			"kind": "gate"
 		},

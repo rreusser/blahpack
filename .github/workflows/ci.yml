@@ -91,6 +91,8 @@ jobs:
         run: node bin/fortran-order.mjs --check
       - name: "Every base.js early return on a size the reference does not return on has a recorded review (ticket 0099; CONVENTIONS V10)"
         run: node bin/quick-returns.mjs --check
+      - name: "Every floating-point MAX/MIN in the reference has a maxnum/minnum in base.js, or a recorded review (ticket 0167; CONVENTIONS X9)"
+        run: node bin/minmax-static.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint

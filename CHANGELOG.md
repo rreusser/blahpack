@@ -128,6 +128,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dlaqtr`: with `lreal = false` and a NaN in `b`, took the largest finite
+  `|b(i)|` into its norm, where the reference drops `b` from it. A NaN in
+  the unused `b(0)` with a large `b(i)` elsewhere then perturbed a small
+  diagonal entry the reference keeps, changing `x` and returning
+  `info = 1` where the reference returns 0.
 - `dlarrf`: set `sigma[0]` to 0 on entry and on failure (`info = 1`), and
   so at `N = 0` too. It now leaves `sigma` as the caller passed it in those
   cases, as the reference does, and writes it only when a shift is accepted.

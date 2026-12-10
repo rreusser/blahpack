@@ -1,5 +1,6 @@
 program test_dlaqtr
   use test_utils
+  use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
   implicit none
   double precision :: T(4,4), B(4), X(8), WORK(4)
   double precision :: SCALE, W
@@ -554,6 +555,14 @@ program test_dlaqtr
     (/ 0.0d0, 0.0d0 /), 0.0d0, &
     (/ 8.229101985633645d291, 1.1282071782292912d283, 0.0d0, &
       0.0d0 /))
+  ! Ticket 0167: B(1) is not used by the solve, but DLANGE('M',N,1,B) reads
+  ! it; a NaN there makes DLANGE return NaN, and MAX( XNORM, ABS(W), NaN )
+  ! then drops B, so the large B(3) does not enter SMIN and T(3,3) = 1e-8 is
+  ! not perturbed.
+  call run_given('nanb1', .false., .false., 3, &
+    (/ 1.0d0, 0.0d0, 0.0d0, 0.0d0, 1.0d0, 0.0d0, 0.0d0, 0.0d0, 1.0d-8 /), &
+    (/ ieee_value(1.0d0, ieee_quiet_nan), 0.0d0, 1.0d10 /), 1.0d-30, &
+    (/ 1.0d0, 2.0d0, 3.0d0, 4.0d0, 5.0d0, 6.0d0 /))
 
 contains
 

@@ -79,6 +79,10 @@
 			"kind": "tool",
 			"why": "codemod: initializes to NaN the numbers-only lets that tsc's strictNullChecks reports as possibly undefined (behaviour-preserving); its result is checked by npm run typecheck"
 		},
+		"bin/codemod-inline-accessors.mjs": {
+			"kind": "tool",
+			"why": "codemod: replaces nested index-accessor closures in a base.js with direct indexing, bit-identical (ticket 0164); its result is checked by the module's tests"
+		},
 		"bin/codemod-index.js": {
 			"kind": "tool",
 			"why": "codemod: mechanical index.js fixes"

@@ -96,6 +96,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The permutation which separately sorts the two sub-problems in D into ascending order. Note that elements in the second half of this permutation must first have `N1` added to their values. Destroyed on exit."
 		},
 		{
@@ -185,6 +186,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The permutation used to sort the contents of `DLAMBDA` into ascending order."
 		},
 		{
@@ -201,6 +203,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The permutation used to arrange the columns of the deflated Q matrix into three groups: the first group contains non-zero elements only at and above `N1`, the second contains non-zero elements only below `N1`, and the third is dense."
 		},
 		{
@@ -217,6 +220,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The permutation used to place deflated values of D at the end of the array. `INDXP(1:K)` points to the nondeflated D-values and `INDXP(K+1:N)` points to the deflated eigenvalues."
 		},
 		{

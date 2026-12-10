@@ -37,7 +37,7 @@ dgeqp3( order, M, N, A, LDA, JPVT, strideJPVT, TAU, strideTAU, WORK ) → intege
 | `N` | `NonNegativeInteger` | Number of columns<br>Requires `N ≥ 0` |
 | `A` | `Float64Array`<br><sub>M × N</sub> | **in/out** · Input/output matrix (M-by-N, column-major) |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of A<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation (1-based on exit) |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column pivots, 0-based: on entry, `JPVT[j] = -1` marks column `j` free (the reference's 0) and any other value, 0 included, marks it fixed (moved to the front of `A*P`), so a zero-filled array fixes every column; on exit, `JPVT[j] = k` means column `j` of `A*P` was column `k` of `A` |
 | ↳ `strideJPVT` | `integer` | Stride for JPVT |
 | `TAU` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Output reflector scalars (length >= min(M,N)) |
 | ↳ `strideTAU` | `integer` | Stride for TAU |
@@ -91,7 +91,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | First dimension stride of A |
 | ↳ `strideA2` | `integer` | Second dimension stride of A |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for A |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation (1-based on exit) |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column pivots, 0-based: on entry, `JPVT[j] = -1` marks column `j` free (the reference's 0) and any other value, 0 included, marks it fixed (moved to the front of `A*P`), so a zero-filled array fixes every column; on exit, `JPVT[j] = k` means column `j` of `A*P` was column `k` of `A` |
 | ↳ `strideJPVT` | `integer` | Stride for JPVT |
 | ↳ `offsetJPVT` | `NonNegativeInteger` | Starting index for JPVT |
 | `TAU` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Output reflector scalars (length >= min(M,N)) |
@@ -138,7 +138,7 @@ for `null`.
 | Parameter | Type | Description |
 |---|---|---|
 | `A` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix (M-by-N, column-major) |
-| `JPVT` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Column permutation (1-based on exit) |
+| `JPVT` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Column pivots, 0-based: on entry, `JPVT[j] = -1` marks column `j` free (the reference's 0) and any other value, 0 included, marks it fixed (moved to the front of `A*P`), so a zero-filled array fixes every column; on exit, `JPVT[j] = k` means column `j` of `A*P` was column `k` of `A` |
 | `out` | `{TAU: float64ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
 
 <details>
@@ -175,6 +175,10 @@ The reference documents `INFO` as:
 
 -   `dgeqp3()` corresponds to the reference LAPACK routine [`DGEQP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqp3.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `JPVT` holds 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `JPVT` to mean "none", the JS stores `-1`. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -193,7 +197,7 @@ const opts = {
 };
 const N = 3;
 let A = discreteUniform( N * N, -10, 10, opts );
-const JPVT = new Int32Array( N );
+const JPVT = new Int32Array( N ).fill( -1 ); // -1: every column free to pivot
 const TAU = new Float64Array( N );
 const WORK = new Float64Array( ( 2 * N ) + ( ( N + 1 ) * 32 ) );
 
@@ -203,7 +207,7 @@ console.log( out, JPVT );
 
 // Using the strided interface:
 A = discreteUniform( N * N, -10, 10, opts );
-JPVT.fill( 0 );
+JPVT.fill( -1 );
 out = dgeqp3.strided( N, N, A, N, 1, 0, JPVT, 1, 0, TAU, 1, 0, WORK, 1, 0 );
 console.log( out, JPVT );
 ```

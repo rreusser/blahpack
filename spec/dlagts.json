@@ -103,6 +103,9 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"none": -1,
+			"positions": "last",
 			"reference": "On entry, `IN` must contain details of the matrix P as returned from DLAGTF."
 		},
 		{

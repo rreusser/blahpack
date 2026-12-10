@@ -35,7 +35,7 @@ ztgexc( order, wantq, wantz, N, A, LDA, B, LDB, Q, LDQ, Z, LDZ, ifst, ilst ) →
 | `Z` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Output matrix |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z`<br>Rejects `ldz < 1 \|\| (wantz && ldz < max(1, N))` |
 | `ifst` | `integer` | Specify the reordering of the diagonal blocks of (A, B) (0-based).<br>Rejects `ifst < 1 \|\| ifst > N` |
-| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst<br>Rejects `ilst < 1 \|\| ilst > N` |
+| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst (0-based)<br>Rejects `ilst < 1 \|\| ilst > N` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -105,7 +105,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideZ2` | `integer` | Stride of the second dimension of `Z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `Z` |
 | `ifst` | `integer` | Specify the reordering of the diagonal blocks of (A, B) (0-based).<br>Rejects `ifst < 1 \|\| ifst > N` |
-| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst<br>Rejects `ilst < 1 \|\| ilst > N` |
+| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst (0-based)<br>Rejects `ilst < 1 \|\| ilst > N` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -152,7 +152,7 @@ for `null`.
 | `Q` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `Z` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Output matrix |
 | `ifst` | `integer` | Specify the reordering of the diagonal blocks of (A, B) (0-based).<br>Rejects `ifst < 1 \|\| ifst > N` |
-| `ilst` | `number` | **in/out** · On entry, input/output (length-1 array): ilst<br>Rejects `ilst < 1 \|\| ilst > N` |
+| `ilst` | `number` | **in/out** · On entry, input/output (length-1 array): ilst (0-based)<br>Rejects `ilst < 1 \|\| ilst > N` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -196,6 +196,10 @@ The reference documents `INFO` as:
 -   The function returns an object with `ifst`, `ilst`, and `info` fields. On success, `info` is `0`. If a swap fails partway, `info` is `1` and `ilst` indicates where the process stopped.
 -   `ifst` and `ilst` are 0-based indices.
 -   Complex triangular matrices have only 1x1 diagonal blocks, so no 2x2 block handling is needed.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ifst` and `ilst` are 0-based where the reference's are 1-based. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

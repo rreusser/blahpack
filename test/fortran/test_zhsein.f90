@@ -226,6 +226,30 @@ program test_zhsein
   call print_bits('vr2', VR_r(2*LDVR+1:2*LDVR+2*N), 2*N)
   call end_test()
 
+  ! ===============================================================
+  ! Left eigenvectors, 2x2 upper triangular with exact eigenvalues:
+  ! both converge, so IFAILL (prefilled with 99) is set to 0.
+  ! ===============================================================
+  N = 2
+  H = (0.0d0, 0.0d0)
+  H(1,1) = (1.0d0, 0.5d0); H(1,2) = (1.0d0, 0.0d0)
+  H(2,2) = (2.0d0, -0.5d0)
+  W(1) = (1.0d0, 0.5d0)
+  W(2) = (2.0d0, -0.5d0)
+  SELECT = .FALSE.
+  SELECT(1) = .TRUE.; SELECT(2) = .TRUE.
+  VL = (0.0d0, 0.0d0); VR = (0.0d0, 0.0d0)
+  WORK = (0.0d0, 0.0d0); RWORK = 0.0d0
+  IFAILL = 99; IFAILR = 99
+  call ZHSEIN('L', 'N', 'N', SELECT, N, H, LDH, W, &
+              VL, LDVL, VR, LDVR, MM, M, WORK, RWORK, IFAILL, IFAILR, INFO)
+  call begin_test('left_converged_2x2')
+  call print_int('info', INFO)
+  call print_int('m', M)
+  call print_int_array('ifaill', IFAILL, MM)
+  call print_int_array('ifailr', IFAILR, MM)
+  call end_test()
+
 contains
 
   subroutine print_bits(name, arr, n)

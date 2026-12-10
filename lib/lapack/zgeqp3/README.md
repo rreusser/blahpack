@@ -27,7 +27,7 @@ zgeqp3( order, M, N, A, LDA, JPVT, strideJPVT, TAU, strideTAU, WORK, RWORK ) →
 | `N` | `NonNegativeInteger` | Number of columns<br>Requires `N ≥ 0` |
 | `A` | `Complex128Array`<br><sub>M × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Input array |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column pivots, 0-based: on entry, `JPVT[j] = -1` marks column `j` free (the reference's 0) and any other value, 0 included, marks it fixed (moved to the front of `A*P`), so a zero-filled array fixes every column; on exit, `JPVT[j] = k` means column `j` of `A*P` was column `k` of `A` |
 | ↳ `strideJPVT` | `integer` | `JPVT` stride length |
 | `TAU` | `Complex128Array`<br><sub>length min(M, N)</sub> | **out** · Input array |
 | ↳ `strideTAU` | `integer` | `TAU` stride length |
@@ -83,7 +83,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | First dim stride of A (complex elements) |
 | ↳ `strideA2` | `integer` | Second dim stride of A (complex elements) |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for A (complex elements) |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation (1-based on exit) |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column pivots, 0-based: on entry, `JPVT[j] = -1` marks column `j` free (the reference's 0) and any other value, 0 included, marks it fixed (moved to the front of `A*P`), so a zero-filled array fixes every column; on exit, `JPVT[j] = k` means column `j` of `A*P` was column `k` of `A` |
 | ↳ `strideJPVT` | `integer` | Stride for JPVT |
 | ↳ `offsetJPVT` | `NonNegativeInteger` | Starting index for JPVT |
 | `TAU` | `Complex128Array`<br><sub>length min(M, N)</sub> | **out** · Output reflector scalars |
@@ -133,7 +133,7 @@ for `null`.
 | Parameter | Type | Description |
 |---|---|---|
 | `A` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input matrix |
-| `JPVT` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Input array |
+| `JPVT` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Column pivots, 0-based: on entry, `JPVT[j] = -1` marks column `j` free (the reference's 0) and any other value, 0 included, marks it fixed (moved to the front of `A*P`), so a zero-filled array fixes every column; on exit, `JPVT[j] = k` means column `j` of `A*P` was column `k` of `A` |
 | `out` | `{TAU: complex128ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
 
 <details>
@@ -170,6 +170,10 @@ The reference documents `INFO` as:
 
 -   `zgeqp3()` corresponds to the reference LAPACK routine [`ZGEQP3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeqp3.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `JPVT` holds 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `JPVT` to mean "none", the JS stores `-1`. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -190,7 +194,7 @@ const opts = {
 };
 const N = 3;
 let A = new Complex128Array( discreteUniform( 2 * N * N, -10, 10, opts ) );
-const JPVT = new Int32Array( N );
+const JPVT = new Int32Array( N ).fill( -1 ); // -1: every column free to pivot
 const TAU = new Complex128Array( N );
 const WORK = new Complex128Array( computeWorkSize( N, N ) );
 const RWORK = new Float64Array( 2 * N );
@@ -201,7 +205,7 @@ console.log( out, JPVT );
 
 // Using the strided interface:
 A = new Complex128Array( discreteUniform( 2 * N * N, -10, 10, opts ) );
-JPVT.fill( 0 );
+JPVT.fill( -1 );
 out = zgeqp3.strided( N, N, A, N, 1, 0, JPVT, 1, 0, TAU, 1, 0, WORK, 1, 0, RWORK, 1, 0 );
 console.log( out, JPVT );
 ```

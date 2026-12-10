@@ -53,7 +53,7 @@ dlaebz(
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | `E2` | `Float64Array`<br><sub>length N</sub> | The squares of the offdiagonal elements of the tridiagonal matrix T. |
 | ↳ `strideE2` | `integer` | Stride length for `E2` |
-| `NVAL` | `Int32Array`<br><sub>length minp</sub> | **in/out** · If IJOB=1 or 2, not referenced (0-based). |
+| `NVAL` | `Int32Array`<br><sub>length minp</sub> | **in/out** · If IJOB=1 or 2, not referenced. |
 | ↳ `strideNVAL` | `integer` | Stride length for `NVAL` |
 | `AB` | `Float64Array`<br><sub>mmax × 2</sub> | **in/out** · The endpoints of the intervals. |
 | ↳ `LDAB` | `PositiveInteger` | Leading dimension of `AB` |
@@ -286,7 +286,7 @@ for `null`.
 | `d` | `float64ndarray`<br><sub>length N</sub> | The diagonal elements of the tridiagonal matrix T. |
 | `e` | `float64ndarray`<br><sub>length N</sub> | The offdiagonal elements of the tridiagonal matrix T in positions 1 through N-1. |
 | `E2` | `float64ndarray`<br><sub>length N</sub> | The squares of the offdiagonal elements of the tridiagonal matrix T. |
-| `NVAL` | `int32ndarray`<br><sub>length minp</sub> | **in/out** · If IJOB=1 or 2, not referenced (0-based). |
+| `NVAL` | `int32ndarray`<br><sub>length minp</sub> | **in/out** · If IJOB=1 or 2, not referenced. |
 | `AB` | `float64ndarray`<br><sub>mmax × 2</sub> | **in/out** · The endpoints of the intervals. |
 | `c` | `float64ndarray`<br><sub>length mmax</sub> | **in/out** · If IJOB=1, ignored. |
 | `NAB` | `int32ndarray`<br><sub>mmax × 2</sub> | **in/out** · If IJOB=1, then on output NAB(i,j) will be set to N(AB(i,j)). |

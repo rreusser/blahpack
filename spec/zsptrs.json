@@ -65,6 +65,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"blocks": true,
 			"reference": "Details of the interchanges and the block structure of D as determined by ZSPTRF."
 		},
 		{

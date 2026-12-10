@@ -28,7 +28,7 @@ zlapmr( order, forwrd, M, N, X, LDX, k, strideK ) → Int32Array
 | `N` | `NonNegativeInteger` | Number of columns of X |
 | `X` | `Complex128Array`<br><sub>M × N</sub> | **in/out** · Input/output matrix (M x N) |
 | ↳ `LDX` | `PositiveInteger` | Leading dimension of `X` |
-| `k` | `Int32Array`<br><sub>length M</sub> | **in/out** · Permutation vector (length M) |
+| `k` | `Int32Array`<br><sub>length M</sub> | **in/out** · Permutation vector (length M) (0-based) |
 | ↳ `strideK` | `integer` | Stride length for `k` |
 
 <details>
@@ -120,7 +120,7 @@ for `null`.
 |---|---|---|
 | `forwrd` | `boolean` | If true, apply forward permutation; if false, backward |
 | `X` | `complex128ndarray`<br><sub>M × N</sub> | **in/out** · Input/output matrix (M x N) |
-| `k` | `int32ndarray`<br><sub>length M</sub> | **in/out** · Permutation vector (length M) |
+| `k` | `int32ndarray`<br><sub>length M</sub> | **in/out** · Permutation vector (length M) (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -147,6 +147,10 @@ for `null`.
 ## Notes
 
 -   `zlapmr()` corresponds to the reference LAPACK routine [`ZLAPMR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlapmr.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `k` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

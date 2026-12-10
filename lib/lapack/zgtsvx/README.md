@@ -72,7 +72,7 @@ zgtsvx(
 | ↳ `strideDUF` | `integer` | Stride for DUF (in complex elements) |
 | `DU2` | `Complex128Array`<br><sub>length N - 2</sub> | **in/out** · Second superdiagonal fill-in (length N-2) |
 | ↳ `strideDU2` | `integer` | Stride for DU2 (in complex elements) |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Pivot indices (length N) |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Pivot indices (length N) (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for IPIV |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | Right hand side matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of B (in complex elements)<br>Column-major requires `LDB ≥ max(1, N)`<br>Row-major requires `LDB ≥ max(1, nrhs)` |
@@ -294,7 +294,7 @@ for `null`.
 | `DF` | `complex128ndarray`<br><sub>length N</sub> | **in/out** · Factored diagonal (length N) |
 | `DUF` | `complex128ndarray`<br><sub>length N - 1</sub> | **in/out** · Factored super-diagonal (length N-1) |
 | `DU2` | `complex128ndarray`<br><sub>length N - 2</sub> | **in/out** · Second superdiagonal fill-in (length N-2) |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Pivot indices (length N) |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Pivot indices (length N) (0-based) |
 | `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | Right hand side matrix |
 | `out` | `{X: complex128ndarray, FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`X`, `FERR`, `BERR`); each one absent is allocated<br>Optional. |
 
@@ -358,6 +358,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgtsvx()` corresponds to the reference LAPACK routine [`ZGTSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgtsvx.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

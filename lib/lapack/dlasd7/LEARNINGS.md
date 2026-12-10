@@ -3,13 +3,13 @@
 ## Translation pitfalls
 
 - GOTO restructuring required careful attention. The original Fortran has a complex pattern: a first loop (DO 60) that scans for the first non-deflatable entry, then breaks out (GOTO 70) to a while-loop (labels 80/90) for the main deflation scan. The `j === N` early exit goes to label 100 (post-loop cleanup). Restructured as: first for-loop that breaks on either condition, then a `while(true)` with `j > N` break condition.
-- The routine uses 1-based indexing throughout its internal integer arrays (IDX, IDXP, IDXQ, PERM, GIVCOL). Since these are part of the divide-and-conquer SVD bookkeeping and dlamrg produces 1-based values, it was cleaner to keep 1-based indexing internally and convert at array accesses with `(I-1)*stride`.
-- The expression `IDXQ( IDX(JPREV)+1 )` is particularly tricky: IDX contains 1-based values from dlamrg, adding 1 gives a 1-based index into IDXQ. In 0-based JS, this becomes `IDXQ[offset + IDX[offset + (jprev-1)*stride] * stride]` since the 1-based-to-0-based conversion of `(v+1)-1 = v`.
+- The integer index arrays (IDX, IDXP, IDXQ, PERM, GIVCOL) hold 0-based values (CONVENTIONS S12, ticket 0098). base.js keeps 1-based loop counters and positions and converts each value as it is read (+1) or written (-1).
+- The expression `IDXQ( IDX(JPREV)+1 )` is particularly tricky: IDX holds dlamrg's 0-based values (counted from DSIGMA(2)), so the reference's slot `IDX(JPREV)+1` is JS slot `IDX[...] + 1`.
 - K, GIVPTR, C, S are output scalars in the Fortran but cannot be modified in-place in JS. These are returned as an object `{ info, K, givptr, c, s }` following the multi-output return convention.
 
 ## Dependency interface surprises
 
-- dlamrg outputs 1-based index values (matching Fortran convention), which is documented in its base.js but easy to forget. The calling convention uses `(A, strideA, offsetA, dtrd1, dtrd2, INDEX, strideINDEX, offsetINDEX)`.
+- dlamrg outputs 0-based index values, documented in its base.js. The calling convention uses `(A, strideA, offsetA, dtrd1, dtrd2, INDEX, strideINDEX, offsetINDEX)`.
 - drot uses strided signature `(N, x, strideX, offsetX, y, strideY, offsetY, c, s)` - the c,s are scalar parameters at the end, not array parameters.
 
 ## Automation opportunities

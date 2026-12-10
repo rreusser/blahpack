@@ -36,7 +36,7 @@ Performs a series of row interchanges on a matrix `A` using pivot indices stored
 | `k1` | `NonNegativeInteger` | Index of first row to interchange |
 | `k2` | `NonNegativeInteger` | Index of last row to interchange |
 | `inck` | `integer` | Direction in which to apply pivots (-1 to apply pivots in reverse order; otherwise, apply in provided order) |
-| `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 
 <details>
@@ -87,7 +87,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `k1` | `NonNegativeInteger` | Index of first row to interchange |
 | `k2` | `NonNegativeInteger` | Index of last row to interchange |
 | `inck` | `integer` | Direction in which to apply pivots (-1 to apply pivots in reverse order; otherwise, apply in provided order) |
-| `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for `IPIV` |
 
@@ -120,6 +120,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 -   `dlaswp()` corresponds to the reference LAPACK routine [`DLASWP`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaswp.f).
 -   The pivot index for row `k` is stored at `IPIV[ o + k*strideIPIV ]`, where `o` is `0` for a positive stride and `k2*|strideIPIV|` for a negative stride.
 -   If `inck < 0`, the pivots are applied in reverse order (from `k2` down to `k1`); otherwise, they are applied in order (from `k1` up to `k2`).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

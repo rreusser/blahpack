@@ -27,7 +27,7 @@ zgetrf2( order, M, N, A, LDA, IPIV, strideIPIV ) → integer
 | `N` | `NonNegativeInteger` | Number of columns of matrix A<br>Requires `N ≥ 0` |
 | `A` | `Complex128Array`<br><sub>M × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Column-major requires `LDA ≥ max(1, M)`<br>Row-major requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Input array |
+| `IPIV` | `Int32Array`<br><sub>length min(M, N)</sub> | **out** · Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 
 <details>
@@ -147,6 +147,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgetrf2()` corresponds to the reference LAPACK routine [`ZGETRF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgetrf2.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

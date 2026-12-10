@@ -43,7 +43,7 @@ zgerfs(
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `AF` | `Complex128Array`<br><sub>N × N</sub> | LU factorization of `A` (from `zgetrf`) |
 | ↳ `LDAF` | `PositiveInteger` | Leading dimension of `AF`<br>Requires `LDAF ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zgetrf` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zgetrf` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | Right-hand side matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of `B`<br>Column-major requires `LDB ≥ max(1, N)`<br>Row-major requires `LDB ≥ max(1, nrhs)` |
@@ -214,7 +214,7 @@ for `null`.
 | `trans` | `TransposeOperation` | `'no-transpose'`, `'transpose'`, or `'conjugate-transpose'` |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | Original matrix |
 | `AF` | `complex128ndarray`<br><sub>N × N</sub> | LU factorization of `A` (from `zgetrf`) |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zgetrf` |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Pivot indices from `zgetrf` (0-based) |
 | `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | Right-hand side matrix |
 | `X` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · Solution matrix; refined in place |
 | `out` | `{FERR: float64ndarray, BERR: float64ndarray}` | Output arrays to reuse (`FERR`, `BERR`); each one absent is allocated<br>Optional. |
@@ -260,6 +260,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgerfs()` corresponds to the reference LAPACK routine [`ZGERFS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgerfs.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -184,7 +184,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideZ1` | `integer` | Stride of first dimension of Z |
 | ↳ `strideZ2` | `integer` | Stride of second dimension of Z |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for Z |
-| `ISUPPZ` | `Int32Array`<br><sub>length 2 * max(1, m)</sub> | **out** · Support of eigenvectors (length 2\*M) |
+| `ISUPPZ` | `Int32Array`<br><sub>length 2 * max(1, m)</sub> | **out** · Support of eigenvectors, as 0-based indices of the first and last nonzero elements of each eigenvector (length 2\*M) |
 | ↳ `strideISUPPZ` | `integer` | Stride for ISUPPZ |
 | ↳ `offsetISUPPZ` | `NonNegativeInteger` | Starting index for ISUPPZ |
 | `WORK` | `Float64Array`<br><sub>length ≥ N &lt;= 1 ? 1 : 26 * N</sub> | **out** · Workspace (length >= `1` if `N <= 1`, else `26*N`) |
@@ -271,6 +271,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dsyevr()` corresponds to the reference LAPACK routine [`DSYEVR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyevr.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ISUPPZ` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

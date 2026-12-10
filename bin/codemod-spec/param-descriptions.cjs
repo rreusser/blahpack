@@ -225,7 +225,7 @@ function fromFortran( text, sp ) {
 	if ( !/[.!?)]$/.test( first ) ) {
 		first += '.';
 	}
-	if ( sp && ( sp.role === 'index' || sp.base === 0 ) ) {
+	if ( sp && sp.base === 0 ) {
 		first = first.replace( /\.$/, ' (0-based).' );
 	}
 	// JSDoc descriptions in this codebase start lower-case.

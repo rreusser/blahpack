@@ -263,4 +263,36 @@ program test_dhsein
   call print_array('vr3', VR(:,3), N)
   call end_test()
 
+  ! ===============================================================
+  ! Test 8: both sides, 3x3 with a complex pair (+-i) and a real
+  ! eigenvalue (2), exact eigenvalues: every eigenvector converges,
+  ! so IFAILL/IFAILR (prefilled with 99) are set to 0, including both
+  ! columns of the complex pair.
+  ! ===============================================================
+  N = 3
+  H = 0.0d0
+  H(1,1) = 0.0d0; H(1,2) = -1.0d0; H(1,3) = 1.0d0
+  H(2,1) = 1.0d0; H(2,2) = 0.0d0; H(2,3) = 1.0d0
+  H(3,3) = 2.0d0
+  WR(1) = 0.0d0; WI(1) = 1.0d0
+  WR(2) = 0.0d0; WI(2) = -1.0d0
+  WR(3) = 2.0d0; WI(3) = 0.0d0
+  SELECT = .FALSE.
+  SELECT(1) = .TRUE.
+  SELECT(2) = .TRUE.
+  SELECT(3) = .TRUE.
+  VL = 0.0d0
+  VR = 0.0d0
+  WORK = 0.0d0
+  IFAILL = 99
+  IFAILR = 99
+  call DHSEIN('B', 'N', 'N', SELECT, N, H, LDH, WR, WI, &
+              VL, LDVL, VR, LDVR, MM, M, WORK, IFAILL, IFAILR, INFO)
+  call begin_test('both_converged_pair_3x3')
+  call print_int('info', INFO)
+  call print_int('m', M)
+  call print_int_array('ifaill', IFAILL, MM)
+  call print_int_array('ifailr', IFAILR, MM)
+  call end_test()
+
 end program

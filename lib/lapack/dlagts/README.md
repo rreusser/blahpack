@@ -42,7 +42,7 @@ dlagts(
 | ↳ `strideC` | `integer` | Stride length for `c` |
 | `d` | `Float64Array`<br><sub>length N - 2</sub> | On entry, D must contain the second super-diagonal elements of U as returned from DLAGTF. |
 | ↳ `strideD` | `integer` | Stride length for `d` |
-| `IN` | `Int32Array`<br><sub>length N</sub> | On entry, IN must contain details of the matrix P as returned from DLAGTF (0-based). |
+| `IN` | `Int32Array`<br><sub>length N</sub> | On entry, IN as returned from dlagtf, length N: for 0 <= k < N-1, IN[k] = 1 if rows k and k+1 were interchanged at step k, else 0; IN[N-1] (dlagtf's 0-based index of the first small diagonal element of U, or -1 if none) is not read |
 | ↳ `strideIN` | `integer` | Stride length for `IN` |
 | `y` | `Float64Array`<br><sub>length N</sub> | **in/out** · On entry, the right hand side vector y. On exit, Y is overwritten by the solution vector x. |
 | ↳ `strideY` | `integer` | Stride length for `y` |
@@ -114,7 +114,7 @@ the LU factorization computed by dlagtf.
 | `d` | `Float64Array`<br><sub>length N - 2</sub> | Second super-diagonal of U from dlagtf, length N-2 |
 | ↳ `strideD` | `integer` | Stride for d |
 | ↳ `offsetD` | `NonNegativeInteger` | Offset for d |
-| `IN` | `Int32Array`<br><sub>length N</sub> | Pivot info from dlagtf, length N |
+| `IN` | `Int32Array`<br><sub>length N</sub> | On entry, IN as returned from dlagtf, length N: for 0 <= k < N-1, IN[k] = 1 if rows k and k+1 were interchanged at step k, else 0; IN[N-1] (dlagtf's 0-based index of the first small diagonal element of U, or -1 if none) is not read |
 | ↳ `strideIN` | `integer` | Stride for IN |
 | ↳ `offsetIN` | `NonNegativeInteger` | Offset for IN |
 | `y` | `Float64Array`<br><sub>length N</sub> | **in/out** · Right-hand side (overwritten with solution), length N |
@@ -172,7 +172,7 @@ for `null`.
 | `b` | `float64ndarray`<br><sub>length N - 1</sub> | On entry, B must contain the first super-diagonal elements of U as returned from DLAGTF. |
 | `c` | `float64ndarray`<br><sub>length N - 1</sub> | On entry, C must contain the sub-diagonal elements of L as returned from DLAGTF. |
 | `d` | `float64ndarray`<br><sub>length N - 2</sub> | On entry, D must contain the second super-diagonal elements of U as returned from DLAGTF. |
-| `IN` | `int32ndarray`<br><sub>length N</sub> | On entry, IN must contain details of the matrix P as returned from DLAGTF (0-based). |
+| `IN` | `int32ndarray`<br><sub>length N</sub> | On entry, IN as returned from dlagtf, length N: for 0 <= k < N-1, IN[k] = 1 if rows k and k+1 were interchanged at step k, else 0; IN[N-1] (dlagtf's 0-based index of the first small diagonal element of U, or -1 if none) is not read |
 | `y` | `float64ndarray`<br><sub>length N</sub> | **in/out** · On entry, the right hand side vector y. On exit, Y is overwritten by the solution vector x. |
 | `tol` | `number` | **in/out** · On entry, input/output (length-1 array): with JOB < 0, TOL should be the minimum perturbation to be made to very small diagonal elements of U |
 
@@ -223,6 +223,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlagts()` corresponds to the reference LAPACK routine [`DLAGTS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlagts.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The last entry of `IN` is a 0-based index where the reference's is 1-based; its other entries are flags, as in the reference. Where the reference stores 0 in `IN` (in a position entry) to mean "none", the JS stores `-1`. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

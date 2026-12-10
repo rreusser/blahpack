@@ -71,6 +71,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"blocks": true,
 			"reference": "Details of the interchanges and the block structure of D. If $\\mathrm{IPIV}(k) > 0$, then rows and columns k and `IPIV(k)` were interchanged and D(k,k) is a 1-by-1 diagonal block. If `UPLO = 'U'` and $\\mathrm{IPIV}(k) = \\mathrm{IPIV}(k-1) < 0$, then rows and columns k-1 and -`IPIV(k)` were interchanged and D(k-1:k,k-1:k) is a 2-by-2 diagonal block. If `UPLO = 'L'` and $\\mathrm{IPIV}(k) = \\mathrm{IPIV}(k+1) < 0$, then rows and columns k+1 and -`IPIV(k)` were interchanged and D(k:k+1,k:k+1) is a 2-by-2 diagonal block."
 		},
 		{

@@ -1,5 +1,6 @@
 {
   "name": "n_zero",
   "info": 0,
-  "m": 0
+  "m": 0,
+  "ifail": []
 }

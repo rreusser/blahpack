@@ -29,7 +29,7 @@ Computes the factorization of a real symmetric matrix `A` using Aasen's algorith
 | `N` | `NonNegativeInteger` | Order of the matrix `A`<br>Requires `N ≥ 0` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input/output symmetric matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array, length `N` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array, length `N` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ N &lt;= 1 ? 1 : 2 * N</sub> | **out** · Caller-provided workspace (length at least the reference's minimum, `1` if `N <= 1` and `2*N` otherwise; a length of at least `N*(1+NB)` with `NB` from `ilaenv` (64) enables the full block size, and a shorter one a smaller block size); `null` allocates the reference's optimal size, `1` if `N <= 1` and `N*(1+NB)` otherwise |
 
@@ -87,7 +87,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
 | ↳ `offsetA` | `NonNegativeInteger` | Index offset for `A` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array, length `N` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array, length `N` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for `IPIV` |
 | `WORK` | `Float64Array`<br><sub>length ≥ N &lt;= 1 ? 1 : 2 * N</sub> | **out** · Caller-owned workspace (length from `offsetWork` at least the reference's minimum, `1` if `N <= 1` and `2*N` otherwise, when `N > 0`; a length of at least `N*(1+NB)` with `NB = 64` (from `ilaenv`) enables the full block size, and a shorter one a block size of `floor((length-N)/N)`) |
@@ -183,6 +183,10 @@ The reference documents `INFO` as:
     (with sub/superdiagonal stored adjacent), and `L` (or `U`) is stored below
     (or above) the subdiagonals.
 -   The block size `NB` comes from `ilaenv` (64), as in the reference.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

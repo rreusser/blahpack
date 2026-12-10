@@ -29,7 +29,7 @@ dlasyf_aa( order, uplo, j1, M, nb, A, LDA, IPIV, strideIPIV, H, LDH, WORK ) → 
 | `nb` | `NonNegativeInteger` | Panel width |
 | `A` | `Float64Array`<br><sub>M × M</sub> | **in/out** · Input/output matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
-| `IPIV` | `Int32Array`<br><sub>length M</sub> | **out** · Output pivot vector |
+| `IPIV` | `Int32Array`<br><sub>length M</sub> | **out** · Output pivot vector (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `H` | `Float64Array`<br><sub>M × nb</sub> | **in/out** · Workspace matrix |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H` |
@@ -93,7 +93,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for `A` |
-| `IPIV` | `Int32Array`<br><sub>length M</sub> | **out** · Output pivot vector |
+| `IPIV` | `Int32Array`<br><sub>length M</sub> | **out** · Output pivot vector (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `H` | `Float64Array`<br><sub>M × nb</sub> | **in/out** · Workspace matrix |
@@ -141,6 +141,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 -   Implements LAPACK's `DLASYF_AA`: factorizes a panel of `M` rows or columns of a real symmetric matrix `A` using Aasen's algorithm.
 -   The panel kernel is intended to be invoked by the higher-level `dsytrf_aa` driver, which is responsible for initializing the first column of the workspace `H` to the corresponding column (or row, for `'upper'`) of `A`.
 -   `IPIV` entries are stored as 0-based row/column indices.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

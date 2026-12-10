@@ -45,8 +45,8 @@ dtgexc(
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q`<br>Rejects `ldq < 1 \|\| (wantq && ldq < max(1, N))` |
 | `Z` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z`<br>Rejects `ldz < 1 \|\| (wantz && ldz < max(1, N))` |
-| `ifst` | `Int32Array` | **in/out** · Input/output (length-1 array): ifst<br>Rejects `ifst < 1 \|\| ifst > N` |
-| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst<br>Rejects `ilst < 1 \|\| ilst > N` |
+| `ifst` | `Int32Array` | **in/out** · Input/output (length-1 array): ifst (0-based)<br>Rejects `ifst < 1 \|\| ifst > N` |
+| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst (0-based)<br>Rejects `ilst < 1 \|\| ilst > N` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ LWMIN</sub> | **out** · Workspace of length at least `1` when `N <= 1`, otherwise `4*N + 16`, or `null` to allocate it |
 
 <details>
@@ -118,8 +118,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideZ1` | `integer` | Stride of the first dimension of `Z` |
 | ↳ `strideZ2` | `integer` | Stride of the second dimension of `Z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `Z` |
-| `ifst` | `Int32Array` | **in/out** · Input/output (length-1 array): ifst<br>Rejects `ifst < 1 \|\| ifst > N` |
-| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst<br>Rejects `ilst < 1 \|\| ilst > N` |
+| `ifst` | `Int32Array` | **in/out** · Input/output (length-1 array): ifst (0-based)<br>Rejects `ifst < 1 \|\| ifst > N` |
+| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst (0-based)<br>Rejects `ilst < 1 \|\| ilst > N` |
 | `WORK` | `Float64Array`<br><sub>length ≥ LWMIN</sub> | **out** · Workspace of length at least `1` when `N <= 1`, otherwise `4*N + 16` |
 | ↳ `strideWork` | `integer` | Stride length for `WORK` |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for `WORK` |
@@ -169,8 +169,8 @@ for `null`.
 | `B` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `Z` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
-| `ifst` | `number` | **in/out** · On entry, input/output (length-1 array): ifst<br>Rejects `ifst < 1 \|\| ifst > N` |
-| `ilst` | `number` | **in/out** · On entry, input/output (length-1 array): ilst<br>Rejects `ilst < 1 \|\| ilst > N` |
+| `ifst` | `number` | **in/out** · On entry, input/output (length-1 array): ifst (0-based)<br>Rejects `ifst < 1 \|\| ifst > N` |
+| `ilst` | `number` | **in/out** · On entry, input/output (length-1 array): ilst (0-based)<br>Rejects `ilst < 1 \|\| ilst > N` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -213,6 +213,10 @@ The reference documents `INFO` as:
 -   `dtgexc()` corresponds to the reference LAPACK routine [`DTGEXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtgexc.f).
 -   The routine moves a diagonal block of the generalized real Schur form from position `ifst` to position `ilst`. Both `ifst` and `ilst` are 0-based indices and may be adjusted on return if they point to the second row of a 2-by-2 block.
 -   The workspace array `WORK` should have length at least `4*N + 16`.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ifst` and `ilst` are 0-based where the reference's are 1-based. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

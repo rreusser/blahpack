@@ -40,6 +40,7 @@ program test_zheevx
   call print_int('info', INFO)
   call print_array('w', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -69,6 +70,7 @@ program test_zheevx
   call print_int('info', INFO)
   call print_array('w', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -129,6 +131,7 @@ program test_zheevx
   call print_int('info', INFO)
   call print_array('w', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -161,6 +164,7 @@ program test_zheevx
   call print_int('info', INFO)
   call print_array('w', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -228,6 +232,7 @@ program test_zheevx
   call print_int('N', N)
   call print_int('M', M)
   call print_int('info', INFO)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -256,6 +261,7 @@ program test_zheevx
   call print_int('info', INFO)
   call print_array('w', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -284,6 +290,7 @@ program test_zheevx
   call print_int('info', INFO)
   call print_array('w', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
 end program test_zheevx

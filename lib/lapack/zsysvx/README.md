@@ -148,7 +148,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAF1` | `integer` | First stride of AF |
 | ↳ `strideAF2` | `integer` | Second stride of AF |
 | ↳ `offsetAF` | `NonNegativeInteger` | Offset into AF |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **in/out** · Pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for IPIV |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Offset for IPIV |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | Right-hand side matrix |
@@ -284,6 +284,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zsysvx()` corresponds to the reference LAPACK routine [`ZSYSVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsysvx.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

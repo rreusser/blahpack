@@ -27,7 +27,7 @@ dsytrf( order, uplo, N, A, LDA, IPIV, strideIPIV, WORK ) → integer
 | `N` | `NonNegativeInteger` | Order of the matrix A<br>Requires `N ≥ 0` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ 1</sub> | **out** · Workspace (length >= 1; N\*NB, with `NB` from `ilaenv` (64), enables the full blocked algorithm); if `null`, a workspace of optimal size is allocated |
 
@@ -82,7 +82,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of A |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of A |
 | ↳ `offsetA` | `NonNegativeInteger` | Index offset for A |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array, length N |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot index output array, length N (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for IPIV |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for IPIV |
 | `WORK` | `Float64Array`<br><sub>length ≥ 1</sub> | **out** · Workspace; length >= 1 (N\*NB, with `NB = 64` from `ilaenv`, enables the full blocked algorithm) |
@@ -171,6 +171,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dsytrf()` corresponds to the reference LAPACK routine [`DSYTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytrf.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

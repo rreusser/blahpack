@@ -52,6 +52,7 @@ program test_zhbevx
   call print_int('M', M)
   call print_array('w', W, M)
   call print_array('Z', Z_r, N*M*2)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -82,6 +83,7 @@ program test_zhbevx
   call print_int('M', M)
   call print_array('w', W, M)
   call print_array('Z', Z_r, N*M*2)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -129,6 +131,7 @@ program test_zhbevx
   call print_int('M', M)
   call print_array('w', W, M)
   call print_array('Z', Z_r, N*M*2)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -154,6 +157,7 @@ program test_zhbevx
   call print_int('M', M)
   call print_array('w', W, M)
   call print_array('Z', Z_r, N*M*2)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -267,6 +271,7 @@ program test_zhbevx
   call begin_test('n0')
   call print_int('info', INFO)
   call print_int('M', M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -292,6 +297,7 @@ program test_zhbevx
   call print_int('M', M)
   call print_array('w', W, M)
   call print_array('Z', Z_r, N*M*2)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -317,6 +323,7 @@ program test_zhbevx
   call print_int('M', M)
   call print_array('w', W, M)
   call print_array('Z', Z_r, N*M*2)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================

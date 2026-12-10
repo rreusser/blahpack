@@ -26,6 +26,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, 3)
   call print_array('z', z_r, 18)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 2: ITYPE=1, JOBZ='V', RANGE='A', UPLO='L', N=3
@@ -42,6 +43,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, 3)
   call print_array('z', z_r, 18)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 3: ITYPE=1, JOBZ='N', RANGE='A', UPLO='U', N=3 (eigenvalues only)
@@ -73,6 +75,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, m)
   call print_array('z', z_r, 6*m)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 5: ITYPE=1, JOBZ='V', RANGE='I', UPLO='U', N=3 (index range: 2nd and 3rd)
@@ -89,6 +92,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, m)
   call print_array('z', z_r, 6*m)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 6: ITYPE=2, JOBZ='V', RANGE='A', UPLO='U', N=3
@@ -105,6 +109,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, 3)
   call print_array('z', z_r, 18)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 7: ITYPE=3, JOBZ='V', RANGE='A', UPLO='L', N=3
@@ -121,6 +126,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, 3)
   call print_array('z', z_r, 18)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 8: N=0 quick return
@@ -131,6 +137,7 @@ program test_zhegvx
   call begin_test('n_zero')
   call print_int('info', info)
   call print_int('m', m)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 9: N=1, ITYPE=1
@@ -155,6 +162,7 @@ program test_zhegvx
               work, lwork, rwork, iwork, ifail, info)
   call begin_test('not_posdef')
   call print_int('info', info)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 11: ITYPE=2, RANGE='I', UPLO='L', N=3 (index range: 1st only)
@@ -171,6 +179,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, m)
   call print_array('z', z_r, 6*m)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 12: ITYPE=3, RANGE='V', UPLO='U', N=3 (value range)
@@ -187,6 +196,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, m)
   call print_array('z', z_r, 6*m)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! Test 13: ITYPE=1, JOBZ='N', RANGE='V', UPLO='L', N=3 (no vectors, value range)
@@ -218,6 +228,7 @@ program test_zhegvx
   call print_int('m', m)
   call print_array('w', w, m)
   call print_array('z', z_r, 6*m)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
 end program

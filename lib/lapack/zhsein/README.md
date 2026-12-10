@@ -56,9 +56,9 @@ zhsein(
 | `M` | `Int32Array` | **out** · Input/output (length-1 array): number of rows |
 | `WORK` | `Complex128Array \| null`<br><sub>length ≥ N * N</sub> | **out** · Input array |
 | `RWORK` | `Float64Array \| null`<br><sub>length ≥ N</sub> | **out** · Input array |
-| `IFAILL` | `Int32Array`<br><sub>length mm</sub> | **out** · Input array |
+| `IFAILL` | `Int32Array`<br><sub>length mm</sub> | **out** · On exit, if side is 'left' or 'both': for each column i of `VL` holding a computed left eigenvector (0 <= i < M), the 0-based index k of the eigenvalue w[k] whose left eigenvector failed to converge, or -1 where it converged (the reference stores the 1-based index, with 0 for converged); entries M..mm-1 are not written, and IFAILL is not referenced if side is 'right' (length mm) |
 | ↳ `strideIFAILL` | `integer` | Stride length for `IFAILL` |
-| `IFAILR` | `Int32Array`<br><sub>length mm</sub> | **out** · Output array |
+| `IFAILR` | `Int32Array`<br><sub>length mm</sub> | **out** · On exit, if side is 'right' or 'both': for each column i of `VR` holding a computed right eigenvector (0 <= i < M), the 0-based index k of the eigenvalue w[k] whose right eigenvector failed to converge, or -1 where it converged (the reference stores the 1-based index, with 0 for converged); entries M..mm-1 are not written, and IFAILR is not referenced if side is 'left' (length mm) |
 | ↳ `strideIFAILR` | `integer` | Stride length for `IFAILR` |
 
 <details>
@@ -161,10 +161,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `RWORK` | `Float64Array`<br><sub>length ≥ N</sub> | **out** · Input array |
 | ↳ `strideRWork` | `integer` | Stride length for `RWORK` |
 | ↳ `offsetRWork` | `NonNegativeInteger` | Starting index for `RWORK` |
-| `IFAILL` | `Int32Array`<br><sub>length mm</sub> | **out** · Input array |
+| `IFAILL` | `Int32Array`<br><sub>length mm</sub> | **out** · On exit, if side is 'left' or 'both': for each column i of `VL` holding a computed left eigenvector (0 <= i < M), the 0-based index k of the eigenvalue w[k] whose left eigenvector failed to converge, or -1 where it converged (the reference stores the 1-based index, with 0 for converged); entries M..mm-1 are not written, and IFAILL is not referenced if side is 'right' (length mm) |
 | ↳ `strideIFAILL` | `integer` | Stride length for `IFAILL` |
 | ↳ `offsetIFAILL` | `NonNegativeInteger` | Starting index for `IFAILL` |
-| `IFAILR` | `Int32Array`<br><sub>length mm</sub> | **out** · Output array |
+| `IFAILR` | `Int32Array`<br><sub>length mm</sub> | **out** · On exit, if side is 'right' or 'both': for each column i of `VR` holding a computed right eigenvector (0 <= i < M), the 0-based index k of the eigenvalue w[k] whose right eigenvector failed to converge, or -1 where it converged (the reference stores the 1-based index, with 0 for converged); entries M..mm-1 are not written, and IFAILR is not referenced if side is 'left' (length mm) |
 | ↳ `strideIFAILR` | `integer` | Stride length for `IFAILR` |
 | ↳ `offsetIFAILR` | `NonNegativeInteger` | Starting index for `IFAILR` |
 
@@ -286,6 +286,10 @@ The reference documents `INFO` as:
     `SELECT[j]` chooses which eigenvectors to compute; `M` returns how many.
 -   `H` must be upper Hessenberg. Eigenvectors are found by inverse iteration and
     `IFAILL`/`IFAILR` flag any that failed to converge.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IFAILL` and `IFAILR` hold 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `IFAILL` and `IFAILR` to mean "none", the JS stores `-1`. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

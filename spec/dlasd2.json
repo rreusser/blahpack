@@ -251,6 +251,7 @@
 				"fortran": "N",
 				"js": "nl + nr + 1"
 			},
+			"base": 0,
 			"reference": "This will contain the permutation used to place deflated values of D at the end of the array. On output `IDXP(2:K)` points to the nondeflated D-values and `IDXP(K+1:N)` points to the deflated singular values."
 		},
 		{
@@ -267,6 +268,7 @@
 				"fortran": "N",
 				"js": "nl + nr + 1"
 			},
+			"base": 0,
 			"reference": "This will contain the permutation used to sort the contents of D into ascending order."
 		},
 		{
@@ -283,6 +285,7 @@
 				"fortran": "N",
 				"js": "nl + nr + 1"
 			},
+			"base": 0,
 			"reference": "This will contain the permutation used to arrange the columns of the deflated U matrix into three groups: the first group contains non-zero entries only at and above `NL`, the second contains non-zero entries only below `NL`+2, and the third is dense."
 		},
 		{
@@ -299,6 +302,7 @@
 				"fortran": "N",
 				"js": "nl + nr + 1"
 			},
+			"base": 0,
 			"reference": "This contains the permutation which separately sorts the two sub-problems in D into ascending order. Note that entries in the first hlaf of this permutation must first be moved one position backward; and entries in the second half must first have `NL`+1 added to their values."
 		},
 		{

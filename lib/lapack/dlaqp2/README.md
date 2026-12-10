@@ -37,7 +37,7 @@ dlaqp2(
 | `offset` | `NonNegativeInteger` | The number of rows of the matrix A that must be pivoted but no factorized. |
 | `A` | `Float64Array`<br><sub>M × N</sub> | **in/out** · On entry, the M-by-N matrix A. On exit, the upper triangle of block A(OFFSET+1:M,1:N) is the triangular factor obtained; the elements in block A(OFFSET+1:M,1:N) below the diagonal, together with the array TAU, represent the orthogonal matrix Q as a product of elementary reflectors. |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · On entry, if JPVT(i) .ne. 0, the i-th column of A is permuted to the front of A\*P (a leading column); if JPVT(i) = 0, the i-th column of A is a free column. On exit, if JPVT(i) = k, then the i-th column of A\*P was the k-th column of A (0-based). |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation, 0-based, updated in place: `JPVT[i] = k` means column `k` of the full matrix `A` is in position `i` of `A*P`; columns swapped here have their entries swapped |
 | ↳ `strideJPVT` | `integer` | Stride length for `JPVT` |
 | `TAU` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · The scalar factors of the elementary reflectors. |
 | ↳ `strideTAU` | `integer` | Stride length for `TAU` |
@@ -99,7 +99,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of A |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of A |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for A |
-| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation array (length >= N), 0-based |
+| `JPVT` | `Int32Array`<br><sub>length N</sub> | **in/out** · Column permutation, 0-based, updated in place: `JPVT[i] = k` means column `k` of the full matrix `A` is in position `i` of `A*P`; columns swapped here have their entries swapped |
 | ↳ `strideJPVT` | `integer` | Stride for JPVT |
 | ↳ `offsetJPVT` | `NonNegativeInteger` | Starting index for JPVT |
 | `TAU` | `Float64Array`<br><sub>length min(M, N)</sub> | **out** · Output reflector scalars (length >= min(M-offset, N)) |
@@ -140,6 +140,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `dlaqp2()` corresponds to the reference LAPACK routine [`DLAQP2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqp2.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `JPVT` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

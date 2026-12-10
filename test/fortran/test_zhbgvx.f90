@@ -50,6 +50,7 @@ program test_zhbgvx
   call print_int('M', M)
   call print_array('W', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -106,6 +107,7 @@ program test_zhbgvx
   call print_int('M', M)
   call print_array('W', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -136,6 +138,7 @@ program test_zhbgvx
   if (M > 0) then
     call print_array('Z', Z_r, 2*N*M)
   end if
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -164,6 +167,7 @@ program test_zhbgvx
   call print_int('M', M)
   call print_array('W', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -292,6 +296,7 @@ program test_zhbgvx
   call print_int('M', M)
   call print_array('W', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
   ! =====================================================
@@ -344,6 +349,7 @@ program test_zhbgvx
   call print_int('M', M)
   call print_array('W', W, M)
   call print_array('Z', Z_r, 2*N*M)
+  if (info == 0) call print_int_array('ifail', ifail, m)
   call end_test()
 
 end program test_zhbgvx

@@ -39,7 +39,7 @@ zgbcon(
 | `ku` | `NonNegativeInteger` | Number of super-diagonals of A<br>Requires `ku ≥ 0` |
 | `AB` | `Complex128Array`<br><sub>(2 * kl + ku + 1) × N</sub> | Banded LU factor (from `zgbtrf`) |
 | ↳ `LDAB` | `PositiveInteger` | Leading dimension of `AB` (>= `2*kl+ku+1`)<br>Column-major requires `LDAB ≥ 2 * kl + ku + 1`<br>Row-major requires `LDAB ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zgbtrf` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zgbtrf` (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | `anorm` | `number` | The 1-norm (or infinity-norm) of the original matrix<br>Rejects `anorm < 0` |
 | `rcond` | `Float64Array` | **out** · Output array (single element) receiving the reciprocal condition number |
@@ -162,6 +162,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgbcon()` corresponds to the reference LAPACK routine [`ZGBCON`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgbcon.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

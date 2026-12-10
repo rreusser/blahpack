@@ -29,7 +29,7 @@ dsytf2_rk( order, uplo, N, A, LDA, e, strideE, IPIV, strideIPIV ) → integer
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `e` | `Float64Array`<br><sub>length N</sub> | **out** · Input array |
 | ↳ `strideE` | `integer` | Stride length for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 
 <details>
@@ -128,7 +128,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `e` | `Float64Array`<br><sub>length N</sub> | **out** · Input array |
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 
@@ -274,6 +274,10 @@ NOTE: `INFO` only stores the first occurrence of a singularity, any subsequent o
 ## Notes
 
 -   `dsytf2_rk()` corresponds to the reference LAPACK routine [`DSYTF2_RK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytf2_rk.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

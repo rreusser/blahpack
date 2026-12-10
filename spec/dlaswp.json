@@ -77,6 +77,7 @@
 				"fortran": "K1+(K2-K1)*ABS(INCX)",
 				"js": "k1 + (k2 - k1) * abs( incx )"
 			},
+			"base": 0,
 			"reference": "The vector of pivot indices. Only the elements in positions `K1` through $K_{1}+(K_{2}-K_{1}) \\, \\lvert \\mathrm{INCX} \\rvert$ of `IPIV` are accessed. `IPIV(K1+(K-K1)*abs(INCX)) = L` implies rows K and L are to be interchanged."
 		},
 		{

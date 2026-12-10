@@ -313,6 +313,8 @@
 				"fortran": "M",
 				"js": "m"
 			},
+			"base": 0,
+			"none": -1,
 			"reference": "If `JOBZ = 'V'`, then if `INFO = 0`, the first M elements of `IFAIL` are zero. If $\\mathrm{INFO} > 0$, then `IFAIL` contains the indices of the eigenvalues that failed to converge. If `JOBZ = 'N'`, then `IFAIL` is not referenced."
 		},
 		{

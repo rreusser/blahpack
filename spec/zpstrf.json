@@ -71,6 +71,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "`PIV` is such that the nonzero entries are $P( \\mathrm{PIV}(K), K ) = 1$."
 		},
 		{

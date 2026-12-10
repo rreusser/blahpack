@@ -102,7 +102,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | First stride of A |
 | ↳ `strideA2` | `integer` | Second stride of A |
 | ↳ `offsetA` | `NonNegativeInteger` | Offset into A |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride of IPIV |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Offset into IPIV |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | **in/out** · Input/output right hand side / solution |
@@ -200,6 +200,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zhesv()` corresponds to the reference LAPACK routine [`ZHESV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhesv.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

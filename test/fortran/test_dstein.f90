@@ -190,4 +190,21 @@ program test_dstein
   call print_int_array('ifail', ifail, m)
   call end_test()
 
+  ! Inverse iteration fails for the second eigenvector: block 2 (rows 2-3) has
+  ! norm 1e-300, so every iterate stays below the stopping criterion and after
+  ! MAXITS iterations INFO = 1, IFAIL(1) = 2 (the failed vector), IFAIL(2) = 0.
+  d(1) = 1.0d0; d(2) = 0.0d0; d(3) = 0.0d0
+  e(1) = 0.0d0; e(2) = 1.0d-300
+  w(1) = 1.0d0; w(2) = 0.0d0
+  m = 2
+  iblock(1) = 1; iblock(2) = 2
+  isplit(1) = 1; isplit(2) = 3
+  Z = 0.0d0
+  call DSTEIN(3, d, e, m, w, iblock, isplit, Z, 5, work, iwork, ifail, info)
+  call begin_test('ifail_second_vector')
+  call print_int('info', info)
+  call print_matrix('Z', Z, 5, 3, m)
+  call print_int_array('ifail', ifail, m)
+  call end_test()
+
 end program

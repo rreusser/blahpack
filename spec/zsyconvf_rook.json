@@ -96,6 +96,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"blocks": true,
 			"reference": "On entry, details of the interchanges and the block structure of D as determined: 1) by ZSYTRF\\_ROOK, if `WAY ='C'`; 2) by ZSYTRF\\_RK (or ZSYTRF\\_BK), if `WAY ='R'`. The `IPIV` format is the same for all these routines.\n\nOn exit, is not changed."
 		},
 		{

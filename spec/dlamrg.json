@@ -72,6 +72,7 @@
 				"fortran": "N1+N2",
 				"js": "n1 + n2"
 			},
+			"base": 0,
 			"reference": "On exit this array will contain a permutation such that if $B( I ) = A( \\mathrm{INDEX}( I ) )$ for $I=1$,`N1`+`N2`, then B will be sorted in ascending order."
 		}
 	],

@@ -34,6 +34,7 @@ program test_zggsvd3
   call print_int('l', L)
   call print_array('alpha', ALPHA, N)
   call print_array('beta', BETA, N)
+  call print_int_array('iwork', IWORK, N)
   call end_test()
 
   ! Test 2: 2x3 A, 3x3 B (M < P), complex

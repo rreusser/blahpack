@@ -22,8 +22,10 @@
     passes a scalar `temp` as the WORK argument (N = 1). In JS this is a
     `new Float64Array( 1 )`.
 -   **`info` is pure OUTPUT.** Returned directly; error branches `return ierr`
-    and the `nconv === 0` quick return `return 0`. `ipntr(4,8,9,10)` are written
-    faithfully (outputs) even though nothing downstream reads them here.
+    and the `nconv === 0` quick return `return 0`. `ipntr[3]`, `ipntr[7..9]` are written
+    (0-based, the reference's IPNTR(4,8,9,10) minus 1) even though nothing
+    downstream reads them here. The input pointers from `dsaupd` are 0-based
+    too; `base.js` adds 1 on read to keep the reference's 1-based arithmetic.
 -   Only `howmny = 'A'` is implemented in the reference; `'S'` returns `-16`.
 
 ## Dependency interface surprises

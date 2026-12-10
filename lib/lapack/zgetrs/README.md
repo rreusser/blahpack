@@ -28,7 +28,7 @@ zgetrs( order, trans, N, nrhs, A, LDA, IPIV, strideIPIV, B, LDB ) → integer
 | `nrhs` | `NonNegativeInteger` | Number of right-hand side columns<br>Requires `nrhs ≥ 0` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | **in/out** · Input matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of `B`<br>Column-major requires `LDB ≥ max(1, N)`<br>Row-major requires `LDB ≥ max(1, nrhs)` |
@@ -88,7 +88,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for `A` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `B` | `Complex128Array`<br><sub>N × nrhs</sub> | **in/out** · Output matrix |
@@ -138,7 +138,7 @@ for `null`.
 |---|---|---|
 | `trans` | `TransposeOperation` | `'no-transpose'`, `'transpose'`, or `'conjugate-transpose'` |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array (0-based) |
 | `B` | `complex128ndarray`<br><sub>N × nrhs</sub> | **in/out** · Input matrix |
 
 <details>
@@ -180,6 +180,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgetrs()` corresponds to the reference LAPACK routine [`ZGETRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgetrs.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -162,6 +162,10 @@ The reference documents `INFO` as:
 -   If the swap is rejected (ill-conditioned), the function returns `info = 1`.
 -   If the workspace is too small, the function returns `info = -16` and `WORK[0]` is set to the required size.
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `j1` is 0-based where the reference's is 1-based. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->

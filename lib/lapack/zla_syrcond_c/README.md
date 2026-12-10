@@ -40,7 +40,7 @@ zla_syrcond_c(
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `AF` | `Complex128Array`<br><sub>N × N</sub> | Input matrix |
 | ↳ `LDAF` | `PositiveInteger` | Leading dimension of `AF`<br>Requires `LDAF ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `c` | `Float64Array`<br><sub>length N</sub> | Input array |
 | ↳ `strideC` | `integer` | Stride length for `c` |
@@ -108,7 +108,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAF1` | `integer` | Stride of the first dimension of `AF` |
 | ↳ `strideAF2` | `integer` | Stride of the second dimension of `AF` |
 | ↳ `offsetAF` | `NonNegativeInteger` | Starting index for `AF` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `c` | `Float64Array`<br><sub>length N</sub> | Input array |
@@ -166,7 +166,7 @@ for `null`.
 | `uplo` | `MatrixTriangle` | Specifies the operation type<br>One of `'lower'`, `'upper'`. |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
 | `AF` | `complex128ndarray`<br><sub>N × N</sub> | Input matrix |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array (0-based) |
 | `c` | `float64ndarray`<br><sub>length N</sub> | Input array |
 | `capply` | `boolean` | If `true` then access the vector C in the formula above. |
 
@@ -205,6 +205,10 @@ for `null`.
 -   `A` is complex _symmetric_ (not Hermitian): mirror reads are NOT conjugated.
 -   `WORK` must have length at least `2*N` complex elements; `RWORK` must have length at least `N`.
 -   `IPIV` must contain 0-based pivot indices (as produced by `zsytrf`).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

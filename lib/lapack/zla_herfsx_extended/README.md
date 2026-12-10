@@ -54,7 +54,7 @@ Improves the computed solution using extra-precise iterative refinement for Herm
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `AF` | `Complex128Array`<br><sub>N × N</sub> | Factored form of `A` |
 | ↳ `LDAF` | `PositiveInteger` | Leading dimension of `AF`<br>Requires `LDAF ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `colequ` | `boolean` | Whether column equilibration was performed on `A` |
 | `c` | `Float64Array`<br><sub>length N</sub> | Column scale factors |
@@ -255,7 +255,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAF1` | `integer` | Stride of the first dimension of `AF` |
 | ↳ `strideAF2` | `integer` | Stride of the second dimension of `AF` |
 | ↳ `offsetAF` | `NonNegativeInteger` | Starting index for `AF` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zhetrf` |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from `zhetrf` (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `colequ` | `boolean` | Whether column equilibration was performed on `A` |
@@ -440,6 +440,10 @@ The reference documents `INFO` as:
 -   `zla_herfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_HERFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_herfsx_extended.f).
 -   This routine improves the computed solution `Y` to a Hermitian indefinite system `A*X = B` and returns per-right-hand-side backward and forward error bounds.
 -   Extended-precision BLAS calls (`BLAS_ZHEMV_X`, `BLAS_ZHEMV2_X`) from the Fortran reference are substituted with plain `zhemv`, since double-double extended-precision BLAS is not available in the runtime. The `precType` argument is accepted but currently has no effect on residual precision.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

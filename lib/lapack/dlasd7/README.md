@@ -76,16 +76,16 @@ Merges two sets of singular values together into a single sorted set and deflate
 | `beta` | `number` | Off-diagonal element associated with the added row |
 | `DSIGMA` | `Float64Array`<br><sub>length nl + nr + 1</sub> | **out** · Output singular values in secular equation |
 | ↳ `strideDSIGMA` | `integer` | Stride length for `DSIGMA` |
-| `IDX` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutation to sort D |
+| `IDX` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: in entries 1 to N-1, the 0-based permutation (from `dlamrg`) that sorts entries 1 to N-1 of `DSIGMA`, counted from entry 1, so `IDX[i]` names entry `IDX[i] + 1` (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDX` | `integer` | Stride length for `IDX` |
-| `IDXP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutation to place deflated values at end |
+| `IDXP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: 0-based permutation placing the deflated values of `d` at the end, in entries 1 to N-1 (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDXP` | `integer` | Stride length for `IDXP` |
-| `IDXQ` | `Int32Array`<br><sub>length nl + nr + 1</sub> | Permutation sorting each sub-problem |
+| `IDXQ` | `Int32Array`<br><sub>length nl + nr + 1</sub> | Input/output: 0-based permutation sorting each sub-problem (the reference's is 1-based): entries 0 to NL-1 sort the upper block and entries NL+1 to N-1 the lower one, each counting from 0 within its block; overwritten |
 | ↳ `strideIDXQ` | `integer` | Stride length for `IDXQ` |
-| `PERM` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutations from deflation and sorting |
+| `PERM` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: 0-based permutation applied to each singular block, in entries 1 to N-1 (the reference's is 1-based); entry 0 and the whole array when `icompq = 0` are not referenced |
 | ↳ `stridePERM` | `integer` | Stride length for `PERM` |
 | `givptr` | `Int32Array` | **out** · Output (length-1 array): the number of Givens rotations which took place in this subproblem |
-| `GIVCOL` | `Int32Array`<br><sub>(nl + nr + 1) × 2</sub> | **out** · Pairs of columns for Givens rotations (`N`-by-2) |
+| `GIVCOL` | `Int32Array`<br><sub>(nl + nr + 1) × 2</sub> | **out** · Output: the 0-based pair of columns of each Givens rotation, one row per rotation (`givptr` rows; the reference's are 1-based); not referenced if `icompq = 0` |
 | ↳ `LDGIVCOL` | `PositiveInteger` | Leading dimension of `GIVCOL` |
 | `GIVNUM` | `Float64Array`<br><sub>(nl + nr + 1) × 2</sub> | **out** · C and S values for Givens rotations (`N`-by-2) |
 | ↳ `LDGIVNUM` | `PositiveInteger` | Leading dimension of `GIVNUM` |
@@ -212,20 +212,20 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `DSIGMA` | `Float64Array`<br><sub>length nl + nr + 1</sub> | **out** · Output array for singular values in secular equation (dimension N) |
 | ↳ `strideDSIGMA` | `integer` | Stride for `DSIGMA` |
 | ↳ `offsetDSIGMA` | `NonNegativeInteger` | Starting index for `DSIGMA` |
-| `IDX` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutation to sort D into ascending order (dimension N) |
+| `IDX` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: in entries 1 to N-1, the 0-based permutation (from `dlamrg`) that sorts entries 1 to N-1 of `DSIGMA`, counted from entry 1, so `IDX[i]` names entry `IDX[i] + 1` (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDX` | `integer` | Stride for `IDX` |
 | ↳ `offsetIDX` | `NonNegativeInteger` | Starting index for `IDX` |
-| `IDXP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutation to place deflated values at end (dimension N) |
+| `IDXP` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: 0-based permutation placing the deflated values of `d` at the end, in entries 1 to N-1 (the reference's is 1-based); entry 0 is not referenced |
 | ↳ `strideIDXP` | `integer` | Stride for `IDXP` |
 | ↳ `offsetIDXP` | `NonNegativeInteger` | Starting index for `IDXP` |
-| `IDXQ` | `Int32Array`<br><sub>length nl + nr + 1</sub> | Permutation sorting each sub-problem (dimension N) |
+| `IDXQ` | `Int32Array`<br><sub>length nl + nr + 1</sub> | Input/output: 0-based permutation sorting each sub-problem (the reference's is 1-based): entries 0 to NL-1 sort the upper block and entries NL+1 to N-1 the lower one, each counting from 0 within its block; overwritten |
 | ↳ `strideIDXQ` | `integer` | Stride for `IDXQ` |
 | ↳ `offsetIDXQ` | `NonNegativeInteger` | Starting index for `IDXQ` |
-| `PERM` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Permutations from deflation and sorting (dimension N, not referenced if icompq=0) |
+| `PERM` | `Int32Array`<br><sub>length nl + nr + 1</sub> | **out** · Output: 0-based permutation applied to each singular block, in entries 1 to N-1 (the reference's is 1-based); entry 0 and the whole array when `icompq = 0` are not referenced |
 | ↳ `stridePERM` | `integer` | Stride for `PERM` |
 | ↳ `offsetPERM` | `NonNegativeInteger` | Starting index for `PERM` |
 | `givptr` | `Int32Array` | **out** · Output (length-1 array): the number of Givens rotations which took place in this subproblem |
-| `GIVCOL` | `Int32Array`<br><sub>(nl + nr + 1) × 2</sub> | **out** · Pairs of columns for Givens rotations (dimension (LDGCOL, 2), not referenced if icompq=0) |
+| `GIVCOL` | `Int32Array`<br><sub>(nl + nr + 1) × 2</sub> | **out** · Output: the 0-based pair of columns of each Givens rotation, one row per rotation (`givptr` rows; the reference's are 1-based); not referenced if `icompq = 0` |
 | ↳ `strideGIVCOL1` | `integer` | First dimension stride for `GIVCOL` |
 | ↳ `strideGIVCOL2` | `integer` | Second dimension stride for `GIVCOL` |
 | ↳ `offsetGIVCOL` | `NonNegativeInteger` | Starting index for `GIVCOL` |
@@ -305,6 +305,10 @@ The reference documents `INFO` as:
 -   `d`, `DSIGMA`, `IDX`, `IDXP`, `IDXQ`, and `PERM` have length `N`; `z`, `ZW`, `VF`, `VFW`, `VL`, and `VLW` have length `M`.
 -   `GIVCOL` and `GIVNUM` are `N`-by-2 matrices.
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IDX`, `IDXP`, `IDXQ`, `PERM` and `GIVCOL` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -333,7 +337,7 @@ const VLW = new Float64Array( N );
 const DSIGMA = new Float64Array( N );
 const IDX = new Int32Array( N );
 const IDXP = new Int32Array( N );
-const IDXQ = new Int32Array( [ 1, 2, 3, 0, 1, 2, 3 ] );
+const IDXQ = new Int32Array( [ 0, 1, 2, 0, 0, 1, 2 ] ); // 0-based sorting permutation of each block
 const PERM = new Int32Array( N );
 const GIVCOL = new Int32Array( 2 * N );
 const GIVNUM = new Float64Array( 2 * N );

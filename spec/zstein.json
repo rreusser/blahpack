@@ -87,6 +87,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The submatrix indices associated with the corresponding eigenvalues in W; `IBLOCK(i)=1` if eigenvalue `W(i)` belongs to the first submatrix from the top, =2 if `W(i)` belongs to the second submatrix, etc. ( The output array `IBLOCK` from DSTEBZ is expected here. )"
 		},
 		{
@@ -103,6 +104,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The splitting points, at which T breaks up into submatrices. The first submatrix consists of rows/columns 1 to ISPLIT( 1 ), the second of rows/columns ISPLIT( 1 )+1 through ISPLIT( 2 ), etc. ( The output array `ISPLIT` from DSTEBZ is expected here. )"
 		},
 		{
@@ -191,6 +193,8 @@
 				"fortran": "M",
 				"js": "M"
 			},
+			"base": 0,
+			"none": -1,
 			"reference": "On normal exit, all elements of `IFAIL` are zero. If one or more eigenvectors fail to converge after MAXITS iterations, then their indices are stored in array `IFAIL`."
 		},
 		{

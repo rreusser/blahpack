@@ -33,11 +33,11 @@ dlasdt(
 | `N` | `NonNegativeInteger` | Number of diagonal elements of the bidiagonal matrix |
 | `lvl` | `Int32Array` | **out** · Single-element array; on exit, the number of levels on the computation tree |
 | `nd` | `Int32Array` | **out** · Single-element array; on exit, the number of nodes on the tree |
-| `INODE` | `Int32Array`<br><sub>length N</sub> | **out** · Output array for centers of subproblems (0-based) |
+| `INODE` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based centers of the subproblems (the reference's are 1-based) |
 | ↳ `strideINODE` | `integer` | Stride length for `INODE` |
-| `NDIML` | `Int32Array`<br><sub>length N</sub> | **out** · Output array for row dimensions of left children |
+| `NDIML` | `Int32Array`<br><sub>length N</sub> | **out** · Output: row dimensions of the left children (sizes, not indices) |
 | ↳ `strideNDIML` | `integer` | Stride length for `NDIML` |
-| `NDIMR` | `Int32Array`<br><sub>length N</sub> | **out** · Output array for row dimensions of right children |
+| `NDIMR` | `Int32Array`<br><sub>length N</sub> | **out** · Output: row dimensions of the right children (sizes, not indices) |
 | ↳ `strideNDIMR` | `integer` | Stride length for `NDIMR` |
 | `msub` | `integer` | Maximum row dimension each subproblem at the bottom of the tree can be of |
 
@@ -79,13 +79,13 @@ Create a tree of subproblems for bidiagonal divide and conquer.
 | `N` | `NonNegativeInteger` | Number of columns |
 | `lvl` | `Int32Array` | **out** · Single-element array; on exit, the number of levels on the computation tree |
 | `nd` | `Int32Array` | **out** · Single-element array; on exit, the number of nodes on the tree |
-| `INODE` | `Int32Array`<br><sub>length N</sub> | **out** · Input array |
+| `INODE` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based centers of the subproblems (the reference's are 1-based) |
 | ↳ `strideINODE` | `integer` | Stride length for `INODE` |
 | ↳ `offsetINODE` | `NonNegativeInteger` | Starting index for `INODE` |
-| `NDIML` | `Int32Array`<br><sub>length N</sub> | **out** · Input array |
+| `NDIML` | `Int32Array`<br><sub>length N</sub> | **out** · Output: row dimensions of the left children (sizes, not indices) |
 | ↳ `strideNDIML` | `integer` | Stride length for `NDIML` |
 | ↳ `offsetNDIML` | `NonNegativeInteger` | Starting index for `NDIML` |
-| `NDIMR` | `Int32Array`<br><sub>length N</sub> | **out** · Output array |
+| `NDIMR` | `Int32Array`<br><sub>length N</sub> | **out** · Output: row dimensions of the right children (sizes, not indices) |
 | ↳ `strideNDIMR` | `integer` | Stride length for `NDIMR` |
 | ↳ `offsetNDIMR` | `NonNegativeInteger` | Starting index for `NDIMR` |
 | `msub` | `integer` | On entry, the maximum row dimension each subproblem at the bottom of the tree can be of. |
@@ -114,6 +114,10 @@ Create a tree of subproblems for bidiagonal divide and conquer.
 ## Notes
 
 -   `dlasdt()` corresponds to the reference LAPACK routine [`DLASDT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasdt.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `INODE` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

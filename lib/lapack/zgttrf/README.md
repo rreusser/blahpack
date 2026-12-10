@@ -38,7 +38,7 @@ zgttrf(
 | ↳ `strideDU` | `integer` | `DU` stride length |
 | `DU2` | `Complex128Array`<br><sub>length N - 2</sub> | **out** · Second super-diagonal of U (length `N-2`); output |
 | ↳ `strideDU2` | `integer` | `DU2` stride length |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot indices (length `N`); output |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Pivot indices (length `N`); output (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 
 <details>
@@ -198,6 +198,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgttrf()` corresponds to the reference LAPACK routine [`ZGTTRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgttrf.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -43,7 +43,7 @@ interface Routine {
 	* @param ldv - leading dimension of `v`
 	* @param iparam - ARPACK parameter array
 	* @param strideIparam - stride length for `iparam`
-	* @param ipntr - ARPACK pointer array into `workl`
+	* @param ipntr - workspace pointers from `dsaupd` (length 11), 0-based offsets into `workl`
 	* @param strideIpntr - stride length for `ipntr`
 	* @param workd - work array of length `2*N`
 	* @param strideWorkd - stride length for `workd`
@@ -86,7 +86,7 @@ interface Routine {
 	* @param iparam - ARPACK parameter array
 	* @param strideIparam - stride length for `iparam`
 	* @param offsetIparam - starting index for `iparam`
-	* @param ipntr - ARPACK pointer array into `workl`
+	* @param ipntr - workspace pointers from `dsaupd` (length 11), 0-based offsets into `workl`
 	* @param strideIpntr - stride length for `ipntr`
 	* @param offsetIpntr - starting index for `ipntr`
 	* @param workd - work array of length `2*N`

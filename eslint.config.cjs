@@ -23,6 +23,8 @@ var SOURCE_RULES = {
 	'spec-prologue': 'error',
 	'spec-messages': 'error',
 	'spec-jsdoc': 'error',
+	// Every index the spec marks `base: 0` (and `none: -1`) is documented so (S12).
+	'spec-index-base': 'error',
 	'module-exports': 'error',
 
 	// Layout wrappers throw only on LD bounds the spec states: its own checks,

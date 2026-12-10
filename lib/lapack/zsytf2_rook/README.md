@@ -27,7 +27,7 @@ zsytf2_rook( order, uplo, N, A, LDA, IPIV, strideIPIV ) → integer
 | `N` | `NonNegativeInteger` | Number of columns<br>Requires `N ≥ 0` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 
 <details>
@@ -91,7 +91,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for `A` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | **out** · Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 
@@ -190,6 +190,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zsytf2_rook()` corresponds to the reference LAPACK routine [`ZSYTF2_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zsytf2_rook.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

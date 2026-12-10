@@ -150,6 +150,10 @@ for `null`.
 
 -   `dlapmt()` corresponds to the reference LAPACK routine [`DLAPMT`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlapmt.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `k` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->

@@ -22,7 +22,7 @@ dlaruv( iseed, strideISEED, N, x, strideX ) → Float64Array
 
 | Parameter | Type | Description |
 |---|---|---|
-| `iseed` | `Int32Array`<br><sub>length 4</sub> | **in/out** · On entry, the seed of the random number generator; the array elements must be between 0 and 4095, and ISEED(4) must be odd. On exit, the seed is updated (0-based). |
+| `iseed` | `Int32Array`<br><sub>length 4</sub> | **in/out** · On entry, the seed of the random number generator; the array elements must be between 0 and 4095, and ISEED(4) must be odd. On exit, the seed is updated. |
 | ↳ `strideISEED` | `integer` | Stride length for `iseed` |
 | `N` | `NonNegativeInteger` | The number of random numbers to be generated. |
 | `x` | `Float64Array`<br><sub>length N</sub> | **out** · The generated random numbers. |
@@ -90,7 +90,7 @@ for `null`.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `ISEED` | `int32ndarray`<br><sub>length 4</sub> | **in/out** · On entry, the seed of the random number generator; the array elements must be between 0 and 4095, and ISEED(4) must be odd. On exit, the seed is updated (0-based). |
+| `ISEED` | `int32ndarray`<br><sub>length 4</sub> | **in/out** · On entry, the seed of the random number generator; the array elements must be between 0 and 4095, and ISEED(4) must be odd. On exit, the seed is updated. |
 | `N` | `NonNegativeInteger` | The number of random numbers to be generated. |
 | `out` | `{x: float64ndarray}` | Output arrays to reuse (`x`); each one absent is allocated<br>Optional. |
 

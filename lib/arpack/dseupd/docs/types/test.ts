@@ -18,7 +18,7 @@ import dseupd from './index';
 {
 	const select = [ false, false, false, false ];
 	const iparam = [ 0, 0, 0, 0, 0, 0, 1 ];
-	const ipntr = [ 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1 ];
+	const ipntr = [ 0, 0, 0, 44, 0, 8, 12, 0, 0, 0, 32 ];
 	dseupd( true, 'all', select, 1, new Float64Array( 2 ), 1, new Float64Array( 8 ), 2, 0.0, 'standard', 2, 'LM', 2, 0.0, new Float64Array( 2 ), 1, 4, new Float64Array( 8 ), 2, iparam, 1, ipntr, 1, new Float64Array( 4 ), 1, new Float64Array( 48 ), 1, 48 ); // $ExpectType number
 }
 
@@ -31,7 +31,7 @@ import dseupd from './index';
 {
 	const select = [ false, false, false, false ];
 	const iparam = [ 0, 0, 0, 0, 0, 0, 1 ];
-	const ipntr = [ 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1 ];
+	const ipntr = [ 0, 0, 0, 44, 0, 8, 12, 0, 0, 0, 32 ];
 	dseupd.strided( true, 'all', select, 1, 0, new Float64Array( 2 ), 1, 0, new Float64Array( 8 ), 1, 2, 0, 0.0, 'standard', 2, 'LM', 2, 0.0, new Float64Array( 2 ), 1, 0, 4, new Float64Array( 8 ), 1, 2, 0, iparam, 1, 0, ipntr, 1, 0, new Float64Array( 4 ), 1, 0, new Float64Array( 48 ), 1, 0, 48 ); // $ExpectType number
 }
 

@@ -526,7 +526,13 @@ function generate( m ) {
 		} );
 		const [ dt, ctor ] = DTYPES[ p.dtype ];
 		ctors.add( ctor );
-		body.push( `\tconst ${p.name} = ( out && out.${p.name} ) ? checkArray( out.${p.name}, 'out.${p.name}', '${dt}', ${shape.length} ) : alloc( '${dt}', ${ctor}, [ ${shape.join( ', ' )} ] );` );
+		// An index output whose "none" is -1 (CONVENTIONS S12) starts as -1, not 0, so
+		// entries the routine leaves unwritten do not read as position 0.
+		const fresh = ( p.none === void 0 ) ? `alloc( '${dt}', ${ctor}, [ ${shape.join( ', ' )} ] )` : `allocFilled( '${dt}', ${ctor}, [ ${shape.join( ', ' )} ], ${p.none} )`;
+		if ( p.none !== void 0 ) {
+			ctx.allocFilled = true;
+		}
+		body.push( `\tconst ${p.name} = ( out && out.${p.name} ) ? checkArray( out.${p.name}, 'out.${p.name}', '${dt}', ${shape.length} ) : ${fresh};` );
 		shape.forEach( ( s, k ) => {
 			if ( dimNames.has( s ) ) {
 				body.push( `\tcheckDim( ${s}, ${p.name}.shape[ ${k} ], 'out.${p.name}.shape[${k}]', '${s}' );` );
@@ -663,6 +669,9 @@ function generate( m ) {
 	}
 	if ( usesAlloc ) {
 		fns.push( ALLOC );
+		if ( ctx.allocFilled ) {
+			fns.push( ALLOC_FILLED );
+		}
 	}
 	const text = [
 		license,
@@ -874,6 +883,22 @@ function alloc( dtype, Ctor, shape ) {
 		n *= shape[ i ];
 	}
 	return new ndarray( dtype, new Ctor( n ), shape, shape2strides( shape, 'column-major' ), 0, 'column-major' );
+}`;
+
+const ALLOC_FILLED = `/**
+* Allocates a column-major ndarray filled with a value (the -1 "none" of an index output; CONVENTIONS S12).
+*
+* @private
+* @param {*} dtype - dtype
+* @param {*} Ctor - typed array constructor
+* @param {Array<integer>} shape - shape
+* @param {number} value - fill value
+* @returns {*} ndarray
+*/
+function allocFilled( dtype, Ctor, shape, value ) {
+	const x = alloc( dtype, Ctor, shape );
+	x.data.fill( value );
+	return x;
 }`;
 
 // ---- Driver. ----

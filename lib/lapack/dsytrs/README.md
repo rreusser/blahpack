@@ -28,7 +28,7 @@ dsytrs( order, uplo, N, nrhs, A, LDA, IPIV, strideIPIV, B, LDB ) → integer
 | `nrhs` | `NonNegativeInteger` | Number of right-hand side vectors<br>Requires `nrhs ≥ 0` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | `B` | `Float64Array`<br><sub>N × nrhs</sub> | **in/out** · Input matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of `B`<br>Column-major requires `LDB ≥ max(1, N)`<br>Row-major requires `LDB ≥ max(1, nrhs)` |
@@ -87,7 +87,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of A |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of A |
 | ↳ `offsetA` | `NonNegativeInteger` | Index offset for A |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from dsytrf |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices from dsytrf (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for IPIV |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for IPIV |
 | `B` | `Float64Array`<br><sub>N × nrhs</sub> | **in/out** · Input/output right-hand side / solution matrix |
@@ -136,7 +136,7 @@ for `null`.
 |---|---|---|
 | `uplo` | `MatrixTriangle` | `'upper'` or `'lower'`, must match the factorization |
 | `A` | `float64ndarray`<br><sub>N × N</sub> | Input matrix |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array (0-based) |
 | `B` | `float64ndarray`<br><sub>N × nrhs</sub> | **in/out** · Input matrix |
 
 <details>
@@ -177,6 +177,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dsytrs()` corresponds to the reference LAPACK routine [`DSYTRS`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsytrs.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -21,3 +21,4 @@
 {"name":"large_offdiag_pivmin","info":0,"m":3,"nsplit":1,"w":[-1.41421356237309483E+100,-2.92007664582936951E-108, 1.41421356237309483E+100],"iblock":[1,1,1],"isplit":[3]}
 {"name":"abstol0_two_scales","info":0,"m":4,"nsplit":2,"w":[ 4.99999999999999889E-001, 1.49999999999999978E+000, 9.99999999899999809E+009, 1.00000000009999981E+010],"iblock":[1,1,2,2],"isplit":[2,4]}
 {"name":"abstol0_two_scales_rangev","info":0,"m":2,"nsplit":2,"w":[ 4.99999999999999889E-001, 1.49999999999999978E+000],"iblock":[1,1],"isplit":[2,4]}
+{"name":"nan_rangei_info4","info":4,"nsplit":3,"isplit":[2,3,4]}

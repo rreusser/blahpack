@@ -212,6 +212,7 @@
 				"fortran": "N",
 				"js": "nl + nr + 1"
 			},
+			"base": 0,
 			"reference": "This will contain the permutation used to sort the contents of D into ascending order."
 		},
 		{
@@ -228,6 +229,7 @@
 				"fortran": "N",
 				"js": "nl + nr + 1"
 			},
+			"base": 0,
 			"reference": "This will contain the permutation used to place deflated values of D at the end of the array. On output `IDXP(2:K)` points to the nondeflated D-values and `IDXP(K+1:N)` points to the deflated singular values."
 		},
 		{
@@ -244,6 +246,7 @@
 				"fortran": "N",
 				"js": "nl + nr + 1"
 			},
+			"base": 0,
 			"reference": "This contains the permutation which separately sorts the two sub-problems in D into ascending order. Note that entries in the first half of this permutation must first be moved one position backward; and entries in the second half must first have `NL`+1 added to their values."
 		},
 		{
@@ -260,6 +263,7 @@
 				"fortran": "N",
 				"js": "nl + nr + 1"
 			},
+			"base": 0,
 			"reference": "The permutations (from deflation and sorting) to be applied to each singular block. Not referenced if `ICOMPQ = 0`."
 		},
 		{
@@ -291,6 +295,7 @@
 				"fortran": "2",
 				"js": "2"
 			},
+			"base": 0,
 			"reference": "Each pair of numbers indicates a pair of columns to take place in a Givens rotation. Not referenced if `ICOMPQ = 0`."
 		},
 		{

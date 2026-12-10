@@ -65,7 +65,7 @@ Computes the generalized singular value decomposition (GSVD) of an M-by-N comple
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q`<br>Rejects `ldq < 1 \|\| (jobq === 'compute-Q' && ldq < N)` |
 | `WORK` | `Complex128Array \| null`<br><sub>length ≥ 1</sub> | **out** · Complex workspace of length at least `N + W` (WORK(1:N) holds TAU and `zggsvp3` gets the rest), where W is `zggsvp3`'s minimum: `max(1, N+1, P if jobv = 'compute-V', M if jobu = 'compute-U' or (P > 0 and N > 1))` when `M + P > 0`, else 1; 0 when `N = 0`; for optimum performance the reference's LWKOPT, `max(2*N, N + LWKOPT(ZGGSVP3))` with `LWKOPT(ZGGSVP3) = max((N+1)*NB, M, min(N,P), P if jobv = 'compute-V', N if jobq = 'compute-Q')` (`NB = 32`), which enables `zgeqp3`'s blocked path; if `null`, LWKOPT elements are allocated |
 | `RWORK` | `Float64Array \| null`<br><sub>length ≥ 2 * N</sub> | **out** · Real workspace (length at least 2\*N) |
-| `IWORK` | `Int32Array \| null`<br><sub>length ≥ N</sub> | **out** · Integer workspace (length N) |
+| `IWORK` | `Int32Array \| null`<br><sub>length ≥ N</sub> | **out** · Integer array of length at least `N`; on exit, the sorting information, 0-based: for `i = K, ..., min(M,K+L)-1`, swapping `ALPHA[i]` with `ALPHA[IWORK[i]]` sorts the generalized singular values in decreasing order (the reference stores the same positions 1-based), or `null` to allocate it |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -228,7 +228,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `RWORK` | `Float64Array`<br><sub>length ≥ 2 * N</sub> | **out** · Real workspace of length at least 2\*N |
 | ↳ `strideRWork` | `integer` | Stride for RWORK |
 | ↳ `offsetRWork` | `NonNegativeInteger` | Starting index for RWORK |
-| `IWORK` | `Int32Array`<br><sub>length ≥ N</sub> | **out** · Integer workspace of length N |
+| `IWORK` | `Int32Array`<br><sub>length ≥ N</sub> | **out** · Integer array of length at least `N`; on exit, the sorting information, 0-based: for `i = K, ..., min(M,K+L)-1`, swapping `ALPHA[i]` with `ALPHA[IWORK[i]]` sorts the generalized singular values in decreasing order (the reference stores the same positions 1-based) |
 | ↳ `strideIWork` | `integer` | Stride for IWORK |
 | ↳ `offsetIWork` | `NonNegativeInteger` | Starting index for IWORK |
 

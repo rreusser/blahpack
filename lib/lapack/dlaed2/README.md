@@ -46,7 +46,7 @@ dlaed2(
 | ↳ `strideD` | `integer` | Stride length for `d` |
 | `Q` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Eigenvectors (N-by-N, column-major with leading dimension LDQ) |
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of Q<br>Requires `LDQ ≥ max(1, N)` |
-| `INDXQ` | `Int32Array`<br><sub>length N</sub> | **in/out** · Permutation sorting each sub-problem (1-based, length N) |
+| `INDXQ` | `Int32Array`<br><sub>length N</sub> | **in/out** · 0-based permutation sorting each sub-problem (length N): entries `0..N1-1` index the first half and `0..N-N1-1` the second; on exit the second half is shifted by `N1` to index the whole problem (the reference's is 1-based) |
 | ↳ `strideINDXQ` | `integer` | Stride length for `INDXQ` |
 | `rho` | `Float64Array` | **in/out** · Input/output (length-1 array): off-diagonal element associated with the rank-1 cut |
 | `z` | `Float64Array`<br><sub>length N</sub> | Updating vector (length N) |
@@ -57,11 +57,11 @@ dlaed2(
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | `Q2` | `Float64Array`<br><sub>length N * N</sub> | **out** · Output eigenvectors for matrix multiply |
 | ↳ `strideQ21` | `integer` | Stride length for `Q2` |
-| `INDX` | `Int32Array`<br><sub>length N</sub> | **out** · Output permutation (length N) |
+| `INDX` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based permutation sorting `DLAMBDA` (length N) |
 | ↳ `strideINDX` | `integer` | Stride length for `INDX` |
-| `INDXC` | `Int32Array`<br><sub>length N</sub> | **out** · Output permutation (length N) |
+| `INDXC` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based permutation arranging the columns of `Q` by type (length N) |
 | ↳ `strideINDXC` | `integer` | Stride length for `INDXC` |
-| `INDXP` | `Int32Array`<br><sub>length N</sub> | **out** · Output permutation (length N) |
+| `INDXP` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based permutation placing the deflated values at the end (length N) |
 | ↳ `strideINDXP` | `integer` | Stride length for `INDXP` |
 | `COLTYP` | `Int32Array`<br><sub>length N</sub> | **out** · Output column types (length max(N,4)) |
 | ↳ `strideCOLTYP` | `integer` | Stride length for `COLTYP` |
@@ -137,7 +137,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideQ1` | `integer` | Stride of the first dimension of `Q` |
 | ↳ `strideQ2` | `integer` | Stride of the second dimension of `Q` |
 | ↳ `offsetQ` | `NonNegativeInteger` | Starting index for `Q` |
-| `INDXQ` | `Int32Array`<br><sub>length N</sub> | **in/out** · Permutation sorting each sub-problem (1-based values, length N) |
+| `INDXQ` | `Int32Array`<br><sub>length N</sub> | **in/out** · 0-based permutation sorting each sub-problem (length N): entries `0..N1-1` index the first half and `0..N-N1-1` the second; on exit the second half is shifted by `N1` to index the whole problem (the reference's is 1-based) |
 | ↳ `strideINDXQ` | `integer` | Stride length for `INDXQ` |
 | ↳ `offsetINDXQ` | `NonNegativeInteger` | Starting index for `INDXQ` |
 | `rho` | `Float64Array` | **in/out** · Input/output (length-1 array): off-diagonal element associated with the rank-1 cut |
@@ -153,13 +153,13 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `Q2` | `Float64Array`<br><sub>length N * N</sub> | **out** · Output: copy of eigenvectors for matrix multiply |
 | ↳ `strideQ21` | `integer` | Stride length for `Q2` |
 | ↳ `offsetQ2` | `NonNegativeInteger` | Starting index for `Q2` |
-| `INDX` | `Int32Array`<br><sub>length N</sub> | **out** · Output: permutation sorting DLAMBDA (1-based, length N) |
+| `INDX` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based permutation sorting `DLAMBDA` (length N) |
 | ↳ `strideINDX` | `integer` | Stride length for `INDX` |
 | ↳ `offsetINDX` | `NonNegativeInteger` | Starting index for `INDX` |
-| `INDXC` | `Int32Array`<br><sub>length N</sub> | **out** · Output: permutation arranging Q columns by type (1-based, length N) |
+| `INDXC` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based permutation arranging the columns of `Q` by type (length N) |
 | ↳ `strideINDXC` | `integer` | Stride length for `INDXC` |
 | ↳ `offsetINDXC` | `NonNegativeInteger` | Starting index for `INDXC` |
-| `INDXP` | `Int32Array`<br><sub>length N</sub> | **out** · Output: permutation placing deflated values at end (1-based, length N) |
+| `INDXP` | `Int32Array`<br><sub>length N</sub> | **out** · Output: 0-based permutation placing the deflated values at the end (length N) |
 | ↳ `strideINDXP` | `integer` | Stride length for `INDXP` |
 | ↳ `offsetINDXP` | `NonNegativeInteger` | Starting index for `INDXP` |
 | `COLTYP` | `Int32Array`<br><sub>length N</sub> | **out** · Output: column type labels (length N) |
@@ -213,7 +213,7 @@ for `null`.
 | `n1` | `NonNegativeInteger` | Location of the last eigenvalue in the leading sub-matrix<br>Rejects `min(1, trunc(N / 2)) > n1 \|\| trunc(N / 2) < n1` |
 | `d` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Eigenvalues of the two submatrices (length N) |
 | `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Eigenvectors (N-by-N, column-major with leading dimension LDQ) |
-| `INDXQ` | `int32ndarray`<br><sub>length N</sub> | **in/out** · Permutation sorting each sub-problem (1-based, length N) |
+| `INDXQ` | `int32ndarray`<br><sub>length N</sub> | **in/out** · 0-based permutation sorting each sub-problem (length N): entries `0..N1-1` index the first half and `0..N-N1-1` the second; on exit the second half is shifted by `N1` to index the whole problem (the reference's is 1-based) |
 | `rho` | `number` | **in/out** · On entry, input/output (length-1 array): off-diagonal element associated with the rank-1 cut |
 | `z` | `float64ndarray`<br><sub>length N</sub> | Updating vector (length N) |
 | `out` | `{DLAMBDA: float64ndarray, w: float64ndarray, Q2: float64ndarray, INDX: int32ndarray, INDXC: int32ndarray, INDXP: int32ndarray, COLTYP: int32ndarray}` | Output arrays to reuse (`DLAMBDA`, `w`, `Q2`, `INDX`, `INDXC`, `INDXP`, `COLTYP`); each one absent is allocated<br>Optional. |
@@ -256,6 +256,10 @@ The reference documents `INFO` as:
 
 -   `dlaed2()` corresponds to the reference LAPACK routine [`DLAED2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaed2.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `INDXQ`, `INDX`, `INDXC` and `INDXP` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -283,7 +287,7 @@ const COLTYP = new Int32Array( Math.max( N, 4 ) );
 * Returns the eigen-decompositions of two 3x3 diagonal sub-problems, as merged by the divide-and-conquer algorithm.
 *
 * @private
-* @returns {{ d: Float64Array, Q: Float64Array, INDXQ: Int32Array, z: Float64Array }} sub-problem eigenvalues `d`, eigenvectors `Q` (identity), sorting permutation `INDXQ` (1-based within each sub-problem), and updating vector `z`
+* @returns {{ d: Float64Array, Q: Float64Array, INDXQ: Int32Array, z: Float64Array }} sub-problem eigenvalues `d`, eigenvectors `Q` (identity), sorting permutation `INDXQ` (0-based within each sub-problem), and updating vector `z`
 */
 function subproblems() {
 	const Q = new Float64Array( N * N );
@@ -294,7 +298,7 @@ function subproblems() {
 	return {
 		'd': new Float64Array( [ 1.0, 3.0, 5.0, 2.0, 4.0, 6.0 ] ),
 		'Q': Q,
-		'INDXQ': new Int32Array( [ 1, 2, 3, 1, 2, 3 ] ),
+		'INDXQ': new Int32Array( [ 0, 1, 2, 0, 1, 2 ] ),
 		'z': new Float64Array( [ 0.5, 0.6, 0.7, 0.4, 0.3, 0.2 ] )
 	};
 }

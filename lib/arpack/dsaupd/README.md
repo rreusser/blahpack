@@ -54,7 +54,7 @@ dsaupd(
 | ↳ `LDV` | `PositiveInteger` | Leading dimension of `V` |
 | `iparam` | `Int32Array`<br><sub>length 11</sub> | **in/out** · Input/output parameters (length 11; in/out) |
 | ↳ `strideIparam` | `integer` | Stride length for `iparam` |
-| `ipntr` | `Int32Array`<br><sub>length 11</sub> | **out** · Workspace pointers (length 11; out) |
+| `ipntr` | `Int32Array`<br><sub>length 11</sub> | **out** · Workspace pointers (length 11; out), each a 0-based element offset into its array: `ipntr[0]`, `ipntr[1]`, `ipntr[2]` into `workd` (X, Y and B\*X for the reverse-communication step; read `workd[ ipntr[0] ]`), `ipntr[3]` (next free slot), `ipntr[4]` (H), `ipntr[5]` (Ritz values), `ipntr[6]` (Ritz estimates) and `ipntr[10]` (shifts, `ido = 3`) into `workl` (read `workl[ ipntr[5] ]`); the reference's IPNTR is 1-based |
 | ↳ `strideIpntr` | `integer` | Stride length for `ipntr` |
 | `workd` | `Float64Array \| null`<br><sub>length ≥ 3 * N</sub> | **in/out** · Reverse-communication workspace (length >= 3\*N) |
 | `workl` | `Float64Array \| null` | **in/out** · Private workspace (length >= ncv^2 + 8\*ncv) |
@@ -118,7 +118,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `iparam` | `Int32Array`<br><sub>length 11</sub> | **in/out** · Input/output parameters (length 11; in/out) |
 | ↳ `strideIparam` | `integer` | Stride length for `iparam` |
 | ↳ `offsetIparam` | `NonNegativeInteger` | Starting index for `iparam` |
-| `ipntr` | `Int32Array`<br><sub>length 11</sub> | **out** · Workspace pointers (length 11; out) |
+| `ipntr` | `Int32Array`<br><sub>length 11</sub> | **out** · Workspace pointers (length 11; out), each a 0-based element offset into its array: `ipntr[0]`, `ipntr[1]`, `ipntr[2]` into `workd` (X, Y and B\*X for the reverse-communication step; read `workd[ ipntr[0] ]`), `ipntr[3]` (next free slot), `ipntr[4]` (H), `ipntr[5]` (Ritz values), `ipntr[6]` (Ritz estimates) and `ipntr[10]` (shifts, `ido = 3`) into `workl` (read `workl[ ipntr[5] ]`); the reference's IPNTR is 1-based |
 | ↳ `strideIpntr` | `integer` | Stride length for `ipntr` |
 | ↳ `offsetIpntr` | `NonNegativeInteger` | Starting index for `ipntr` |
 | `workd` | `Float64Array`<br><sub>length ≥ 3 * N</sub> | **in/out** · Reverse-communication workspace (length >= 3\*N) |
@@ -147,6 +147,18 @@ An `info` status code: `0` on success. A positive value reports a numerical cond
 </section>
 
 <!-- /.usage -->
+
+<section class="notes">
+
+## Notes
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPNTR` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
+</section>
+
+<!-- /.notes -->
 
 <section class="examples">
 
@@ -204,7 +216,7 @@ do {
 } while ( ido[ 0 ] !== 99 );
 
 console.log( 'info: %d, iterations: %d, converged: %d', info, iparam[ 2 ], iparam[ 4 ] ); // eslint-disable-line no-console
-console.log( 'largest Ritz values:', [ workl[ ipntr[ 5 ] - 1 ], workl[ ipntr[ 5 ] ], workl[ ipntr[ 5 ] + 1 ] ] ); // eslint-disable-line no-console
+console.log( 'largest Ritz values:', [ workl[ ipntr[ 5 ] ], workl[ ipntr[ 5 ] + 1 ], workl[ ipntr[ 5 ] + 2 ] ] ); // eslint-disable-line no-console
 ```
 
 </section>

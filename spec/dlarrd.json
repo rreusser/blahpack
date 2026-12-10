@@ -175,6 +175,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The splitting points, at which T breaks up into submatrices. The first submatrix consists of rows/columns 1 to `ISPLIT(1)`, the second of rows/columns `ISPLIT(1)`+1 through `ISPLIT(2)`, etc., and the `NSPLIT`-th consists of rows/columns `ISPLIT(NSPLIT-1)`+1 through `ISPLIT(NSPLIT)=N`. (Only the first `NSPLIT` elements will actually be used, but since the user cannot know a priori what value `NSPLIT` will have, N words must be reserved for `ISPLIT`.)"
 		},
 		{
@@ -249,6 +250,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "At each row/column j where `E(j)` is zero or small, the matrix T is considered to split into a block diagonal matrix. On exit, if `INFO = 0`, `IBLOCK(i)` specifies to which block (from 1 to the number of blocks) the eigenvalue `W(i)` belongs. (DLARRD may use the remaining N-M elements as workspace.)"
 		},
 		{
@@ -265,6 +267,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The indices of the eigenvalues within each block (submatrix); for example, `INDEXW(i)= j` and `IBLOCK(i)=k` imply that the i-th eigenvalue `W(i)` is the j-th eigenvalue in block k."
 		},
 		{

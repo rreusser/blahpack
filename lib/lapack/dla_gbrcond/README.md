@@ -42,7 +42,7 @@ dla_gbrcond(
 | ↳ `LDAB` | `PositiveInteger` | Leading dimension of `AB`<br>Column-major requires `LDAB ≥ kl + ku + 1`<br>Row-major requires `LDAB ≥ max(1, N)` |
 | `AFB` | `Float64Array`<br><sub>(2 * kl + ku + 1) × N</sub> | Input matrix |
 | ↳ `LDAFB` | `PositiveInteger` | Leading dimension of `AFB`<br>Column-major requires `LDAFB ≥ 2 * kl + ku + 1`<br>Row-major requires `LDAFB ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `cmode` | `integer` | Determines op2(C) in the formula op(A) \* op2(C) as follows: CMODE = 1 op2(C) = C CMODE = 0 op2(C) = I CMODE = -1 op2(C) = inv(C) |
 | `c` | `Float64Array`<br><sub>length N</sub> | Input array |
@@ -124,7 +124,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAFB1` | `integer` | Stride of the first dimension of `AFB` |
 | ↳ `strideAFB2` | `integer` | Stride of the second dimension of `AFB` |
 | ↳ `offsetAFB` | `NonNegativeInteger` | Starting index for `AFB` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `cmode` | `integer` | Determines op2(C) in the formula op(A) \* op2(C) as follows: CMODE = 1 op2(C) = C CMODE = 0 op2(C) = I CMODE = -1 op2(C) = inv(C) |
@@ -195,7 +195,7 @@ for `null`.
 | `ku` | `NonNegativeInteger` | The number of superdiagonals within the band of A.<br>Rejects `ku < 0 \|\| ku > N - 1` |
 | `AB` | `float64ndarray`<br><sub>(kl + ku + 1) × N</sub> | Input matrix |
 | `AFB` | `float64ndarray`<br><sub>(2 * kl + ku + 1) × N</sub> | Input matrix |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array (0-based) |
 | `cmode` | `integer` | Determines op2(C) in the formula op(A) \* op2(C) as follows: CMODE = 1 op2(C) = C CMODE = 0 op2(C) = I CMODE = -1 op2(C) = inv(C) |
 | `c` | `float64ndarray`<br><sub>length N</sub> | Input array |
 
@@ -241,6 +241,10 @@ for `null`.
 -   The routine requires a pre-factored matrix from `dgbtrf`. Both the original band matrix `AB` and the factored matrix `AFB` with pivot indices `IPIV` must be provided.
 -   `cmode` controls how the scaling vector `c` is applied: `1` for column scaling, `0` for no scaling, `-1` for inverse scaling.
 -   `WORK` must have at least `5*N` elements. `IWORK` must have at least `N` elements.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

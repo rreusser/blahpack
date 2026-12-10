@@ -58,7 +58,7 @@ Improves the computed solution to a complex general system of linear equations u
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
 | `AF` | `Complex128Array`<br><sub>N × N</sub> | `LU`-factored matrix |
 | ↳ `LDAF` | `PositiveInteger` | Leading dimension of `AF` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | `colequ` | `boolean` | Whether column equilibration was applied |
 | `c` | `Float64Array`<br><sub>length N</sub> | Column scale factors |
@@ -258,7 +258,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideAF1` | `integer` | Stride of the first dimension of `AF` |
 | ↳ `strideAF2` | `integer` | Stride of the second dimension of `AF` |
 | ↳ `offsetAF` | `NonNegativeInteger` | Starting index for `AF` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 | `colequ` | `boolean` | Whether column equilibration was applied |
@@ -443,6 +443,10 @@ The reference documents `INFO` as:
 -   `zla_gerfsx_extended()` corresponds to the reference LAPACK routine [`ZLA_GERFSX_EXTENDED`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zla_gerfsx_extended.f).
 -   This routine is a private helper called from `zgerfsx` to perform iterative refinement of a complex general system of linear equations.
 -   The `prec_type` argument is accepted for API compatibility but is ignored: the JavaScript build has no XBLAS (extra-precision BLAS), so all residuals are computed at base double precision.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

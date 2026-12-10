@@ -2,7 +2,7 @@ program test_dlaed2
   use test_utils
   implicit none
 
-  integer, parameter :: NMAX = 8
+  integer, parameter :: NMAX = 10
   integer :: K, N, N1, LDQ, INFO, I, J
   double precision :: RHO
   double precision :: D(NMAX), Q(NMAX,NMAX), Z(NMAX)
@@ -451,6 +451,87 @@ program test_dlaed2
   call print_array('DLAMBDA', DLAMBDA, N)
   call print_array('W', W, N)
   call print_matrix('Q', Q, NMAX, N, N)
+  call print_int_array('COLTYP', COLTYP, 4)
+  call end_test()
+
+  ! ---- Test 10: deflation at exactly TOL, a tie and a swap in the deflated
+  ! insertion sort, dense columns, and a non-identity Q ----
+  ! RHO = 0.5 gives |2*RHO| = 1 and max|D| = 1, so TOL = 8*EPS. Z(3) and Z(6)
+  ! scale (by 1/SQRT(2)) to exactly TOL: Z(6) (the smallest D) deflates in the
+  ! first scan and Z(3) in the main loop. D(2) and D(7) (= 0.2) deflate by a
+  ! rotation across the halves (a dense column) and tie D(3) in the insertion
+  ! sort; D(4) and D(9) deflate by a rotation and D(4) moves past D(8).
+  N = 10
+  N1 = 5
+  LDQ = NMAX
+  D = 0.0d0
+  Q = 0.0d0
+  Z = 0.0d0
+  DLAMBDA = 0.0d0
+  W = 0.0d0
+  Q2 = 0.0d0
+  INDX = 0
+  INDXC = 0
+  INDXP = 0
+  COLTYP = 0
+  D(1) = -0.9D0
+  D(2) = 0.2D0
+  D(3) = 0.2D0
+  D(4) = 0.6D0
+  D(5) = 1.0D0
+  D(6) = -0.95D0
+  D(7) = 0.2D0
+  D(8) = 0.6000001D0
+  D(9) = 0.6000002D0
+  D(10) = 0.8D0
+  do J = 1, N
+    do I = 1, N
+      IF( ( I.LE.N1 ) .EQV. ( J.LE.N1 ) ) THEN
+        Q(I, J) = 1.0D0 / DBLE( I + 2*J - 2 )
+      END IF
+    end do
+  end do
+  INDXQ(1) = 1
+  INDXQ(2) = 2
+  INDXQ(3) = 3
+  INDXQ(4) = 4
+  INDXQ(5) = 5
+  INDXQ(6) = 1
+  INDXQ(7) = 2
+  INDXQ(8) = 3
+  INDXQ(9) = 4
+  INDXQ(10) = 5
+  RHO = 0.5D0
+  Z(1) = 0.3D0
+  Z(2) = 1.0D-9
+  Z(3) = 1.2560739669470201D-15
+  Z(4) = 1.0D-12
+  Z(5) = 0.2D0
+  Z(6) = 1.2560739669470201D-15
+  Z(7) = 0.4D0
+  Z(8) = 1.0D-20
+  Z(9) = 0.3D0
+  Z(10) = 0.35D0
+
+  call DLAED2(K, N, N1, D, Q, LDQ, INDXQ, RHO, Z, DLAMBDA, W,       &
+              Q2, INDX, INDXC, INDXP, COLTYP, INFO)
+
+  call begin_test('tol_ties_dense')
+  call print_int('N', N)
+  call print_int('N1', N1)
+  call print_int('K', K)
+  call print_int('INFO', INFO)
+  call print_scalar('RHO', RHO)
+  call print_array('D', D, N)
+  call print_array('Z', Z, N)
+  call print_array('DLAMBDA', DLAMBDA, N)
+  call print_array('W', W, N)
+  call print_array('Q2', Q2, N*N)
+  call print_matrix('Q', Q, NMAX, N, N)
+  call print_int_array('INDXQ', INDXQ, N)
+  call print_int_array('INDX', INDX, N)
+  call print_int_array('INDXC', INDXC, N)
+  call print_int_array('INDXP', INDXP, N)
   call print_int_array('COLTYP', COLTYP, 4)
   call end_test()
 

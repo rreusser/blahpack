@@ -71,6 +71,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "On exit, it contains the details of the interchanges, i.e., the row and column k of A were interchanged with the row and column `IPIV(k)`."
 		},
 		{

@@ -71,6 +71,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The pivot indices that define the permutation matrix P; row i of the matrix was interchanged with row `IPIV(i)`."
 		},
 		{

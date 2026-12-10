@@ -327,7 +327,8 @@ function checkNdarrayForm( test, o ) {
 		const arrays = {};
 		for ( const p of [ ...inArrays, ...outArrays ] ) {
 			const shape = shapeOf( spec, p, env );
-			const f = ( p.intent === 'out' ) ? Object.assign( fill( p, shape, rng ), { 'vals': new Float64Array( shape.reduce( ( a, b ) => a * b, 1 ) * DTYPE[ p.dtype ][ 2 ] ) } ) : fill( p, shape, rng );
+			// An index output starts as its "none" (-1, CONVENTIONS S12), as the ndarray form allocates it.
+			const f = ( p.intent === 'out' ) ? Object.assign( fill( p, shape, rng ), { 'vals': new Float64Array( shape.reduce( ( a, b ) => a * b, 1 ) * DTYPE[ p.dtype ][ 2 ] ).fill( ( p.none === void 0 ) ? 0 : p.none ) } ) : fill( p, shape, rng );
 			// A generous leading dimension: any the wrapper's LD rule allows.
 			const ld = ( shape.length === 2 ) ? Math.max( 1, shape[ 0 ], ...dims.map( ( d ) => env[ d.name ] ) ) + 2 : shape[ 0 ];
 			// Vectors get the view's stride in the reference too: some

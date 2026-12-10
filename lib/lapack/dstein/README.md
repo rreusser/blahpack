@@ -44,15 +44,15 @@ dstein(
 | `M` | `NonNegativeInteger` | The number of eigenvectors to be found. 0 <= M <= N.<br>Rejects `M < 0 \|\| M > N` |
 | `w` | `Float64Array`<br><sub>length N</sub> | The first M elements of W contain the eigenvalues for which eigenvectors are to be computed. |
 | ↳ `strideW` | `integer` | Stride length for `w` |
-| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | The submatrix indices associated with the corresponding eigenvalues in W (0-based). |
+| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | 0-based block number of each eigenvalue, as returned by `dstebz` (the reference's values are 1-based); nondecreasing; a negative value `~b` (an eigenvalue of block `b` that `dstebz` did not converge) matches no block |
 | ↳ `strideIBLOCK` | `integer` | Stride length for `IBLOCK` |
-| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | The splitting points, at which T breaks up into submatrices (0-based). |
+| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | 0-based index of the last row of each block, as returned by `dstebz` (the reference's values are 1-based) |
 | ↳ `strideISPLIT` | `integer` | Stride length for `ISPLIT` |
 | `Z` | `Float64Array`<br><sub>N × M</sub> | **out** · The computed eigenvectors. |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z`<br>Column-major requires `LDZ ≥ max(1, N)`<br>Row-major requires `LDZ ≥ max(1, M)` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ 5 * N</sub> | **out** · Caller-provided workspace of at least `5 * N` elements |
 | `IWORK` | `Int32Array \| null`<br><sub>length ≥ N</sub> | **out** · Caller-provided workspace of at least `N` elements |
-| `IFAIL` | `Int32Array`<br><sub>length M</sub> | **out** · On normal exit, all elements of IFAIL are zero (0-based). |
+| `IFAIL` | `Int32Array`<br><sub>length M</sub> | **out** · Output: the first `info` entries are the 0-based indices of the eigenvectors that failed to converge; every other entry of the first M is -1, where the reference stores 0 ('none') |
 | ↳ `strideIFAIL` | `integer` | Stride length for `IFAIL` |
 
 <details>
@@ -115,10 +115,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `w` | `Float64Array`<br><sub>length N</sub> | Eigenvalues (first M elements), grouped by block |
 | ↳ `strideW` | `integer` | Stride for w |
 | ↳ `offsetW` | `NonNegativeInteger` | Offset for w |
-| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | Block indices for eigenvalues |
+| `IBLOCK` | `Int32Array`<br><sub>length N</sub> | 0-based block number of each eigenvalue, as returned by `dstebz` (the reference's values are 1-based); nondecreasing; a negative value `~b` (an eigenvalue of block `b` that `dstebz` did not converge) matches no block |
 | ↳ `strideIBLOCK` | `integer` | Stride for IBLOCK |
 | ↳ `offsetIBLOCK` | `NonNegativeInteger` | Offset for IBLOCK |
-| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | Splitting points |
+| `ISPLIT` | `Int32Array`<br><sub>length N</sub> | 0-based index of the last row of each block, as returned by `dstebz` (the reference's values are 1-based) |
 | ↳ `strideISPLIT` | `integer` | Stride for ISPLIT |
 | ↳ `offsetISPLIT` | `NonNegativeInteger` | Offset for ISPLIT |
 | `Z` | `Float64Array`<br><sub>N × M</sub> | **out** · Output eigenvectors (N x M column-major) |
@@ -131,7 +131,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `IWORK` | `Int32Array`<br><sub>length ≥ N</sub> | **out** · Integer workspace of length N |
 | ↳ `strideIWork` | `integer` | Stride for IWORK |
 | ↳ `offsetIWork` | `NonNegativeInteger` | Offset for IWORK |
-| `IFAIL` | `Int32Array`<br><sub>length M</sub> | **out** · Output, indices of non-converged eigenvectors |
+| `IFAIL` | `Int32Array`<br><sub>length M</sub> | **out** · Output: the first `info` entries are the 0-based indices of the eigenvectors that failed to converge; every other entry of the first M is -1, where the reference stores 0 ('none') |
 | ↳ `strideIFAIL` | `integer` | Stride for IFAIL |
 | ↳ `offsetIFAIL` | `NonNegativeInteger` | Offset for IFAIL |
 
@@ -177,8 +177,8 @@ for `null`.
 | `e` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) subdiagonal elements of the tridiagonal matrix T, in elements 1 to N-1. |
 | `M` | `NonNegativeInteger` | The number of eigenvectors to be found. 0 <= M <= N.<br>Rejects `M < 0 \|\| M > N` |
 | `w` | `float64ndarray`<br><sub>length N</sub> | The first M elements of W contain the eigenvalues for which eigenvectors are to be computed. |
-| `IBLOCK` | `int32ndarray`<br><sub>length N</sub> | The submatrix indices associated with the corresponding eigenvalues in W (0-based). |
-| `ISPLIT` | `int32ndarray`<br><sub>length N</sub> | The splitting points, at which T breaks up into submatrices (0-based). |
+| `IBLOCK` | `int32ndarray`<br><sub>length N</sub> | 0-based block number of each eigenvalue, as returned by `dstebz` (the reference's values are 1-based); nondecreasing; a negative value `~b` (an eigenvalue of block `b` that `dstebz` did not converge) matches no block |
+| `ISPLIT` | `int32ndarray`<br><sub>length N</sub> | 0-based index of the last row of each block, as returned by `dstebz` (the reference's values are 1-based) |
 | `out` | `{Z: float64ndarray, IFAIL: int32ndarray}` | Output arrays to reuse (`Z`, `IFAIL`); each one absent is allocated<br>Optional. |
 
 <details>
@@ -220,6 +220,10 @@ The reference documents `INFO` as:
 
 -   `dstein()` corresponds to the reference LAPACK routine [`DSTEIN`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstein.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IBLOCK`, `ISPLIT` and `IFAIL` hold 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `IFAIL` to mean "none", the JS stores `-1`. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->
@@ -239,8 +243,8 @@ const e = new Float64Array( [ -1.0, -1.0, -1.0 ] );
 // Eigenvalues (e.g., as computed by dstebz with order 'block'), all in a single block:
 const M = 4;
 const w = new Float64Array( [ 0.38196601125010476, 1.381966011250105, 2.6180339887498945, 3.6180339887498945 ] );
-const IBLOCK = new Int32Array( [ 1, 1, 1, 1 ] );
-const ISPLIT = new Int32Array( [ 4, 0, 0, 0 ] );
+const IBLOCK = new Int32Array( [ 0, 0, 0, 0 ] ); // 0-based block number of each eigenvalue
+const ISPLIT = new Int32Array( [ 3, 0, 0, 0 ] ); // 0-based last row of each block
 const WORK = new Float64Array( 5 * N );
 const IWORK = new Int32Array( N );
 const IFAIL = new Int32Array( M );

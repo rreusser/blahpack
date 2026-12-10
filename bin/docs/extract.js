@@ -180,6 +180,61 @@ function expr( e ) {
 }
 
 /**
+* The README's divergence entry for 0-based indices (CONVENTIONS S12), from the spec's
+* `base` and `none` fields: every index the JS counts from 0 where the reference counts
+* from 1, and every "none" the JS writes as -1 where the reference writes 0. It goes
+* first under `### Known divergence from the reference implementation`, which it adds
+* when the module's own notes have none.
+*
+* @private
+* @param {string} notes - the module's `## Notes` (Markdown, may be empty)
+* @param {(Object|null)} spec - routine spec
+* @returns {string} notes with the entry
+*/
+function withIndexBaseNote( notes, spec ) {
+	const HEAD = '### Known divergence from the reference implementation';
+	const ps = spec ? spec.params.filter( ( p ) => p.base === 0 ) : [];
+	if ( ps.length === 0 ) {
+		return notes;
+	}
+	const list = ( xs ) => {
+		const names = xs.map( ( p ) => '`' + p.name + '`' );
+		return ( names.length < 2 ) ? names.join( '' ) : names.slice( 0, -1 ).join( ', ' ) + ' and ' + names[ names.length - 1 ];
+	};
+	const arrays = ps.filter( ( p ) => p.role !== 'scalar' && !p.positions );
+	const lasts = ps.filter( ( p ) => p.positions === 'last' );
+	const scalars = ps.filter( ( p ) => p.role === 'scalar' );
+	const nones = ps.filter( ( p ) => p.none !== void 0 );
+	const said = [];
+	if ( arrays.length ) {
+		said.push( list( arrays ) + ( arrays.length > 1 ? ' hold' : ' holds' ) + ' 0-based indices where the reference\'s are 1-based (one less than the reference\'s values).' );
+	}
+	if ( lasts.length ) {
+		said.push( 'The last entry of ' + list( lasts ) + ' is a 0-based index where the reference\'s is 1-based; its other entries are flags, as in the reference.' );
+	}
+	if ( scalars.length ) {
+		said.push( list( scalars ) + ( scalars.length > 1 ? ' are' : ' is' ) + ' 0-based where the reference\'s ' + ( scalars.length > 1 ? 'are' : 'is' ) + ' 1-based.' );
+	}
+	const blocks = ps.filter( ( p ) => p.blocks );
+	if ( blocks.length ) {
+		said.push( 'A negative entry of ' + list( blocks ) + ', which marks a 2-by-2 pivot block, is the reference\'s value unchanged: `~p` for the 0-based row `p` equals the reference\'s `-(p+1)`; only nonnegative entries are shifted.' );
+	}
+	if ( nones.length ) {
+		said.push( 'Where the reference stores 0 in ' + list( nones ) + ( nones.some( ( p ) => p.positions ) ? ' (in a position entry)' : '' ) + ' to mean "none", the JS stores `' + nones[ 0 ].none + '`.' );
+	}
+	if ( spec.returns && spec.returns.kind === 'info' ) {
+		said.push( 'The returned `info` keeps the reference\'s values, 1-based where it names a position.' );
+	}
+	const entry = '-   **0-based indices** (CONVENTIONS S12). ' + said.join( ' ' ) + ' The reference notes for each argument use the reference\'s 1-based indices.';
+	const at = notes.indexOf( HEAD );
+	if ( at < 0 ) {
+		return ( notes ? notes + '\n\n' : '' ) + HEAD + '\n\n' + entry;
+	}
+	const start = at + HEAD.length;
+	return notes.slice( 0, start ) + '\n\n' + entry + '\n' + notes.slice( start ).replace( /^\s*\n/, '' );
+}
+
+/**
 * Builds a human/agent-readable shape string from a spec parameter.
 *
 * @private
@@ -427,6 +482,7 @@ export function extractRoutine( pkg, name ) {
 		notes = description.slice( ni ).replace( /^## Notes\s*\n/, '' ).trim();
 		description = description.slice( 0, ni ).trim();
 	}
+	notes = withIndexBaseNote( notes, spec );
 	const summary = firstSentence( description );
 	const sp = H.summaryProblem({ description, 'tags': [] }, name );
 	if ( sp ) {

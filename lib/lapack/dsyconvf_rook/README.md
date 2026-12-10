@@ -30,7 +30,7 @@ dsyconvf_rook( order, uplo, way, N, A, LDA, e, strideE, IPIV, strideIPIV ) → i
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `e` | `Float64Array`<br><sub>length N</sub> | **in/out** · Input array |
 | ↳ `strideE` | `integer` | Stride length for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 
 <details>
@@ -123,7 +123,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `e` | `Float64Array`<br><sub>length N</sub> | **in/out** · Input array |
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `e` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Output array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Output array (0-based) |
 | ↳ `strideIPIV` | `integer` | Stride length for `IPIV` |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Starting index for `IPIV` |
 
@@ -207,7 +207,7 @@ for `null`.
 | `way` | `"convert" \| "revert"` | Specifies the operation type<br>One of `'convert'`, `'revert'`. |
 | `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `e` | `float64ndarray`<br><sub>length N</sub> | **in/out** · Input array |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Output array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Output array (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -287,6 +287,10 @@ The reference documents `INFO` as:
 -   `dsyconvf_rook()` corresponds to the reference LAPACK routine [`DSYCONVF_ROOK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dsyconvf_rook.f).
 -   `way` is one of `'convert'` or `'revert'`. `'convert'` extracts the off-diagonal of the block-diagonal factor `D` from a `dsytrf_rook` factorization into `e`, zeroes those positions in `A`, then applies the row/column interchanges. `'revert'` reverses the procedure.
 -   Rook pivoting encodes each 2-by-2 pivot block by making BOTH adjacent `IPIV` entries negative. Each entry describes an independent row interchange.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

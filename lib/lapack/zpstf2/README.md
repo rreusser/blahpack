@@ -96,7 +96,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for `A` |
-| `PIV` | `Int32Array`<br><sub>length N</sub> | **out** · Input array |
+| `PIV` | `Int32Array`<br><sub>length N</sub> | **out** · Input array (0-based) |
 | ↳ `stridePIV` | `integer` | Stride length for `PIV` |
 | ↳ `offsetPIV` | `NonNegativeInteger` | Starting index for `PIV` |
 | `RANK` | `Int32Array` | **out** · 1-element array; on exit, RANK[0] = computed rank |
@@ -191,6 +191,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zpstf2()` corresponds to the reference LAPACK routine [`ZPSTF2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zpstf2.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `PIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

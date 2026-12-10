@@ -26,7 +26,7 @@ dgetri( order, N, A, LDA, IPIV, strideIPIV, WORK ) → integer
 | `N` | `NonNegativeInteger` | Order of the matrix A<br>Requires `N ≥ 0` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array |
+| `IPIV` | `Int32Array`<br><sub>length N</sub> | Input array (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace (length >= max(1,N); N\*NB, with NB from `ilaenv`, enables the blocked path); if `null`, a workspace of optimal size is allocated |
 
@@ -110,7 +110,7 @@ for `null`.
 | Parameter | Type | Description |
 |---|---|---|
 | `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
-| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array |
+| `IPIV` | `int32ndarray`<br><sub>length N</sub> | Input array (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -146,6 +146,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dgetri()` corresponds to the reference LAPACK routine [`DGETRI`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetri.f).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -98,6 +98,7 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
 			"reference": "The pivot indices; for $1 \\le i \\le N$, row i of the matrix was interchanged with row `IPIV(i)`."
 		},
 		{

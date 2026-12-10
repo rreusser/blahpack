@@ -63,21 +63,21 @@ Tier 1, a full worked example:
 | Routine | Problem |
 |---|---|
 | `dgesv` ✓ | parabola through three points |
-| `dposv` | SPD system: spring network or normal equations |
-| `dgtsv` | 1D Poisson / steady heat, $-u'' = f$ |
-| `dptsv` | cubic-spline second derivatives |
-| `dgels` | least-squares polynomial fit |
+| `dposv` ✓ | SPD system: spring network or normal equations |
+| `dgtsv` ✓ | 1D Poisson / steady heat, $-u'' = f$ |
+| `dptsv` ✓ | cubic-spline second derivatives |
+| `dgels` ✓ | least-squares polynomial fit |
 | `dgetrf` | $PA = LU$; determinant from the diagonal and pivot sign |
-| `dpotrf` | $A = LL^\mathsf{T}$: SPD test, correlated Gaussian samples |
+| `dpotrf` ✓ | $A = LL^\mathsf{T}$: SPD test, correlated Gaussian samples |
 | `dgeqrf` + `dorgqr` | orthonormal basis of a column set |
 | `dgecon` | Hilbert matrix condition number |
-| `dsyev` | principal axes of a covariance matrix |
+| `dsyev` ✓ | principal axes of a covariance matrix |
 | `dstev` ✓ | string modes / discrete Laplacian |
-| `dsygv` | mass–spring modes, $Kx = \omega^2 Mx$ |
+| `dsygv` ✓ | mass–spring modes, $Kx = \omega^2 Mx$ |
 | `dgeev` | Markov chain stationary distribution; rotation's conjugate pair |
 | `dggev` ✓ | damped oscillator; massless limit, $\beta = 0$ |
 | `dgees` | Schur form $A = QTQ^\mathsf{T}$ |
-| `dgesvd` | low-rank approximation; numerical rank |
+| `dgesvd` ✓ | low-rank approximation; numerical rank |
 | `dsband`, `dsaupd`/`dseupd` | a few eigenvalues of a large sparse operator (layout API; the reverse-communication loop) |
 | `zgesv` | AC circuit with complex impedances |
 | `zheev` | Hermitian 2×2 (spin Hamiltonian) |

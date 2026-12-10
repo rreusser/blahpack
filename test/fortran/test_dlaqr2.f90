@@ -13,8 +13,8 @@ program test_dlaqr2
   double precision :: H0(MAXN, MAXN), SPK, SUBS
   integer(8) :: seed
   integer :: iwt, iwz, jw, kwtop
-  integer, parameter :: KEEP(19) = (/ 1, 2, 3, 4, 7, 8, 10, 11, 13, 22, 28, 63, &
-    64, 279, 416, 2629, 3565, 4729, 5969 /)
+  integer, parameter :: KEEP(22) = (/ 1, 2, 3, 4, 7, 8, 10, 11, 13, 22, 28, 63, &
+    64, 279, 416, 585, 2177, 2629, 3565, 4335, 4729, 5969 /)
 
   ! ---- Test 1: 6x6 upper Hessenberg, NW=3, expect deflation ----
   ! Zero every array first, so nothing printed comes from uninitialized
@@ -654,6 +654,10 @@ program test_dlaqr2
   ! cases in KEEP are run and printed (chosen from the first 6000 to cover
   ! sorting over 2-by-2 blocks, boundary deflation of complex pairs, the
   ! NH/NV slab chunks and every WANTT/WANTZ and deflation combination).
+  ! 585, 2177 and 4335 have small graded window subdiagonals: there the JS
+  ! dnrm2's reordered sum (one ulp, ticket 0133) grows to 1e-7 in H and Z
+  ! through DGEHRD (ticket 0169); the JS tests them bit for bit in the exact
+  ! mode (battery_dnrm2.json).
   seed = 20261209_8
   do icase = 1, KEEP(size(KEEP))
     N = 3 + int(lcg01() * 9.0d0)

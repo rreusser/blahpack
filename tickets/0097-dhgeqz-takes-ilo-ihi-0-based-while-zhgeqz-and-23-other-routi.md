@@ -1,9 +1,10 @@
 ---
 id: 0097
 title: Scalar index bases are unchecked; dhgeqz and dlaqr5 differ from their twins, and dlaqr5 from its own spec
-status: open
+status: resolved
 area: wrappers
 opened: 2026-11-25
+resolved: 2026-12-11
 ---
 
 ## Problem
@@ -37,3 +38,15 @@ This widens the problem. A scalar index's base is declared only by a spec overri
 ```bash
 node -e 'for(const r of ["dhgeqz","zhgeqz","dgghrd"]){const s=require("./spec/"+r+".json");console.log(r,s.params.filter(p=>/^I(LO|HI)$/.test(p.fortran)).map(p=>p.fortran+":"+(p.base??1)).join(" "))}'
 ```
+
+## Resolution
+
+Every routine named here now takes its scalar indices 1-based, as the reference and its twin do:
+
+- dhgeqz: ILO, IHI (base.js subtracts 1 at entry; dgges, dggev, dggevx no longer pass `ilo - 1`, `ihi - 1`). Its spec override is gone.
+- dtgex2 and ztgex2: J1. Both were 0-based in code; ztgex2's spec said 1-based, so the twins looked different only through dtgex2's override. dtgexc and ztgexc pass `here + 1`. dtgex2's override is gone.
+- dlaqr5: KTOP, KBOT, ILOZ, IHIZ. base.js no longer adds 1; dlaqr0 and dlaqr4 no longer subtract it. Its spec and main-form docs already said 1-based.
+
+`bin/twin-index-base.mjs --check` (CI, gate in bin/checks.json) fails when a d/z twin pair's shared parameters differ in spec `base`; on the old specs it reported dhgeqz ILO/IHI and dtgex2 J1.
+
+Not covered, ticket 0173: a check that a spec's declared base matches what base.js does. ztgex2 and dlaqr5 were wrong in exactly that way, and the twin check cannot see it.

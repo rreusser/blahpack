@@ -49,8 +49,7 @@
 			"position": 5,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in",
-			"base": 0
+			"intent": "in"
 		},
 		{
 			"name": "ihi",
@@ -59,8 +58,7 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
-			"reference": "`ILO` and `IHI` mark the rows and columns of H which are in Hessenberg form. It is assumed that A is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N. If $N > 0$, $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$; if $N = 0$, `ILO=1` and `IHI=0`.",
-			"base": 0
+			"reference": "`ILO` and `IHI` mark the rows and columns of H which are in Hessenberg form. It is assumed that A is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N. If $N > 0$, $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$; if $N = 0$, `ILO=1` and `IHI=0`."
 		},
 		{
 			"name": "H",
@@ -386,14 +384,5 @@
 	"untranslated": [
 		"check -15: local ILQ undefined on some path",
 		"check -17: local ILZ undefined on some path"
-	],
-	"overrides": [
-		{
-			"reason": "The JS API takes ILO and IHI 0-based (dgges, dggev and dggevx pass `ilo - 1`, `ihi - 1`; base.js indexes with them directly), unlike the 1-based ILO/IHI of the other routines.",
-			"set": {
-				"params.ILO.base": 0,
-				"params.IHI.base": 0
-			}
-		}
 	]
 }

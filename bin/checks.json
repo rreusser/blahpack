@@ -343,6 +343,9 @@
 			"kind": "part",
 			"of": "bin/value-mutants.mjs"
 		},
+		"bin/twin-index-base.mjs": {
+			"kind": "gate"
+		},
 		"bin/value-mutants.mjs": {
 			"kind": "gate"
 		},

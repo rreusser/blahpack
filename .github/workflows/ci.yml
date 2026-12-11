@@ -97,6 +97,8 @@ jobs:
         run: node bin/check-complex-scalars.mjs
       - name: "Every wrapper vector length matches the reference dimension, or has a recorded review (ticket 0068)"
         run: node bin/wrapper-lengths.mjs --check
+      - name: "A real routine and its complex twin index their shared arguments from the same base (ticket 0097)"
+        run: node bin/twin-index-base.mjs --check
       - name: No escape hatches (no continue-on-error, baselines, skips, disabled rules)
         run: npm run lint:escape-hatches
       - name: Run ESLint

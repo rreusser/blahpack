@@ -139,8 +139,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `wantz` | `boolean` | Whether the orthogonal Schur factor is being computed |
 | `kacc22` | `integer` | Computation mode (0, 1, or 2) for far-from-diagonal updates |
 | `N` | `NonNegativeInteger` | Order of the Hessenberg matrix H |
-| `ktop` | `integer` | 0-based index of first row/col of active block |
-| `kbot` | `integer` | 0-based index of last row/col of active block |
+| `ktop` | `integer` | 1-based index of first row/col of active block |
+| `kbot` | `integer` | 1-based index of last row/col of active block |
 | `nshfts` | `NonNegativeInteger` | Number of shifts (must be positive and even) |
 | `SR` | `Float64Array`<br><sub>length nshfts</sub> | **in/out** · Real parts of shifts, length nshfts |
 | ↳ `strideSR` | `integer` | Stride for SR |
@@ -152,8 +152,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideH1` | `integer` | Row stride for H |
 | ↳ `strideH2` | `integer` | Column stride for H |
 | ↳ `offsetH` | `NonNegativeInteger` | Offset for H |
-| `iloz` | `integer` | 0-based first row of Z to update |
-| `ihiz` | `NonNegativeInteger` | 0-based last row of Z to update |
+| `iloz` | `integer` | 1-based first row of Z to update |
+| `ihiz` | `NonNegativeInteger` | 1-based last row of Z to update |
 | `Z` | `Float64Array`<br><sub>N × ihiz</sub> | **in/out** · Orthogonal matrix, updated if wantz |
 | ↳ `strideZ1` | `integer` | Row stride for Z |
 | ↳ `strideZ2` | `integer` | Column stride for Z |
@@ -267,14 +267,14 @@ setIdentity( Z, N, 1 );
 // Active block rows/columns are 0-based (ktop = 0, kbot = N-1):
 
 // Using the standard interface (one multi-shift QR sweep):
-dlaqr5( 'column-major', true, true, 0, N, 0, N - 1, NSHFTS, SR, 1, SI, 1, H, N, 0, N - 1, Z, N, V, 3, U, NU, N, WV, N, N, WH, NU );
+dlaqr5( 'column-major', true, true, 0, N, 1, N, NSHFTS, SR, 1, SI, 1, H, N, 1, N, Z, N, V, 3, U, NU, N, WV, N, N, WH, NU );
 console.log( H );
 
 // Using the strided interface:
 H = new Float64Array( [ 6.5, 1.2, 0.0, 0.0, 0.0, 0.0, 1.0, 3.1, 1.8, 0.0, 0.0, 0.0, 1.6, -0.1, 4.2, -1.9, 0.0, 0.0, -0.9, 1.1, 1.2, 3.5, -2.0, 0.0, -1.2, 1.9, -0.8, 0.2, 0.8, 0.8, 1.6, -0.6, -1.4, -0.8, -2.0, 0.4 ] );
 Z = new Float64Array( N * N );
 setIdentity( Z, N, 1 );
-dlaqr5.strided( true, true, 0, N, 0, N - 1, NSHFTS, SR, 1, 0, SI, 1, 0, H, 1, N, 0, 0, N - 1, Z, 1, N, 0, V, 1, 3, 0, U, 1, NU, 0, N, WV, 1, N, 0, N, WH, 1, NU, 0 );
+dlaqr5.strided( true, true, 0, N, 1, N, NSHFTS, SR, 1, 0, SI, 1, 0, H, 1, N, 0, 1, N, Z, 1, N, 0, V, 1, 3, 0, U, 1, NU, 0, N, WV, 1, N, 0, N, WH, 1, NU, 0 );
 console.log( H );
 ```
 

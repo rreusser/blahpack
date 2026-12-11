@@ -161,8 +161,7 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
-			"reference": "The index to the first block (A11, B11). $1 \\le J_{1} \\le N$.",
-			"base": 0
+			"reference": "The index to the first block (A11, B11). $1 \\le J_{1} \\le N$."
 		},
 		{
 			"name": "n1",
@@ -239,13 +238,5 @@
 	],
 	"untranslated": [
 		"WORK.minLength: unknown identifier MAX"
-	],
-	"overrides": [
-		{
-			"reason": "The JS API takes J1 0-based (base.js indexes the diagonal with it directly, and dtgexc passes its 0-based block index).",
-			"set": {
-				"params.J1.base": 0
-			}
-		}
 	]
 }

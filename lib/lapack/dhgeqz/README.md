@@ -40,8 +40,8 @@ dhgeqz(
 | `compq` | `"none" \| "initialize" \| "update"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
 | `compz` | `"none" \| "initialize" \| "update"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
 | `N` | `NonNegativeInteger` | Number of columns<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (0-based).<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (0-based).<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (1-based).<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (1-based).<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `H` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H`<br>Requires `LDH ≥ N` |
 | `T` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
@@ -97,8 +97,8 @@ dhgeqz(
 - `TypeError` third argument must be one of the following: "initialize", "none", "update"
 - `TypeError` fourth argument must be one of the following: "initialize", "none", "update"
 - `RangeError` fifth argument must be a nonnegative integer
-- `RangeError` sixth argument is invalid (rejected when `( ilo + 1 ) < 1`)
-- `RangeError` seventh argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
+- `RangeError` sixth argument is invalid (rejected when `ilo < 1`)
+- `RangeError` seventh argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
 - `RangeError` ninth argument must be greater than or equal to `N`
 - `RangeError` eleventh argument must be greater than or equal to `N`
 - `RangeError` leading dimension arguments must be valid
@@ -131,8 +131,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `compq` | `"none" \| "initialize" \| "update"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
 | `compz` | `"none" \| "initialize" \| "update"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
 | `N` | `NonNegativeInteger` | Number of columns<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (0-based).<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (0-based).<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (1-based).<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (1-based).<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `H` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `strideH1` | `integer` | Stride of the first dimension of `H` |
 | ↳ `strideH2` | `integer` | Stride of the second dimension of `H` |
@@ -200,8 +200,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "initialize", "none", "update"
 - `TypeError` third argument must be one of the following: "initialize", "none", "update"
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1`)
-- `RangeError` sixth argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
+- `RangeError` fifth argument is invalid (rejected when `ilo < 1`)
+- `RangeError` sixth argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
 
 ### ndarray API
 
@@ -222,8 +222,8 @@ for `null`.
 | `job` | `"eigenvalues" \| "schur"` | Specifies the operation type<br>One of `'eigenvalues'`, `'schur'`. |
 | `compq` | `"none" \| "initialize" \| "update"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
 | `compz` | `"none" \| "initialize" \| "update"` | Specifies the operation type<br>One of `'initialize'`, `'none'`, `'update'`. |
-| `ilo` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (0-based).<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (0-based).<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (1-based).<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | ILO and IHI mark the rows and columns of H which are in Hessenberg form (1-based).<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `H` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `T` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
@@ -285,10 +285,6 @@ The reference documents `INFO` as:
 -   `H` must be in upper Hessenberg form and `T` must be in upper triangular form on entry.
 -   The function returns INFO: 0 on success, j+1 if the j-th eigenvalue failed to converge, N+1 or N+2 for unexpected failures.
 
-### Known divergence from the reference implementation
-
--   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
-
 </section>
 
 <!-- /.notes -->
@@ -310,7 +306,7 @@ const Q = new Float64Array( 4 );
 const Z = new Float64Array( 4 );
 const WORK = new Float64Array( 10 );
 
-const info = dhgeqz.strided( 'eigenvalues', 'none', 'none', 2, 0, 1, H, 2, 1, 0, T, 2, 1, 0, ALPHAR, 1, 0, ALPHAI, 1, 0, BETA, 1, 0, Q, 2, 1, 0, Z, 2, 1, 0, WORK, 1, 0 );
+const info = dhgeqz.strided( 'eigenvalues', 'none', 'none', 2, 1, 2, H, 2, 1, 0, T, 2, 1, 0, ALPHAR, 1, 0, ALPHAI, 1, 0, BETA, 1, 0, Q, 2, 1, 0, Z, 2, 1, 0, WORK, 1, 0 );
 
 console.log( 'info:', info ); // eslint-disable-line no-console
 console.log( 'ALPHAR:', ALPHAR ); // eslint-disable-line no-console

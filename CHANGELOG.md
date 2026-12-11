@@ -17,6 +17,16 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
+- **Breaking:** `dhgeqz`: `ilo` and `ihi` are now 1-based, as in the reference
+  and in `zhgeqz`, `dgghrd` and every other routine that takes them; they were
+  0-based. Add 1 to both in existing calls.
+- **Breaking:** `dtgex2`, `ztgex2`: `j1` is now 1-based, as in the reference;
+  it was 0-based. Add 1 to it in existing calls.
+- **Breaking:** `dlaqr5`: `ktop`, `kbot`, `iloz` and `ihiz` are now 1-based,
+  as in the reference and in `zlaqr5`. They were 0-based, even in the main
+  form, which documented them as 1-based: a call that followed its
+  documentation worked one row and column too far down. Add 1 to all four in
+  calls to the strided form.
 - **Breaking:** `dlasq5`: `tau` is now an in/out `Float64Array` of length 1,
   as in the reference, where it was a number. The routine sets `tau[ 0 ]`
   to 0 when the shift is negligible.

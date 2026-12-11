@@ -66,12 +66,6 @@
 		"dsptrf": {
 			"N === 0": "ok: pivot loop exits at once (K < 1 or K > N); nothing written (ticket 0099 audit)"
 		},
-		"dstevr": {
-			"( alleig || test ) && ieeeok === 1 && !wantz": "ok: DSTERF fast path, mirrors GO TO 10/30 (ticket 0099 audit)"
-		},
-		"dsyevr": {
-			"( alleig || ( indeig && il === 1 && iu === N ) ) && ieeeok === 1 && !wantz": "ok: DSTERF fast path, mirrors GO TO 10/30 (ticket 0099 audit)"
-		},
 		"dsygs2": {
 			"N === 0": "ok: only DO 1,N loops (ticket 0099 audit)"
 		},
@@ -146,9 +140,6 @@
 		},
 		"zgsvj1": {
 			"N === 0": "undefined: KBL = MIN(8,N) = 0: integer division by zero, SVA(0) written (ticket 0099 audit)"
-		},
-		"zheevr": {
-			"( alleig || ( indeig && il === 1 && iu === N ) ) && ieeeok === 1 && !wantz": "ok: DSTERF fast path, mirrors GO TO 10/30 (ticket 0099 audit)"
 		},
 		"zhegs2": {
 			"N === 0": "ok: only DO 1,N loops (ticket 0099 audit)"

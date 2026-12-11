@@ -62,10 +62,6 @@ var SOURCE_RULES = {
 	// bit for bit, signed zeros included; ticket 0149).
 	'no-local-complex-sqrt': 'error',
 
-	// Every LOG goes through util.log (correctly rounded; libm's log but for
-	// near ties), not Math.log, which misses log( 3 ) (ticket 0172).
-	'no-math-log': 'error',
-
 	// Index arrays directly, not through small stride-arithmetic helpers, which
 	// crowd out V8's inlining in hot loops (X10, ticket 0164).
 	'no-index-accessor': 'error',

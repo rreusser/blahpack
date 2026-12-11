@@ -88,4 +88,30 @@ exact fixture tests guard those lines. Every fixed site has one.
 - Complex arithmetic inside a real statement other than through the intrinsics
   it knows (`DBLE`, `DIMAG`, `ABS`, ...).
 - Division and libm calls. Complex division goes through `cmplx.divTo`, and
-  complex `ABS` through `util.hypot` (tickets 0143, 0150).
+  complex `ABS` through `util.hypot` (tickets 0143, 0150). Elementary
+  functions are not matched: see below.
+
+## Elementary functions differ in the last bit
+
+Fortran's `LOG`, `LOG10`, `SIN`, `COS`, `ATAN2`, `EXP` and `**` with a
+real exponent call the platform's libm. The translations call JavaScript's
+`Math.log`, `Math.sin`, ... instead, and do not try to reproduce libm. Neither
+is correctly rounded, and neither is more accurate in any way that matters: the
+two round differently in the last bit for a few percent of arguments. Measured
+against gfortran on macOS (the platform that generates the fixtures), 200,000
+arguments each: `Math.atan2` differs for 18%, `Math.cos` 4.8%, `Math.sin` 4.3%,
+`Math.log` and `Math.log10` 2% (`log( 3 )` among them), `Math.pow` for none
+(ticket 0172). Reproducing libm would buy bit-identical results and nothing
+else, at the cost of a numerical library to maintain, so it is not done.
+
+So a value derived from an elementary function can differ from the reference
+in the last bits: dlarre's error bounds (`RTOL = LOG( DBLE( IN ) )*4*EPS`),
+dorbdb's and zunbdb's angles (`ATAN2`), the normal deviates of dlarnv and
+zlarnv (`LOG`, `COS`), dggbal's scaling exponents (`LOG10`). A test that
+compares such a field with a fixture allows a few ulps there, and says why with
+a reference to this section. Everything else is still compared bit for bit.
+
+This is about elementary functions only. Arithmetic that gfortran expands
+inline is matched: evaluation order (above), complex division and modulus,
+`X**N` for an integer `N` (`util.powi`, libgcc's `__powidf2`), mixed
+real/complex arithmetic (C6).

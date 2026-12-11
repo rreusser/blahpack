@@ -43,7 +43,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ihi",
@@ -53,7 +53,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "It is assumed that H is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N and, if $\\mathrm{ILO} > 1$, `H(ILO,ILO-1)` is zero. `ILO` and `IHI` are normally set by a previous call to DGEBAL, and then passed to DGEHRD when the matrix output by DGEBAL is reduced to Hessenberg form. Otherwise, `ILO` and `IHI` should be set to 1 and N, respectively. If $N > 0$, then $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$. If $N = 0$, then `ILO = 1` and `IHI = 0`."
 		},
 		{
@@ -101,7 +101,7 @@
 			],
 			"length": {
 				"fortran": "IHI",
-				"js": "ihi"
+				"js": "( ihi + 1 )"
 			},
 			"workDependent": "the QR iteration's path depends on LWORK (AED window <= LWORK/2, shifts <= 2*LWORK/3), as the reference's does; with 1 or 2 elements it makes no progress (INFO > 0)"
 		},
@@ -117,7 +117,7 @@
 			],
 			"length": {
 				"fortran": "IHI",
-				"js": "ihi"
+				"js": "( ihi + 1 )"
 			},
 			"reference": "The real and imaginary parts, respectively, of the computed eigenvalues of `H(ILO:IHI,ILO:IHI)` are stored in `WR(ILO:IHI)` and `WI(ILO:IHI)`. If two eigenvalues are computed as a complex conjugate pair, they are stored in consecutive elements of `WR` and `WI`, say the i-th and (i+1)th, with $\\mathrm{WI}(i) > 0$ and $\\mathrm{WI}(i+1) < 0$. If `WANTT` is .TRUE., then the eigenvalues are stored in the same order as on the diagonal of the Schur form returned in H, with `WR(i) = H(i,i)` and, if `H(i:i+1,i:i+1)` is a 2-by-2 diagonal block, `WI(i) = sqrt(-H(i+1,i)*H(i,i+1))` and `WI(i+1) = -WI(i)`.",
 			"workDependent": "the QR iteration's path depends on LWORK (AED window <= LWORK/2, shifts <= 2*LWORK/3), as the reference's does; with 1 or 2 elements it makes no progress (INFO > 0)"
@@ -130,7 +130,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ihiz",
@@ -140,7 +140,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \\le \\mathrm{ILOZ} \\le \\mathrm{ILO}$; $\\mathrm{IHI} \\le \\mathrm{IHIZ} \\le N$."
 		},
 		{
@@ -157,11 +157,11 @@
 			"ld": "LDZ",
 			"rows": {
 				"fortran": "IHIZ",
-				"js": "ihiz"
+				"js": "( ihiz + 1 )"
 			},
 			"cols": {
 				"fortran": "IHI",
-				"js": "ihi"
+				"js": "( ihi + 1 )"
 			},
 			"reference": "If `WANTZ` is .FALSE., then Z is not referenced. If `WANTZ` is .TRUE., then `Z(ILO:IHI,ILOZ:IHIZ)` is replaced by $Z(\\mathrm{ILO}:\\mathrm{IHI},\\mathrm{ILOZ}:\\mathrm{IHIZ}) \\, U$ where U is the orthogonal Schur factor of `H(ILO:IHI,ILO:IHI)`. (The output value of Z when $\\mathrm{INFO} > 0$ is given under the description of `INFO` below.)",
 			"workDependent": "the QR iteration's path depends on LWORK (AED window <= LWORK/2, shifts <= 2*LWORK/3), as the reference's does; with 1 or 2 elements it makes no progress (INFO > 0)"

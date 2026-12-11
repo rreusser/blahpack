@@ -45,20 +45,20 @@ dlaqr2(
 | `wantt` | `boolean` | If `true`, then the Hessenberg matrix H is fully updated so that the quasi-triangular Schur factor may be computed (in cooperation with the calling subroutine). |
 | `wantz` | `boolean` | If `true`, then the orthogonal matrix Z is updated so so that the orthogonal Schur factor may be computed (in cooperation with the calling subroutine). |
 | `N` | `NonNegativeInteger` | The order of the matrix H and (if WANTZ is `true`) the order of the orthogonal matrix Z. |
-| `ktop` | `integer` | It is assumed that either KTOP = 1 or H(KTOP,KTOP-1)=0. |
-| `kbot` | `NonNegativeInteger` | It is assumed without a check that either KBOT = N or H(KBOT+1,KBOT)=0. |
+| `ktop` | `integer` | It is assumed that either KTOP = 1 or H(KTOP,KTOP-1)=0 (0-based). |
+| `kbot` | `NonNegativeInteger` | It is assumed without a check that either KBOT = N or H(KBOT+1,KBOT)=0 (0-based). |
 | `nw` | `NonNegativeInteger` | Deflation window size. 1 <= NW <= (KBOT-KTOP+1). |
 | `H` | `Float64Array`<br><sub>? × N</sub> | **in/out** · On input the initial N-by-N section of H stores the Hessenberg matrix undergoing aggressive early deflation. |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H` |
-| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= IHIZ <= N. |
-| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= IHIZ <= N. |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ihiz < N (0-based). |
+| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ihiz < N (0-based). |
 | `Z` | `Float64Array`<br><sub>? × N</sub> | **in/out** · IF WANTZ is `true`, then on output, the orthogonal similarity transformation mentioned above has been accumulated into Z(ILOZ:IHIZ,ILOZ:IHIZ) from the right. |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
 | `ns` | `Int32Array` | **out** · Output (length-1 array): the number of unconverged (ie approximate) eigenvalues returned in SR and SI that may be used as shifts by the calling subroutine |
 | `nd` | `Int32Array` | **out** · Output (length-1 array): the number of converged eigenvalues uncovered by this subroutine |
-| `SR` | `Float64Array`<br><sub>length kbot</sub> | **out** · On output, the real and imaginary parts of approximate eigenvalues that may be used for shifts are stored in SR(KBOT-ND-NS+1) through SR(KBOT-ND) and SI(KBOT-ND-NS+1) through SI(KBOT-ND), respectively. |
+| `SR` | `Float64Array`<br><sub>length (kbot + 1)</sub> | **out** · On output, the real and imaginary parts of approximate eigenvalues that may be used for shifts are stored in SR(KBOT-ND-NS+1) through SR(KBOT-ND) and SI(KBOT-ND-NS+1) through SI(KBOT-ND), respectively. |
 | ↳ `strideSR` | `integer` | Stride length for `SR` |
-| `SI` | `Float64Array`<br><sub>length kbot</sub> | **out** · On output, the real and imaginary parts of approximate eigenvalues that may be used for shifts are stored in SR(KBOT-ND-NS+1) through SR(KBOT-ND) and SI(KBOT-ND-NS+1) through SI(KBOT-ND), respectively. |
+| `SI` | `Float64Array`<br><sub>length (kbot + 1)</sub> | **out** · On output, the real and imaginary parts of approximate eigenvalues that may be used for shifts are stored in SR(KBOT-ND-NS+1) through SR(KBOT-ND) and SI(KBOT-ND-NS+1) through SI(KBOT-ND), respectively. |
 | ↳ `strideSI` | `integer` | Stride length for `SI` |
 | `V` | `Float64Array`<br><sub>? × nw</sub> | **out** · An NW-by-NW work array. |
 | ↳ `LDV` | `PositiveInteger` | Leading dimension of `V` |
@@ -134,7 +134,7 @@ Performs aggressive early deflation on an upper Hessenberg matrix.
 DLAQR2 is the non-recursive version. It always uses DLAHQR for the
 eigenvalue computation of the deflation window.
 
-Note: KTOP and KBOT are 1-based (Fortran convention).
+Note: KTOP and KBOT are 0-based.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 
@@ -143,25 +143,25 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `wantt` | `boolean` | If true, fully update H for Schur form |
 | `wantz` | `boolean` | If true, accumulate transformations in Z |
 | `N` | `NonNegativeInteger` | Order of matrix H |
-| `ktop` | `integer` | Top of the active block (1-based) |
-| `kbot` | `NonNegativeInteger` | Bottom of the active block (1-based) |
+| `ktop` | `integer` | Top of the active block (0-based) |
+| `kbot` | `NonNegativeInteger` | Bottom of the active block (0-based) |
 | `nw` | `NonNegativeInteger` | Deflation window size |
 | `H` | `Float64Array`<br><sub>? × N</sub> | **in/out** · Upper Hessenberg matrix |
 | ↳ `strideH1` | `integer` | Stride of first dim of H |
 | ↳ `strideH2` | `integer` | Stride of second dim of H |
 | ↳ `offsetH` | `NonNegativeInteger` | Starting index for H |
-| `iloz` | `integer` | First row of Z to update (1-based) |
-| `ihiz` | `integer` | Last row of Z to update (1-based) |
+| `iloz` | `integer` | First row of Z to update (0-based) |
+| `ihiz` | `integer` | Last row of Z to update (0-based) |
 | `Z` | `Float64Array`<br><sub>? × N</sub> | **in/out** · Orthogonal matrix |
 | ↳ `strideZ1` | `integer` | Stride of first dim of Z |
 | ↳ `strideZ2` | `integer` | Stride of second dim of Z |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for Z |
 | `ns` | `Int32Array` | **out** · Output (length-1 array): the number of unconverged (ie approximate) eigenvalues returned in SR and SI that may be used as shifts by the calling subroutine |
 | `nd` | `Int32Array` | **out** · Output (length-1 array): the number of converged eigenvalues uncovered by this subroutine |
-| `SR` | `Float64Array`<br><sub>length kbot</sub> | **out** · Real parts of eigenvalues/shifts (output) |
+| `SR` | `Float64Array`<br><sub>length (kbot + 1)</sub> | **out** · Real parts of eigenvalues/shifts (output) |
 | ↳ `strideSR` | `integer` | Stride for SR |
 | ↳ `offsetSR` | `NonNegativeInteger` | Starting index for SR |
-| `SI` | `Float64Array`<br><sub>length kbot</sub> | **out** · Imaginary parts of eigenvalues/shifts (output) |
+| `SI` | `Float64Array`<br><sub>length (kbot + 1)</sub> | **out** · Imaginary parts of eigenvalues/shifts (output) |
 | ↳ `strideSI` | `integer` | Stride for SI |
 | ↳ `offsetSI` | `NonNegativeInteger` | Starting index for SI |
 | `V` | `Float64Array`<br><sub>? × nw</sub> | **out** · NW-by-NW workspace matrix |
@@ -215,7 +215,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `dlaqr2()` corresponds to the reference LAPACK routine [`DLAQR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqr2.f).
--   **1-based index arguments.** `ktop`, `kbot`, `iloz` and `ihiz` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ktop`, `kbot`, `iloz` and `ihiz` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -269,7 +272,7 @@ WV = new Float64Array( N * NW );
 WORK = new Float64Array( 2 * N * N );
 
 // Using the standard interface:
-dlaqr2( 'column-major', true, true, N, 1, N, NW, H, N, 1, N, Z, N, ns, nd, SR, 1, SI, 1, V, NW, NW, T, NW, N, WV, N, WORK );
+dlaqr2( 'column-major', true, true, N, 0, N - 1, NW, H, N, 0, N - 1, Z, N, ns, nd, SR, 1, SI, 1, V, NW, NW, T, NW, N, WV, N, WORK );
 console.log( 'ns = %d, nd = %d', ns[ 0 ], nd[ 0 ] );
 console.log( SR );
 console.log( SI );
@@ -284,7 +287,7 @@ V = new Float64Array( NW * NW );
 T = new Float64Array( NW * NW );
 WV = new Float64Array( N * NW );
 WORK = new Float64Array( 2 * N * N );
-dlaqr2.strided( true, true, N, 1, N, NW, H, 1, N, 0, 1, N, Z, 1, N, 0, ns, nd, SR, 1, 0, SI, 1, 0, V, 1, NW, 0, NW, T, 1, NW, 0, N, WV, 1, N, 0, WORK, 1, 0 );
+dlaqr2.strided( true, true, N, 0, N - 1, NW, H, 1, N, 0, 0, N - 1, Z, 1, N, 0, ns, nd, SR, 1, 0, SI, 1, 0, V, 1, NW, 0, NW, T, 1, NW, 0, N, WV, 1, N, 0, WORK, 1, 0 );
 console.log( 'ns = %d, nd = %d', ns[ 0 ], nd[ 0 ] );
 console.log( SR );
 console.log( SI );

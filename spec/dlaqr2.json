@@ -43,7 +43,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "It is assumed that either `KTOP = 1` or $H(\\mathrm{KTOP},\\mathrm{KTOP}-1)=0$. `KBOT` and `KTOP` together determine an isolated block along the diagonal of the Hessenberg matrix."
 		},
 		{
@@ -54,7 +54,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "It is assumed without a check that either `KBOT = N` or $H(\\mathrm{KBOT}+1,\\mathrm{KBOT})=0$. `KBOT` and `KTOP` together determine an isolated block along the diagonal of the Hessenberg matrix."
 		},
 		{
@@ -103,7 +103,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ihiz",
@@ -113,7 +113,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \\le \\mathrm{ILOZ} \\le \\mathrm{IHIZ} \\le N$."
 		},
 		{
@@ -175,7 +175,7 @@
 			],
 			"length": {
 				"fortran": "KBOT",
-				"js": "kbot"
+				"js": "( kbot + 1 )"
 			}
 		},
 		{
@@ -190,7 +190,7 @@
 			],
 			"length": {
 				"fortran": "KBOT",
-				"js": "kbot"
+				"js": "( kbot + 1 )"
 			},
 			"reference": "On output, the real and imaginary parts of approximate eigenvalues that may be used for shifts are stored in `SR(KBOT-ND-NS+1)` through `SR(KBOT-ND)` and `SI(KBOT-ND-NS+1)` through `SI(KBOT-ND)`, respectively. The real and imaginary parts of converged eigenvalues are stored in `SR(KBOT-ND+1)` through `SR(KBOT)` and `SI(KBOT-ND+1)` through `SI(KBOT)`, respectively."
 		},

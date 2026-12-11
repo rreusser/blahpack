@@ -317,7 +317,7 @@ test( 'replay null-work/min-work: a routine that does more work with more worksp
 		Z[ i + ( i * N ) ] = 1.0;
 	}
 	const v = ( x ) => ( { 'v': x } );
-	const rec = [ v( true ), v( true ), v( N ), v( 1 ), v( N ), { 't': H }, v( 1 ), v( N ), v( 0 ), { 't': new Float64Array( N ) }, v( 1 ), v( 0 ), { 't': new Float64Array( N ) }, v( 1 ), v( 0 ), v( 1 ), v( N ), { 't': Z }, v( 1 ), v( N ), v( 0 ), { 't': new Float64Array( 1 ) }, v( 1 ), v( 0 ) ];
+	const rec = [ v( true ), v( true ), v( N ), v( 0 ), v( N - 1 ), { 't': H }, v( 1 ), v( N ), v( 0 ), { 't': new Float64Array( N ) }, v( 1 ), v( 0 ), { 't': new Float64Array( N ) }, v( 1 ), v( 0 ), v( 0 ), v( N - 1 ), { 't': Z }, v( 1 ), v( N ), v( 0 ), { 't': new Float64Array( 1 ) }, v( 1 ), v( 0 ) ];
 	const here = path.dirname( fileURLToPath( import.meta.url ) );
 	const r = await replayModule( path.join( here, '..', '..', 'lib', 'lapack', 'dlaqr0' ), { 'probe': false, 'recs': [ rec ], 'budgetFloorMs': 50 } );
 	assert.equal( r.replayed, 1 );

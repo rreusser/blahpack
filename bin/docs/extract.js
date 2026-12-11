@@ -219,7 +219,7 @@ function withIndexBaseNote( notes, spec ) {
 		said.push( list( arrays ) + ( arrays.length > 1 ? ' hold' : ' holds' ) + ' 0-based indices where the reference\'s are 1-based (one less than the reference\'s values).' );
 	}
 	if ( perms.length ) {
-		said.push( 'The entries of ' + list( perms ) + ' outside `ilo`..`ihi` are 0-based row or column indices where the reference\'s are 1-based (one less than the reference\'s values); the entries inside are scale factors, as in the reference.' );
+		said.push( 'The entries of ' + list( perms ) + ' outside `ilo`..`ihi` are 0-based row or column indices where the reference\'s are 1-based (one less than the reference\'s values); the entries inside are scale factors, as in the reference.' + ( /^[dz]ge(bal|evx)$/.test( spec.routine ) ? ' When permuting isolates every eigenvalue (`ilo` = `ihi` = 0 on return), the first entry is a permutation entry too: 0, where the reference\'s is 1.' : '' ) );
 	}
 	if ( lasts.length ) {
 		said.push( 'The last entry of ' + list( lasts ) + ' is a 0-based index where the reference\'s is 1-based; its other entries are flags, as in the reference.' );

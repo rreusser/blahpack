@@ -24,8 +24,8 @@ dgehd2( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK ) → integer
 |---|---|---|
 | `order` | `Layout` | Storage layout ('row-major' or 'column-major') |
 | `N` | `NonNegativeInteger` | Number of columns<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | It is assumed that A is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | It is assumed that A is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | It is assumed that A is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | It is assumed that A is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `TAU` | `Float64Array`<br><sub>length N - 1</sub> | **out** · Input array |
@@ -48,8 +48,8 @@ dgehd2( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK ) → integer
 
 - `TypeError` first argument must be a valid order
 - `RangeError` second argument must be a nonnegative integer
-- `RangeError` third argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` fourth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` third argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` fourth argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )`
 
 ### Strided API
@@ -71,8 +71,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Number of columns<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | It is assumed that A is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | It is assumed that A is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | It is assumed that A is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | It is assumed that A is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
@@ -99,8 +99,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
-- `RangeError` second argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` third argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` second argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` third argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 
 ### ndarray API
 
@@ -118,8 +118,8 @@ for `null`.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `ilo` | `integer` | It is assumed that A is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | It is assumed that A is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | It is assumed that A is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | It is assumed that A is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `out` | `{TAU: float64ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
 
@@ -156,7 +156,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dgehd2()` corresponds to the reference LAPACK routine [`DGEHD2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgehd2.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -180,12 +183,12 @@ const TAU = discreteUniform( N, -10, 10, opts );
 const WORK = new Float64Array( N );
 
 // Using the standard interface:
-let out = dgehd2( 'row-major', N, 1, N, A, N, TAU, 1, null );
+let out = dgehd2( 'row-major', N, 0, N - 1, A, N, TAU, 1, null );
 console.log( out );
 
 // Using the strided interface:
 A = discreteUniform( N * N, -10, 10, opts );
-out = dgehd2.strided( N, 1, N, A, N, 1, 0, TAU, 1, 0, WORK, 1, 0 );
+out = dgehd2.strided( N, 0, N - 1, A, N, 1, 0, TAU, 1, 0, WORK, 1, 0 );
 console.log( out );
 ```
 

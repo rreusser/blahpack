@@ -37,15 +37,15 @@ zlaqr0(
 | `wantt` | `boolean` | Whether the full Schur form T is required |
 | `wantz` | `boolean` | Whether the Schur vectors Z are required |
 | `N` | `NonNegativeInteger` | Order of the matrix H |
-| `ilo` | `integer` | Lower index of the active submatrix (1-based) |
-| `ihi` | `NonNegativeInteger` | Upper index of the active submatrix (1-based) |
+| `ilo` | `integer` | Lower index of the active submatrix (0-based) |
+| `ihi` | `NonNegativeInteger` | Upper index of the active submatrix (0-based) |
 | `H` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix; overwritten |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H` |
 | `w` | `Complex128Array`<br><sub>length N</sub> | **out** · Output eigenvalues (length `N`) |
 | ↳ `strideW` | `integer` | `w` stride length |
-| `iloz` | `integer` | Lower row index for accumulating Z (1-based) |
-| `ihiz` | `integer` | Upper row index for accumulating Z (1-based) |
-| `Z` | `Complex128Array`<br><sub>ihiz × ihi</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
+| `iloz` | `integer` | Lower row index for accumulating Z (0-based) |
+| `ihiz` | `integer` | Upper row index for accumulating Z (0-based) |
+| `Z` | `Complex128Array`<br><sub>((ihiz + 1)) × ((ihi + 1))</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
 | `WORK` | `Complex128Array \| null`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace of at least `1` element (the reference's effective minimum: it documents `max(1,N)` but neither checks nor needs it, as it caps the deflation window at `LWORK/2` and the shift count at `2*LWORK/3`; with only a few elements it may not converge and returns `info > 0`, as the reference does), or `null` to allocate the reference's optimum (`max( 3*NSR/2, LWKOPT of ZLAQR3 for the window NWR+1 )`) |
 
@@ -99,8 +99,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `wantt` | `boolean` | = `true` : the full Schur form T is required; = `false`: only eigenvalues are required. |
 | `wantz` | `boolean` | = `true` : the matrix of Schur vectors Z is required; = `false`: Schur vectors are not required. |
 | `N` | `NonNegativeInteger` | Number of columns |
-| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N and, if ILO > 1, H(ILO,ILO-1) is zero. |
-| `ihi` | `NonNegativeInteger` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N and, if ILO > 1, H(ILO,ILO-1) is zero. |
+| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 and, if ilo > 0, H(ilo,ilo-1) is zero (0-based). |
+| `ihi` | `NonNegativeInteger` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 and, if ilo > 0, H(ilo,ilo-1) is zero (0-based). |
 | `H` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `strideH1` | `integer` | Stride of the first dimension of `H` |
 | ↳ `strideH2` | `integer` | Stride of the second dimension of `H` |
@@ -108,9 +108,9 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `w` | `Complex128Array`<br><sub>length N</sub> | **out** · Input array |
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | ↳ `offsetW` | `NonNegativeInteger` | Starting index for `w` |
-| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
-| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
-| `Z` | `Complex128Array`<br><sub>ihiz × ihi</sub> | **in/out** · Input matrix |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
+| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
+| `Z` | `Complex128Array`<br><sub>((ihiz + 1)) × ((ihi + 1))</sub> | **in/out** · Input matrix |
 | ↳ `strideZ1` | `integer` | Stride of the first dimension of `Z` |
 | ↳ `strideZ2` | `integer` | Stride of the second dimension of `Z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `Z` |
@@ -144,7 +144,7 @@ Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); 
 ```js
 import zlaqr0Nd from '@rreusser/blahpack/lapack/zlaqr0/ndarray';
 
-zlaqr0Nd( wantt, wantz, ilo, H, iloz, ihiz, Z, out ) → {info: integer, w: complex128ndarray}
+zlaqr0Nd( wantt, wantz, ilo, ihi, H, iloz, ihiz, Z, out ) → {info: integer, w: complex128ndarray}
 ```
 
 Dimensions are read from the arrays' shapes, strides and offsets are each
@@ -155,11 +155,12 @@ for `null`.
 |---|---|---|
 | `wantt` | `boolean` | Whether the full Schur form T is required |
 | `wantz` | `boolean` | Whether the Schur vectors Z are required |
-| `ilo` | `integer` | Lower index of the active submatrix (1-based) |
+| `ilo` | `integer` | Lower index of the active submatrix (0-based) |
+| `ihi` | `NonNegativeInteger` | Upper index of the active submatrix (0-based) |
 | `H` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix; overwritten |
-| `iloz` | `integer` | Lower row index for accumulating Z (1-based) |
-| `ihiz` | `integer` | Upper row index for accumulating Z (1-based) |
-| `Z` | `complex128ndarray`<br><sub>ihiz × ihi</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
+| `iloz` | `integer` | Lower row index for accumulating Z (0-based) |
+| `ihiz` | `integer` | Upper row index for accumulating Z (0-based) |
+| `Z` | `complex128ndarray`<br><sub>((ihiz + 1)) × ((ihi + 1))</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
 | `out` | `{w: complex128ndarray}` | Output arrays to reuse (`w`); each one absent is allocated<br>Optional. |
 
 <details>
@@ -167,6 +168,7 @@ for `null`.
 
 - `wantt`: = .TRUE. : the full Schur form T is required; = .FALSE.: only eigenvalues are required.
 - `wantz`: = .TRUE. : the matrix of Schur vectors Z is required; = .FALSE.: Schur vectors are not required.
+- `ihi`: It is assumed that H is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N and, if $\mathrm{ILO} > 1$, `H(ILO,ILO-1)` is zero. `ILO` and `IHI` are normally set by a previous call to ZGEBAL, and then passed to ZGEHRD when the matrix output by ZGEBAL is reduced to Hessenberg form. Otherwise, `ILO` and `IHI` should be set to 1 and N, respectively. If $N > 0$, then $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$. If $N = 0$, then `ILO = 1` and `IHI = 0`.
 - `H`: On entry, the upper Hessenberg matrix H. On exit, if `INFO = 0` and `WANTT` is .TRUE., then H contains the upper triangular matrix T from the Schur decomposition (the Schur form). If `INFO = 0` and WANT is .FALSE., then the contents of H are unspecified on exit. (The output value of H when $\mathrm{INFO} > 0$ is given under the description of `INFO` below.)
 
   This subroutine may explicitly set $H(i,j) = 0$ for $i > j$ and $j = 1$, 2, ... `ILO`-1 or $j = \mathrm{IHI}+1$, `IHI`+2, ... N.
@@ -218,7 +220,10 @@ If $\mathrm{INFO} > 0$ and `WANTZ` is .FALSE., then Z is not accessed.
 ## Notes
 
 -   `zlaqr0()` corresponds to the reference LAPACK routine [`ZLAQR0`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqr0.f).
--   **1-based index arguments.** `ilo`, `ihi`, `iloz` and `ihiz` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo`, `ihi`, `iloz` and `ihiz` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -257,7 +262,7 @@ let WORK = new Complex128Array( N );
 setIdentity( reinterpret( Z, 0 ), 2 );
 
 // Using the standard interface (Schur form and Schur vectors):
-let info = zlaqr0( 'column-major', true, true, N, 1, N, H, N, w, 1, 1, N, Z, N, WORK );
+let info = zlaqr0( 'column-major', true, true, N, 0, N - 1, H, N, w, 1, 0, N - 1, Z, N, WORK );
 console.log( info );
 console.log( reinterpret( w, 0 ) );
 
@@ -267,7 +272,7 @@ Z = new Complex128Array( N * N );
 w = new Complex128Array( N );
 WORK = new Complex128Array( N );
 setIdentity( reinterpret( Z, 0 ), 2 );
-info = zlaqr0.strided( true, true, N, 1, N, H, 1, N, 0, w, 1, 0, 1, N, Z, 1, N, 0, WORK, 1, 0 );
+info = zlaqr0.strided( true, true, N, 0, N - 1, H, 1, N, 0, w, 1, 0, 0, N - 1, Z, 1, N, 0, WORK, 1, 0 );
 console.log( info );
 console.log( reinterpret( w, 0 ) );
 ```

@@ -71,7 +71,7 @@ Prefer passing caller-owned buffers for batched use.
 | `VR` | `Float64Array`<br><sub>N × N</sub> | **out** · Output: right eigenvectors (N x N) |
 | ↳ `LDVR` | `PositiveInteger` | Leading dimension of VR<br>Rejects `ldvr < 1 \|\| ((jobvr === 'compute-vectors') && ldvr < N)` |
 | `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 0,...,ilo-1 or i = ihi+1,...,N-1 (0-based) |
 | `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
 | `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
@@ -239,7 +239,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideVR2` | `integer` | Second dimension stride of VL |
 | ↳ `offsetVR` | `NonNegativeInteger` | Offset for VR |
 | `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 0,...,ilo-1 or i = ihi+1,...,N-1 (0-based) |
 | `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
 | ↳ `offsetLSCALE` | `NonNegativeInteger` | Offset for LSCALE |

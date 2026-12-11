@@ -77,12 +77,13 @@ var INDEX_SCALARS = {
 	'K': /^([dz]laqz2|zlaqz1)$/
 };
 // Real arrays that hold permutation indices in some entries (S12): the
-// balancing routines store a row or column index in each LSCALE/RSCALE entry
+// balancing routines store a row or column index in each (L|R)SCALE entry
 // outside ILO..IHI and a scale factor inside it. The JS stores those indices
 // 0-based. Routine pattern per name; `positions: 'permutation'` in the spec.
 var FLOAT_POSITIONS = {
 	'LSCALE': /^[dz]gg(bal|bak|evx)$/,
-	'RSCALE': /^[dz]gg(bal|bak|evx)$/
+	'RSCALE': /^[dz]gg(bal|bak|evx)$/,
+	'SCALE': /^[dz]ge(bal|bak|evx)$/
 };
 var PENDING = null;
 
@@ -824,6 +825,25 @@ function build( routine, sig, facts, options ) {
 			});
 		}
 		return hit;
+	}
+
+	// Pass 3b: a shape the reference writes with a scalar index (WR(IHI),
+	// Z(LDZ,IHIZ), SR(KBOT)) counts the reference's 1-based value. The JS takes
+	// that index 0-based (S12), so the JS extent is the index plus one.
+	var zeroIdx = params.filter( function f( p ) {
+		return p.index === true && p.base === 0 && !p.dims;
+	}).map( function m( p ) {
+		return p.name;
+	});
+	if ( zeroIdx.length ) {
+		var zre = new RegExp( '(^|[^.\\w])(' + zeroIdx.join( '|' ) + ')(?![\\w(])', 'g' );
+		params.forEach( function each( p ) {
+			[ 'rows', 'cols', 'length' ].forEach( function k( key ) {
+				if ( p[ key ] && typeof p[ key ].js === 'string' ) {
+					p[ key ].js = p[ key ].js.replace( zre, '$1( $2 + 1 )' );
+				}
+			});
+		});
 	}
 
 	// Pass 4: checks.

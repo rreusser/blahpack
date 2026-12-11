@@ -27,9 +27,9 @@ dgebal( order, job, N, A, LDA, ilo, ihi, SCALE, strideSCALE ) → integer
 | `N` | `NonNegativeInteger` | The order of the matrix A.<br>Requires `N ≥ 0` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | **in/out** · On entry, the input matrix A. On exit, A is overwritten by the balanced matrix. |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 if i > j and j = 1,...,ILO-1 or I = IHI+1,...,N |
-| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Details of the permutations and scaling factors applied to A. |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 if i > j and j = 0,...,ilo-1 or i = ihi+1,...,N-1 (0-based) |
+| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Details of the permutations and scaling factors applied to A; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideSCALE` | `integer` | Stride length for `SCALE` |
 
 <details>
@@ -99,9 +99,9 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of A |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of A |
 | ↳ `offsetA` | `NonNegativeInteger` | Starting index for A |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 if i > j and j = 1,...,ILO-1 or I = IHI+1,...,N |
-| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output array of length N (permutation/scaling info) |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 if i > j and j = 0,...,ilo-1 or i = ihi+1,...,N-1 (0-based) |
+| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output array of length N (permutation/scaling info); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideSCALE` | `integer` | Stride for SCALE |
 | ↳ `offsetSCALE` | `NonNegativeInteger` | Starting index for SCALE |
 
@@ -195,7 +195,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dgebal()` corresponds to the reference LAPACK routine [`DGEBAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebal.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `SCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. When permuting isolates every eigenvalue (`ilo` = `ihi` = 0 on return), the first entry is a permutation entry too: 0, where the reference's is 1. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

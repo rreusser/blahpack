@@ -59,17 +59,17 @@ When `work` is `null`, this wrapper allocates the reference's optimum (MAXWRK, w
 | ↳ `LDVL` | `PositiveInteger` | Leading dimension of VL<br>Rejects `ldvl < 1 \|\| (jobvl === 'compute-vectors' && ldvl < N)` |
 | `VR` | `Float64Array`<br><sub>N × N</sub> | **out** · Output: right eigenvectors |
 | ↳ `LDVR` | `PositiveInteger` | Leading dimension of VR<br>Rejects `ldvr < 1 \|\| (jobvr === 'compute-vectors' && ldvr < N)` |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values determined when A was balanced |
-| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: balancing/scaling details (length N) |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values determined when A was balanced (0-based) |
+| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: balancing/scaling details (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideSCALE` | `integer` | Stride length for `SCALE` |
 | `abnrm` | `Float64Array` | **out** · Output (length-1 array): the one-norm of the balanced matrix (the maximum of the sum of absolute values of elements of any column) |
 | `RCONDE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: reciprocal condition numbers for eigenvalues (length N) |
 | ↳ `strideRCONDE` | `integer` | Stride length for `RCONDE` |
 | `RCONDV` | `Float64Array`<br><sub>length N</sub> | **out** · Output: reciprocal condition numbers for right eigenvectors (length N) |
 | ↳ `strideRCONDV` | `integer` | Stride length for `RCONDV` |
-| `work` | `Float64Array \| null`<br><sub>length ≥ MINWRK</sub> | **out** · Workspace of at least the reference's minimum (`2*N` without eigenvectors, `3*N` with them, and `N*N + 6*N` when `sense` is `'right-vectors'` or `'both'`, or not `'none'` without eigenvectors), or `null` to allocate the optimum<br>Optional, default `null`. |
-| `iwork` | `Int32Array \| null`<br><sub>length ≥ 2 * N - 2</sub> | **out** · Caller-provided integer workspace (length at least `max(0, 2*N-2)`, the reference's declared extent `2*N-2`), or `null` to auto-allocate<br>Optional, default `null`. |
+| `work` | `Float64Array \| null`<br><sub>length ≥ MINWRK</sub> | **out** · =null] - workspace of at least the reference's minimum (`2*N` without eigenvectors, `3*N` with them, and `N*N + 6*N` when `sense` is `'right-vectors'` or `'both'`, or not `'none'` without eigenvectors), or `null` to allocate the optimum |
+| `iwork` | `Int32Array \| null`<br><sub>length ≥ 2 * N - 2</sub> | **out** · =null] - caller-provided integer workspace (length at least `max(0, 2*N-2)`, the reference's declared extent `2*N-2`), or `null` to auto-allocate |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -190,9 +190,9 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideVR1` | `integer` | First-dimension stride of VR |
 | ↳ `strideVR2` | `integer` | Second-dimension stride of VR |
 | ↳ `offsetVR` | `NonNegativeInteger` | Offset for VR |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values determined when A was balanced |
-| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: balancing/scaling details |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values determined when A was balanced (0-based) |
+| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: balancing/scaling details; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideSCALE` | `integer` | Stride for SCALE |
 | ↳ `offsetSCALE` | `NonNegativeInteger` | Offset for SCALE |
 | `abnrm` | `Float64Array` | **out** · Output (length-1 array): the one-norm of the balanced matrix (the maximum of the sum of absolute values of elements of any column) |
@@ -353,9 +353,12 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dgeevx()` corresponds to the reference LAPACK routine [`DGEEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeevx.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   When `balanc` is `'none'`, no balancing is performed and `SCALE` entries are set to 1.
 -   Complex eigenvalues appear as consecutive conjugate pairs; the eigenvalue with positive imaginary part is stored first.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `SCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. When permuting isolates every eigenvalue (`ilo` = `ihi` = 0 on return), the first entry is a permutation entry too: 0, where the reference's is 1. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

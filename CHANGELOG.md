@@ -33,11 +33,26 @@ an entry: [docs/changelog.md](docs/changelog.md).
   - `dlaexc` takes `j1` 0-based, as `dtgex2` and `ztgex2` already did.
   - `dtrexc` takes and returns `ifst` and `ilst` 0-based; `ztrexc` takes them
     0-based, as `dtgexc` and `ztgexc` already did.
-- **Breaking:** `dlaqr5`: `ktop`, `kbot`, `iloz` and `ihiz` are now 1-based,
-  as in the reference and in `zlaqr5`. They were 0-based, even in the main
-  form, which documented them as 1-based: a call that followed its
-  documentation worked one row and column too far down. Add 1 to all four in
-  calls to the strided form.
+- **Breaking:** the Hessenberg and nonsymmetric eigenvalue routines take and
+  return their index arguments 0-based; they were 1-based. Subtract 1 from
+  each in existing calls, and add 1 to read a returned one as the reference's:
+  - `dgebal`, `zgebal` return `ilo` and `ihi` 0-based (`ilo = 0`, `ihi = -1`
+    for `N = 0`), and the permutation entries of `SCALE` (those outside
+    `ilo`..`ihi`) are 0-based row and column indices.
+  - `dgebak`, `zgebak` take `ilo`, `ihi` and those `SCALE` entries 0-based.
+  - `dgeevx`, `zgeevx` return `ilo`, `ihi` and `SCALE` as `dgebal` does.
+  - `dgehd2`, `dgehrd`, `dorghr`, `dormhr`, `dhseqr` and their complex
+    counterparts take `ilo` and `ihi` 0-based.
+  - `dlahqr`, `dlaqr0`, `dlaqr4` and their complex counterparts take `ilo`,
+    `ihi`, `iloz` and `ihiz` 0-based; `dlaqr2`, `dlaqr3`, `zlaqr2`,
+    `zlaqr3` and `zlaqr5` take `ktop`, `kbot`, `iloz` and `ihiz` 0-based.
+  - `dlaqr5` already took `ktop`, `kbot`, `iloz` and `ihiz` 0-based; its
+    main form documented them as 1-based, and now documents them as 0-based.
+  - `iparmq` documents `ilo` and `ihi` as 0-based; it uses only `ihi - ilo`,
+    so its results do not change.
+  - The ndarray forms of `dlaqr0`, `dlaqr4`, `zlaqr0` and `zlaqr4` take
+    `ihi` as an argument after `ilo`; they read it from the number of columns
+    of `Z`.
 - **Breaking:** `dlasq5`: `tau` is now an in/out `Float64Array` of length 1,
   as in the reference, where it was a number. The routine sets `tau[ 0 ]`
   to 0 when the shift is negligible.
@@ -126,9 +141,9 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Deprecated
 
-- 1-based scalar index arguments, in 67 routines: `ilo`/`ihi` (`dgebal`,
-  `dgehrd`, `dhseqr`, …), `il`/`iu` (`dstebz` and the `*evx`/`*evr`
-  drivers), `iloz`/`ihiz`, `ktop`/`kbot` and others. A future release
+- 1-based scalar index arguments, in 38 routines: `il`/`iu` (`dstebz` and
+  the `*evx`/`*evr`/`*gvx` drivers), `i0`/`n0` (`dlasq3`–`dlasq6`), the
+  MRRR internals (`dlarrb`, `dlar1v`, …) and others. A future release
   makes every index 0-based, as the index arrays (`IPIV`, …) already are;
   each module's README lists the arguments still 1-based. `info` is a
   status code, not an index: it keeps the reference's values, and a

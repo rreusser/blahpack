@@ -42,7 +42,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ihi",
@@ -52,7 +52,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "The integers `ILO` and `IHI` determined by ZGEBAL. $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$, if $N > 0$; `ILO=1` and `IHI=0`, if $N=0$."
 		},
 		{
@@ -69,6 +69,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"positions": "permutation",
 			"reference": "Details of the permutation and scaling factors, as returned by ZGEBAL."
 		},
 		{

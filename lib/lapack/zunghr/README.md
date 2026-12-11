@@ -24,8 +24,8 @@ zunghr( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK ) → integer
 |---|---|---|
 | `order` | `Layout` | Storage layout ('row-major' or 'column-major') |
 | `N` | `NonNegativeInteger` | The order of the matrix Q.<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · On entry, the vectors which define the elementary reflectors, as returned by ZGEHRD. On exit, the N-by-N unitary matrix Q. |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `TAU` | `Complex128Array`<br><sub>length N - 1</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by ZGEHRD. |
@@ -49,8 +49,8 @@ zunghr( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK ) → integer
 
 - `TypeError` first argument must be a valid order
 - `RangeError` second argument must be a nonnegative integer
-- `RangeError` third argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` fourth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` third argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` fourth argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )`
 
 ### Strided API
@@ -73,7 +73,7 @@ Q = H(ilo) H(ilo+1) ... H(ihi-1)
 
 ## Notes
 
--   ILO and IHI are 1-based, matching the Fortran convention.
+-   ILO and IHI are 0-based.
 -   On entry, A must contain the reflector vectors as returned by ZGEHRD.
 -   On exit, A contains the N-by-N unitary matrix Q.
 -   Q is the identity matrix except in the submatrix
@@ -84,8 +84,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Order of the matrix Q (N >= 0)<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Lower bound from ZGEHRD (1-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | Upper bound from ZGEHRD (1-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | Lower bound from ZGEHRD (0-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | Upper bound from ZGEHRD (0-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input/output matrix (N x N) |
 | ↳ `strideA1` | `integer` | Stride of the first dimension of A (complex elements) |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of A (complex elements) |
@@ -113,8 +113,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
-- `RangeError` second argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` third argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` second argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` third argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 
 ### ndarray API
 
@@ -132,8 +132,8 @@ for `null`.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of ZGEHRD (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the vectors which define the elementary reflectors, as returned by ZGEHRD. On exit, the N-by-N unitary matrix Q. |
 | `TAU` | `complex128ndarray`<br><sub>length N - 1</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by ZGEHRD. |
 
@@ -171,7 +171,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zunghr()` corresponds to the reference LAPACK routine [`ZUNGHR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zunghr.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -190,8 +193,8 @@ import zunghr from '@rreusser/blahpack/lapack/zunghr';
 const N = 4;
 
 // 1-based bounds of the balanced submatrix (here, the full matrix):
-const ilo = 1;
-const ihi = N;
+const ilo = 0;
+const ihi = N - 1;
 
 // Column-major entries of a 4-by-4 complex matrix:
 const data = [

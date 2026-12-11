@@ -76,14 +76,6 @@
 		"n": "4 * n0",
 		"why": "The routine has no N argument: Z is indexed up to Z(4*N0), so 4*N0 elements."
 	},
-	"dlaswp IPIV": {
-		"n": "k2 + 1",
-		"why": "k1 and k2 are 0-based here; IPIV is indexed k1..k2, so k2 + 1 elements from its start (ticket 0022 PR)."
-	},
-	"zlaswp IPIV": {
-		"n": "k2 + 1",
-		"why": "k1 and k2 are 0-based here; IPIV is indexed k1..k2, so k2 + 1 elements from its start (ticket 0022 PR)."
-	},
 	"dsbgvx IFAIL": {
 		"n": "N",
 		"why": "The reference documents (M), but M is an output (M <= N); N is the most IFAIL elements the call can touch, as in the other *vx drivers."

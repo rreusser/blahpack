@@ -255,10 +255,12 @@ export { default as dlarra, strided as dlarraStrided } from './lib/lapack/dlarra
 export { default as dlarrb, strided as dlarrbStrided } from './lib/lapack/dlarrb/lib/index.js';
 export { default as dlarrc, strided as dlarrcStrided } from './lib/lapack/dlarrc/lib/index.js';
 export { default as dlarrd, strided as dlarrdStrided } from './lib/lapack/dlarrd/lib/index.js';
+export { default as dlarre, strided as dlarreStrided } from './lib/lapack/dlarre/lib/index.js';
 export { default as dlarrf, strided as dlarrfStrided } from './lib/lapack/dlarrf/lib/index.js';
 export { default as dlarrj, strided as dlarrjStrided } from './lib/lapack/dlarrj/lib/index.js';
 export { default as dlarrk, strided as dlarrkStrided } from './lib/lapack/dlarrk/lib/index.js';
 export { default as dlarrr, strided as dlarrrStrided } from './lib/lapack/dlarrr/lib/index.js';
+export { default as dlarrv, strided as dlarrvStrided } from './lib/lapack/dlarrv/lib/index.js';
 export { default as dlarscl2, strided as dlarscl2Strided } from './lib/lapack/dlarscl2/lib/index.js';
 export { default as dlartg, strided as dlartgStrided } from './lib/lapack/dlartg/lib/index.js';
 export { default as dlartgp, strided as dlartgpStrided } from './lib/lapack/dlartgp/lib/index.js';
@@ -402,6 +404,7 @@ export { default as dsptri, strided as dsptriStrided } from './lib/lapack/dsptri
 export { default as dsptrs, strided as dsptrsStrided } from './lib/lapack/dsptrs/lib/index.js';
 export { default as dstebz, strided as dstebzStrided } from './lib/lapack/dstebz/lib/index.js';
 export { default as dstein, strided as dsteinStrided } from './lib/lapack/dstein/lib/index.js';
+export { default as dstemr, strided as dstemrStrided } from './lib/lapack/dstemr/lib/index.js';
 export { default as dsteqr, strided as dsteqrStrided } from './lib/lapack/dsteqr/lib/index.js';
 export { default as dsterf, strided as dsterfStrided } from './lib/lapack/dsterf/lib/index.js';
 export { default as dstev, strided as dstevStrided } from './lib/lapack/dstev/lib/index.js';
@@ -721,6 +724,7 @@ export { default as zlarfx, strided as zlarfxStrided } from './lib/lapack/zlarfx
 export { default as zlarfy, strided as zlarfyStrided } from './lib/lapack/zlarfy/lib/index.js';
 export { default as zlargv, strided as zlargvStrided } from './lib/lapack/zlargv/lib/index.js';
 export { default as zlarnv, strided as zlarnvStrided } from './lib/lapack/zlarnv/lib/index.js';
+export { default as zlarrv, strided as zlarrvStrided } from './lib/lapack/zlarrv/lib/index.js';
 export { default as zlarscl2, strided as zlarscl2Strided } from './lib/lapack/zlarscl2/lib/index.js';
 export { default as zlartg, strided as zlartgStrided } from './lib/lapack/zlartg/lib/index.js';
 export { default as zlartv, strided as zlartvStrided } from './lib/lapack/zlartv/lib/index.js';
@@ -801,6 +805,7 @@ export { default as zsptrf, strided as zsptrfStrided } from './lib/lapack/zsptrf
 export { default as zsptri, strided as zsptriStrided } from './lib/lapack/zsptri/lib/index.js';
 export { default as zsptrs, strided as zsptrsStrided } from './lib/lapack/zsptrs/lib/index.js';
 export { default as zstein, strided as zsteinStrided } from './lib/lapack/zstein/lib/index.js';
+export { default as zstemr, strided as zstemrStrided } from './lib/lapack/zstemr/lib/index.js';
 export { default as zsteqr, strided as zsteqrStrided } from './lib/lapack/zsteqr/lib/index.js';
 export { default as zsycon, strided as zsyconStrided } from './lib/lapack/zsycon/lib/index.js';
 export { default as zsycon_3, strided as zsycon_3Strided } from './lib/lapack/zsycon_3/lib/index.js';

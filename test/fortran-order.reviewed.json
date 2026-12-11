@@ -103,6 +103,11 @@
 				"GU=GU+FUDGE*TNORM*EPS*IN+FUDGE*PIVMIN": "ok: the JS adds left to right (ticket 0161 audit)"
 			}
 		},
+		"dlarre": {
+			"power": {
+				"WORK(I)=D(I)*E(I)**2": "ok: the JS squares first, d * ( e * e )"
+			}
+		},
 		"dlarrf": {
 			"power": {
 				"FACT=DBLE(2**KTRYMAX)": "ok: a power of 2, exact either way (ticket 0161 audit)"

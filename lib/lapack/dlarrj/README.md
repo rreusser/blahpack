@@ -212,3 +212,13 @@ Given the initial eigenvalue approximations of T, DLARRJ does bisection to refin
 </section>
 
 <!-- /.reference-notes -->
+
+<section class="related">
+
+## See also
+
+-   Called by: [`dstemr`](../dstemr), [`zstemr`](../zstemr)
+
+</section>
+
+<!-- /.related -->

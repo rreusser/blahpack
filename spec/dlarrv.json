@@ -1,0 +1,350 @@
+{
+	"routine": "dlarrv",
+	"package": "lapack",
+	"kind": "subroutine",
+	"signature": "SUBROUTINE DLARRV( N, VL, VU, D, L, PIVMIN, ISPLIT, M, DOL, DOU, MINRGP, RTOL1, RTOL2, W, WERR, WGAP, IBLOCK, INDEXW, GERS, Z, LDZ, ISUPPZ, WORK, IWORK, INFO )",
+	"returns": {
+		"kind": "info"
+	},
+	"params": [
+		{
+			"name": "N",
+			"fortran": "N",
+			"position": 1,
+			"role": "dim",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "The order of the matrix. $N \\ge 0$."
+		},
+		{
+			"name": "vl",
+			"fortran": "VL",
+			"position": 2,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "Lower bound of the interval that contains the desired eigenvalues. $\\mathrm{VL} < \\mathrm{VU}$. Needed to compute gaps on the left or right end of the extremal eigenvalues in the desired RANGE."
+		},
+		{
+			"name": "vu",
+			"fortran": "VU",
+			"position": 3,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "Upper bound of the interval that contains the desired eigenvalues. $\\mathrm{VL} < \\mathrm{VU}$. Note: `VU` is currently not used by this implementation of DLARRV, `VU` is passed to DLARRV because it could be used compute gaps on the right end of the extremal eigenvalues. However, with not much initial accuracy in LAMBDA and `VU`, the formula can lead to an overestimation of the right gap and thus to inadequately early RQI 'convergence'. This is currently prevented this by forcing a small right gap. And so it turns out that `VU` is currently not used by this implementation of DLARRV."
+		},
+		{
+			"name": "d",
+			"fortran": "D",
+			"position": 4,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "On entry, the N diagonal elements of the diagonal matrix D. On exit, D may be overwritten."
+		},
+		{
+			"name": "l",
+			"fortran": "L",
+			"position": 5,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "On entry, the (N-1) subdiagonal elements of the unit bidiagonal matrix L are in elements 1 to N-1 of L (if the matrix is not split.) At the end of each block is stored the corresponding shift as given by DLARRE. On exit, L is overwritten."
+		},
+		{
+			"name": "pivmin",
+			"fortran": "PIVMIN",
+			"position": 6,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "The minimum pivot allowed in the Sturm sequence."
+		},
+		{
+			"name": "ISPLIT",
+			"fortran": "ISPLIT",
+			"position": 7,
+			"role": "index",
+			"dtype": "int32",
+			"intent": "in",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"base": 0,
+			"reference": "The splitting points, at which T breaks up into blocks. The first block consists of rows/columns 1 to ISPLIT( 1 ), the second of rows/columns ISPLIT( 1 )+1 through ISPLIT( 2 ), etc."
+		},
+		{
+			"name": "M",
+			"fortran": "M",
+			"position": 8,
+			"role": "dim",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "The total number of input eigenvalues. $0 \\le M \\le N$."
+		},
+		{
+			"name": "dol",
+			"fortran": "DOL",
+			"position": 9,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "in"
+		},
+		{
+			"name": "dou",
+			"fortran": "DOU",
+			"position": 10,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "If the user wants to compute only selected eigenvectors from all the eigenvalues supplied, he can specify an index range `DOL`:`DOU`. Or else the setting `DOL=1`, `DOU=M` should be applied. Note that `DOL` and `DOU` refer to the order in which the eigenvalues are stored in W. If the user wants to compute only selected eigenpairs, then the columns `DOL`-1 to `DOU`+1 of the eigenvector space Z contain the computed eigenvectors. All other columns of Z are set to zero."
+		},
+		{
+			"name": "minrgp",
+			"fortran": "MINRGP",
+			"position": 11,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in"
+		},
+		{
+			"name": "rtol1",
+			"fortran": "RTOL1",
+			"position": 12,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in"
+		},
+		{
+			"name": "rtol2",
+			"fortran": "RTOL2",
+			"position": 13,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "Parameters for bisection. An interval \\[LEFT,RIGHT\\] has converged if $\\mathrm{RIGHT}-\\mathrm{LEFT} < \\max ( \\mathrm{RTOL1} \\, \\mathrm{GAP}, \\mathrm{RTOL2} \\, \\max (|\\mathrm{LEFT}|,|\\mathrm{RIGHT}|) )$"
+		},
+		{
+			"name": "w",
+			"fortran": "W",
+			"position": 14,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "The first M elements of W contain the APPROXIMATE eigenvalues for which eigenvectors are to be computed. The eigenvalues should be grouped by split-off block and ordered from smallest to largest within the block ( The output array W from DLARRE is expected here ). Furthermore, they are with respect to the shift of the corresponding root representation for their block. On exit, W holds the eigenvalues of the UNshifted matrix."
+		},
+		{
+			"name": "WERR",
+			"fortran": "WERR",
+			"position": 15,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "The first M elements contain the semiwidth of the uncertainty interval of the corresponding eigenvalue in W"
+		},
+		{
+			"name": "WGAP",
+			"fortran": "WGAP",
+			"position": 16,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "The separation from the right neighbor eigenvalue in W."
+		},
+		{
+			"name": "IBLOCK",
+			"fortran": "IBLOCK",
+			"position": 17,
+			"role": "index",
+			"dtype": "int32",
+			"intent": "in",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"base": 0,
+			"reference": "The indices of the blocks (submatrices) associated with the corresponding eigenvalues in W; `IBLOCK(i)=1` if eigenvalue `W(i)` belongs to the first block from the top, =2 if `W(i)` belongs to the second block, etc."
+		},
+		{
+			"name": "INDEXW",
+			"fortran": "INDEXW",
+			"position": 18,
+			"role": "index",
+			"dtype": "int32",
+			"intent": "in",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"base": 0,
+			"reference": "The indices of the eigenvalues within each block (submatrix); for example, `INDEXW(i)= 10` and `IBLOCK(i)=2` imply that the i-th eigenvalue `W(i)` is the 10-th eigenvalue in the second block."
+		},
+		{
+			"name": "GERS",
+			"fortran": "GERS",
+			"position": 19,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "in",
+			"dims": [
+				"2*N"
+			],
+			"length": {
+				"fortran": "2*N",
+				"js": "2 * N"
+			},
+			"reference": "The N Gerschgorin intervals (the i-th Gerschgorin interval is (`GERS(2*i-1)`, `GERS(2*i)`). The Gerschgorin intervals should be computed from the original UNshifted matrix."
+		},
+		{
+			"name": "Z",
+			"fortran": "Z",
+			"position": 20,
+			"role": "matrix",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"LDZ",
+				"MAX(1,M)"
+			],
+			"ld": "LDZ",
+			"rows": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"cols": {
+				"fortran": "MAX(1,M)",
+				"js": "max( 1, M )"
+			},
+			"reference": "If `INFO = 0`, the first M columns of Z contain the orthonormal eigenvectors of the matrix T corresponding to the input eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z."
+		},
+		{
+			"name": "ldz",
+			"fortran": "LDZ",
+			"position": 21,
+			"role": "ld",
+			"dtype": "int32",
+			"intent": "in",
+			"of": "Z",
+			"reference": "The leading dimension of the array Z. $\\mathrm{LDZ} \\ge 1$, and if `JOBZ = 'V'`, $\\mathrm{LDZ} \\ge \\max (1,N)$."
+		},
+		{
+			"name": "ISUPPZ",
+			"fortran": "ISUPPZ",
+			"position": 22,
+			"role": "index",
+			"dtype": "int32",
+			"intent": "out",
+			"dims": [
+				"2*MAX(1,M)"
+			],
+			"length": {
+				"fortran": "2*MAX(1,M)",
+				"js": "2 * max( 1, M )"
+			},
+			"base": 0,
+			"reference": "The support of the eigenvectors in Z, i.e., the indices indicating the nonzero elements in Z. The I-th eigenvector is nonzero only in elements ISUPPZ( 2\\*I-1 ) through ISUPPZ( 2\\*I )."
+		},
+		{
+			"name": "WORK",
+			"fortran": "WORK",
+			"position": 23,
+			"role": "workspace",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"12*N"
+			],
+			"length": {
+				"fortran": "12*N",
+				"js": "12 * N"
+			},
+			"minLength": {
+				"fortran": "12*N",
+				"js": "12 * N",
+				"source": "dimension"
+			}
+		},
+		{
+			"name": "IWORK",
+			"fortran": "IWORK",
+			"position": 24,
+			"role": "workspace",
+			"dtype": "int32",
+			"intent": "out",
+			"dims": [
+				"7*N"
+			],
+			"length": {
+				"fortran": "7*N",
+				"js": "7 * N"
+			},
+			"minLength": {
+				"fortran": "7*N",
+				"js": "7 * N",
+				"source": "dimension"
+			}
+		},
+		{
+			"name": "info",
+			"fortran": "INFO",
+			"position": 25,
+			"role": "info",
+			"dtype": "int32",
+			"intent": "out",
+			"reference": "-   `= 0`: successful exit\n\n-   `> 0`: A problem occurred in DLARRV.\n-   `< 0`: One of the called subroutines signaled an internal problem. Needs inspection of the corresponding parameter IINFO for further information.\n\n-   `=-1`: Problem in DLARRB when refining a child's eigenvalues.\n-   `=-2`: Problem in DLARRF when computing the RRR of a child. When a child is inside a tight cluster, it can be difficult to find an RRR. A partial remedy from the user's point of view is to make the parameter `MINRGP` smaller and recompile. However, as the orthogonality of the computed vectors is proportional to 1/`MINRGP`, the user should be aware that he might be trading in precision when he decreases `MINRGP`.\n-   `=-3`: Problem in DLARRB when refining a single eigenvalue after the Rayleigh correction was rejected.\n-   `= 5`: The Rayleigh Quotient Iteration failed to converge to full accuracy in MAXITR steps."
+		}
+	],
+	"checks": [],
+	"quickReturn": [
+		{
+			"fortran": "(N.LE.0).OR.(M.LE.0)",
+			"js": "N <= 0 || M <= 0"
+		}
+	]
+}

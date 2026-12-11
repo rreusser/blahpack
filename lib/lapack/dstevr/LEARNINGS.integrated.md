@@ -28,5 +28,5 @@
 
 ## MRRR (dstemr) path
 
-- Not implemented. Always uses dstebz+dstein fallback.
-- Missing deps: dlaneg, dlarra, dlarrb, dlarrc, dlarrd, dlarre, dlarrj, dlarrk, dlarrr, dlarrv, dlar1v, dlarrf.
+- Implemented (ticket 0105): with all eigenvalues wanted (range 'all', or 'index' with IL = 1 and IU = N) and IEEEOK = 1, eigenvectors come from dstemr, with TRYRAC = ( ABSTOL <= 2*N*EPS ); if it fails (INFO != 0), dstebz + dstein take over. The reference's WORK partition is kept (a copy of D and of E for the MRRR solver, whose E has N entries, the last one workspace).
+- The MRRR results match the reference bit for bit, ISUPPZ too (0-based). Cases whose tridiagonal reduction or dstein runs dnrm2 on vectors longer than two elements match only in the reference-exact mode (`npm run test:exact`): the norm keeps its own summation order (ticket 0133).

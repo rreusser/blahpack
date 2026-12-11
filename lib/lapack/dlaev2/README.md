@@ -160,7 +160,7 @@ underflow\_threshold / macheps.
 ## See also
 
 -   Other precisions: [`zlaev2`](../zlaev2)
--   Called by: [`dsteqr`](../dsteqr), [`dstqrb`](../../arpack/dstqrb), [`zlaev2`](../zlaev2), [`zsteqr`](../zsteqr)
+-   Called by: [`dstemr`](../dstemr), [`dsteqr`](../dsteqr), [`dstqrb`](../../arpack/dstqrb), [`zlaev2`](../zlaev2), [`zstemr`](../zstemr), [`zsteqr`](../zsteqr)
 
 </section>
 

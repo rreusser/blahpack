@@ -1,0 +1,26 @@
+{
+	"routine": "zstemr",
+	"overrides": [
+		{
+			"reason": "The check runs only for RANGE = 'V' (VALEIG), so the inlined local WL/WU, `( range === 'value' ? v : 0 )`, is always its first arm; the generator folds only boolean arms of such a local, and the generated prologue would have a branch no input can take. Its argument is VU (argument 7), the one the reference's INFO names; the generator attributes it to N, the first argument the expression tests.",
+			"set": {
+				"checks.-7.js": "range === 'value' && N > 0 && vu <= vl",
+				"checks.-7.param": "VU"
+			}
+		},
+		{
+			"reason": "The check runs only for RANGE = 'I' (INDEIG), so the inlined local IIL, `( range === 'index' ? il : 0 )`, is always its first arm (see check -7). Its argument is IL (argument 8).",
+			"set": {
+				"checks.-8.js": "range === 'index' && ( il < 1 || il > N )",
+				"checks.-8.param": "IL"
+			}
+		},
+		{
+			"reason": "The check runs only for RANGE = 'I' (INDEIG), so the inlined locals IIL and IIU are always their first arms (see check -7). Its argument is IU (argument 9).",
+			"set": {
+				"checks.-9.js": "range === 'index' && ( iu < il || iu > N )",
+				"checks.-9.param": "IU"
+			}
+		}
+	]
+}

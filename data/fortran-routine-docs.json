@@ -4760,6 +4760,51 @@
 			}
 		]
 	},
+	"dlarre": {
+		"source": "data/lapack-3.12.1/SRC/dlarre.f",
+		"brief": "DLARRE given the tridiagonal matrix T, sets small off-diagonal elements to zero and for each unreduced block Ti, finds base representations and eigenvalues.",
+		"names": [
+			"RANGE",
+			"N",
+			"VL",
+			"VU",
+			"IL",
+			"IU",
+			"D",
+			"E",
+			"E2",
+			"RTOL1",
+			"RTOL2",
+			"SPLTOL",
+			"NSPLIT",
+			"ISPLIT",
+			"M",
+			"W",
+			"WERR",
+			"WGAP",
+			"IBLOCK",
+			"INDEXW",
+			"GERS",
+			"PIVMIN",
+			"WORK",
+			"IWORK",
+			"INFO"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " To find the desired eigenvalues of a given real symmetric\n tridiagonal matrix T, DLARRE sets any \"small\" off-diagonal\n elements to zero, and for each unreduced block T_i, it finds\n (a) a suitable shift at one end of the block's spectrum,\n (b) the base representation, T_i - sigma_i I = L_i D_i L_i^T, and\n (c) eigenvalues of each L_i D_i L_i^T.\n The representations and eigenvalues found are then used by\n DSTEMR to compute the eigenvectors of T.\n The accuracy varies depending on whether bisection is used to\n find a few eigenvalues or the dqds algorithm (subroutine DLASQ2) to\n compute all and then discard any unwanted one.\n As an added benefit, DLARRE also outputs the n\n Gerschgorin intervals for the matrices L_i D_i L_i^T."
+			},
+			{
+				"title": "Further Details",
+				"lines": "  The base representations are required to suffer very little\n  element growth and consequently define all their eigenvalues to\n  high relative accuracy."
+			},
+			{
+				"title": "Contributors",
+				"lines": "     Beresford Parlett, University of California, Berkeley, USA \\n\n     Jim Demmel, University of California, Berkeley, USA \\n\n     Inderjit Dhillon, University of Texas, Austin, USA \\n\n     Osni Marques, LBNL/NERSC, USA \\n\n     Christof Voemel, University of California, Berkeley, USA \\n"
+			}
+		]
+	},
 	"dlarrf": {
 		"source": "data/lapack-3.12.1/SRC/dlarrf.f",
 		"brief": "DLARRF finds a new relatively robust representation such that at least one of the eigenvalues is relatively isolated.",
@@ -4860,6 +4905,47 @@
 			{
 				"title": "Purpose",
 				"lines": " Perform tests to decide whether the symmetric tridiagonal matrix T\n warrants expensive computations which guarantee high relative accuracy\n in the eigenvalues."
+			},
+			{
+				"title": "Contributors",
+				"lines": " Beresford Parlett, University of California, Berkeley, USA \\n\n Jim Demmel, University of California, Berkeley, USA \\n\n Inderjit Dhillon, University of Texas, Austin, USA \\n\n Osni Marques, LBNL/NERSC, USA \\n\n Christof Voemel, University of California, Berkeley, USA"
+			}
+		]
+	},
+	"dlarrv": {
+		"source": "data/lapack-3.12.1/SRC/dlarrv.f",
+		"brief": "DLARRV computes the eigenvectors of the tridiagonal matrix T = L D LT given L, D and the eigenvalues of L D LT.",
+		"names": [
+			"N",
+			"VL",
+			"VU",
+			"D",
+			"L",
+			"PIVMIN",
+			"ISPLIT",
+			"M",
+			"DOL",
+			"DOU",
+			"MINRGP",
+			"RTOL1",
+			"RTOL2",
+			"W",
+			"WERR",
+			"WGAP",
+			"IBLOCK",
+			"INDEXW",
+			"GERS",
+			"Z",
+			"LDZ",
+			"ISUPPZ",
+			"WORK",
+			"IWORK",
+			"INFO"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " DLARRV computes the eigenvectors of the tridiagonal matrix\n T = L D L**T given L, D and APPROXIMATIONS to the eigenvalues of L D L**T.\n The input eigenvalues should have been computed by DLARRE."
 			},
 			{
 				"title": "Contributors",
@@ -8551,6 +8637,43 @@
 			{
 				"title": "Purpose",
 				"lines": " DSTEIN computes the eigenvectors of a real symmetric tridiagonal\n matrix T corresponding to specified eigenvalues, using inverse\n iteration.\n\n The maximum number of iterations allowed for each eigenvector is\n specified by an internal parameter MAXITS (currently set to 5)."
+			}
+		]
+	},
+	"dstemr": {
+		"source": "data/lapack-3.12.1/SRC/dstemr.f",
+		"brief": "DSTEMR",
+		"names": [
+			"JOBZ",
+			"RANGE",
+			"N",
+			"D",
+			"E",
+			"VL",
+			"VU",
+			"IL",
+			"IU",
+			"M",
+			"W",
+			"Z",
+			"LDZ",
+			"NZC",
+			"ISUPPZ",
+			"TRYRAC",
+			"WORK",
+			"LWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " DSTEMR computes selected eigenvalues and, optionally, eigenvectors\n of a real symmetric tridiagonal matrix T. Any such unreduced matrix has\n a well defined set of pairwise different real eigenvalues, the corresponding\n real eigenvectors are pairwise orthogonal.\n\n The spectrum may be computed either completely or partially by specifying\n either an interval (VL,VU] or a range of indices IL:IU for the desired\n eigenvalues.\n\n Depending on the number of desired eigenvalues, these are computed either\n by bisection or the dqds algorithm. Numerically orthogonal eigenvectors are\n computed by the use of various suitable L D L^T factorizations near clusters\n of close eigenvalues (referred to as RRRs, Relatively Robust\n Representations). An informal sketch of the algorithm follows.\n\n For each unreduced block (submatrix) of T,\n    (a) Compute T - sigma I  = L D L^T, so that L and D\n        define all the wanted eigenvalues to high relative accuracy.\n        This means that small relative changes in the entries of D and L\n        cause only small relative changes in the eigenvalues and\n        eigenvectors. The standard (unfactored) representation of the\n        tridiagonal matrix T does not have this property in general.\n    (b) Compute the eigenvalues to suitable accuracy.\n        If the eigenvectors are desired, the algorithm attains full\n        accuracy of the computed eigenvalues only right before\n        the corresponding vectors have to be computed, see steps c) and d).\n    (c) For each cluster of close eigenvalues, select a new\n        shift close to the cluster, find a new factorization, and refine\n        the shifted eigenvalues to suitable accuracy.\n    (d) For each eigenvalue with a large enough relative separation compute\n        the corresponding eigenvector by forming a rank revealing twisted\n        factorization. Go back to (c) for any clusters that remain.\n\n For more details, see:\n - Inderjit S. Dhillon and Beresford N. Parlett: \"Multiple representations\n   to compute orthogonal eigenvectors of symmetric tridiagonal matrices,\"\n   Linear Algebra and its Applications, 387(1), pp. 1-28, August 2004.\n - Inderjit Dhillon and Beresford Parlett: \"Orthogonal Eigenvectors and\n   Relative Gaps,\" SIAM Journal on Matrix Analysis and Applications, Vol. 25,\n   2004.  Also LAPACK Working Note 154.\n - Inderjit Dhillon: \"A new O(n^2) algorithm for the symmetric\n   tridiagonal eigenvalue/eigenvector problem\",\n   Computer Science Division Technical Report No. UCB/CSD-97-971,\n   UC Berkeley, May 1997.\n\n Further Details\n 1.DSTEMR works only on machines which follow IEEE-754\n floating-point standard in their handling of infinities and NaNs.\n This permits the use of efficient inner loops avoiding a check for\n zero divisors."
+			},
+			{
+				"title": "Contributors",
+				"lines": " Beresford Parlett, University of California, Berkeley, USA \\n\n Jim Demmel, University of California, Berkeley, USA \\n\n Inderjit Dhillon, University of Texas, Austin, USA \\n\n Osni Marques, LBNL/NERSC, USA \\n\n Christof Voemel, University of California, Berkeley, USA \\n\n Aravindh Krishnamoorthy, FAU, Erlangen, Germany \\n"
 			}
 		]
 	},
@@ -17645,6 +17768,47 @@
 			}
 		]
 	},
+	"zlarrv": {
+		"source": "data/lapack-3.12.1/SRC/zlarrv.f",
+		"brief": "ZLARRV computes the eigenvectors of the tridiagonal matrix T = L D LT given L, D and the eigenvalues of L D LT.",
+		"names": [
+			"N",
+			"VL",
+			"VU",
+			"D",
+			"L",
+			"PIVMIN",
+			"ISPLIT",
+			"M",
+			"DOL",
+			"DOU",
+			"MINRGP",
+			"RTOL1",
+			"RTOL2",
+			"W",
+			"WERR",
+			"WGAP",
+			"IBLOCK",
+			"INDEXW",
+			"GERS",
+			"Z",
+			"LDZ",
+			"ISUPPZ",
+			"WORK",
+			"IWORK",
+			"INFO"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " ZLARRV computes the eigenvectors of the tridiagonal matrix\n T = L D L**T given L, D and APPROXIMATIONS to the eigenvalues of L D L**T.\n The input eigenvalues should have been computed by DLARRE."
+			},
+			{
+				"title": "Contributors",
+				"lines": " Beresford Parlett, University of California, Berkeley, USA \\n\n Jim Demmel, University of California, Berkeley, USA \\n\n Inderjit Dhillon, University of Texas, Austin, USA \\n\n Osni Marques, LBNL/NERSC, USA \\n\n Christof Voemel, University of California, Berkeley, USA"
+			}
+		]
+	},
 	"zlarscl2": {
 		"source": "data/lapack-3.12.1/SRC/zlarscl2.f",
 		"brief": "ZLARSCL2 performs reciprocal diagonal scaling on a matrix.",
@@ -19495,6 +19659,43 @@
 			{
 				"title": "Purpose",
 				"lines": " ZSTEIN computes the eigenvectors of a real symmetric tridiagonal\n matrix T corresponding to specified eigenvalues, using inverse\n iteration.\n\n The maximum number of iterations allowed for each eigenvector is\n specified by an internal parameter MAXITS (currently set to 5).\n\n Although the eigenvectors are real, they are stored in a complex\n array, which may be passed to ZUNMTR or ZUPMTR for back\n transformation to the eigenvectors of a complex Hermitian matrix\n which was reduced to tridiagonal form."
+			}
+		]
+	},
+	"zstemr": {
+		"source": "data/lapack-3.12.1/SRC/zstemr.f",
+		"brief": "ZSTEMR",
+		"names": [
+			"JOBZ",
+			"RANGE",
+			"N",
+			"D",
+			"E",
+			"VL",
+			"VU",
+			"IL",
+			"IU",
+			"M",
+			"W",
+			"Z",
+			"LDZ",
+			"NZC",
+			"ISUPPZ",
+			"TRYRAC",
+			"WORK",
+			"LWORK",
+			"IWORK",
+			"LIWORK",
+			"INFO"
+		],
+		"sections": [
+			{
+				"title": "Purpose",
+				"lines": " ZSTEMR computes selected eigenvalues and, optionally, eigenvectors\n of a real symmetric tridiagonal matrix T. Any such unreduced matrix has\n a well defined set of pairwise different real eigenvalues, the corresponding\n real eigenvectors are pairwise orthogonal.\n\n The spectrum may be computed either completely or partially by specifying\n either an interval (VL,VU] or a range of indices IL:IU for the desired\n eigenvalues.\n\n Depending on the number of desired eigenvalues, these are computed either\n by bisection or the dqds algorithm. Numerically orthogonal eigenvectors are\n computed by the use of various suitable L D L^T factorizations near clusters\n of close eigenvalues (referred to as RRRs, Relatively Robust\n Representations). An informal sketch of the algorithm follows.\n\n For each unreduced block (submatrix) of T,\n    (a) Compute T - sigma I  = L D L^T, so that L and D\n        define all the wanted eigenvalues to high relative accuracy.\n        This means that small relative changes in the entries of D and L\n        cause only small relative changes in the eigenvalues and\n        eigenvectors. The standard (unfactored) representation of the\n        tridiagonal matrix T does not have this property in general.\n    (b) Compute the eigenvalues to suitable accuracy.\n        If the eigenvectors are desired, the algorithm attains full\n        accuracy of the computed eigenvalues only right before\n        the corresponding vectors have to be computed, see steps c) and d).\n    (c) For each cluster of close eigenvalues, select a new\n        shift close to the cluster, find a new factorization, and refine\n        the shifted eigenvalues to suitable accuracy.\n    (d) For each eigenvalue with a large enough relative separation compute\n        the corresponding eigenvector by forming a rank revealing twisted\n        factorization. Go back to (c) for any clusters that remain.\n\n For more details, see:\n - Inderjit S. Dhillon and Beresford N. Parlett: \"Multiple representations\n   to compute orthogonal eigenvectors of symmetric tridiagonal matrices,\"\n   Linear Algebra and its Applications, 387(1), pp. 1-28, August 2004.\n - Inderjit Dhillon and Beresford Parlett: \"Orthogonal Eigenvectors and\n   Relative Gaps,\" SIAM Journal on Matrix Analysis and Applications, Vol. 25,\n   2004.  Also LAPACK Working Note 154.\n - Inderjit Dhillon: \"A new O(n^2) algorithm for the symmetric\n   tridiagonal eigenvalue/eigenvector problem\",\n   Computer Science Division Technical Report No. UCB/CSD-97-971,\n   UC Berkeley, May 1997.\n\n Further Details\n 1.ZSTEMR works only on machines which follow IEEE-754\n floating-point standard in their handling of infinities and NaNs.\n This permits the use of efficient inner loops avoiding a check for\n zero divisors.\n\n 2. LAPACK routines can be used to reduce a complex Hermitean matrix to\n real symmetric tridiagonal form.\n\n (Any complex Hermitean tridiagonal matrix has real values on its diagonal\n and potentially complex numbers on its off-diagonals. By applying a\n similarity transform with an appropriate diagonal matrix\n diag(1,e^{i \\phy_1}, ... , e^{i \\phy_{n-1}}), the complex Hermitean\n matrix can be transformed into a real symmetric matrix and complex\n arithmetic can be entirely avoided.)\n\n While the eigenvectors of the real symmetric tridiagonal matrix are real,\n the eigenvectors of original complex Hermitean matrix have complex entries\n in general.\n Since LAPACK drivers overwrite the matrix data with the eigenvectors,\n ZSTEMR accepts complex workspace to facilitate interoperability\n with ZUNMTR or ZUPMTR."
+			},
+			{
+				"title": "Contributors",
+				"lines": " Beresford Parlett, University of California, Berkeley, USA \\n\n Jim Demmel, University of California, Berkeley, USA \\n\n Inderjit Dhillon, University of Texas, Austin, USA \\n\n Osni Marques, LBNL/NERSC, USA \\n\n Christof Voemel, University of California, Berkeley, USA \\n\n Aravindh Krishnamoorthy, FAU, Erlangen, Germany \\n"
 			}
 		]
 	},

@@ -224,6 +224,7 @@ See W. Kahan "Accurate Eigenvalues of a Symmetric Tridiagonal Matrix", Report CS
 ## See also
 
 -   Calls: [`dlamch`](../dlamch)
+-   Called by: [`dlarre`](../dlarre)
 
 </section>
 

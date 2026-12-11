@@ -21,6 +21,10 @@ form:
   permutation makes the deflation read entries the reference never sets.
 - `dlarrb`, `dlarrj`: bisection on random intervals and tolerances does not
   terminate (the test times out).
+- `dlarrv`, `zlarrv` (2026-12-10, ticket 0105 PR): random representations,
+  eigenvalue approximations and splits are out of contract, and the
+  eigenvector iteration never ends; the generated test hung the full suite
+  and a value-mutant worker until they were excluded.
 - `zlascl`: its band `type`s read `A` as band storage of `kl`/`ku`, which the
   spec's `[M, N]` shape does not describe (`dlascl` happens to pass).
 

@@ -185,7 +185,7 @@ Use Quick Sort, reverting to Insertion sort on arrays of size \<= 20. Dimension 
 
 ## See also
 
--   Called by: [`dlasq1`](../dlasq1), [`dlasq2`](../dlasq2), [`dsteqr`](../dsteqr), [`dsterf`](../dsterf), [`zsteqr`](../zsteqr)
+-   Called by: [`dlasq1`](../dlasq1), [`dlasq2`](../dlasq2), [`dstemr`](../dstemr), [`dsteqr`](../dsteqr), [`dsterf`](../dsterf), [`zstemr`](../zstemr), [`zsteqr`](../zsteqr)
 
 </section>
 

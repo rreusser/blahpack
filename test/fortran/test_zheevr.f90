@@ -14,6 +14,16 @@ program test_zheevr
   complex*16 :: Aflat(NMAX*NMAX), Zflat(NMAX*NMAX)
   equivalence (Aflat, Aflat_r)
   equivalence (Zflat, Zflat_r)
+  integer, parameter :: NBIG = 48
+  complex*16 :: A2(NBIG, NBIG), Z2(NBIG, NBIG), WORK2(2*NBIG)
+  complex*16 :: A2flat(NBIG*NBIG), Z2flat(NBIG*NBIG)
+  double precision :: A2flat_r(2*NBIG*NBIG), Z2flat_r(2*NBIG*NBIG)
+  equivalence (A2flat, A2flat_r)
+  equivalence (Z2flat, Z2flat_r)
+  double precision :: W2(NBIG), RWORK2(24*NBIG), X(2*NBIG)
+  integer :: IWORK2(10*NBIG), ISUPPZ2(2*NBIG), ISEED4(4)
+  double precision :: DLAMCH, DD(NBIG), EE(NBIG)
+  external DLAMCH
 
   LWORK = 256
   LRWORK = 256
@@ -53,6 +63,7 @@ program test_zheevr
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  call print_int_array('ISUPPZ', ISUPPZ, 2*M)
   call end_test()
 
   ! =====================================================
@@ -85,6 +96,7 @@ program test_zheevr
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  call print_int_array('ISUPPZ', ISUPPZ, 2*M)
   call end_test()
 
   ! =====================================================
@@ -276,6 +288,190 @@ program test_zheevr
     end do
   end do
   call print_array('Z', Zflat_r, 2*N*M)
+  call print_int_array('ISUPPZ', ISUPPZ, 2*M)
   call end_test()
+
+  ! =====================================================
+  ! JOBZ='V', RANGE='I' with IL = 1, IU = N (ZSTEMR path)
+  ! =====================================================
+  N = 4
+  A(1,1) = dcmplx(10.0d0, 0.0d0)
+  A(2,1) = dcmplx( 1.0d0,-0.5d0); A(1,2) = dcmplx( 1.0d0, 0.5d0)
+  A(3,1) = dcmplx( 0.0d0, 1.0d0); A(1,3) = dcmplx( 0.0d0,-1.0d0)
+  A(4,1) = dcmplx( 0.5d0, 0.0d0); A(1,4) = dcmplx( 0.5d0, 0.0d0)
+  A(2,2) = dcmplx( 8.0d0, 0.0d0)
+  A(3,2) = dcmplx( 0.5d0, 0.5d0); A(2,3) = dcmplx( 0.5d0,-0.5d0)
+  A(4,2) = dcmplx( 0.0d0, 1.0d0); A(2,4) = dcmplx( 0.0d0,-1.0d0)
+  A(3,3) = dcmplx(12.0d0, 0.0d0)
+  A(4,3) = dcmplx( 1.0d0,-0.5d0); A(3,4) = dcmplx( 1.0d0, 0.5d0)
+  A(4,4) = dcmplx( 6.0d0, 0.0d0)
+  IL = 1
+  IU = N
+  ISUPPZ = 0
+  call ZHEEVR('V', 'I', 'L', N, A, LDA, VL, VU, IL, IU, ABSTOL, &
+              M, W, Z, LDZ, ISUPPZ, WORK, LWORK, RWORK, LRWORK, &
+              IWORK, LIWORK, INFO)
+  call begin_test('V_I_full_L')
+  call print_int('N', N)
+  call print_int('M', M)
+  call print_int('info', INFO)
+  call print_array('w', W, M)
+  do j = 1, M
+    do i = 1, N
+      Zflat((j-1)*N + i) = Z(i,j)
+    end do
+  end do
+  call print_array('Z', Zflat_r, 2*N*M)
+  call print_int_array('ISUPPZ', ISUPPZ, 2*M)
+  call end_test()
+
+  ! =====================================================
+  ! N = 12 Hermitian: diagonal |2i-13|/2, subdiagonal 0.8+0.6i, the rest
+  ! 1e-3*(sin(i*j) + i*cos(i+j)) below the diagonal: pairs of close
+  ! eigenvalues; RANGE='A' (ZSTEMR path), with LWORK = 2*N, LRWORK = 24*N,
+  ! LIWORK = 10*N
+  ! =====================================================
+  N = 12
+
+  call build_n12()
+  ISUPPZ2 = 0
+  call ZHEEVR('V', 'A', 'L', N, A2, NBIG, VL, VU, IL, IU, 0.0d0, &
+              M, W2, Z2, NBIG, ISUPPZ2, WORK2, 2*N, RWORK2, 24*N, &
+              IWORK2, 10*N, INFO)
+  call print_big('V_A_n12_L')
+
+  call build_n12()
+  ISUPPZ2 = 0
+  call ZHEEVR('V', 'A', 'U', N, A2, NBIG, VL, VU, IL, IU, 0.0d0, &
+              M, W2, Z2, NBIG, ISUPPZ2, WORK2, 2*N, RWORK2, 24*N, &
+              IWORK2, 10*N, INFO)
+  call print_big('V_A_n12_U')
+
+  call build_n12()
+  ISUPPZ2 = 0
+  call ZHEEVR('V', 'A', 'U', N, A2, NBIG, VL, VU, IL, IU, 1.0d-3, &
+              M, W2, Z2, NBIG, ISUPPZ2, WORK2, 2*N, RWORK2, 24*N, &
+              IWORK2, 10*N, INFO)
+  call print_big('V_A_n12_abstol_U')
+
+  ! =====================================================
+  ! Tridiagonal A of order 48, glued Wilkinson W21+ blocks (DLARNV seed 70),
+  ! where ZSTEMR fails (INFO = 22): ZHEEVR falls back to DSTEBZ and ZSTEIN
+  ! =====================================================
+  N = NBIG
+  ISEED4 = (/ 70, 4, 7, 1 /)
+  call DLARNV( 1, ISEED4, 2*N, X )
+  A2 = dcmplx(0.0d0, 0.0d0)
+  do i = 1, N
+    A2(i,i) = dcmplx(dble(abs(mod(i-1,21)-10)), 0.0d0)
+    if (i < N) then
+      A2(i+1,i) = dcmplx(1.0d0, 0.0d0)
+      if (mod(i,21)==0) A2(i+1,i) = dcmplx(10.0d0**(-X(i)*14), 0.0d0)
+      A2(i,i+1) = A2(i+1,i)
+    end if
+  end do
+  do j = 1, N
+    do i = 1, N
+      A2flat((j-1)*N + i) = A2(i,j)
+    end do
+  end do
+  ISUPPZ2 = 0
+  call ZHEEVR('V', 'A', 'L', N, A2, NBIG, VL, VU, IL, IU, 0.0d0, &
+              M, W2, Z2, NBIG, ISUPPZ2, WORK2, 2*N, RWORK2, 24*N, &
+              IWORK2, 10*N, INFO)
+  call print_big('zstemr_fails')
+
+  ! =====================================================
+  ! Graded tridiagonal A (DLARRR accepts it) with ABSTOL = 2*N*EPS exactly:
+  ! TRYRAC is set, so DLARRJ refines the eigenvalues
+  ! =====================================================
+  N = 6
+  do i = 1, N
+    DD(i) = 10.0d0**(i-1)
+    EE(i) = 0.1d0 * 10.0d0**(i-1)
+  end do
+  call build_tridiag()
+  ISUPPZ2 = 0
+  call ZHEEVR('V', 'A', 'L', N, A2, NBIG, VL, VU, IL, IU, 2.0d0*N*DLAMCH('Precision'), &
+              M, W2, Z2, NBIG, ISUPPZ2, WORK2, 2*N, RWORK2, 24*N, &
+              IWORK2, 10*N, INFO)
+  call print_big('graded_abstol_2neps')
+
+  ! =====================================================
+  ! Split tridiagonal A whose blocks' eigenvalues interleave, RANGE='I'
+  ! (DSTEBZ with ORDER = 'B', then ZSTEIN)
+  ! =====================================================
+  N = 5
+  DD(1:5) = (/ 4.0d0, 10.0d0, 6.0d0, 8.0d0, 12.0d0 /)
+  EE(1:4) = (/ 1.0d0, 0.0d0, 1.0d0, 0.5d0 /)
+  call build_tridiag()
+  ISUPPZ2 = 0
+  call ZHEEVR('V', 'I', 'U', N, A2, NBIG, VL, VU, 2, 4, 0.0d0, &
+              M, W2, Z2, NBIG, ISUPPZ2, WORK2, 2*N, RWORK2, 24*N, &
+              IWORK2, 10*N, INFO)
+  call print_big('V_I_split')
+
+contains
+
+  subroutine build_tridiag()
+    integer :: ii, jj
+    A2 = dcmplx(0.0d0, 0.0d0)
+    do ii = 1, N
+      A2(ii,ii) = dcmplx(DD(ii), 0.0d0)
+      if (ii < N) then
+        A2(ii+1,ii) = dcmplx(EE(ii), 0.0d0)
+        A2(ii,ii+1) = dcmplx(EE(ii), 0.0d0)
+      end if
+    end do
+    do jj = 1, N
+      do ii = 1, N
+        A2flat((jj-1)*N + ii) = A2(ii,jj)
+      end do
+    end do
+  end subroutine
+
+  subroutine build_n12()
+    integer :: ii, jj
+    do jj = 1, N
+      do ii = 1, N
+        if (ii == jj) then
+          A2(ii,jj) = dcmplx(dble(abs(2*ii - 13)) / 2.0d0, 0.0d0)
+        else if (ii == jj + 1) then
+          A2(ii,jj) = dcmplx(0.8d0, 0.6d0)
+        else if (ii > jj) then
+          A2(ii,jj) = 1.0d-3 * dcmplx(sin(dble(ii*jj)), cos(dble(ii+jj)))
+        end if
+      end do
+    end do
+    do jj = 1, N
+      do ii = 1, jj - 1
+        A2(ii,jj) = conjg(A2(jj,ii))
+      end do
+    end do
+    do jj = 1, N
+      do ii = 1, N
+        A2flat((jj-1)*N + ii) = A2(ii,jj)
+      end do
+    end do
+  end subroutine
+
+  subroutine print_big(name)
+    character(*), intent(in) :: name
+    integer :: ii, jj
+    call begin_test(name)
+    call print_int('N', N)
+    call print_int('M', M)
+    call print_int('info', INFO)
+    call print_array('A_in', A2flat_r, 2*N*N)
+    call print_array('w', W2, M)
+    do jj = 1, M
+      do ii = 1, N
+        Z2flat((jj-1)*N + ii) = Z2(ii,jj)
+      end do
+    end do
+    call print_array('Z', Z2flat_r, 2*N*M)
+    call print_int_array('ISUPPZ', ISUPPZ2, 2*M)
+    call end_test()
+  end subroutine
 
 end program

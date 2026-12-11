@@ -147,14 +147,10 @@ of values or a range of indices for the desired eigenvalues.
 Algorithm:
 1. Scale the matrix if the norm is outside safe range
 2. Reduce to tridiagonal form via dsytrd
-3. For eigenvalues-only (all eigenvalues): use dsterf
-4. Otherwise: use dstebz for eigenvalue bisection + dstein for eigenvectors
+3. For all eigenvalues (range `'all'`, or `'index'` with `il = 1` and `iu = N`): use dsterf (eigenvalues only) or dstemr, the MRRR algorithm (with eigenvectors)
+4. Otherwise, or if that fails: use dstebz for eigenvalue bisection + dstein for eigenvectors
 5. Transform eigenvectors back via dormtr
-6. Sort eigenvalues and eigenvectors, undo scaling
-
-Note: This implementation does not use DSTEMR (the MRRR algorithm).
-It always uses the DSTEBZ+DSTEIN fallback path. For eigenvalues-only
-with all eigenvalues requested, DSTERF is used instead.
+6. Undo scaling, sort eigenvalues and eigenvectors
 
 M is an output parameter indicating the number of eigenvalues found.
 It is returned via the out object: out.M.
@@ -402,7 +398,7 @@ Normal execution of DSTEMR may create NaNs and infinities and hence may abort du
 ## See also
 
 -   Other precisions: [`zheevr`](../zheevr)
--   Calls: [`dcopy`](../../blas/dcopy), [`dlamch`](../dlamch), [`dlansy`](../dlansy), [`dormtr`](../dormtr), [`dscal`](../../blas/dscal), [`dstebz`](../dstebz), [`dstein`](../dstein), [`dsterf`](../dsterf), [`dswap`](../../blas/dswap), [`dsytrd`](../dsytrd), [`ilaenv`](../ilaenv)
+-   Calls: [`dcopy`](../../blas/dcopy), [`dlamch`](../dlamch), [`dlansy`](../dlansy), [`dormtr`](../dormtr), [`dscal`](../../blas/dscal), [`dstebz`](../dstebz), [`dstein`](../dstein), [`dstemr`](../dstemr), [`dsterf`](../dsterf), [`dswap`](../../blas/dswap), [`dsytrd`](../dsytrd), [`ilaenv`](../ilaenv)
 
 </section>
 

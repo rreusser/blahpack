@@ -190,7 +190,7 @@ This routine calls the auxiliary routine DLARUV to generate random real numbers 
 
 -   Other precisions: [`zlarnv`](../zlarnv)
 -   Calls: [`dlaruv`](../dlaruv)
--   Called by: [`dgetv0`](../../arpack/dgetv0), [`dstein`](../dstein), [`zstein`](../zstein)
+-   Called by: [`dgetv0`](../../arpack/dgetv0), [`dlarre`](../dlarre), [`dstein`](../dstein), [`zstein`](../zstein)
 
 </section>
 

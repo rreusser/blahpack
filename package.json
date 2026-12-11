@@ -1716,6 +1716,14 @@
       "types": "./dist/types/lib/lapack/dlarrd/lib/ndarray.d.ts",
       "default": "./dist/esm/lapack/dlarrd/ndarray.js"
     },
+    "./lapack/dlarre": {
+      "types": "./dist/types/lib/lapack/dlarre/lib/index.d.ts",
+      "default": "./dist/esm/lapack/dlarre.js"
+    },
+    "./lapack/dlarre/ndarray": {
+      "types": "./dist/types/lib/lapack/dlarre/lib/ndarray.d.ts",
+      "default": "./dist/esm/lapack/dlarre/ndarray.js"
+    },
     "./lapack/dlarrf": {
       "types": "./dist/types/lib/lapack/dlarrf/lib/index.d.ts",
       "default": "./dist/esm/lapack/dlarrf.js"
@@ -1739,6 +1747,10 @@
     "./lapack/dlarrr/ndarray": {
       "types": "./dist/types/lib/lapack/dlarrr/lib/ndarray.d.ts",
       "default": "./dist/esm/lapack/dlarrr/ndarray.js"
+    },
+    "./lapack/dlarrv": {
+      "types": "./dist/types/lib/lapack/dlarrv/lib/index.d.ts",
+      "default": "./dist/esm/lapack/dlarrv.js"
     },
     "./lapack/dlarscl2": {
       "types": "./dist/types/lib/lapack/dlarscl2/lib/index.d.ts",
@@ -2603,6 +2615,10 @@
     "./lapack/dstein/ndarray": {
       "types": "./dist/types/lib/lapack/dstein/lib/ndarray.d.ts",
       "default": "./dist/esm/lapack/dstein/ndarray.js"
+    },
+    "./lapack/dstemr": {
+      "types": "./dist/types/lib/lapack/dstemr/lib/index.d.ts",
+      "default": "./dist/esm/lapack/dstemr.js"
     },
     "./lapack/dsteqr": {
       "types": "./dist/types/lib/lapack/dsteqr/lib/index.d.ts",
@@ -4736,6 +4752,10 @@
       "types": "./dist/types/lib/lapack/zlarnv/lib/ndarray.d.ts",
       "default": "./dist/esm/lapack/zlarnv/ndarray.js"
     },
+    "./lapack/zlarrv": {
+      "types": "./dist/types/lib/lapack/zlarrv/lib/index.d.ts",
+      "default": "./dist/esm/lapack/zlarrv.js"
+    },
     "./lapack/zlarscl2": {
       "types": "./dist/types/lib/lapack/zlarscl2/lib/index.d.ts",
       "default": "./dist/esm/lapack/zlarscl2.js"
@@ -5191,6 +5211,10 @@
     "./lapack/zstein/ndarray": {
       "types": "./dist/types/lib/lapack/zstein/lib/ndarray.d.ts",
       "default": "./dist/esm/lapack/zstein/ndarray.js"
+    },
+    "./lapack/zstemr": {
+      "types": "./dist/types/lib/lapack/zstemr/lib/index.d.ts",
+      "default": "./dist/esm/lapack/zstemr.js"
     },
     "./lapack/zsteqr": {
       "types": "./dist/types/lib/lapack/zsteqr/lib/index.d.ts",

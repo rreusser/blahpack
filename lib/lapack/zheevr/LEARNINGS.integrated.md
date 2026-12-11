@@ -2,7 +2,8 @@
 
 ## Translation pitfalls
 
-- ZSTEMR (the MRRR algorithm) is not implemented in this codebase. The implementation skips the ZSTEMR fast path entirely and always uses the DSTEBZ+ZSTEIN fallback. This is what LAPACK does on non-IEEE platforms or when partial spectrum is requested.
+- Implemented (ticket 0105): with all eigenvalues wanted (range 'all', or 'index' with IL = 1 and IU = N) and IEEEOK = 1, eigenvectors come from zstemr (then zunmtr), with TRYRAC = ( ABSTOL <= 2*N*EPS ); if it fails (INFO != 0), dstebz + zstein take over. The reference's WORK partition is kept (a copy of D and of E for the MRRR solver, whose E has N entries, the last one workspace).
+- The MRRR results match the reference bit for bit, ISUPPZ too (0-based). Cases whose tridiagonal reduction or dstein runs dznrm2 on vectors longer than two elements match only in the reference-exact mode (`npm run test:exact`): the norm keeps its own summation order (ticket 0133).
 - For eigenvalues-only with all eigenvalues (alleig && !wantz), DSTERF is used as a fast path. If it fails, the code falls through to DSTEBZ.
 - TAU must be allocated as a separate Complex128Array to avoid aliasing with WORK. In the Fortran code, TAU occupies WORK(INDTAU:INDTAU+N-1), but if zunmtr also uses WORK as scratch, it can clobber TAU. The safe approach is always to allocate TAU separately.
 - The N=1 special case reads the real part of A(1,1) using `reinterpret()` and double-based indexing: `Av[offsetA * 2]`.

@@ -306,6 +306,7 @@ ZLAR1V computes the (scaled) r-th column of the inverse of the sumbmatrix in row
 
 -   Other precisions: [`dlar1v`](../dlar1v)
 -   Calls: [`disnan`](../disnan), [`dlamch`](../dlamch)
+-   Called by: [`zlarrv`](../zlarrv)
 
 </section>
 

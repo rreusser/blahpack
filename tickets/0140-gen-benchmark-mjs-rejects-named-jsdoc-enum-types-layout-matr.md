@@ -14,6 +14,7 @@ opened: 2026-12-04
 
 - `node bin/gen-benchmark.mjs lib/blas/dsyrk` prints `FAIL lib/blas/dsyrk wrapper: unsupported param types: order:Layout, uplo:MatrixTriangle, trans:TransposeOperation`, and the same for the strided kind.
 - The 3.12.1 migration agents for dgemmtr, zgemmtr and dlarf1f wrote their benchmarks by hand for this reason.
+- 2026-12-10 (ticket 0105 PR): the literal-union form `{('all'|'value'|'index')}` is rejected too. All five new MRRR modules (dlarre, dlarrv, zlarrv, dstemr, zstemr) needed their option and `Layout` tags temporarily rewritten as `{string}` to generate benchmarks, then restored; zlarrv's `benchmark.js` is hand-written.
 
 ## Reproduce
 

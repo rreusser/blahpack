@@ -211,11 +211,15 @@ function withIndexBaseNote( notes, spec ) {
 	}
 	const arrays = ps.filter( ( p ) => p.dims && !p.positions );
 	const lasts = ps.filter( ( p ) => p.positions === 'last' );
+	const perms = ps.filter( ( p ) => p.positions === 'permutation' );
 	const scalars = ps.filter( ( p ) => !p.dims );
 	const nones = ps.filter( ( p ) => p.none !== void 0 );
 	const said = [];
 	if ( arrays.length ) {
 		said.push( list( arrays ) + ( arrays.length > 1 ? ' hold' : ' holds' ) + ' 0-based indices where the reference\'s are 1-based (one less than the reference\'s values).' );
+	}
+	if ( perms.length ) {
+		said.push( 'The entries of ' + list( perms ) + ' outside `ilo`..`ihi` are 0-based row or column indices where the reference\'s are 1-based (one less than the reference\'s values); the entries inside are scale factors, as in the reference.' );
 	}
 	if ( lasts.length ) {
 		said.push( 'The last entry of ' + list( lasts ) + ' is a 0-based index where the reference\'s is 1-based; its other entries are flags, as in the reference.' );

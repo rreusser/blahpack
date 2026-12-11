@@ -76,11 +76,11 @@ with optional balancing (LAPACK-style interface).
 | ↳ `LDVL` | `PositiveInteger` | Leading dimension of VL<br>Rejects `ldvl < 1 \|\| ((jobvl === 'compute-vectors') && ldvl < N)` |
 | `VR` | `Complex128Array`<br><sub>N × N</sub> | **out** · Right eigenvector matrix |
 | ↳ `LDVR` | `PositiveInteger` | Leading dimension of VR<br>Rejects `ldvr < 1 \|\| ((jobvr === 'compute-vectors') && ldvr < N)` |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output left scaling/permutation |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output left scaling/permutation; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output right scaling/permutation |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output right scaling/permutation; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for RSCALE |
 | `abnrm` | `Float64Array` | **out** · Output (length-1 array): the one-norm of the balanced matrix A |
 | `bbnrm` | `Float64Array` | **out** · Output (length-1 array): the one-norm of the balanced matrix B |
@@ -247,12 +247,12 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideVR1` | `integer` | First dim stride of VR (complex elements) |
 | ↳ `strideVR2` | `integer` | Second dim stride of VR (complex elements) |
 | ↳ `offsetVR` | `NonNegativeInteger` | Offset for VR (complex elements) |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: details of left permutations/scaling |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: details of left permutations/scaling; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
 | ↳ `offsetLSCALE` | `NonNegativeInteger` | Offset for LSCALE |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: details of right permutations/scaling |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: details of right permutations/scaling; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for RSCALE |
 | ↳ `offsetRSCALE` | `NonNegativeInteger` | Offset for RSCALE |
 | `abnrm` | `Float64Array` | **out** · Output (length-1 array): the one-norm of the balanced matrix A |
@@ -439,9 +439,12 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zggevx()` corresponds to the reference LAPACK routine [`ZGGEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zggevx.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   On exit, `A` is overwritten by the generalized Schur form and `B` by the corresponding upper-triangular matrix.
 -   Strides and offsets for `A`, `B`, `ALPHA`, `BETA`, `VL`, `VR` are in complex elements.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `LSCALE` and `RSCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -29,8 +29,8 @@ ztrexc( order, compq, N, T, LDT, Q, LDQ, ifst, ilst ) → integer
 | ↳ `LDT` | `PositiveInteger` | Leading dimension of `T`<br>Requires `LDT ≥ max(1, N)` |
 | `Q` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · On entry, if `compq === 'update'`, the matrix Q of Schur vectors. On exit, if `compq === 'update'`, Q has been postmultiplied by the unitary transformation matrix Z which reorders T. |
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q`<br>Rejects `ldq < 1 \|\| (compq === 'update' && ldq < max(1, N))` |
-| `ifst` | `integer` | Specify the reordering of the diagonal elements of T: The element with row index IFST is moved to row ILST by a sequence of transpositions between adjacent elements. 1 <= IFST <= N; 1 <= ILST <= N.<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
-| `ilst` | `integer` | Specify the reordering of the diagonal elements of T: The element with row index IFST is moved to row ILST by a sequence of transpositions between adjacent elements. 1 <= IFST <= N; 1 <= ILST <= N.<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
+| `ifst` | `integer` | Specify the reordering of the diagonal elements of T: The element with row index IFST is moved to row ILST by a sequence of transpositions between adjacent elements. 1 <= IFST <= N; 1 <= ILST <= N (0-based).<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
+| `ilst` | `integer` | Specify the reordering of the diagonal elements of T: The element with row index IFST is moved to row ILST by a sequence of transpositions between adjacent elements. 1 <= IFST <= N; 1 <= ILST <= N (0-based).<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -55,8 +55,8 @@ ztrexc( order, compq, N, T, LDT, Q, LDQ, ifst, ilst ) → integer
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` seventh argument is invalid (rejected when `LDQ < 1 \|\| ( compq === "update" && LDQ < max( 1, N ) )`)
-- `RangeError` eighth argument is invalid (rejected when `( ifst < 1 \|\| ifst > N ) && N > 0`)
-- `RangeError` ninth argument is invalid (rejected when `( ilst < 1 \|\| ilst > N ) && N > 0`)
+- `RangeError` eighth argument is invalid (rejected when `( ( ifst + 1 ) < 1 \|\| ( ifst + 1 ) > N ) && N > 0`)
+- `RangeError` ninth argument is invalid (rejected when `( ( ilst + 1 ) < 1 \|\| ( ilst + 1 ) > N ) && N > 0`)
 - `TypeError` if a string argument is not a valid option
 
 ### Strided API
@@ -99,8 +99,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideQ1` | `integer` | Stride of the first dimension of Q (complex elements) |
 | ↳ `strideQ2` | `integer` | Stride of the second dimension of Q (complex elements) |
 | ↳ `offsetQ` | `NonNegativeInteger` | Starting index for Q (complex elements) |
-| `ifst` | `integer` | Row index of the element to move (1-based)<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
-| `ilst` | `integer` | Target row index (1-based)<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
+| `ifst` | `integer` | Row index of the element to move (0-based)<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
+| `ilst` | `integer` | Target row index (0-based)<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -122,8 +122,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be one of the following: "none", "update"
 - `RangeError` second argument must be a nonnegative integer
-- `RangeError` eleventh argument is invalid (rejected when `( ifst < 1 \|\| ifst > N ) && N > 0`)
-- `RangeError` twelfth argument is invalid (rejected when `( ilst < 1 \|\| ilst > N ) && N > 0`)
+- `RangeError` eleventh argument is invalid (rejected when `( ( ifst + 1 ) < 1 \|\| ( ifst + 1 ) > N ) && N > 0`)
+- `RangeError` twelfth argument is invalid (rejected when `( ( ilst + 1 ) < 1 \|\| ( ilst + 1 ) > N ) && N > 0`)
 - `TypeError` if a string argument is not a valid option
 
 ### ndarray API
@@ -145,8 +145,8 @@ for `null`.
 | `compq` | `"none" \| "update"` | `'update'`: update the matrix Q of Schur vectors; `'none'`: do not update Q. |
 | `T` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper triangular matrix T. On exit, the reordered upper triangular matrix. |
 | `Q` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, if `compq === 'update'`, the matrix Q of Schur vectors. On exit, if `compq === 'update'`, Q has been postmultiplied by the unitary transformation matrix Z which reorders T. |
-| `ifst` | `integer` | Specify the reordering of the diagonal elements of T: The element with row index IFST is moved to row ILST by a sequence of transpositions between adjacent elements. 1 <= IFST <= N; 1 <= ILST <= N.<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
-| `ilst` | `integer` | Specify the reordering of the diagonal elements of T: The element with row index IFST is moved to row ILST by a sequence of transpositions between adjacent elements. 1 <= IFST <= N; 1 <= ILST <= N.<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
+| `ifst` | `integer` | Specify the reordering of the diagonal elements of T: The element with row index IFST is moved to row ILST by a sequence of transpositions between adjacent elements. 1 <= IFST <= N; 1 <= ILST <= N (0-based).<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
+| `ilst` | `integer` | Specify the reordering of the diagonal elements of T: The element with row index IFST is moved to row ILST by a sequence of transpositions between adjacent elements. 1 <= IFST <= N; 1 <= ILST <= N (0-based).<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -186,7 +186,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `ztrexc()` corresponds to the reference LAPACK routine [`ZTREXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrexc.f).
--   **1-based index arguments.** `ifst` and `ilst` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ifst` and `ilst` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -212,13 +215,13 @@ const Q0 = [ 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.
 // Using the standard interface (move the first diagonal element to the last row; indices are 1-based):
 let T = new Complex128Array( T0 );
 let Q = new Complex128Array( Q0 );
-let info = ztrexc( 'column-major', 'update', N, T, N, Q, N, 1, 3 );
+let info = ztrexc( 'column-major', 'update', N, T, N, Q, N, 0, 2 );
 console.log( info, reinterpret( T, 0 ), reinterpret( Q, 0 ) );
 
 // Using the strided interface:
 T = new Complex128Array( T0 );
 Q = new Complex128Array( Q0 );
-info = ztrexc.strided( 'update', N, T, 1, N, 0, Q, 1, N, 0, 1, 3 );
+info = ztrexc.strided( 'update', N, T, 1, N, 0, Q, 1, N, 0, 0, 2 );
 console.log( info, reinterpret( T, 0 ), reinterpret( Q, 0 ) );
 ```
 

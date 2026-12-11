@@ -17,11 +17,22 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Changed
 
-- **Breaking:** `dhgeqz`: `ilo` and `ihi` are now 1-based, as in the reference
-  and in `zhgeqz`, `dgghrd` and every other routine that takes them; they were
-  0-based. Add 1 to both in existing calls.
-- **Breaking:** `dtgex2`, `ztgex2`: `j1` is now 1-based, as in the reference;
-  it was 0-based. Add 1 to it in existing calls.
+- **Breaking:** the generalized eigenvalue and Schur reordering routines take
+  and return their index arguments 0-based, as every index in the library
+  will be; they were 1-based. Subtract 1 from each in existing calls, and add
+  1 to read a returned one as the reference's:
+  - `dggbal`, `zggbal` return `ilo` and `ihi` 0-based (`ilo = 0`, `ihi = -1`
+    for `N = 0`), and the permutation entries of `LSCALE` and `RSCALE` (those
+    outside `ilo`..`ihi`) are 0-based row and column indices.
+  - `dggbak`, `zggbak` take `ilo`, `ihi` and those `LSCALE`/`RSCALE` entries
+    0-based.
+  - `dgghrd`, `zgghrd`, `zhgeqz` take `ilo` and `ihi` 0-based, as `dhgeqz`
+    already did.
+  - `dggevx`, `zggevx` return `ilo`, `ihi`, `LSCALE` and `RSCALE` as
+    `dggbal` does.
+  - `dlaexc` takes `j1` 0-based, as `dtgex2` and `ztgex2` already did.
+  - `dtrexc` takes and returns `ifst` and `ilst` 0-based; `ztrexc` takes them
+    0-based, as `dtgexc` and `ztgexc` already did.
 - **Breaking:** `dlaqr5`: `ktop`, `kbot`, `iloz` and `ihiz` are now 1-based,
   as in the reference and in `zlaqr5`. They were 0-based, even in the main
   form, which documented them as 1-based: a call that followed its
@@ -115,10 +126,9 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Deprecated
 
-- 1-based scalar index arguments, in 82 routines: `ilo`/`ihi` (`dgebal`,
-  `dgehrd`, `dhseqr`, `dgghrd`, `dhgeqz`, …), `il`/`iu` (`dstebz`
-  and the `*evx`/`*evr` drivers), `iloz`/`ihiz`, `ktop`/`kbot`,
-  `j1`, `ifst`/`ilst` (`dtrexc`, `ztrexc`) and others. A future release
+- 1-based scalar index arguments, in 67 routines: `ilo`/`ihi` (`dgebal`,
+  `dgehrd`, `dhseqr`, …), `il`/`iu` (`dstebz` and the `*evx`/`*evr`
+  drivers), `iloz`/`ihiz`, `ktop`/`kbot` and others. A future release
   makes every index 0-based, as the index arrays (`IPIV`, …) already are;
   each module's README lists the arguments still 1-based. `info` is a
   status code, not an index: it keeps the reference's values, and a

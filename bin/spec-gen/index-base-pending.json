@@ -22,35 +22,12 @@
 			"ILO",
 			"IHI"
 		],
-		"dggbak": [
-			"ILO",
-			"IHI"
-		],
-		"dggbal": [
-			"ILO",
-			"IHI"
-		],
-		"dggevx": [
-			"ILO",
-			"IHI"
-		],
-		"dgghrd": [
-			"ILO",
-			"IHI"
-		],
-		"dhgeqz": [
-			"ILO",
-			"IHI"
-		],
 		"dhseqr": [
 			"ILO",
 			"IHI"
 		],
 		"dlaed5": [
 			"I"
-		],
-		"dlaexc": [
-			"J1"
 		],
 		"dlahqr": [
 			"ILO",
@@ -199,13 +176,6 @@
 			"IL",
 			"IU"
 		],
-		"dtgex2": [
-			"J1"
-		],
-		"dtrexc": [
-			"IFST",
-			"ILST"
-		],
 		"iparmq": [
 			"ILO",
 			"IHI"
@@ -230,22 +200,6 @@
 			"ILO",
 			"IHI"
 		],
-		"zggbak": [
-			"ILO",
-			"IHI"
-		],
-		"zggbal": [
-			"ILO",
-			"IHI"
-		],
-		"zggevx": [
-			"ILO",
-			"IHI"
-		],
-		"zgghrd": [
-			"ILO",
-			"IHI"
-		],
 		"zhbevx": [
 			"IL",
 			"IU"
@@ -265,10 +219,6 @@
 		"zhegvx": [
 			"IL",
 			"IU"
-		],
-		"zhgeqz": [
-			"ILO",
-			"IHI"
 		],
 		"zhpevx": [
 			"IL",
@@ -333,13 +283,6 @@
 		"zstemr": [
 			"IL",
 			"IU"
-		],
-		"ztgex2": [
-			"J1"
-		],
-		"ztrexc": [
-			"IFST",
-			"ILST"
 		],
 		"zunghr": [
 			"ILO",

@@ -45,7 +45,7 @@ dtgex2(
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q` |
 | `Z` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
-| `j1` | `integer` | The 1-based index of the first block (A11, B11) |
+| `j1` | `integer` | The 0-based index of the first block (A11, B11) |
 | `n1` | `NonNegativeInteger` | The order of the first block (A11, B11). |
 | `n2` | `NonNegativeInteger` | The order of the second block (A22, B22). |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ MAX</sub> | **out** · Workspace of length at least `max(1, N*(n1+n2), (n1+n2)*(n1+n2)*2)` (none when `N <= 1`, `n1 = 0` or `n2 = 0`), or `null` to allocate it |
@@ -114,7 +114,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideZ1` | `integer` | Stride of the first dimension of `Z` |
 | ↳ `strideZ2` | `integer` | Stride of the second dimension of `Z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `Z` |
-| `j1` | `integer` | The 1-based index of the first block (A11, B11) |
+| `j1` | `integer` | The 0-based index of the first block (A11, B11) |
 | `n1` | `NonNegativeInteger` | The order of the first block (A11, B11). |
 | `n2` | `NonNegativeInteger` | The order of the second block (A22, B22). |
 | `WORK` | `Float64Array`<br><sub>length ≥ MAX</sub> | **out** · Workspace of length at least `max(1, N*(n1+n2), (n1+n2)*(n1+n2)*2)` (none when `N <= 1`, `n1 = 0` or `n2 = 0`) |
@@ -158,10 +158,13 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dtgex2()` corresponds to the reference LAPACK routine [`DTGEX2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtgex2.f).
--   **1-based index argument.** `j1` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 -   The routine is used by `dtgexc` for reordering the generalized Schur form of a matrix pair (A, B).
 -   If the swap is rejected (ill-conditioned), the function returns `info = 1`.
 -   If the workspace is too small, the function returns `info = -16` and `WORK[0]` is set to the required size.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `j1` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -223,7 +226,7 @@ const Z = new Float64Array([
 const WORK = new Float64Array( 200 );
 
 // Swap 1x1 blocks at positions 1 and 2 (0-based j1=0):
-const info = dtgex2.strided( true, true, N, A, 1, N, 0, B, 1, N, 0, Q, 1, N, 0, Z, 1, N, 0, 1, 1, 1, WORK, 1, 0 );
+const info = dtgex2.strided( true, true, N, A, 1, N, 0, B, 1, N, 0, Q, 1, N, 0, Z, 1, N, 0, 0, 1, 1, WORK, 1, 0 );
 console.log( 'info:', info ); // eslint-disable-line no-console
 console.log( 'A:', A ); // eslint-disable-line no-console
 console.log( 'Q:', Q ); // eslint-disable-line no-console

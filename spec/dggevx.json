@@ -238,7 +238,7 @@
 			"dtype": "int32",
 			"intent": "out",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ihi",
@@ -248,7 +248,7 @@
 			"dtype": "int32",
 			"intent": "out",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "`ILO` and `IHI` are integer values such that on exit $A(i,j) = 0$ and $B(i,j) = 0$ if $i > j$ and $j = 1$,...,`ILO`-1 or $i = \\mathrm{IHI}+1$,...,N. If `BALANC = 'N'` or 'S', `ILO = 1` and `IHI = N`."
 		},
 		{
@@ -265,6 +265,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"positions": "permutation",
 			"reference": "Details of the permutations and scaling factors applied to the left side of A and B. If PL(j) is the index of the row interchanged with row j, and DL(j) is the scaling factor applied to row j, then\n\n$$\n\\mathrm{LSCALE}(j) = \\mathrm{PL}(j) \\quad\\text{for}\\quad j = 1, \\cdots ,\\mathrm{ILO}-1\n$$\n\n$$\n= \\mathrm{DL}(j) \\quad\\text{for}\\quad j = \\mathrm{ILO}, \\cdots ,\\mathrm{IHI}\n$$\n\n$$\n= \\mathrm{PL}(j) \\quad\\text{for}\\quad j = \\mathrm{IHI}+1, \\cdots ,N\n$$\n\nThe order in which the interchanges are made is N to `IHI`+1, then 1 to `ILO`-1."
 		},
 		{
@@ -281,6 +283,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"positions": "permutation",
 			"reference": "Details of the permutations and scaling factors applied to the right side of A and B. If PR(j) is the index of the column interchanged with column j, and DR(j) is the scaling factor applied to column j, then\n\n$$\n\\mathrm{RSCALE}(j) = \\mathrm{PR}(j) \\quad\\text{for}\\quad j = 1, \\cdots ,\\mathrm{ILO}-1\n$$\n\n$$\n= \\mathrm{DR}(j) \\quad\\text{for}\\quad j = \\mathrm{ILO}, \\cdots ,\\mathrm{IHI}\n$$\n\n$$\n= \\mathrm{PR}(j) \\quad\\text{for}\\quad j = \\mathrm{IHI}+1, \\cdots ,N\n$$\n\nThe order in which the interchanges are made is N to `IHI`+1, then 1 to `ILO`-1."
 		},
 		{

@@ -34,7 +34,7 @@ ztgex2( order, wantq, wantz, N, A, LDA, B, LDB, Q, LDQ, Z, LDZ, j1 ) → integer
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q` |
 | `Z` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Output matrix |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
-| `j1` | `integer` | The 1-based index of the first block (A11, B11). |
+| `j1` | `integer` | The index to the first block (A11, B11) (0-based). |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -95,7 +95,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideZ1` | `integer` | Stride of the first dimension of `Z` (complex elements) |
 | ↳ `strideZ2` | `integer` | Stride of the second dimension of `Z` (complex elements) |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `Z` (complex elements) |
-| `j1` | `integer` | Index of the first block to swap (1-based) |
+| `j1` | `integer` | Index of the first block to swap (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -131,10 +131,13 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `ztgex2()` corresponds to the reference LAPACK routine [`ZTGEX2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztgex2.f).
--   **1-based index argument.** `j1` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 -   `ztgex2` is the complex version of `dtgex2`. Since complex triangular matrices have only 1-by-1 blocks (no 2-by-2 blocks as in the real case), this routine is simpler.
 -   The routine computes unitary matrices Q and Z such that `Q' * A * Z` and `Q' * B * Z` have their diagonal blocks swapped.
 -   Returns 0 on success, 1 if the swap was rejected (the blocks are too close to being degenerate).
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `j1` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -156,7 +159,7 @@ const Q = new Complex128Array( [ 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ] );
 const Z = new Complex128Array( [ 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ] );
 
 // Swap the two diagonal blocks at position j1=0:
-const info = ztgex2( 'column-major', true, true, 2, A, 2, B, 2, Q, 2, Z, 2, 1 );
+const info = ztgex2( 'column-major', true, true, 2, A, 2, B, 2, Q, 2, Z, 2, 0 );
 
 const Av = reinterpret( A, 0 );
 const Bv = reinterpret( B, 0 );

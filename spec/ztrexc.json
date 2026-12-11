@@ -97,7 +97,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ilst",
@@ -107,7 +107,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "Specify the reordering of the diagonal elements of T: The element with row index `IFST` is moved to row `ILST` by a sequence of transpositions between adjacent elements. $1 \\le \\mathrm{IFST} \\le N$; $1 \\le \\mathrm{ILST} \\le N$."
 		},
 		{

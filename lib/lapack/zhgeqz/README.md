@@ -40,8 +40,8 @@ zhgeqz(
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, 0 `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, 0 `'update'` |
 | `N` | `NonNegativeInteger` | Order of matrices H, T, Q, Z<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Start of active block (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | End of active block (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Start of active block (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | End of active block (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `H` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H`<br>Requires `LDH ≥ N` |
 | `T` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
@@ -97,8 +97,8 @@ zhgeqz(
 - `TypeError` third argument must be one of the following: "initialize", "none", "update"
 - `TypeError` fourth argument must be one of the following: "initialize", "none", "update"
 - `RangeError` fifth argument must be a nonnegative integer
-- `RangeError` sixth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` seventh argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
+- `RangeError` sixth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` seventh argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
 - `RangeError` ninth argument must be greater than or equal to `N`
 - `RangeError` eleventh argument must be greater than or equal to `N`
 - `RangeError` seventeenth argument is invalid (rejected when `LDQ < 1 \|\| ( ( compq === "initialize" \|\| compq === "update" ) && LDQ < N )`)
@@ -134,8 +134,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `N` | `NonNegativeInteger` | Order of matrices H, T, Q, Z<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Start of active block (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | End of active block (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Start of active block (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | End of active block (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `H` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix |
 | ↳ `strideH1` | `integer` | Row stride for H (complex elements) |
 | ↳ `strideH2` | `integer` | Column stride for H (complex elements) |
@@ -204,8 +204,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "initialize", "none", "update"
 - `TypeError` third argument must be one of the following: "initialize", "none", "update"
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` sixth argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
+- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` sixth argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
 - `RangeError` `RWORK` must have at least `N` elements from `offsetRWork`
 
 ### ndarray API
@@ -227,8 +227,8 @@ for `null`.
 | `job` | `"eigenvalues" \| "schur"` | `'eigenvalues'` 0 `'schur'` |
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, 0 `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, 0 `'update'` |
-| `ilo` | `integer` | Start of active block (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | End of active block (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Start of active block (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | End of active block (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `H` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `T` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `Q` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
@@ -286,7 +286,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zhgeqz()` corresponds to the reference LAPACK routine [`ZHGEQZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhgeqz.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -318,7 +321,7 @@ let Q = new Complex128Array( N * N );
 let Z = new Complex128Array( N * N );
 let ALPHA = new Complex128Array( N );
 let BETA = new Complex128Array( N );
-let info = zhgeqz( 'column-major', 'schur', 'initialize', 'initialize', N, 1, N, H, N, T, N, ALPHA, 1, BETA, 1, Q, N, Z, N, null, null );
+let info = zhgeqz( 'column-major', 'schur', 'initialize', 'initialize', N, 0, N - 1, H, N, T, N, ALPHA, 1, BETA, 1, Q, N, Z, N, null, null );
 console.log( info );
 console.log( reinterpret( ALPHA, 0 ), reinterpret( BETA, 0 ) );
 
@@ -331,7 +334,7 @@ ALPHA = new Complex128Array( N );
 BETA = new Complex128Array( N );
 const WORK = new Complex128Array( N );
 const RWORK = new Float64Array( N );
-info = zhgeqz.strided( 'schur', 'initialize', 'initialize', N, 1, N, H, 1, N, 0, T, 1, N, 0, ALPHA, 1, 0, BETA, 1, 0, Q, 1, N, 0, Z, 1, N, 0, WORK, 1, 0, RWORK, 1, 0 );
+info = zhgeqz.strided( 'schur', 'initialize', 'initialize', N, 0, N - 1, H, 1, N, 0, T, 1, N, 0, ALPHA, 1, 0, BETA, 1, 0, Q, 1, N, 0, Z, 1, N, 0, WORK, 1, 0, RWORK, 1, 0 );
 console.log( info );
 console.log( reinterpret( ALPHA, 0 ), reinterpret( BETA, 0 ) );
 ```

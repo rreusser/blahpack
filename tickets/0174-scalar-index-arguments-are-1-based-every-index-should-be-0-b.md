@@ -67,7 +67,11 @@ The spec classifies some of these inconsistently: IHI is a `dim` in dlaqr0/dlaqr
 
 **Already 0-based in code, now recorded as such** (the spec had said 1-based, the ticket 0173 class): dlaswp/zlaswp K1/K2, dlaqz2/zlaqz1 (K, ISTARTM, ISTOPM, IHI, QSTART, ZSTART), dlaqz4 ILO/IHI, and dsyswapr/zsyswapr/zheswapr I1/I2.
 
-**Left:** 183 arguments in 82 routines (`node bin/index-base.mjs`). Convert one family per PR. When a family's routines convert, also rewrite their Unreleased CHANGELOG entries from ticket 0097:
+**Generalized eigenvalue and reordering group (done):** dggbal, zggbal, dggbak, zggbak, dgghrd, zgghrd, dhgeqz, zhgeqz, dggevx, zggevx, dtgex2, ztgex2, dlaexc, dtrexc, ztrexc. Their callers changed to match: dgges, dggev, zgges, zggev, dtgexc, ztgexc, dlaqr2, zlaqr2, zlaqr3, dtrsen, ztrsen, dtrsna, ztrsna.
+- dhgeqz, dtgex2 and ztgex2 went back to their pre-0097 code, which was already 0-based.
+- The permutation entries of LSCALE/RSCALE are now 0-based too (`positions: 'permutation'`, FLOAT_POSITIONS in build.cjs). dgebal's SCALE needs the same change in the Hessenberg group.
+
+**Left:** 156 arguments in 67 routines (`node bin/index-base.mjs`). Convert one family per PR. When a family's routines convert, also rewrite their Unreleased CHANGELOG entries from ticket 0097:
 - dhgeqz `ilo`/`ihi` and dtgex2/ztgex2 `j1` were 0-based in the last release, so after conversion they show no net change.
 - dlaqr5's entry becomes a docs fix: the code was 0-based, but its docs said 1-based.
 

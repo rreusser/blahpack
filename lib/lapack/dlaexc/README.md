@@ -29,7 +29,7 @@ dlaexc( order, wantq, N, T, LDT, Q, LDQ, j1, n1, n2, WORK ) → integer
 | ↳ `LDT` | `PositiveInteger` | Leading dimension of `T` |
 | `Q` | `Float64Array`<br><sub>N × N</sub> | **in/out** · On entry, if WANTQ is `true`, the orthogonal matrix Q. On exit, if WANTQ is `true`, the updated matrix Q. |
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q` |
-| `j1` | `integer` | The index of the first row of the first block T11. |
+| `j1` | `integer` | The index of the first row of the first block T11 (0-based). |
 | `n1` | `NonNegativeInteger` | The order of the first block T11. |
 | `n2` | `NonNegativeInteger` | The order of the second block T22. |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ N</sub> | **out** · Caller-provided workspace of at least `N` elements |
@@ -92,7 +92,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideQ1` | `integer` | Stride of the first dimension of Q |
 | ↳ `strideQ2` | `integer` | Stride of the second dimension of Q |
 | ↳ `offsetQ` | `NonNegativeInteger` | Starting index for Q |
-| `j1` | `integer` | Position of first block (1-based) |
+| `j1` | `integer` | Position of first block (0-based) |
 | `n1` | `NonNegativeInteger` | Order of first block (1 or 2) |
 | `n2` | `NonNegativeInteger` | Order of second block (1 or 2) |
 | `WORK` | `Float64Array`<br><sub>length ≥ N</sub> | **out** · Workspace of length N |
@@ -133,7 +133,7 @@ for `null`.
 | `wantq` | `boolean` | = `true` : accumulate the transformation in the matrix Q; = `false`: do not accumulate the transformation. |
 | `T` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper quasi-triangular matrix T, in Schur canonical form. On exit, the updated matrix T, again in Schur canonical form. |
 | `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, if WANTQ is `true`, the orthogonal matrix Q. On exit, if WANTQ is `true`, the updated matrix Q. |
-| `j1` | `integer` | The index of the first row of the first block T11. |
+| `j1` | `integer` | The index of the first row of the first block T11 (0-based). |
 | `n1` | `NonNegativeInteger` | The order of the first block T11. |
 | `n2` | `NonNegativeInteger` | The order of the second block T22. |
 
@@ -174,7 +174,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlaexc()` corresponds to the reference LAPACK routine [`DLAEXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaexc.f).
--   **1-based index argument.** `j1` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `j1` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -195,7 +198,7 @@ let Q = new Float64Array( [ 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 ] );
 const WORK = new Float64Array( 3 );
 
 // Using the standard interface (swap the 1x1 blocks at rows 1 and 2):
-let info = dlaexc( 'column-major', true, 3, T, 3, Q, 3, 1, 1, 1, WORK );
+let info = dlaexc( 'column-major', true, 3, T, 3, Q, 3, 0, 1, 1, WORK );
 console.log( 'info = %d', info );
 console.log( T );
 console.log( Q );
@@ -203,7 +206,7 @@ console.log( Q );
 // Using the strided interface:
 T = new Float64Array( [ 1.0, 0.0, 0.0, 2.0, 4.0, 0.0, 3.0, 5.0, 6.0 ] );
 Q = new Float64Array( [ 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 ] );
-info = dlaexc.strided( true, 3, T, 1, 3, 0, Q, 1, 3, 0, 1, 1, 1, WORK, 1, 0 );
+info = dlaexc.strided( true, 3, T, 1, 3, 0, Q, 1, 3, 0, 0, 1, 1, WORK, 1, 0 );
 console.log( 'info = %d', info );
 console.log( T );
 console.log( Q );

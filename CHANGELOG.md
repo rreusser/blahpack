@@ -105,13 +105,6 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
-- `dlarnv`, `zlarnv` (normal distribution), `dlarre`, `dlarrv`, `zlarrv`,
-  `dstebz`, `dlarrb`, `dlarrd`, `dlarrj`, `dlarrk`, `dlasdt`: took logarithms
-  with `Math.log`, which differs from the reference's `LOG` in the last bit for
-  about 2% of arguments (including `log(3)`), so random normal numbers, error
-  bounds, tolerances and iteration counts could differ from the reference's. A
-  correctly rounded logarithm now agrees with the reference's on every integer
-  up to 9,169 and on all but a few near ties among other arguments.
 - `dstevr`, `dsyevr`, `zheevr`: with vectors and all eigenvalues wanted
   (`range = 'all'`, or `'index'` with `il = 1` and `iu = N`), computed the
   eigenvectors by bisection and inverse iteration where the reference uses

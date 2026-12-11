@@ -112,6 +112,7 @@ dlasq6.strided(
 ## Notes
 
 -   `dlasq6()` corresponds to the reference LAPACK routine [`DLASQ6`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasq6.f).
+-   **1-based index arguments.** `i0` and `n0` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 
 </section>
 

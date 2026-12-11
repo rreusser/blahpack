@@ -49,7 +49,9 @@
 			"position": 5,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihi",
@@ -58,6 +60,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "`ILO` and `IHI` mark the rows and columns of H which are in Hessenberg form. It is assumed that A is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N. If $N > 0$, $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$; if $N = 0$, `ILO=1` and `IHI=0`."
 		},
 		{

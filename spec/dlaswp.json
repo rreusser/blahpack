@@ -52,6 +52,8 @@
 			"role": "dim",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 0,
 			"reference": "The first element of `IPIV` for which a row interchange will be done."
 		},
 		{
@@ -61,6 +63,8 @@
 			"role": "dim",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 0,
 			"reference": "(`K2`-`K1`+1) is the number of elements of `IPIV` for which a row interchange will be done."
 		},
 		{

@@ -176,6 +176,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 -   Updates to `(A,B)` are restricted to rows `istartm:k+4` and columns `k:istopm+1`. It is assumed without checking that `istartm <= k+1` and `k+2 <= istopm`.
 -   When `k+2 == ihi`, the bulge is at the edge of the active range and is removed instead of chased.
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `k`, `istartm`, `istopm`, `ihi`, `qstart` and `zstart` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->

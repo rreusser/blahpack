@@ -41,7 +41,9 @@
 			"position": 4,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihi",
@@ -50,6 +52,8 @@
 			"role": "dim",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "It is assumed that H is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N and, if $\\mathrm{ILO} > 1$, `H(ILO,ILO-1)` is zero. `ILO` and `IHI` are normally set by a previous call to DGEBAL, and then passed to DGEHRD when the matrix output by DGEBAL is reduced to Hessenberg form. Otherwise, `ILO` and `IHI` should be set to 1 and N, respectively. If $N > 0$, then $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$. If $N = 0$, then `ILO = 1` and `IHI = 0`."
 		},
 		{
@@ -124,7 +128,9 @@
 			"position": 10,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihiz",
@@ -133,6 +139,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \\le \\mathrm{ILOZ} \\le \\mathrm{ILO}$; $\\mathrm{IHI} \\le \\mathrm{IHIZ} \\le N$."
 		},
 		{

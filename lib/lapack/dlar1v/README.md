@@ -212,6 +212,7 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 ## Notes
 
 -   `dlar1v()` corresponds to the reference LAPACK routine [`DLAR1V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlar1v.f).
+-   **1-based index arguments.** `b1`, `bn` and `r` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   This routine is a helper for `dstemr` and `dstegr`. When `lambda` is
     close to an eigenvalue of the submatrix, the returned vector is an
     unnormalized eigenvector.

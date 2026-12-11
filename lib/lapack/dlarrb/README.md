@@ -167,7 +167,7 @@ Provides limited bisection to locate eigenvalues for more accuracy.
 
 ### Status codes
 
-An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0`.
+An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). `info` keeps the reference's values, so a row, column or element it names (`INFO = i` below) is 1-based, as in the reference, even where index arguments are 0-based (CONVENTIONS S12). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0`.
 
 The reference documents `INFO` as:
 
@@ -182,6 +182,7 @@ Error flag.
 ## Notes
 
 -   `dlarrb()` corresponds to the reference LAPACK routine [`DLARRB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrb.f).
+-   **1-based index arguments.** `ifirst`, `ilast` and `twist` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   The symmetric tridiagonal matrix `T` is represented by its factorization `T - sigma*I = L*D*L^T`, where `D` is stored in `d` and the off-diagonal terms `L(i)*L(i)*D(i)` are stored in `LLD`.
 -   Given initial eigenvalue approximations in `w` with error bounds `WERR`, the routine refines eigenvalues `ifirst` through `ilast` using bisection driven by `dlaneg` Sturm counts.
 -   `twist` selects a twist index for the factorization; values outside `[1, N]` default to `N`.

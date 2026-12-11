@@ -191,6 +191,7 @@ Returns the tuning parameters of the multishift QR algorithm, using alternative 
 ## Notes
 
 -   `iparmq()` corresponds to the reference LAPACK routine [`IPARMQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/iparmq.f).
+-   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 
 </section>
 

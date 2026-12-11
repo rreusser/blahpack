@@ -211,6 +211,7 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 ## Notes
 
 -   `zlar1v()` corresponds to the reference LAPACK routine [`ZLAR1V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlar1v.f).
+-   **1-based index arguments.** `b1`, `bn` and `r` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   The tridiagonal factors `D`, `L`, `LD`, `LLD` are real; the output
     `Z` is a `Complex128Array` whose imaginary parts are always zero on
     return. The complex container matches the back-transformation step

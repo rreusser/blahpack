@@ -154,6 +154,10 @@ for `null`.
 -   Diagonal elements are assumed to be real and remain real after the permutation.
 -   The "middle" swap across the diagonal conjugates each pair to preserve Hermitian structure, and the single corner element `A(i1,i2)` is conjugated once more as a fix-up (mirroring the reference Fortran `DCONJG` step).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `i1` and `i2` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->

@@ -1,0 +1,353 @@
+{
+	"ticket": "0174",
+	"about": "Scalar index arguments still 1-based (CONVENTIONS S12: every index is 0-based). bin/spec-gen/build.cjs gives these base 1 and every other scalar index base 0. Converting a routine removes its entry; bin/index-base.mjs --check rejects a new entry.",
+	"routines": {
+		"dgebak": [
+			"ILO",
+			"IHI"
+		],
+		"dgebal": [
+			"ILO",
+			"IHI"
+		],
+		"dgeevx": [
+			"ILO",
+			"IHI"
+		],
+		"dgehd2": [
+			"ILO",
+			"IHI"
+		],
+		"dgehrd": [
+			"ILO",
+			"IHI"
+		],
+		"dggbak": [
+			"ILO",
+			"IHI"
+		],
+		"dggbal": [
+			"ILO",
+			"IHI"
+		],
+		"dggevx": [
+			"ILO",
+			"IHI"
+		],
+		"dgghrd": [
+			"ILO",
+			"IHI"
+		],
+		"dhgeqz": [
+			"ILO",
+			"IHI"
+		],
+		"dhseqr": [
+			"ILO",
+			"IHI"
+		],
+		"dlaed5": [
+			"I"
+		],
+		"dlaexc": [
+			"J1"
+		],
+		"dlahqr": [
+			"ILO",
+			"IHI",
+			"ILOZ",
+			"IHIZ"
+		],
+		"dlaneg": [
+			"R"
+		],
+		"dlaqr0": [
+			"ILO",
+			"IHI",
+			"ILOZ",
+			"IHIZ"
+		],
+		"dlaqr2": [
+			"KTOP",
+			"KBOT",
+			"ILOZ",
+			"IHIZ"
+		],
+		"dlaqr3": [
+			"KTOP",
+			"KBOT",
+			"ILOZ",
+			"IHIZ"
+		],
+		"dlaqr4": [
+			"ILO",
+			"IHI",
+			"ILOZ",
+			"IHIZ"
+		],
+		"dlaqr5": [
+			"KTOP",
+			"KBOT",
+			"ILOZ",
+			"IHIZ"
+		],
+		"dlar1v": [
+			"B1",
+			"BN",
+			"R"
+		],
+		"dlarrb": [
+			"IFIRST",
+			"ILAST",
+			"TWIST"
+		],
+		"dlarrd": [
+			"IL",
+			"IU"
+		],
+		"dlarre": [
+			"IL",
+			"IU"
+		],
+		"dlarrf": [
+			"CLSTRT",
+			"CLEND"
+		],
+		"dlarrj": [
+			"IFIRST",
+			"ILAST"
+		],
+		"dlarrk": [
+			"IW"
+		],
+		"dlarrv": [
+			"DOL",
+			"DOU"
+		],
+		"dlasd5": [
+			"I"
+		],
+		"dlasq3": [
+			"I0",
+			"N0"
+		],
+		"dlasq4": [
+			"I0",
+			"N0",
+			"N0IN"
+		],
+		"dlasq5": [
+			"I0",
+			"N0"
+		],
+		"dlasq6": [
+			"I0",
+			"N0"
+		],
+		"dlasyf_aa": [
+			"J1"
+		],
+		"dorghr": [
+			"ILO",
+			"IHI"
+		],
+		"dormhr": [
+			"ILO",
+			"IHI"
+		],
+		"dsbevx": [
+			"IL",
+			"IU"
+		],
+		"dsbgvx": [
+			"IL",
+			"IU"
+		],
+		"dspevx": [
+			"IL",
+			"IU"
+		],
+		"dspgvx": [
+			"IL",
+			"IU"
+		],
+		"dstebz": [
+			"IL",
+			"IU"
+		],
+		"dstemr": [
+			"IL",
+			"IU"
+		],
+		"dstevr": [
+			"IL",
+			"IU"
+		],
+		"dstevx": [
+			"IL",
+			"IU"
+		],
+		"dsyevr": [
+			"IL",
+			"IU"
+		],
+		"dsyevx": [
+			"IL",
+			"IU"
+		],
+		"dsygvx": [
+			"IL",
+			"IU"
+		],
+		"dtgex2": [
+			"J1"
+		],
+		"dtrexc": [
+			"IFST",
+			"ILST"
+		],
+		"iparmq": [
+			"ILO",
+			"IHI"
+		],
+		"zgebak": [
+			"ILO",
+			"IHI"
+		],
+		"zgebal": [
+			"ILO",
+			"IHI"
+		],
+		"zgeevx": [
+			"ILO",
+			"IHI"
+		],
+		"zgehd2": [
+			"ILO",
+			"IHI"
+		],
+		"zgehrd": [
+			"ILO",
+			"IHI"
+		],
+		"zggbak": [
+			"ILO",
+			"IHI"
+		],
+		"zggbal": [
+			"ILO",
+			"IHI"
+		],
+		"zggevx": [
+			"ILO",
+			"IHI"
+		],
+		"zgghrd": [
+			"ILO",
+			"IHI"
+		],
+		"zhbevx": [
+			"IL",
+			"IU"
+		],
+		"zhbgvx": [
+			"IL",
+			"IU"
+		],
+		"zheevr": [
+			"IL",
+			"IU"
+		],
+		"zheevx": [
+			"IL",
+			"IU"
+		],
+		"zhegvx": [
+			"IL",
+			"IU"
+		],
+		"zhgeqz": [
+			"ILO",
+			"IHI"
+		],
+		"zhpevx": [
+			"IL",
+			"IU"
+		],
+		"zhpgvx": [
+			"IL",
+			"IU"
+		],
+		"zhseqr": [
+			"ILO",
+			"IHI"
+		],
+		"zlahqr": [
+			"ILO",
+			"IHI",
+			"ILOZ",
+			"IHIZ"
+		],
+		"zlaqr0": [
+			"ILO",
+			"IHI",
+			"ILOZ",
+			"IHIZ"
+		],
+		"zlaqr2": [
+			"KTOP",
+			"KBOT",
+			"ILOZ",
+			"IHIZ"
+		],
+		"zlaqr3": [
+			"KTOP",
+			"KBOT",
+			"ILOZ",
+			"IHIZ"
+		],
+		"zlaqr4": [
+			"ILO",
+			"IHI",
+			"ILOZ",
+			"IHIZ"
+		],
+		"zlaqr5": [
+			"KTOP",
+			"KBOT",
+			"ILOZ",
+			"IHIZ"
+		],
+		"zlar1v": [
+			"B1",
+			"BN",
+			"R"
+		],
+		"zlarrv": [
+			"DOL",
+			"DOU"
+		],
+		"zlasyf_aa": [
+			"J1"
+		],
+		"zstemr": [
+			"IL",
+			"IU"
+		],
+		"ztgex2": [
+			"J1"
+		],
+		"ztrexc": [
+			"IFST",
+			"ILST"
+		],
+		"zunghr": [
+			"ILO",
+			"IHI"
+		],
+		"zunmhr": [
+			"ILO",
+			"IHI"
+		]
+	}
+}

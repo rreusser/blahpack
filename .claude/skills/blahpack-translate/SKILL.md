@@ -377,6 +377,11 @@ mirror reads, zeroed diagonal imaginary parts, and `'transpose'` →
 **Element access.** `A(i, j)` (1-based) → `A[offsetA + (i-1)*strideA1 + (j-1)*strideA2]`;
 with 0-based loop variables, `A[offsetA + i*strideA1 + j*strideA2]`.
 
+- **Every index is 0-based at the API** (S12): scalar index arguments
+  (`ILO`/`IHI`, `IL`/`IU`, `J1`, `KTOP`, …) as well as index arrays. A scalar
+  index converts at entry to `base.js` (`ilo += 1` to keep a reference-shaped
+  1-based body, or index 0-based throughout). `INFO` is a status code and
+  keeps the reference's 1-based positions.
 - **IPIV is 0-based at the API** (S12). Fortran's 1-based values are converted
   inside `base.js`; `strided.js` passes them through. Subtract 1 from Fortran
   fixture values when comparing.

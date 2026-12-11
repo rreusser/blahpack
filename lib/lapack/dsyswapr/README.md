@@ -106,6 +106,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 -   `dsyswapr` is used internally by the Bunch-Kaufman factorization routines (e.g., `dsytrf_rook`) to apply pivot interchanges to a symmetric matrix while preserving the upper- or lower-triangular storage layout.
 -   Indices `i1` and `i2` are zero-based and must satisfy `0 <= i1 <= i2 < N`. When `i1 === i2`, the call is a no-op.
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `i1` and `i2` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->

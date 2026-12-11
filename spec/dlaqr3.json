@@ -42,6 +42,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "It is assumed that either `KTOP = 1` or $H(\\mathrm{KTOP},\\mathrm{KTOP}-1)=0$. `KBOT` and `KTOP` together determine an isolated block along the diagonal of the Hessenberg matrix."
 		},
 		{
@@ -51,6 +53,8 @@
 			"role": "dim",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "It is assumed without a check that either `KBOT = N` or $H(\\mathrm{KBOT}+1,\\mathrm{KBOT})=0$. `KBOT` and `KTOP` together determine an isolated block along the diagonal of the Hessenberg matrix."
 		},
 		{
@@ -97,7 +101,9 @@
 			"position": 9,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihiz",
@@ -106,6 +112,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \\le \\mathrm{ILOZ} \\le \\mathrm{IHIZ} \\le N$."
 		},
 		{

@@ -22,7 +22,9 @@
 			"position": 2,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihi",
@@ -31,6 +33,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "`ILO` and `IHI` must have the same values as in the previous call of DGEHRD. Q is equal to the unit matrix except in the submatrix Q(ilo+1:ihi,ilo+1:ihi). $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$, if $N > 0$; `ILO=1` and `IHI=0`, if $N=0$."
 		},
 		{

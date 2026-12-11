@@ -227,7 +227,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ### Status codes
 
-An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0 || M <= 0`.
+An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). `info` keeps the reference's values, so a row, column or element it names (`INFO = i` below) is 1-based, as in the reference, even where index arguments are 0-based (CONVENTIONS S12). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0 || M <= 0`.
 
 The reference documents `INFO` as:
 
@@ -250,6 +250,7 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zlarrv()` corresponds to the reference LAPACK routine [`ZLARRV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarrv.f).
+-   **1-based index arguments.** `dol` and `dou` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   The inputs are the outputs of `dlarre`: the representation of each block in `d` and `l` (with the block's shift in `l` at the block's last row), and eigenvalue approximations `w` relative to that shift. On exit `w` holds the eigenvalues of `T`.
 -   The eigenvectors are real; they are returned in a `Complex128Array` with zero imaginary parts (the back-transformation step of `zstemr`).
 -   `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices (the reference stores 1-based ones); `dol` and `dou` stay 1-based eigenvalue indices, as in the reference.
@@ -257,7 +258,7 @@ The reference documents `INFO` as:
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

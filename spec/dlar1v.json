@@ -24,6 +24,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "First index of the submatrix of L D $L^T$."
 		},
 		{
@@ -33,6 +35,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "Last index of the submatrix of L D $L^T$."
 		},
 		{
@@ -185,6 +189,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "inout",
+			"index": true,
+			"base": 1,
 			"reference": "The twist index for the twisted factorization used to compute Z. On input, $0 \\le R \\le N$. If R is input as 0, R is set to the index where $(L D L^T - \\sigma I)$^{-1} is largest in magnitude. If $1 \\le R \\le N$, R is unchanged. On output, R contains the twist index used to compute Z. Ideally, R designates the position of the maximum entry in the eigenvector."
 		},
 		{

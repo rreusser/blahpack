@@ -49,7 +49,9 @@
 			"position": 5,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihi",
@@ -58,6 +60,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "`ILO` and `IHI` must have the same values as in the previous call of ZGEHRD. Q is equal to the unit matrix except in the submatrix Q(ilo+1:ihi,ilo+1:ihi). If `SIDE = 'L'`, then $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le M$, if $M > 0$, and `ILO = 1` and `IHI = 0`, if $M = 0$; if `SIDE = 'R'`, then $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$, if $N > 0$, and `ILO = 1` and `IHI = 0`, if $N = 0$."
 		},
 		{

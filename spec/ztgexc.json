@@ -169,6 +169,7 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
 			"base": 0
 		},
 		{
@@ -178,8 +179,9 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "inout",
-			"reference": "Specify the reordering of the diagonal blocks of (A, B). The block with row index `IFST` is moved to row `ILST`, by a sequence of swapping between adjacent blocks.",
-			"base": 0
+			"index": true,
+			"base": 0,
+			"reference": "Specify the reordering of the diagonal blocks of (A, B). The block with row index `IFST` is moved to row `ILST`, by a sequence of swapping between adjacent blocks."
 		},
 		{
 			"name": "info",
@@ -260,15 +262,6 @@
 		{
 			"fortran": "IFST.EQ.ILST",
 			"js": "ifst === ilst"
-		}
-	],
-	"overrides": [
-		{
-			"reason": "The JS API takes IFST and ILST 0-based (base.js and its tests index the diagonal with them directly), unlike ztrexc's 1-based IFST/ILST.",
-			"set": {
-				"params.IFST.base": 0,
-				"params.ILST.base": 0
-			}
 		}
 	]
 }

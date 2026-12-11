@@ -40,7 +40,9 @@
 			"position": 4,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihi",
@@ -49,6 +51,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "It is assumed that H is already upper quasi-triangular in rows and columns `IHI`+1:N, and that $H(\\mathrm{ILO},\\mathrm{ILO}-1) = 0$ (unless `ILO = 1`). DLAHQR works primarily with the Hessenberg submatrix in rows and columns `ILO` to `IHI`, but applies transformations to all of H if `WANTT` is .TRUE.. $1 \\le \\mathrm{ILO} \\le \\max (1,\\mathrm{IHI})$; $\\mathrm{IHI} \\le N$."
 		},
 		{
@@ -120,7 +124,9 @@
 			"position": 10,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihiz",
@@ -129,6 +135,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \\le \\mathrm{ILOZ} \\le \\mathrm{ILO}$; $\\mathrm{IHI} \\le \\mathrm{IHIZ} \\le N$."
 		},
 		{

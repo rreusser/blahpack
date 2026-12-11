@@ -14,6 +14,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "First index."
 		},
 		{
@@ -23,6 +25,8 @@
 			"role": "dim",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "Last index."
 		},
 		{
@@ -57,6 +61,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The value of `N0` at start of EIGTEST."
 		},
 		{

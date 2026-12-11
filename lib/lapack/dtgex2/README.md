@@ -141,7 +141,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ### Status codes
 
-An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `(N <= 1 || n1 <= 0) || n2 <= 0` or `n1 > N || j1 + n1 > N` or `lwork < max( max( 1, N * (n1 + n2) ), (n1 + n2) * (n1 + n2) * 2 )`.
+An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). `info` keeps the reference's values, so a row, column or element it names (`INFO = i` below) is 1-based, as in the reference, even where index arguments are 0-based (CONVENTIONS S12). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `(N <= 1 || n1 <= 0) || n2 <= 0` or `n1 > N || j1 + n1 > N` or `lwork < max( max( 1, N * (n1 + n2) ), (n1 + n2) * (n1 + n2) * 2 )`.
 
 The reference documents `INFO` as:
 
@@ -158,6 +158,7 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dtgex2()` corresponds to the reference LAPACK routine [`DTGEX2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtgex2.f).
+-   **1-based index argument.** `j1` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 -   The routine is used by `dtgexc` for reordering the generalized Schur form of a matrix pair (A, B).
 -   If the swap is rejected (ill-conditioned), the function returns `info = 1`.
 -   If the workspace is too small, the function returns `info = -16` and `WORK[0]` is set to the required size.

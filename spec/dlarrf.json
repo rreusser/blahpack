@@ -71,6 +71,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The index of the first eigenvalue in the cluster."
 		},
 		{
@@ -80,6 +82,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The index of the last eigenvalue in the cluster."
 		},
 		{

@@ -49,7 +49,9 @@
 			"position": 5,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 0
 		},
 		{
 			"name": "ihi",
@@ -57,7 +59,9 @@
 			"position": 6,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 0
 		},
 		{
 			"name": "nshifts",

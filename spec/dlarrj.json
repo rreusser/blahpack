@@ -55,6 +55,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The index of the first eigenvalue to be computed."
 		},
 		{
@@ -64,6 +66,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The index of the last eigenvalue to be computed."
 		},
 		{

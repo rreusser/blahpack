@@ -161,6 +161,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The index to the first block (A11, B11)."
 		},
 		{

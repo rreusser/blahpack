@@ -1,9 +1,10 @@
 ---
 id: 0072
 title: Wrappers given WORK = null return different results, a different info, or throw, on 35 modules
-status: open
+status: resolved
 area: wrappers
 opened: 2026-11-23
+resolved: 2026-12-11
 ---
 
 ## Problem
@@ -40,3 +41,7 @@ node bin/wrapper-replay.mjs zunglq zunmbr dorm22
 ## Update 2026-11-25
 
 dtgsna is fixed: the wrapper now allocates the reference LWMIN for `job = eigenvectors/both`, and a wrapper test with `WORK = null` matches the fixture.
+
+## Resolution
+
+No longer reproduces. On main at bf853c0831, `node bin/wrapper-replay.mjs --all` reports none of the null-workspace mismatches this ticket lists; replaying the 17 modules named here and in its updates gives "17 modules, 0 failing". The fixes landed with the wrapper and workspace work since (tickets 0063, 0068 and the workspace-helper codemod); `check:modules` runs the replay on every module a PR changes, so a regression is caught there.

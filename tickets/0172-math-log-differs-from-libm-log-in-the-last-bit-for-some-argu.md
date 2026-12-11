@@ -1,9 +1,10 @@
 ---
 id: 0172
 title: Math.log differs from libm log in the last bit for some arguments, e.g. log(3)
-status: open
+status: resolved
 area: base
 opened: 2026-12-10
+resolved: 2026-12-11
 ---
 
 ## Problem
@@ -22,3 +23,11 @@ This is the logarithm counterpart of ticket 0150 (hypot). The fix is a `log` in 
 ```bash
 node -e 'const b=new DataView(new ArrayBuffer(8));b.setFloat64(0,Math.log(3));console.log(b.getBigUint64(0).toString(16))'  # 3ff193ea7aad030a; gfortran LOG(3d0): 3ff193ea7aad030b
 ```
+
+## Resolution
+
+lib/util.js has a correctly rounded `log`, and every module calls it instead of `Math.log` (dlanv2, dlarnv, zlarnv, dlarrb, dlarrd, dlarre, dlarrj, dlarrk, dlarrv, zlarrv, dlartgp, dlasdt, dstebz, iparmq, zlargv). Lint rule `no-math-log` keeps `Math.log` and stdlib `ln` out of module code.
+
+Matching libm bit for bit is not possible with a published algorithm: macOS libm's `log` is not correctly rounded. Over two million arguments across the whole range it differs from the correctly rounded value 317 times, each a near tie (the exact value within 0.007 ulp of a midpoint; checked with 50-digit Python `decimal` logarithms). So `util.log` is correctly rounded instead (x = 2^k m, m within 1/256 of a table point c = 1 + j/128, k ln 2 + log c + 2 atanh((m-c)/(m+c)) summed in double-double, the table built at load from a double-double series). It agrees with gfortran's `LOG` except at those ties, where it is the more accurate: every integer up to 9,169, all but 14 up to 200,000, and all but 2 of the 28,525 cases in test/fixtures/libm_log.jsonl (test/fortran/test_libm_log.f90; lib/util.test.js lists the two). It costs about 19 ns a call against 5 ns for `Math.log`.
+
+dlarre's tests no longer loosen WERR/WGAP for blocks of order 3: every case is compared bit for bit. iparmq's single-precision `LOG( REAL( NH ) )` is still emulated by rounding the double result to single (`Math.fround`), which matches gfortran's single-precision LOG on every integer up to 73,908; the first difference, at 73,909, is a double-rounding case (the double result rounds to a different single than the correctly rounded single would be). iparmq only takes nint( log( NH )/log( 2 ) ) of it, which a last-bit difference changes only at a tie.

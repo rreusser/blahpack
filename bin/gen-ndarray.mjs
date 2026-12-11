@@ -85,6 +85,8 @@ const EXCLUDE = {
 	'dlasd2': 'IDXQ must sort each subproblem; random permutations are out of contract (ticket 0135)',
 	'dlarrb': 'bisection on random intervals does not terminate (ticket 0135)',
 	'dlarrj': 'bisection on random intervals does not terminate (ticket 0135)',
+	'dlarrv': 'random representations, eigenvalue approximations and splits are out of contract; the eigenvector iteration does not terminate (ticket 0135)',
+	'zlarrv': 'random representations, eigenvalue approximations and splits are out of contract; the eigenvector iteration does not terminate (ticket 0135)',
 	'zlascl': 'band types read A as band storage the spec shape does not describe (ticket 0135)'
 };
 

@@ -151,7 +151,7 @@ underflow\_threshold / macheps.
 
 ## See also
 
--   Called by: [`dsteqr`](../dsteqr), [`dsterf`](../dsterf), [`dstqrb`](../../arpack/dstqrb), [`zsteqr`](../zsteqr)
+-   Called by: [`dstemr`](../dstemr), [`dsteqr`](../dsteqr), [`dsterf`](../dsterf), [`dstqrb`](../../arpack/dstqrb), [`zstemr`](../zstemr), [`zsteqr`](../zsteqr)
 
 </section>
 

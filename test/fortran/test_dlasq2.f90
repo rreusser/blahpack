@@ -696,6 +696,36 @@ program test_dlasq2
   call print_finite(z, 4*n)
   call end_test()
 
+  ! Test: N=10 random qd array on which DLASQ5 sets its in/out TAU to zero
+  ! (TAU < EPS*(SIGMA+TAU)/2) and DLASQ3 then updates SIGMA with that zero;
+  ! a caller that kept the nonzero TAU differs from the reference in the last bits
+  n = 10
+  z = 0.0d0
+  z(1) = 0.7759037971496582d0
+  z(2) = 0.013742121243110033d0
+  z(3) = 2.720310425758362d0
+  z(4) = 0.6032981841214562d0
+  z(5) = 1.0236065149307252d0
+  z(6) = 0.04731882806201138d0
+  z(7) = 2.6397154092788697d0
+  z(8) = 0.2357449206574219d0
+  z(9) = 0.4332000970840454d0
+  z(10) = 0.0837172364252444d0
+  z(11) = 0.37637553215026853d0
+  z(12) = 0.21761050135189094d0
+  z(13) = 1.2987732648849488d0
+  z(14) = 0.2346139523871993d0
+  z(15) = 0.862424349784851d0
+  z(16) = 0.00624104981898627d0
+  z(17) = 1.3011593580245973d0
+  z(18) = 0.010697407925129477d0
+  z(19) = 2.932300066947937d0
+  call dlasq2(n, z, info)
+  call begin_test('n10_tau_zeroed')
+  call print_int('info', info)
+  call print_finite(z, 4*n)
+  call end_test()
+
 
 
 contains

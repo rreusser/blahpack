@@ -84,6 +84,9 @@ const SCALARS = {
 	'J1': () => [ 1 ],
 	'ITYPE': () => [ 1, 2, 3 ],
 	'IJOB': ( v, r ) => ( /tgsen$/.test( r ) ? [ 0, 1, 2, 3, 4, 5 ] : [ 0, 1, 2, 3, 4 ] ),
+	// d/z stemr: room for every eigenvector column; TRYRAC both ways.
+	'NZC': ( v ) => [ Math.max( 1, v.N ) ],
+	'TRYRAC': () => [ true, false ],
 	'WANTQ': () => [ true, false ],
 	'WANTZ': () => [ true, false ],
 	'IFST': () => [ 1 ],

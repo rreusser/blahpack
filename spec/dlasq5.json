@@ -56,7 +56,7 @@
 			"position": 5,
 			"role": "scalar",
 			"dtype": "float64",
-			"intent": "in",
+			"intent": "inout",
 			"reference": "This is the shift."
 		},
 		{
@@ -150,5 +150,13 @@
 	],
 	"untranslated": [
 		"Z.length: unknown identifier N"
+	],
+	"overrides": [
+		{
+			"reason": "DLASQ5 documents TAU as [in] but assigns it (dlasq5.f:179, IF( TAU.LT.DTHRESH*HALF ) TAU = ZERO), and DLASQ3 updates SIGMA with the result, so it is in/out.",
+			"set": {
+				"params.TAU.intent": "inout"
+			}
+		}
 	]
 }

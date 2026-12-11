@@ -22,13 +22,13 @@ interface Routine {
 	* @param z - `z`
 	* @param stride - stride of ``
 	* @param pp - `pp`
-	* @param tau - `tau`
+	* @param tau - in/out shift (length-1 array)
 	* @param sigma - `sigma`
 	* @param ieee - `ieee`
 	* @param eps - `eps`
 	* @returns result
 	*/
-	( i0: number, n0: number, z: number, stride: number, pp: number, tau: number, sigma: number, ieee: number, eps: number ): Float64Array;
+	( i0: number, n0: number, z: number, stride: number, pp: number, tau: Float64Array, sigma: number, ieee: number, eps: number ): Float64Array;
 
 	/**
 	* Computes one dqds transform in ping-pong form with a shift using alternative indexing semantics.
@@ -39,13 +39,13 @@ interface Routine {
 	* @param stride - stride of ``
 	* @param offset - starting index for ``
 	* @param pp - `pp`
-	* @param tau - `tau`
+	* @param tau - in/out shift (length-1 array)
 	* @param sigma - `sigma`
 	* @param ieee - `ieee`
 	* @param eps - `eps`
 	* @returns result
 	*/
-	strided( i0: number, n0: number, z: number, stride: number, offset: number, pp: number, tau: number, sigma: number, ieee: number, eps: number ): Float64Array;
+	strided( i0: number, n0: number, z: number, stride: number, offset: number, pp: number, tau: Float64Array, sigma: number, ieee: number, eps: number ): Float64Array;
 }
 
 /**

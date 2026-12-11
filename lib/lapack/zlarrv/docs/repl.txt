@@ -1,0 +1,288 @@
+{{alias}}( order, N, vl, vu, d, strideD, l, strideL, pivmin, ISPLIT, strideISPLIT, M, dol, dou, minrgp, rtol1, rtol2, w, strideW, WERR, strideWERR, WGAP, strideWGAP, IBLOCK, strideIBLOCK, INDEXW, strideINDEXW, GERS, strideGERS, Z, LDZ, ISUPPZ, strideISUPPZ, WORK, IWORK )
+    Computes the eigenvectors of the tridiagonal matrix T = L D LT given L,
+    D and the eigenvalues of L D LT.
+
+    Parameters
+    ----------
+    order: string
+        Row-major (C-style) or column-major (Fortran-style) order.
+
+    N: integer
+        number of columns.
+
+    vl: number
+        `vl`.
+
+    vu: number
+        `vu`.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    l: Float64Array
+        `l`.
+
+    strideL: integer
+        stride length for `L`.
+
+    pivmin: number
+        `pivmin`.
+
+    ISPLIT: Int32Array
+        `ISPLIT`.
+
+    strideISPLIT: integer
+        stride length for `ISPLIT`.
+
+    M: integer
+        number of rows.
+
+    dol: number
+        `dol`.
+
+    dou: number
+        `dou`.
+
+    minrgp: number
+        `minrgp`.
+
+    rtol1: number
+        `rtol1`.
+
+    rtol2: number
+        `rtol2`.
+
+    w: Float64Array
+        `w`.
+
+    strideW: integer
+        stride length for `W`.
+
+    WERR: Float64Array
+        `WERR`.
+
+    strideWERR: integer
+        stride length for `WERR`.
+
+    WGAP: Float64Array
+        `WGAP`.
+
+    strideWGAP: integer
+        stride length for `WGAP`.
+
+    IBLOCK: Int32Array
+        `IBLOCK`.
+
+    strideIBLOCK: integer
+        stride length for `IBLOCK`.
+
+    INDEXW: Float64Array
+        `INDEXW`.
+
+    strideINDEXW: integer
+        stride length for `INDEXW`.
+
+    GERS: Float64Array
+        `GERS`.
+
+    strideGERS: integer
+        stride length for `GERS`.
+
+    Z: Float64Array
+        `Z`.
+
+    LDZ: integer
+        leading dimension of `Z`.
+
+    ISUPPZ: Int32Array
+        `ISUPPZ`.
+
+    strideISUPPZ: integer
+        stride length for `ISUPPZ`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    IWORK: Int32Array
+        `IWORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( N, vl, vu, d, strideD, offsetD, l, strideL, offsetL, pivmin, ISPLIT, strideISPLIT, offsetISPLIT, M, dol, dou, minrgp, rtol1, rtol2, w, strideW, offsetW, WERR, strideWERR, offsetWERR, WGAP, strideWGAP, offsetWGAP, IBLOCK, strideIBLOCK, offsetIBLOCK, INDEXW, strideINDEXW, offsetINDEXW, GERS, strideGERS, offsetGERS, Z, strideZ1, strideZ2, offsetZ, ISUPPZ, strideISUPPZ, offsetISUPPZ, WORK, strideWork, offsetWork, IWORK, strideIWork, offsetIWork )
+    Computes the eigenvectors of the tridiagonal matrix T = L D LT given L,
+    D and the eigenvalues of L D LT using alternative indexing semantics.
+
+    Parameters
+    ----------
+    N: integer
+        number of columns.
+
+    vl: number
+        `vl`.
+
+    vu: number
+        `vu`.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    offsetD: integer
+        starting index for `D`.
+
+    l: Float64Array
+        `l`.
+
+    strideL: integer
+        stride length for `L`.
+
+    offsetL: integer
+        starting index for `L`.
+
+    pivmin: number
+        `pivmin`.
+
+    ISPLIT: Int32Array
+        `ISPLIT`.
+
+    strideISPLIT: integer
+        stride length for `ISPLIT`.
+
+    offsetISPLIT: integer
+        starting index for `ISPLIT`.
+
+    M: integer
+        number of rows.
+
+    dol: number
+        `dol`.
+
+    dou: number
+        `dou`.
+
+    minrgp: number
+        `minrgp`.
+
+    rtol1: number
+        `rtol1`.
+
+    rtol2: number
+        `rtol2`.
+
+    w: Float64Array
+        `w`.
+
+    strideW: integer
+        stride length for `W`.
+
+    offsetW: integer
+        starting index for `W`.
+
+    WERR: Float64Array
+        `WERR`.
+
+    strideWERR: integer
+        stride length for `WERR`.
+
+    offsetWERR: integer
+        starting index for `WERR`.
+
+    WGAP: Float64Array
+        `WGAP`.
+
+    strideWGAP: integer
+        stride length for `WGAP`.
+
+    offsetWGAP: integer
+        starting index for `WGAP`.
+
+    IBLOCK: Int32Array
+        `IBLOCK`.
+
+    strideIBLOCK: integer
+        stride length for `IBLOCK`.
+
+    offsetIBLOCK: integer
+        starting index for `IBLOCK`.
+
+    INDEXW: Float64Array
+        `INDEXW`.
+
+    strideINDEXW: integer
+        stride length for `INDEXW`.
+
+    offsetINDEXW: integer
+        starting index for `INDEXW`.
+
+    GERS: Float64Array
+        `GERS`.
+
+    strideGERS: integer
+        stride length for `GERS`.
+
+    offsetGERS: integer
+        starting index for `GERS`.
+
+    Z: Float64Array
+        `Z`.
+
+    strideZ1: integer
+        stride of dimension 1 of `Z`.
+
+    strideZ2: integer
+        stride of dimension 2 of `Z`.
+
+    offsetZ: integer
+        starting index for `Z`.
+
+    ISUPPZ: Int32Array
+        `ISUPPZ`.
+
+    strideISUPPZ: integer
+        stride length for `ISUPPZ`.
+
+    offsetISUPPZ: integer
+        starting index for `ISUPPZ`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWork: integer
+        stride length for `Work`.
+
+    offsetWork: integer
+        starting index for `Work`.
+
+    IWORK: Int32Array
+        `IWORK`.
+
+    strideIWork: integer
+        stride length for `IWork`.
+
+    offsetIWork: integer
+        starting index for `IWork`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

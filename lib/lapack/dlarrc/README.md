@@ -230,3 +230,13 @@ console.log( out );
 </section>
 
 <!-- /.examples -->
+
+<section class="related">
+
+## See also
+
+-   Called by: [`dlarre`](../dlarre), [`dstemr`](../dstemr), [`zstemr`](../zstemr)
+
+</section>
+
+<!-- /.related -->

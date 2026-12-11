@@ -198,7 +198,7 @@ Local Variables: I0:N0 defines a current unreduced segment of Z. The shifts are 
 ## See also
 
 -   Calls: [`dlamch`](../dlamch), [`dlasq3`](../dlasq3), [`dlasrt`](../dlasrt), [`ilaenv`](../ilaenv)
--   Called by: [`dlasq1`](../dlasq1)
+-   Called by: [`dlarre`](../dlarre), [`dlasq1`](../dlasq1)
 
 </section>
 

@@ -1,0 +1,339 @@
+{
+	"routine": "dlarre",
+	"package": "lapack",
+	"kind": "subroutine",
+	"signature": "SUBROUTINE DLARRE( RANGE, N, VL, VU, IL, IU, D, E, E2, RTOL1, RTOL2, SPLTOL, NSPLIT, ISPLIT, M, W, WERR, WGAP, IBLOCK, INDEXW, GERS, PIVMIN, WORK, IWORK, INFO )",
+	"returns": {
+		"kind": "info"
+	},
+	"params": [
+		{
+			"name": "range",
+			"fortran": "RANGE",
+			"position": 1,
+			"role": "flag",
+			"dtype": "string",
+			"intent": "in",
+			"reference": "-   `= 'A'`: (\"All\")   all eigenvalues will be found.\n-   `= 'V'`: (\"Value\") all eigenvalues in the half-open interval (`VL`, `VU`\\] will be found.\n-   `= 'I'`: (\"Index\") the `IL`-th through `IU`-th eigenvalues (of the entire matrix) will be found."
+		},
+		{
+			"name": "N",
+			"fortran": "N",
+			"position": 2,
+			"role": "dim",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "The order of the matrix. $N > 0$."
+		},
+		{
+			"name": "vl",
+			"fortran": "VL",
+			"position": 3,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "inout",
+			"reference": "If `RANGE='V'`, the lower bound for the eigenvalues. Eigenvalues less than or equal to `VL`, or greater than `VU`, will not be returned. $\\mathrm{VL} < \\mathrm{VU}$. If `RANGE='I'` or ='A', DLARRE computes bounds on the desired part of the spectrum."
+		},
+		{
+			"name": "vu",
+			"fortran": "VU",
+			"position": 4,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "inout",
+			"reference": "If `RANGE='V'`, the upper bound for the eigenvalues. Eigenvalues less than or equal to `VL`, or greater than `VU`, will not be returned. $\\mathrm{VL} < \\mathrm{VU}$. If `RANGE='I'` or ='A', DLARRE computes bounds on the desired part of the spectrum."
+		},
+		{
+			"name": "il",
+			"fortran": "IL",
+			"position": 5,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "If `RANGE='I'`, the index of the smallest eigenvalue to be returned. $1 \\le \\mathrm{IL} \\le \\mathrm{IU} \\le N$."
+		},
+		{
+			"name": "iu",
+			"fortran": "IU",
+			"position": 6,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "If `RANGE='I'`, the index of the largest eigenvalue to be returned. $1 \\le \\mathrm{IL} \\le \\mathrm{IU} \\le N$."
+		},
+		{
+			"name": "d",
+			"fortran": "D",
+			"position": 7,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "On entry, the N diagonal elements of the tridiagonal matrix T. On exit, the N diagonal elements of the diagonal matrices D\\_i."
+		},
+		{
+			"name": "e",
+			"fortran": "E",
+			"position": 8,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "On entry, the first (N-1) entries contain the subdiagonal elements of the tridiagonal matrix T; `E(N)` need not be set. On exit, E contains the subdiagonal elements of the unit bidiagonal matrices L\\_i. The entries E( ISPLIT( I ) ), $1 \\le I \\le \\mathrm{NSPLIT}$, contain the base points sigma\\_i on output."
+		},
+		{
+			"name": "E2",
+			"fortran": "E2",
+			"position": 9,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "On entry, the first (N-1) entries contain the SQUARES of the subdiagonal elements of the tridiagonal matrix T; `E2(N)` need not be set. On exit, the entries E2( ISPLIT( I ) ), $1 \\le I \\le \\mathrm{NSPLIT}$, have been set to zero"
+		},
+		{
+			"name": "rtol1",
+			"fortran": "RTOL1",
+			"position": 10,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in"
+		},
+		{
+			"name": "rtol2",
+			"fortran": "RTOL2",
+			"position": 11,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "Parameters for bisection. An interval \\[LEFT,RIGHT\\] has converged if $\\mathrm{RIGHT}-\\mathrm{LEFT} < \\max ( \\mathrm{RTOL1} \\, \\mathrm{GAP}, \\mathrm{RTOL2} \\, \\max (|\\mathrm{LEFT}|,|\\mathrm{RIGHT}|) )$"
+		},
+		{
+			"name": "spltol",
+			"fortran": "SPLTOL",
+			"position": 12,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "The threshold for splitting."
+		},
+		{
+			"name": "nsplit",
+			"fortran": "NSPLIT",
+			"position": 13,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "out",
+			"reference": "The number of blocks T splits into. $1 \\le \\mathrm{NSPLIT} \\le N$."
+		},
+		{
+			"name": "ISPLIT",
+			"fortran": "ISPLIT",
+			"position": 14,
+			"role": "index",
+			"dtype": "int32",
+			"intent": "out",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"base": 0,
+			"reference": "The splitting points, at which T breaks up into blocks. The first block consists of rows/columns 1 to `ISPLIT(1)`, the second of rows/columns `ISPLIT(1)`+1 through `ISPLIT(2)`, etc., and the `NSPLIT`-th consists of rows/columns `ISPLIT(NSPLIT-1)`+1 through `ISPLIT(NSPLIT)=N`."
+		},
+		{
+			"name": "m",
+			"fortran": "M",
+			"position": 15,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "out",
+			"reference": "The total number of eigenvalues (of all L\\_i D\\_i L\\_i^T) found."
+		},
+		{
+			"name": "w",
+			"fortran": "W",
+			"position": 16,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "The first M elements contain the eigenvalues. The eigenvalues of each of the blocks, L\\_i D\\_i L\\_i^T, are sorted in ascending order ( DLARRE may use the remaining N-M elements as workspace)."
+		},
+		{
+			"name": "WERR",
+			"fortran": "WERR",
+			"position": 17,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "The error bound on the corresponding eigenvalue in W."
+		},
+		{
+			"name": "WGAP",
+			"fortran": "WGAP",
+			"position": 18,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "The separation from the right neighbor eigenvalue in W. The gap is only with respect to the eigenvalues of the same block as each block has its own representation tree. Exception: at the right end of a block we store the left gap"
+		},
+		{
+			"name": "IBLOCK",
+			"fortran": "IBLOCK",
+			"position": 19,
+			"role": "index",
+			"dtype": "int32",
+			"intent": "out",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"base": 0,
+			"reference": "The indices of the blocks (submatrices) associated with the corresponding eigenvalues in W; `IBLOCK(i)=1` if eigenvalue `W(i)` belongs to the first block from the top, =2 if `W(i)` belongs to the second block, etc."
+		},
+		{
+			"name": "INDEXW",
+			"fortran": "INDEXW",
+			"position": 20,
+			"role": "index",
+			"dtype": "int32",
+			"intent": "out",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"base": 0,
+			"reference": "The indices of the eigenvalues within each block (submatrix); for example, `INDEXW(i)= 10` and `IBLOCK(i)=2` imply that the i-th eigenvalue `W(i)` is the 10-th eigenvalue in block 2"
+		},
+		{
+			"name": "GERS",
+			"fortran": "GERS",
+			"position": 21,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"2*N"
+			],
+			"length": {
+				"fortran": "2*N",
+				"js": "2 * N"
+			},
+			"reference": "The N Gerschgorin intervals (the i-th Gerschgorin interval is (`GERS(2*i-1)`, `GERS(2*i)`)."
+		},
+		{
+			"name": "pivmin",
+			"fortran": "PIVMIN",
+			"position": 22,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "out",
+			"reference": "The minimum pivot in the Sturm sequence for T."
+		},
+		{
+			"name": "WORK",
+			"fortran": "WORK",
+			"position": 23,
+			"role": "workspace",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"6*N"
+			],
+			"length": {
+				"fortran": "6*N",
+				"js": "6 * N"
+			},
+			"minLength": {
+				"fortran": "6*N",
+				"js": "6 * N",
+				"source": "dimension"
+			},
+			"reference": "Workspace."
+		},
+		{
+			"name": "IWORK",
+			"fortran": "IWORK",
+			"position": 24,
+			"role": "workspace",
+			"dtype": "int32",
+			"intent": "out",
+			"dims": [
+				"5*N"
+			],
+			"length": {
+				"fortran": "5*N",
+				"js": "5 * N"
+			},
+			"minLength": {
+				"fortran": "5*N",
+				"js": "5 * N",
+				"source": "dimension"
+			},
+			"reference": "Workspace."
+		},
+		{
+			"name": "info",
+			"fortran": "INFO",
+			"position": 25,
+			"role": "info",
+			"dtype": "int32",
+			"intent": "out",
+			"reference": "-   `= 0`: successful exit\n-   `> 0`: A problem occurred in DLARRE.\n-   `< 0`: One of the called subroutines signaled an internal problem. Needs inspection of the corresponding parameter IINFO for further information.\n\n-   `=-1`: Problem in DLARRD.\n-   `= 2`: No base representation could be found in MAXTRY iterations. Increasing MAXTRY and recompilation might be a remedy.\n-   `=-3`: Problem in DLARRB when computing the refined root representation for DLASQ2.\n-   `=-4`: Problem in DLARRB when preforming bisection on the desired part of the spectrum.\n-   `=-5`: Problem in DLASQ2.\n-   `=-6`: Problem in DLASQ2."
+		}
+	],
+	"checks": [],
+	"quickReturn": [
+		{
+			"fortran": "N.LE.0",
+			"js": "N <= 0"
+		}
+	]
+}

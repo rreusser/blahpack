@@ -188,7 +188,7 @@ where norm1 denotes the one norm of a matrix (maximum column sum), normI denotes
 ## See also
 
 -   Calls: [`dlassq`](../dlassq)
--   Called by: [`dptsvx`](../dptsvx), [`dsteqr`](../dsteqr), [`dsterf`](../dsterf), [`dstev`](../dstev), [`dstevr`](../dstevr), [`dstevx`](../dstevx), [`dstqrb`](../../arpack/dstqrb), [`zsteqr`](../zsteqr)
+-   Called by: [`dptsvx`](../dptsvx), [`dstemr`](../dstemr), [`dsteqr`](../dsteqr), [`dsterf`](../dsterf), [`dstev`](../dstev), [`dstevr`](../dstevr), [`dstevx`](../dstevx), [`dstqrb`](../../arpack/dstqrb), [`zstemr`](../zstemr), [`zsteqr`](../zsteqr)
 
 </section>
 

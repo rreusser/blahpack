@@ -260,6 +260,7 @@ Given the initial representation L D L^T and its cluster of close eigenvalues (i
 ## See also
 
 -   Calls: [`dcopy`](../../blas/dcopy), [`dlamch`](../dlamch)
+-   Called by: [`dlarrv`](../dlarrv), [`zlarrv`](../zlarrv)
 
 </section>
 

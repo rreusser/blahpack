@@ -18,8 +18,9 @@
     pp: number
         `pp`.
 
-    tau: number
-        `tau`.
+    tau: Float64Array
+        In/out shift (length-1 array); set to zero when below
+        `eps*(sigma+tau)/2`.
 
     sigma: number
         `sigma`.
@@ -64,8 +65,9 @@
     pp: number
         `pp`.
 
-    tau: number
-        `tau`.
+    tau: Float64Array
+        In/out shift (length-1 array); set to zero when below
+        `eps*(sigma+tau)/2`.
 
     sigma: number
         `sigma`.

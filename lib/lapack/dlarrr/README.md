@@ -159,3 +159,13 @@ console.log( 'Poorly-conditioned INFO:', info ); // eslint-disable-line no-conso
 </section>
 
 <!-- /.examples -->
+
+<section class="related">
+
+## See also
+
+-   Called by: [`dstemr`](../dstemr), [`zstemr`](../zstemr)
+
+</section>
+
+<!-- /.related -->

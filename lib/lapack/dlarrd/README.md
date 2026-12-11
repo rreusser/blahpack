@@ -416,6 +416,7 @@ See W. Kahan "Accurate Eigenvalues of a Symmetric Tridiagonal Matrix", Report CS
 ## See also
 
 -   Calls: [`dlaebz`](../dlaebz), [`dlamch`](../dlamch), [`ilaenv`](../ilaenv)
+-   Called by: [`dlarre`](../dlarre)
 
 </section>
 

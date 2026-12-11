@@ -8,8 +8,18 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ## [Unreleased]
 
+### Added
+
+- `dstemr`, `zstemr`: selected eigenvalues and eigenvectors of a real
+  symmetric tridiagonal matrix by the MRRR algorithm (real or complex
+  eigenvectors), with its building blocks `dlarre` (representations and
+  eigenvalue approximations) and `dlarrv`, `zlarrv` (eigenvectors).
+
 ### Changed
 
+- **Breaking:** `dlasq5`: `tau` is now an in/out `Float64Array` of length 1,
+  as in the reference, where it was a number. The routine sets `tau[ 0 ]`
+  to 0 when the shift is negligible.
 - `dgbrfs`, `zgbrfs`, `dporfs`, `zporfs`, `dptrfs`, `zptrfs`, `zgtrfs`,
   `dsprfs`, `zsprfs`, `dsyrfs`, `zherfs`, `zhprfs`, `ztrrfs`: in the
   backward error, a component whose denominator is tiny (the reference's
@@ -95,6 +105,20 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dstevr`, `dsyevr`, `zheevr`: with vectors and all eigenvalues wanted
+  (`range = 'all'`, or `'index'` with `il = 1` and `iu = N`), computed the
+  eigenvectors by bisection and inverse iteration where the reference uses
+  MRRR (`dstemr`/`zstemr`), so the eigenvectors (and their signs) differed
+  from the reference's, and `ISUPPZ` was not written (`dstevr` never wrote
+  it). They now take the reference's path and match it.
+- `dstevr`, `dsyevr`, `zheevr`: with `N = 1`, vectors wanted and
+  `range = 'value'` excluding the eigenvalue, left `Z` (and `ISUPPZ`)
+  unwritten, where the reference sets `Z(1,1) = 1` and `ISUPPZ = [0, 0]`.
+- `dlasq3` (and so `dlasq2`, `dlasq1`, `dbdsqr`, `zbdsqr` and the SVD and
+  eigenvalue drivers that use them): after `dlasq5` dropped a negligible
+  shift, kept the nonzero shift for its `sigma` update and the next shift,
+  where the reference uses 0, so results could differ from the reference in
+  the last bits (891 of 4,000 random `dlasq2` inputs).
 - With a negative vector stride, 17 `<routine>.js` wrappers started the
   vector at the wrong element, because they sized it with the wrong length:
   `dorg2l`, `dorg2r`, `dorgql`, `dorgqr`, `zung2l` and `zungql` (TAU has K

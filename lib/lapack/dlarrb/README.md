@@ -238,6 +238,7 @@ Given the relatively robust representation(RRR) L D L^T, DLARRB does "limited" b
 ## See also
 
 -   Calls: [`dlaneg`](../dlaneg)
+-   Called by: [`dlarre`](../dlarre), [`dlarrv`](../dlarrv), [`zlarrv`](../zlarrv)
 
 </section>
 

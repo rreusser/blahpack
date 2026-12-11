@@ -1,0 +1,373 @@
+{
+	"routine": "dstemr",
+	"package": "lapack",
+	"kind": "subroutine",
+	"signature": "SUBROUTINE DSTEMR( JOBZ, RANGE, N, D, E, VL, VU, IL, IU, M, W, Z, LDZ, NZC, ISUPPZ, TRYRAC, WORK, LWORK, IWORK, LIWORK, INFO )",
+	"returns": {
+		"kind": "info"
+	},
+	"params": [
+		{
+			"name": "jobz",
+			"fortran": "JOBZ",
+			"position": 1,
+			"role": "flag",
+			"dtype": "string",
+			"intent": "in",
+			"reference": "-   `= 'N'`: Compute eigenvalues only;\n-   `= 'V'`: Compute eigenvalues and eigenvectors."
+		},
+		{
+			"name": "range",
+			"fortran": "RANGE",
+			"position": 2,
+			"role": "flag",
+			"dtype": "string",
+			"intent": "in",
+			"reference": "-   `= 'A'`: all eigenvalues will be found.\n-   `= 'V'`: all eigenvalues in the half-open interval (`VL`,`VU`\\] will be found.\n-   `= 'I'`: the `IL`-th through `IU`-th eigenvalues will be found."
+		},
+		{
+			"name": "N",
+			"fortran": "N",
+			"position": 3,
+			"role": "dim",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "The order of the matrix. $N \\ge 0$."
+		},
+		{
+			"name": "d",
+			"fortran": "D",
+			"position": 4,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "On entry, the N diagonal elements of the tridiagonal matrix T. On exit, D is overwritten."
+		},
+		{
+			"name": "e",
+			"fortran": "E",
+			"position": 5,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "inout",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "On entry, the (N-1) subdiagonal elements of the tridiagonal matrix T in elements 1 to N-1 of E. `E(N)` need not be set on input, but is used internally as workspace. On exit, E is overwritten."
+		},
+		{
+			"name": "vl",
+			"fortran": "VL",
+			"position": 6,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "If `RANGE='V'`, the lower bound of the interval to be searched for eigenvalues. $\\mathrm{VL} < \\mathrm{VU}$. Not referenced if `RANGE = 'A'` or 'I'."
+		},
+		{
+			"name": "vu",
+			"fortran": "VU",
+			"position": 7,
+			"role": "scalar",
+			"dtype": "float64",
+			"intent": "in",
+			"reference": "If `RANGE='V'`, the upper bound of the interval to be searched for eigenvalues. $\\mathrm{VL} < \\mathrm{VU}$. Not referenced if `RANGE = 'A'` or 'I'."
+		},
+		{
+			"name": "il",
+			"fortran": "IL",
+			"position": 8,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "If `RANGE='I'`, the index of the smallest eigenvalue to be returned. $1 \\le \\mathrm{IL} \\le \\mathrm{IU} \\le N$, if $N > 0$. Not referenced if `RANGE = 'A'` or 'V'."
+		},
+		{
+			"name": "iu",
+			"fortran": "IU",
+			"position": 9,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "If `RANGE='I'`, the index of the largest eigenvalue to be returned. $1 \\le \\mathrm{IL} \\le \\mathrm{IU} \\le N$, if $N > 0$. Not referenced if `RANGE = 'A'` or 'V'."
+		},
+		{
+			"name": "m",
+			"fortran": "M",
+			"position": 10,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "out",
+			"reference": "The total number of eigenvalues found. $0 \\le M \\le N$. If `RANGE = 'A'`, $M = N$, and if `RANGE = 'I'`, $M = \\mathrm{IU}-\\mathrm{IL}+1$."
+		},
+		{
+			"name": "w",
+			"fortran": "W",
+			"position": 11,
+			"role": "vector",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"N"
+			],
+			"length": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"reference": "The first M elements contain the selected eigenvalues in ascending order."
+		},
+		{
+			"name": "Z",
+			"fortran": "Z",
+			"position": 12,
+			"role": "matrix",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"LDZ",
+				"MAX(1,M)"
+			],
+			"ld": "LDZ",
+			"rows": {
+				"fortran": "N",
+				"js": "N"
+			},
+			"cols": {
+				"fortran": "MAX(1,M)",
+				"js": null
+			},
+			"reference": "If `JOBZ = 'V'`, and if `INFO = 0`, then the first M columns of Z contain the orthonormal eigenvectors of the matrix T corresponding to the selected eigenvalues, with the i-th column of Z holding the eigenvector associated with `W(i)`. If `JOBZ = 'N'`, then Z is not referenced. Note: the user must ensure that at least max(1,M) columns are supplied in the array Z; if `RANGE = 'V'`, the exact value of M is not known in advance and can be computed with a workspace query by setting `NZC = -1`, see below."
+		},
+		{
+			"name": "ldz",
+			"fortran": "LDZ",
+			"position": 13,
+			"role": "ld",
+			"dtype": "int32",
+			"intent": "in",
+			"of": "Z",
+			"reference": "The leading dimension of the array Z. $\\mathrm{LDZ} \\ge 1$, and if `JOBZ = 'V'`, then $\\mathrm{LDZ} \\ge \\max (1,N)$."
+		},
+		{
+			"name": "nzc",
+			"fortran": "NZC",
+			"position": 14,
+			"role": "scalar",
+			"dtype": "int32",
+			"intent": "in",
+			"reference": "The number of eigenvectors to be held in the array Z. If `RANGE = 'A'`, then $\\mathrm{NZC} \\ge \\max (1,N)$. If `RANGE = 'V'`, then `NZC` \\>= the number of eigenvalues in (`VL`,`VU`\\]. If `RANGE = 'I'`, then $\\mathrm{NZC} \\ge \\mathrm{IU}-\\mathrm{IL}+1$. If `NZC = -1`, then a workspace query is assumed; the routine calculates the number of columns of the array Z that are needed to hold the eigenvectors. This value is returned as the first entry of the Z array, and no error message related to `NZC` is issued by XERBLA."
+		},
+		{
+			"name": "ISUPPZ",
+			"fortran": "ISUPPZ",
+			"position": 15,
+			"role": "index",
+			"dtype": "int32",
+			"intent": "out",
+			"dims": [
+				"2*MAX(1,M)"
+			],
+			"length": {
+				"fortran": "2*MAX(1,M)",
+				"js": "2 * max( 1, m )"
+			},
+			"base": 0,
+			"reference": "The support of the eigenvectors in Z, i.e., the indices indicating the nonzero elements in Z. The i-th computed eigenvector is nonzero only in elements ISUPPZ( 2\\*i-1 ) through ISUPPZ( 2\\*i ). This is relevant in the case when the matrix is split. `ISUPPZ` is only accessed when `JOBZ` is 'V' and $N > 0$."
+		},
+		{
+			"name": "tryrac",
+			"fortran": "TRYRAC",
+			"position": 16,
+			"role": "scalar",
+			"dtype": "bool",
+			"intent": "inout",
+			"reference": "If `TRYRAC` = .TRUE., indicates that the code should check whether the tridiagonal matrix defines its eigenvalues to high relative accuracy. If so, the code uses relative-accuracy preserving algorithms that might be (a bit) slower depending on the matrix. If the matrix does not define its eigenvalues to high relative accuracy, the code can uses possibly faster algorithms. If `TRYRAC` = .FALSE., the code is not required to guarantee relatively accurate eigenvalues and can use the fastest possible techniques. On exit, a .TRUE. `TRYRAC` will be set to .FALSE. if the matrix does not define its eigenvalues to high relative accuracy."
+		},
+		{
+			"name": "WORK",
+			"fortran": "WORK",
+			"position": 17,
+			"role": "workspace",
+			"dtype": "float64",
+			"intent": "out",
+			"dims": [
+				"LWORK"
+			],
+			"minLength": {
+				"fortran": "LWMIN",
+				"js": "jobz === 'compute-vectors' ? 18 * N : 12 * N",
+				"source": "check"
+			},
+			"reference": "On exit, if `INFO = 0`, `WORK(1)` returns the optimal (and minimal) `LWORK`."
+		},
+		{
+			"name": "lwork",
+			"fortran": "LWORK",
+			"position": 18,
+			"role": "lwork",
+			"dtype": "int32",
+			"intent": "in",
+			"of": "WORK",
+			"reference": "The dimension of the array `WORK`. $\\mathrm{LWORK} \\ge \\max (1,18 \\, N)$ if `JOBZ = 'V'`, and $\\mathrm{LWORK} \\ge \\max (1,12 \\, N)$ if `JOBZ = 'N'`. If `LWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `WORK` array, returns this value as the first entry of the `WORK` array, and no error message related to `LWORK` is issued by XERBLA."
+		},
+		{
+			"name": "IWORK",
+			"fortran": "IWORK",
+			"position": 19,
+			"role": "workspace",
+			"dtype": "int32",
+			"intent": "out",
+			"dims": [
+				"LIWORK"
+			],
+			"minLength": {
+				"fortran": "LIWMIN",
+				"js": "jobz === 'compute-vectors' ? 10 * N : 8 * N",
+				"source": "check"
+			},
+			"reference": "On exit, if `INFO = 0`, `IWORK(1)` returns the optimal `LIWORK`."
+		},
+		{
+			"name": "liwork",
+			"fortran": "LIWORK",
+			"position": 20,
+			"role": "lwork",
+			"dtype": "int32",
+			"intent": "in",
+			"of": "IWORK",
+			"reference": "The dimension of the array `IWORK`. $\\mathrm{LIWORK} \\ge \\max (1,10 \\, N)$ if the eigenvectors are desired, and $\\mathrm{LIWORK} \\ge \\max (1,8 \\, N)$ if only the eigenvalues are to be computed. If `LIWORK = -1`, then a workspace query is assumed; the routine only calculates the optimal size of the `IWORK` array, returns this value as the first entry of the `IWORK` array, and no error message related to `LIWORK` is issued by XERBLA."
+		},
+		{
+			"name": "info",
+			"fortran": "INFO",
+			"position": 21,
+			"role": "info",
+			"dtype": "int32",
+			"intent": "out",
+			"reference": "On exit, `INFO`\n\n-   `= 0`: successful exit\n-   `< 0`: if `INFO = -i`, the i-th argument had an illegal value\n-   `> 0`: if `INFO` = 1X, internal error in DLARRE, if `INFO` = 2X, internal error in DLARRV. Here, the digit $X = \\lvert \\mathrm{IINFO} \\rvert < 10$, where IINFO is the nonzero error code returned by DLARRE or DLARRV, respectively."
+		}
+	],
+	"checks": [
+		{
+			"info": -1,
+			"param": "JOBZ",
+			"kind": "enum",
+			"fortranValues": "NV",
+			"values": [
+				"no-vectors",
+				"compute-vectors"
+			],
+			"fortran": ".NOT.( WANTZ .OR. LSAME( JOBZ, 'N' ) )",
+			"js": "!(jobz === 'compute-vectors' || jobz === 'no-vectors')"
+		},
+		{
+			"info": -2,
+			"param": "RANGE",
+			"kind": "enum",
+			"fortranValues": "AIV",
+			"values": [
+				"all",
+				"index",
+				"value"
+			],
+			"fortran": ".NOT.( ALLEIG .OR. VALEIG .OR. INDEIG )",
+			"js": "!((range === 'all' || range === 'value') || range === 'index')"
+		},
+		{
+			"info": -3,
+			"param": "N",
+			"kind": "nonnegative",
+			"fortran": "N.LT.0",
+			"js": "N < 0"
+		},
+		{
+			"info": -7,
+			"param": "VU",
+			"kind": "expr",
+			"fortran": "VALEIG .AND. N.GT.0 .AND. WU.LE.WL",
+			"js": "range === 'value' && N > 0 && vu <= vl"
+		},
+		{
+			"info": -8,
+			"param": "IL",
+			"kind": "expr",
+			"fortran": "INDEIG .AND. ( IIL.LT.1 .OR. IIL.GT.N )",
+			"js": "range === 'index' && ( il < 1 || il > N )"
+		},
+		{
+			"info": -9,
+			"param": "IU",
+			"kind": "expr",
+			"fortran": "INDEIG .AND. ( IIU.LT.IIL .OR. IIU.GT.N )",
+			"js": "range === 'index' && ( iu < il || iu > N )"
+		},
+		{
+			"info": -13,
+			"param": "LDZ",
+			"kind": "expr",
+			"fortran": "LDZ.LT.1 .OR. ( WANTZ .AND. LDZ.LT.N )",
+			"js": "ldz < 1 || (jobz === 'compute-vectors' && ldz < N)",
+			"rowMajor": null
+		},
+		{
+			"info": -14,
+			"param": "NZC",
+			"kind": "expr",
+			"fortran": "NZC.LT.NZCMIN .AND. .NOT.ZQUERY",
+			"guard": ".NOT.( ZQUERY .AND. INFO.EQ.0 )",
+			"js": null
+		}
+	],
+	"quickReturn": [
+		{
+			"fortran": "N.EQ.0",
+			"js": "N === 0"
+		}
+	],
+	"untranslated": [
+		"check -14: local NZCMIN is assigned inside nested control flow",
+		"Z.cols: MAX(1,M) names an output argument",
+		"check -13.rowMajor: the column count of Z is not established"
+	],
+	"notes": [
+		"check INFO=-7 tests N, not argument 7 (VU): the reference misnumbers it",
+		"check INFO=-8 tests N, not argument 8 (IL): the reference misnumbers it",
+		"check INFO=-9 tests N, not argument 9 (IU): the reference misnumbers it",
+		"check INFO=-17 tests LWORK, not argument 17 (WORK): the reference misnumbers it",
+		"check INFO=-19 tests LIWORK, not argument 19 (IWORK): the reference misnumbers it"
+	],
+	"overrides": [
+		{
+			"reason": "The check runs only for RANGE = 'V' (VALEIG), so the inlined local WL/WU, `( range === 'value' ? v : 0 )`, is always its first arm; the generator folds only boolean arms of such a local, and the generated prologue would have a branch no input can take. Its argument is VU (argument 7), the one the reference's INFO names; the generator attributes it to N, the first argument the expression tests.",
+			"set": {
+				"checks.-7.js": "range === 'value' && N > 0 && vu <= vl",
+				"checks.-7.param": "VU"
+			}
+		},
+		{
+			"reason": "The check runs only for RANGE = 'I' (INDEIG), so the inlined local IIL, `( range === 'index' ? il : 0 )`, is always its first arm (see check -7). Its argument is IL (argument 8).",
+			"set": {
+				"checks.-8.js": "range === 'index' && ( il < 1 || il > N )",
+				"checks.-8.param": "IL"
+			}
+		},
+		{
+			"reason": "The check runs only for RANGE = 'I' (INDEIG), so the inlined locals IIL and IIU are always their first arms (see check -7). Its argument is IU (argument 9).",
+			"set": {
+				"checks.-9.js": "range === 'index' && ( iu < il || iu > N )",
+				"checks.-9.param": "IU"
+			}
+		}
+	]
+}

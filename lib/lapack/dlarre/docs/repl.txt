@@ -1,0 +1,281 @@
+{{alias}}( range, N, vl, vu, il, iu, d, strideD, e, strideE, E2, strideE2, rtol1, rtol2, spltol, nsplit, ISPLIT, strideISPLIT, m, w, strideW, WERR, strideWERR, WGAP, strideWGAP, IBLOCK, strideIBLOCK, INDEXW, strideINDEXW, GERS, strideGERS, pivmin, WORK, IWORK )
+    Given the tridiagonal matrix T, sets small off-diagonal elements to zero
+    and for each unreduced block Ti, finds base representations and
+    eigenvalues.
+
+    Parameters
+    ----------
+    range: string
+        `range`.
+
+    N: integer
+        number of columns.
+
+    vl: number
+        `vl`.
+
+    vu: number
+        `vu`.
+
+    il: integer
+        `il`.
+
+    iu: integer
+        `iu`.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    e: Float64Array
+        `e`.
+
+    strideE: integer
+        stride length for `E`.
+
+    E2: Float64Array
+        `E2`.
+
+    strideE2: integer
+        stride of dimension 2 of `E`.
+
+    rtol1: number
+        `rtol1`.
+
+    rtol2: number
+        `rtol2`.
+
+    spltol: number
+        `spltol`.
+
+    nsplit: number
+        `nsplit`.
+
+    ISPLIT: Int32Array
+        `ISPLIT`.
+
+    strideISPLIT: integer
+        stride length for `ISPLIT`.
+
+    m: number
+        `m`.
+
+    w: Float64Array
+        `w`.
+
+    strideW: integer
+        stride length for `W`.
+
+    WERR: Float64Array
+        `WERR`.
+
+    strideWERR: integer
+        stride length for `WERR`.
+
+    WGAP: Float64Array
+        `WGAP`.
+
+    strideWGAP: integer
+        stride length for `WGAP`.
+
+    IBLOCK: Int32Array
+        `IBLOCK`.
+
+    strideIBLOCK: integer
+        stride length for `IBLOCK`.
+
+    INDEXW: Float64Array
+        `INDEXW`.
+
+    strideINDEXW: integer
+        stride length for `INDEXW`.
+
+    GERS: Float64Array
+        `GERS`.
+
+    strideGERS: integer
+        stride length for `GERS`.
+
+    pivmin: number
+        `pivmin`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    IWORK: Int32Array
+        `IWORK`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+
+{{alias}}.strided( range, N, vl, vu, il, iu, d, strideD, offsetD, e, strideE, offsetE, E2, strideE2, offsetE2, rtol1, rtol2, spltol, nsplit, ISPLIT, strideISPLIT, offsetISPLIT, m, w, strideW, offsetW, WERR, strideWERR, offsetWERR, WGAP, strideWGAP, offsetWGAP, IBLOCK, strideIBLOCK, offsetIBLOCK, INDEXW, strideINDEXW, offsetINDEXW, GERS, strideGERS, offsetGERS, pivmin, WORK, strideWork, offsetWork, IWORK, strideIWork, offsetIWork )
+    Given the tridiagonal matrix T, sets small off-diagonal elements to zero
+    and for each unreduced block Ti, finds base representations and
+    eigenvalues using alternative indexing semantics.
+
+    Parameters
+    ----------
+    range: string
+        `range`.
+
+    N: integer
+        number of columns.
+
+    vl: number
+        `vl`.
+
+    vu: number
+        `vu`.
+
+    il: integer
+        `il`.
+
+    iu: integer
+        `iu`.
+
+    d: Float64Array
+        `d`.
+
+    strideD: integer
+        stride length for `D`.
+
+    offsetD: integer
+        starting index for `D`.
+
+    e: Float64Array
+        `e`.
+
+    strideE: integer
+        stride length for `E`.
+
+    offsetE: integer
+        starting index for `E`.
+
+    E2: Float64Array
+        `E2`.
+
+    strideE2: integer
+        stride of dimension 2 of `E`.
+
+    offsetE2: integer
+        starting index for `E2`.
+
+    rtol1: number
+        `rtol1`.
+
+    rtol2: number
+        `rtol2`.
+
+    spltol: number
+        `spltol`.
+
+    nsplit: number
+        `nsplit`.
+
+    ISPLIT: Int32Array
+        `ISPLIT`.
+
+    strideISPLIT: integer
+        stride length for `ISPLIT`.
+
+    offsetISPLIT: integer
+        starting index for `ISPLIT`.
+
+    m: number
+        `m`.
+
+    w: Float64Array
+        `w`.
+
+    strideW: integer
+        stride length for `W`.
+
+    offsetW: integer
+        starting index for `W`.
+
+    WERR: Float64Array
+        `WERR`.
+
+    strideWERR: integer
+        stride length for `WERR`.
+
+    offsetWERR: integer
+        starting index for `WERR`.
+
+    WGAP: Float64Array
+        `WGAP`.
+
+    strideWGAP: integer
+        stride length for `WGAP`.
+
+    offsetWGAP: integer
+        starting index for `WGAP`.
+
+    IBLOCK: Int32Array
+        `IBLOCK`.
+
+    strideIBLOCK: integer
+        stride length for `IBLOCK`.
+
+    offsetIBLOCK: integer
+        starting index for `IBLOCK`.
+
+    INDEXW: Float64Array
+        `INDEXW`.
+
+    strideINDEXW: integer
+        stride length for `INDEXW`.
+
+    offsetINDEXW: integer
+        starting index for `INDEXW`.
+
+    GERS: Float64Array
+        `GERS`.
+
+    strideGERS: integer
+        stride length for `GERS`.
+
+    offsetGERS: integer
+        starting index for `GERS`.
+
+    pivmin: number
+        `pivmin`.
+
+    WORK: Float64Array
+        `WORK`.
+
+    strideWork: integer
+        stride length for `Work`.
+
+    offsetWork: integer
+        starting index for `Work`.
+
+    IWORK: Int32Array
+        `IWORK`.
+
+    strideIWork: integer
+        stride length for `IWork`.
+
+    offsetIWork: integer
+        starting index for `IWork`.
+
+    Returns
+    -------
+    out: Float64Array
+        Result.
+
+    Examples
+    --------
+    // TODO: Add examples
+
+    See Also
+    --------

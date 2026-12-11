@@ -162,7 +162,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "The index to the first block (A11, B11)."
 		},
 		{

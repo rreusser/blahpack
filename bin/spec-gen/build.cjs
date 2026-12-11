@@ -76,6 +76,14 @@ var INDEX_SCALARS = {
 	'I': /^[dz]la(ed|sd)[45]$/,
 	'K': /^([dz]laqz2|zlaqz1)$/
 };
+// Real arrays that hold permutation indices in some entries (S12): the
+// balancing routines store a row or column index in each LSCALE/RSCALE entry
+// outside ILO..IHI and a scale factor inside it. The JS stores those indices
+// 0-based. Routine pattern per name; `positions: 'permutation'` in the spec.
+var FLOAT_POSITIONS = {
+	'LSCALE': /^[dz]gg(bal|bak|evx)$/,
+	'RSCALE': /^[dz]gg(bal|bak|evx)$/
+};
 var PENDING = null;
 
 // bin/spec-gen/index-base-pending.json: routine → its scalar indices still 1-based.
@@ -671,6 +679,15 @@ function build( routine, sig, facts, options ) {
 		if ( p.fortran === 'IPIV' && /^[a-z](sy|he|sp|hp|lasyf|lahef)/.test( routine ) && !/_aa/.test( routine ) ) {
 			p.blocks = true;
 		}
+	});
+
+	// Pass 2b': real arrays with permutation entries (S12).
+	params.forEach( function each( p ) {
+		if ( p.dtype !== 'float64' || !p.dims || !Object.prototype.hasOwnProperty.call( FLOAT_POSITIONS, p.fortran ) || !FLOAT_POSITIONS[ p.fortran ].test( routine ) ) {
+			return;
+		}
+		p.base = 0;
+		p.positions = 'permutation';
 	});
 
 	// Pass 2c: scalar indices (S12, ticket 0174): 0-based unless pending.

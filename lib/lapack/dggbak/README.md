@@ -35,11 +35,11 @@ dggbak(
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation: `'none'`, `'permute'`, `'scale'`, or `'both'` |
 | `side` | `OperationSide` | `'right'` for right eigenvectors, `'left'` for left eigenvectors |
 | `N` | `NonNegativeInteger` | Number of rows of `V`<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Ilo from balancing (1-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
-| `ihi` | `integer` | Ihi from balancing (1-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | Left scaling/permutation factors from DGGBAL |
+| `ilo` | `integer` | Ilo from balancing (0-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
+| `ihi` | `integer` | Ihi from balancing (0-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | Left scaling/permutation factors from DGGBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for `LSCALE` |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | Right scaling/permutation factors from DGGBAL |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | Right scaling/permutation factors from DGGBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for `RSCALE` |
 | `M` | `NonNegativeInteger` | Number of columns of `V`<br>Requires `M ≥ 0` |
 | `V` | `Float64Array`<br><sub>N × M</sub> | **in/out** · Eigenvector matrix (modified in-place) |
@@ -75,10 +75,10 @@ dggbak(
 - `TypeError` second argument must be one of the following: "both", "none", "permute", "scale"
 - `TypeError` third argument must be a valid operation side
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` fifth argument is invalid (rejected when `N === 0 && ihi === 0 && ilo !== 1`)
-- `RangeError` sixth argument is invalid (rejected when `N > 0 && ( ihi < ilo \|\| ihi > max( 1, N ) )`)
-- `RangeError` sixth argument is invalid (rejected when `N === 0 && ilo === 1 && ihi !== 0`)
+- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` fifth argument is invalid (rejected when `N === 0 && ( ihi + 1 ) === 0 && ( ilo + 1 ) !== 1`)
+- `RangeError` sixth argument is invalid (rejected when `N > 0 && ( ( ihi + 1 ) < ( ilo + 1 ) \|\| ( ihi + 1 ) > max( 1, N ) )`)
+- `RangeError` sixth argument is invalid (rejected when `N === 0 && ( ilo + 1 ) === 1 && ( ihi + 1 ) !== 0`)
 - `RangeError` eleventh argument must be a nonnegative integer
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, M )` (row-major)
@@ -106,12 +106,12 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation: `'none'`, `'permute'`, `'scale'`, or `'both'` |
 | `side` | `OperationSide` | `'right'` for right eigenvectors, `'left'` for left eigenvectors |
 | `N` | `NonNegativeInteger` | Number of rows of `V`<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Ilo from balancing (1-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
-| `ihi` | `integer` | Ihi from balancing (1-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | Left scaling/permutation factors from DGGBAL |
+| `ilo` | `integer` | Ilo from balancing (0-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
+| `ihi` | `integer` | Ihi from balancing (0-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | Left scaling/permutation factors from DGGBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for `LSCALE` |
 | ↳ `offsetLSCALE` | `NonNegativeInteger` | Starting index for `LSCALE` |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | Right scaling/permutation factors from DGGBAL |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | Right scaling/permutation factors from DGGBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for `RSCALE` |
 | ↳ `offsetRSCALE` | `NonNegativeInteger` | Starting index for `RSCALE` |
 | `M` | `NonNegativeInteger` | Number of columns of `V`<br>Requires `M ≥ 0` |
@@ -149,10 +149,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "both", "none", "permute", "scale"
 - `TypeError` second argument must be a valid operation side
 - `RangeError` third argument must be a nonnegative integer
-- `RangeError` fourth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` fourth argument is invalid (rejected when `N === 0 && ihi === 0 && ilo !== 1`)
-- `RangeError` fifth argument is invalid (rejected when `N > 0 && ( ihi < ilo \|\| ihi > max( 1, N ) )`)
-- `RangeError` fifth argument is invalid (rejected when `N === 0 && ilo === 1 && ihi !== 0`)
+- `RangeError` fourth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` fourth argument is invalid (rejected when `N === 0 && ( ihi + 1 ) === 0 && ( ilo + 1 ) !== 1`)
+- `RangeError` fifth argument is invalid (rejected when `N > 0 && ( ( ihi + 1 ) < ( ilo + 1 ) \|\| ( ihi + 1 ) > max( 1, N ) )`)
+- `RangeError` fifth argument is invalid (rejected when `N === 0 && ( ilo + 1 ) === 1 && ( ihi + 1 ) !== 0`)
 - `RangeError` twelfth argument must be a nonnegative integer
 
 ### ndarray API
@@ -173,10 +173,10 @@ for `null`.
 |---|---|---|
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation: `'none'`, `'permute'`, `'scale'`, or `'both'` |
 | `side` | `OperationSide` | `'right'` for right eigenvectors, `'left'` for left eigenvectors |
-| `ilo` | `integer` | Ilo from balancing (1-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
-| `ihi` | `integer` | Ihi from balancing (1-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
-| `LSCALE` | `float64ndarray`<br><sub>length N</sub> | Left scaling/permutation factors from DGGBAL |
-| `RSCALE` | `float64ndarray`<br><sub>length N</sub> | Right scaling/permutation factors from DGGBAL |
+| `ilo` | `integer` | Ilo from balancing (0-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
+| `ihi` | `integer` | Ihi from balancing (0-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
+| `LSCALE` | `float64ndarray`<br><sub>length N</sub> | Left scaling/permutation factors from DGGBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
+| `RSCALE` | `float64ndarray`<br><sub>length N</sub> | Right scaling/permutation factors from DGGBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | `V` | `float64ndarray`<br><sub>N × M</sub> | **in/out** · Eigenvector matrix (modified in-place) |
 
 <details>
@@ -224,7 +224,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dggbak()` corresponds to the reference LAPACK routine [`DGGBAK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggbak.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `LSCALE` and `RSCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -242,7 +245,7 @@ const LSCALE = new Float64Array( [ 1.0, 1.0, 1.0 ] );
 const RSCALE = new Float64Array( [ 2.0, 3.0, 0.5 ] );
 const V = new Float64Array( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ] );
 
-const info = dggbak( 'column-major', 'scale', 'right', 3, 1, 3, LSCALE, 1, RSCALE, 1, 2, V, 3 );
+const info = dggbak( 'column-major', 'scale', 'right', 3, 0, 2, LSCALE, 1, RSCALE, 1, 2, V, 3 );
 
 console.log( 'info:', info ); // eslint-disable-line no-console
 console.log( 'V:', V ); // eslint-disable-line no-console

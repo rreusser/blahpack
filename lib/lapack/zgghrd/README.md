@@ -26,8 +26,8 @@ zgghrd( order, compq, compz, N, ilo, ihi, A, LDA, B, LDB, Q, LDQ, Z, LDZ ) → i
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `N` | `NonNegativeInteger` | Order of the matrices A and B<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Ilo (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | Ihi (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Ilo (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | Ihi (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `B` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
@@ -67,8 +67,8 @@ zgghrd( order, compq, compz, N, ilo, ihi, A, LDA, B, LDB, Q, LDQ, Z, LDZ ) → i
 - `TypeError` second argument must be one of the following: "initialize", "none", "update"
 - `TypeError` third argument must be one of the following: "initialize", "none", "update"
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` sixth argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
+- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` sixth argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )`
 
@@ -95,8 +95,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `N` | `NonNegativeInteger` | Order of the matrices A and B<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Ilo (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | Ihi (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Ilo (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | Ihi (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input/output matrix A |
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` (complex elements) |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` (complex elements) |
@@ -143,8 +143,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "initialize", "none", "update"
 - `TypeError` second argument must be one of the following: "initialize", "none", "update"
 - `RangeError` third argument must be a nonnegative integer
-- `RangeError` fourth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` fifth argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
+- `RangeError` fourth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` fifth argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
 
 ### ndarray API
 
@@ -164,8 +164,8 @@ for `null`.
 |---|---|---|
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
-| `ilo` | `integer` | Ilo (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | Ihi (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Ilo (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | Ihi (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `B` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | `Q` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input matrix |
@@ -217,7 +217,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgghrd()` corresponds to the reference LAPACK routine [`ZGGHRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgghrd.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -247,7 +250,7 @@ let A = new Complex128Array( discreteUniform( 2 * N * N, -10, 10, opts ) );
 let B = new Complex128Array( B0 );
 let Q = new Complex128Array( N * N );
 let Z = new Complex128Array( N * N );
-let out = zgghrd( 'column-major', 'initialize', 'initialize', N, 1, N, A, N, B, N, Q, N, Z, N );
+let out = zgghrd( 'column-major', 'initialize', 'initialize', N, 0, N - 1, A, N, B, N, Q, N, Z, N );
 console.log( out, reinterpret( A, 0 ) ); // eslint-disable-line no-console
 
 // Using the strided interface:
@@ -255,7 +258,7 @@ A = new Complex128Array( discreteUniform( 2 * N * N, -10, 10, opts ) );
 B = new Complex128Array( B0 );
 Q = new Complex128Array( N * N );
 Z = new Complex128Array( N * N );
-out = zgghrd.strided( 'initialize', 'initialize', N, 1, N, A, 1, N, 0, B, 1, N, 0, Q, 1, N, 0, Z, 1, N, 0 );
+out = zgghrd.strided( 'initialize', 'initialize', N, 0, N - 1, A, 1, N, 0, B, 1, N, 0, Q, 1, N, 0, Z, 1, N, 0 );
 console.log( out, reinterpret( A, 0 ) ); // eslint-disable-line no-console
 ```
 

@@ -35,11 +35,11 @@ zggbak(
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation:<br>One of `'both'`, `'none'`, `'permute'`, `'scale'`. |
 | `side` | `OperationSide` | `'right'` for right eigenvectors, `'left'` for left eigenvectors |
 | `N` | `NonNegativeInteger` | Number of rows of V<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Ilo from balancing (1-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
-| `ihi` | `integer` | Ihi from balancing (1-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | Input array |
+| `ilo` | `integer` | Ilo from balancing (0-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
+| `ihi` | `integer` | Ihi from balancing (0-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | Input array; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | `LSCALE` stride length |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | Input array |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | Input array; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | `RSCALE` stride length |
 | `M` | `NonNegativeInteger` | Number of columns of V<br>Requires `M ≥ 0` |
 | `V` | `Complex128Array`<br><sub>N × M</sub> | **in/out** · Input matrix |
@@ -75,10 +75,10 @@ zggbak(
 - `TypeError` second argument must be one of the following: "both", "none", "permute", "scale"
 - `TypeError` third argument must be a valid operation side
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` fifth argument is invalid (rejected when `N === 0 && ihi === 0 && ilo !== 1`)
-- `RangeError` sixth argument is invalid (rejected when `N > 0 && ( ihi < ilo \|\| ihi > max( 1, N ) )`)
-- `RangeError` sixth argument is invalid (rejected when `N === 0 && ilo === 1 && ihi !== 0`)
+- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` fifth argument is invalid (rejected when `N === 0 && ( ihi + 1 ) === 0 && ( ilo + 1 ) !== 1`)
+- `RangeError` sixth argument is invalid (rejected when `N > 0 && ( ( ihi + 1 ) < ( ilo + 1 ) \|\| ( ihi + 1 ) > max( 1, N ) )`)
+- `RangeError` sixth argument is invalid (rejected when `N === 0 && ( ilo + 1 ) === 1 && ( ihi + 1 ) !== 0`)
 - `RangeError` eleventh argument must be a nonnegative integer
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, M )` (row-major)
@@ -106,12 +106,12 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation:<br>One of `'both'`, `'none'`, `'permute'`, `'scale'`. |
 | `side` | `OperationSide` | `'right'` for right eigenvectors, `'left'` for left eigenvectors |
 | `N` | `NonNegativeInteger` | Number of rows of V<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Ilo from balancing (1-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
-| `ihi` | `integer` | Ihi from balancing (1-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | Left scaling/permutation factors from ZGGBAL |
+| `ilo` | `integer` | Ilo from balancing (0-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
+| `ihi` | `integer` | Ihi from balancing (0-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | Left scaling/permutation factors from ZGGBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
 | ↳ `offsetLSCALE` | `NonNegativeInteger` | Starting index for LSCALE |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | Right scaling/permutation factors from ZGGBAL |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | Right scaling/permutation factors from ZGGBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for RSCALE |
 | ↳ `offsetRSCALE` | `NonNegativeInteger` | Starting index for RSCALE |
 | `M` | `NonNegativeInteger` | Number of columns of V<br>Requires `M ≥ 0` |
@@ -149,10 +149,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "both", "none", "permute", "scale"
 - `TypeError` second argument must be a valid operation side
 - `RangeError` third argument must be a nonnegative integer
-- `RangeError` fourth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` fourth argument is invalid (rejected when `N === 0 && ihi === 0 && ilo !== 1`)
-- `RangeError` fifth argument is invalid (rejected when `N > 0 && ( ihi < ilo \|\| ihi > max( 1, N ) )`)
-- `RangeError` fifth argument is invalid (rejected when `N === 0 && ilo === 1 && ihi !== 0`)
+- `RangeError` fourth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` fourth argument is invalid (rejected when `N === 0 && ( ihi + 1 ) === 0 && ( ilo + 1 ) !== 1`)
+- `RangeError` fifth argument is invalid (rejected when `N > 0 && ( ( ihi + 1 ) < ( ilo + 1 ) \|\| ( ihi + 1 ) > max( 1, N ) )`)
+- `RangeError` fifth argument is invalid (rejected when `N === 0 && ( ilo + 1 ) === 1 && ( ihi + 1 ) !== 0`)
 - `RangeError` twelfth argument must be a nonnegative integer
 
 ### ndarray API
@@ -173,10 +173,10 @@ for `null`.
 |---|---|---|
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation:<br>One of `'both'`, `'none'`, `'permute'`, `'scale'`. |
 | `side` | `OperationSide` | `'right'` for right eigenvectors, `'left'` for left eigenvectors |
-| `ilo` | `integer` | Ilo from balancing (1-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
-| `ihi` | `integer` | Ihi from balancing (1-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
-| `LSCALE` | `float64ndarray`<br><sub>length N</sub> | Input array |
-| `RSCALE` | `float64ndarray`<br><sub>length N</sub> | Input array |
+| `ilo` | `integer` | Ilo from balancing (0-based)<br>Rejects `ilo < 1`<br>Rejects `N === 0 && ihi === 0 && ilo !== 1` |
+| `ihi` | `integer` | Ihi from balancing (0-based)<br>Rejects `N > 0 && (ihi < ilo \|\| ihi > max(1, N))`<br>Rejects `N === 0 && ilo === 1 && ihi !== 0` |
+| `LSCALE` | `float64ndarray`<br><sub>length N</sub> | Input array; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
+| `RSCALE` | `float64ndarray`<br><sub>length N</sub> | Input array; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | `V` | `complex128ndarray`<br><sub>N × M</sub> | **in/out** · Input matrix |
 
 <details>
@@ -224,7 +224,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zggbak()` corresponds to the reference LAPACK routine [`ZGGBAK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zggbak.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `LSCALE` and `RSCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -252,12 +255,12 @@ const RSCALE = new Float64Array( [ 2.0, 1.0, 0.25 ] );
 
 // Using the standard interface (back-transform left eigenvectors):
 let V = new Complex128Array( discreteUniform( 2 * N * N, -10, 10, opts ) );
-let out = zggbak( 'column-major', 'scale', 'left', N, 1, N, LSCALE, 1, RSCALE, 1, N, V, N );
+let out = zggbak( 'column-major', 'scale', 'left', N, 0, N - 1, LSCALE, 1, RSCALE, 1, N, V, N );
 console.log( out, reinterpret( V, 0 ) ); // eslint-disable-line no-console
 
 // Using the strided interface:
 V = new Complex128Array( discreteUniform( 2 * N * N, -10, 10, opts ) );
-out = zggbak.strided( 'scale', 'left', N, 1, N, LSCALE, 1, 0, RSCALE, 1, 0, N, V, 1, N, 0 );
+out = zggbak.strided( 'scale', 'left', N, 0, N - 1, LSCALE, 1, 0, RSCALE, 1, 0, N, V, 1, N, 0 );
 console.log( out, reinterpret( V, 0 ) ); // eslint-disable-line no-console
 ```
 

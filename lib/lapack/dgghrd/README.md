@@ -35,8 +35,8 @@ dgghrd( order, compq, compz, N, ilo, ihi, A, LDA, B, LDB, Q, LDQ, Z, LDZ ) → i
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `N` | `NonNegativeInteger` | Order of the matrices A and B<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Ilo (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | Ihi (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Ilo (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | Ihi (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input/output matrix A |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `B` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input/output matrix B |
@@ -76,8 +76,8 @@ dgghrd( order, compq, compz, N, ilo, ihi, A, LDA, B, LDB, Q, LDQ, Z, LDZ ) → i
 - `TypeError` second argument must be one of the following: "initialize", "none", "update"
 - `TypeError` third argument must be one of the following: "initialize", "none", "update"
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` sixth argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
+- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` sixth argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )`
 
@@ -104,8 +104,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `N` | `NonNegativeInteger` | Order of the matrices A and B<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Ilo (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | Ihi (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Ilo (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | Ihi (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `A` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Input/output matrix A |
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
@@ -152,8 +152,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "initialize", "none", "update"
 - `TypeError` second argument must be one of the following: "initialize", "none", "update"
 - `RangeError` third argument must be a nonnegative integer
-- `RangeError` fourth argument is invalid (rejected when `ilo < 1`)
-- `RangeError` fifth argument is invalid (rejected when `ihi > N \|\| ihi < ilo - 1`)
+- `RangeError` fourth argument is invalid (rejected when `( ilo + 1 ) < 1`)
+- `RangeError` fifth argument is invalid (rejected when `( ihi + 1 ) > N \|\| ( ihi + 1 ) < ( ilo + 1 ) - 1`)
 
 ### ndarray API
 
@@ -173,8 +173,8 @@ for `null`.
 |---|---|---|
 | `compq` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
-| `ilo` | `integer` | Ilo (1-based)<br>Rejects `ilo < 1` |
-| `ihi` | `integer` | Ihi (1-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
+| `ilo` | `integer` | Ilo (0-based)<br>Rejects `ilo < 1` |
+| `ihi` | `integer` | Ihi (0-based)<br>Rejects `ihi > N \|\| ihi < ilo - 1` |
 | `A` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix A |
 | `B` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix B |
 | `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix Q |
@@ -226,7 +226,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dgghrd()` corresponds to the reference LAPACK routine [`DGGHRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgghrd.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -269,7 +272,7 @@ const Q = new Float64Array( 9 );
 const Z = new Float64Array( 9 );
 
 // Reduce (A, B) to generalized upper Hessenberg form:
-const info = dgghrd( 'column-major', 'initialize', 'initialize', 3, 1, 3, A, 3, B, 3, Q, 3, Z, 3 ); // eslint-disable-line max-len
+const info = dgghrd( 'column-major', 'initialize', 'initialize', 3, 0, 2, A, 3, B, 3, Q, 3, Z, 3 ); // eslint-disable-line max-len
 
 console.log( 'info:', info ); // eslint-disable-line no-console
 console.log( 'A (Hessenberg):', A ); // eslint-disable-line no-console

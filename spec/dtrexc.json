@@ -97,7 +97,7 @@
 			"dtype": "int32",
 			"intent": "inout",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ilst",
@@ -107,7 +107,7 @@
 			"dtype": "int32",
 			"intent": "inout",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "Specify the reordering of the diagonal blocks of T. The block with row index `IFST` is moved to row `ILST`, by a sequence of transpositions between adjacent blocks. On exit, if `IFST` pointed on entry to the second row of a 2-by-2 block, it is changed to point to the first row; `ILST` always points to the first row of the block in its final position (which may differ from its input value by +1 or -1). $1 \\le \\mathrm{IFST} \\le N$; $1 \\le \\mathrm{ILST} \\le N$."
 		},
 		{

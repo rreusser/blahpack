@@ -40,11 +40,11 @@ dggbal(
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of A<br>Requires `LDA ≥ max(1, N)` |
 | `B` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Second real matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of B<br>Requires `LDB ≥ max(1, N)` |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Left scaling factors |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Left scaling factors; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Right scaling factors |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Right scaling factors; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for RSCALE |
 | `WORK` | `Float64Array \| null` | **out** · Workspace array |
 
@@ -125,12 +125,12 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideB1` | `integer` | Stride of the first dimension of B |
 | ↳ `strideB2` | `integer` | Stride of the second dimension of B |
 | ↳ `offsetB` | `NonNegativeInteger` | Starting index for B |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Left scaling/permutation factors (length N) |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Left scaling/permutation factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
 | ↳ `offsetLSCALE` | `NonNegativeInteger` | Starting index for LSCALE |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Right scaling/permutation factors (length N) |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Right scaling/permutation factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for RSCALE |
 | ↳ `offsetRSCALE` | `NonNegativeInteger` | Starting index for RSCALE |
 | `WORK` | `Float64Array` | **out** · Workspace array (length >= 6\*N) |
@@ -239,7 +239,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dggbal()` corresponds to the reference LAPACK routine [`DGGBAL`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggbal.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `LSCALE` and `RSCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

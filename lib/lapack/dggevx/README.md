@@ -70,11 +70,11 @@ Prefer passing caller-owned buffers for batched use.
 | ↳ `LDVL` | `PositiveInteger` | Leading dimension of VL<br>Rejects `ldvl < 1 \|\| ((jobvl === 'compute-vectors') && ldvl < N)` |
 | `VR` | `Float64Array`<br><sub>N × N</sub> | **out** · Output: right eigenvectors (N x N) |
 | ↳ `LDVR` | `PositiveInteger` | Leading dimension of VR<br>Rejects `ldvr < 1 \|\| ((jobvr === 'compute-vectors') && ldvr < N)` |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N) |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N) |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for RSCALE |
 | `abnrm` | `Float64Array` | **out** · Output (length-1 array): the one-norm of the balanced matrix A |
 | `bbnrm` | `Float64Array` | **out** · Output (length-1 array): the one-norm of the balanced matrix B |
@@ -238,12 +238,12 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideVR1` | `integer` | First dimension stride of VR |
 | ↳ `strideVR2` | `integer` | Second dimension stride of VL |
 | ↳ `offsetVR` | `NonNegativeInteger` | Offset for VR |
-| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N |
-| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N) |
+| `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are integer values such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
 | ↳ `offsetLSCALE` | `NonNegativeInteger` | Offset for LSCALE |
-| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N) |
+| `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output: permutation/scaling factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideRSCALE` | `integer` | Stride for RSCALE |
 | ↳ `offsetRSCALE` | `NonNegativeInteger` | Offset for RSCALE |
 | `abnrm` | `Float64Array` | **out** · Output (length-1 array): the one-norm of the balanced matrix A |
@@ -433,8 +433,11 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dggevx()` corresponds to the reference LAPACK routine [`DGGEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dggevx.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   Workspace (`WORK`, `IWORK`, `BWORK`) is allocated internally; there is no `LWORK` parameter.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `LSCALE` and `RSCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

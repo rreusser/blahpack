@@ -29,8 +29,8 @@ dtrexc( order, compq, N, T, LDT, Q, LDQ, ifst, ilst, WORK ) → integer
 | ↳ `LDT` | `PositiveInteger` | Leading dimension of `T`<br>Requires `LDT ≥ max(1, N)` |
 | `Q` | `Float64Array`<br><sub>N × N</sub> | **in/out** · On entry, if `compq === 'update'`, the matrix Q of Schur vectors. On exit, if `compq === 'update'`, Q has been postmultiplied by the orthogonal transformation matrix Z which reorders T. |
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q`<br>Rejects `ldq < 1 \|\| (compq === 'update' && ldq < max(1, N))` |
-| `ifst` | `Int32Array` | **in/out** · Input/output (length-1 array): ifst<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
-| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
+| `ifst` | `Int32Array` | **in/out** · Input/output (length-1 array): ifst (0-based)<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
+| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): ilst (0-based)<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ N</sub> | **out** · Caller-provided workspace of at least `N` elements |
 
 <details>
@@ -56,8 +56,8 @@ dtrexc( order, compq, N, T, LDT, Q, LDQ, ifst, ilst, WORK ) → integer
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fifth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` seventh argument is invalid (rejected when `LDQ < 1 \|\| ( compq === "update" && LDQ < max( 1, N ) )`)
-- `RangeError` eighth argument is invalid (rejected when `( ifst[ 0 ] < 1 \|\| ifst[ 0 ] > N ) && N > 0`)
-- `RangeError` ninth argument is invalid (rejected when `( ilst[ 0 ] < 1 \|\| ilst[ 0 ] > N ) && N > 0`)
+- `RangeError` eighth argument is invalid (rejected when `( ( ifst[ 0 ] + 1 ) < 1 \|\| ( ifst[ 0 ] + 1 ) > N ) && N > 0`)
+- `RangeError` ninth argument is invalid (rejected when `( ( ilst[ 0 ] + 1 ) < 1 \|\| ( ilst[ 0 ] + 1 ) > N ) && N > 0`)
 - `TypeError` if a string argument is not a valid option
 
 ### Strided API
@@ -105,8 +105,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideQ1` | `integer` | Stride of the first dimension of Q |
 | ↳ `strideQ2` | `integer` | Stride of the second dimension of Q |
 | ↳ `offsetQ` | `NonNegativeInteger` | Starting index for Q |
-| `ifst` | `Int32Array` | **in/out** · Input/output (length-1 array): row index of the block to move (1-based)<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
-| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): target row index (1-based)<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
+| `ifst` | `Int32Array` | **in/out** · Input/output (length-1 array): row index of the block to move (0-based)<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
+| `ilst` | `Int32Array` | **in/out** · Input/output (length-1 array): target row index (0-based)<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
 | `WORK` | `Float64Array`<br><sub>length ≥ N</sub> | **out** · Workspace of length N |
 | ↳ `strideWork` | `integer` | Stride for WORK |
 | ↳ `offsetWork` | `NonNegativeInteger` | Starting index for WORK |
@@ -131,8 +131,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 - `TypeError` first argument must be one of the following: "none", "update"
 - `RangeError` second argument must be a nonnegative integer
-- `RangeError` eleventh argument is invalid (rejected when `( ifst[ 0 ] < 1 \|\| ifst[ 0 ] > N ) && N > 0`)
-- `RangeError` twelfth argument is invalid (rejected when `( ilst[ 0 ] < 1 \|\| ilst[ 0 ] > N ) && N > 0`)
+- `RangeError` eleventh argument is invalid (rejected when `( ( ifst[ 0 ] + 1 ) < 1 \|\| ( ifst[ 0 ] + 1 ) > N ) && N > 0`)
+- `RangeError` twelfth argument is invalid (rejected when `( ( ilst[ 0 ] + 1 ) < 1 \|\| ( ilst[ 0 ] + 1 ) > N ) && N > 0`)
 - `TypeError` if a string argument is not a valid option
 
 ### ndarray API
@@ -154,8 +154,8 @@ for `null`.
 | `compq` | `"none" \| "update"` | `'update'`: update the matrix Q of Schur vectors; `'none'`: do not update Q. |
 | `T` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper quasi-triangular matrix T, in Schur Schur canonical form. On exit, the reordered upper quasi-triangular matrix, again in Schur canonical form. |
 | `Q` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, if `compq === 'update'`, the matrix Q of Schur vectors. On exit, if `compq === 'update'`, Q has been postmultiplied by the orthogonal transformation matrix Z which reorders T. |
-| `ifst` | `number` | **in/out** · On entry, input/output (length-1 array): ifst<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
-| `ilst` | `number` | **in/out** · On entry, input/output (length-1 array): ilst<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
+| `ifst` | `number` | **in/out** · On entry, input/output (length-1 array): ifst (0-based)<br>Rejects `(ifst < 1 \|\| ifst > N) && N > 0` |
+| `ilst` | `number` | **in/out** · On entry, input/output (length-1 array): ilst (0-based)<br>Rejects `(ilst < 1 \|\| ilst > N) && N > 0` |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -196,7 +196,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dtrexc()` corresponds to the reference LAPACK routine [`DTREXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dtrexc.f).
--   **1-based index arguments.** `ifst` and `ilst` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ifst` and `ilst` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -223,8 +226,8 @@ const Q = discreteUniform( N * N, -10, 10, opts );
 const WORK = discreteUniform( N, -10, 10, opts );
 
 // Using the standard interface:
-ifst[ 0 ] = 1;
-ilst[ 0 ] = 1;
+ifst[ 0 ] = 0;
+ilst[ 0 ] = 0;
 let out = {
 	'info': dtrexc( 'column-major', 'update', N, T, N, Q, N, ifst, ilst, WORK ),
 	'ifst': ifst[ 0 ],
@@ -233,8 +236,8 @@ let out = {
 console.log( out );
 
 // Using the strided interface:
-ifst[ 0 ] = 1;
-ilst[ 0 ] = 1;
+ifst[ 0 ] = 0;
+ilst[ 0 ] = 0;
 out = {
 	'info': dtrexc.strided( 'update', N, T, N, 1, 0, Q, N, 1, 0, ifst, ilst, WORK, 1, 0 ),
 	'ifst': ifst[ 0 ],

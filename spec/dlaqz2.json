@@ -33,6 +33,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 0,
 			"reference": "Index indicating the position of the bulge. On entry, the bulge is located in\n\n```text\n(A(k+1:k+2,k:k+1),B(k+1:k+2,k:k+1)).\nOn exit, the bulge is located in\n(A(k+2:k+3,k+1:k+2),B(k+2:k+3,k+1:k+2)).\n```"
 		},
 		{
@@ -41,7 +43,9 @@
 			"position": 4,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 0
 		},
 		{
 			"name": "istopm",
@@ -50,6 +54,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 0,
 			"reference": "Updates to (A,B) are restricted to (istartm:k+3,k:istopm). It is assumed without checking that istartm \\<= k+1 and k+2 \\<= istopm"
 		},
 		{
@@ -58,7 +64,9 @@
 			"position": 6,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 0
 		},
 		{
 			"name": "A",
@@ -130,6 +138,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 0,
 			"reference": "Start index of the matrix Q. Rotations are applied To columns k+2-qStart:k+4-qStart of Q."
 		},
 		{
@@ -175,6 +185,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 0,
 			"reference": "Start index of the matrix Z. Rotations are applied To columns k+1-qStart:k+3-qStart of Z."
 		},
 		{

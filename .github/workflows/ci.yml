@@ -302,6 +302,8 @@ jobs:
       - run: npm ci
       - name: Specs in sync with the committed Fortran facts and overrides
         run: npm run spec:check
+      - name: "Every scalar index is classified and 0-based; the 1-based pending list only shrinks (ticket 0174)"
+        run: node bin/index-base.mjs --check
       - name: Module READMEs in sync with the code (bin/docs/readme.js)
         run: npm run readme:check
       - name: Worked examples run and their claims hold (docs/worked-examples.md)

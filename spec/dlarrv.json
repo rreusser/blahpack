@@ -107,7 +107,9 @@
 			"position": 9,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "dou",
@@ -116,6 +118,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "If the user wants to compute only selected eigenvectors from all the eigenvalues supplied, he can specify an index range `DOL`:`DOU`. Or else the setting `DOL=1`, `DOU=M` should be applied. Note that `DOL` and `DOU` refer to the order in which the eigenvalues are stored in W. If the user wants to compute only selected eigenpairs, then the columns `DOL`-1 to `DOU`+1 of the eigenvector space Z contain the computed eigenvectors. All other columns of Z are set to zero."
 		},
 		{

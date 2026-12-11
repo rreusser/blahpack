@@ -40,7 +40,9 @@
 			"position": 4,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "in"
+			"intent": "in",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihi",
@@ -49,6 +51,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The integers `ILO` and `IHI` determined by DGEBAL. $1 \\le \\mathrm{ILO} \\le \\mathrm{IHI} \\le N$, if $N > 0$; `ILO=1` and `IHI=0`, if $N=0$."
 		},
 		{

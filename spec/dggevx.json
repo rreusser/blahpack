@@ -236,7 +236,9 @@
 			"position": 17,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "out"
+			"intent": "out",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihi",
@@ -245,6 +247,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "out",
+			"index": true,
+			"base": 1,
 			"reference": "`ILO` and `IHI` are integer values such that on exit $A(i,j) = 0$ and $B(i,j) = 0$ if $i > j$ and $j = 1$,...,`ILO`-1 or $i = \\mathrm{IHI}+1$,...,N. If `BALANC = 'N'` or 'S', `ILO = 1` and `IHI = N`."
 		},
 		{

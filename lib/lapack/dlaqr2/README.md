@@ -215,6 +215,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `dlaqr2()` corresponds to the reference LAPACK routine [`DLAQR2`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqr2.f).
+-   **1-based index arguments.** `ktop`, `kbot`, `iloz` and `ihiz` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 
 </section>
 

@@ -149,7 +149,7 @@ for `null`.
 
 ### Status codes
 
-An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0`.
+An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). `info` keeps the reference's values, so a row, column or element it names (`INFO = i` below) is 1-based, as in the reference, even where index arguments are 0-based (CONVENTIONS S12). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0`.
 
 The reference documents `INFO` as:
 
@@ -165,6 +165,7 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlarrk()` corresponds to the reference LAPACK routine [`DLARRK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrk.f).
+-   **1-based index argument.** `iw` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 -   `dlarrk` is a helper routine used internally by `dlarrd` to refine individual eigenvalues via bisection on the Sturm count of a symmetric tridiagonal matrix.
 -   The eigenvalue is refined within the interval `[gl, gu]`, which is widened slightly to ensure the target eigenvalue is bracketed.
 

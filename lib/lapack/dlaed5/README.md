@@ -114,6 +114,7 @@ Solves the 2-by-2 secular equation.
 ## Notes
 
 -   `dlaed5()` corresponds to the reference LAPACK routine [`DLAED5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaed5.f).
+-   **1-based index argument.** `i` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 
 </section>
 

@@ -113,6 +113,17 @@ an entry: [docs/changelog.md](docs/changelog.md).
     (`IFAIL`, `IFAILL`, `IFAILR`, `IN`) filled with `-1`, so entries the
     routine does not write do not read as position 0.
 
+### Deprecated
+
+- 1-based scalar index arguments, in 82 routines: `ilo`/`ihi` (`dgebal`,
+  `dgehrd`, `dhseqr`, `dgghrd`, `dhgeqz`, …), `il`/`iu` (`dstebz`
+  and the `*evx`/`*evr` drivers), `iloz`/`ihiz`, `ktop`/`kbot`,
+  `j1`, `ifst`/`ilst` (`dtrexc`, `ztrexc`) and others. A future release
+  makes every index 0-based, as the index arrays (`IPIV`, …) already are;
+  each module's README lists the arguments still 1-based. `info` is a
+  status code, not an index: it keeps the reference's values, and a
+  position it reports stays 1-based.
+
 ### Fixed
 
 - `dstevr`, `dsyevr`, `zheevr`: with vectors and all eigenvalues wanted

@@ -65,6 +65,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 0,
 			"reference": "Index of the first row to swap"
 		},
 		{
@@ -74,6 +76,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 0,
 			"reference": "Index of the second row to swap"
 		}
 	],

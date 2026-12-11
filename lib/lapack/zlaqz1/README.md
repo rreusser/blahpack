@@ -161,6 +161,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 -   `zlaqz1()` corresponds to the reference LAPACK routine [`ZLAQZ1`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqz1.f).
 
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `k`, `istartm`, `istopm`, `ihi`, `qstart` and `zstart` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
+
 </section>
 
 <!-- /.notes -->

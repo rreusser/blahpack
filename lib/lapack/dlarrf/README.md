@@ -184,7 +184,7 @@ Finds a new relatively robust representation (RRR) for a tridiagonal cluster.
 
 ### Status codes
 
-An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0`.
+An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). `info` keeps the reference's values, so a row, column or element it names (`INFO = i` below) is 1-based, as in the reference, even where index arguments are 0-based (CONVENTIONS S12). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0`.
 
 The reference documents `INFO` as:
 
@@ -199,6 +199,7 @@ Signals processing OK (=0) or failure (=1)
 ## Notes
 
 -   `dlarrf()` corresponds to the reference LAPACK routine [`DLARRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrf.f).
+-   **1-based index arguments.** `clstrt` and `clend` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   This is an auxiliary routine used within the MRRR eigenvalue algorithm. Given a parent `LDL^T` factorization of a symmetric tridiagonal matrix and a set of approximate eigenvalues forming a tight cluster, it selects a shift `sigma` and computes a new factorization `L(+) D(+) L(+)^T = L D L^T - sigma*I` such that at least one eigenvalue of the shifted matrix is relatively isolated.
 -   Two candidate shifts derived from the outer bounds of the cluster are tested, each followed by a growth-bounded differential-stationary `qd` factorization; the first to satisfy the growth heuristic is chosen.
 -   `pivmin` should be a safe pivot threshold such as a small multiple of the smallest normal double-precision number.

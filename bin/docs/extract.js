@@ -197,16 +197,21 @@ function expr( e ) {
 function withIndexBaseNote( notes, spec ) {
 	const HEAD = '### Known divergence from the reference implementation';
 	const ps = spec ? spec.params.filter( ( p ) => p.base === 0 ) : [];
-	if ( ps.length === 0 ) {
-		return notes;
-	}
+	const ones = spec ? spec.params.filter( ( p ) => p.index && p.base === 1 ) : [];
 	const list = ( xs ) => {
 		const names = xs.map( ( p ) => '`' + p.name + '`' );
 		return ( names.length < 2 ) ? names.join( '' ) : names.slice( 0, -1 ).join( ', ' ) + ' and ' + names[ names.length - 1 ];
 	};
-	const arrays = ps.filter( ( p ) => p.role !== 'scalar' && !p.positions );
+	if ( ones.length ) {
+		// Not yet converted to S12's 0-based indices (bin/spec-gen/index-base-pending.json).
+		notes = '-   **1-based index ' + ( ones.length > 1 ? 'arguments' : 'argument' ) + '.** ' + list( ones ) + ( ones.length > 1 ? ' are' : ' is' ) + ' 1-based, as in the reference, unlike the library\'s other indices (CONVENTIONS S12). A future release will make ' + ( ones.length > 1 ? 'them' : 'it' ) + ' 0-based.' + ( notes ? '\n' + notes : '' );
+	}
+	if ( ps.length === 0 ) {
+		return notes;
+	}
+	const arrays = ps.filter( ( p ) => p.dims && !p.positions );
 	const lasts = ps.filter( ( p ) => p.positions === 'last' );
-	const scalars = ps.filter( ( p ) => p.role === 'scalar' );
+	const scalars = ps.filter( ( p ) => !p.dims );
 	const nones = ps.filter( ( p ) => p.none !== void 0 );
 	const said = [];
 	if ( arrays.length ) {
@@ -224,9 +229,6 @@ function withIndexBaseNote( notes, spec ) {
 	}
 	if ( nones.length ) {
 		said.push( 'Where the reference stores 0 in ' + list( nones ) + ( nones.some( ( p ) => p.positions ) ? ' (in a position entry)' : '' ) + ' to mean "none", the JS stores `' + nones[ 0 ].none + '`.' );
-	}
-	if ( spec.returns && spec.returns.kind === 'info' ) {
-		said.push( 'The returned `info` keeps the reference\'s values, 1-based where it names a position.' );
 	}
 	const entry = '-   **0-based indices** (CONVENTIONS S12). ' + said.join( ' ' ) + ' The reference notes for each argument use the reference\'s 1-based indices.';
 	const at = notes.indexOf( HEAD );

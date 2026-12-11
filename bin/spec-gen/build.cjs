@@ -7,6 +7,7 @@
 //   data/fortran-checks.json       INFO checks, quick returns, doc constraints
 //   spec/options.json              Appendix A letter → canonical string table
 //   spec/overrides/<routine>.json  hand overrides, each with a reason
+//   bin/spec-gen/index-base-pending.json   scalar indices still 1-based (ticket 0174)
 //
 // The output is a deterministic function of those files. See spec/README.md.
 
@@ -55,6 +56,38 @@ var INDEX_POSITIONS = {
 	// dlagtf/dlagts: IN(1:N-1) are 0/1 interchange flags; IN(N) is a position, 0 for none.
 	'IN': { 'none': -1, 'positions': 'last' }
 };
+// Scalar arguments that name a row, column, element, eigenvalue or block.
+// CONVENTIONS S12: every index is 0-based, scalars included (ticket 0174). A
+// name maps to true (an index wherever it appears) or to the routines where
+// it is one (`K` is a dimension almost everywhere). The spec marks each with
+// `index: true` and `base: 0`, or `base: 1` while its routine is listed in
+// bin/spec-gen/index-base-pending.json. Not indices: counts (M, NZC, NSPLIT, MOUT),
+// sizes, flags, the status INFO, CURLVL (a tree level) and CURPBM (0-based in
+// the reference already).
+var INDEX_SCALARS = {
+	'ILO': true, 'IHI': true, 'IL': true, 'IU': true, 'ILOZ': true, 'IHIZ': true,
+	'KTOP': true, 'KBOT': true, 'J1': true, 'IFST': true, 'ILST': true,
+	'I0': true, 'N0': true, 'N0IN': true, 'I1': true, 'I2': true,
+	'ISTARTM': true, 'ISTOPM': true, 'QSTART': true, 'ZSTART': true,
+	'B1': true, 'BN': true, 'TWIST': true, 'IFIRST': true, 'ILAST': true,
+	'CLSTRT': true, 'CLEND': true, 'IW': true, 'DOL': true, 'DOU': true,
+	'K1': /^[cdsz]laswp$/, 'K2': /^[cdsz]laswp$/,
+	'R': /^(dlaneg|[dz]lar1v)$/,
+	'I': /^[dz]la(ed|sd)[45]$/,
+	'K': /^([dz]laqz2|zlaqz1)$/
+};
+var PENDING = null;
+
+// bin/spec-gen/index-base-pending.json: routine → its scalar indices still 1-based.
+function pendingIndices() {
+	var file;
+	if ( PENDING === null ) {
+		file = path.join( __dirname, 'index-base-pending.json' );
+		PENDING = fs.existsSync( file ) ? JSON.parse( fs.readFileSync( file, 'utf8' ) ).routines : {};
+	}
+	return PENDING;
+}
+
 var WORKSIZE_RE = /^L[A-Z]*WORK[A-Z0-9]*$/;
 var LD_RE = /^LD[A-Z0-9]*$/;
 var INC_RE = /^INC[A-Z0-9]*$/;
@@ -638,6 +671,20 @@ function build( routine, sig, facts, options ) {
 		if ( p.fortran === 'IPIV' && /^[a-z](sy|he|sp|hp|lasyf|lahef)/.test( routine ) && !/_aa/.test( routine ) ) {
 			p.blocks = true;
 		}
+	});
+
+	// Pass 2c: scalar indices (S12, ticket 0174): 0-based unless pending.
+	params.forEach( function each( p ) {
+		var t;
+		if ( p.dtype !== 'int32' || p.dims || p.role === 'info' || !Object.prototype.hasOwnProperty.call( INDEX_SCALARS, p.fortran ) ) {
+			return;
+		}
+		t = INDEX_SCALARS[ p.fortran ];
+		if ( t !== true && !t.test( routine ) ) {
+			return;
+		}
+		p.index = true;
+		p.base = ( ( pendingIndices()[ routine ] || [] ).indexOf( p.fortran ) >= 0 ) ? 1 : 0;
 	});
 
 	// Pass 3: shapes.

@@ -198,7 +198,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ### Status codes
 
-An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `nshifts < 2` or `ilo >= ihi`.
+An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). `info` keeps the reference's values, so a row, column or element it names (`INFO = i` below) is 1-based, as in the reference, even where index arguments are 0-based (CONVENTIONS S12). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `nshifts < 2` or `ilo >= ihi`.
 
 The reference documents `INFO` as:
 
@@ -218,6 +218,10 @@ The reference documents `INFO` as:
 -   `nshifts` is rounded down to an even number internally; if the shifts are not yet paired into complex-conjugate pairs, the routine performs a one-pass shuffle to move unpaired real shifts to the end of the active region before sweeping.
 -   `QC` and `ZC` are workspace square matrices used to accumulate the local Givens rotations before applying them to the trailing pencil via `dgemm`. They are sized `nblockDesired`-by-`nblockDesired`.
 -   `WORK` must hold at least `N * nblockDesired` doubles. Each `dgemm` writes its product into the leading `SHEIGHT * SWIDTH` columns of `WORK`, which is then copied back into the destination block via `dlacpy`.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -33,8 +33,8 @@ Performs a series of row interchanges on a matrix `A` using pivot indices stored
 | `N` | `NonNegativeInteger` | Number of columns in `A` |
 | `A` | `Float64Array`<br><sub>? × N</sub> | **in/out** · Input matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A` |
-| `k1` | `NonNegativeInteger` | Index of first row to interchange |
-| `k2` | `NonNegativeInteger` | Index of last row to interchange |
+| `k1` | `NonNegativeInteger` | 0-based index of first row to interchange |
+| `k2` | `NonNegativeInteger` | 0-based index of last row to interchange |
 | `inck` | `integer` | Direction in which to apply pivots (-1 to apply pivots in reverse order; otherwise, apply in provided order) |
 | `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
@@ -84,8 +84,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideA1` | `integer` | Stride of the first dimension of `A` |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of `A` |
 | ↳ `offsetA` | `NonNegativeInteger` | Index offset for `A` |
-| `k1` | `NonNegativeInteger` | Index of first row to interchange |
-| `k2` | `NonNegativeInteger` | Index of last row to interchange |
+| `k1` | `NonNegativeInteger` | 0-based index of first row to interchange |
+| `k2` | `NonNegativeInteger` | 0-based index of last row to interchange |
 | `inck` | `integer` | Direction in which to apply pivots (-1 to apply pivots in reverse order; otherwise, apply in provided order) |
 | `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
@@ -123,7 +123,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `k1` and `k2` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

@@ -50,6 +50,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "If `RANGE='I'`, the index of the smallest eigenvalue to be returned. $1 \\le \\mathrm{IL} \\le \\mathrm{IU} \\le N$."
 		},
 		{
@@ -59,6 +61,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "If `RANGE='I'`, the index of the largest eigenvalue to be returned. $1 \\le \\mathrm{IL} \\le \\mathrm{IU} \\le N$."
 		},
 		{

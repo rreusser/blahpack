@@ -9,8 +9,9 @@
 * 1-based in the other, the ported call is off by one and nothing else
 * notices: dhgeqz took ILO/IHI 0-based while zhgeqz took them 1-based.
 *
-* A parameter's base is its `base` in `spec/<routine>.json` (set by a
-* `spec/overrides/` entry; 1, the reference's, when absent). For every
+* A parameter's base is its `base` in `spec/<routine>.json` (0 for an index,
+* CONVENTIONS S12; 1 while bin/spec-gen/index-base-pending.json lists it; absent, 1,
+* for a non-index). For every
 * d/z pair, each Fortran parameter the two share must have the same base.
 *
 * Usage:

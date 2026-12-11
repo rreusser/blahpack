@@ -55,6 +55,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The index of the first eigenvalue to be computed."
 		},
 		{
@@ -64,6 +66,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The index of the last eigenvalue to be computed."
 		},
 		{
@@ -207,6 +211,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The twist index for the twisted factorization that is used for the negcount. `TWIST = N`: Compute negcount from L D L^T - LAMBDA $I = L+ D+ L$+^T `TWIST = 1`: Compute negcount from L D L^T - LAMBDA $I = U- D- U$-^T `TWIST = R`: Compute negcount from L D L^T - LAMBDA $I = N(r)$ `D(r)` `N(r)`"
 		},
 		{

@@ -170,7 +170,7 @@ for `null`.
 
 ### Status codes
 
-An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 1 || ifst === ilst`.
+An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). `info` keeps the reference's values, so a row, column or element it names (`INFO = i` below) is 1-based, as in the reference, even where index arguments are 0-based (CONVENTIONS S12). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 1 || ifst === ilst`.
 
 The reference documents `INFO` as:
 
@@ -186,6 +186,7 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `ztrexc()` corresponds to the reference LAPACK routine [`ZTREXC`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrexc.f).
+-   **1-based index arguments.** `ifst` and `ilst` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 
 </section>
 

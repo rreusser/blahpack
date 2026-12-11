@@ -300,7 +300,7 @@ for `null`.
 
 ### Status codes
 
-An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0`.
+An `info` status code: `0` on success. A positive value reports a numerical condition such as a singular pivot or a failure to converge (see the description). `info` keeps the reference's values, so a row, column or element it names (`INFO = i` below) is 1-based, as in the reference, even where index arguments are 0-based (CONVENTIONS S12). Invalid arguments throw instead of returning a negative `info`. Returns immediately when `N <= 0`.
 
 The reference documents `INFO` as:
 
@@ -324,6 +324,7 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlarre()` corresponds to the reference LAPACK routine [`DLARRE`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarre.f).
+-   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   This is the first stage of the MRRR algorithm (`dstemr`): it splits `T` into unreduced blocks, and for each block finds a shift `sigma` and a definite factorization `T - sigma*I = L*D*L^T`, returned in `d` and `e` (the shift is stored in `e` at the last row of each block), with approximations to the wanted eigenvalues of `L*D*L^T` in `w`, `WERR` and `WGAP`.
 -   `ISPLIT`, `IBLOCK` and `INDEXW` are 0-based: `ISPLIT[k]` is the last row of block `k`, `IBLOCK[j]` the block of eigenvalue `j` and `INDEXW[j]` its index within that block. Past the eigenvalues found, `IBLOCK` and `INDEXW` hold -1 (the reference stores 0).
 -   `il` and `iu` are 1-based, as in the reference.
@@ -331,7 +332,7 @@ The reference documents `INFO` as:
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK` and `INDEXW` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The returned `info` keeps the reference's values, 1-based where it names a position. The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK` and `INDEXW` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

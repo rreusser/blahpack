@@ -74,6 +74,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "in",
+			"index": true,
+			"base": 1,
 			"reference": "The twist index for the twisted factorization that is used for the negcount."
 		}
 	],

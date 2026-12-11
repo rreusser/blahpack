@@ -138,6 +138,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `zlasyf_aa()` corresponds to the reference LAPACK routine [`ZLASYF_AA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlasyf_aa.f).
+-   **1-based index argument.** `j1` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 -   Implements LAPACK's `ZLASYF_AA`: factorizes a panel of `M` rows or columns of a complex symmetric matrix `A` using Aasen's algorithm.
 -   The panel kernel is intended to be invoked by the higher-level `zsytrf_aa` driver, which is responsible for initializing the first column of the workspace `H` to the corresponding column (or row, for `'upper'`) of `A`.
 -   `IPIV` entries are stored as 0-based row/column indices.

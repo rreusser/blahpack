@@ -66,7 +66,7 @@ pseudo-variables like `KA`), `js` is `null` and the reason is listed in
   "overrides": [ { "reason": "…why the generated fact is wrong…", "set": { "params.INCX.role": "scalar" } } ] }
 ```
 
-Override keys beyond the generated ones: `params.X.element` (S10 element form), `params.X.base: 0` (a scalar index the JS takes 0-based), and the top-level `jsOrder` (JS parameter order, when it differs from Fortran's). Paths are `params.<Fortran or JS name>.<key>`, `checks.<info>.<key>`, or a
+Override keys beyond the generated ones: `params.X.element` (S10 element form), and the top-level `jsOrder` (JS parameter order, when it differs from Fortran's). Paths are `params.<Fortran or JS name>.<key>`, `checks.<info>.<key>`, or a
 top-level key; `null` deletes. Applied overrides, with their reasons, are copied
 into the spec. These are errors: a missing reason, an override that changes
 nothing (stale), and an override for a routine with no spec (orphan).
@@ -80,3 +80,7 @@ and `spec-jsdoc` (`lint/rules/spec-*`) hold every module to its spec: the
 three signatures, the validation prologue generated from `checks`
 (`lint/lib/prologue.cjs`), its canonical messages, and the JSDoc. Their fixes
 are codemods: `bin/codemod-spec/{rename,prologue,jsdoc,returns}.cjs`.
+
+## Index base
+
+Every index is 0-based (CONVENTIONS S12). `bin/spec-gen/build.cjs` marks each scalar index argument (`INDEX_SCALARS`) `index: true` with `base: 0`, or `base: 1` while its routine is listed in `bin/spec-gen/index-base-pending.json` (ticket 0174). Converting a routine removes its entry; `bin/index-base.mjs --check` rejects new ones.

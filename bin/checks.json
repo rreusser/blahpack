@@ -272,6 +272,9 @@
 			"kind": "tool",
 			"why": "inventory: lists reference-Fortran GO TO exits that skip post-loop code; not a pass/fail check"
 		},
+		"bin/index-base.mjs": {
+			"kind": "gate"
+		},
 		"bin/init_routine.py": {
 			"kind": "tool",
 			"why": "scaffolds a new routine"

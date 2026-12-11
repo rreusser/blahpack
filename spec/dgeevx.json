@@ -185,7 +185,9 @@
 			"position": 14,
 			"role": "scalar",
 			"dtype": "int32",
-			"intent": "out"
+			"intent": "out",
+			"index": true,
+			"base": 1
 		},
 		{
 			"name": "ihi",
@@ -194,6 +196,8 @@
 			"role": "scalar",
 			"dtype": "int32",
 			"intent": "out",
+			"index": true,
+			"base": 1,
 			"reference": "`ILO` and `IHI` are integer values determined when A was balanced. The balanced $A(i,j) = 0$ if $I > J$ and $J = 1$,...,`ILO`-1 or $I = \\mathrm{IHI}+1$,...,N."
 		},
 		{

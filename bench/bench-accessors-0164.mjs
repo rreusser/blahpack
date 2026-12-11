@@ -207,7 +207,7 @@ async function run() {
 				return {
 					'fn': function fn() {
 						H.set( H0 );
-						dhseqr( 'schur', 'initialize', N, 1, N, H, 1, N, 0, WR, 1, 0, WI, 1, 0, Z, 1, N, 0, work, 1, 0 );
+						dhseqr( 'schur', 'initialize', N, 0, N - 1, H, 1, N, 0, WR, 1, 0, WI, 1, 0, Z, 1, N, 0, work, 1, 0 );
 					},
 					'outputs': [ H, Z, WR, WI ]
 				};
@@ -231,13 +231,13 @@ async function run() {
 				var work = new Float64Array( N * N );
 				var ifst = new Int32Array( 1 );
 				var ilst = new Int32Array( 1 );
-				dhseqr( 'schur', 'initialize', N, 1, N, T0, 1, N, 0, WR, 1, 0, WI, 1, 0, Q0, 1, N, 0, work, 1, 0 );
+				dhseqr( 'schur', 'initialize', N, 0, N - 1, T0, 1, N, 0, WR, 1, 0, WI, 1, 0, Q0, 1, N, 0, work, 1, 0 );
 				return {
 					'fn': function fn() {
 						T.set( T0 );
 						Q.set( Q0 );
-						ifst[ 0 ] = N;
-						ilst[ 0 ] = 1;
+						ifst[ 0 ] = N - 1;
+						ilst[ 0 ] = 0;
 						dtrexc( 'update', N, T, 1, N, 0, Q, 1, N, 0, ifst, ilst, work, 1, 0 );
 					},
 					'outputs': [ T, Q ]
@@ -366,7 +366,7 @@ async function run() {
 				return {
 					'fn': function fn() {
 						H.set( H0 );
-						zhseqr( 'schur', 'initialize', N, 1, N, H, 1, N, 0, w, 1, 0, Z, 1, N, 0, work, 1, 0 );
+						zhseqr( 'schur', 'initialize', N, 0, N - 1, H, 1, N, 0, w, 1, 0, Z, 1, N, 0, work, 1, 0 );
 					},
 					'outputs': [ new Float64Array( H.buffer ), new Float64Array( Z.buffer ), new Float64Array( w.buffer ) ]
 				};

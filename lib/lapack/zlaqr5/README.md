@@ -44,16 +44,16 @@ zlaqr5(
 | `wantz` | `boolean` | Whether the Schur vectors are being accumulated |
 | `kacc22` | `integer` | Accumulation strategy (0, 1, or 2) |
 | `N` | `NonNegativeInteger` | Order of the matrix H |
-| `ktop` | `integer` | First row/column of the active block (1-based) |
-| `kbot` | `integer` | Last row/column of the active block (1-based) |
+| `ktop` | `integer` | First row/column of the active block (0-based) |
+| `kbot` | `integer` | Last row/column of the active block (0-based) |
 | `nshfts` | `NonNegativeInteger` | Number of simultaneous shifts (even) |
 | `s` | `Complex128Array`<br><sub>length nshfts</sub> | **in/out** · Shifts (length `nshfts`) |
 | ↳ `strideS` | `integer` | `s` stride length |
 | `H` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix; overwritten |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H` |
-| `iloz` | `integer` | Lower row index for accumulating Z (1-based) |
-| `ihiz` | `NonNegativeInteger` | Upper row index for accumulating Z (1-based) |
-| `Z` | `Complex128Array`<br><sub>N × ihiz</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
+| `iloz` | `integer` | Lower row index for accumulating Z (0-based) |
+| `ihiz` | `NonNegativeInteger` | Upper row index for accumulating Z (0-based) |
+| `Z` | `Complex128Array`<br><sub>N × ((ihiz + 1))</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
 | `V` | `Complex128Array`<br><sub>3 × (trunc(nshfts / 2))</sub> | **out** · Workspace of bulge data (`3 x nshfts/2`) |
 | ↳ `LDV` | `PositiveInteger` | Leading dimension of `V` |
@@ -134,8 +134,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `wantz` | `boolean` | WANTZ = `true` if the unitary Schur factor is being computed. |
 | `kacc22` | `integer` | Specifies the computation mode of far-from-diagonal orthogonal updates. = 0: ZLAQR5 does not accumulate reflections and does not use matrix-matrix multiply to update far-from-diagonal matrix entries. = 1: ZLAQR5 accumulates reflections and uses matrix-matrix multiply to update the far-from-diagonal matrix entries. = 2: Same as KACC22 = 1. |
 | `N` | `NonNegativeInteger` | Number of columns |
-| `ktop` | `integer` | These are the first and last rows and columns of an isolated diagonal block upon which the QR sweep is to be applied. |
-| `kbot` | `integer` | These are the first and last rows and columns of an isolated diagonal block upon which the QR sweep is to be applied. |
+| `ktop` | `integer` | These are the first and last rows and columns of an isolated diagonal block upon which the QR sweep is to be applied (0-based). |
+| `kbot` | `integer` | These are the first and last rows and columns of an isolated diagonal block upon which the QR sweep is to be applied (0-based). |
 | `nshfts` | `NonNegativeInteger` | NSHFTS gives the number of simultaneous shifts. |
 | `s` | `Complex128Array`<br><sub>length nshfts</sub> | **in/out** · Input array |
 | ↳ `strideS` | `integer` | Stride length for `s` |
@@ -144,9 +144,9 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideH1` | `integer` | Stride of the first dimension of `H` |
 | ↳ `strideH2` | `integer` | Stride of the second dimension of `H` |
 | ↳ `offsetH` | `NonNegativeInteger` | Starting index for `H` |
-| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= IHIZ <= N. |
-| `ihiz` | `NonNegativeInteger` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= IHIZ <= N. |
-| `Z` | `Complex128Array`<br><sub>N × ihiz</sub> | **in/out** · Input matrix |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ihiz < N (0-based). |
+| `ihiz` | `NonNegativeInteger` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ihiz < N (0-based). |
+| `Z` | `Complex128Array`<br><sub>N × ((ihiz + 1))</sub> | **in/out** · Input matrix |
 | ↳ `strideZ1` | `integer` | Stride of the first dimension of `Z` |
 | ↳ `strideZ2` | `integer` | Stride of the second dimension of `Z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `Z` |
@@ -208,7 +208,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `zlaqr5()` corresponds to the reference LAPACK routine [`ZLAQR5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlaqr5.f).
--   **1-based index arguments.** `ktop`, `kbot`, `iloz` and `ihiz` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ktop`, `kbot`, `iloz` and `ihiz` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -258,17 +261,17 @@ H = new Complex128Array( [ 7.3, -0.0, -0.7, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 Z = new Complex128Array( N * N );
 setIdentity( reinterpret( Z, 0 ), N, 2 );
 
-// Active block rows/columns are 1-based (ktop = 1, kbot = N):
+// Active block rows/columns are 0-based (ktop = 0, kbot = N-1):
 
 // Using the standard interface (one multi-shift QR sweep):
-zlaqr5( 'column-major', true, true, 0, N, 1, N, NSHFTS, s, 1, H, N, 1, N, Z, N, V, 3, U, NU, N, WV, N, N, WH, NU );
+zlaqr5( 'column-major', true, true, 0, N, 0, N - 1, NSHFTS, s, 1, H, N, 0, N - 1, Z, N, V, 3, U, NU, N, WV, N, N, WH, NU );
 console.log( reinterpret( H, 0 ) );
 
 // Using the strided interface:
 H = new Complex128Array( [ 7.3, -0.0, -0.7, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8, -0.9, 6.9, -1.0, 1.0, 0.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.9, 0.6, -0.5, 0.2, 2.0, -0.9, -1.3, 0.9, 0.0, 0.0, 0.0, 0.0, -1.2, 0.5, 1.7, 0.9, -0.6, -0.3, 3.1, 0.6, -1.6, 0.5, 0.0, 0.0, 1.2, 0.7, -1.9, 0.9, -1.6, -0.3, 0.4, 0.8, 1.4, 0.8, 0.2, -0.4, -0.7, -0.6, -1.7, -0.7, 0.8, 1.0, -1.4, -0.9, 1.9, 0.1, 0.6, -0.5 ] );
 Z = new Complex128Array( N * N );
 setIdentity( reinterpret( Z, 0 ), N, 2 );
-zlaqr5.strided( true, true, 0, N, 1, N, NSHFTS, s, 1, 0, H, 1, N, 0, 1, N, Z, 1, N, 0, V, 1, 3, 0, U, 1, NU, 0, N, WV, 1, N, 0, N, WH, 1, NU, 0 );
+zlaqr5.strided( true, true, 0, N, 0, N - 1, NSHFTS, s, 1, 0, H, 1, N, 0, 0, N - 1, Z, 1, N, 0, V, 1, 3, 0, U, 1, NU, 0, N, WV, 1, N, 0, N, WH, 1, NU, 0 );
 console.log( reinterpret( H, 0 ) );
 ```
 

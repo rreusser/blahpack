@@ -36,7 +36,7 @@ Performs a series of row interchanges on a matrix `A` using pivot indices stored
 | `k1` | `NonNegativeInteger` | 0-based index of first row to interchange |
 | `k2` | `NonNegativeInteger` | 0-based index of last row to interchange |
 | `inck` | `integer` | Direction in which to apply pivots (-1 to apply pivots in reverse order; otherwise, apply in provided order) |
-| `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices (0-based) |
+| `IPIV` | `Int32Array`<br><sub>length (k1 + 1) + ((k2 + 1) - (k1 + 1)) * abs(incx)</sub> | Vector of pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 
 <details>
@@ -87,7 +87,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `k1` | `NonNegativeInteger` | 0-based index of first row to interchange |
 | `k2` | `NonNegativeInteger` | 0-based index of last row to interchange |
 | `inck` | `integer` | Direction in which to apply pivots (-1 to apply pivots in reverse order; otherwise, apply in provided order) |
-| `IPIV` | `Int32Array`<br><sub>length k1 + (k2 - k1) * abs(incx)</sub> | Vector of pivot indices (0-based) |
+| `IPIV` | `Int32Array`<br><sub>length (k1 + 1) + ((k2 + 1) - (k1 + 1)) * abs(incx)</sub> | Vector of pivot indices (0-based) |
 | ↳ `strideIPIV` | `integer` | `IPIV` stride length |
 | ↳ `offsetIPIV` | `NonNegativeInteger` | Index offset for `IPIV` |
 

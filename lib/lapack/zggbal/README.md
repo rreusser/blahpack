@@ -41,7 +41,7 @@ zggbal(
 | `B` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input matrix |
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of `B`<br>Requires `LDB ≥ max(1, N)` |
 | `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 0,...,ilo-1 or i = ihi+1,...,N-1 (0-based) |
 | `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Input array; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | `LSCALE` stride length |
 | `RSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Input array; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
@@ -126,7 +126,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideB2` | `integer` | Stride of the second dimension of B (complex elements) |
 | ↳ `offsetB` | `NonNegativeInteger` | Starting index for B (complex elements) |
 | `ilo` | `Int32Array` | **out** · Output (length-1 array): `ilo` (0-based) |
-| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 1,...,ILO-1 or i = IHI+1,...,N (0-based) |
+| `ihi` | `Int32Array` | **out** · Output (length-1 array): iLO and IHI are set to integers such that on exit A(i,j) = 0 and B(i,j) = 0 if i > j and j = 0,...,ilo-1 or i = ihi+1,...,N-1 (0-based) |
 | `LSCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Left scaling/permutation factors (length N); its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideLSCALE` | `integer` | Stride for LSCALE |
 | ↳ `offsetLSCALE` | `NonNegativeInteger` | Starting index for LSCALE |

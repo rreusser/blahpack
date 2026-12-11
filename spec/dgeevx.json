@@ -187,7 +187,7 @@
 			"dtype": "int32",
 			"intent": "out",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ihi",
@@ -197,7 +197,7 @@
 			"dtype": "int32",
 			"intent": "out",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "`ILO` and `IHI` are integer values determined when A was balanced. The balanced $A(i,j) = 0$ if $I > J$ and $J = 1$,...,`ILO`-1 or $I = \\mathrm{IHI}+1$,...,N."
 		},
 		{
@@ -214,6 +214,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"positions": "permutation",
 			"reference": "Details of the permutations and scaling factors applied when balancing A. If P(j) is the index of the row and column interchanged with row and column j, and D(j) is the scaling factor applied to row and column j, then\n\n```text\nSCALE(J) = P(J),    for J = 1,...,ILO-1\n         = D(J),    for J = ILO,...,IHI\n         = P(J)     for J = IHI+1,...,N.\n```\n\nThe order in which the interchanges are made is N to `IHI`+1, then 1 to `ILO`-1."
 		},
 		{

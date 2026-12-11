@@ -26,8 +26,8 @@ iparmq( ispec, name, opts, N, ilo, ihi ) → integer
 | `name` | `string` | Name of the calling routine |
 | `opts` | `string` | Character options of the calling routine (not read) |
 | `N` | `integer` | Order of the Hessenberg matrix |
-| `ilo` | `integer` | First row/column of the active block (1-based) |
-| `ihi` | `integer` | Last row/column of the active block (1-based) |
+| `ilo` | `integer` | First row/column of the active block (0-based) |
+| `ihi` | `integer` | Last row/column of the active block (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -112,8 +112,8 @@ Returns the tuning parameters of the multishift QR algorithm, using alternative 
 | `name` | `string` | Name of the calling routine |
 | `opts` | `string` | Character options of the calling routine (not read) |
 | `N` | `integer` | Order of the Hessenberg matrix |
-| `ilo` | `integer` | First row/column of the active block (1-based) |
-| `ihi` | `integer` | Last row/column of the active block (1-based) |
+| `ilo` | `integer` | First row/column of the active block (0-based) |
+| `ihi` | `integer` | Last row/column of the active block (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -191,7 +191,10 @@ Returns the tuning parameters of the multishift QR algorithm, using alternative 
 ## Notes
 
 -   `iparmq()` corresponds to the reference LAPACK routine [`IPARMQ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/iparmq.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -204,10 +207,10 @@ Returns the tuning parameters of the multishift QR algorithm, using alternative 
 ```js
 import iparmq from '@rreusser/blahpack/lapack/iparmq';
 
-console.log( iparmq( 15, 'DLAQR0', 'SV', 200, 1, 200 ) );
+console.log( iparmq( 15, 'DLAQR0', 'SV', 200, 0, 199 ) );
 // => 24
 
-console.log( iparmq.strided( 15, 'DLAQR0', 'SV', 200, 1, 200 ) );
+console.log( iparmq.strided( 15, 'DLAQR0', 'SV', 200, 0, 199 ) );
 // => 24
 ```
 

@@ -36,8 +36,8 @@ dormhr(
 | `trans` | `"no-transpose" \| "transpose"` | `'no-transpose'`: No transpose, apply Q; `'transpose'`: Transpose, apply Q\*\*T. |
 | `M` | `NonNegativeInteger` | The number of rows of the matrix C.<br>Requires `M ≥ 0` |
 | `N` | `NonNegativeInteger` | The number of columns of the matrix C.<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD.<br>Rejects `ilo < 1 \|\| ilo > max(1, side === 'left' ? M : N)` |
-| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD.<br>Rejects `ihi < min(ilo, side === 'left' ? M : N) \|\| ihi > (side === 'left' ? M : N)` |
+| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, side === 'left' ? M : N)` |
+| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD (0-based).<br>Rejects `ihi < min(ilo, side === 'left' ? M : N) \|\| ihi > (side === 'left' ? M : N)` |
 | `A` | `Float64Array`<br><sub>(side === 'left' ? M : N) × (side === 'left' ? M : N)</sub> | The vectors which define the elementary reflectors, as returned by DGEHRD. |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, side === 'left' ? M : N)` |
 | `TAU` | `Float64Array`<br><sub>length (side === 'left') ? M - 1 : N - 1</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by DGEHRD. |
@@ -76,8 +76,8 @@ dormhr(
 - `TypeError` third argument must be one of the following: "no-transpose", "transpose"
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` fifth argument must be a nonnegative integer
-- `RangeError` sixth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, side === "left" ? M : N )`)
-- `RangeError` seventh argument is invalid (rejected when `ihi < min( ilo, side === "left" ? M : N ) \|\| ihi > ( side === "left" ? M : N )`)
+- `RangeError` sixth argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, side === "left" ? M : N )`)
+- `RangeError` seventh argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), side === "left" ? M : N ) \|\| ( ihi + 1 ) > ( side === "left" ? M : N )`)
 - `RangeError` ninth argument must be greater than or equal to `max( 1, side === 'left' ? M : N )`
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, M )` (column-major)
 - `RangeError` thirteenth argument must be greater than or equal to `max( 1, N )` (row-major)
@@ -119,8 +119,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `trans` | `"no-transpose" \| "transpose"` | 'no-transpose' for Q, 'transpose' for Q^T |
 | `M` | `NonNegativeInteger` | Number of rows of C<br>Requires `M ≥ 0` |
 | `N` | `NonNegativeInteger` | Number of columns of C<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | 1-based lower index from dgehrd (1 <= ILO <= IHI)<br>Rejects `ilo < 1 \|\| ilo > max(1, side === 'left' ? M : N)` |
-| `ihi` | `integer` | 1-based upper index from dgehrd<br>Rejects `ihi < min(ilo, side === 'left' ? M : N) \|\| ihi > (side === 'left' ? M : N)` |
+| `ilo` | `integer` | 0-based lower index from dgehrd (0 <= ilo <= ihi)<br>Rejects `ilo < 1 \|\| ilo > max(1, side === 'left' ? M : N)` |
+| `ihi` | `integer` | 0-based upper index from dgehrd<br>Rejects `ihi < min(ilo, side === 'left' ? M : N) \|\| ihi > (side === 'left' ? M : N)` |
 | `A` | `Float64Array`<br><sub>(side === 'left' ? M : N) × (side === 'left' ? M : N)</sub> | Matrix containing reflectors from dgehrd |
 | ↳ `strideA1` | `integer` | Stride of the first dimension of A |
 | ↳ `strideA2` | `integer` | Stride of the second dimension of A |
@@ -165,8 +165,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "no-transpose", "transpose"
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, side === "left" ? M : N )`)
-- `RangeError` sixth argument is invalid (rejected when `ihi < min( ilo, side === "left" ? M : N ) \|\| ihi > ( side === "left" ? M : N )`)
+- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, side === "left" ? M : N )`)
+- `RangeError` sixth argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), side === "left" ? M : N ) \|\| ( ihi + 1 ) > ( side === "left" ? M : N )`)
 
 ### ndarray API
 
@@ -186,8 +186,8 @@ for `null`.
 |---|---|---|
 | `side` | `OperationSide` | `'left'`: apply Q or Q\*\*T from the Left; `'right'`: apply Q or Q\*\*T from the Right. |
 | `trans` | `"no-transpose" \| "transpose"` | `'no-transpose'`: No transpose, apply Q; `'transpose'`: Transpose, apply Q\*\*T. |
-| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD.<br>Rejects `ilo < 1 \|\| ilo > max(1, side === 'left' ? M : N)` |
-| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD.<br>Rejects `ihi < min(ilo, side === 'left' ? M : N) \|\| ihi > (side === 'left' ? M : N)` |
+| `ilo` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, side === 'left' ? M : N)` |
+| `ihi` | `integer` | ILO and IHI must have the same values as in the previous call of DGEHRD (0-based).<br>Rejects `ihi < min(ilo, side === 'left' ? M : N) \|\| ihi > (side === 'left' ? M : N)` |
 | `A` | `float64ndarray`<br><sub>(side === 'left' ? M : N) × (side === 'left' ? M : N)</sub> | The vectors which define the elementary reflectors, as returned by DGEHRD. |
 | `TAU` | `float64ndarray`<br><sub>length (side === 'left') ? M - 1 : N - 1</sub> | TAU(i) must contain the scalar factor of the elementary reflector H(i), as returned by DGEHRD. |
 | `C` | `float64ndarray`<br><sub>M × N</sub> | **in/out** · On entry, the M-by-N matrix C. On exit, C is overwritten by Q\*C or Q\*\*T\*C or C\*Q\*\*T or C\*Q. |
@@ -235,7 +235,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dormhr()` corresponds to the reference LAPACK routine [`DORMHR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dormhr.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -259,16 +262,16 @@ const WORK = new Float64Array( ( N + 33 ) * 32 );
 
 // Reduce `A` to upper Hessenberg form, H = Q^T*A*Q, storing the reflectors defining Q in `A` and `TAU`:
 const TAU = new Float64Array( N - 1 );
-dgehrd( 'column-major', N, 1, N, A, N, TAU, 1, WORK );
+dgehrd( 'column-major', N, 0, N - 1, A, N, TAU, 1, WORK );
 
 // Using the standard interface (overwrites C = I with Q*C = Q):
 let C = new Float64Array( [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] );
-let info = dormhr( 'column-major', 'left', 'no-transpose', N, N, 1, N, A, N, TAU, 1, C, N, WORK );
+let info = dormhr( 'column-major', 'left', 'no-transpose', N, N, 0, N - 1, A, N, TAU, 1, C, N, WORK );
 console.log( info, C );
 
 // Using the strided interface:
 C = new Float64Array( [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] );
-info = dormhr.strided( 'left', 'no-transpose', N, N, 1, N, A, 1, N, 0, TAU, 1, 0, C, 1, N, 0, WORK, 1, 0 );
+info = dormhr.strided( 'left', 'no-transpose', N, N, 0, N - 1, A, 1, N, 0, TAU, 1, 0, C, 1, N, 0, WORK, 1, 0 );
 console.log( info, C );
 ```
 

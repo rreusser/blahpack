@@ -33,8 +33,8 @@ zgehrd( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK ) → integer
 |---|---|---|
 | `order` | `Layout` | Storage layout ('row-major' or 'column-major') |
 | `N` | `NonNegativeInteger` | Order of the matrix `A`<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Lower index of the balanced matrix (1-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | Upper index of the balanced matrix (1-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | Lower index of the balanced matrix (0-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | Upper index of the balanced matrix (0-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input/output matrix |
 | ↳ `LDA` | `PositiveInteger` | Leading dimension of `A`<br>Requires `LDA ≥ max(1, N)` |
 | `TAU` | `Complex128Array`<br><sub>length N - 1</sub> | **out** · Output array of scalar factors (length `N-1`) |
@@ -58,8 +58,8 @@ zgehrd( order, N, ilo, ihi, A, LDA, TAU, strideTAU, WORK ) → integer
 
 - `TypeError` first argument must be a valid order
 - `RangeError` second argument must be a nonnegative integer
-- `RangeError` third argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` fourth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` third argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` fourth argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 - `RangeError` sixth argument must be greater than or equal to `max( 1, N )`
 
 ### Strided API
@@ -83,8 +83,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Order of the matrix<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Lower index of the balanced matrix<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | Upper index of the balanced matrix<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | Lower index of the balanced matrix (0-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | Upper index of the balanced matrix (0-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Input/output matrix |
 | ↳ `strideA1` | `integer` | First stride of A |
 | ↳ `strideA2` | `integer` | Second stride of A |
@@ -112,8 +112,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 **Throws**
 
 - `RangeError` first argument must be a nonnegative integer
-- `RangeError` second argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` third argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` second argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` third argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 
 ### ndarray API
 
@@ -131,8 +131,8 @@ for `null`.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `ilo` | `integer` | Lower index of the balanced matrix (1-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | Upper index of the balanced matrix (1-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | Lower index of the balanced matrix (0-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | Upper index of the balanced matrix (0-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `A` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · Input/output matrix |
 | `out` | `{TAU: complex128ndarray}` | Output arrays to reuse (`TAU`); each one absent is allocated<br>Optional. |
 
@@ -169,7 +169,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgehrd()` corresponds to the reference LAPACK routine [`ZGEHRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgehrd.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -194,12 +197,12 @@ const TAU = new Complex128Array( N - 1 );
 const WORK = new Complex128Array( N );
 
 // Using the standard interface:
-let out = zgehrd( 'column-major', N, 1, N, A, N, TAU, 1, WORK );
+let out = zgehrd( 'column-major', N, 0, N - 1, A, N, TAU, 1, WORK );
 console.log( out );
 
 // Using the strided interface:
 A = new Complex128Array( discreteUniform( 2 * N * N, -10, 10, opts ) );
-out = zgehrd.strided( N, 1, N, A, 1, N, 0, TAU, 1, 0, WORK, 1, 0 );
+out = zgehrd.strided( N, 0, N - 1, A, 1, N, 0, TAU, 1, 0, WORK, 1, 0 );
 console.log( out );
 ```
 

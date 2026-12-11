@@ -26,9 +26,9 @@ dgebak( order, job, side, N, ilo, ihi, SCALE, strideSCALE, M, V, LDV ) → integ
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation required: `'none'`: do nothing, return immediately; `'permute'`: do backward transformation for permutation only; `'scale'`: do backward transformation for scaling only; `'both'`: do backward transformations for both permutation and scaling. JOB must be the same as the argument JOB supplied to DGEBAL. |
 | `side` | `OperationSide` | `'right'`: V contains right eigenvectors; `'left'`: V contains left eigenvectors. |
 | `N` | `NonNegativeInteger` | The number of rows of the matrix V.<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | The integers ILO and IHI determined by DGEBAL. 1 <= ILO <= IHI <= N, if N > 0.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | The integers ILO and IHI determined by DGEBAL. 1 <= ILO <= IHI <= N, if N > 0.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
-| `SCALE` | `Float64Array`<br><sub>length N</sub> | Details of the permutation and scaling factors, as returned by DGEBAL. |
+| `ilo` | `integer` | The integers ILO and IHI determined by DGEBAL. 0 <= ilo <= ihi < N, if N > 0 (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | The integers ILO and IHI determined by DGEBAL. 0 <= ilo <= ihi < N, if N > 0 (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `SCALE` | `Float64Array`<br><sub>length N</sub> | Details of the permutation and scaling factors, as returned by DGEBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideSCALE` | `integer` | Stride length for `SCALE` |
 | `M` | `NonNegativeInteger` | The number of columns of the matrix V.<br>Requires `M ≥ 0` |
 | `V` | `Float64Array`<br><sub>N × M</sub> | **in/out** · On entry, the matrix of right or left eigenvectors to be transformed, as returned by DHSEIN or DTREVC. On exit, V is overwritten by the transformed eigenvectors. |
@@ -63,8 +63,8 @@ dgebak( order, job, side, N, ilo, ihi, SCALE, strideSCALE, M, V, LDV ) → integ
 - `TypeError` second argument must be one of the following: "both", "none", "permute", "scale"
 - `TypeError` third argument must be a valid operation side
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` sixth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` sixth argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 - `RangeError` ninth argument must be a nonnegative integer
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, N )` (column-major)
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, M )` (row-major)
@@ -93,7 +93,7 @@ by dgebal.
 
 ## Notes
 
--   ILO and IHI are 1-based (matching Fortran convention from dgebal output).
+-   ILO and IHI are 0-based, as dgebal returns them.
 -   JOB must be the same as the argument JOB supplied to dgebal.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
@@ -103,9 +103,9 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | `'none'`, `'permute'`, `'scale'`, or `'both'` |
 | `side` | `OperationSide` | `'right'` for right eigenvectors, `'left'` for left eigenvectors |
 | `N` | `NonNegativeInteger` | Number of rows of the matrix V<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | Index determined by dgebal (1-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | Index determined by dgebal (1-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
-| `SCALE` | `Float64Array`<br><sub>length N</sub> | Permutation and scaling factors from dgebal |
+| `ilo` | `integer` | Index determined by dgebal (0-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | Index determined by dgebal (0-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `SCALE` | `Float64Array`<br><sub>length N</sub> | Permutation and scaling factors from dgebal; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideSCALE` | `integer` | Stride length for `SCALE` |
 | ↳ `offsetSCALE` | `NonNegativeInteger` | Starting index for `SCALE` |
 | `M` | `NonNegativeInteger` | Number of columns of the matrix V<br>Requires `M ≥ 0` |
@@ -142,8 +142,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "both", "none", "permute", "scale"
 - `TypeError` second argument must be a valid operation side
 - `RangeError` third argument must be a nonnegative integer
-- `RangeError` fourth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` fifth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` fourth argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` fifth argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 - `RangeError` ninth argument must be a nonnegative integer
 
 ### ndarray API
@@ -164,9 +164,9 @@ for `null`.
 |---|---|---|
 | `job` | `"none" \| "permute" \| "scale" \| "both"` | Specifies the type of backward transformation required: `'none'`: do nothing, return immediately; `'permute'`: do backward transformation for permutation only; `'scale'`: do backward transformation for scaling only; `'both'`: do backward transformations for both permutation and scaling. JOB must be the same as the argument JOB supplied to DGEBAL. |
 | `side` | `OperationSide` | `'right'`: V contains right eigenvectors; `'left'`: V contains left eigenvectors. |
-| `ilo` | `integer` | The integers ILO and IHI determined by DGEBAL. 1 <= ILO <= IHI <= N, if N > 0.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | The integers ILO and IHI determined by DGEBAL. 1 <= ILO <= IHI <= N, if N > 0.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
-| `SCALE` | `float64ndarray`<br><sub>length N</sub> | Details of the permutation and scaling factors, as returned by DGEBAL. |
+| `ilo` | `integer` | The integers ILO and IHI determined by DGEBAL. 0 <= ilo <= ihi < N, if N > 0 (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | The integers ILO and IHI determined by DGEBAL. 0 <= ilo <= ihi < N, if N > 0 (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `SCALE` | `float64ndarray`<br><sub>length N</sub> | Details of the permutation and scaling factors, as returned by DGEBAL; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | `V` | `float64ndarray`<br><sub>N × M</sub> | **in/out** · On entry, the matrix of right or left eigenvectors to be transformed, as returned by DHSEIN or DTREVC. On exit, V is overwritten by the transformed eigenvectors. |
 
 <details>
@@ -213,7 +213,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dgebak()` corresponds to the reference LAPACK routine [`DGEBAK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebak.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `SCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -236,11 +239,11 @@ const V = discreteUniform( N * N, -10, 10, opts );
 const SCALE = discreteUniform( N, -10, 10, opts );
 
 // Using the standard interface:
-let out = dgebak( 'column-major', 'both', 'left', N, N, N, SCALE, 1, N, V, N );
+let out = dgebak( 'column-major', 'both', 'left', N, 0, N - 1, SCALE, 1, N, V, N );
 console.log( out );
 
 // Using the strided interface:
-out = dgebak.strided( 'both', 'left', N, N, N, SCALE, 1, 0, N, V, N, 1, 0 );
+out = dgebak.strided( 'both', 'left', N, 0, N - 1, SCALE, 1, 0, N, V, N, 1, 0 );
 console.log( out );
 ```
 

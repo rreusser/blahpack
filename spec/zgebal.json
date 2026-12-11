@@ -65,7 +65,7 @@
 			"dtype": "int32",
 			"intent": "out",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ihi",
@@ -75,7 +75,7 @@
 			"dtype": "int32",
 			"intent": "out",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "`ILO` and `IHI` are set to integers such that on exit $A(i,j) = 0$ if $i > j$ and $j = 1$,...,`ILO`-1 or $I = \\mathrm{IHI}+1$,...,N. If `JOB = 'N'` or 'S', `ILO = 1` and `IHI = N`."
 		},
 		{
@@ -92,6 +92,8 @@
 				"fortran": "N",
 				"js": "N"
 			},
+			"base": 0,
+			"positions": "permutation",
 			"reference": "Details of the permutations and scaling factors applied to A. If P(j) is the index of the row and column interchanged with row and column j and D(j) is the scaling factor applied to row and column j, then\n\n```text\nSCALE(j) = P(j)    for j = 1,...,ILO-1\n         = D(j)    for j = ILO,...,IHI\n         = P(j)    for j = IHI+1,...,N.\n```\n\nThe order in which the interchanges are made is N to `IHI`+1, then 1 to `ILO`-1."
 		},
 		{

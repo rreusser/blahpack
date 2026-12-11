@@ -52,7 +52,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "kbot",
@@ -62,7 +62,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "These are the first and last rows and columns of an isolated diagonal block upon which the QR sweep is to be applied. It is assumed without a check that\n\neither `KTOP = 1` or $H(\\mathrm{KTOP},\\mathrm{KTOP}-1) = 0$\n\nand\n\neither `KBOT = N` or $H(\\mathrm{KBOT}+1,\\mathrm{KBOT}) = 0$."
 		},
 		{
@@ -145,7 +145,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1
+			"base": 0
 		},
 		{
 			"name": "ihiz",
@@ -155,7 +155,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "Specify the rows of Z to which transformations must be applied if `WANTZ` is .TRUE.. $1 \\le \\mathrm{ILOZ} \\le \\mathrm{IHIZ} \\le N$"
 		},
 		{
@@ -176,7 +176,7 @@
 			},
 			"cols": {
 				"fortran": "IHIZ",
-				"js": "ihiz"
+				"js": "( ihiz + 1 )"
 			},
 			"reference": "If `WANTZ` = .TRUE., then the QR Sweep orthogonal similarity transformation is accumulated into `Z(ILOZ:IHIZ,ILOZ:IHIZ)` from the right. If `WANTZ` = .FALSE., then Z is unreferenced."
 		},

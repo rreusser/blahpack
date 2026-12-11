@@ -26,8 +26,8 @@ zhseqr( order, job, compz, N, ilo, ihi, H, LDH, w, strideW, Z, LDZ, WORK ) → i
 | `job` | `"eigenvalues" \| "schur"` | `'eigenvalues'`: compute eigenvalues only; `'schur'`: compute eigenvalues and the Schur form T. |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`: no Schur vectors are computed; `'initialize'`: Z is initialized to the unit matrix and the matrix Z of Schur vectors of H is returned; `'update'`: Z must contain an unitary matrix Q on entry, and the product Q\*Z is returned. |
 | `N` | `NonNegativeInteger` | The order of the matrix H.<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `H` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · On entry, the upper Hessenberg matrix H. On exit, if INFO = 0 and `job === 'schur'`, H contains the upper triangular matrix T from the Schur decomposition (the Schur form). |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H`<br>Requires `LDH ≥ max(1, N)` |
 | `w` | `Complex128Array`<br><sub>length N</sub> | **out** · The computed eigenvalues. |
@@ -67,8 +67,8 @@ zhseqr( order, job, compz, N, ilo, ihi, H, LDH, w, strideW, Z, LDZ, WORK ) → i
 - `TypeError` second argument must be one of the following: "eigenvalues", "schur"
 - `TypeError` third argument must be one of the following: "initialize", "none", "update"
 - `RangeError` fourth argument must be a nonnegative integer
-- `RangeError` fifth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` sixth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` fifth argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` sixth argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` twelfth argument is invalid (rejected when `LDZ < 1 \|\| ( ( compz === "initialize" \|\| compz === "update" ) && LDZ < max( 1, N ) )`)
 - `TypeError` if a string argument is not a valid option
@@ -103,9 +103,9 @@ COMPZ = 'I': Z is initialized to the identity matrix and the matrix Z
 COMPZ = 'V': Z must contain a unitary matrix Q on entry, and the
              product Q*Z is returned.
 
-ILO and IHI are 1-based indices (Fortran convention). The active block
+ILO and IHI are 0-based indices. The active block
 is H(ILO:IHI, ILO:IHI). Elements outside this block are assumed already
-upper triangular. Normally ILO=1 and IHI=N.
+upper triangular. Normally ilo = 0 and ihi = N-1.
 
 On exit, if INFO = 0, W contains the computed eigenvalues.
 If JOB = 'S', the eigenvalues are stored in the same order as on the
@@ -123,8 +123,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `job` | `"eigenvalues" \| "schur"` | `'eigenvalues'` or `'schur'` |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`, `'initialize'`, or `'update'` |
 | `N` | `NonNegativeInteger` | Order of the matrix H<br>Requires `N ≥ 0` |
-| `ilo` | `integer` | First row/col of the active block (1-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | Last row/col of the active block (1-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | First row/col of the active block (0-based)<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | Last row/col of the active block (0-based)<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `H` | `Complex128Array`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix (N-by-N) |
 | ↳ `strideH1` | `integer` | Stride of the first dimension of `H` (complex elements) |
 | ↳ `strideH2` | `integer` | Stride of the second dimension of `H` (complex elements) |
@@ -170,8 +170,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` first argument must be one of the following: "eigenvalues", "schur"
 - `TypeError` second argument must be one of the following: "initialize", "none", "update"
 - `RangeError` third argument must be a nonnegative integer
-- `RangeError` fourth argument is invalid (rejected when `ilo < 1 \|\| ilo > max( 1, N )`)
-- `RangeError` fifth argument is invalid (rejected when `ihi < min( ilo, N ) \|\| ihi > N`)
+- `RangeError` fourth argument is invalid (rejected when `( ilo + 1 ) < 1 \|\| ( ilo + 1 ) > max( 1, N )`)
+- `RangeError` fifth argument is invalid (rejected when `( ihi + 1 ) < min( ( ilo + 1 ), N ) \|\| ( ihi + 1 ) > N`)
 - `TypeError` if a string argument is not a valid option
 - `RangeError` WORK array must be large enough
 
@@ -193,8 +193,8 @@ for `null`.
 |---|---|---|
 | `job` | `"eigenvalues" \| "schur"` | `'eigenvalues'`: compute eigenvalues only; `'schur'`: compute eigenvalues and the Schur form T. |
 | `compz` | `"none" \| "initialize" \| "update"` | `'none'`: no Schur vectors are computed; `'initialize'`: Z is initialized to the unit matrix and the matrix Z of Schur vectors of H is returned; `'update'`: Z must contain an unitary matrix Q on entry, and the product Q\*Z is returned. |
-| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
-| `ihi` | `integer` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N.<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
+| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ilo < 1 \|\| ilo > max(1, N)` |
+| `ihi` | `integer` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 (0-based).<br>Rejects `ihi < min(ilo, N) \|\| ihi > N` |
 | `H` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper Hessenberg matrix H. On exit, if INFO = 0 and `job === 'schur'`, H contains the upper triangular matrix T from the Schur decomposition (the Schur form). |
 | `Z` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · If `compz === 'none'`, Z is not referenced. |
 | `out` | `{w: complex128ndarray}` | Output arrays to reuse (`w`); each one absent is allocated<br>Optional. |
@@ -269,7 +269,10 @@ If $\mathrm{INFO} > 0$ and `COMPZ = 'N'`, then Z is not accessed.
 ## Notes
 
 -   `zhseqr()` corresponds to the reference LAPACK routine [`ZHSEQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhseqr.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -289,13 +292,13 @@ const N = 3;
 // 3x3 complex upper Hessenberg matrix H (column-major, interleaved real/imaginary parts):
 const Hvals = [ 4.0, 1.0, 1.0, 0.0, 0.0, 0.0, 2.0, -1.0, 3.0, 0.5, 0.5, 0.0, -1.0, 0.0, 1.0, 1.0, 2.0, -1.0 ];
 
-// Note: `ilo` and `ihi` are 1-based for this routine.
+// Note: `ilo` and `ihi` are 0-based.
 
 // Using the standard interface:
 let H = new Complex128Array( Hvals );
 let w = new Complex128Array( N );
 let Z = new Complex128Array( N * N );
-let info = zhseqr( 'column-major', 'schur', 'initialize', N, 1, N, H, N, w, 1, Z, N, null );
+let info = zhseqr( 'column-major', 'schur', 'initialize', N, 0, N - 1, H, N, w, 1, Z, N, null );
 console.log( info );
 console.log( reinterpret( w, 0 ) );
 
@@ -304,7 +307,7 @@ H = new Complex128Array( Hvals );
 w = new Complex128Array( N );
 Z = new Complex128Array( N * N );
 const WORK = new Complex128Array( N );
-info = zhseqr.strided( 'schur', 'initialize', N, 1, N, H, 1, N, 0, w, 1, 0, Z, 1, N, 0, WORK, 1, 0 );
+info = zhseqr.strided( 'schur', 'initialize', N, 0, N - 1, H, 1, N, 0, w, 1, 0, Z, 1, N, 0, WORK, 1, 0 );
 console.log( info );
 console.log( reinterpret( w, 0 ) );
 ```

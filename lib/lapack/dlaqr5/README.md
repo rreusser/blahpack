@@ -45,8 +45,8 @@ dlaqr5(
 | `wantz` | `boolean` | Whether the Schur vectors are being accumulated |
 | `kacc22` | `integer` | Accumulation strategy (0, 1, or 2) |
 | `N` | `NonNegativeInteger` | Order of the matrix H |
-| `ktop` | `integer` | First row/column of the active block (1-based) |
-| `kbot` | `integer` | Last row/column of the active block (1-based) |
+| `ktop` | `integer` | First row/column of the active block (0-based) |
+| `kbot` | `integer` | Last row/column of the active block (0-based) |
 | `nshfts` | `NonNegativeInteger` | Number of simultaneous shifts (even) |
 | `SR` | `Float64Array`<br><sub>length nshfts</sub> | **in/out** · Real parts of the shifts (length `nshfts`) |
 | ↳ `strideSR` | `integer` | `SR` stride length |
@@ -54,9 +54,9 @@ dlaqr5(
 | ↳ `strideSI` | `integer` | `SI` stride length |
 | `H` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix; overwritten |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H` |
-| `iloz` | `integer` | Lower row index for accumulating Z (1-based) |
-| `ihiz` | `NonNegativeInteger` | Upper row index for accumulating Z (1-based) |
-| `Z` | `Float64Array`<br><sub>N × ihiz</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
+| `iloz` | `integer` | Lower row index for accumulating Z (0-based) |
+| `ihiz` | `NonNegativeInteger` | Upper row index for accumulating Z (0-based) |
+| `Z` | `Float64Array`<br><sub>N × ((ihiz + 1))</sub> | **in/out** · Schur vectors; updated when `wantz` is true |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
 | `V` | `Float64Array`<br><sub>3 × (trunc(nshfts / 2))</sub> | **out** · Workspace of bulge data (`3 x nshfts/2`) |
 | ↳ `LDV` | `PositiveInteger` | Leading dimension of `V` |
@@ -139,8 +139,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `wantz` | `boolean` | Whether the orthogonal Schur factor is being computed |
 | `kacc22` | `integer` | Computation mode (0, 1, or 2) for far-from-diagonal updates |
 | `N` | `NonNegativeInteger` | Order of the Hessenberg matrix H |
-| `ktop` | `integer` | 1-based index of first row/col of active block |
-| `kbot` | `integer` | 1-based index of last row/col of active block |
+| `ktop` | `integer` | 0-based index of first row/col of active block |
+| `kbot` | `integer` | 0-based index of last row/col of active block |
 | `nshfts` | `NonNegativeInteger` | Number of shifts (must be positive and even) |
 | `SR` | `Float64Array`<br><sub>length nshfts</sub> | **in/out** · Real parts of shifts, length nshfts |
 | ↳ `strideSR` | `integer` | Stride for SR |
@@ -152,9 +152,9 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideH1` | `integer` | Row stride for H |
 | ↳ `strideH2` | `integer` | Column stride for H |
 | ↳ `offsetH` | `NonNegativeInteger` | Offset for H |
-| `iloz` | `integer` | 1-based first row of Z to update |
-| `ihiz` | `NonNegativeInteger` | 1-based last row of Z to update |
-| `Z` | `Float64Array`<br><sub>N × ihiz</sub> | **in/out** · Orthogonal matrix, updated if wantz |
+| `iloz` | `integer` | 0-based first row of Z to update |
+| `ihiz` | `NonNegativeInteger` | 0-based last row of Z to update |
+| `Z` | `Float64Array`<br><sub>N × ((ihiz + 1))</sub> | **in/out** · Orthogonal matrix, updated if wantz |
 | ↳ `strideZ1` | `integer` | Row stride for Z |
 | ↳ `strideZ2` | `integer` | Column stride for Z |
 | ↳ `offsetZ` | `NonNegativeInteger` | Offset for Z |
@@ -216,7 +216,10 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `dlaqr5()` corresponds to the reference LAPACK routine [`DLAQR5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqr5.f).
--   **1-based index arguments.** `ktop`, `kbot`, `iloz` and `ihiz` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ktop`, `kbot`, `iloz` and `ihiz` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -268,14 +271,14 @@ setIdentity( Z, N, 1 );
 // Active block rows/columns are 0-based (ktop = 0, kbot = N-1):
 
 // Using the standard interface (one multi-shift QR sweep):
-dlaqr5( 'column-major', true, true, 0, N, 1, N, NSHFTS, SR, 1, SI, 1, H, N, 1, N, Z, N, V, 3, U, NU, N, WV, N, N, WH, NU );
+dlaqr5( 'column-major', true, true, 0, N, 0, N - 1, NSHFTS, SR, 1, SI, 1, H, N, 0, N - 1, Z, N, V, 3, U, NU, N, WV, N, N, WH, NU );
 console.log( H );
 
 // Using the strided interface:
 H = new Float64Array( [ 6.5, 1.2, 0.0, 0.0, 0.0, 0.0, 1.0, 3.1, 1.8, 0.0, 0.0, 0.0, 1.6, -0.1, 4.2, -1.9, 0.0, 0.0, -0.9, 1.1, 1.2, 3.5, -2.0, 0.0, -1.2, 1.9, -0.8, 0.2, 0.8, 0.8, 1.6, -0.6, -1.4, -0.8, -2.0, 0.4 ] );
 Z = new Float64Array( N * N );
 setIdentity( Z, N, 1 );
-dlaqr5.strided( true, true, 0, N, 1, N, NSHFTS, SR, 1, 0, SI, 1, 0, H, 1, N, 0, 1, N, Z, 1, N, 0, V, 1, 3, 0, U, 1, NU, 0, N, WV, 1, N, 0, N, WH, 1, NU, 0 );
+dlaqr5.strided( true, true, 0, N, 0, N - 1, NSHFTS, SR, 1, 0, SI, 1, 0, H, 1, N, 0, 0, N - 1, Z, 1, N, 0, V, 1, 3, 0, U, 1, NU, 0, N, WV, 1, N, 0, N, WH, 1, NU, 0 );
 console.log( H );
 ```
 

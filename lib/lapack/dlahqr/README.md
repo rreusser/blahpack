@@ -36,16 +36,16 @@ dlahqr(
 | `wantt` | `boolean` | = `true` : the full Schur form T is required; = `false`: only eigenvalues are required. |
 | `wantz` | `boolean` | = `true` : the matrix of Schur vectors Z is required; = `false`: Schur vectors are not required. |
 | `N` | `NonNegativeInteger` | The order of the matrix H. |
-| `ilo` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns IHI+1:N, and that H(ILO,ILO-1) = 0 (unless ILO = 1). |
-| `ihi` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns IHI+1:N, and that H(ILO,ILO-1) = 0 (unless ILO = 1). |
+| `ilo` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns ihi+1:N-1, and that H(ilo,ilo-1) = 0 (unless ilo = 0) (0-based). |
+| `ihi` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns ihi+1:N-1, and that H(ilo,ilo-1) = 0 (unless ilo = 0) (0-based). |
 | `H` | `Float64Array`<br><sub>N × N</sub> | **in/out** · On entry, the upper Hessenberg matrix H. On exit, if INFO is zero and if WANTT is `true`, H is upper quasi-triangular in rows and columns ILO:IHI, with any 2-by-2 diagonal blocks in standard form. |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H` |
 | `WR` | `Float64Array`<br><sub>length N</sub> | **out** · The real and imaginary parts, respectively, of the computed eigenvalues ILO to IHI are stored in the corresponding elements of WR and WI. |
 | ↳ `strideWR` | `integer` | Stride length for `WR` |
 | `WI` | `Float64Array`<br><sub>length N</sub> | **out** · The real and imaginary parts, respectively, of the computed eigenvalues ILO to IHI are stored in the corresponding elements of WR and WI. |
 | ↳ `strideWI` | `integer` | Stride length for `WI` |
-| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
-| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
+| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
 | `Z` | `Float64Array`<br><sub>N × N</sub> | **in/out** · If WANTZ is `true`, on entry Z must contain the current matrix Z of transformations accumulated by DHSEQR, and on exit Z has been updated; transformations are applied only to the submatrix Z(ILOZ:IHIZ,ILO:IHI). |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
 
@@ -99,7 +99,7 @@ INFO > 0: dlahqr failed to compute all eigenvalues. Element INFO
           (1-based) of WR and WI contains those eigenvalues which
           have been successfully computed.
 
-Note: ILO and IHI are 1-based indices (Fortran convention).
+Note: ILO and IHI are 0-based indices.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 
@@ -108,8 +108,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `wantt` | `boolean` | If true, compute the full Schur form T |
 | `wantz` | `boolean` | If true, compute the Schur vectors Z |
 | `N` | `NonNegativeInteger` | Order of the matrix H |
-| `ilo` | `integer` | First row/col of the block (1-based) |
-| `ihi` | `integer` | Last row/col of the block (1-based) |
+| `ilo` | `integer` | First row/col of the block (0-based) |
+| `ihi` | `integer` | Last row/col of the block (0-based) |
 | `H` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix |
 | ↳ `strideH1` | `integer` | Stride of the first dimension of `H` |
 | ↳ `strideH2` | `integer` | Stride of the second dimension of `H` |
@@ -120,8 +120,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `WI` | `Float64Array`<br><sub>length N</sub> | **out** · Output array for imaginary parts of eigenvalues |
 | ↳ `strideWI` | `integer` | Stride length for `WI` |
 | ↳ `offsetWI` | `NonNegativeInteger` | Starting index for `WI` |
-| `iloz` | `integer` | First row of Z to update (1-based) |
-| `ihiz` | `integer` | Last row of Z to update (1-based) |
+| `iloz` | `integer` | First row of Z to update (0-based) |
+| `ihiz` | `integer` | Last row of Z to update (0-based) |
 | `Z` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Schur vectors (updated if wantz is true) |
 | ↳ `strideZ1` | `integer` | Stride of the first dimension of `Z` |
 | ↳ `strideZ2` | `integer` | Stride of the second dimension of `Z` |
@@ -161,11 +161,11 @@ for `null`.
 |---|---|---|
 | `wantt` | `boolean` | = `true` : the full Schur form T is required; = `false`: only eigenvalues are required. |
 | `wantz` | `boolean` | = `true` : the matrix of Schur vectors Z is required; = `false`: Schur vectors are not required. |
-| `ilo` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns IHI+1:N, and that H(ILO,ILO-1) = 0 (unless ILO = 1). |
-| `ihi` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns IHI+1:N, and that H(ILO,ILO-1) = 0 (unless ILO = 1). |
+| `ilo` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns ihi+1:N-1, and that H(ilo,ilo-1) = 0 (unless ilo = 0) (0-based). |
+| `ihi` | `integer` | It is assumed that H is already upper quasi-triangular in rows and columns ihi+1:N-1, and that H(ilo,ilo-1) = 0 (unless ilo = 0) (0-based). |
 | `H` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper Hessenberg matrix H. On exit, if INFO is zero and if WANTT is `true`, H is upper quasi-triangular in rows and columns ILO:IHI, with any 2-by-2 diagonal blocks in standard form. |
-| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
-| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
+| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
 | `Z` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · If WANTZ is `true`, on entry Z must contain the current matrix Z of transformations accumulated by DHSEQR, and on exit Z has been updated; transformations are applied only to the submatrix Z(ILOZ:IHIZ,ILO:IHI). |
 | `out` | `{WR: float64ndarray, WI: float64ndarray}` | Output arrays to reuse (`WR`, `WI`); each one absent is allocated<br>Optional. |
 
@@ -222,7 +222,10 @@ where U is the orthogonal matrix in (\*) (regardless of the value of `WANTT`.)
 ## Notes
 
 -   `dlahqr()` corresponds to the reference LAPACK routine [`DLAHQR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlahqr.f).
--   **1-based index arguments.** `ilo`, `ihi`, `iloz` and `ihiz` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo`, `ihi`, `iloz` and `ihiz` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -243,15 +246,15 @@ let Z = new Float64Array( [ 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 ] );
 const WR = new Float64Array( N );
 const WI = new Float64Array( N );
 
-// Using the standard interface (ILO, IHI, ILOZ and IHIZ are 1-based):
-let info = dlahqr( 'column-major', true, true, N, 1, N, H, N, WR, 1, WI, 1, 1, N, Z, N );
+// Using the standard interface (ilo, ihi, iloz and ihiz are 0-based):
+let info = dlahqr( 'column-major', true, true, N, 0, N - 1, H, N, WR, 1, WI, 1, 0, N - 1, Z, N );
 console.log( 'info = %d', info );
 console.log( WR, WI );
 
 // Using the strided interface:
 H = new Float64Array( [ 1.0, 4.0, 0.0, 2.0, 5.0, 7.0, 3.0, 6.0, 8.0 ] );
 Z = new Float64Array( [ 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 ] );
-info = dlahqr.strided( true, true, N, 1, N, H, 1, N, 0, WR, 1, 0, WI, 1, 0, 1, N, Z, 1, N, 0 );
+info = dlahqr.strided( true, true, N, 0, N - 1, H, 1, N, 0, WR, 1, 0, WI, 1, 0, 0, N - 1, Z, 1, N, 0 );
 console.log( 'info = %d', info );
 console.log( WR, WI );
 ```

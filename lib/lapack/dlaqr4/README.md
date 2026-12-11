@@ -38,17 +38,17 @@ dlaqr4(
 | `wantt` | `boolean` | = `true` : the full Schur form T is required; = `false`: only eigenvalues are required. |
 | `wantz` | `boolean` | = `true` : the matrix of Schur vectors Z is required; = `false`: Schur vectors are not required. |
 | `N` | `NonNegativeInteger` | The order of the matrix H. |
-| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N and, if ILO > 1, H(ILO,ILO-1) is zero. |
-| `ihi` | `NonNegativeInteger` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N and, if ILO > 1, H(ILO,ILO-1) is zero. |
+| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 and, if ilo > 0, H(ilo,ilo-1) is zero (0-based). |
+| `ihi` | `NonNegativeInteger` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 and, if ilo > 0, H(ilo,ilo-1) is zero (0-based). |
 | `H` | `Float64Array`<br><sub>N × N</sub> | **in/out** · On entry, the upper Hessenberg matrix H. On exit, if INFO = 0 and WANTT is `true`, then H contains the upper quasi-triangular matrix T from the Schur decomposition (the Schur form); 2-by-2 diagonal blocks (corresponding to complex conjugate pairs of eigenvalues) are returned in standard form, with H(i,i) = H(i+1,i+1) and H(i+1,i)\*H(i,i+1) < 0. |
 | ↳ `LDH` | `PositiveInteger` | Leading dimension of `H` |
-| `WR` | `Float64Array`<br><sub>length ihi</sub> | **out** · The real and imaginary parts, respectively, of the computed eigenvalues of H(ILO:IHI,ILO:IHI) are stored in WR(ILO:IHI) and WI(ILO:IHI). |
+| `WR` | `Float64Array`<br><sub>length (ihi + 1)</sub> | **out** · The real and imaginary parts, respectively, of the computed eigenvalues of H(ILO:IHI,ILO:IHI) are stored in WR(ILO:IHI) and WI(ILO:IHI). |
 | ↳ `strideWR` | `integer` | Stride length for `WR` |
-| `WI` | `Float64Array`<br><sub>length ihi</sub> | **out** · The real and imaginary parts, respectively, of the computed eigenvalues of H(ILO:IHI,ILO:IHI) are stored in WR(ILO:IHI) and WI(ILO:IHI). |
+| `WI` | `Float64Array`<br><sub>length (ihi + 1)</sub> | **out** · The real and imaginary parts, respectively, of the computed eigenvalues of H(ILO:IHI,ILO:IHI) are stored in WR(ILO:IHI) and WI(ILO:IHI). |
 | ↳ `strideWI` | `integer` | Stride length for `WI` |
-| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
-| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
-| `Z` | `Float64Array`<br><sub>ihiz × ihi</sub> | **in/out** · If WANTZ is `false`, then Z is not referenced. |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
+| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
+| `Z` | `Float64Array`<br><sub>((ihiz + 1)) × ((ihi + 1))</sub> | **in/out** · If WANTZ is `false`, then Z is not referenced. |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
 | `WORK` | `Float64Array \| null`<br><sub>length ≥ max(1, N)</sub> | **out** · Workspace of at least `1` element (the reference's effective minimum: it documents `max(1,N)` but neither checks nor needs it, as it caps the deflation window at `LWORK/2` and the shift count at `2*LWORK/3`; with only a few elements it may not converge and returns `info > 0`, as the reference does), or `null` to allocate the reference's optimum (`max( 3*NSR/2, LWKOPT of DLAQR2 for the window NWR+1 )`) |
 
@@ -101,7 +101,7 @@ DLAQR0 except that it calls DLAQR2 instead of DLAQR3 (breaking the recursion).
 Computes the eigenvalues of a Hessenberg matrix H and, optionally, the
 matrices T and Z from the Schur decomposition H = Z T Z**T.
 
-Note: ILO, IHI, ILOZ, IHIZ are 1-based (Fortran convention).
+Note: ILO, IHI, ILOZ, IHIZ are 0-based.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 
@@ -110,21 +110,21 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `wantt` | `boolean` | If true, compute full Schur form |
 | `wantz` | `boolean` | If true, compute Schur vectors |
 | `N` | `NonNegativeInteger` | Order of the matrix H |
-| `ilo` | `integer` | First row/col of the active block (1-based) |
-| `ihi` | `NonNegativeInteger` | Last row/col of the active block (1-based) |
+| `ilo` | `integer` | First row/col of the active block (0-based) |
+| `ihi` | `NonNegativeInteger` | Last row/col of the active block (0-based) |
 | `H` | `Float64Array`<br><sub>N × N</sub> | **in/out** · Upper Hessenberg matrix |
 | ↳ `strideH1` | `integer` | Stride of first dim of H |
 | ↳ `strideH2` | `integer` | Stride of second dim of H |
 | ↳ `offsetH` | `NonNegativeInteger` | Starting index for H |
-| `WR` | `Float64Array`<br><sub>length ihi</sub> | **out** · Real parts of eigenvalues (output) |
+| `WR` | `Float64Array`<br><sub>length (ihi + 1)</sub> | **out** · Real parts of eigenvalues (output) |
 | ↳ `strideWR` | `integer` | Stride for WR |
 | ↳ `offsetWR` | `NonNegativeInteger` | Starting index for WR |
-| `WI` | `Float64Array`<br><sub>length ihi</sub> | **out** · Imaginary parts of eigenvalues (output) |
+| `WI` | `Float64Array`<br><sub>length (ihi + 1)</sub> | **out** · Imaginary parts of eigenvalues (output) |
 | ↳ `strideWI` | `integer` | Stride for WI |
 | ↳ `offsetWI` | `NonNegativeInteger` | Starting index for WI |
-| `iloz` | `integer` | First row of Z to update (1-based) |
-| `ihiz` | `integer` | Last row of Z to update (1-based) |
-| `Z` | `Float64Array`<br><sub>ihiz × ihi</sub> | **in/out** · Orthogonal matrix |
+| `iloz` | `integer` | First row of Z to update (0-based) |
+| `ihiz` | `integer` | Last row of Z to update (0-based) |
+| `Z` | `Float64Array`<br><sub>((ihiz + 1)) × ((ihi + 1))</sub> | **in/out** · Orthogonal matrix |
 | ↳ `strideZ1` | `integer` | Stride of first dim of Z |
 | ↳ `strideZ2` | `integer` | Stride of second dim of Z |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for Z |
@@ -158,7 +158,7 @@ Takes and returns [stdlib ndarrays](https://github.com/stdlib-js/ndarray-ctor); 
 ```js
 import dlaqr4Nd from '@rreusser/blahpack/lapack/dlaqr4/ndarray';
 
-dlaqr4Nd( wantt, wantz, ilo, H, iloz, ihiz, Z, out ) → {info: integer, WR: float64ndarray, WI: float64ndarray}
+dlaqr4Nd( wantt, wantz, ilo, ihi, H, iloz, ihiz, Z, out ) → {info: integer, WR: float64ndarray, WI: float64ndarray}
 ```
 
 Dimensions are read from the arrays' shapes, strides and offsets are each
@@ -169,11 +169,12 @@ for `null`.
 |---|---|---|
 | `wantt` | `boolean` | = `true` : the full Schur form T is required; = `false`: only eigenvalues are required. |
 | `wantz` | `boolean` | = `true` : the matrix of Schur vectors Z is required; = `false`: Schur vectors are not required. |
-| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 1:ILO-1 and IHI+1:N and, if ILO > 1, H(ILO,ILO-1) is zero. |
+| `ilo` | `integer` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 and, if ilo > 0, H(ilo,ilo-1) is zero (0-based). |
+| `ihi` | `NonNegativeInteger` | It is assumed that H is already upper triangular in rows and columns 0:ilo-1 and ihi+1:N-1 and, if ilo > 0, H(ilo,ilo-1) is zero (0-based). |
 | `H` | `float64ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the upper Hessenberg matrix H. On exit, if INFO = 0 and WANTT is `true`, then H contains the upper quasi-triangular matrix T from the Schur decomposition (the Schur form); 2-by-2 diagonal blocks (corresponding to complex conjugate pairs of eigenvalues) are returned in standard form, with H(i,i) = H(i+1,i+1) and H(i+1,i)\*H(i,i+1) < 0. |
-| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
-| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 1 <= ILOZ <= ILO. |
-| `Z` | `float64ndarray`<br><sub>ihiz × ihi</sub> | **in/out** · If WANTZ is `false`, then Z is not referenced. |
+| `iloz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
+| `ihiz` | `integer` | Specify the rows of Z to which transformations must be applied if WANTZ is `true`. 0 <= iloz <= ilo (0-based). |
+| `Z` | `float64ndarray`<br><sub>((ihiz + 1)) × ((ihi + 1))</sub> | **in/out** · If WANTZ is `false`, then Z is not referenced. |
 | `out` | `{WR: float64ndarray, WI: float64ndarray}` | Output arrays to reuse (`WR`, `WI`); each one absent is allocated<br>Optional. |
 
 <details>
@@ -181,6 +182,7 @@ for `null`.
 
 - `wantt`: = .TRUE. : the full Schur form T is required; = .FALSE.: only eigenvalues are required.
 - `wantz`: = .TRUE. : the matrix of Schur vectors Z is required; = .FALSE.: Schur vectors are not required.
+- `ihi`: It is assumed that H is already upper triangular in rows and columns 1:`ILO`-1 and `IHI`+1:N and, if $\mathrm{ILO} > 1$, `H(ILO,ILO-1)` is zero. `ILO` and `IHI` are normally set by a previous call to DGEBAL, and then passed to DGEHRD when the matrix output by DGEBAL is reduced to Hessenberg form. Otherwise, `ILO` and `IHI` should be set to 1 and N, respectively. If $N > 0$, then $1 \le \mathrm{ILO} \le \mathrm{IHI} \le N$. If $N = 0$, then `ILO = 1` and `IHI = 0`.
 - `H`: On entry, the upper Hessenberg matrix H. On exit, if `INFO = 0` and `WANTT` is .TRUE., then H contains the upper quasi-triangular matrix T from the Schur decomposition (the Schur form); 2-by-2 diagonal blocks (corresponding to complex conjugate pairs of eigenvalues) are returned in standard form, with $H(i,i) = H(i+1,i+1)$ and $H(i+1,i) \, H(i,i+1) < 0$. If `INFO = 0` and `WANTT` is .FALSE., then the contents of H are unspecified on exit. (The output value of H when $\mathrm{INFO} > 0$ is given under the description of `INFO` below.)
 
   This subroutine may explicitly set $H(i,j) = 0$ for $i > j$ and $j = 1$, 2, ... `ILO`-1 or $j = \mathrm{IHI}+1$, `IHI`+2, ... N.
@@ -232,7 +234,10 @@ If $\mathrm{INFO} > 0$ and `WANTZ` is .FALSE., then Z is not accessed.
 ## Notes
 
 -   `dlaqr4()` corresponds to the reference LAPACK routine [`DLAQR4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqr4.f).
--   **1-based index arguments.** `ilo`, `ihi`, `iloz` and `ihiz` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ilo`, `ihi`, `iloz` and `ihiz` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -270,7 +275,7 @@ let WORK = new Float64Array( N );
 setIdentity( Z, 1 );
 
 // Using the standard interface (Schur form and Schur vectors):
-let info = dlaqr4( 'column-major', true, true, N, 1, N, H, N, WR, 1, WI, 1, 1, N, Z, N, WORK );
+let info = dlaqr4( 'column-major', true, true, N, 0, N - 1, H, N, WR, 1, WI, 1, 0, N - 1, Z, N, WORK );
 console.log( info );
 console.log( WR );
 console.log( WI );
@@ -282,7 +287,7 @@ WR = new Float64Array( N );
 WI = new Float64Array( N );
 WORK = new Float64Array( N );
 setIdentity( Z, 1 );
-info = dlaqr4.strided( true, true, N, 1, N, H, 1, N, 0, WR, 1, 0, WI, 1, 0, 1, N, Z, 1, N, 0, WORK, 1, 0 );
+info = dlaqr4.strided( true, true, N, 0, N - 1, H, 1, N, 0, WR, 1, 0, WI, 1, 0, 0, N - 1, Z, 1, N, 0, WORK, 1, 0 );
 console.log( info );
 console.log( WR );
 console.log( WI );

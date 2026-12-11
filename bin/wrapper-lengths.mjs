@@ -88,6 +88,10 @@ function audit() {
 				continue;
 			}
 			const src = fs.readFileSync( w, 'utf8' );
+			// A scalar index the JS takes 0-based (S12) is one less than the
+			// reference's value: evaluate the wrapper's `n` with that value.
+			const sp = path.join( ROOT, 'spec', r + '.json' );
+			const zero = new Set( fs.existsSync( sp ) ? ( JSON.parse( fs.readFileSync( sp, 'utf8' ) ).params || [] ).filter( ( p ) => p.index === true && p.base === 0 && !p.dims ).map( ( p ) => p.fortran ) : [] );
 			let m;
 			CALL.lastIndex = 0;
 			while ( ( m = CALL.exec( src ) ) ) {
@@ -125,7 +129,7 @@ function audit() {
 					let b;
 					try {
 						a = evaluate( toJs( dim ), sample );
-						b = evaluate( toJs( n ), sample );
+						b = evaluate( toJs( n ), ( id ) => sample( id ) - ( zero.has( id ) ? 1 : 0 ) );
 					} catch ( e ) {
 						break;
 					}

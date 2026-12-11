@@ -52,9 +52,9 @@ zgeevx(
 | ↳ `LDVL` | `PositiveInteger` | Leading dimension of `VL`<br>Rejects `ldvl < 1 \|\| (jobvl === 'compute-vectors' && ldvl < N)` |
 | `VR` | `Complex128Array`<br><sub>N × N</sub> | **out** · Input matrix |
 | ↳ `LDVR` | `PositiveInteger` | Leading dimension of `VR`<br>Rejects `ldvr < 1 \|\| (jobvr === 'compute-vectors' && ldvr < N)` |
-| `ilo` | `Int32Array` | **out** · Input/output (length-1 array): ilo |
-| `ihi` | `Int32Array` | **out** · Input/output (length-1 array): ihi |
-| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Input array |
+| `ilo` | `Int32Array` | **out** · Input/output (length-1 array): ilo (0-based) |
+| `ihi` | `Int32Array` | **out** · Input/output (length-1 array): ihi (0-based) |
+| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Input array; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideSCALE` | `integer` | Stride length for `SCALE` |
 | `abnrm` | `Float64Array` | **out** · Input/output (length-1 array): abnrm |
 | `RCONDE` | `Float64Array`<br><sub>length N</sub> | **out** · Input array |
@@ -177,9 +177,9 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideVR1` | `integer` | First dim stride of VR |
 | ↳ `strideVR2` | `integer` | Second dim stride of VR |
 | ↳ `offsetVR` | `NonNegativeInteger` | Starting index for VR |
-| `ilo` | `Int32Array` | **out** · Input/output (length-1 array): ignored on input; returned in result |
-| `ihi` | `Int32Array` | **out** · Input/output (length-1 array): ignored on input; returned in result |
-| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output scaling factors |
+| `ilo` | `Int32Array` | **out** · Input/output (length-1 array): ignored on input; returned in result (0-based) |
+| `ihi` | `Int32Array` | **out** · Input/output (length-1 array): ignored on input; returned in result (0-based) |
+| `SCALE` | `Float64Array`<br><sub>length N</sub> | **out** · Output scaling factors; its permutation entries (outside `ilo`..`ihi`) are 0-based row/column indices |
 | ↳ `strideSCALE` | `integer` | Stride for SCALE |
 | ↳ `offsetSCALE` | `NonNegativeInteger` | Starting index for SCALE |
 | `abnrm` | `Float64Array` | **out** · Input/output (length-1 array): ignored on input; returned in result |
@@ -341,7 +341,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zgeevx()` corresponds to the reference LAPACK routine [`ZGEEVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zgeevx.f).
--   **1-based index arguments.** `ilo` and `ihi` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). The entries of `SCALE` outside `ilo`..`ihi` are 0-based row or column indices where the reference's are 1-based (one less than the reference's values); the entries inside are scale factors, as in the reference. When permuting isolates every eigenvalue (`ilo` = `ihi` = 0 on return), the first entry is a permutation entry too: 0, where the reference's is 1. `ilo` and `ihi` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

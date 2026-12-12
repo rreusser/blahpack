@@ -102,6 +102,30 @@ module load hook to whatever source the next hook serves, so it composes with
 the reference guarantees on that exit, e.g. `dlasq2`'s INFO = 2 output is a
 restartable qd array.
 
+## Index bases: `index-probe.js`
+
+`node bin/index-probe.mjs` (CI on changed modules and specs; tickets 0173,
+0098) checks that each routine reads its index arguments with the base its
+spec declares (CONVENTIONS S12). It reuses the wrapper replay's recorded
+`strided.js` calls (`replay-record.mjs`) and relocates every array into
+storage with poison before and after it and in extra rows after each matrix
+column (workspaces: before only, since a routine may size its blocking from
+the workspace it gets). Each probe runs three times, with the poison NaN, 0
+and 0.375: a read of the poison changes the result under at least one of them
+(NaN alone hides a read that is only compared, `NaN > t` being as false as
+`0 > t`).
+
+- Scalar indices: both ends of the declared range must stay inside the
+  storage; the value just past the end an index bounds (-1 below ILO, N above
+  IHI) must leave it. Per-routine ranges, ends that need not leave the storage
+  and exemptions are in `RANGES`, `NOT_TIGHT` and `EXEMPT`, each with its
+  reason.
+- IL and IU select eigenvalues by count: `range = 'index'` with `il = iu = 0`
+  (and N-1) must find one eigenvalue, the one at that position with
+  `range = 'all'`.
+- Index arrays the routine writes (`base: 0`) must lie in their declared range
+  (`ARRAY_RANGES`), or be `none` or a `~p` block entry.
+
 ## When a check fails: log it (mandatory)
 
 **Every defect the harness surfaces gets an entry in `LEARNINGS.md` before/with the

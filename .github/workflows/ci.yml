@@ -285,6 +285,28 @@ jobs:
       - name: Every changed wrapper computes what its strided.js computes
         run: node bin/wrapper-replay.mjs --changed --check
 
+  # Index-base probe (CONVENTIONS S12; tickets 0173, 0098): each changed
+  # module (or changed spec) is called with every index argument at the ends
+  # of the range its spec declares, on poisoned storage; it must stay inside
+  # its storage there and leave it just past the end. Index arrays it writes
+  # must lie in their declared range. A change to the probe or to
+  # bin/spec-gen probes every module.
+  index-probe:
+    name: Index-base probe (changed modules and specs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Every changed module reads its index arguments with the base its spec declares
+        run: node bin/index-probe.mjs --changed --check
+
   conformance:
     name: Conformance
     runs-on: ubuntu-latest

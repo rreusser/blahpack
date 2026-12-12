@@ -28,10 +28,11 @@
             Order of the problem.
 
         j: integer
-            Index of the residual vector to generate.
+            0-based column of `V` the residual vector extends; it is
+            orthogonalized against columns `0..j-1` (`j > 0` is a restart).
 
         V: Float64Array
-            Lanczos/Arnoldi basis (N-by-j, column-major).
+            Lanczos/Arnoldi basis (N-by-(j+1), column-major).
 
         ldv: integer
             Leading dimension of `V`.

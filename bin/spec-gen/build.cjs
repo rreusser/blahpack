@@ -62,8 +62,9 @@ var INDEX_POSITIONS = {
 // it is one (`K` is a dimension almost everywhere). The spec marks each with
 // `index: true` and `base: 0`, or `base: 1` while its routine is listed in
 // bin/spec-gen/index-base-pending.json. Not indices: counts (M, NZC, NSPLIT, MOUT),
-// sizes, flags, the status INFO, CURLVL (a tree level) and CURPBM (0-based in
-// the reference already).
+// sizes, flags, the status INFO, CURLVL (a tree level), CURPBM (0-based in
+// the reference already), and J of dlaic1/zlaic1 (a vector length). J of
+// dgetv0 is the index of the Arnoldi vector it generates.
 var INDEX_SCALARS = {
 	'ILO': true, 'IHI': true, 'IL': true, 'IU': true, 'ILOZ': true, 'IHIZ': true,
 	'KTOP': true, 'KBOT': true, 'J1': true, 'IFST': true, 'ILST': true,
@@ -74,7 +75,8 @@ var INDEX_SCALARS = {
 	'K1': /^[cdsz]laswp$/, 'K2': /^[cdsz]laswp$/,
 	'R': /^(dlaneg|[dz]lar1v)$/,
 	'I': /^[dz]la(ed|sd)[45]$/,
-	'K': /^([dz]laqz2|zlaqz1)$/
+	'K': /^([dz]laqz2|zlaqz1)$/,
+	'J': /^dgetv0$/
 };
 // Real arrays that hold permutation indices in some entries (S12): the
 // balancing routines store a row or column index in each (L|R)SCALE entry

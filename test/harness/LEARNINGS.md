@@ -3597,3 +3597,11 @@ Keep entries short. Newest first.
 - **Fix**: dgerfs indexes WORK as `offsetWork + k*strideWork` throughout and calls dgetrs with `( WORK, sw, N*sw, offsetWork + N*sw )`; a regression test runs it with WORK and IWORK at offset 5 against offset 0, bit for bit, with NaN in front. The probe now reports a recorded call that leaves its storage as a finding. The spec generator's pattern allows `la_`.
 - **Bug class**: `offset/stride` (an argument in the wrong slot of a long positional call; every test at offset 0).
 - **Where else**: any routine whose tests use only offset 0 for a workspace. The corpus now has no other recorded call that leaves its storage (`bin/index-probe.mjs --all`), but the probe covers only modules with index arguments; `bin/wrapper-replay.mjs`'s layout fuzzing is the general check. Other `*rfs` routines call their solvers the same way: zgerfs passes `( WORK, strideWork, strideWork * N, offsetWork )` correctly.
+
+## 2026-12-12 — the index-base probe stopped checking every written index array: `r.entries` is truthy on a plain array; ticket 0098
+
+- **Found by**: CI job "Index-base probe" on PR rreusser/blahpack#159: 118 of 294 modules reported `UNPROBED <ARRAY>:written` (dgesv IPIV, dlamrg INDEX, dlasd2 IDX…, the *evx IFAIL…). The full local corpus run had been made before the per-entry ranges went in, and the later runs probed only the modules being changed (ARPACK, dgerfs, the pvgrw routines), whose findings were all of other kinds.
+- **Reproduce**: `node bin/index-probe.mjs dgesv --no-cache --check` (any module with a written index array; no seed, every recorded call).
+- **Root cause**: per-entry ranges for ARPACK's IPNTR were added as `{ entries: [...] }`, and `checkArrays` told them apart with `if ( r.entries )`. A plain range `['0', 'N - 1']` is an Array, and `Array.prototype.entries` is a function, so every plain range took the per-entry path, found no entry list and was skipped: no written entry of any module was checked. Bug class `harness: duck-typing on a name the built-in prototype also has`.
+- **Fix**: test `!Array.isArray( r )` instead.
+- **Where else**: any duck-typed check on a property name an Array or Object already has (`entries`, `keys`, `values`, `length`, `map`). After any change to the probe, rerun it over the whole corpus (`--all`), not only the modules the change was for.

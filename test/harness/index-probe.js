@@ -252,7 +252,7 @@ function checkArrays( arrays, before, after, names, routine, pos, checked ) {
 		// The range of entry j: one for the array, or one per entry (IPNTR).
 		const rangeAt = ( j ) => {
 			let e = r;
-			if ( r.entries ) {
+			if ( !Array.isArray( r ) ) {
 				const k = ( j - before[ i + 2 ] ) / before[ i + 1 ];
 				e = ( Number.isInteger( k ) && k >= 0 ) ? r.entries[ k ] : null;
 				if ( !e ) {

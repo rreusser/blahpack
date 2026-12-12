@@ -119,10 +119,16 @@ and 0.375: a read of the poison changes the result under at least one of them
   storage; the value just past the end an index bounds (-1 below ILO, N above
   IHI) must leave it. Per-routine ranges, ends that need not leave the storage
   and exemptions are in `RANGES`, `NOT_TIGHT` and `EXEMPT`, each with its
-  reason.
+  reason. The value just past the end must leave the storage on at least one
+  recorded call, so this catches an index read with the wrong base, not a
+  single use of it shifted by one (that is for the unit tests).
 - IL and IU select eigenvalues by count: `range = 'index'` with `il = iu = 0`
   (and N-1) must find one eigenvalue, the one at that position with
   `range = 'all'`.
+- DOL and DOU (dlarrv, zlarrv) select eigenvectors by number:
+  `dol = dou = t` (t = 0 and M-1) must leave in column t of Z a unit vector
+  parallel to eigenvector t of the call with `dol = 0, dou = M-1`, and none in
+  columns t ± 1.
 - Index arrays the routine writes (`base: 0`) must lie in their declared range
   (`ARRAY_RANGES`), or be `none` or a `~p` block entry.
 

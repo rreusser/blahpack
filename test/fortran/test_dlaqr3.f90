@@ -198,4 +198,79 @@ program test_dlaqr3
   call print_array('SI', SI6, NB6)
   call end_test()
 
+  ! ---- Test 7: no WANTT, no WANTZ, NW=4: the vertical slab above the
+  ! window is updated from row KTOP (LTOP = KTOP), not from row 1 ----
+  SR = 0.0d0; SI = 0.0d0
+  N = 6
+  KTOP = 1
+  KBOT = 6
+  NW = 3
+  WANTT = .false.
+  WANTZ = .false.
+  ILOZ = 1
+  IHIZ = 6
+  NH = 6
+  NV = 6
+  LWORK = 200
+
+  H = 0.0d0
+  H(1,1) = 4.0d0; H(1,2) = 1.0d0; H(1,3) = 0.5d0; H(1,4) = 0.1d0; H(1,5) = 0.2d0; H(1,6) = 0.3d0
+  H(2,1) = 1.0d0; H(2,2) = 3.0d0; H(2,3) = 0.8d0; H(2,4) = 0.2d0; H(2,5) = 0.1d0; H(2,6) = 0.4d0
+  H(3,2) = 0.5d0; H(3,3) = 2.0d0; H(3,4) = 0.7d0; H(3,5) = 0.3d0; H(3,6) = 0.2d0
+  H(4,3) = 1.0d-17; H(4,4) = 1.5d0; H(4,5) = 0.9d0; H(4,6) = 0.1d0
+  H(5,4) = 0.2d0; H(5,5) = 1.0d0; H(5,6) = 0.6d0
+  H(6,5) = 0.1d0; H(6,6) = 0.5d0
+
+  call DLAQR3(WANTT, WANTZ, N, KTOP, KBOT, NW, H, MAXN, ILOZ, IHIZ, &
+              Z, MAXN, NS, ND, SR, SI, V, MAXN, NH, T, MAXN, NV, WV, MAXN, WORK, LWORK)
+
+  call begin_test('6x6 NW=3 deflating no wantt no wantz')
+  call print_int('ns', NS)
+  call print_int('nd', ND)
+  call print_array('H', H, MAXN*N)
+  call print_array('SR', SR, N)
+  call print_array('SI', SI, N)
+  call end_test()
+
+  ! ---- Test 8: KTOP=2 (H(2,1) = 0), no WANTT, WANTZ, the same negligible
+  ! spike: rows 2..3 above the window are updated, row 1 (outside the
+  ! active block) must not change ----
+  SR = 0.0d0; SI = 0.0d0
+  N = 6
+  KTOP = 2
+  KBOT = 6
+  NW = 3
+  WANTT = .false.
+  WANTZ = .true.
+  ILOZ = 1
+  IHIZ = 6
+  NH = 6
+  NV = 6
+  LWORK = 200
+
+  H = 0.0d0
+  H(1,1) = 4.0d0; H(1,2) = 1.0d0; H(1,3) = 0.5d0; H(1,4) = 0.1d0; H(1,5) = 0.2d0; H(1,6) = 0.3d0
+  H(2,2) = 3.0d0; H(2,3) = 0.8d0; H(2,4) = 0.2d0; H(2,5) = 0.1d0; H(2,6) = 0.4d0
+  H(3,2) = 0.5d0; H(3,3) = 2.0d0; H(3,4) = 0.7d0; H(3,5) = 0.3d0; H(3,6) = 0.2d0
+  H(4,3) = 1.0d-17; H(4,4) = 1.5d0; H(4,5) = 0.9d0; H(4,6) = 0.1d0
+  H(5,4) = 0.2d0; H(5,5) = 1.0d0; H(5,6) = 0.6d0
+  H(6,5) = 0.1d0; H(6,6) = 0.5d0
+
+  Z = 0.0d0
+  do i = 1, N
+    Z(i,i) = 1.0d0
+  end do
+
+  call DLAQR3(WANTT, WANTZ, N, KTOP, KBOT, NW, H, MAXN, ILOZ, IHIZ, &
+              Z, MAXN, NS, ND, SR, SI, V, MAXN, NH, T, MAXN, NV, WV, MAXN, WORK, LWORK)
+
+  call begin_test('6x6 ktop=2 deflating no wantt')
+  call print_int('ns', NS)
+  call print_int('nd', ND)
+  call print_array('H', H, MAXN*N)
+  call print_array('Z', Z, MAXN*N)
+  call print_array('SR', SR, N)
+  call print_array('SI', SI, N)
+  call end_test()
+
 end program

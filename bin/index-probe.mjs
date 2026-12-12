@@ -85,7 +85,7 @@ async function main() {
 		routines = withSpecChanges( argv, routines );
 	}
 	const results = ( await runCorpus( { 'tool': 'index-probe', 'entry': ENTRY, 'extraFiles': [ 'replay-record.mjs' ].map( ( f ) => path.join( HARNESS, f ) ), 'env': [ 'INDEX_PROBE_CALLS', 'REPLAY_MAX' ], 'routines': routines, 'argv': argv } ) ).map( ( r ) => Object.assign( { 'findings': [], 'unprobed': [], 'indices': [], 'arrays': [] }, r ) );
-	const probed = results.filter( ( r ) => r.error || r.indices.length || r.arrays.length );
+	const probed = results.filter( ( r ) => r.error || r.indices.length || r.arrays.length || ( r.inArrays || [] ).length );
 	if ( flag( '--json' ) ) {
 		console.log( JSON.stringify( probed, null, 1 ) );
 	} else {

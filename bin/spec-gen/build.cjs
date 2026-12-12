@@ -679,7 +679,7 @@ function build( routine, sig, facts, options ) {
 		// Symmetric-indefinite pivots: a negative entry marks a 2-by-2 block and
 		// is the reference's -KP, which the JS writes as ~kp (kp 0-based): the
 		// same number, so only nonnegative entries shift by one.
-		if ( p.fortran === 'IPIV' && /^[a-z](sy|he|sp|hp|lasyf|lahef)/.test( routine ) && !/_aa/.test( routine ) ) {
+		if ( p.fortran === 'IPIV' && /^[a-z](la_)?(sy|he|sp|hp|lasyf|lahef)/.test( routine ) && !/_aa/.test( routine ) ) {
 			p.blocks = true;
 		}
 	});

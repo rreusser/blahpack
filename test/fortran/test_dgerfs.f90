@@ -4,6 +4,8 @@ program test_dgerfs
   double precision :: a(100), af(100), b(100), x(100), work(300)
   double precision :: ferr(10), berr(10)
   integer :: ipiv(10), iwork(10), info, i
+  double precision :: safe2
+  double precision, external :: dlamch
 
   ! Test 1: 3x3 system, single RHS, no-transpose
   ! A = [2 1 1; 4 3 3; 8 7 9], b = [1; 1; 1]
@@ -154,6 +156,24 @@ program test_dgerfs
   call print_array('x', x, 8)
   call print_array('ferr', ferr, 2)
   call print_array('berr', berr, 2)
+  call print_int('info', info)
+  call end_test()
+
+  ! Test 9: 1-by-1, |A|*|X| + |B| exactly SAFE2 (DGERFS's NZ*SAFMIN/EPS for
+  ! N = 1) and a zero residual: both the BERR and the FERR tests compare
+  ! WORK(I) > SAFE2 at equality, so they take the SAFE1 branches.
+  safe2 = ( 2.0d0 * dlamch('Safe minimum') ) / dlamch('Epsilon')
+  a(1) = 1.0d0
+  af(1) = 1.0d0
+  call dgetrf(1, 1, af, 1, ipiv, info)
+  b(1) = 0.5d0 * safe2
+  x(1) = 0.5d0 * safe2
+  call dgerfs('N', 1, 1, a, 1, af, 1, ipiv, b, 1, x, 1, &
+              ferr, berr, work, iwork, info)
+  call begin_test('safe2_boundary')
+  call print_array('x', x, 1)
+  call print_array('ferr', ferr, 1)
+  call print_array('berr', berr, 1)
   call print_int('info', info)
   call end_test()
 

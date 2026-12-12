@@ -130,7 +130,15 @@ and 0.375: a read of the poison changes the result under at least one of them
   parallel to eigenvector t of the call with `dol = 0, dou = M-1`, and none in
   columns t ± 1.
 - Index arrays the routine writes (`base: 0`) must lie in their declared range
-  (`ARRAY_RANGES`), or be `none` or a `~p` block entry.
+  (`ARRAY_RANGES`; ARPACK's `IPNTR` one range per entry), or be `none` or a
+  `~p` block entry.
+- Index arrays the routine reads must lie in their declared range as the tests
+  pass them (only the entries the routine reads: `PASSED_COUNT`,
+  `PASSED_SKIP`). Pivot arrays (`IPIV`, `JPIV`) are also probed like a scalar
+  index, every entry at once: both ends must stay inside the storage, one past
+  the end must leave it (`STRUCTURED` and `NOT_TIGHT` list the exceptions).
+- The test's own call, moved into poisoned storage, must stay inside it: one
+  that does not ignores an offset or stride.
 
 ## When a check fails: log it (mandatory)
 

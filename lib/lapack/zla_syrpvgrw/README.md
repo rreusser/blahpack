@@ -137,7 +137,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). A negative entry of `IPIV`, which marks a 2-by-2 pivot block, is the reference's value unchanged: `~p` for the 0-based row `p` equals the reference's `-(p+1)`; only nonnegative entries are shifted. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

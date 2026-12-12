@@ -1,9 +1,10 @@
 ---
 id: 0098
 title: Nothing checks at run time that routines read input index arrays (solver IPIV, ...) and ARPACK's IPNTR as 0-based
-status: open
+status: resolved
 area: wrappers
 opened: 2026-11-25
+resolved: 2026-12-12
 ---
 
 ## Problem
@@ -53,3 +54,7 @@ Still unchecked at run time:
 - **`IBLOCK`'s bound is loose**: block numbers are checked against 0..N-1, not 0..NSPLIT-1, so a 1-based `IBLOCK` fails only when some call has NSPLIT = N or an unsplit last block (dstebz's tests do).
 
 A gate for inputs could replay each solver's recorded call with its index array relocated by the probe's poisoned storage and every entry at the ends of its declared range, as test/harness/index-probe.js does for scalars.
+
+## Resolution
+
+Resolved on branch slop/bold-pasteur-g2n0v3. bin/index-probe.mjs (test/harness/index-probe.js) now checks index arrays a routine reads: every entry a recorded test call passes in a base-0 array lies in its declared range (only the entries the routine reads: PASSED_COUNT, PASSED_SKIP), so tests that pass the reference's 1-based values fail (IPIV's last entry, ISPLIT's last block end); and IPIV/JPIV of the solvers are probed like scalar indices, every entry at once at both ends (must stay inside the storage) and one past the end through base.js (must leave it). ARPACK's IPNTR has one range per entry: WORKD pointers in [0, len(WORKD) - N], WORKL pointers at the values of the fixed layout of dsaupd.f/dseupd.f. Mutants caught: dlaswp reading IPIV -1 or +1 (through dgetrs), dsytrs kp - 1, dgesc2 JPIV - 1, dsaitr/dgetv0/dsaupd IPNTR + 1, and a simulated dgetrs and dsytrs whose code and tests are both 1-based. Exceptions, each with its reason in the code: the tridiagonal solvers' IPIV (I or I+1) and dlaeda's QPTR/PRMPTR/GIVPTR (pointers whose target length is not an argument) get no end probe or no range; the condition estimators and refiners apply IPIV to a vector in WORK, so one past the end stays in WORK (their solvers are probed). On the way the probe found dgerfs solving in WORK[N..2N-1] for any nonzero offsetWork (fixed, CHANGELOG), and spec-gen missing blocks: true for the la_sy/la_he routines' IPIV (fixed).

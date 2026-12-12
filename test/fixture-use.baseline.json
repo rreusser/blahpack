@@ -120,13 +120,6 @@
 		"m_zero",
 		"n_zero"
 	],
-	"dgetri": [
-		"3x3 different pivots",
-		"3x3 inverse",
-		"4x4 inverse",
-		"N=0",
-		"N=1"
-	],
 	"dggsvd3": [
 		"workspace_query"
 	],
@@ -149,28 +142,8 @@
 	"dla_lin_berr": [
 		"nrhs_zero"
 	],
-	"dla_porpvgrw": [
-		"lower_3x3",
-		"lower_4x4",
-		"lower_rpvgrw_lt1",
-		"lower_zero_col",
-		"ncols_0",
-		"ncols_1_lower",
-		"ncols_1_upper",
-		"upper_3x3",
-		"upper_4x4",
-		"upper_rpvgrw_lt1",
-		"upper_zero_col"
-	],
 	"dla_wwaddw": [
 		"packed3"
-	],
-	"dlacn2": [
-		"1x1",
-		"dense_3x3",
-		"diag_5x5",
-		"identity_3x3",
-		"upper_tri_4x4"
 	],
 	"dlacpy": [
 		"m_zero",
@@ -228,13 +201,6 @@
 	"dlaqr4": [
 		"30x30 partial ilo=5 ihi=25"
 	],
-	"dlar1v": [
-		"tridiag5_gaptol",
-		"tridiag5_middle",
-		"tridiag5_smallest",
-		"tridiag5_subrange",
-		"tridiag5_twist3"
-	],
 	"dlar2v": [
 		"n_zero"
 	],
@@ -267,28 +233,6 @@
 	],
 	"dlasq1": [
 		"n0"
-	],
-	"dlasq5": [
-		"basic_ieee_pp0",
-		"basic_ieee_pp1",
-		"n3_ieee_pp0",
-		"n4_ieee_pp0",
-		"non_ieee_pp0",
-		"non_ieee_pp1",
-		"tau_zero_ieee_pp0",
-		"tau_zero_ieee_pp1",
-		"tau_zero_non_ieee_pp0",
-		"tau_zero_non_ieee_pp1"
-	],
-	"dlasq6": [
-		"basic_pp0",
-		"basic_pp1",
-		"larger_values_pp0",
-		"n3_pp0",
-		"n4_pp0",
-		"very_small_pp0",
-		"zero_denom_unrolled",
-		"zero_element_pp0"
 	],
 	"dlaswlq": [
 		"m0_n0_quickreturn",
@@ -426,16 +370,6 @@
 		"n_zero",
 		"nrhs_zero"
 	],
-	"dpocon": [
-		"4x4_upper",
-		"anorm_zero",
-		"identity_lower",
-		"identity_upper",
-		"ill_cond",
-		"n_zero",
-		"well_cond_lower",
-		"well_cond_upper"
-	],
 	"dppsv": [
 		"not_posdef_upper"
 	],
@@ -492,15 +426,6 @@
 	"dspgvx": [
 		"n_zero"
 	],
-	"dsprfs": [
-		"hilbert_upper",
-		"lower_3x3",
-		"multi_rhs",
-		"n_zero",
-		"nrhs_zero",
-		"one_by_one",
-		"upper_3x3"
-	],
 	"dspsv": [
 		"singular_upper"
 	],
@@ -551,15 +476,6 @@
 	],
 	"dsyr2k": [
 		"n_zero"
-	],
-	"dsyrfs": [
-		"hilbert_upper",
-		"lower_3x3",
-		"multi_rhs",
-		"n_zero",
-		"nrhs_zero",
-		"one_by_one",
-		"upper_3x3"
 	],
 	"dsyrk": [
 		"n_zero"
@@ -674,15 +590,6 @@
 	"dtrexc": [
 		"N=1 quick return",
 		"ifst_eq_ilst"
-	],
-	"dtrmm": [
-		"alpha_two",
-		"alpha_two_left_lower",
-		"alpha_two_right_lower",
-		"alpha_two_right_lower_t",
-		"alpha_two_right_upper",
-		"alpha_two_right_upper_t",
-		"m_zero"
 	],
 	"dtrmv": [
 		"n_zero"

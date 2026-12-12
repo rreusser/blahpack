@@ -323,6 +323,22 @@ jobs:
       - name: Every changed module honors the offsets and strides it declares
         run: node bin/layout-probe.mjs --changed --check
 
+  fixture-use:
+    name: Fixture use (changed modules)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Every changed module's tests use each reference case it has (test/fixture-use.baseline.json lists the backlog)
+        run: node bin/fixture-use.mjs --changed --check
+
   conformance:
     name: Conformance
     runs-on: ubuntu-latest

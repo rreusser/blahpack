@@ -272,6 +272,9 @@
 			"kind": "tool",
 			"why": "inventory: lists reference-Fortran GO TO exits that skip post-loop code; not a pass/fail check"
 		},
+		"bin/fixture-use.mjs": {
+			"kind": "gate"
+		},
 		"bin/index-base.mjs": {
 			"kind": "gate"
 		},
@@ -448,7 +451,8 @@
 				"bin/coverage.mjs",
 				"bin/wrapper-replay.mjs",
 				"bin/index-probe.mjs",
-				"bin/layout-probe.mjs"
+				"bin/layout-probe.mjs",
+				"bin/fixture-use.mjs"
 			]
 		},
 		"npm:check": {

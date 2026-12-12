@@ -171,6 +171,30 @@ shifted a negative stride's start a second time (`zla_geamv`), none of which a
 test at offset 0 and unit stride can see (LEARNINGS.md, ticket 0005). Modules whose
 `base.js` keeps Fortran SAVE state (`dlacon`, `zlacon`) are not probed.
 
+## Reference cases the tests use: `fixture-record.mjs`
+
+`node bin/fixture-use.mjs` (CI on changed modules; ticket 0048) checks that a
+module's tests use every reference case generated for it. It runs the tests
+with `fixture-record.mjs` preloaded, which records each fixture file opened
+(a JSON import or require, or an `fs` read) and each case of the routine's
+`test/fixtures/<routine>.jsonl` that a test reads a field of: `JSON.parse`
+hands back each case as a proxy, so finding or filtering by `name` alone does
+not count. A case is used through the JSONL or through a per-module copy
+(`test/fixtures/*.json` in the module) that a test loads. It reports:
+
+- an unused case: in the JSONL, read by no test;
+- an unused file: a per-module file no test opens, whose case the JSONL lacks;
+- a duplicate (`--verbose`, not a failure): a per-module file no test opens
+  that copies a case the tests read from the JSONL.
+
+A test that checks a case against literals copied from the fixture does not
+count: the literal goes stale when the fixture is regenerated. The backlog
+when the check was added (828 cases in 379 modules, about half of them
+quick returns such as `n_zero`) is listed in `test/fixture-use.baseline.json`.
+`--check` fails on a case the baseline does not list, and on a baseline entry
+that is now used; `--update-baseline` rewrites the entries of the modules it
+ran.
+
 ## When a check fails: log it (mandatory)
 
 **Every defect the harness surfaces gets an entry in `LEARNINGS.md` before/with the

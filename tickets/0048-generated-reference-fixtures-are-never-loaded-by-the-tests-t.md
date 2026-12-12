@@ -12,14 +12,20 @@ Fixture files are generated from the reference Fortran for exactly the cases a r
 
 ## Evidence
 
-- `dlaein`: `right_complex_noinit_4x4` and `left_complex_noinit_4x4` existed, but the module had no complex-eigenvalue test at all. That hid untested break semantics (tickets/0045) and a row-major leading-dimension bug in the test helper, which only the complex path exercises. Five more `dlaein` fixtures are still unused.
-- `dlaqr4`: `40x40_wantt_wantz.json` and `80x80_wantt_wantz.json` are never imported. They would have shown the Schur-order deviation in tickets/0046.
-- Rough corpus scan: 849 of 6,740 per-module fixture files are not referenced by file name in their module's tests, in 200 of 656 modules. This OVERCOUNTS. Some modules (e.g. `zlanhf`) read the global `test/fixtures/<routine>.jsonl`, which makes their per-module files stale duplicates rather than missing coverage. Others, e.g. `dtbcon` (16 files, none referenced), appear genuinely unused. The two still need to be separated per fixture case.
+- `node bin/fixture-use.mjs` (2026-12-12) measures this exactly. It runs each module's tests with `test/harness/fixture-record.mjs` preloaded, and counts a case used only when a test reads one of its fields, through the routine's `.jsonl` or a per-module copy it loads (test/harness/README.md). Over the corpus: 828 unused cases in 379 modules, plus 735 per-module files that duplicate cases the tests read from the `.jsonl`.
+- 462 of them are quick returns (`n_zero`, `m0`, ...), usually tested at N=0 with hardcoded expectations instead of the fixture. The other 368, in 112 modules, include the condition estimators (`dtbcon` had 14 of 16 unused, `ztbcon`, `zgecon`, `dgecon`, ...), the pivot-growth routines (`*la_*rpvgrw`), `ztrmm`, `dlaqr4`'s `30x30 partial ilo=5 ihi=25` and `zlatrs`'s careful-scaling cases.
+- Many "unused" cases are tested against literals copied from the fixture (`ddot`'s `basic` asserts 70). The tool does not count those: the literal does not follow the fixture when it is regenerated.
+- Tests now cover every case of `dtbcon`, `dtpcon`, `dtrcon`, `dtbsv`, `ztrmm`, `zhpcon`, `zspcon`, `dspcon` and `dppcon`. All matched the reference; no bug turned up.
+- The rest, 732 cases in 372 modules, is listed in `test/fixture-use.baseline.json`. CI (`fixture-use`, on changed modules) fails on an unused case the baseline does not list and on a baseline entry that is now used, so the list only shrinks.
+- `dlaein` (earlier evidence) is clean now, and `dlaqr4`'s `40x40_wantt_wantz` and `80x80_wantt_wantz` are loaded.
 
 ## Reproduce
 
 ```bash
-ls lib/lapack/base/dtbcon/test/fixtures | wc -l
-grep -c "fixtures" lib/lapack/base/dtbcon/test/*.js
-grep -c "40x40_wantt_wantz" lib/lapack/base/dlaqr4/test/*.js
+node bin/fixture-use.mjs dgecon ztbcon zlatrs
+node -e 'const b=require("./test/fixture-use.baseline.json");console.log(Object.keys(b).length)'
 ```
+
+## Done when
+
+`test/fixture-use.baseline.json` is empty (`{}`), and `fixture-use` runs over every module rather than only the changed ones.

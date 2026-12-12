@@ -1,9 +1,10 @@
 ---
 id: 0073
 title: Wrappers reject calls that ndarray.js and the reference accept, on 10 modules
-status: open
+status: resolved
 area: wrappers
 opened: 2026-11-23
+resolved: 2026-12-12
 ---
 
 ## Problem
@@ -31,3 +32,7 @@ Rejected calls, 26 modules: dla_gbrpvgrw dlangb dlansb dlantb dlarrr dorgtsqr_ro
 ## Rerun 2026-11-25 (after PR #42)
 
 `node bin/wrapper-replay.mjs` on the 28 original modules. 18 are clean, and 10 still reject calls: dsbgst zhbgst dseigt dstqrb dsapps dtpmqrt ztpmqrt dlarrr zlanhb zlansy. zlanhb dropped from 19 rejected calls to 3. The rest of the 2026-11-24 list (`dorgtsqr_row`, `zlaswp`, `zlatrz`, the banded norms, `*tprfb`, `*la_gbrpvgrw`, `zlarfb_gett`, `zlarzb`) is clean. `dseupd` was not rerun.
+
+## Resolution
+
+Stale: `node bin/wrapper-replay.mjs --no-cache` on the 10 listed modules plus dseupd reports 0 failing (2026-12-12), as does the rest of the 2026-11-24 list (dla_gbrpvgrw dlangb dlansb dlantb dorgtsqr_row dtprfb zla_gbrpvgrw zlangb zlansb zlantb zlarfb_gett zlarzb zlaswp zlatrz ztprfb). The wrappers were fixed in later PRs; `ci:wrapper-replay` keeps them from regressing.

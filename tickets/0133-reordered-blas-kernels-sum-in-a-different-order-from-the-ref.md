@@ -34,6 +34,10 @@ The reorders themselves are considered divergences under CONVENTIONS X8 (2026-12
 
 - zgeevx's `sense = 'both'` test had been weakened to "finite and positive", with a comment blaming a rotated Schur form. Bisected with hex dumps: T, VL and VR match the reference bit for bit at the ZTRSNA call; RCONDE(3) is one ulp off because ZTRSNA's DZNRM2 of the unnormalized right eigenvector gives 0x3FEF3CD0AEC2D7D2 against the reference's ...D7D1. The test now compares every output with a bit-level fixture (`n3_sense_b_bits`): bit for bit in the exact mode, within 4 eps otherwise.
 
+### 2026-12-12 (ticket 0048): dlaqr0 80x80
+
+- `hess_80x80` and `hess_80x80_eigonly` give dlaqr4's 80x80 symptom: the same spectrum (6.2e-15 relative, sorted) with indices 28-31 and 64-67 in another order. In the reference-exact mode WR and WI match unsorted, bit for bit; the tests follow dlaqr4's pattern.
+
 ### 2026-12-10 (ticket 0169): dlaqr2 windows with small graded subdiagonals
 
 - 3 of 6000 generated dlaqr2 inputs differed from the reference by up to 1e-7 in H and Z. Bisected: the first difference is dnrm2 in the spike reflector's DLARFG (one ulp), grown by DGEHRD of the ill-conditioned window. With the reference-order dnrm2 (exact mode) all three match bit for bit. They are now fixtures (`lib/lapack/dlaqr2/test/fixtures/battery_dnrm2.json`), compared bit for bit in the exact mode and within 5e-7 otherwise.

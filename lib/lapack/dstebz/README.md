@@ -40,8 +40,8 @@ dstebz(
 | `N` | `NonNegativeInteger` | The order of the tridiagonal matrix T.<br>Requires `N ≥ 0` |
 | `vl` | `number` | If `range === 'value'`, the lower bound of the interval to be searched for eigenvalues. |
 | `vu` | `number` | If `range === 'value'`, the upper bound of the interval to be searched for eigenvalues. |
-| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0. |
-| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0. |
+| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 0-based: 0 <= il <= iu <= N-1, if N > 0. |
+| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 0-based: 0 <= il <= iu <= N-1, if N > 0. |
 | `abstol` | `number` | The absolute tolerance for the eigenvalues. |
 | `d` | `Float64Array`<br><sub>length N</sub> | The n diagonal elements of the tridiagonal matrix T. |
 | ↳ `strideD` | `integer` | Stride length for `d` |
@@ -128,8 +128,8 @@ by bisection.
 | `N` | `NonNegativeInteger` | Order of the tridiagonal matrix<br>Requires `N ≥ 0` |
 | `vl` | `number` | Lower bound of interval (range=`'value'`) |
 | `vu` | `number` | Upper bound of interval (range=`'value'`) |
-| `il` | `integer` | Index of smallest eigenvalue (range=`'index'`, 1-based) |
-| `iu` | `integer` | Index of largest eigenvalue (range=`'index'`, 1-based) |
+| `il` | `integer` | Index of smallest eigenvalue (range=`'index'`, 0-based) |
+| `iu` | `integer` | Index of largest eigenvalue (range=`'index'`, 0-based) |
 | `abstol` | `number` | Absolute tolerance for eigenvalues |
 | `d` | `Float64Array`<br><sub>length N</sub> | Diagonal elements, length N |
 | ↳ `strideD` | `integer` | Stride for d |
@@ -214,8 +214,8 @@ for `null`.
 | `order` | `"block" \| "entire"` | Storage layout (`'row-major'` or `'column-major'`)<br>One of `'block'`, `'entire'`. |
 | `vl` | `number` | If `range === 'value'`, the lower bound of the interval to be searched for eigenvalues. |
 | `vu` | `number` | If `range === 'value'`, the upper bound of the interval to be searched for eigenvalues. |
-| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0. |
-| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0. |
+| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 0-based: 0 <= il <= iu <= N-1, if N > 0. |
+| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 0-based: 0 <= il <= iu <= N-1, if N > 0. |
 | `abstol` | `number` | The absolute tolerance for the eigenvalues. |
 | `d` | `float64ndarray`<br><sub>length N</sub> | The n diagonal elements of the tridiagonal matrix T. |
 | `e` | `float64ndarray`<br><sub>length N - 1</sub> | The (n-1) off-diagonal elements of the tridiagonal matrix T. |
@@ -272,11 +272,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dstebz()` corresponds to the reference LAPACK routine [`DSTEBZ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstebz.f).
--   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `IBLOCK` and `ISPLIT` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `IBLOCK` and `ISPLIT` hold 0-based indices where the reference's are 1-based (one less than the reference's values). `il` and `iu` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -302,12 +301,12 @@ const WORK = new Float64Array( 4 * N );
 const IWORK = new Int32Array( 3 * N );
 
 // Using the standard interface:
-let info = dstebz( 'all', 'entire', N, 0.0, 0.0, 1, N, 0.0, d, 1, e, 1, M, nsplit, w, 1, IBLOCK, 1, ISPLIT, 1, WORK, IWORK );
+let info = dstebz( 'all', 'entire', N, 0.0, 0.0, 0, N - 1, 0.0, d, 1, e, 1, M, nsplit, w, 1, IBLOCK, 1, ISPLIT, 1, WORK, IWORK );
 // IBLOCK: 0-based block number of each eigenvalue; ISPLIT: 0-based last row of each block
 console.log( info, M[ 0 ], w, IBLOCK, ISPLIT.subarray( 0, nsplit[ 0 ] ) );
 
 // Using the strided interface:
-info = dstebz.strided( 'all', 'entire', N, 0.0, 0.0, 1, N, 0.0, d, 1, 0, e, 1, 0, M, nsplit, w, 1, 0, IBLOCK, 1, 0, ISPLIT, 1, 0, WORK, 1, 0, IWORK, 1, 0 );
+info = dstebz.strided( 'all', 'entire', N, 0.0, 0.0, 0, N - 1, 0.0, d, 1, 0, e, 1, 0, M, nsplit, w, 1, 0, IBLOCK, 1, 0, ISPLIT, 1, 0, WORK, 1, 0, IWORK, 1, 0 );
 console.log( info, M[ 0 ], w );
 ```
 

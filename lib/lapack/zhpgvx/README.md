@@ -47,8 +47,8 @@ zhpgvx(
 | `BP` | `Complex128Array`<br><sub>length trunc(N * (N + 1) / 2)</sub> | **in/out** · Packed Hermitian positive definite matrix B (length N\*(N+1)/2) |
 | `vl` | `number` | Lower bound of eigenvalue interval (range='value') |
 | `vu` | `number` | Upper bound of eigenvalue interval (range='value')<br>Rejects `range === 'value' && (N > 0 && vu <= vl)` |
-| `il` | `integer` | Index of smallest eigenvalue to compute (1-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && il < 1` |
-| `iu` | `integer` | Index of largest eigenvalue to compute (1-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
+| `il` | `integer` | Index of smallest eigenvalue to compute (0-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && il < 1` |
+| `iu` | `integer` | Index of largest eigenvalue to compute (0-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
 | `abstol` | `number` | Absolute tolerance for eigenvalues |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output array for eigenvalues (length N) |
@@ -122,10 +122,10 @@ zhpgvx(
 - `TypeError` fifth argument must be a valid matrix triangle
 - `RangeError` sixth argument must be a nonnegative integer
 - `RangeError` tenth argument is invalid (rejected when `range === "value" && ( N > 0 && vu <= vl )`)
-- `RangeError` eleventh argument is invalid (rejected when `range !== "value" && range === "index" && il < 1`)
-- `RangeError` twelfth argument is invalid (rejected when `range !== "value" && range === "index" && ( iu < min( N, il ) \|\| iu > N )`)
+- `RangeError` eleventh argument is invalid (rejected when `range !== "value" && range === "index" && ( il + 1 ) < 1`)
+- `RangeError` twelfth argument is invalid (rejected when `range !== "value" && range === "index" && ( ( iu + 1 ) < min( N, ( il + 1 ) ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` eighteenth argument is invalid (column-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < N )`)
-- `RangeError` eighteenth argument is invalid (row-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < max( 1, range === "index" ? iu - il + 1 : N ) )`)
+- `RangeError` eighteenth argument is invalid (row-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < max( 1, range === "index" ? ( iu + 1 ) - ( il + 1 ) + 1 : N ) )`)
 
 ### Strided API
 
@@ -166,8 +166,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `offsetBP` | `NonNegativeInteger` | Starting index for `BP` (complex elements) |
 | `vl` | `number` | Lower bound of eigenvalue interval (range='value') |
 | `vu` | `number` | Upper bound of eigenvalue interval (range='value')<br>Rejects `range === 'value' && (N > 0 && vu <= vl)` |
-| `il` | `integer` | Index of smallest eigenvalue to compute (1-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && il < 1` |
-| `iu` | `integer` | Index of largest eigenvalue to compute (1-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
+| `il` | `integer` | Index of smallest eigenvalue to compute (0-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && il < 1` |
+| `iu` | `integer` | Index of largest eigenvalue to compute (0-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
 | `abstol` | `number` | Absolute tolerance for eigenvalues |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output array for eigenvalues (length N) |
@@ -250,8 +250,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` fourth argument must be a valid matrix triangle
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` thirteenth argument is invalid (rejected when `range === "value" && ( N > 0 && vu <= vl )`)
-- `RangeError` fourteenth argument is invalid (rejected when `range !== "value" && range === "index" && il < 1`)
-- `RangeError` fifteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( iu < min( N, il ) \|\| iu > N )`)
+- `RangeError` fourteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( il + 1 ) < 1`)
+- `RangeError` fifteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( ( iu + 1 ) < min( N, ( il + 1 ) ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` `RWORK` must have at least `7 * N` elements from `offsetRWork`
 - `RangeError` `IWORK` must have at least `5 * N` elements from `offsetIWork`
 
@@ -275,11 +275,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zhpgvx()` corresponds to the reference LAPACK routine [`ZHPGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhpgvx.f).
--   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `IFAIL` holds 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `IFAIL` to mean "none", the JS stores `-1`. The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `IFAIL` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `il` and `iu` are 0-based where the reference's are 1-based. Where the reference stores 0 in `IFAIL` to mean "none", the JS stores `-1`. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

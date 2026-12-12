@@ -39,7 +39,7 @@ Computes selected eigenvalues and, optionally, eigenvectors of a real symmetric 
 
 ## Notes
 
--   The index array `ISUPPZ` is 0-based (the reference's is 1-based); the scalars `il` and `iu` stay 1-based, as in the reference.
+-   The index array `ISUPPZ` is 0-based (the reference's is 1-based).
 -   `m` (number of eigenvalues found) is a length-1 `Int32Array` output; `tryrac` is a length-1 `Uint8Array` input/output flag (nonzero means true).
 -   `nzc = -1` is the reference's `Z`-column query: the routine writes the minimum number of columns of `Z` to the first element of `Z`, the minimum workspace lengths to the first elements of `WORK` and `IWORK`, and returns.
 
@@ -55,8 +55,8 @@ Computes selected eigenvalues and, optionally, eigenvectors of a real symmetric 
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | `vl` | `number` | Lower bound of the interval to search for eigenvalues (`range = 'value'`) |
 | `vu` | `number` | Upper bound of the interval to search for eigenvalues (`range = 'value'`)<br>Rejects `range === 'value' && N > 0 && vu <= vl` |
-| `il` | `integer` | 1-based index of the smallest eigenvalue to compute (`range = 'index'`)<br>Rejects `range === 'index' && (il < 1 \|\| il > N)` |
-| `iu` | `integer` | 1-based index of the largest eigenvalue to compute (`range = 'index'`)<br>Rejects `range === 'index' && (iu < il \|\| iu > N)` |
+| `il` | `integer` | 0-based index of the smallest eigenvalue to compute (`range = 'index'`)<br>Rejects `range === 'index' && (il < 1 \|\| il > N)` |
+| `iu` | `integer` | 0-based index of the largest eigenvalue to compute (`range = 'index'`)<br>Rejects `range === 'index' && (iu < il \|\| iu > N)` |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output: the first `m[0]` elements hold the selected eigenvalues in ascending order, length `N` |
 | ↳ `strideW` | `integer` | Stride length for `w` |
@@ -108,8 +108,8 @@ Computes selected eigenvalues and, optionally, eigenvectors of a real symmetric 
 - `TypeError` third argument must be one of the following: "all", "index", "value"
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` tenth argument is invalid (rejected when `range === "value" && N > 0 && vu <= vl`)
-- `RangeError` eleventh argument is invalid (rejected when `range === "index" && ( il < 1 \|\| il > N )`)
-- `RangeError` twelfth argument is invalid (rejected when `range === "index" && ( iu < il \|\| iu > N )`)
+- `RangeError` eleventh argument is invalid (rejected when `range === "index" && ( ( il + 1 ) < 1 \|\| ( il + 1 ) > N )`)
+- `RangeError` twelfth argument is invalid (rejected when `range === "index" && ( ( iu + 1 ) < ( il + 1 ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` seventeenth argument is invalid (column-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < N )`)
 
 ### Strided API
@@ -138,7 +138,7 @@ Computes selected eigenvalues and, optionally, eigenvectors of a real symmetric 
 
 ## Notes
 
--   The index array `ISUPPZ` is 0-based (the reference's is 1-based); the scalars `il` and `iu` stay 1-based, as in the reference.
+-   The index array `ISUPPZ` is 0-based (the reference's is 1-based).
 -   `m` (number of eigenvalues found) is a length-1 `Int32Array` output; `tryrac` is a length-1 `Uint8Array` input/output flag (nonzero means true).
 -   `nzc = -1` is the reference's `Z`-column query: the routine writes the minimum number of columns of `Z` to the first element of `Z`, the minimum workspace lengths to `WORK[offsetWork]` and `IWORK[offsetIWork]`, and returns.
 
@@ -157,8 +157,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `e` |
 | `vl` | `number` | Lower bound of the interval to search for eigenvalues (`range = 'value'`) |
 | `vu` | `number` | Upper bound of the interval to search for eigenvalues (`range = 'value'`)<br>Rejects `range === 'value' && N > 0 && vu <= vl` |
-| `il` | `integer` | 1-based index of the smallest eigenvalue to compute (`range = 'index'`)<br>Rejects `range === 'index' && (il < 1 \|\| il > N)` |
-| `iu` | `integer` | 1-based index of the largest eigenvalue to compute (`range = 'index'`)<br>Rejects `range === 'index' && (iu < il \|\| iu > N)` |
+| `il` | `integer` | 0-based index of the smallest eigenvalue to compute (`range = 'index'`)<br>Rejects `range === 'index' && (il < 1 \|\| il > N)` |
+| `iu` | `integer` | 0-based index of the largest eigenvalue to compute (`range = 'index'`)<br>Rejects `range === 'index' && (iu < il \|\| iu > N)` |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output: the first `m[0]` elements hold the selected eigenvalues in ascending order, length `N` |
 | ↳ `strideW` | `integer` | Stride length for `w` |
@@ -217,8 +217,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "all", "index", "value"
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` eleventh argument is invalid (rejected when `range === "value" && N > 0 && vu <= vl`)
-- `RangeError` twelfth argument is invalid (rejected when `range === "index" && ( il < 1 \|\| il > N )`)
-- `RangeError` thirteenth argument is invalid (rejected when `range === "index" && ( iu < il \|\| iu > N )`)
+- `RangeError` twelfth argument is invalid (rejected when `range === "index" && ( ( il + 1 ) < 1 \|\| ( il + 1 ) > N )`)
+- `RangeError` thirteenth argument is invalid (rejected when `range === "index" && ( ( iu + 1 ) < ( il + 1 ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` `strideWork` must be 1
 - `RangeError` `strideIWork` must be 1
 - `RangeError` WORK array must have at least the documented length
@@ -246,10 +246,8 @@ On exit, `INFO`
 ## Notes
 
 -   `dstemr()` corresponds to the reference LAPACK routine [`DSTEMR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dstemr.f).
--   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   `ISUPPZ` is 0-based (the reference's is 1-based): eigenvector `i` is
-    nonzero only in rows `ISUPPZ[2i]` through `ISUPPZ[2i+1]`. The scalar
-    indices `il` and `iu` stay 1-based, as in the reference.
+    nonzero only in rows `ISUPPZ[2i]` through `ISUPPZ[2i+1]`.
 -   `m` is a length-1 `Int32Array` output; `tryrac` is a length-1
     `Uint8Array` input/output flag (nonzero means true), cleared on exit
     when the matrix does not define its eigenvalues to high relative
@@ -263,7 +261,7 @@ On exit, `INFO`
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISUPPZ` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISUPPZ` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `il` and `iu` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -290,8 +288,8 @@ const Z = new Float64Array( N * N );
 const ISUPPZ = new Int32Array( 2 * N );
 const tryrac = new Uint8Array( [ 1 ] );
 
-// The three largest eigenvalues (indices 3 through 5) and their eigenvectors:
-const info = dstemr( 'column-major', 'compute-vectors', 'index', N, d, 1, e, 1, 0.0, 0.0, 3, 5, m, w, 1, Z, N, 3, ISUPPZ, 1, tryrac, null, null ); // eslint-disable-line max-len
+// The three largest eigenvalues (0-based indices 2 through 4) and their eigenvectors:
+const info = dstemr( 'column-major', 'compute-vectors', 'index', N, d, 1, e, 1, 0.0, 0.0, 2, 4, m, w, 1, Z, N, 3, ISUPPZ, 1, tryrac, null, null ); // eslint-disable-line max-len
 console.log( info ); // eslint-disable-line no-console
 // => 0
 console.log( m[ 0 ] ); // eslint-disable-line no-console

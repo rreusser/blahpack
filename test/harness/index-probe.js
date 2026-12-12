@@ -1,5 +1,5 @@
 /**
-* Index-base probe (CONVENTIONS S12; tickets 0173, 0098): checks that what
+* Index-base probe (CONVENTIONS S12; tickets 0173, 0098, 0175): checks that what
 * each routine does with its index arguments matches the base its spec
 * declares (`index: true` scalars and `base: 0` arrays), which the wrapper
 * validators, the generated docs and bin/twin-index-base.mjs all trust.
@@ -28,7 +28,8 @@
 *     inside there, while a misread base at the other end shows in step 3.
 *     `NOT_TIGHT` lists, with reasons, the ends where the reference itself
 *     stays inside (a guarded or only-compared index).
-* 5.  IL and IU select eigenvalues by count, not storage: `eigenOracle`.
+* 5.  IL and IU select eigenvalues by count, not storage: `eigenOracle`;
+*     DOL and DOU select eigenvectors by number: `vectorOracle`.
 * 6.  Outputs: a scalar index the routine returns (a length-1 array) must lie
 *     in its declared range, and so must each entry it writes to a `base: 0`
 *     index array (`ARRAY_RANGES`), apart from the spec's `none` and `~p`
@@ -105,6 +106,8 @@ const RANGES = {
 	// R lies in B1..BN.
 	'dlar1v': { 'r': [ 'b1', 'bn' ] },
 	'zlar1v': { 'r': [ 'b1', 'bn' ] },
+	'dlarrv': { 'dol': [ '0', 'M - 1' ], 'dou': [ '0', 'M - 1' ] },
+	'zlarrv': { 'dol': [ '0', 'M - 1' ], 'dou': [ '0', 'M - 1' ] },
 	// K1..K2 index IPIV, whose recorded length is the call's own: N is the
 	// column count of A, not a bound.
 	'dlaswp': { 'k2': [ 'k1', 'k2' ] },
@@ -136,14 +139,8 @@ const NOT_TIGHT = {
 	'dlasd5': { 'i:below': 'any I other than the first selects the second singular value', 'i:above': 'any I other than the first selects the second singular value' },
 	'dlarrj': { 'ilast:above': 'W, WERR and WORK hold entries past ILAST - OFFSET (their lengths are not arguments)' },
 	'dlaneg': { 'r:above': 'the forward sweep reads D(1:R-1), inside D for R = N + 1, and the backward sweep N-1..R is then empty' },
-	'dlaqr2': { 'ktop:below': 'KTOP bounds the deflation window (JW = MIN(NW, KBOT-KTOP+1)) and, without WANTT, the rows updated above it; one row below it reaches storage only when NW > KBOT-KTOP+1 or the window starts below KTOP, which no recorded call has (a coverage gap: ticket 0175)' },
-	'dlaqr3': { 'ktop:below': 'KTOP bounds the deflation window (JW = MIN(NW, KBOT-KTOP+1)) and, without WANTT, the rows updated above it; one row below it reaches storage only when NW > KBOT-KTOP+1 or the window starts below KTOP, which no recorded call has (a coverage gap: ticket 0175)' },
-	'zlaqr2': { 'ktop:below': 'KTOP bounds the deflation window (JW = MIN(NW, KBOT-KTOP+1)) and, without WANTT, the rows updated above it; one row below it reaches storage only when NW > KBOT-KTOP+1 or the window starts below KTOP, which no recorded call has (a coverage gap: ticket 0175)' },
-	'zlaqr3': { 'ktop:below': 'KTOP bounds the deflation window (JW = MIN(NW, KBOT-KTOP+1)) and, without WANTT, the rows updated above it; one row below it reaches storage only when NW > KBOT-KTOP+1 or the window starts below KTOP, which no recorded call has (a coverage gap: ticket 0175)' },
 	'dlarrb': { 'ilast:above': 'W, WERR, WGAP and WORK hold entries past ILAST - OFFSET (their lengths are not arguments)', 'twist:below': 'an out-of-range TWIST is replaced by N, as in the reference', 'twist:above': 'an out-of-range TWIST is replaced by N, as in the reference' },
 	'dlarrk': { 'iw:below': 'IW selects an eigenvalue by count (bisection), not storage', 'iw:above': 'IW selects an eigenvalue by count (bisection), not storage' },
-	'dlarrv': { 'dol:below': 'DOL and DOU are compared with eigenvalue numbers, except in the partial-computation branches (J = DOL - 1 names a column of Z), which no recorded call with DOL = 0 reaches (a coverage gap: ticket 0175)', 'dou:above': 'DOL and DOU are compared with eigenvalue numbers, except in the partial-computation branches (J = DOL - 1 names a column of Z), which no recorded call with DOL = 0 reaches (a coverage gap)' },
-	'zlarrv': { 'dol:below': 'DOL and DOU are compared with eigenvalue numbers, except in the partial-computation branches (J = DOL - 1 names a column of Z), which no recorded call with DOL = 0 reaches (a coverage gap: ticket 0175)', 'dou:above': 'DOL and DOU are compared with eigenvalue numbers, except in the partial-computation branches (J = DOL - 1 names a column of Z), which no recorded call with DOL = 0 reaches (a coverage gap)' },
 	'dgetv0': { 'J:below': 'J only counts the earlier Arnoldi vectors to orthogonalize against (none for J <= 0)', 'J:above': 'V may hold more than J + 1 columns (its column count is not an argument)' },
 	'dlaqz2': { 'ihi:above': 'IHI <= ISTOPM, and A may have more columns than ISTOPM + 1 (its column count is not an argument)' },
 	'zlaqz1': { 'ihi:above': 'IHI <= ISTOPM, and A may have more columns than ISTOPM + 1 (its column count is not an argument)' },
@@ -156,7 +153,9 @@ const NOT_TIGHT = {
 	'dlasyf_aa': { 'j1:above': 'J1 is not widened, and a start one row later may still fit in A' },
 	'zlasyf_aa': { 'j1:above': 'J1 is not widened, and a start one row later may still fit in A' },
 	'dlar1v': { 'r:below': '-1 (the reference\'s R = 0) asks the routine to choose the twist index' },
-	'zlar1v': { 'r:below': '-1 (the reference\'s R = 0) asks the routine to choose the twist index' }
+	'zlar1v': { 'r:below': '-1 (the reference\'s R = 0) asks the routine to choose the twist index' },
+	'dlarrv': { 'dol:below': 'DOL and DOU are compared with eigenvalue numbers; Z columns are named by them (J = DOL - 1, J = DOU) only for an eigenvalue numbered below DOL or above DOU, of which there is none at either end (the eigenvector oracle checks their base)', 'dou:above': 'DOL and DOU are compared with eigenvalue numbers; Z columns are named by them (J = DOL - 1, J = DOU) only for an eigenvalue numbered below DOL or above DOU, of which there is none at either end (the eigenvector oracle checks their base)' },
+	'zlarrv': { 'dol:below': 'DOL and DOU are compared with eigenvalue numbers; Z columns are named by them (J = DOL - 1, J = DOU) only for an eigenvalue numbered below DOL or above DOU, of which there is none at either end (the eigenvector oracle checks their base)', 'dou:above': 'DOL and DOU are compared with eigenvalue numbers; Z columns are named by them (J = DOL - 1, J = DOU) only for an eigenvalue numbered below DOL or above DOU, of which there is none at either end (the eigenvector oracle checks their base)' }
 };
 
 // Declared value range of each position-holding integer array the spec marks
@@ -669,6 +668,111 @@ function eigenOracle( nd, rec, names, ms ) {
 	return out;
 }
 
+// --- eigenvector selection oracle (DOL, DOU) -------------------------------
+
+// Smallest |<z, z_full>| between unit eigenvectors that counts as the same
+// one (a partial computation refines it to another accuracy).
+const VEC_DOT = 0.9;
+
+/**
+* DOL and DOU select, by number, the eigenvectors dlarrv and zlarrv compute,
+* so a misread base computes a neighboring eigenvector and stays inside the
+* storage (the columns DOL-1 and DOU+1 are scratch). The call with
+* `dol = dou = t` (t = 0 and M-1) must leave in column t of Z a unit vector
+* parallel to column t of the same call with `dol = 0, dou = M-1`, and no
+* such vector in the neighboring columns.
+*
+* @private
+* @returns {Array} `[ t, detail ]` for each target checked (detail null when it agreed)
+*/
+function vectorOracle( nd, rec, names, ms ) {
+	const iL = names.indexOf( 'dol' );
+	const iU = names.indexOf( 'dou' );
+	const iM = names.indexOf( 'M' );
+	const iN = names.indexOf( 'N' );
+	const iZ = names.indexOf( 'Z' );
+	if ( iL < 0 || iU < 0 || iM < 0 || iN < 0 || iZ < 0 ) {
+		return [];
+	}
+	const N = rec[ iN ].v;
+	const M = rec[ iM ].v;
+	if ( !( M >= 2 ) || !( N >= M ) ) {
+		return [];
+	}
+	const run = ( lo, hi ) => {
+		const args = rec.map( decode );
+		args[ iL ] = lo;
+		args[ iU ] = hi;
+		const info = bounded( nd, args, ms );
+		return ( typeof info === 'number' && info !== 0 ) ? null : args;
+	};
+	// Column k of Z as [ re, im ] pairs (im = 0 for real Z).
+	const col = ( args, k ) => {
+		const z = args[ iZ ];
+		const f = flat( z );
+		const c = isComplexArray( z ) ? 2 : 1;
+		const out = [];
+		for ( let i = 0; i < N; i++ ) {
+			const j = ( args[ iZ + 3 ] + ( i * args[ iZ + 1 ] ) + ( k * args[ iZ + 2 ] ) ) * c;
+			out.push( [ f[ j ], ( c === 2 ) ? f[ j + 1 ] : 0 ] );
+		}
+		return out;
+	};
+	const dot = ( x, y ) => {
+		let re = 0;
+		let im = 0;
+		for ( let i = 0; i < x.length; i++ ) {
+			re += ( x[ i ][ 0 ] * y[ i ][ 0 ] ) + ( x[ i ][ 1 ] * y[ i ][ 1 ] );
+			im += ( x[ i ][ 0 ] * y[ i ][ 1 ] ) - ( x[ i ][ 1 ] * y[ i ][ 0 ] );
+		}
+		return Math.sqrt( ( re * re ) + ( im * im ) );
+	};
+	let all;
+	try {
+		all = run( 0, M - 1 );
+	} catch ( e ) {
+		return [];
+	}
+	if ( !all ) {
+		return [];
+	}
+	const out = [];
+	for ( const t of [ 0, M - 1 ] ) {
+		const want = col( all, t );
+		if ( Math.abs( Math.sqrt( dot( want, want ) ) - 1 ) > 1e-6 ) {
+			// Not a unit eigenvector in the full computation: nothing to compare.
+			continue;
+		}
+		let one;
+		try {
+			one = run( t, t );
+		} catch ( e ) {
+			out.push( [ t, 'dol = dou = ' + t + ' threw ' + errText( e ) ] );
+			continue;
+		}
+		if ( !one ) {
+			continue;
+		}
+		// Column k holds eigenvector k: a unit vector parallel to column k of
+		// the full computation.
+		const holds = ( k ) => {
+			const x = col( one, k );
+			const nrm = Math.sqrt( dot( x, x ) );
+			const d = ( nrm > 0 ) ? dot( x, col( all, k ) ) / nrm : 0;
+			return [ Math.abs( nrm - 1 ) <= 1e-6 && d >= VEC_DOT, nrm, d ];
+		};
+		const h = holds( t );
+		if ( !h[ 0 ] ) {
+			out.push( [ t, 'dol = dou = ' + t + ' left in column ' + t + ' of Z a vector of norm ' + h[ 1 ] + ' whose |cosine| with eigenvector ' + t + ' (dol = 0, dou = M-1) is ' + h[ 2 ] ] );
+			continue;
+		}
+		// No other: a misread DOL or DOU alone widens the selection.
+		const extra = [ t - 1, t + 1 ].filter( ( k ) => k >= 0 && k < M && holds( k )[ 0 ] );
+		out.push( [ t, extra.length ? 'dol = dou = ' + t + ' also computed eigenvector ' + extra.join( ' and ' ) : null ] );
+	}
+	return out;
+}
+
 // --- module ----------------------------------------------------------------
 
 // Spread recorded calls over the whole set, capped at MAX_CALLS.
@@ -827,6 +931,15 @@ async function probeModule( dir, options ) {
 				}
 			});
 		}
+		// DOL and DOU: the eigenvector oracle.
+		if ( inputs.some( ( p ) => p.fortran === 'DOL' ) ) {
+			vectorOracle( nd, rec, names, ms ).forEach( ( r ) => {
+				probed.add( 'vec:' + ( ( r[ 0 ] === 0 ) ? 'first' : 'last' ) );
+				if ( r[ 1 ] ) {
+					find( 'dol', r[ 1 ], rec );
+				}
+			});
+		}
 		// Inputs: each end of the declared range.
 		for ( const p of inputs ) {
 			const r = rangeOf( routine, p, names );
@@ -903,6 +1016,13 @@ async function probeModule( dir, options ) {
 		[ 'first', 'last' ].forEach( ( e ) => {
 			if ( !probed.has( 'eig:' + e ) ) {
 				report.unprobed.push( 'il/iu:' + e + ' eigenvalue' );
+			}
+		});
+	}
+	if ( inputs.some( ( p ) => p.fortran === 'DOL' ) ) {
+		[ 'first', 'last' ].forEach( ( e ) => {
+			if ( !probed.has( 'vec:' + e ) ) {
+				report.unprobed.push( 'dol/dou:' + e + ' eigenvector' );
 			}
 		});
 	}

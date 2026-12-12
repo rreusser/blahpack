@@ -8,10 +8,10 @@
             number of columns.
 
         b1: integer
-            b1.
+            First row of the submatrix (0-based).
 
         bn: integer
-            bn.
+            Last row of the submatrix (0-based).
 
         lambda: number
             lambda.
@@ -64,8 +64,9 @@
         mingma: number
             mingma.
 
-        r: integer
-            r.
+        r: Int32Array
+            In/out twist index (0-based); -1 on input selects the best
+            twist. On output, the twist used.
 
         ISUPPZ: Int32Array
             input array.
@@ -110,10 +111,10 @@
             number of columns.
 
         b1: integer
-            b1.
+            First row of the submatrix (0-based).
 
         bn: integer
-            bn.
+            Last row of the submatrix (0-based).
 
         lambda: number
             lambda.
@@ -181,8 +182,9 @@
         mingma: number
             mingma.
 
-        r: integer
-            r.
+        r: Int32Array
+            In/out twist index (0-based); -1 on input selects the best
+            twist. On output, the twist used.
 
         ISUPPZ: Int32Array
             input array.

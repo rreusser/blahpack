@@ -4,7 +4,7 @@
     Parameters
     ----------
     i: number
-        `i`.
+        Index of the eigenvalue to compute (0-based: 0 or 1).
 
     D: Float64Array
         `D`.
@@ -37,7 +37,7 @@
     Parameters
     ----------
     i: number
-        `i`.
+        Index of the eigenvalue to compute (0-based: 0 or 1).
 
     D: Float64Array
         `D`.

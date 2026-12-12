@@ -22,8 +22,8 @@ interface Routine {
 	* @param strideD - stride of `D`
 	* @param E2 - `E2`
 	* @param strideE2 - stride of `E`
-	* @param ifirst - `ifirst`
-	* @param ilast - `ilast`
+	* @param ifirst - index of the first eigenvalue to refine (0-based)
+	* @param ilast - index of the last eigenvalue to refine (0-based)
 	* @param rtol - `rtol`
 	* @param offset - starting index for ``
 	* @param w - `w`
@@ -48,8 +48,8 @@ interface Routine {
 	* @param E2 - `E2`
 	* @param strideE2 - stride of `E`
 	* @param offsetE2 - starting index for `E2`
-	* @param ifirst - `ifirst`
-	* @param ilast - `ilast`
+	* @param ifirst - index of the first eigenvalue to refine (0-based)
+	* @param ilast - index of the last eigenvalue to refine (0-based)
 	* @param rtol - `rtol`
 	* @param offset - starting index for ``
 	* @param w - `w`

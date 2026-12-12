@@ -24,7 +24,7 @@ dlasyf_aa( order, uplo, j1, M, nb, A, LDA, IPIV, strideIPIV, H, LDH, WORK ) → 
 |---|---|---|
 | `order` | `Layout` | Storage layout (`'row-major'` or `'column-major'`) |
 | `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangular part of `A` is referenced (`'upper'` or `'lower'`) |
-| `j1` | `integer` | Location (1 or 2) of the first row/column of the panel within the enclosing submatrix |
+| `j1` | `integer` | 0-based location (0 or 1) of the first row/column of the panel within the enclosing submatrix |
 | `M` | `NonNegativeInteger` | Submatrix dimension |
 | `nb` | `NonNegativeInteger` | Panel width |
 | `A` | `Float64Array`<br><sub>M × M</sub> | **in/out** · Input/output matrix |
@@ -86,7 +86,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | Parameter | Type | Description |
 |---|---|---|
 | `uplo` | `MatrixTriangle` | Specifies whether the upper or lower triangular part of `A` is referenced (`'upper'` or `'lower'`) |
-| `j1` | `integer` | Location (1 or 2) of the first row/column of the panel within the enclosing submatrix |
+| `j1` | `integer` | 0-based location (0 or 1) of the first row/column of the panel within the enclosing submatrix |
 | `M` | `NonNegativeInteger` | Submatrix dimension |
 | `nb` | `NonNegativeInteger` | Panel width |
 | `A` | `Float64Array`<br><sub>M × M</sub> | **in/out** · Input/output matrix |
@@ -138,14 +138,13 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ## Notes
 
 -   `dlasyf_aa()` corresponds to the reference LAPACK routine [`DLASYF_AA`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasyf_aa.f).
--   **1-based index argument.** `j1` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 -   Implements LAPACK's `DLASYF_AA`: factorizes a panel of `M` rows or columns of a real symmetric matrix `A` using Aasen's algorithm.
 -   The panel kernel is intended to be invoked by the higher-level `dsytrf_aa` driver, which is responsible for initializing the first column of the workspace `H` to the corresponding column (or row, for `'upper'`) of `A`.
 -   `IPIV` entries are stored as 0-based row/column indices.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `IPIV` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `j1` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -164,7 +163,7 @@ const H = new Float64Array( 9 );
 const WORK = new Float64Array( 3 );
 const IPIV = new Int32Array( 3 );
 
-dlasyfAa( 'column-major', 'lower', 1, 3, 3, A, 3, IPIV, 1, H, 3, WORK );
+dlasyfAa( 'column-major', 'lower', 0, 3, 3, A, 3, IPIV, 1, H, 3, WORK );
 console.log( A );
 console.log( IPIV );
 ```

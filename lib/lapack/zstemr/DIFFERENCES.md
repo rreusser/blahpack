@@ -13,8 +13,8 @@ JS: `ISUPPZ = [0,1,0,1]`.
 
 The partitions of `IWORK` that hold `dlarre`'s `ISPLIT`, `IBLOCK` and
 `INDEXW` (`IWORK(1:3N)`) hold 0-based values too, as those modules write them.
-The scalar indices `il` and `iu` stay 1-based, as in the reference
-(ticket 0097). `INFO` keeps the reference's values.
+The scalar indices `il` and `iu` are 0-based: the reference's `IL`, `IU`
+minus 1. `INFO` keeps the reference's values.
 
 ## [ARGUMENTS] Scalars and queries
 

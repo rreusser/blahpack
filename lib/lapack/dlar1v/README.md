@@ -44,8 +44,8 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Order of the matrix |
-| `b1` | `integer` | First row of the submatrix, 1-based as in the reference (unlike `ISUPPZ`) |
-| `bn` | `integer` | Last row of the submatrix, 1-based as in the reference (unlike `ISUPPZ`) |
+| `b1` | `integer` | First row of the submatrix (0-based) |
+| `bn` | `integer` | Last row of the submatrix (0-based) |
 | `lambda` | `number` | Shift (approximate eigenvalue) |
 | `D` | `Float64Array`<br><sub>length N</sub> | Diagonal of `L*D*L^T` |
 | ↳ `strideD` | `integer` | Stride length for `D` |
@@ -63,8 +63,8 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 | `negcnt` | `Int32Array` | **out** · Output (length >= 1) |
 | `ztz` | `Float64Array` | **out** · Output (length >= 1) |
 | `mingma` | `Float64Array` | **out** · Output (length >= 1) |
-| `r` | `Int32Array` | **in/out** · In/out (length >= 1): 1-based twist index, as in the reference (unlike `ISUPPZ`, which is 0-based); if `0` on input, the routine selects the best twist |
-| `ISUPPZ` | `Int32Array`<br><sub>length 2</sub> | **out** · Output (length >= 2): 0-based support of `Z`: `ISUPPZ[0]` and `ISUPPZ[1]` are the first and last nonzero rows (the reference stores 1-based rows; unlike `ISUPPZ`, the scalars `b1`, `bn` and `r` keep the reference's 1-origin) |
+| `r` | `Int32Array` | **in/out** · In/out (length >= 1): twist index (0-based); if `-1` on input (the reference's `R = 0`), the routine selects the best twist; on output, the twist used |
+| `ISUPPZ` | `Int32Array`<br><sub>length 2</sub> | **out** · Output (length >= 2): 0-based support of `Z`: `ISUPPZ[0]` and `ISUPPZ[1]` are the first and last nonzero rows (the reference stores 1-based rows) |
 | ↳ `strideISUPPZ` | `integer` | Stride length for `ISUPPZ` |
 | `nrminv` | `Float64Array` | **out** · Output (length >= 1) |
 | `resid` | `Float64Array` | **out** · Output (length >= 1) |
@@ -135,8 +135,8 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Order of the matrix |
-| `b1` | `integer` | First row of the submatrix, 1-based as in the reference (unlike `ISUPPZ`) |
-| `bn` | `integer` | Last row of the submatrix, 1-based as in the reference (unlike `ISUPPZ`) |
+| `b1` | `integer` | First row of the submatrix (0-based) |
+| `bn` | `integer` | Last row of the submatrix (0-based) |
 | `lambda` | `number` | Shift (approximate eigenvalue) |
 | `D` | `Float64Array`<br><sub>length N</sub> | Diagonal of `L*D*L^T` |
 | ↳ `strideD` | `integer` | Stride length for `D` |
@@ -159,8 +159,8 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 | `negcnt` | `Int32Array` | **out** · Output (length >= 1): number of negative pivots, or `-1` if not requested |
 | `ztz` | `Float64Array` | **out** · Output (length >= 1): 2-norm squared of `Z` |
 | `mingma` | `Float64Array` | **out** · Output (length >= 1): minimum gamma value |
-| `r` | `Int32Array` | **in/out** · In/out (length >= 1): 1-based twist index, as in the reference (unlike `ISUPPZ`, which is 0-based); if `0` on input, the routine selects the best twist |
-| `ISUPPZ` | `Int32Array`<br><sub>length 2</sub> | **out** · Output (length >= 2): 0-based support of `Z`: `ISUPPZ[0]` and `ISUPPZ[1]` are the first and last nonzero rows (the reference stores 1-based rows; unlike `ISUPPZ`, the scalars `b1`, `bn` and `r` keep the reference's 1-origin) |
+| `r` | `Int32Array` | **in/out** · In/out (length >= 1): twist index (0-based); if `-1` on input (the reference's `R = 0`), the routine selects the best twist; on output, the twist used |
+| `ISUPPZ` | `Int32Array`<br><sub>length 2</sub> | **out** · Output (length >= 2): 0-based support of `Z`: `ISUPPZ[0]` and `ISUPPZ[1]` are the first and last nonzero rows (the reference stores 1-based rows) |
 | ↳ `strideISUPPZ` | `integer` | Stride length for `ISUPPZ` |
 | ↳ `offsetISUPPZ` | `NonNegativeInteger` | Starting index for `ISUPPZ` |
 | `nrminv` | `Float64Array` | **out** · Output (length >= 1): `1/sqrt(ztz)` |
@@ -212,18 +212,17 @@ Computes the (scaled) `r`-th column of the inverse of the submatrix in rows `b1`
 ## Notes
 
 -   `dlar1v()` corresponds to the reference LAPACK routine [`DLAR1V`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlar1v.f).
--   **1-based index arguments.** `b1`, `bn` and `r` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   This routine is a helper for `dstemr` and `dstegr`. When `lambda` is
     close to an eigenvalue of the submatrix, the returned vector is an
     unnormalized eigenvector.
--   `r` is in/out: pass `0` to let the routine pick the best twist index
-    automatically; pass a nonzero 1-based value to force that twist.
+-   `r` is in/out: pass `-1` to let the routine pick the best twist index
+    automatically; pass a 0-based value in `[0, N-1]` to force that twist.
 -   All scalar outputs (`negcnt`, `ztz`, `mingma`, `r`, `nrminv`, `resid`,
     `rqcorr`) are written to caller-supplied length-1 typed arrays.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISUPPZ` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISUPPZ` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `b1`, `bn` and `r` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -250,7 +249,7 @@ const ISUPPZ = new Int32Array( 2 );
 const negcnt = new Int32Array( 1 );
 const ztz = new Float64Array( 1 );
 const mingma = new Float64Array( 1 );
-const r = new Int32Array( 1 );
+const r = new Int32Array( [ -1 ] );
 const nrminv = new Float64Array( 1 );
 const resid = new Float64Array( 1 );
 const rqcorr = new Float64Array( 1 );
@@ -266,7 +265,7 @@ for ( i = 0; i < n - 1; i += 1 ) {
 
 const lambda = 4.0 - Math.sqrt( 3.0 );
 
-dlar1v( n, 1, n, lambda, D, 1, L, 1, LD, 1, LLD, 1, 1e-300, 0.0, Z, 1, true, negcnt, ztz, mingma, r, ISUPPZ, 1, nrminv, resid, rqcorr, WORK ); // eslint-disable-line max-len
+dlar1v( n, 0, n - 1, lambda, D, 1, L, 1, LD, 1, LLD, 1, 1e-300, 0.0, Z, 1, true, negcnt, ztz, mingma, r, ISUPPZ, 1, nrminv, resid, rqcorr, WORK ); // eslint-disable-line max-len
 
 console.log( Z ); // eslint-disable-line no-console
 console.log( 'r =', r[ 0 ], 'ztz =', ztz[ 0 ] ); // eslint-disable-line no-console

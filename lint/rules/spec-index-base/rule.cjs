@@ -43,7 +43,6 @@ var rule = {
 		'messages': {
 			'missing': '`{{name}}` is 0-based (spec base: 0; CONVENTIONS S12), but its @param does not say so: add "0-based".',
 			'oneBased': '`{{name}}` is 0-based (spec base: 0; CONVENTIONS S12), but its @param says 1-based.',
-			'pendingZero': '`{{name}}` is 1-based in the spec (listed in bin/spec-gen/index-base-pending.json, ticket 0174), but its @param calls it 0-based: the spec or the code is wrong.',
 			'notPosition': '`{{name}}` holds no positions (an integer array not in INDEX_POSITIONS, bin/spec-gen/build.cjs), but its @param calls it 0-based.',
 			'none': '`{{name}}` stores -1 where the reference stores 0 ("none"; spec none: -1; CONVENTIONS S12), but its @param does not mention -1.'
 		}
@@ -92,14 +91,6 @@ var rule = {
 						j += 1;
 					}
 					var loc = source.getLocFromIndex( start + off );
-					if ( p.base !== 0 && p.index ) {
-						// A scalar index still 1-based (bin/spec-gen/index-base-pending.json); one that mentions
-						// both bases ("1-based, unlike `ISUPPZ`, which is 0-based") is left alone.
-						if ( ZERO_RE.test( desc ) && !ONE_RE.test( desc ) ) {
-							context.report( { 'loc': loc, 'messageId': 'pendingZero', 'data': { 'name': p.name } } );
-						}
-						return;
-					}
 					if ( p.base !== 0 ) {
 						if ( ZERO_RE.test( desc ) ) {
 							var e0 = start + off + lines[ i ].length;

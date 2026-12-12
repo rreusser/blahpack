@@ -35,7 +35,7 @@ dlaed5( i, D, strideD, Z, strideZ, DELTA, strideDELTA, rho, dlam ) → Float64Ar
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i` | `integer` | Index of the eigenvalue to compute (1 or 2) |
+| `i` | `integer` | 0-based index of the eigenvalue to compute (0 or 1) |
 | `D` | `Float64Array`<br><sub>length 2</sub> | Input array of length 2 containing the original eigenvalues |
 | ↳ `strideD` | `integer` | Stride length for `D` |
 | `Z` | `Float64Array`<br><sub>length 2</sub> | Input array of length 2 containing the updating vector components |
@@ -78,7 +78,7 @@ Solves the 2-by-2 secular equation.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i` | `integer` | Index of the eigenvalue to compute (1 or 2) |
+| `i` | `integer` | 0-based index of the eigenvalue to compute (0 or 1) |
 | `D` | `Float64Array`<br><sub>length 2</sub> | Input array of length 2 containing the original eigenvalues |
 | ↳ `strideD` | `integer` | Stride length for `D` |
 | ↳ `offsetD` | `NonNegativeInteger` | Starting index for `D` |
@@ -114,7 +114,10 @@ Solves the 2-by-2 secular equation.
 ## Notes
 
 -   `dlaed5()` corresponds to the reference LAPACK routine [`DLAED5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaed5.f).
--   **1-based index argument.** `i` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `i` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -135,12 +138,12 @@ const dlam = new Float64Array( 1 );
 const rho = 0.5;
 
 // Using the standard interface (first updated eigenvalue):
-dlaed5( 1, D, 1, Z, 1, DELTA, 1, rho, dlam );
+dlaed5( 0, D, 1, Z, 1, DELTA, 1, rho, dlam );
 console.log( 'lambda1 = %d', dlam[ 0 ] );
 console.log( DELTA );
 
 // Using the strided interface (second updated eigenvalue):
-dlaed5.strided( 2, D, 1, 0, Z, 1, 0, DELTA, 1, 0, rho, dlam );
+dlaed5.strided( 1, D, 1, 0, Z, 1, 0, DELTA, 1, 0, rho, dlam );
 console.log( 'lambda2 = %d', dlam[ 0 ] );
 console.log( DELTA );
 ```

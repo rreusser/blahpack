@@ -46,7 +46,7 @@ Computes the eigenvectors of the tridiagonal matrix `T = L*D*L^T`, given `L`, `D
 |---|---|---|
 | `order` | `Layout` | Storage layout<br>One of `'row-major'`, `'column-major'`. |
 | `N` | `NonNegativeInteger` | Order of the matrix |
-| `vl` | `number` | Lower bound of the interval that contains the desired eigenvalues (`vl < vu`); with `dol = 1` and `dou = M` it bounds the left gap of the first cluster |
+| `vl` | `number` | Lower bound of the interval that contains the desired eigenvalues (`vl < vu`); with `dol = 0` and `dou = M-1` it bounds the left gap of the first cluster |
 | `vu` | `number` | Upper bound of the interval that contains the desired eigenvalues (`vl < vu`); not referenced |
 | `d` | `Float64Array`<br><sub>length N</sub> | **in/out** · On entry, the `N` diagonal elements of `D`; on exit, may be overwritten |
 | ↳ `strideD` | `integer` | Stride length for `d` |
@@ -56,11 +56,11 @@ Computes the eigenvectors of the tridiagonal matrix `T = L*D*L^T`, given `L`, `D
 | `ISPLIT` | `Int32Array`<br><sub>length N</sub> | Splitting points, 0-based: block `k` ends at row `ISPLIT[k]` (the reference stores 1-based rows) |
 | ↳ `strideISPLIT` | `integer` | Stride length for `ISPLIT` |
 | `M` | `NonNegativeInteger` | Total number of input eigenvalues |
-| `dol` | `integer` | 1-based index of the first eigenvector to compute (as in the reference); `1` for all |
-| `dou` | `integer` | 1-based index of the last eigenvector to compute (as in the reference); `M` for all |
+| `dol` | `integer` | Index (0-based) of the first eigenvector to compute; `0` for all |
+| `dou` | `integer` | Index (0-based) of the last eigenvector to compute; `M-1` for all |
 | `minrgp` | `number` | Minimum relative gap of an eigenvalue for it to be treated as a singleton |
-| `rtol1` | `number` | Relative tolerance for bisection, with respect to the gap (overridden by `4*eps` unless `dol = 1` and `dou = M`) |
-| `rtol2` | `number` | Relative tolerance for bisection, with respect to the eigenvalue (overridden by `4*eps` unless `dol = 1` and `dou = M`) |
+| `rtol1` | `number` | Relative tolerance for bisection, with respect to the gap (overridden by `4*eps` unless `dol = 0` and `dou = M-1`) |
+| `rtol2` | `number` | Relative tolerance for bisection, with respect to the eigenvalue (overridden by `4*eps` unless `dol = 0` and `dou = M-1`) |
 | `w` | `Float64Array`<br><sub>length N</sub> | **in/out** · On entry, the `M` eigenvalue approximations relative to each block's shift; on exit, the refined eigenvalues of `T` |
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | `WERR` | `Float64Array`<br><sub>length N</sub> | **in/out** · Semiwidths of the uncertainty intervals of the eigenvalues (in/out) |
@@ -73,7 +73,7 @@ Computes the eigenvectors of the tridiagonal matrix `T = L*D*L^T`, given `L`, `D
 | ↳ `strideINDEXW` | `integer` | Stride length for `INDEXW` |
 | `GERS` | `Float64Array`<br><sub>length 2 * N</sub> | The `2*N` Gerschgorin interval endpoints (`GERS[2i]`, `GERS[2i+1]` for row `i`) |
 | ↳ `strideGERS` | `integer` | Stride length for `GERS` |
-| `Z` | `Complex128Array`<br><sub>N × max(1, M)</sub> | **out** · Output: the orthonormal eigenvectors, column `i` for eigenvalue `i` (columns `dol-1` to `dou-1` when a subset is requested) |
+| `Z` | `Complex128Array`<br><sub>N × max(1, M)</sub> | **out** · Output: the orthonormal eigenvectors, column `i` for eigenvalue `i` (columns `dol` to `dou` when a subset is requested) |
 | ↳ `LDZ` | `PositiveInteger` | Leading dimension of `Z` |
 | `ISUPPZ` | `Int32Array`<br><sub>length 2 * max(1, M)</sub> | **out** · Output: 0-based support of each eigenvector: column `i` is nonzero only in rows `ISUPPZ[2i]` through `ISUPPZ[2i+1]` (the reference stores 1-based rows) |
 | ↳ `strideISUPPZ` | `integer` | Stride length for `ISUPPZ` |
@@ -144,7 +144,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Order of the matrix |
-| `vl` | `number` | Lower bound of the interval that contains the desired eigenvalues (`vl < vu`); with `dol = 1` and `dou = M` it bounds the left gap of the first cluster |
+| `vl` | `number` | Lower bound of the interval that contains the desired eigenvalues (`vl < vu`); with `dol = 0` and `dou = M-1` it bounds the left gap of the first cluster |
 | `vu` | `number` | Upper bound of the interval that contains the desired eigenvalues (`vl < vu`); not referenced |
 | `d` | `Float64Array`<br><sub>length N</sub> | **in/out** · On entry, the `N` diagonal elements of `D`; on exit, may be overwritten |
 | ↳ `strideD` | `integer` | Stride length for `d` |
@@ -157,11 +157,11 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideISPLIT` | `integer` | Stride length for `ISPLIT` |
 | ↳ `offsetISPLIT` | `NonNegativeInteger` | Starting index for `ISPLIT` |
 | `M` | `NonNegativeInteger` | Total number of input eigenvalues |
-| `dol` | `integer` | 1-based index of the first eigenvector to compute (as in the reference); `1` for all |
-| `dou` | `integer` | 1-based index of the last eigenvector to compute (as in the reference); `M` for all |
+| `dol` | `integer` | Index (0-based) of the first eigenvector to compute; `0` for all |
+| `dou` | `integer` | Index (0-based) of the last eigenvector to compute; `M-1` for all |
 | `minrgp` | `number` | Minimum relative gap of an eigenvalue for it to be treated as a singleton |
-| `rtol1` | `number` | Relative tolerance for bisection, with respect to the gap (overridden by `4*eps` unless `dol = 1` and `dou = M`) |
-| `rtol2` | `number` | Relative tolerance for bisection, with respect to the eigenvalue (overridden by `4*eps` unless `dol = 1` and `dou = M`) |
+| `rtol1` | `number` | Relative tolerance for bisection, with respect to the gap (overridden by `4*eps` unless `dol = 0` and `dou = M-1`) |
+| `rtol2` | `number` | Relative tolerance for bisection, with respect to the eigenvalue (overridden by `4*eps` unless `dol = 0` and `dou = M-1`) |
 | `w` | `Float64Array`<br><sub>length N</sub> | **in/out** · On entry, the `M` eigenvalue approximations relative to each block's shift; on exit, the refined eigenvalues of `T` |
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | ↳ `offsetW` | `NonNegativeInteger` | Starting index for `w` |
@@ -180,7 +180,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `GERS` | `Float64Array`<br><sub>length 2 * N</sub> | The `2*N` Gerschgorin interval endpoints (`GERS[2i]`, `GERS[2i+1]` for row `i`) |
 | ↳ `strideGERS` | `integer` | Stride length for `GERS` |
 | ↳ `offsetGERS` | `NonNegativeInteger` | Starting index for `GERS` |
-| `Z` | `Complex128Array`<br><sub>N × max(1, M)</sub> | **out** · Output: the orthonormal eigenvectors, column `i` for eigenvalue `i` (columns `dol-1` to `dou-1` when a subset is requested) |
+| `Z` | `Complex128Array`<br><sub>N × max(1, M)</sub> | **out** · Output: the orthonormal eigenvectors, column `i` for eigenvalue `i` (columns `dol` to `dou` when a subset is requested) |
 | ↳ `strideZ1` | `integer` | Stride of the first dimension of `Z` |
 | ↳ `strideZ2` | `integer` | Stride of the second dimension of `Z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `Z` |
@@ -250,15 +250,14 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zlarrv()` corresponds to the reference LAPACK routine [`ZLARRV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zlarrv.f).
--   **1-based index arguments.** `dol` and `dou` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   The inputs are the outputs of `dlarre`: the representation of each block in `d` and `l` (with the block's shift in `l` at the block's last row), and eigenvalue approximations `w` relative to that shift. On exit `w` holds the eigenvalues of `T`.
 -   The eigenvectors are real; they are returned in a `Complex128Array` with zero imaginary parts (the back-transformation step of `zstemr`).
--   `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices (the reference stores 1-based ones); `dol` and `dou` stay 1-based eigenvalue indices, as in the reference.
+-   `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices (the reference stores 1-based ones); so are the eigenvalue indices `dol` and `dou`.
 -   `d` and `l` are overwritten when the representation tree has more than one level.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices where the reference's are 1-based (one less than the reference's values). `dol` and `dou` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -285,7 +284,7 @@ const GERS = new Float64Array( [ 0.5, 1.5, 2.5, 3.5 ] );
 const Z = new Complex128Array( 4 );
 const ISUPPZ = new Int32Array( 4 );
 
-const info = zlarrv( 'column-major', 2, 0.5, 3.5, d, 1, l, 1, 2.2250738585072014e-308, ISPLIT, 1, 2, 1, 2, 1.0e-3, 1.4901161193847656e-8, 7.450580596923828e-11, w, 1, WERR, 1, WGAP, 1, IBLOCK, 1, INDEXW, 1, GERS, 1, Z, 2, ISUPPZ, 1, null, null ); // eslint-disable-line max-len
+const info = zlarrv( 'column-major', 2, 0.5, 3.5, d, 1, l, 1, 2.2250738585072014e-308, ISPLIT, 1, 2, 0, 1, 1.0e-3, 1.4901161193847656e-8, 7.450580596923828e-11, w, 1, WERR, 1, WGAP, 1, IBLOCK, 1, INDEXW, 1, GERS, 1, Z, 2, ISUPPZ, 1, null, null ); // eslint-disable-line max-len
 
 console.log( info ); // eslint-disable-line no-console
 console.log( new Float64Array( Z.buffer ) ); // eslint-disable-line no-console

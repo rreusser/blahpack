@@ -28,8 +28,8 @@ interface Routine {
 	* @param strideL - stride length for `l`
 	* @param LD - leading dimension of ``
 	* @param strideLD - stride length for `LD`
-	* @param clstrt - clstrt
-	* @param clend - clend
+	* @param clstrt - first index of the cluster (0-based)
+	* @param clend - last index of the cluster (0-based)
 	* @param w - input array
 	* @param strideW - stride length for `w`
 	* @param WGAP - input array
@@ -63,8 +63,8 @@ interface Routine {
 	* @param LD - input array
 	* @param strideLD - stride length for `LD`
 	* @param offsetLD - starting index for `LD`
-	* @param clstrt - clstrt
-	* @param clend - clend
+	* @param clstrt - first index of the cluster (0-based)
+	* @param clend - last index of the cluster (0-based)
 	* @param w - input array
 	* @param strideW - stride length for `w`
 	* @param offsetW - starting index for `W`

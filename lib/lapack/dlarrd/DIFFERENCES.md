@@ -38,4 +38,4 @@ JS: `ISPLIT = [2,5]`, `IBLOCK = [0,0,0,1,1,1]`, `INDEXW = [0,1,2,0,1,2]`.
   `INFO = IINFO` as soon as `dlaebz` reports one, before storing any, so no
   negative `IBLOCK` reaches the output and none is defined here.
 - `INFO` keeps the reference's meaning. The scalar index arguments `il` and
-  `iu` stay 1-based, as in the reference (ticket 0097).
+  `iu` are 0-based: the reference's `IL`, `IU` minus 1.

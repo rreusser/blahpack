@@ -62,6 +62,20 @@ an entry: [docs/changelog.md](docs/changelog.md).
   `dstevx`, `dstevr`, `dsygvx`, `dspgvx`, `dsbgvx` drivers and their
   Hermitian counterparts (`zheevx`, `zheevr`, `zhpevx`, `zhbevx`, `zhegvx`,
   `zhpgvx`, `zhbgvx`), and `dlarre` and `dlarrd`.
+- **Breaking:** the remaining routines with 1-based index arguments take
+  them 0-based; subtract 1 from each in existing calls (and add 1 to a
+  returned one to read it as the reference's). Every index in the library is
+  now 0-based.
+  - `dlasq3`–`dlasq6` take `i0` and `n0` (and `dlasq4` `n0in`) 0-based;
+    `dlasq3` returns `n0` 0-based.
+  - `dlaneg` takes `r`, `dlarrb` `ifirst`, `ilast` and `twist`, `dlarrj`
+    `ifirst` and `ilast`, `dlarrk` `iw`, and `dlarrf` `clstrt` and `clend`
+    0-based. A `twist` outside `[0, N-1]` (such as `-1`) selects `N-1`.
+  - `dlar1v`, `zlar1v` take `b1` and `bn` 0-based, and take and return the
+    twist index `r` 0-based.
+  - `dlarrv`, `zlarrv` take `dol` and `dou` 0-based.
+  - `dlaed5`, `dlasd5` take `i` as 0 or 1 (it was 1 or 2), and `dlasyf_aa`,
+    `zlasyf_aa` take `j1` as 0 or 1.
 - **Breaking:** `dlasq5`: `tau` is now an in/out `Float64Array` of length 1,
   as in the reference, where it was a number. The routine sets `tau[ 0 ]`
   to 0 when the shift is negligible.
@@ -147,16 +161,6 @@ an entry: [docs/changelog.md](docs/changelog.md).
   - The ndarray forms allocate an index output whose "none" is `-1`
     (`IFAIL`, `IFAILL`, `IFAILR`, `IN`) filled with `-1`, so entries the
     routine does not write do not read as position 0.
-
-### Deprecated
-
-- 1-based scalar index arguments, in 17 routines: `i0`/`n0` (`dlasq3`–
-  `dlasq6`), the MRRR internals (`dlarrb`, `dlarrv`, `dlar1v`, …), `I` in
-  `dlaed5` and `dlasd5`, and `J1` in `dlasyf_aa` and `zlasyf_aa`. A future release
-  makes every index 0-based, as the index arrays (`IPIV`, …) already are;
-  each module's README lists the arguments still 1-based. `info` is a
-  status code, not an index: it keeps the reference's values, and a
-  position it reports stays 1-based.
 
 ### Fixed
 

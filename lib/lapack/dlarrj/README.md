@@ -37,8 +37,8 @@ dlarrj(
 | ↳ `strideD` | `integer` | Stride length for `d` |
 | `E2` | `Float64Array`<br><sub>length N - 1</sub> | Squares of the subdiagonal elements of T, length N-1 |
 | ↳ `strideE2` | `integer` | Stride length for `E2` |
-| `ifirst` | `integer` | Index of the first eigenvalue to be computed (1-based) |
-| `ilast` | `integer` | Index of the last eigenvalue to be computed (1-based) |
+| `ifirst` | `integer` | Index of the first eigenvalue to be computed (0-based) |
+| `ilast` | `integer` | Index of the last eigenvalue to be computed (0-based) |
 | `rtol` | `number` | Tolerance for convergence of bisection intervals |
 | `offset` | `integer` | Offset for the arrays w and WERR |
 | `w` | `Float64Array`<br><sub>length N</sub> | **in/out** · Eigenvalue approximations (in/out), length N |
@@ -100,10 +100,10 @@ Refine eigenvalue approximations using bisection given initial intervals.
 | `E2` | `Float64Array`<br><sub>length N - 1</sub> | Input array |
 | ↳ `strideE2` | `integer` | Stride length for `E2` |
 | ↳ `offsetE2` | `NonNegativeInteger` | Starting index for `E2` |
-| `ifirst` | `integer` | The index of the first eigenvalue to be computed. |
-| `ilast` | `integer` | The index of the last eigenvalue to be computed. |
+| `ifirst` | `integer` | The index of the first eigenvalue to be computed (0-based) |
+| `ilast` | `integer` | The index of the last eigenvalue to be computed (0-based) |
 | `rtol` | `number` | Tolerance for the convergence of the bisection intervals. |
-| `offset` | `integer` | Offset for the arrays W and WERR, i.e., the IFIRST-OFFSET through ILAST-OFFSET elements of these arrays are to be used. |
+| `offset` | `integer` | Offset for the arrays W and WERR, i.e., the elements `ifirst-offset` through `ilast-offset` (0-based) of these arrays are used |
 | `w` | `Float64Array`<br><sub>length N</sub> | **in/out** · Input array |
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | ↳ `offsetW` | `NonNegativeInteger` | Starting index for `w` |
@@ -161,7 +161,10 @@ Error flag.
 ## Notes
 
 -   `dlarrj()` corresponds to the reference LAPACK routine [`DLARRJ`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrj.f).
--   **1-based index arguments.** `ifirst` and `ilast` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ifirst` and `ilast` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -186,13 +189,13 @@ const WORK = new Float64Array( 2 * N );
 const IWORK = new Int32Array( 2 * N );
 
 // Using the standard interface:
-let info = dlarrj( N, d, 1, E2, 1, 1, N, 1.0e-14, 0, w, 1, WERR, 1, WORK, IWORK, PIVMIN, SPDIAM );
+let info = dlarrj( N, d, 1, E2, 1, 0, N - 1, 1.0e-14, 0, w, 1, WERR, 1, WORK, IWORK, PIVMIN, SPDIAM );
 console.log( info, w, WERR ); // eslint-disable-line no-console
 
 // Using the strided interface:
 w = new Float64Array( [ 0.6, 2.0, 3.4 ] );
 WERR = new Float64Array( [ 0.1, 0.1, 0.1 ] );
-info = dlarrj.strided( N, d, 1, 0, E2, 1, 0, 1, N, 1.0e-14, 0, w, 1, 0, WERR, 1, 0, WORK, 1, 0, IWORK, 1, 0, PIVMIN, SPDIAM );
+info = dlarrj.strided( N, d, 1, 0, E2, 1, 0, 0, N - 1, 1.0e-14, 0, w, 1, 0, WERR, 1, 0, WORK, 1, 0, IWORK, 1, 0, PIVMIN, SPDIAM );
 console.log( info, w, WERR ); // eslint-disable-line no-console
 ```
 

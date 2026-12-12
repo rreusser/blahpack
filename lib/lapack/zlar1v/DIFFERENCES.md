@@ -8,11 +8,15 @@
 
 No entry means "none", so there is no -1 sentinel.
 
-Example: `N = 5`, `b1 = 1`, `bn = 5`, twist `r = 3`, and a `gaptol` large
-enough to truncate both sweeps at the twist. Reference: `ISUPPZ = 3 3`.
-JS: `ISUPPZ = [2,2]`. With no truncation, reference `ISUPPZ = b1 bn = 1 5`,
-JS `ISUPPZ = [0,4]`.
+The scalar indices are 0-based too:
 
-The scalar index arguments `b1`, `bn` and the in/out twist index `r` stay
-1-based, as in the reference (ticket 0097), so `ISUPPZ[0] >= b1 - 1` and
-`ISUPPZ[1] <= bn - 1`. `zlar1v` returns no `INFO`.
+| Scalar | Reference (Fortran) | JS |
+|---|---|---|
+| `b1`, `bn` (input) | 1-based first and last rows of the submatrix | 0-based |
+| `r` (in/out) | 1-based twist index; `R = 0` on input selects it | 0-based twist index; `r = -1` on input selects it |
+
+Example: `N = 5`, rows 1 to 5 (JS `b1 = 0`, `bn = 4`), twist `R = 3`
+(JS `r = 2`), and a `gaptol` large enough to truncate both sweeps at the
+twist. Reference: `ISUPPZ = 3 3`, `R = 3`. JS: `ISUPPZ = [2,2]`, `r = 2`.
+With no truncation, reference `ISUPPZ = B1 BN = 1 5`, JS
+`ISUPPZ = [b1,bn] = [0,4]`. `zlar1v` returns no `INFO`.

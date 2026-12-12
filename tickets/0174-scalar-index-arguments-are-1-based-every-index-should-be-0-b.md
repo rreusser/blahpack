@@ -1,9 +1,10 @@
 ---
 id: 0174
 title: Scalar index arguments are 1-based; every index should be 0-based
-status: open
+status: resolved
 area: specs
 opened: 2026-12-11
+resolved: 2026-12-12
 ---
 
 ## Problem
@@ -79,7 +80,9 @@ The spec classifies some of these inconsistently: IHI is a `dim` in dlaqr0/dlaqr
 **Selected-eigenvalue group, `il`/`iu` (done):** dstebz, dlarrd, dlarre, dstemr, zstemr, dsyevx, dsyevr, dspevx, dsbevx, dstevx, dstevr, dsygvx, dspgvx, dsbgvx, zheevx, zheevr, zhpevx, zhbevx, zhegvx, zhpgvx, zhbgvx.
 - dstebz and dlarrd convert at entry; the drivers, dlarre and dstemr/zstemr compare 0-based values directly (`il === 0 && iu === N - 1`) and forward `il`/`iu` unchanged.
 
-**Left:** 32 arguments in 17 routines (`node bin/index-base.mjs`). Convert one family per PR. (The Unreleased CHANGELOG entries from ticket 0097 for dhgeqz, dtgex2, ztgex2 and dlaqr5 are rewritten: those routines are 0-based again, as in the last release.)
+**Last group (done):** dlasq3–dlasq6 (`i0`, `n0`, `n0in`; caller dlasq2), dlaneg (`r`), dlarrb (`ifirst`, `ilast`, `twist`; a twist outside [0, N-1] selects N-1), dlarrj, dlarrk, dlarrf, dlar1v/zlar1v (`b1`, `bn`, in/out twist `r`; -1 on input means "choose"), dlarrv/zlarrv (`dol`, `dou`), dlaed5/dlasd5 (`i`), dlasyf_aa/zlasyf_aa (`j1`; callers dsytrf_aa/zsytrf_aa). The IWORK twist slots inside dlarrv/zlarrv are workspace and keep the reference's 1-based values, converted around each dlar1v call.
+
+**Left:** none. `node bin/index-base.mjs --check` reports all 211 scalar index arguments 0-based, and rejects any new entry in `bin/spec-gen/index-base-pending.json`.
 
 ## Reproduce
 
@@ -87,3 +90,7 @@ The spec classifies some of these inconsistently: IHI is a `dim` in dlaqr0/dlaqr
 grep -n "scalar index arguments stay 1-based" CONVENTIONS.md
 node bin/twin-index-base.mjs   # twins agree, but on base 1, not 0
 ```
+
+## Resolution
+
+Every scalar index argument is 0-based (the last group, the dqds and MRRR kernels, dlaed5, dlasd5 and dlasyf_aa, in branch zero-based-rest). bin/index-base.mjs --check, a CI gate, fails if a scalar index argument is 1-based: the pending list is empty and may not gain entries.

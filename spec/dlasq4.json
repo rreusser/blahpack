@@ -15,7 +15,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "First index."
 		},
 		{
@@ -26,7 +26,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "Last index."
 		},
 		{
@@ -41,7 +41,7 @@
 			],
 			"length": {
 				"fortran": "4*N0",
-				"js": "4 * n0"
+				"js": "4 * ( n0 + 1 )"
 			},
 			"reference": "Z holds the qd array."
 		},
@@ -62,7 +62,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "The value of `N0` at start of EIGTEST."
 		},
 		{

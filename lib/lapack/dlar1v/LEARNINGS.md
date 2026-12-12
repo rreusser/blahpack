@@ -7,7 +7,7 @@
   scaffold-generated base.js signature passed each scalar as a plain `number`,
   which does not match the Fortran in/out semantics. Convention followed here:
   each scalar output is a length-1 `Float64Array` or `Int32Array`, written
-  via `arr[ 0 ] = value` inside `base.js`. `r` is in/out (0 = auto-select).
+  via `arr[ 0 ] = value` inside `base.js`. `r` is in/out (-1 = auto-select, the reference's 0).
 
 ## Twist selection is FP-fragile
 

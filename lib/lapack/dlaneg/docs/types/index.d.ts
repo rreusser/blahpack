@@ -28,7 +28,7 @@ interface Routine {
 	* @param strideLLD - stride length for `LLD`
 	* @param sigma - sigma
 	* @param pivmin - pivmin
-	* @param r - r
+	* @param r - twist index (0-based)
 	* @returns result
 	*/
 	( N: number, d: Float64Array, strideD: number, LLD: Float64Array, strideLLD: number, sigma: number, pivmin: number, r: number ): Float64Array;
@@ -45,7 +45,7 @@ interface Routine {
 	* @param offsetLLD - starting index for `LLD`
 	* @param sigma - sigma
 	* @param pivmin - pivmin
-	* @param r - r
+	* @param r - twist index (0-based)
 	* @returns result
 	*/
 	strided( N: number, d: Float64Array, strideD: number, offsetD: number, LLD: Float64Array, strideLLD: number, offsetLLD: number, sigma: number, pivmin: number, r: number ): Float64Array;

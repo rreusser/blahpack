@@ -16,7 +16,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "The index of the eigenvalue to be computed. $I = 1$ or $I = 2$."
 		},
 		{

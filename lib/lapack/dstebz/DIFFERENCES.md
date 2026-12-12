@@ -24,7 +24,7 @@ normal exit).
   `IBLOCK = [0, 0, 1, 1, 1]`, `ISPLIT = [1, 4]`.
 - `dstein` and `zstein` take these 0-based arrays as they are.
 - `INFO` keeps the reference's meaning. The scalar index arguments `il` and `iu`
-  (`range = 'index'`) stay 1-based (ticket 0097).
+  (`range = 'index'`) are 0-based: the reference's `IL`, `IU` minus 1.
 
 ## [SAFETY] base.js — no write before IBLOCK in the index-range discard
 

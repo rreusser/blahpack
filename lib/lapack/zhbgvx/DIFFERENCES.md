@@ -18,4 +18,4 @@ reference's "none" value 0 becomes -1. Its values come from `zstein`.
   `INFO = 1`, `IFAIL = 2 0 0 0`; JS `info = 1`, `IFAIL = [1, -1, -1, -1]`.
 - For `N = 1` the reference does not write `IFAIL`, and neither does the JS.
 - `INFO` keeps the reference's meaning (`1..N`: that many eigenvectors failed; `> N`: `B` is not positive definite). The scalar index arguments `il` and `iu`
-  (`range = 'index'`) stay 1-based (ticket 0097).
+  (`range = 'index'`) are 0-based: the reference's `IL`, `IU` minus 1.

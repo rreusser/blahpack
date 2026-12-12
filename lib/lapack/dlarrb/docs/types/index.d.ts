@@ -26,8 +26,8 @@ interface Routine {
 	* @param strideD - stride length for `d`
 	* @param LLD - input array
 	* @param strideLLD - stride length for `LLD`
-	* @param ifirst - ifirst
-	* @param ilast - ilast
+	* @param ifirst - index of the first eigenvalue to refine (0-based)
+	* @param ilast - index of the last eigenvalue to refine (0-based)
 	* @param rtol1 - rtol1
 	* @param rtol2 - rtol2
 	* @param offset - offset
@@ -44,7 +44,7 @@ interface Routine {
 	* @param offsetIWORK - starting index for `IWORK`
 	* @param pivmin - pivmin
 	* @param spdiam - spdiam
-	* @param twist - twist
+	* @param twist - twist index (0-based); a value outside `[0,N-1]` selects `N-1`
 	* @returns result
 	*/
 	( N: number, d: Float64Array, strideD: number, LLD: Float64Array, strideLLD: number, ifirst: number, ilast: number, rtol1: number, rtol2: number, offset: number, w: Float64Array, strideW: number, WGAP: Float64Array, strideWGAP: number, WERR: Float64Array, strideWERR: number, WORK: Float64Array, strideWORK: number, IWORK: Int32Array, strideIWORK: number, offsetIWORK: number, pivmin: number, spdiam: number, twist: number ): Float64Array;
@@ -59,8 +59,8 @@ interface Routine {
 	* @param LLD - input array
 	* @param strideLLD - stride length for `LLD`
 	* @param offsetLLD - starting index for `LLD`
-	* @param ifirst - ifirst
-	* @param ilast - ilast
+	* @param ifirst - index of the first eigenvalue to refine (0-based)
+	* @param ilast - index of the last eigenvalue to refine (0-based)
 	* @param rtol1 - rtol1
 	* @param rtol2 - rtol2
 	* @param offset - starting index for ``
@@ -81,7 +81,7 @@ interface Routine {
 	* @param offsetIWORK - starting index for `IWORK`
 	* @param pivmin - pivmin
 	* @param spdiam - spdiam
-	* @param twist - twist
+	* @param twist - twist index (0-based); a value outside `[0,N-1]` selects `N-1`
 	* @returns result
 	*/
 	strided( N: number, d: Float64Array, strideD: number, offsetD: number, LLD: Float64Array, strideLLD: number, offsetLLD: number, ifirst: number, ilast: number, rtol1: number, rtol2: number, offset: number, w: Float64Array, strideW: number, offsetW: number, WGAP: Float64Array, strideWGAP: number, offsetWGAP: number, WERR: Float64Array, strideWERR: number, offsetWERR: number, WORK: Float64Array, strideWORK: number, offsetWORK: number, IWORK: Int32Array, strideIWORK: number, offsetIWORK: number, pivmin: number, spdiam: number, twist: number ): Float64Array;

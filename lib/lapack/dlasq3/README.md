@@ -51,9 +51,9 @@ dlasq3(
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i0` | `integer` | First index (1-based) |
-| `n0` | `Int32Array` | **in/out** · Input/output (length-1 array): last index (1-based) |
-| `z` | `Float64Array`<br><sub>length 4 * n0</sub> | **in/out** · Input array |
+| `i0` | `integer` | First index (0-based) |
+| `n0` | `Int32Array` | **in/out** · Input/output (length-1 array): last index (0-based) |
+| `z` | `Float64Array`<br><sub>length 4 * (n0 + 1)</sub> | **in/out** · Input array |
 | ↳ `strideZ` | `integer` | `z` stride length |
 | `pp` | `Int32Array` | **in/out** · Input/output (length-1 array): ping-pong flag (0, 1, or 2) |
 | `dmin` | `Float64Array` | **out** · Input/output (length-1 array): minimum value of d |
@@ -126,9 +126,9 @@ dlasq3.strided(
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i0` | `integer` | First index (1-based) |
-| `n0` | `Int32Array` | **in/out** · Input/output (length-1 array): last index (1-based) |
-| `z` | `Float64Array`<br><sub>length 4 * n0</sub> | **in/out** · Qd array |
+| `i0` | `integer` | First index (0-based) |
+| `n0` | `Int32Array` | **in/out** · Input/output (length-1 array): last index (0-based) |
+| `z` | `Float64Array`<br><sub>length 4 * (n0 + 1)</sub> | **in/out** · Qd array |
 | ↳ `strideZ` | `integer` | Stride length for `z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `z` |
 | `pp` | `Int32Array` | **in/out** · Input/output (length-1 array): ping-pong flag (0, 1, or 2) |
@@ -180,7 +180,10 @@ dlasq3.strided(
 ## Notes
 
 -   `dlasq3()` corresponds to the reference LAPACK routine [`DLASQ3`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasq3.f).
--   **1-based index arguments.** `i0` and `n0` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `i0` and `n0` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -214,7 +217,7 @@ const g = new Float64Array( 1 );
 const tau = new Float64Array( 1 );
 
 z = new Float64Array( [ 4.0, 1.0, 4.0, 1.0, 3.0, 0.5, 3.0, 0.5, 2.0, 0.3, 2.0, 0.3, 1.0, 0.0, 1.0, 0.0 ] );
-n0[ 0 ] = 4;
+n0[ 0 ] = 3;
 pp[ 0 ] = 0;
 dmin[ 0 ] = 1.0;
 sigma[ 0 ] = 0.0;
@@ -233,7 +236,7 @@ g[ 0 ] = 0.0;
 tau[ 0 ] = 0.0;
 
 // Using the standard interface:
-dlasq3( 1, n0, z, 1, pp, dmin, sigma, desig, qmax, nfail, iter, ndiv, true, ttype, dmin1, dmin2, dn, dn1, dn2, g, tau );
+dlasq3( 0, n0, z, 1, pp, dmin, sigma, desig, qmax, nfail, iter, ndiv, true, ttype, dmin1, dmin2, dn, dn1, dn2, g, tau );
 let out = {
 	'n0': n0[ 0 ],
 	'pp': pp[ 0 ],
@@ -258,7 +261,7 @@ console.log( out );
 
 // Using the strided interface:
 z = new Float64Array( [ 4.0, 1.0, 4.0, 1.0, 3.0, 0.5, 3.0, 0.5, 2.0, 0.3, 2.0, 0.3, 1.0, 0.0, 1.0, 0.0 ] );
-n0[ 0 ] = 4;
+n0[ 0 ] = 3;
 pp[ 0 ] = 0;
 dmin[ 0 ] = 1.0;
 sigma[ 0 ] = 0.0;
@@ -275,7 +278,7 @@ dn1[ 0 ] = 2.0;
 dn2[ 0 ] = 3.0;
 g[ 0 ] = 0.0;
 tau[ 0 ] = 0.0;
-dlasq3.strided( 1, n0, z, 1, 0, pp, dmin, sigma, desig, qmax, nfail, iter, ndiv, true, ttype, dmin1, dmin2, dn, dn1, dn2, g, tau );
+dlasq3.strided( 0, n0, z, 1, 0, pp, dmin, sigma, desig, qmax, nfail, iter, ndiv, true, ttype, dmin1, dmin2, dn, dn1, dn2, g, tau );
 out = {
 	'n0': n0[ 0 ],
 	'pp': pp[ 0 ],

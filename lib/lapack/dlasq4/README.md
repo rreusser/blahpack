@@ -30,12 +30,12 @@ dlasq4(
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i0` | `integer` | First index (1-based) |
-| `n0` | `NonNegativeInteger` | Last index (1-based) |
-| `z` | `Float64Array`<br><sub>length 4 * n0</sub> | Input array |
+| `i0` | `integer` | First index (0-based) |
+| `n0` | `NonNegativeInteger` | Last index (0-based) |
+| `z` | `Float64Array`<br><sub>length 4 * (n0 + 1)</sub> | Input array |
 | ↳ `strideZ` | `integer` | `z` stride length |
 | `pp` | `integer` | Ping-pong flag (0 or 1) |
-| `n0in` | `integer` | Value of n0 at start of eigtest |
+| `n0in` | `integer` | Value of n0 at start of eigtest (0-based) |
 | `dmin` | `number` | Minimum value of d |
 | `dmin1` | `number` | Minimum value of d, excluding d(n0) |
 | `dmin2` | `number` | Minimum value of d, excluding d(n0) and d(n0-1) |
@@ -86,13 +86,13 @@ dlasq4.strided(
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i0` | `integer` | First index (1-based) |
-| `n0` | `NonNegativeInteger` | Last index (1-based) |
-| `z` | `Float64Array`<br><sub>length 4 * n0</sub> | Qd array |
+| `i0` | `integer` | First index (0-based) |
+| `n0` | `NonNegativeInteger` | Last index (0-based) |
+| `z` | `Float64Array`<br><sub>length 4 * (n0 + 1)</sub> | Qd array |
 | ↳ `strideZ` | `integer` | Stride length for `z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `z` |
 | `pp` | `integer` | Ping-pong flag (0 or 1) |
-| `n0in` | `integer` | Value of n0 at start of eigtest |
+| `n0in` | `integer` | Value of n0 at start of eigtest (0-based) |
 | `dmin` | `number` | Minimum value of d |
 | `dmin1` | `number` | Minimum value of d, excluding d(n0) |
 | `dmin2` | `number` | Minimum value of d, excluding d(n0) and d(n0-1) |
@@ -141,11 +141,11 @@ for `null`.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i0` | `integer` | First index (1-based) |
-| `n0` | `NonNegativeInteger` | Last index (1-based) |
-| `z` | `float64ndarray`<br><sub>length 4 * n0</sub> | Input array |
+| `i0` | `integer` | First index (0-based) |
+| `n0` | `NonNegativeInteger` | Last index (0-based) |
+| `z` | `float64ndarray`<br><sub>length 4 * (n0 + 1)</sub> | Input array |
 | `pp` | `integer` | Ping-pong flag (0 or 1) |
-| `n0in` | `integer` | Value of n0 at start of eigtest |
+| `n0in` | `integer` | Value of n0 at start of eigtest (0-based) |
 | `dmin` | `number` | Minimum value of d |
 | `dmin1` | `number` | Minimum value of d, excluding d(n0) |
 | `dmin2` | `number` | Minimum value of d, excluding d(n0) and d(n0-1) |
@@ -188,7 +188,10 @@ for `null`.
 ## Notes
 
 -   `dlasq4()` corresponds to the reference LAPACK routine [`DLASQ4`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasq4.f).
--   **1-based index arguments.** `i0`, `n0` and `n0in` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `i0`, `n0` and `n0in` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -212,7 +215,7 @@ ttype[ 0 ] = 0;
 g[ 0 ] = 0.0;
 
 // Using the standard interface:
-dlasq4( 1, 4, z, 1, 0, 4, 1.0, 2.0, 3.0, 1.0, 2.0, 3.0, tau, ttype, g );
+dlasq4( 0, 3, z, 1, 0, 3, 1.0, 2.0, 3.0, 1.0, 2.0, 3.0, tau, ttype, g );
 let out = {
 	'tau': tau[ 0 ],
 	'ttype': ttype[ 0 ],
@@ -224,7 +227,7 @@ console.log( out );
 tau[ 0 ] = 0.0;
 ttype[ 0 ] = 0;
 g[ 0 ] = 0.0;
-dlasq4.strided( 1, 4, z, 1, 0, 0, 4, 1.0, 2.0, 3.0, 1.0, 2.0, 3.0, tau, ttype, g );
+dlasq4.strided( 0, 3, z, 1, 0, 0, 3, 1.0, 2.0, 3.0, 1.0, 2.0, 3.0, tau, ttype, g );
 out = {
 	'tau': tau[ 0 ],
 	'ttype': ttype[ 0 ],

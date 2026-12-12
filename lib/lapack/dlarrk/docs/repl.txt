@@ -8,7 +8,7 @@
             number of columns.
 
         iw: integer
-            iw.
+            index of the eigenvalue to compute (0-based).
 
         gl: number
             gl.
@@ -59,7 +59,7 @@
             number of columns.
 
         iw: integer
-            iw.
+            index of the eigenvalue to compute (0-based).
 
         gl: number
             gl.

@@ -16,16 +16,16 @@ Fixture files are generated from the reference Fortran for exactly the cases a r
 - 462 of them are quick returns (`n_zero`, `m0`, ...), usually tested at N=0 with hardcoded expectations instead of the fixture. The other 368, in 112 modules, include the condition estimators (`dtbcon` had 14 of 16 unused, `ztbcon`, `zgecon`, `dgecon`, ...), the pivot-growth routines (`*la_*rpvgrw`), `ztrmm`, `dlaqr4`'s `30x30 partial ilo=5 ihi=25` and `zlatrs`'s careful-scaling cases.
 - Many "unused" cases are tested against literals copied from the fixture (`ddot`'s `basic` asserts 70). The tool does not count those: the literal does not follow the fixture when it is regenerated.
 - Tests now cover every case of `dtbcon`, `dtpcon`, `dtrcon`, `dtbsv`, `ztrmm`, `zhpcon`, `zspcon`, `dspcon` and `dppcon` (PR #161), and of `ztbcon`, `ztpcon`, `zppcon`, `dgecon`, `zlatrs`, `dla_gerpvgrw`, `zla_gerpvgrw`, `dla_gbrpvgrw`, `zla_gbrpvgrw` and `zla_porpvgrw` (PR #162), and of `dla_porpvgrw`, `dlasq5`, `dlasq6`, `dpocon`, `dtrmm`, `dgetri`, `dlacn2`, `dlar1v`, `dsyrfs` and `dsprfs`. All matched the reference; no bug turned up. `zlatrs`'s careful-scaling tests had asserted only `info` and `scale <= 1e-100`; they now check `scale` and `x`.
-- The rest, 574 cases in 352 modules, is listed in `test/fixture-use.baseline.json`. CI (`fixture-use`, on changed modules) fails on an unused case the baseline does not list and on a baseline entry that is now used, so the list only shrinks.
+- The rest, 574 cases in 352 modules, is listed by `node bin/fixture-use.mjs --all`. CI (`fixture-use`) runs on the modules a PR changes and fails on any unused case, so a PR that touches one of these modules clears it first (the same shape as the coverage floor, ticket 0069). There is no baseline file: CONVENTIONS forbids allowlists (`lint:escape-hatches`), and an earlier `test/fixture-use.baseline.json` was removed for that reason.
 - `dlaein` (earlier evidence) is clean now, and `dlaqr4`'s `40x40_wantt_wantz` and `80x80_wantt_wantz` are loaded.
 
 ## Reproduce
 
 ```bash
 node bin/fixture-use.mjs dgecon ztbcon zlatrs
-node -e 'const b=require("./test/fixture-use.baseline.json");console.log(Object.keys(b).length)'
+node bin/fixture-use.mjs --all | tail -1
 ```
 
 ## Done when
 
-`test/fixture-use.baseline.json` is empty (`{}`), and `fixture-use` runs over every module rather than only the changed ones.
+`node bin/fixture-use.mjs --all --check` passes, and CI runs it over every module rather than only the changed ones.

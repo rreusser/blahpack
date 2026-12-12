@@ -336,7 +336,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Every changed module's tests use each reference case it has (test/fixture-use.baseline.json lists the backlog)
+      - name: Every changed module's tests use each reference case it has
         run: node bin/fixture-use.mjs --changed --check
 
   conformance:

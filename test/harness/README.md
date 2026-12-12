@@ -188,12 +188,12 @@ not count. A case is used through the JSONL or through a per-module copy
   that copies a case the tests read from the JSONL.
 
 A test that checks a case against literals copied from the fixture does not
-count: the literal goes stale when the fixture is regenerated. The backlog
-when the check was added (828 cases in 379 modules, about half of them
-quick returns such as `n_zero`) is listed in `test/fixture-use.baseline.json`.
-`--check` fails on a case the baseline does not list, and on a baseline entry
-that is now used; `--update-baseline` rewrites the entries of the modules it
-ran.
+count: the literal goes stale when the fixture is regenerated. `--check`
+fails on any unused case, so a PR that changes a module must first make its
+tests use every reference case it has. The modules no PR has changed since
+the check was added are the backlog of ticket 0048 (828 cases in 379 modules
+when it was added, about half of them quick returns such as `n_zero`;
+`node bin/fixture-use.mjs --all` lists what is left).
 
 ## When a check fails: log it (mandatory)
 

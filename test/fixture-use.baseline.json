@@ -63,16 +63,6 @@
 		"m_zero",
 		"n_zero"
 	],
-	"dgecon": [
-		"4x4_1norm",
-		"anorm_zero",
-		"identity",
-		"ill_cond",
-		"n_zero",
-		"singular",
-		"well_cond_1norm",
-		"well_cond_Inorm"
-	],
 	"dgeevx": [
 		"n1_edge"
 	],
@@ -153,29 +143,8 @@
 	"dhseqr": [
 		"n0"
 	],
-	"dla_gbrpvgrw": [
-		"growth_factor",
-		"ncols_less_than_n",
-		"ncols_zero",
-		"no_growth",
-		"single_element_growth",
-		"tridiagonal",
-		"wider_band",
-		"zero_umax"
-	],
 	"dla_gercond": [
 		"n0"
-	],
-	"dla_gerpvgrw": [
-		"basic_3x3",
-		"large_values",
-		"ncols_less_than_n",
-		"ncols_zero",
-		"one_by_one",
-		"one_by_one_growth",
-		"pivot_growth_2x2",
-		"ratio_less_than_one",
-		"zero_u_column"
 	],
 	"dla_lin_berr": [
 		"nrhs_zero"
@@ -987,33 +956,11 @@
 	"zhptrs": [
 		"n0"
 	],
-	"zla_gbrpvgrw": [
-		"complex_values",
-		"growth_factor",
-		"ncols_less_than_n",
-		"ncols_zero",
-		"no_growth",
-		"single_element_growth",
-		"tridiagonal",
-		"wider_band",
-		"zero_umax"
-	],
 	"zla_gercond_c": [
 		"n0"
 	],
 	"zla_gerfsx_extended": [
 		"n_zero"
-	],
-	"zla_gerpvgrw": [
-		"basic_3x3",
-		"large_values",
-		"ncols_less_than_n",
-		"ncols_zero",
-		"one_by_one",
-		"one_by_one_growth",
-		"purely_imaginary",
-		"ratio_less_than_one",
-		"zero_u_column"
 	],
 	"zla_hercond_c": [
 		"n0"
@@ -1026,19 +973,6 @@
 	],
 	"zla_porcond_x": [
 		"n0"
-	],
-	"zla_porpvgrw": [
-		"lower_3x3",
-		"lower_4x4",
-		"lower_rpvgrw_lt1",
-		"lower_zero_col",
-		"ncols_0",
-		"ncols_1_lower",
-		"ncols_1_upper",
-		"upper_3x3",
-		"upper_4x4",
-		"upper_rpvgrw_lt1",
-		"upper_zero_col"
 	],
 	"zla_syrcond_c": [
 		"n0"
@@ -1124,13 +1058,6 @@
 	"zlaswp": [
 		"incx_zero"
 	],
-	"zlatrs": [
-		"lower_C_careful",
-		"lower_N_careful",
-		"upper_C_careful",
-		"upper_N_careful",
-		"upper_T_careful"
-	],
 	"zlatrz": [
 		"m_zero"
 	],
@@ -1176,16 +1103,6 @@
 	"zpotri": [
 		"lower_3x3_chol",
 		"upper_3x3_chol"
-	],
-	"zppcon": [
-		"4x4_lower",
-		"4x4_upper",
-		"anorm_zero",
-		"identity",
-		"lower_3x3",
-		"n_one",
-		"n_zero",
-		"upper_3x3"
 	],
 	"zpprfs": [
 		"n_zero",
@@ -1319,18 +1236,6 @@
 	"zsytrs_rook": [
 		"n0"
 	],
-	"ztbcon": [
-		"identity_k0",
-		"lower_nonunit_1norm_k2",
-		"lower_nonunit_Inorm_k2",
-		"lower_nonunit_k1_1norm",
-		"lower_nonunit_k1_Inorm",
-		"lower_unit_Inorm_k1",
-		"n_zero",
-		"upper_nonunit_k1_1norm",
-		"upper_nonunit_k1_Inorm",
-		"upper_unit_1norm_k1"
-	],
 	"ztbsv": [
 		"n_zero"
 	],
@@ -1349,16 +1254,6 @@
 	],
 	"ztgevc": [
 		"n_zero"
-	],
-	"ztpcon": [
-		"4x4_lower_Inorm",
-		"identity",
-		"lower_nonunit_1norm",
-		"lower_unit_Inorm",
-		"n_zero",
-		"upper_nonunit_1norm",
-		"upper_nonunit_Inorm",
-		"upper_unit_1norm"
 	],
 	"ztpmlqt": [
 		"k_zero",

@@ -15,6 +15,7 @@ opened: 2026-12-12
 - `test_zgeev.f90:34-95`: `call ZGEEV(..., A, NMAX, W, VL, NMAX, VR, NMAX, ...)`, printed with `print_array('VR', VR_r, 2*N*N)` for N = 1, 2, 3.
 - `test_zgeevx.f90`: the same pattern. Found while adding fixture tests for ticket 0048 (2026-12-12): the n2_* and n3_scale_vr lines' VR/VL arrays hold values from outside the N×N block, including denormals. Their tests check eigenvector properties instead, so nothing fails.
 - `test_zheev.f90:111-112`: N = 3 with LDA = NMAX, printed with `print_array('A', A_r, 2*N*N)`. The N = 4 cases are fine.
+- `test_zsytrs.f90` and `test_zsytrf.f90` print all NMAX rows of `B(NMAX, nrhs)` but never set the rows past N, so `x` holds uninitialized memory there (about 6.4e-314). Their tests (ticket 0048, 2026-12-12) compare rows 0..N-1 only, and the zsytrf one copies the padding in to check it is left untouched.
 - `test_zgebal`, `test_ztrsna`, `test_zheevr` and `test_zhpev` also print `2*N*N` but were not checked against their leading dimensions.
 
 ## Reproduce
@@ -25,4 +26,4 @@ grep -nE "NMAX|print_array\('(VL|VR|A)'" test/fortran/test_zgeev.f90 | head -20
 
 ## Direction
 
-As in ticket 0119: print the N×N block (copy it to a contiguous array, or print column by column with leading dimension NMAX), regenerate the affected lines with `test/run_fortran.sh`, check the other `2*N*N` printers listed above, and have the tests assert the corrected fields.
+As in ticket 0119: print the N×N block and only rows 1..N of B (copy it to a contiguous array, or print column by column with leading dimension NMAX), regenerate the affected lines with `test/run_fortran.sh`, check the other `2*N*N` printers listed above, and have the tests assert the corrected fields.

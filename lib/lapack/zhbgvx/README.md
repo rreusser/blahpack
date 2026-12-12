@@ -52,8 +52,8 @@ zhbgvx(
 | ↳ `LDQ` | `PositiveInteger` | Leading dimension of `Q`<br>Rejects `ldq < 1 \|\| (jobz === 'compute-vectors' && ldq < N)` |
 | `vl` | `number` | Lower bound of eigenvalue interval |
 | `vu` | `number` | Upper bound of eigenvalue interval<br>Rejects `range === 'value' && (N > 0 && vu <= vl)` |
-| `il` | `integer` | Index of smallest eigenvalue (1-based)<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
-| `iu` | `integer` | Index of largest eigenvalue (1-based)<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
+| `il` | `integer` | Index of smallest eigenvalue (0-based)<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
+| `iu` | `integer` | Index of largest eigenvalue (0-based)<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
 | `abstol` | `number` | Absolute tolerance |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output eigenvalues |
@@ -129,10 +129,10 @@ zhbgvx(
 - `RangeError` eleventh argument must be greater than or equal to `max( 1, N )` (row-major)
 - `RangeError` thirteenth argument is invalid (rejected when `LDQ < 1 \|\| ( jobz === "compute-vectors" && LDQ < N )`)
 - `RangeError` fifteenth argument is invalid (rejected when `range === "value" && ( N > 0 && vu <= vl )`)
-- `RangeError` sixteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( il < 1 \|\| il > max( 1, N ) )`)
-- `RangeError` seventeenth argument is invalid (rejected when `range !== "value" && range === "index" && ( iu < min( N, il ) \|\| iu > N )`)
+- `RangeError` sixteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( ( il + 1 ) < 1 \|\| ( il + 1 ) > max( 1, N ) )`)
+- `RangeError` seventeenth argument is invalid (rejected when `range !== "value" && range === "index" && ( ( iu + 1 ) < min( N, ( il + 1 ) ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` twenty-third argument is invalid (column-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < N )`)
-- `RangeError` twenty-third argument is invalid (row-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < max( 1, range === "index" ? iu - il + 1 : N ) )`)
+- `RangeError` twenty-third argument is invalid (row-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < max( 1, range === "index" ? ( iu + 1 ) - ( il + 1 ) + 1 : N ) )`)
 - `TypeError` if a string argument is not a valid option
 
 ### Strided API
@@ -181,8 +181,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `offsetQ` | `NonNegativeInteger` | Starting index for `Q` (complex elements) |
 | `vl` | `number` | Lower bound of eigenvalue interval (range='value') |
 | `vu` | `number` | Upper bound of eigenvalue interval (range='value')<br>Rejects `range === 'value' && (N > 0 && vu <= vl)` |
-| `il` | `integer` | Index of smallest eigenvalue to compute (1-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
-| `iu` | `integer` | Index of largest eigenvalue to compute (1-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
+| `il` | `integer` | Index of smallest eigenvalue to compute (0-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
+| `iu` | `integer` | Index of largest eigenvalue to compute (0-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
 | `abstol` | `number` | Absolute tolerance for eigenvalues |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output array for eigenvalues (length N) |
@@ -262,8 +262,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` sixth argument is invalid (rejected when `kb < 0 \|\| kb > ka`)
 - `RangeError` twentieth argument is invalid (rejected when `range === "value" && ( N > 0 && vu <= vl )`)
-- `RangeError` twenty-first argument is invalid (rejected when `range !== "value" && range === "index" && ( il < 1 \|\| il > max( 1, N ) )`)
-- `RangeError` twenty-second argument is invalid (rejected when `range !== "value" && range === "index" && ( iu < min( N, il ) \|\| iu > N )`)
+- `RangeError` twenty-first argument is invalid (rejected when `range !== "value" && range === "index" && ( ( il + 1 ) < 1 \|\| ( il + 1 ) > max( 1, N ) )`)
+- `RangeError` twenty-second argument is invalid (rejected when `range !== "value" && range === "index" && ( ( iu + 1 ) < min( N, ( il + 1 ) ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` `RWORK` must have at least `7 * N` elements from `offsetRWork`
 - `RangeError` `IWORK` must have at least `5 * N` elements from `offsetIWork`
 
@@ -287,11 +287,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zhbgvx()` corresponds to the reference LAPACK routine [`ZHBGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhbgvx.f).
--   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `IFAIL` holds 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `IFAIL` to mean "none", the JS stores `-1`. The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `IFAIL` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `il` and `iu` are 0-based where the reference's are 1-based. Where the reference stores 0 in `IFAIL` to mean "none", the JS stores `-1`. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

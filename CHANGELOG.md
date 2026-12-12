@@ -53,6 +53,15 @@ an entry: [docs/changelog.md](docs/changelog.md).
   - The ndarray forms of `dlaqr0`, `dlaqr4`, `zlaqr0` and `zlaqr4` take
     `ihi` as an argument after `ilo`; they read it from the number of columns
     of `Z`.
+- **Breaking:** the symmetric and Hermitian eigenvalue routines that compute
+  a range of eigenvalues by index take `il` and `iu` 0-based: `range =
+  'index'` computes the eigenvalues `il` through `iu` in ascending order,
+  counting from 0 (`0 <= il <= iu <= N-1`; `il = 0`, `iu = -1` for `N = 0`).
+  They were 1-based; subtract 1 from each in existing calls. These are
+  `dstebz`, `dstemr`, `zstemr`, the `dsyevx`, `dsyevr`, `dspevx`, `dsbevx`,
+  `dstevx`, `dstevr`, `dsygvx`, `dspgvx`, `dsbgvx` drivers and their
+  Hermitian counterparts (`zheevx`, `zheevr`, `zhpevx`, `zhbevx`, `zhegvx`,
+  `zhpgvx`, `zhbgvx`), and `dlarre` and `dlarrd`.
 - **Breaking:** `dlasq5`: `tau` is now an in/out `Float64Array` of length 1,
   as in the reference, where it was a number. The routine sets `tau[ 0 ]`
   to 0 when the shift is negligible.
@@ -141,9 +150,9 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Deprecated
 
-- 1-based scalar index arguments, in 38 routines: `il`/`iu` (`dstebz` and
-  the `*evx`/`*evr`/`*gvx` drivers), `i0`/`n0` (`dlasq3`–`dlasq6`), the
-  MRRR internals (`dlarrb`, `dlar1v`, …) and others. A future release
+- 1-based scalar index arguments, in 17 routines: `i0`/`n0` (`dlasq3`–
+  `dlasq6`), the MRRR internals (`dlarrb`, `dlarrv`, `dlar1v`, …), `I` in
+  `dlaed5` and `dlasd5`, and `J1` in `dlasyf_aa` and `zlasyf_aa`. A future release
   makes every index 0-based, as the index arrays (`IPIV`, …) already are;
   each module's README lists the arguments still 1-based. `info` is a
   status code, not an index: it keeps the reference's values, and a

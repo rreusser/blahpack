@@ -18,14 +18,6 @@
 			"ILAST",
 			"TWIST"
 		],
-		"dlarrd": [
-			"IL",
-			"IU"
-		],
-		"dlarre": [
-			"IL",
-			"IU"
-		],
 		"dlarrf": [
 			"CLSTRT",
 			"CLEND"
@@ -64,78 +56,6 @@
 		"dlasyf_aa": [
 			"J1"
 		],
-		"dsbevx": [
-			"IL",
-			"IU"
-		],
-		"dsbgvx": [
-			"IL",
-			"IU"
-		],
-		"dspevx": [
-			"IL",
-			"IU"
-		],
-		"dspgvx": [
-			"IL",
-			"IU"
-		],
-		"dstebz": [
-			"IL",
-			"IU"
-		],
-		"dstemr": [
-			"IL",
-			"IU"
-		],
-		"dstevr": [
-			"IL",
-			"IU"
-		],
-		"dstevx": [
-			"IL",
-			"IU"
-		],
-		"dsyevr": [
-			"IL",
-			"IU"
-		],
-		"dsyevx": [
-			"IL",
-			"IU"
-		],
-		"dsygvx": [
-			"IL",
-			"IU"
-		],
-		"zhbevx": [
-			"IL",
-			"IU"
-		],
-		"zhbgvx": [
-			"IL",
-			"IU"
-		],
-		"zheevr": [
-			"IL",
-			"IU"
-		],
-		"zheevx": [
-			"IL",
-			"IU"
-		],
-		"zhegvx": [
-			"IL",
-			"IU"
-		],
-		"zhpevx": [
-			"IL",
-			"IU"
-		],
-		"zhpgvx": [
-			"IL",
-			"IU"
-		],
 		"zlar1v": [
 			"B1",
 			"BN",
@@ -147,10 +67,6 @@
 		],
 		"zlasyf_aa": [
 			"J1"
-		],
-		"zstemr": [
-			"IL",
-			"IU"
 		]
 	}
 }

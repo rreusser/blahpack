@@ -49,8 +49,8 @@ Computes selected eigenvalues and, optionally, eigenvectors of a real symmetric 
 | ↳ `strideE` | `integer` | Stride length for `e` |
 | `vl` | `number` | For `range` `'value'`, the lower bound of the interval to be searched for eigenvalues (`vl < vu`) |
 | `vu` | `number` | For `range` `'value'`, the upper bound of the interval to be searched for eigenvalues (`vl < vu`)<br>Rejects `range === 'value' && N > 0 && vu <= vl` |
-| `il` | `integer` | For `range` `'index'`, the 1-based index of the smallest eigenvalue to be returned<br>Rejects `range === 'index' && (il < 1 \|\| il > N)` |
-| `iu` | `integer` | For `range` `'index'`, the 1-based index of the largest eigenvalue to be returned<br>Rejects `range === 'index' && (iu < il \|\| iu > N)` |
+| `il` | `integer` | For `range` `'index'`, the 0-based index of the smallest eigenvalue to be returned<br>Rejects `range === 'index' && (il < 1 \|\| il > N)` |
+| `iu` | `integer` | For `range` `'index'`, the 0-based index of the largest eigenvalue to be returned<br>Rejects `range === 'index' && (iu < il \|\| iu > N)` |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output: the first `m[0]` elements hold the selected eigenvalues in ascending order |
 | ↳ `strideW` | `integer` | Stride length for `w` |
@@ -102,8 +102,8 @@ Computes selected eigenvalues and, optionally, eigenvectors of a real symmetric 
 - `TypeError` third argument must be one of the following: "all", "index", "value"
 - `RangeError` fourth argument must be a nonnegative integer
 - `RangeError` tenth argument is invalid (rejected when `range === "value" && N > 0 && vu <= vl`)
-- `RangeError` eleventh argument is invalid (rejected when `range === "index" && ( il < 1 \|\| il > N )`)
-- `RangeError` twelfth argument is invalid (rejected when `range === "index" && ( iu < il \|\| iu > N )`)
+- `RangeError` eleventh argument is invalid (rejected when `range === "index" && ( ( il + 1 ) < 1 \|\| ( il + 1 ) > N )`)
+- `RangeError` twelfth argument is invalid (rejected when `range === "index" && ( ( iu + 1 ) < ( il + 1 ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` seventeenth argument is invalid (column-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < N )`)
 
 ### Strided API
@@ -145,8 +145,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `offsetE` | `NonNegativeInteger` | Starting index for `e` |
 | `vl` | `number` | For `range` `'value'`, the lower bound of the interval to be searched for eigenvalues (`vl < vu`) |
 | `vu` | `number` | For `range` `'value'`, the upper bound of the interval to be searched for eigenvalues (`vl < vu`)<br>Rejects `range === 'value' && N > 0 && vu <= vl` |
-| `il` | `integer` | For `range` `'index'`, the 1-based index of the smallest eigenvalue to be returned<br>Rejects `range === 'index' && (il < 1 \|\| il > N)` |
-| `iu` | `integer` | For `range` `'index'`, the 1-based index of the largest eigenvalue to be returned<br>Rejects `range === 'index' && (iu < il \|\| iu > N)` |
+| `il` | `integer` | For `range` `'index'`, the 0-based index of the smallest eigenvalue to be returned<br>Rejects `range === 'index' && (il < 1 \|\| il > N)` |
+| `iu` | `integer` | For `range` `'index'`, the 0-based index of the largest eigenvalue to be returned<br>Rejects `range === 'index' && (iu < il \|\| iu > N)` |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output: the first `m[0]` elements hold the selected eigenvalues in ascending order |
 | ↳ `strideW` | `integer` | Stride length for `w` |
@@ -205,8 +205,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` second argument must be one of the following: "all", "index", "value"
 - `RangeError` third argument must be a nonnegative integer
 - `RangeError` eleventh argument is invalid (rejected when `range === "value" && N > 0 && vu <= vl`)
-- `RangeError` twelfth argument is invalid (rejected when `range === "index" && ( il < 1 \|\| il > N )`)
-- `RangeError` thirteenth argument is invalid (rejected when `range === "index" && ( iu < il \|\| iu > N )`)
+- `RangeError` twelfth argument is invalid (rejected when `range === "index" && ( ( il + 1 ) < 1 \|\| ( il + 1 ) > N )`)
+- `RangeError` thirteenth argument is invalid (rejected when `range === "index" && ( ( iu + 1 ) < ( il + 1 ) \|\| ( iu + 1 ) > N )`)
 
 ### Status codes
 
@@ -229,16 +229,15 @@ On exit, `INFO`
 ## Notes
 
 -   `zstemr()` corresponds to the reference LAPACK routine [`ZSTEMR`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zstemr.f).
--   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   The eigenvectors are real; they are returned in a `Complex128Array` with zero imaginary parts, ready for back-transformation by `zunmtr` or `zupmtr`.
--   `ISUPPZ` holds 0-based rows (the reference stores 1-based ones); `il` and `iu` stay 1-based eigenvalue indices, as in the reference.
+-   `ISUPPZ` holds 0-based rows (the reference stores 1-based ones).
 -   The output scalar `m` is a length-1 `Int32Array`; the in/out flag `tryrac` is a length-1 `Uint8Array` (nonzero for true), set to `0` when the matrix does not define its eigenvalues to high relative accuracy.
 -   `e` has length `N`: its last element is used as workspace. `d` and `e` are overwritten.
 -   `nzc = -1` queries the number of columns of `Z` needed: it is stored in the real part of the first element of `Z`. The workspace query of the reference (`LWORK = -1`) has no counterpart: the wrapper allocates `null` workspaces.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISUPPZ` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISUPPZ` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `il` and `iu` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

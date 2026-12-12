@@ -76,7 +76,10 @@ The spec classifies some of these inconsistently: IHI is a `dim` in dlaqr0/dlaqr
 - The permutation entries of dgebal's SCALE are 0-based (`positions: 'permutation'`).
 - iparmq uses only IHI - ILO, so ilaenv passes N2/N3 through unchanged.
 
-**Left:** 74 arguments in 38 routines (`node bin/index-base.mjs`). Convert one family per PR. (The Unreleased CHANGELOG entries from ticket 0097 for dhgeqz, dtgex2, ztgex2 and dlaqr5 are rewritten: those routines are 0-based again, as in the last release.)
+**Selected-eigenvalue group, `il`/`iu` (done):** dstebz, dlarrd, dlarre, dstemr, zstemr, dsyevx, dsyevr, dspevx, dsbevx, dstevx, dstevr, dsygvx, dspgvx, dsbgvx, zheevx, zheevr, zhpevx, zhbevx, zhegvx, zhpgvx, zhbgvx.
+- dstebz and dlarrd convert at entry; the drivers, dlarre and dstemr/zstemr compare 0-based values directly (`il === 0 && iu === N - 1`) and forward `il`/`iu` unchanged.
+
+**Left:** 32 arguments in 17 routines (`node bin/index-base.mjs`). Convert one family per PR. (The Unreleased CHANGELOG entries from ticket 0097 for dhgeqz, dtgex2, ztgex2 and dlaqr5 are rewritten: those routines are 0-based again, as in the last release.)
 
 ## Reproduce
 

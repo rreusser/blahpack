@@ -31,8 +31,8 @@ interface Routine {
 	* @param strideE - stride length for `e`
 	* @param vl - lower bound of the interval, `range = 'value'`
 	* @param vu - upper bound of the interval, `range = 'value'`
-	* @param il - 1-based index of the smallest wanted eigenvalue, `range = 'index'`
-	* @param iu - 1-based index of the largest wanted eigenvalue, `range = 'index'`
+	* @param il - 0-based index of the smallest wanted eigenvalue, `range = 'index'`
+	* @param iu - 0-based index of the largest wanted eigenvalue, `range = 'index'`
 	* @param m - output, length-1 array: number of eigenvalues found
 	* @param w - output eigenvalues, ascending
 	* @param strideW - stride length for `w`
@@ -62,8 +62,8 @@ interface Routine {
 	* @param offsetE - starting index for `e`
 	* @param vl - lower bound of the interval, `range = 'value'`
 	* @param vu - upper bound of the interval, `range = 'value'`
-	* @param il - 1-based index of the smallest wanted eigenvalue, `range = 'index'`
-	* @param iu - 1-based index of the largest wanted eigenvalue, `range = 'index'`
+	* @param il - 0-based index of the smallest wanted eigenvalue, `range = 'index'`
+	* @param iu - 0-based index of the largest wanted eigenvalue, `range = 'index'`
 	* @param m - output, length-1 array: number of eigenvalues found
 	* @param w - output eigenvalues, ascending
 	* @param strideW - stride length for `w`

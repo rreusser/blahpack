@@ -48,8 +48,8 @@ dlarre(
 | `N` | `NonNegativeInteger` | Order of the matrix |
 | `vl` | `Float64Array` | **in/out** · In/out (length-1 array): for `range` `'value'`, the lower bound of the interval; on exit for `'all'` and `'index'`, a lower bound on the wanted eigenvalues (unchanged for `'value'`) |
 | `vu` | `Float64Array` | **in/out** · In/out (length-1 array): for `range` `'value'`, the upper bound of the interval; on exit for `'all'` and `'index'`, an upper bound on the wanted eigenvalues (unchanged for `'value'`) |
-| `il` | `integer` | For `range` `'index'`, the 1-based index of the smallest eigenvalue to compute |
-| `iu` | `integer` | For `range` `'index'`, the 1-based index of the largest eigenvalue to compute |
+| `il` | `integer` | For `range` `'index'`, the 0-based index of the smallest eigenvalue to compute |
+| `iu` | `integer` | For `range` `'index'`, the 0-based index of the largest eigenvalue to compute |
 | `d` | `Float64Array`<br><sub>length N</sub> | **in/out** · In: the `N` diagonal elements of `T`; out: the `N` diagonal elements of the diagonal matrices `D_i` |
 | ↳ `strideD` | `integer` | Stride length for `d` |
 | `e` | `Float64Array`<br><sub>length N</sub> | **in/out** · In: the `N-1` subdiagonal elements of `T` in its first `N-1` entries (the `N`-th is not read); out: the subdiagonals of the unit bidiagonal matrices `L_i`, with `e` at the last row of block `i` holding the shift `sigma_i`, length `N` |
@@ -155,8 +155,8 @@ dlarre.strided(
 | `N` | `NonNegativeInteger` | Order of the matrix |
 | `vl` | `Float64Array` | **in/out** · In/out (length-1 array): for `range` `'value'`, the lower bound of the interval; on exit for `'all'` and `'index'`, a lower bound on the wanted eigenvalues (unchanged for `'value'`) |
 | `vu` | `Float64Array` | **in/out** · In/out (length-1 array): for `range` `'value'`, the upper bound of the interval; on exit for `'all'` and `'index'`, an upper bound on the wanted eigenvalues (unchanged for `'value'`) |
-| `il` | `integer` | For `range` `'index'`, the 1-based index of the smallest eigenvalue to compute |
-| `iu` | `integer` | For `range` `'index'`, the 1-based index of the largest eigenvalue to compute |
+| `il` | `integer` | For `range` `'index'`, the 0-based index of the smallest eigenvalue to compute |
+| `iu` | `integer` | For `range` `'index'`, the 0-based index of the largest eigenvalue to compute |
 | `d` | `Float64Array`<br><sub>length N</sub> | **in/out** · In: the `N` diagonal elements of `T`; out: the `N` diagonal elements of the diagonal matrices `D_i` |
 | ↳ `strideD` | `integer` | Stride length for `d` |
 | ↳ `offsetD` | `NonNegativeInteger` | Starting index for `d` |
@@ -261,8 +261,8 @@ for `null`.
 | `range` | `"all" \| "value" \| "index"` | `'all'`: all eigenvalues; `'value'`: the eigenvalues in the half-open interval `(vl[0], vu[0]]`; `'index'`: the `il`-th through `iu`-th eigenvalues of the entire matrix |
 | `vl` | `number` | **in/out** · On entry, in/out (length-1 array): for `range` `'value'`, the lower bound of the interval; on exit for `'all'` and `'index'`, a lower bound on the wanted eigenvalues (unchanged for `'value'`) |
 | `vu` | `number` | **in/out** · On entry, in/out (length-1 array): for `range` `'value'`, the upper bound of the interval; on exit for `'all'` and `'index'`, an upper bound on the wanted eigenvalues (unchanged for `'value'`) |
-| `il` | `integer` | For `range` `'index'`, the 1-based index of the smallest eigenvalue to compute |
-| `iu` | `integer` | For `range` `'index'`, the 1-based index of the largest eigenvalue to compute |
+| `il` | `integer` | For `range` `'index'`, the 0-based index of the smallest eigenvalue to compute |
+| `iu` | `integer` | For `range` `'index'`, the 0-based index of the largest eigenvalue to compute |
 | `d` | `float64ndarray`<br><sub>length N</sub> | **in/out** · In: the `N` diagonal elements of `T`; out: the `N` diagonal elements of the diagonal matrices `D_i` |
 | `e` | `float64ndarray`<br><sub>length N</sub> | **in/out** · In: the `N-1` subdiagonal elements of `T` in its first `N-1` entries (the `N`-th is not read); out: the subdiagonals of the unit bidiagonal matrices `L_i`, with `e` at the last row of block `i` holding the shift `sigma_i`, length `N` |
 | `E2` | `float64ndarray`<br><sub>length N</sub> | **in/out** · In: the squares of the subdiagonal elements of `T` in its first `N-1` entries; out: overwritten (split points set to zero), length `N` |
@@ -324,15 +324,13 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlarre()` corresponds to the reference LAPACK routine [`DLARRE`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarre.f).
--   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   This is the first stage of the MRRR algorithm (`dstemr`): it splits `T` into unreduced blocks, and for each block finds a shift `sigma` and a definite factorization `T - sigma*I = L*D*L^T`, returned in `d` and `e` (the shift is stored in `e` at the last row of each block), with approximations to the wanted eigenvalues of `L*D*L^T` in `w`, `WERR` and `WGAP`.
 -   `ISPLIT`, `IBLOCK` and `INDEXW` are 0-based: `ISPLIT[k]` is the last row of block `k`, `IBLOCK[j]` the block of eigenvalue `j` and `INDEXW[j]` its index within that block. Past the eigenvalues found, `IBLOCK` and `INDEXW` hold -1 (the reference stores 0).
--   `il` and `iu` are 1-based, as in the reference.
 -   `vl`, `vu`, `nsplit`, `m` and `pivmin` are length-1 arrays. For `range` `'all'` and `'index'`, `vl` and `vu` are set on exit to an interval containing the wanted eigenvalues.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK` and `INDEXW` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK` and `INDEXW` hold 0-based indices where the reference's are 1-based (one less than the reference's values). `il` and `iu` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -368,7 +366,7 @@ const GERS = new Float64Array( 2 * N );
 const pivmin = new Float64Array( 1 );
 
 const eps = 2.220446049250313e-16;
-const info = dlarre( 'all', N, vl, vu, 1, N, d, 1, e, 1, E2, 1, Math.sqrt( eps ), 5.0e-3 * Math.sqrt( eps ), eps, nsplit, ISPLIT, 1, m, w, 1, WERR, 1, WGAP, 1, IBLOCK, 1, INDEXW, 1, GERS, 1, pivmin, null, null );
+const info = dlarre( 'all', N, vl, vu, 0, N - 1, d, 1, e, 1, E2, 1, Math.sqrt( eps ), 5.0e-3 * Math.sqrt( eps ), eps, nsplit, ISPLIT, 1, m, w, 1, WERR, 1, WGAP, 1, IBLOCK, 1, INDEXW, 1, GERS, 1, pivmin, null, null );
 
 console.log( 'info = %d, blocks = %d, eigenvalues = %d', info, nsplit[ 0 ], m[ 0 ] ); // eslint-disable-line no-console
 

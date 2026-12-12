@@ -49,8 +49,8 @@ zhegvx(
 | ↳ `LDB` | `PositiveInteger` | Leading dimension of `B`<br>Requires `LDB ≥ max(1, N)` |
 | `vl` | `number` | If `range === 'value'`, the lower bound of the interval to be searched for eigenvalues. |
 | `vu` | `number` | If `range === 'value'`, the upper bound of the interval to be searched for eigenvalues.<br>Rejects `range === 'value' && (N > 0 && vu <= vl)` |
-| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
-| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
+| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 0-based: 0 <= il <= iu <= N-1, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
+| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 0-based: 0 <= il <= iu <= N-1, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
 | `abstol` | `number` | The absolute error tolerance for the eigenvalues. |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · The first M elements contain the selected eigenvalues in ascending order. |
@@ -127,10 +127,10 @@ zhegvx(
 - `RangeError` eighth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` tenth argument must be greater than or equal to `max( 1, N )`
 - `RangeError` twelfth argument is invalid (rejected when `range === "value" && ( N > 0 && vu <= vl )`)
-- `RangeError` thirteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( il < 1 \|\| il > max( 1, N ) )`)
-- `RangeError` fourteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( iu < min( N, il ) \|\| iu > N )`)
+- `RangeError` thirteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( ( il + 1 ) < 1 \|\| ( il + 1 ) > max( 1, N ) )`)
+- `RangeError` fourteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( ( iu + 1 ) < min( N, ( il + 1 ) ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` twentieth argument is invalid (column-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < N )`)
-- `RangeError` twentieth argument is invalid (row-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < max( 1, range === "index" ? iu - il + 1 : N ) )`)
+- `RangeError` twentieth argument is invalid (row-major: rejected when `LDZ < 1 \|\| ( jobz === "compute-vectors" && LDZ < max( 1, range === "index" ? ( iu + 1 ) - ( il + 1 ) + 1 : N ) )`)
 - `TypeError` if a string argument is not a valid option
 
 ### Strided API
@@ -183,8 +183,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `offsetB` | `NonNegativeInteger` | Index offset for B (complex elements) |
 | `vl` | `number` | Lower bound of eigenvalue interval (range='value') |
 | `vu` | `number` | Upper bound of eigenvalue interval (range='value')<br>Rejects `range === 'value' && (N > 0 && vu <= vl)` |
-| `il` | `integer` | Index of smallest eigenvalue to compute (1-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
-| `iu` | `integer` | Index of largest eigenvalue to compute (1-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
+| `il` | `integer` | Index of smallest eigenvalue to compute (0-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
+| `iu` | `integer` | Index of largest eigenvalue to compute (0-based, range='index')<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
 | `abstol` | `number` | Absolute tolerance for eigenvalues |
 | `m` | `Int32Array` | **out** · Output (length-1 array): the total number of eigenvalues found |
 | `w` | `Float64Array`<br><sub>length N</sub> | **out** · Output array for eigenvalues (length N) |
@@ -268,8 +268,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 - `TypeError` fourth argument must be a valid matrix triangle
 - `RangeError` fifth argument must be a nonnegative integer
 - `RangeError` fifteenth argument is invalid (rejected when `range === "value" && ( N > 0 && vu <= vl )`)
-- `RangeError` sixteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( il < 1 \|\| il > max( 1, N ) )`)
-- `RangeError` seventeenth argument is invalid (rejected when `range !== "value" && range === "index" && ( iu < min( N, il ) \|\| iu > N )`)
+- `RangeError` sixteenth argument is invalid (rejected when `range !== "value" && range === "index" && ( ( il + 1 ) < 1 \|\| ( il + 1 ) > max( 1, N ) )`)
+- `RangeError` seventeenth argument is invalid (rejected when `range !== "value" && range === "index" && ( ( iu + 1 ) < min( N, ( il + 1 ) ) \|\| ( iu + 1 ) > N )`)
 - `RangeError` `RWORK` must have at least `7 * N` elements from `offsetRWork`
 - `RangeError` `IWORK` must have at least `5 * N` elements from `offsetIWork`
 
@@ -297,8 +297,8 @@ for `null`.
 | `B` | `complex128ndarray`<br><sub>N × N</sub> | **in/out** · On entry, the Hermitian matrix B. On exit, if INFO <= N, the part of B containing the matrix is overwritten by the triangular factor U or L from the Cholesky factorization B = U\*\*H\*U or B = L\*L\*\*H. |
 | `vl` | `number` | If `range === 'value'`, the lower bound of the interval to be searched for eigenvalues. |
 | `vu` | `number` | If `range === 'value'`, the upper bound of the interval to be searched for eigenvalues.<br>Rejects `range === 'value' && (N > 0 && vu <= vl)` |
-| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
-| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 1 <= IL <= IU <= N, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
+| `il` | `integer` | If `range === 'index'`, the index of the smallest eigenvalue to be returned. 0-based: 0 <= il <= iu <= N-1, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (il < 1 \|\| il > max(1, N))` |
+| `iu` | `integer` | If `range === 'index'`, the index of the largest eigenvalue to be returned. 0-based: 0 <= il <= iu <= N-1, if N > 0.<br>Rejects `range !== 'value' && range === 'index' && (iu < min(N, il) \|\| iu > N)` |
 | `abstol` | `number` | The absolute error tolerance for the eigenvalues. |
 | `out` | `{w: float64ndarray, Z: complex128ndarray, IFAIL: int32ndarray}` | Output arrays to reuse (`w`, `Z`, `IFAIL`); each one absent is allocated<br>Optional. |
 
@@ -372,11 +372,10 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `zhegvx()` corresponds to the reference LAPACK routine [`ZHEGVX`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/zhegvx.f).
--   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `IFAIL` holds 0-based indices where the reference's are 1-based (one less than the reference's values). Where the reference stores 0 in `IFAIL` to mean "none", the JS stores `-1`. The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `IFAIL` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `il` and `iu` are 0-based where the reference's are 1-based. Where the reference stores 0 in `IFAIL` to mean "none", the JS stores `-1`. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -404,13 +403,13 @@ const IWORK = new Int32Array( 5 * N );
 const IFAIL = new Int32Array( N );
 
 // Using the standard interface:
-let info = zhegvx( 'column-major', itype, 'compute-vectors', 'all', 'upper', N, A, N, B, N, 0.0, 0.0, 1, N, 0.0, m, w, 1, Z, N, WORK, RWORK, IWORK, IFAIL, 1 );
+let info = zhegvx( 'column-major', itype, 'compute-vectors', 'all', 'upper', N, A, N, B, N, 0.0, 0.0, 0, N - 1, 0.0, m, w, 1, Z, N, WORK, RWORK, IWORK, IFAIL, 1 );
 console.log( 'info:', info, 'm:', m[ 0 ], 'eigenvalues:', w );
 
 // Using the strided interface:
 A = new Complex128Array( [ 4.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, -1.0, 5.0, 0.0, 0.0, -2.0, 0.0, 0.0, 0.0, 2.0, 6.0, 0.0 ] ); // eslint-disable-line max-len
 B = new Complex128Array( [ 4.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, -1.0, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0 ] ); // eslint-disable-line max-len
-info = zhegvx.strided( itype, 'compute-vectors', 'all', 'upper', N, A, 1, N, 0, B, 1, N, 0, 0.0, 0.0, 1, N, 0.0, m, w, 1, 0, Z, 1, N, 0, WORK, 1, 0, RWORK, 1, 0, IWORK, 1, 0, IFAIL, 1, 0 );
+info = zhegvx.strided( itype, 'compute-vectors', 'all', 'upper', N, A, 1, N, 0, B, 1, N, 0, 0.0, 0.0, 0, N - 1, 0.0, m, w, 1, 0, Z, 1, N, 0, WORK, 1, 0, RWORK, 1, 0, IWORK, 1, 0, IFAIL, 1, 0 );
 console.log( 'info:', info, 'm:', m[ 0 ], 'eigenvalues:', w );
 ```
 

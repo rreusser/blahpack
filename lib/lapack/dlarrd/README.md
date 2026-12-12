@@ -49,8 +49,8 @@ Computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy.
 | `N` | `NonNegativeInteger` | Order of the matrix |
 | `vl` | `number` | Lower bound (range=`'value'`) |
 | `vu` | `number` | Upper bound (range=`'value'`) |
-| `il` | `integer` | Lower index (range=`'index'`) |
-| `iu` | `integer` | Upper index (range=`'index'`) |
+| `il` | `integer` | Lower index (0-based, range=`'index'`) |
+| `iu` | `integer` | Upper index (0-based, range=`'index'`) |
 | `GERS` | `Float64Array`<br><sub>length 2 * N</sub> | Gershgorin intervals, length 2\*N |
 | ↳ `strideGERS` | `integer` | Stride for GERS |
 | `reltol` | `number` | Relative tolerance |
@@ -163,8 +163,8 @@ Computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy.
 | `N` | `NonNegativeInteger` | Order of the matrix |
 | `vl` | `number` | Lower bound (range=`'value'`) |
 | `vu` | `number` | Upper bound (range=`'value'`) |
-| `il` | `integer` | Lower index (range=`'index'`) |
-| `iu` | `integer` | Upper index (range=`'index'`) |
+| `il` | `integer` | Lower index (0-based, range=`'index'`) |
+| `iu` | `integer` | Upper index (0-based, range=`'index'`) |
 | `GERS` | `Float64Array`<br><sub>length 2 * N</sub> | Gershgorin intervals |
 | ↳ `strideGERS` | `integer` | Stride for GERS |
 | ↳ `offsetGERS` | `NonNegativeInteger` | Offset for GERS |
@@ -285,8 +285,8 @@ for `null`.
 | `order` | `"block" \| "entire"` | `'block'` or `'entire'` |
 | `vl` | `number` | Lower bound (range=`'value'`) |
 | `vu` | `number` | Upper bound (range=`'value'`) |
-| `il` | `integer` | Lower index (range=`'index'`) |
-| `iu` | `integer` | Upper index (range=`'index'`) |
+| `il` | `integer` | Lower index (0-based, range=`'index'`) |
+| `iu` | `integer` | Upper index (0-based, range=`'index'`) |
 | `GERS` | `float64ndarray`<br><sub>length 2 * N</sub> | Gershgorin intervals, length 2\*N |
 | `reltol` | `number` | Relative tolerance |
 | `d` | `float64ndarray`<br><sub>length N</sub> | Diagonal elements, length N |
@@ -351,12 +351,11 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlarrd()` corresponds to the reference LAPACK routine [`DLARRD`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrd.f).
--   **1-based index arguments.** `il` and `iu` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   See LAPACK reference documentation for full algorithmic details.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK` and `INDEXW` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK` and `INDEXW` hold 0-based indices where the reference's are 1-based (one less than the reference's values). `il` and `iu` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 

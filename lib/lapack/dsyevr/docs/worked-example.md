@@ -1,4 +1,4 @@
-`dsyevr` computes selected eigenvalues $\lambda$, and optionally eigenvectors $z$, of a real symmetric matrix, $Az = \lambda z$: all those in a half-open interval $(v_l, v_u]$ (`range = 'value'`) or the `il`-th through `iu`-th smallest (`range = 'index'`, 1-based).
+`dsyevr` computes selected eigenvalues $\lambda$, and optionally eigenvectors $z$, of a real symmetric matrix, $Az = \lambda z$: all those in a half-open interval $(v_l, v_u]$ (`range = 'value'`) or the `il`-th through `iu`-th smallest (`range = 'index'`, counting from 0).
 
 Selecting by value answers "which modes lie in this band?" without computing the others. Take the $5 \times 5$ discrete Laplacian $\mathrm{tridiag}(-1, 2, -1)$ from the [`dstev`](../dstev) example, whose eigenvalues are $\lambda_k = 2 - 2\cos(k\pi/6) = 2 - \sqrt{3}, 1, 2, 3, 2 + \sqrt{3}$, and ask for those in $(0.5, 3.5]$. `dsyevr` has no ndarray form, so the matrix goes in as a column-major `Float64Array`; `w` and `Z` must have room for up to $N$ eigenvalues, since the count is not known in advance:
 

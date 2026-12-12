@@ -14,4 +14,4 @@ Example (N = 10, first operator request): reference `IPNTR(1:2) = 1 11`; JS `ipn
 
 - **No -1 sentinel.** No IPNTR entry uses 0 for "none".
 - `ierr` keeps the reference's meaning (this routine returns `ipntr`, not INFO).
-- The scalar `j` (the column of `V` the new vector extends) stays 1-based, as in the reference (ticket 0097).
+- The scalar `j` (the column of `V` the new vector extends) is 0-based: the reference's `J` is the JS's `j + 1`. `j = 0` generates the first vector (reference `J = 1`); `j > 0` is a restart, orthogonalized against columns `0..j-1` of `V` (reference: the first `J-1` columns).

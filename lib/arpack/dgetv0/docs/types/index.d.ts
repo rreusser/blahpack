@@ -32,8 +32,8 @@ interface Routine {
 	* @param itry - restart attempt counter (>= 1)
 	* @param initv - if `true`, `resid` already holds an initial vector; if `false`, it is randomized
 	* @param N - order of the problem
-	* @param j - index of the residual vector to be generated
-	* @param V - Lanczos/Arnoldi basis (N-by-j, column-major)
+	* @param j - 0-based column of `V` the residual vector extends (orthogonalized against columns `0..j-1`; `j > 0` is a restart)
+	* @param V - Lanczos/Arnoldi basis (N-by-(j+1), column-major)
 	* @param ldv - leading dimension of `V`
 	* @param resid - residual vector (length N; in/out)
 	* @param rnorm - B-norm of the generated residual (length-1; out)
@@ -52,8 +52,8 @@ interface Routine {
 	* @param itry - restart attempt counter (>= 1)
 	* @param initv - if `true`, `resid` already holds an initial vector; if `false`, it is randomized
 	* @param N - order of the problem
-	* @param j - index of the residual vector to be generated
-	* @param V - Lanczos/Arnoldi basis (N-by-j)
+	* @param j - 0-based column of `V` the residual vector extends (orthogonalized against columns `0..j-1`; `j > 0` is a restart)
+	* @param V - Lanczos/Arnoldi basis (N-by-(j+1))
 	* @param strideV1 - stride of the first (row) dimension of `V`
 	* @param strideV2 - stride of the second (column) dimension of `V`
 	* @param offsetV - starting index for `V`

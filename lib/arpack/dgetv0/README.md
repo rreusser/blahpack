@@ -42,8 +42,8 @@ dgetv0(
 | `itry` | `integer` | Restart attempt counter (>= 1) |
 | `initv` | `boolean` | If `true`, `resid` already holds an initial vector; if `false`, it is randomized |
 | `N` | `NonNegativeInteger` | Order of the problem |
-| `j` | `NonNegativeInteger` | Index of the residual vector to be generated |
-| `V` | `Float64Array`<br><sub>? × J</sub> | **in/out** · Lanczos/Arnoldi basis (N-by-j, column-major) |
+| `j` | `NonNegativeInteger` | 0-based column of `V` the residual vector extends (orthogonalized against columns `0..j-1`; `j > 0` is a restart) |
+| `V` | `Float64Array`<br><sub>? × ((J + 1))</sub> | **in/out** · Lanczos/Arnoldi basis (N-by-(j+1), column-major) |
 | ↳ `LDV` | `PositiveInteger` | Leading dimension of `V` |
 | `resid` | `Float64Array`<br><sub>length N</sub> | **in/out** · Residual vector (length N; in/out) |
 | ↳ `strideResid` | `integer` | Stride length for `resid` |
@@ -92,8 +92,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | `itry` | `integer` | Restart attempt counter (>= 1) |
 | `initv` | `boolean` | If `true`, `resid` already holds an initial vector; if `false`, it is randomized |
 | `N` | `NonNegativeInteger` | Order of the problem |
-| `j` | `NonNegativeInteger` | Index of the residual vector to be generated |
-| `V` | `Float64Array`<br><sub>? × J</sub> | **in/out** · Lanczos/Arnoldi basis (N-by-j) |
+| `j` | `NonNegativeInteger` | 0-based column of `V` the residual vector extends (orthogonalized against columns `0..j-1`; `j > 0` is a restart) |
+| `V` | `Float64Array`<br><sub>? × ((J + 1))</sub> | **in/out** · Lanczos/Arnoldi basis (N-by-(j+1)) |
 | ↳ `strideV1` | `integer` | Stride of the first (row) dimension of `V` |
 | ↳ `strideV2` | `integer` | Stride of the second (column) dimension of `V` |
 | ↳ `offsetV` | `NonNegativeInteger` | Starting index for `V` |
@@ -127,7 +127,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `IPNTR` holds 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `IPNTR` holds 0-based indices where the reference's are 1-based (one less than the reference's values). `J` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -140,7 +140,7 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 ```js
 import dgetv0 from '@rreusser/blahpack/arpack/dgetv0';
 
-// Generate a starting vector for OP = A (a 4x4 symmetric tridiagonal), j = 1.
+// Generate a starting vector for OP = A (a 4x4 symmetric tridiagonal), j = 0.
 const ierrOut = new Int32Array( 1 );
 
 const N = 4;
@@ -161,7 +161,7 @@ const state = {};
 // Reverse-communication loop: apply OP = A whenever dgetv0 requests it.
 let ierr = 0;
 do {
-	dgetv0( 'column-major', state, ido, 'standard', 1, false, N, 1, V, N, resid, 1, rnorm, ipntr, 1, workd, ierrOut );
+	dgetv0( 'column-major', state, ido, 'standard', 1, false, N, 0, V, N, resid, 1, rnorm, ipntr, 1, workd, ierrOut );
 	ierr = ierrOut[ 0 ];
 	if ( ido[ 0 ] === -1 || ido[ 0 ] === 1 ) {
 		for ( let r = 0; r < N; r++ ) {

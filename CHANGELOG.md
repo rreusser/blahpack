@@ -76,6 +76,8 @@ an entry: [docs/changelog.md](docs/changelog.md).
   - `dlarrv`, `zlarrv` take `dol` and `dou` 0-based.
   - `dlaed5`, `dlasd5` take `i` as 0 or 1 (it was 1 or 2), and `dlasyf_aa`,
     `zlasyf_aa` take `j1` as 0 or 1.
+  - `dgetv0` takes `j`, the index of the Arnoldi vector it generates,
+    0-based: `j = 0` is the first vector, and `j > 0` is a restart.
 - **Breaking:** `dlasq5`: `tau` is now an in/out `Float64Array` of length 1,
   as in the reference, where it was a number. The routine sets `tau[ 0 ]`
   to 0 when the shift is negligible.

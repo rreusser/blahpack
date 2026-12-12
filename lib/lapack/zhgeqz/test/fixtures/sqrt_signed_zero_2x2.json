@@ -1,6 +1,7 @@
 {
   "name": "sqrt_signed_zero_2x2",
   "info": 0,
+  "work1": 2,
   "alpha": [
     "BFF8000000000001",
     "BFEBB67AE8584CAC",

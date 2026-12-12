@@ -166,6 +166,29 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `zlaqr5`: with `strideS` other than 1, read the shifts at unit stride
+  (`s[offsetS+k]` instead of `s[offsetS+k*strideS]`), so the sweep used the
+  wrong shifts and `H` and `Z` came out wrong.
+- `zlanhf`: with `norm = 'frobenius'` and `strideA` other than 1, summed the
+  wrong elements of `A`, so the norm was wrong (or NaN).
+- `ztprfs`: with `strideAP` other than 1, read the wrong elements of `AP` when
+  bounding the error, so `FERR` and `BERR` were wrong (or NaN).
+- `zla_herfsx_extended`: with `nrhs > 1` and `strideBERR_OUT` other than 1,
+  wrote the backward error of each right-hand side after the first at
+  `offsetBERR_OUT + j` instead of `offsetBERR_OUT + j*strideBERR_OUT`, leaving
+  those entries unset and overwriting the slots in between.
+- `dla_gbamv`, `zla_gbamv`: with `strideX` other than 1, read `x` from its first
+  element for every row (the reference's `JX = KX` reset), so `y` differed from
+  the result at `strideX = 1`; `x` is now read by column at every stride, a
+  documented deviation from the reference (`DIFFERENCES.md`).
+- `zla_gbamv`, `zla_geamv`: with a negative `strideX` or `strideY`, shifted the
+  start of `x` and `y` a second time after the wrapper had, so they read and
+  wrote past the end of the vectors (NaN or a wrong `y`).
+- `zhgeqz`: never set `WORK[offsetWork]` to the optimal workspace size `N` on
+  exit, as the reference and `dhgeqz` do.
+- `zhpgst`: with `strideAP` or `strideBP` other than 1, read and wrote the
+  wrong elements of `AP` and `BP`, so the reduced matrix was wrong; `zhpgv` and
+  `zhpgvx`, which call it, returned wrong eigenvalues and eigenvectors.
 - `dgerfs`: with a nonzero `offsetWork`, solved the refinement and error-bound
   systems in `WORK[N..2N-1]` instead of `WORK[offsetWork+N..]`, so the
   refined `X` came out wrong (worse than the input), `FERR` and `BERR` were

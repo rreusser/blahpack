@@ -1,6 +1,7 @@
 {
   "name": "diagonal_3x3",
   "info": 0,
+  "work1": 3,
   "alpha": [
     1,
     2,

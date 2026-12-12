@@ -1,6 +1,7 @@
 {
   "name": "partial_4x4_accumulate",
   "info": 0,
+  "work1": 4,
   "alpha": [
     0.8944271909999159,
     -0.4472135954999579,

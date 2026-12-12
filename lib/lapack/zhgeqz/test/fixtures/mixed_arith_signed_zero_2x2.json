@@ -1,6 +1,7 @@
 {
   "name": "mixed_arith_signed_zero_2x2",
   "info": 0,
+  "work1": 2,
   "alpha": [
     "3FF3F81DF44365A8",
     "3FEE6C33AECB3030",

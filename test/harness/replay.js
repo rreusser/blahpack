@@ -1471,4 +1471,4 @@ function runReplay( dir, timeout ) {
 	return JSON.parse( res.stdout );
 }
 
-export { describe, replayModule, runReplay, record, layout, kindOf, decode, flat, isComplexArray, isArrayArg, retEqual, evalSpec, paramNames, bounded, CallTimeout };
+export { describe, replayModule, runReplay, record, layout, kindOf, decode, flat, isComplexArray, isArrayArg, retEqual, evalSpec, paramNames, bounded, classifyDiff, CallTimeout };

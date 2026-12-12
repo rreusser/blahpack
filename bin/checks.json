@@ -278,6 +278,9 @@
 		"bin/index-probe.mjs": {
 			"kind": "gate"
 		},
+		"bin/layout-probe.mjs": {
+			"kind": "gate"
+		},
 		"bin/init_routine.py": {
 			"kind": "tool",
 			"why": "scaffolds a new routine"
@@ -444,7 +447,8 @@
 				"bin/workspace-minimum.mjs",
 				"bin/coverage.mjs",
 				"bin/wrapper-replay.mjs",
-				"bin/index-probe.mjs"
+				"bin/index-probe.mjs",
+				"bin/layout-probe.mjs"
 			]
 		},
 		"npm:check": {

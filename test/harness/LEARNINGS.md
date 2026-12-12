@@ -3605,3 +3605,20 @@ Keep entries short. Newest first.
 - **Root cause**: per-entry ranges for ARPACK's IPNTR were added as `{ entries: [...] }`, and `checkArrays` told them apart with `if ( r.entries )`. A plain range `['0', 'N - 1']` is an Array, and `Array.prototype.entries` is a function, so every plain range took the per-entry path, found no entry list and was skipped: no written entry of any module was checked. Bug class `harness: duck-typing on a name the built-in prototype also has`.
 - **Fix**: test `!Array.isArray( r )` instead.
 - **Where else**: any duck-typed check on a property name an Array or Object already has (`entries`, `keys`, `values`, `length`, `map`). After any change to the probe, rerun it over the whole corpus (`--all`), not only the modules the change was for.
+
+## 2026-12-12 — a layout probe over every module's recorded calls found eight routines that mis-address a stride or offset, two test bugs and a missing workspace output; ticket 0005
+
+- **Found by**: `node bin/layout-probe.mjs --all` (new): each recorded `strided.js` call rerun with every array 7 elements in (`offset`), spread to `7 + 2i` with every stride doubled (`stride x2`), stored back to front with every stride negated (`reversed`), and with only the workspaces at stride 2; each run with NaN, 0 and 0.375 poison everywhere else, results mapped back and compared with the original call (bit for bit for `offset`, up to rounding otherwise).
+- **Reproduce**: complex and real scalars, dense, packed, banded and RFP storage; dimensions from the modules' own tests (zlaqr5 N = 6, 2 shifts; zhpgst N = 3, itype 1, upper; dla_gbamv 4-by-4, kl = ku = 1; zla_herfsx_extended N = 4, nrhs = 2; ztprfs N = 3; zlanhf N = 5, frobenius, lower). `node bin/layout-probe.mjs <routine> --no-cache` on the parent commit.
+- **Root causes** (bug class `offset/stride`, every test at unit stride and offset 0):
+  - `zlaqr5`: shifts read at `s[offsetS + k]`: `strideS` never used (12 reads, three code paths).
+  - `zlanhf` (frobenius): the 20 `zlassq` calls passed `offsetA + index`, not `offsetA + index*strideA`.
+  - `ztprfs`: the |op(A)|·|X| loops read `AP[offsetAP + kc + i]` without `strideAP`.
+  - `zhpgst`: 32 BLAS calls passed packed offsets `offsetAP + k` without `strideAP` / `strideBP`; `zhpgv` and `zhpgvx` inherited it.
+  - `zla_herfsx_extended`: `BERR_OUT` written at `offsetBERR_OUT + j`.
+  - `dla_gbamv`, `zla_gbamv`: a faithful copy of the reference's `JX = KX` reset per row at `INCX ≠ 1` (a reference bug; now a documented deviation, DIFFERENCES.md); the gbrfsx_extended callers inherited it under `stride x2`.
+  - `zla_gbamv`, `zla_geamv`: a negative stride's start shifted again in base.js after the wrapper's `stride2offset` (the reference's `KX = 1 - (LENX-1)*INCX` copied into an API whose offset already names the first element). Found only by the `reversed` variant, added after `zla_geamv` passed the first two.
+  - Test bugs, not routine bugs: `dgesvx` (N = 0 test passed zero-length FERR/BERR with nrhs = 1: the write of FERR[0] was silently dropped); `zgels` (two tests passed 7 complex elements for a 3-by-3 A, read past the end as NaN, and asserted only `info`).
+  - `zhgeqz` never wrote `WORK(1) = N` (found by the `tsc --noUnusedParameters` sweep of ticket 0005: `offsetWork` unread).
+- **Probe bugs fixed while building it**: 2-D workspaces (`strideWork1`, `strideWork2`: dlarfb_gett, dlarzb, dtrsna, ztrsna, ztprfb) were reversed like matrices, and strided.js rightly rejected a workspace that ends before its offset: a group with role `workspace` is now a workspace whatever its shape.
+- **Where else**: paths no recorded call reaches (the probe sees only what the module's tests run); `dlacon` and `zlacon` (SAVE state, not probed); a test that passes an array shorter than its dimensions shows up as "reads outside its storage" with every offset 0. The `stride x2` and `reversed` variants tolerate rounding (unit-stride BLAS kernels may sum in another order, X8), so a misaddressing whose effect is below 1e-10 relative would pass them; the `offset` variant is exact.

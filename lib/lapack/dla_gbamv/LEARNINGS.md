@@ -2,17 +2,13 @@
 
 ## Translation pitfalls
 
-- **Two distinct inner-loop X indexing schemes.** `dla_gbamv.f` splits on
-  `INCX.EQ.1`. In the INCX=1 branch, the inner loop uses `X(J)` directly
-  where `J` ranges over the matrix column indices (`MAX(I-KL,1)..MIN(I+KU,LENX)`),
-  i.e. `x` is indexed by matrix column. In the general branch, `JX` is
-  re-initialized to `KX` (the start of `x`) on **every row** and
-  incremented by `INCX` only during the inner-loop iterations. These two
-  branches produce mathematically different results for the same inputs
-  (e.g. a mid-rows row with `j0>0`). We replicate both exactly: the JS
-  base.js has a `strideX === 1` branch (`jx = offsetX + j`) and a general
-  branch (`jx = offsetX` then `jx += strideX`). This faithfully matches
-  the Fortran reference and the fixture data.
+- **Two distinct inner-loop X indexing schemes in the reference.** `dla_gbamv.f`
+  splits on `INCX.EQ.1`. The INCX=1 branch reads `X(J)` by band column; the
+  general branch resets `JX = KX` on every row, so it reads x from its start
+  for every row: a reference bug. This port reads x by column in both
+  branches (`DIFFERENCES.md`, ticket 0005); a test that replicates the
+  reference's `INCX != 1` results fails the layout probe
+  (`bin/layout-probe.mjs`), which requires the same product at every stride.
 
 - **Banded transpose indexing.** The Fortran `AB(KE-I+J, I)` with
   `KE = KL+1` simplifies to 0-based band row `kl + j - i`, column `i`.

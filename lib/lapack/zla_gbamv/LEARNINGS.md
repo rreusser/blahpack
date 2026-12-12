@@ -2,15 +2,12 @@
 
 ## Translation pitfalls
 
-- **Fortran JX=KX reset per row is a true quirk, not a bug to fix.** The Fortran
-  reference `zla_gbamv` (and `dla_gbamv`) has two inner-loop variants:
-  the `INCX==1` path uses `X(J)` (indexed by the band column), but the
-  `INCX!=1` path sets `JX = KX` at the top of every outer row and advances
-  by `INCX` per inner iteration. This means with non-unit stride, each row
-  reads `x(KX), x(KX+INCX), ...` starting from the beginning, regardless of
-  the band column offset. This is a semantic divergence between the two
-  branches that must be replicated exactly or tests against Fortran fixtures
-  with `INCX != 1` will disagree.
+- **The reference's JX=KX reset per row is a bug; this port does not replicate
+  it.** The `INCX==1` path reads `X(J)` by band column; the `INCX!=1` path sets
+  `JX = KX` at the top of every row, so each row reads x from its start. This
+  port reads x by column in both (`DIFFERENCES.md`, ticket 0005). The wrapper
+  applies `stride2offset`, so base.js must not shift a negative-stride start
+  again (`kx = offsetX`, `ky = offsetY`).
 - **TRANS branch uses KE=KL+1 with reversed axis.** The transpose-mode band
   access is `AB(KE-I+J, I)` where `KE = KL+1`, and the inner loop bounds are
   the same `MAX(I-KL,1)..MIN(I+KU,LENX)` as the no-trans branch. This looks

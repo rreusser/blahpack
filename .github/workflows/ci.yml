@@ -307,6 +307,22 @@ jobs:
       - name: Every changed module reads its index arguments with the base its spec declares
         run: node bin/index-probe.mjs --changed --check
 
+  layout-probe:
+    name: Layout probe (changed modules)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Every changed module honors the offsets and strides it declares
+        run: node bin/layout-probe.mjs --changed --check
+
   conformance:
     name: Conformance
     runs-on: ubuntu-latest

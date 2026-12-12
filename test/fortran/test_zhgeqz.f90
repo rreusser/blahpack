@@ -40,6 +40,7 @@ program test_zhgeqz
 
   call begin_test('n_eq_0')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call end_test()
 
   ! ==================================================================
@@ -65,6 +66,7 @@ program test_zhgeqz
 
   call begin_test('n_eq_1')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('H', H_r(1), 2)
   call print_array('T', T_r(1), 2)
   call print_array('alpha', ALPHA_r(1), 2)
@@ -113,6 +115,7 @@ program test_zhgeqz
 
   call begin_test('eig_only_3x3')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call end_test()
@@ -154,6 +157,7 @@ program test_zhgeqz
 
   call begin_test('schur_3x3')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   ! Print H (Schur form S)
@@ -223,6 +227,7 @@ program test_zhgeqz
 
   call begin_test('schur_4x4')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -271,6 +276,7 @@ program test_zhgeqz
 
   call begin_test('ihi_lt_ilo')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call end_test()
@@ -320,6 +326,7 @@ program test_zhgeqz
 
   call begin_test('partial_4x4')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -390,6 +397,7 @@ program test_zhgeqz
 
   call begin_test('partial_4x4_accumulate')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -456,6 +464,7 @@ program test_zhgeqz
 
   call begin_test('eig_only_4x4')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call end_test()
@@ -489,6 +498,7 @@ program test_zhgeqz
 
   call begin_test('schur_2x2')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -537,6 +547,7 @@ program test_zhgeqz
 
   call begin_test('zero_t_diag_3x3')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -583,6 +594,7 @@ program test_zhgeqz
 
   call begin_test('zero_t_last_3x3')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -627,6 +639,7 @@ program test_zhgeqz
 
   call begin_test('diagonal_3x3')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call end_test()
@@ -673,6 +686,7 @@ program test_zhgeqz
 
   call begin_test('accumulate_qz')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('Q_col1', Q_r(1), 2*n)
@@ -724,6 +738,7 @@ program test_zhgeqz
                ALPHA, BETA, Q, ldq, Z, ldz, WORK, lwork, RWORK, info)
   call begin_test('exceptional_shift_5x5')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -779,6 +794,7 @@ program test_zhgeqz
                ALPHA, BETA, Q, ldq, Z, ldz, WORK, lwork, RWORK, info)
   call begin_test('shift_sign_3x3')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -819,6 +835,7 @@ program test_zhgeqz
                ALPHA, BETA, Q, ldq, Z, ldz, WORK, lwork, RWORK, info)
   call begin_test('shift_sign_2x2')
   call print_int('info', info)
+  call print_scalar('work1', dble(WORK(1)))
   call print_array('alpha', ALPHA_r(1), 2*n)
   call print_array('beta', BETA_r(1), 2*n)
   call print_array('H_col1', H_r(1), 2*n)
@@ -1037,6 +1054,7 @@ contains
                  ALPHA, BETA, Q, ldq, Z, ldz, WORK, lwork, RWORK, info)
     call begin_test(name)
     call print_int('info', info)
+    call print_scalar('work1', dble(WORK(1)))
     call print_hex('alpha', ALPHA_r(1), 2*n)
     call print_hex('beta', BETA_r(1), 2*n)
     do j = 1, n

@@ -140,6 +140,37 @@ and 0.375: a read of the poison changes the result under at least one of them
 - The test's own call, moved into poisoned storage, must stay inside it: one
   that does not ignores an offset or stride.
 
+## Offsets and strides: `layout-probe.js`
+
+`node bin/layout-probe.mjs` (CI on changed modules; ticket 0005) checks that
+each routine honors every offset and stride it declares (CONVENTIONS S13,
+D5a). It replays the module's recorded `strided.js` calls, which the tests
+almost always make at offset 0 and natural strides, in two more layouts, each
+in storage poisoned with NaN, 0 and 0.375 (integers 0, 1, 2):
+
+- `offset`: every array starts 7 elements in (a workspace too, with poison
+  before it only). The results, mapped back, must equal the original call's
+  bit for bit.
+- `stride x2`: every matrix, vector and packed array is spread out, element
+  `i` at `7 + 2i`, with both matrix strides and every vector stride doubled
+  and poison between the elements. A reference BLAS kernel may sum in
+  another order at unit stride (CONVENTIONS X8), so the results must agree
+  up to rounding (`classifyDiff`, relative 1e-10), with integer outputs and
+  the NaN pattern exact.
+- `reversed`: every matrix, vector and packed array stored back to front,
+  every stride negated and the offset moved to the same element, so the call
+  reads and writes the same elements through negative strides (with the same
+  tolerance as `stride x2`).
+- `workspace stride x2`: the same for the workspaces only (a 2-D workspace
+  too), skipped where `strided.js` rejects a non-unit workspace stride (D5b).
+
+A run that reads the poison (the three poisons give different results) or
+writes it is a finding. It found routines that ignored a stride (`zlaqr5`'s
+`strideS`, packed `strideAP` in `zhpgst` and `ztprfs`), and routines that
+shifted a negative stride's start a second time (`zla_geamv`), none of which a
+test at offset 0 and unit stride can see (LEARNINGS.md, ticket 0005). Modules whose
+`base.js` keeps Fortran SAVE state (`dlacon`, `zlacon`) are not probed.
+
 ## When a check fails: log it (mandatory)
 
 **Every defect the harness surfaces gets an entry in `LEARNINGS.md` before/with the

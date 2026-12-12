@@ -20,10 +20,10 @@
             stride length for `LLD`.
 
         ifirst: integer
-            ifirst.
+            index of the first eigenvalue to refine (0-based).
 
         ilast: integer
-            ilast.
+            index of the last eigenvalue to refine (0-based).
 
         rtol1: number
             rtol1.
@@ -74,7 +74,7 @@
             spdiam.
 
         twist: integer
-            twist.
+            twist index (0-based); a value outside [0,N-1] selects N-1.
 
     Returns
     -------
@@ -113,10 +113,10 @@
             starting index for `LLD`.
 
         ifirst: integer
-            ifirst.
+            index of the first eigenvalue to refine (0-based).
 
         ilast: integer
-            ilast.
+            index of the last eigenvalue to refine (0-based).
 
         rtol1: number
             rtol1.
@@ -179,7 +179,7 @@
             spdiam.
 
         twist: integer
-            twist.
+            twist index (0-based); a value outside [0,N-1] selects N-1.
 
     Returns
     -------

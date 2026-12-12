@@ -45,8 +45,8 @@ Finds a new relatively robust representation (RRR) for a tridiagonal cluster.
 | ↳ `strideL` | `integer` | Stride length for `l` |
 | `ld` | `Float64Array`<br><sub>length N - 1</sub> | Elementwise product L\*D |
 | ↳ `strideLD` | `integer` | Stride length for `ld` |
-| `clstrt` | `integer` | First index of the cluster (1-based) |
-| `clend` | `integer` | Last index of the cluster (1-based) |
+| `clstrt` | `integer` | First index of the cluster (0-based) |
+| `clend` | `integer` | Last index of the cluster (0-based) |
 | `w` | `Float64Array` | Approximate eigenvalues of the parent |
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | `wgap` | `Float64Array` | **in/out** · Approximate gaps between eigenvalues |
@@ -128,8 +128,8 @@ Finds a new relatively robust representation (RRR) for a tridiagonal cluster.
 | `ld` | `Float64Array`<br><sub>length N - 1</sub> | Elementwise product L\*D |
 | ↳ `strideLD` | `integer` | Stride length for `ld` |
 | ↳ `offsetLD` | `NonNegativeInteger` | Starting index for `ld` |
-| `clstrt` | `integer` | First index of the cluster (1-based) |
-| `clend` | `integer` | Last index of the cluster (1-based) |
+| `clstrt` | `integer` | First index of the cluster (0-based) |
+| `clend` | `integer` | Last index of the cluster (0-based) |
 | `w` | `Float64Array` | Approximate eigenvalues of the parent |
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | ↳ `offsetW` | `NonNegativeInteger` | Starting index for `w` |
@@ -199,10 +199,13 @@ Signals processing OK (=0) or failure (=1)
 ## Notes
 
 -   `dlarrf()` corresponds to the reference LAPACK routine [`DLARRF`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrf.f).
--   **1-based index arguments.** `clstrt` and `clend` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   This is an auxiliary routine used within the MRRR eigenvalue algorithm. Given a parent `LDL^T` factorization of a symmetric tridiagonal matrix and a set of approximate eigenvalues forming a tight cluster, it selects a shift `sigma` and computes a new factorization `L(+) D(+) L(+)^T = L D L^T - sigma*I` such that at least one eigenvalue of the shifted matrix is relatively isolated.
 -   Two candidate shifts derived from the outer bounds of the cluster are tested, each followed by a growth-bounded differential-stationary `qd` factorization; the first to satisfy the growth heuristic is chosen.
 -   `pivmin` should be a safe pivot threshold such as a small multiple of the smallest normal double-precision number.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `clstrt` and `clend` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -231,7 +234,7 @@ const lplus = new Float64Array( N );
 const work = new Float64Array( 2 * N );
 
 // eslint-disable-next-line max-len
-const info = dlarrf( N, d, 1, l, 1, ld, 1, 1, 4, w, 1, wgap, 1, werr, 1, 4.0, 1.0, 1.0, 2.2250738585072014e-308, sigma, dplus, 1, lplus, 1, work );
+const info = dlarrf( N, d, 1, l, 1, ld, 1, 0, 3, w, 1, wgap, 1, werr, 1, 4.0, 1.0, 1.0, 2.2250738585072014e-308, sigma, dplus, 1, lplus, 1, work );
 console.log( 'info: ' + info ); // eslint-disable-line no-console
 console.log( 'sigma: ' + sigma[ 0 ] ); // eslint-disable-line no-console
 console.log( 'dplus: ' + dplus ); // eslint-disable-line no-console

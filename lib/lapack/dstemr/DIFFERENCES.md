@@ -11,8 +11,8 @@ No entry means "none", so there is no -1 sentinel.
 Example: the 2-by-2 matrix `[ 1, 0.5; 0.5, 3 ]`, all eigenvectors. Reference:
 `ISUPPZ = 1 2 1 2`. JS: `ISUPPZ = [0,1,0,1]`.
 
-The scalar indices `il` and `iu` stay 1-based, as in the reference
-(ticket 0097). `INFO` keeps the reference's values.
+The scalar indices `il` and `iu` are 0-based: the reference's `IL`, `IU`
+minus 1. `INFO` keeps the reference's values.
 
 ## Workspace query and argument checks
 

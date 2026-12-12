@@ -34,8 +34,8 @@ interface Routine {
 	* @param strideISPLIT - stride length for `ISPLIT`
 	* @param offsetISPLIT - starting index for `ISPLIT`
 	* @param M - number of rows
-	* @param dol - dol
-	* @param dou - dou
+	* @param dol - index of the first eigenvector to compute (0-based)
+	* @param dou - index of the last eigenvector to compute (0-based)
 	* @param minrgp - minrgp
 	* @param rtol1 - rtol1
 	* @param rtol2 - rtol2
@@ -84,8 +84,8 @@ interface Routine {
 	* @param strideISPLIT - stride length for `ISPLIT`
 	* @param offsetISPLIT - starting index for `ISPLIT`
 	* @param M - number of rows
-	* @param dol - dol
-	* @param dou - dou
+	* @param dol - index of the first eigenvector to compute (0-based)
+	* @param dou - index of the last eigenvector to compute (0-based)
 	* @param minrgp - minrgp
 	* @param rtol1 - rtol1
 	* @param rtol2 - rtol2

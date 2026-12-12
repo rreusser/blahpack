@@ -22,7 +22,7 @@ interface Routine {
 	* Computes one eigenvalue of a symmetric tridiagonal matrix to suitable accuracy
 	*
 	* @param N - number of columns
-	* @param iw - iw
+	* @param iw - index of the eigenvalue to compute (0-based)
 	* @param gl - gl
 	* @param gu - gu
 	* @param d - input array
@@ -41,7 +41,7 @@ interface Routine {
 	* Computes one eigenvalue of a symmetric tridiagonal matrix to suitable accuracy, using alternative indexing semantics.
 	*
 	* @param N - number of columns
-	* @param iw - iw
+	* @param iw - index of the eigenvalue to compute (0-based)
 	* @param gl - gl
 	* @param gu - gu
 	* @param d - input array

@@ -44,10 +44,10 @@
             number of rows.
 
         dol: integer
-            dol.
+            Index of the first eigenvector to compute (0-based); 0 for all.
 
         dou: integer
-            dou.
+            Index of the last eigenvector to compute (0-based); M-1 for all.
 
         minrgp: number
             minrgp.
@@ -188,10 +188,10 @@
             number of rows.
 
         dol: integer
-            dol.
+            Index of the first eigenvector to compute (0-based); 0 for all.
 
         dou: integer
-            dou.
+            Index of the last eigenvector to compute (0-based); M-1 for all.
 
         minrgp: number
             minrgp.

@@ -69,12 +69,12 @@
 		"why": "The reference defines N = NL + NR + 1 (dlasd2.f); the wrapper takes NL and NR, not N."
 	},
 	"dlasq5 Z": {
-		"n": "4 * n0",
-		"why": "The routine has no N argument: Z is indexed up to Z(4*N0), so 4*N0 elements."
+		"n": "4 * ( n0 + 1 )",
+		"why": "The routine has no N argument: Z is indexed up to Z(4*N0) for the reference's 1-based N0, so 4*(n0+1) elements for the 0-based n0."
 	},
 	"dlasq6 Z": {
-		"n": "4 * n0",
-		"why": "The routine has no N argument: Z is indexed up to Z(4*N0), so 4*N0 elements."
+		"n": "4 * ( n0 + 1 )",
+		"why": "The routine has no N argument: Z is indexed up to Z(4*N0) for the reference's 1-based N0, so 4*(n0+1) elements for the 0-based n0."
 	},
 	"dsbgvx IFAIL": {
 		"n": "N",

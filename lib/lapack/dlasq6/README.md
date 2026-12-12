@@ -22,8 +22,8 @@ dlasq6( i0, n0, z, strideZ, pp, dmin, dmin1, dmin2, dn, dnm1, dnm2 ) → void
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i0` | `integer` | First index (1-based) |
-| `n0` | `integer` | Last index (1-based) |
+| `i0` | `integer` | First index (0-based) |
+| `n0` | `integer` | Last index (0-based) |
 | `z` | `Float64Array`<br><sub>length 4*N</sub> | Input array |
 | ↳ `strideZ` | `integer` | `z` stride length |
 | `pp` | `integer` | Ping-pong flag (0 or 1) |
@@ -72,8 +72,8 @@ dlasq6.strided(
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i0` | `integer` | First index (1-based) |
-| `n0` | `integer` | Last index (1-based) |
+| `i0` | `integer` | First index (0-based) |
+| `n0` | `integer` | Last index (0-based) |
 | `z` | `Float64Array`<br><sub>length 4*N</sub> | Input/output array |
 | ↳ `strideZ` | `integer` | Stride length for `z` |
 | ↳ `offsetZ` | `NonNegativeInteger` | Starting index for `z` |
@@ -112,7 +112,10 @@ dlasq6.strided(
 ## Notes
 
 -   `dlasq6()` corresponds to the reference LAPACK routine [`DLASQ6`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasq6.f).
--   **1-based index arguments.** `i0` and `n0` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `i0` and `n0` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -135,7 +138,7 @@ const dnm1 = new Float64Array( 1 );
 const dnm2 = new Float64Array( 1 );
 
 // Using the standard interface:
-dlasq6( 1, 4, z, 1, 0, dmin, dmin1, dmin2, dn, dnm1, dnm2 );
+dlasq6( 0, 3, z, 1, 0, dmin, dmin1, dmin2, dn, dnm1, dnm2 );
 let out = {
 	'dmin': dmin[ 0 ],
 	'dmin1': dmin1[ 0 ],
@@ -147,7 +150,7 @@ let out = {
 console.log( out );
 
 // Using the strided interface:
-dlasq6.strided( 1, 4, z, 1, 0, 0, dmin, dmin1, dmin2, dn, dnm1, dnm2 );
+dlasq6.strided( 0, 3, z, 1, 0, 0, dmin, dmin1, dmin2, dn, dnm1, dnm2 );
 out = {
 	'dmin': dmin[ 0 ],
 	'dmin1': dmin1[ 0 ],

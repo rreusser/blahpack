@@ -45,7 +45,7 @@ Computes the eigenvectors of the tridiagonal matrix `T = L*D*L^T` given `L`, `D`
 ## Notes
 
 -   The input eigenvalues (and the root representations in `d` and `l`) should have been computed by `dlarre`.
--   The index arrays `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` are 0-based (the reference's are 1-based); the scalars `dol` and `dou` stay 1-based, as in the reference.
+-   The index arrays `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` are 0-based (the reference's are 1-based); the scalars `dol` and `dou` are 0-based too.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -61,8 +61,8 @@ Computes the eigenvectors of the tridiagonal matrix `T = L*D*L^T` given `L`, `D`
 | `ISPLIT` | `Int32Array`<br><sub>length N</sub> | Splitting points, 0-based (the reference's are 1-based): block `k` ends at row `ISPLIT[k]` |
 | ↳ `strideISPLIT` | `integer` | Stride length for `ISPLIT` |
 | `M` | `NonNegativeInteger` | Total number of input eigenvalues (`0 <= M <= N`) |
-| `dol` | `integer` | First index (1-based, as in the reference) of the eigenvectors to compute; `1` for all |
-| `dou` | `integer` | Last index (1-based, as in the reference) of the eigenvectors to compute; `M` for all |
+| `dol` | `integer` | First index (0-based) of the eigenvectors to compute; `0` for all |
+| `dou` | `integer` | Last index (0-based) of the eigenvectors to compute; `M-1` for all |
 | `minrgp` | `number` | Minimum relative gap separating clusters from singletons |
 | `rtol1` | `number` | Relative tolerance for bisection with respect to the gap |
 | `rtol2` | `number` | Relative tolerance for bisection with respect to the eigenvalue's magnitude |
@@ -147,7 +147,7 @@ Computes the eigenvectors of the tridiagonal matrix `T = L*D*L^T` given `L`, `D`
 ## Notes
 
 -   The input eigenvalues (and the root representations in `d` and `l`) should have been computed by `dlarre`.
--   The index arrays `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` are 0-based (the reference's are 1-based); the scalars `dol` and `dou` stay 1-based, as in the reference.
+-   The index arrays `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` are 0-based (the reference's are 1-based); the scalars `dol` and `dou` are 0-based too.
 
 Matrix shapes are logical (rows × columns). The reference's leading dimension (`LDA`, …) is replaced by the two strides and the offset.
 
@@ -167,8 +167,8 @@ Matrix shapes are logical (rows × columns). The reference's leading dimension (
 | ↳ `strideISPLIT` | `integer` | Stride length for `ISPLIT` |
 | ↳ `offsetISPLIT` | `NonNegativeInteger` | Starting index for `ISPLIT` |
 | `M` | `NonNegativeInteger` | Total number of input eigenvalues (`0 <= M <= N`) |
-| `dol` | `integer` | First index (1-based, as in the reference) of the eigenvectors to compute; `1` for all |
-| `dou` | `integer` | Last index (1-based, as in the reference) of the eigenvectors to compute; `M` for all |
+| `dol` | `integer` | First index (0-based) of the eigenvectors to compute; `0` for all |
+| `dou` | `integer` | Last index (0-based) of the eigenvectors to compute; `M-1` for all |
 | `minrgp` | `number` | Minimum relative gap separating clusters from singletons |
 | `rtol1` | `number` | Relative tolerance for bisection with respect to the gap |
 | `rtol2` | `number` | Relative tolerance for bisection with respect to the eigenvalue's magnitude |
@@ -260,18 +260,17 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlarrv()` corresponds to the reference LAPACK routine [`DLARRV`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrv.f).
--   **1-based index arguments.** `dol` and `dou` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   This is the second stage of the MRRR algorithm (`dstemr`): the root
     representations in `d` and `l`, and the eigenvalue approximations in
     `w`, `WERR` and `WGAP`, are those `dlarre` computes.
 -   The index arrays `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` are 0-based
-    (the reference's are 1-based). The scalar indices `dol` and `dou` stay
-    1-based, as in the reference.
+    (the reference's are 1-based), and so are the scalar indices `dol` and
+    `dou`.
 -   `d`, `l`, `w`, `WERR` and `WGAP` are overwritten.
 
 ### Known divergence from the reference implementation
 
--   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices where the reference's are 1-based (one less than the reference's values). The reference notes for each argument use the reference's 1-based indices.
+-   **0-based indices** (CONVENTIONS S12). `ISPLIT`, `IBLOCK`, `INDEXW` and `ISUPPZ` hold 0-based indices where the reference's are 1-based (one less than the reference's values). `dol` and `dou` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -307,7 +306,7 @@ const GERS = new Float64Array( [ 1.25, 2.75, -1.75, -0.25 ] );
 const Z = new Float64Array( N * N );
 const ISUPPZ = new Int32Array( 2 * N );
 
-const info = dlarrv( 'column-major', N, -1.75, 2.75, d, 1, l, 1, 2.2250738585072014e-308, ISPLIT, 1, N, 1, N, 1.0e-3, 1.4901161193847656e-8, 7.450580596923828e-11, w, 1, WERR, 1, WGAP, 1, IBLOCK, 1, INDEXW, 1, GERS, 1, Z, N, ISUPPZ, 1, null, null ); // eslint-disable-line max-len
+const info = dlarrv( 'column-major', N, -1.75, 2.75, d, 1, l, 1, 2.2250738585072014e-308, ISPLIT, 1, N, 0, N - 1, 1.0e-3, 1.4901161193847656e-8, 7.450580596923828e-11, w, 1, WERR, 1, WGAP, 1, IBLOCK, 1, INDEXW, 1, GERS, 1, Z, N, ISUPPZ, 1, null, null ); // eslint-disable-line max-len
 console.log( info ); // eslint-disable-line no-console
 // => 0
 console.log( w ); // eslint-disable-line no-console

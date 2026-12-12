@@ -20,10 +20,10 @@
         stride of dimension 2 of `E`.
 
     ifirst: number
-        `ifirst`.
+        index of the first eigenvalue to refine (0-based).
 
     ilast: number
-        `ilast`.
+        index of the last eigenvalue to refine (0-based).
 
     rtol: number
         `rtol`.
@@ -99,10 +99,10 @@
         starting index for `E2`.
 
     ifirst: number
-        `ifirst`.
+        index of the first eigenvalue to refine (0-based).
 
     ilast: number
-        `ilast`.
+        index of the last eigenvalue to refine (0-based).
 
     rtol: number
         `rtol`.

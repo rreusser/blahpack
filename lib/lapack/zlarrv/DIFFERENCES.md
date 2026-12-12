@@ -17,6 +17,8 @@ Example: the 2-by-2 matrix `[ 1, 0.5; 0.5, 3 ]` as one block. Reference:
 JS: `ISPLIT = [1]`, `IBLOCK = [0,0]`, `INDEXW = [0,1]`, output
 `ISUPPZ = [0,1,0,1]`.
 
-The scalar indices `dol` and `dou` stay 1-based, as in the reference
-(ticket 0097), and so does the twist index kept in `IWORK(1:N)` for
-`zlar1v`. `INFO` keeps the reference's values.
+The scalar indices `dol` and `dou` are 0-based too: the reference's
+`DOL = 1`, `DOU = M` (all eigenvectors) is `dol = 0`, `dou = M-1`. The
+twist indices kept in `IWORK(1:N)` (workspace) stay 1-based, as in the
+reference, and are converted at each call of `zlar1v`. `INFO` keeps the
+reference's values.

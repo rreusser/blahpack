@@ -22,8 +22,8 @@ interface Routine {
 	* TODO: Add description for DLAR1V.
 	*
 	* @param N - number of columns
-	* @param b1 - b1
-	* @param bn - bn
+	* @param b1 - first row of the submatrix (0-based)
+	* @param bn - last row of the submatrix (0-based)
 	* @param lambda - lambda
 	* @param d - input array
 	* @param strideD - stride length for `d`
@@ -41,7 +41,7 @@ interface Routine {
 	* @param negcnt - negcnt
 	* @param ztz - ztz
 	* @param mingma - mingma
-	* @param r - r
+	* @param r - in/out twist index (0-based); -1 on input selects the best twist
 	* @param ISUPPZ - input array
 	* @param strideISUPPZ - stride length for `ISUPPZ`
 	* @param offsetISUPPZ - starting index for `ISUPPZ`
@@ -57,8 +57,8 @@ interface Routine {
 	* TODO: Add description for DLAR1V., using alternative indexing semantics.
 	*
 	* @param N - number of columns
-	* @param b1 - b1
-	* @param bn - bn
+	* @param b1 - first row of the submatrix (0-based)
+	* @param bn - last row of the submatrix (0-based)
 	* @param lambda - lambda
 	* @param d - input array
 	* @param strideD - stride length for `d`
@@ -81,7 +81,7 @@ interface Routine {
 	* @param negcnt - negcnt
 	* @param ztz - ztz
 	* @param mingma - mingma
-	* @param r - r
+	* @param r - in/out twist index (0-based); -1 on input selects the best twist
 	* @param ISUPPZ - input array
 	* @param strideISUPPZ - stride length for `ISUPPZ`
 	* @param offsetISUPPZ - starting index for `ISUPPZ`

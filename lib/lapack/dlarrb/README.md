@@ -40,11 +40,11 @@ Provides limited bisection to locate eigenvalues for more accuracy.
 | ↳ `strideD` | `integer` | Stride length for `d` |
 | `LLD` | `Float64Array`<br><sub>length N - 1</sub> | Input array |
 | ↳ `strideLLD` | `integer` | Stride length for `LLD` |
-| `ifirst` | `integer` | The index of the first eigenvalue to be computed. |
-| `ilast` | `integer` | The index of the last eigenvalue to be computed. |
+| `ifirst` | `integer` | The index of the first eigenvalue to be computed (0-based) |
+| `ilast` | `integer` | The index of the last eigenvalue to be computed (0-based) |
 | `rtol1` | `number` | Tolerance for the convergence of the bisection intervals. |
 | `rtol2` | `number` | Tolerance for the convergence of the bisection intervals. |
-| `offset` | `integer` | Offset for the arrays W, WGAP and WERR, i.e., the IFIRST-OFFSET through ILAST-OFFSET elements of these arrays are to be used. |
+| `offset` | `integer` | Offset for the arrays W, WGAP and WERR, i.e., the elements `ifirst-offset` through `ilast-offset` (0-based) of these arrays are used |
 | `w` | `Float64Array`<br><sub>length N</sub> | **in/out** · Input array |
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | `WGAP` | `Float64Array`<br><sub>length N</sub> | **in/out** · Input array |
@@ -55,7 +55,7 @@ Provides limited bisection to locate eigenvalues for more accuracy.
 | `IWORK` | `Int32Array \| null`<br><sub>length ≥ 2 * N</sub> | **out** · Output array |
 | `pivmin` | `number` | The minimum pivot in the Sturm sequence. |
 | `spdiam` | `number` | The spectral diameter of the matrix. |
-| `twist` | `integer` | The twist index for the twisted factorization that is used for the negcount. |
+| `twist` | `integer` | The twist index for the twisted factorization that is used for the negcount (0-based; a value outside `[0,N-1]`, e.g. `-1`, selects `N-1`) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -114,11 +114,11 @@ Provides limited bisection to locate eigenvalues for more accuracy.
 | `LLD` | `Float64Array`<br><sub>length N - 1</sub> | Input array |
 | ↳ `strideLLD` | `integer` | Stride length for `LLD` |
 | ↳ `offsetLLD` | `NonNegativeInteger` | Starting index for `LLD` |
-| `ifirst` | `integer` | The index of the first eigenvalue to be computed. |
-| `ilast` | `integer` | The index of the last eigenvalue to be computed. |
+| `ifirst` | `integer` | The index of the first eigenvalue to be computed (0-based) |
+| `ilast` | `integer` | The index of the last eigenvalue to be computed (0-based) |
 | `rtol1` | `number` | Tolerance for the convergence of the bisection intervals. |
 | `rtol2` | `number` | Tolerance for the convergence of the bisection intervals. |
-| `offset` | `integer` | Offset for the arrays W, WGAP and WERR, i.e., the IFIRST-OFFSET through ILAST-OFFSET elements of these arrays are to be used. |
+| `offset` | `integer` | Offset for the arrays W, WGAP and WERR, i.e., the elements `ifirst-offset` through `ilast-offset` (0-based) of these arrays are used |
 | `w` | `Float64Array`<br><sub>length N</sub> | **in/out** · Input array |
 | ↳ `strideW` | `integer` | Stride length for `w` |
 | ↳ `offsetW` | `NonNegativeInteger` | Starting index for `w` |
@@ -136,7 +136,7 @@ Provides limited bisection to locate eigenvalues for more accuracy.
 | ↳ `offsetIWork` | `NonNegativeInteger` | Starting index for `IWORK` |
 | `pivmin` | `number` | The minimum pivot in the Sturm sequence. |
 | `spdiam` | `number` | The spectral diameter of the matrix. |
-| `twist` | `integer` | The twist index for the twisted factorization that is used for the negcount. |
+| `twist` | `integer` | The twist index for the twisted factorization that is used for the negcount (0-based; a value outside `[0,N-1]`, e.g. `-1`, selects `N-1`) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -182,11 +182,14 @@ Error flag.
 ## Notes
 
 -   `dlarrb()` corresponds to the reference LAPACK routine [`DLARRB`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrb.f).
--   **1-based index arguments.** `ifirst`, `ilast` and `twist` are 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make them 0-based.
 -   The symmetric tridiagonal matrix `T` is represented by its factorization `T - sigma*I = L*D*L^T`, where `D` is stored in `d` and the off-diagonal terms `L(i)*L(i)*D(i)` are stored in `LLD`.
 -   Given initial eigenvalue approximations in `w` with error bounds `WERR`, the routine refines eigenvalues `ifirst` through `ilast` using bisection driven by `dlaneg` Sturm counts.
--   `twist` selects a twist index for the factorization; values outside `[1, N]` default to `N`.
+-   `ifirst`, `ilast`, and `twist` are 0-based; `twist` values outside `[0, N-1]` (e.g., `-1`) select `N-1`.
 -   Returns `0` on success.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `ifirst`, `ilast` and `twist` are 0-based where the reference's are 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -212,7 +215,7 @@ const WGAP = new Float64Array( [ 1.5, 1.5, 1.5, 0.0 ] );
 const WORK = new Float64Array( 2 * N );
 const IWORK = new Int32Array( 2 * N );
 
-dlarrb( N, d, 1, LLD, 1, 1, N, 1.0e-8, 1.0e-14, 0, w, 1, WGAP, 1, WERR, 1, WORK, IWORK, 2.2e-308, 6.0, -1 ); // eslint-disable-line max-len
+dlarrb( N, d, 1, LLD, 1, 0, N - 1, 1.0e-8, 1.0e-14, 0, w, 1, WGAP, 1, WERR, 1, WORK, IWORK, 2.2e-308, 6.0, -1 ); // eslint-disable-line max-len
 console.log( w ); // eslint-disable-line no-console
 ```
 

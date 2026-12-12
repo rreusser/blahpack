@@ -25,7 +25,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "The location of the first row, or column, of the panel within the submatrix of A, passed to this routine, e.g., when called by DSYTRF\\_AA, for the first panel, `J1` is 1, while for the remaining panels, `J1` is 2."
 		},
 		{

@@ -29,7 +29,7 @@ dlaneg( N, d, strideD, LLD, strideLLD, sigma, pivmin, r ) → integer
 | ↳ `strideLLD` | `integer` | Stride length for `LLD` |
 | `sigma` | `number` | Shift amount in `T - sigma*I = L*D*L^T` |
 | `pivmin` | `number` | Minimum pivot in the Sturm sequence |
-| `r` | `integer` | Twist index for the twisted factorization (1-based) |
+| `r` | `integer` | Twist index for the twisted factorization (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -73,7 +73,7 @@ dlaneg.strided(
 | ↳ `offsetLLD` | `NonNegativeInteger` | Starting index for `LLD` |
 | `sigma` | `number` | Shift amount in `T - sigma*I = L*D*L^T` |
 | `pivmin` | `number` | Minimum pivot in the Sturm sequence |
-| `r` | `integer` | Twist index for the twisted factorization (1-based) |
+| `r` | `integer` | Twist index for the twisted factorization (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -109,7 +109,7 @@ for `null`.
 | `LLD` | `float64ndarray`<br><sub>length N - 1</sub> | `(N-1)` elements `L(i)*L(i)*D(i)` |
 | `sigma` | `number` | Shift amount in `T - sigma*I = L*D*L^T` |
 | `pivmin` | `number` | Minimum pivot in the Sturm sequence |
-| `r` | `integer` | Twist index for the twisted factorization (1-based) |
+| `r` | `integer` | Twist index for the twisted factorization (0-based) |
 
 <details>
 <summary>Reference notes for each argument (the reference implementation's own documentation; 1-based indices)</summary>
@@ -138,10 +138,13 @@ for `null`.
 ## Notes
 
 -   `dlaneg()` corresponds to the reference LAPACK routine [`DLANEG`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaneg.f).
--   **1-based index argument.** `r` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 -   `dlaneg` computes the Sturm count — the number of negative pivots encountered while factoring `T - sigma*I = L*D*L^T`. This count equals the number of eigenvalues of the symmetric tridiagonal matrix `T` that are strictly less than `sigma`, and is the building block of bisection-based eigenvalue algorithms (e.g., `dlarrb`).
 -   The implementation relies on IEEE-754 Inf/NaN propagation: a zero pivot is allowed to produce infinities, which the slow fallback path resolves by substituting `1` for `Inf/Inf`. The `pivmin` parameter is accepted for API compatibility but not used by the reference algorithm.
--   `r` is the 1-based twist index: the factorization sweeps from index `1` up to `r-1` and from `N-1` down to `r`, then combines the two partial factorizations at position `r`.
+-   `r` is the 0-based twist index: the factorization sweeps from index `0` up to `r-1` and from `N-1` down to `r+1`, then combines the two partial factorizations at position `r`.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `r` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -159,11 +162,11 @@ const d = new Float64Array( [ 4.0, 3.0, 2.0, 1.0, 5.0 ] );
 const LLD = new Float64Array( [ 0.5, 0.5, 0.5, 0.5 ] );
 
 // Count eigenvalues below sigma = 0 (should be 0 for this positive-definite example):
-let negcnt = dlaneg( 5, d, 1, LLD, 1, 0.0, 1.0e-30, 3 );
+let negcnt = dlaneg( 5, d, 1, LLD, 1, 0.0, 1.0e-30, 2 );
 console.log( 'Sturm count (sigma=0): %d', negcnt ); // eslint-disable-line no-console
 
 // Count eigenvalues below sigma = 10 (should be 5 since all eigenvalues are below 10):
-negcnt = dlaneg( 5, d, 1, LLD, 1, 10.0, 1.0e-30, 3 );
+negcnt = dlaneg( 5, d, 1, LLD, 1, 10.0, 1.0e-30, 2 );
 console.log( 'Sturm count (sigma=10): %d', negcnt ); // eslint-disable-line no-console
 ```
 

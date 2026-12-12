@@ -22,7 +22,7 @@ dlasd5( i, D, strideD, Z, strideZ, DELTA, strideDELTA, rho, dsigma, WORK ) → F
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i` | `integer` | Eigenvalue index (1 or 2) |
+| `i` | `integer` | 0-based index of the eigenvalue to compute (0 or 1) |
 | `D` | `Float64Array`<br><sub>length 2</sub> | Diagonal entries (length 2) |
 | ↳ `strideD` | `integer` | Stride length for `D` |
 | `Z` | `Float64Array`<br><sub>length 2</sub> | Updating vector components (length 2) |
@@ -68,7 +68,7 @@ Compute the square root of the i-th eigenvalue of a positive symmetric rank-one 
 
 | Parameter | Type | Description |
 |---|---|---|
-| `i` | `integer` | The index of the eigenvalue to be computed. |
+| `i` | `integer` | 0-based index of the eigenvalue to compute (0 or 1) |
 | `d` | `Float64Array`<br><sub>length 2</sub> | Diagonal entries (length 2) |
 | ↳ `strideD` | `integer` | Stride length for `d` |
 | ↳ `offsetD` | `NonNegativeInteger` | Starting index for `d` |
@@ -108,7 +108,10 @@ Compute the square root of the i-th eigenvalue of a positive symmetric rank-one 
 ## Notes
 
 -   `dlasd5()` corresponds to the reference LAPACK routine [`DLASD5`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlasd5.f).
--   **1-based index argument.** `i` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `i` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -129,11 +132,11 @@ const WORK = new Float64Array( 2 );
 const dsigma = new Float64Array( 1 );
 
 // Using the standard interface:
-dlasd5( 1, D, 1, Z, 1, DELTA, 1, 1.0, dsigma, WORK );
+dlasd5( 0, D, 1, Z, 1, DELTA, 1, 1.0, dsigma, WORK );
 console.log( dsigma[ 0 ], DELTA, WORK ); // eslint-disable-line no-console
 
 // Using the strided interface (second eigenvalue):
-dlasd5.strided( 2, D, 1, 0, Z, 1, 0, DELTA, 1, 0, 1.0, dsigma, WORK, 1, 0 );
+dlasd5.strided( 1, D, 1, 0, Z, 1, 0, DELTA, 1, 0, 1.0, dsigma, WORK, 1, 0 );
 console.log( dsigma[ 0 ], DELTA, WORK ); // eslint-disable-line no-console
 ```
 

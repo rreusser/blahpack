@@ -11,7 +11,8 @@
             specifies the operation type.
 
         j1: integer
-            j1.
+            Location of the first row/column of the panel within the
+            enclosing submatrix (0-based: 0 or 1).
 
         M: integer
             number of rows.
@@ -65,7 +66,8 @@
             specifies the operation type.
 
         j1: integer
-            j1.
+            Location of the first row/column of the panel within the
+            enclosing submatrix (0-based: 0 or 1).
 
         M: integer
             number of rows.

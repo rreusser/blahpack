@@ -23,7 +23,7 @@ interface Routine {
 	*
 	* @param order - storage layout
 	* @param uplo - specifies the operation type
-	* @param j1 - j1
+	* @param j1 - location of the first row/column of the panel within the enclosing submatrix (0-based: 0 or 1)
 	* @param M - number of rows
 	* @param nb - nb
 	* @param A - input matrix
@@ -43,7 +43,7 @@ interface Routine {
 	* Factorize a panel of a complex symmetric matrix using Aasen's algorithm., using alternative indexing semantics.
 	*
 	* @param uplo - specifies the operation type
-	* @param j1 - j1
+	* @param j1 - location of the first row/column of the panel within the enclosing submatrix (0-based: 0 or 1)
 	* @param M - number of rows
 	* @param nb - nb
 	* @param A - input matrix

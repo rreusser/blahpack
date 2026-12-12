@@ -72,7 +72,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "The index of the first eigenvalue in the cluster."
 		},
 		{
@@ -83,7 +83,7 @@
 			"dtype": "int32",
 			"intent": "in",
 			"index": true,
-			"base": 1,
+			"base": 0,
 			"reference": "The index of the last eigenvalue in the cluster."
 		},
 		{

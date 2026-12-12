@@ -26,7 +26,7 @@
             pivmin.
 
         r: integer
-            r.
+            twist index (0-based).
 
     Returns
     -------
@@ -71,7 +71,7 @@
             pivmin.
 
         r: integer
-            r.
+            twist index (0-based).
 
     Returns
     -------

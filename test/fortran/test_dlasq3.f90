@@ -491,6 +491,18 @@ program test_dlasq3
   dmin = 0.0d0; sigma = 0.5d0
   call run_case_nan('nan_q1_tau_zero')
 
+  ! I0 = 2, N0 = 6, DMIN = DN: DLASQ4's case 4 runs its DO 10 loop
+  ! down to its I0-dependent bound, so the shift depends on I0
+  z = 0.0d0
+  z(1:24) = (/ 3.5d0, 3.5d0, 2.5d0, 2.5d0, 8.25d0, 8.25d0, 0.75d0, &
+    0.75d0, 5.5d0, 5.5d0, 1.5d0, 1.5d0, 4.5d0, 4.5d0, 2.25d0, 2.25d0, &
+    7.0d0, 7.0d0, 0.125d0, 0.125d0, 2.5d0, 2.5d0, 2.75d0, 2.75d0 /)
+  call set_state(6, 0, .true.)
+  i0 = 2
+  dmin = 1.0d0; dmin1 = 0.5d0; dmin2 = 0.5d0
+  dn = 1.0d0; dn1 = 2.0d0; dn2 = 0.5d0
+  call run_case('i0_2_case4_loop')
+
 contains
 
   subroutine run_case_nan(name)

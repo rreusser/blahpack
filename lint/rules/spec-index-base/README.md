@@ -11,7 +11,6 @@ per parameter:
 | Spec field | Set by | Meaning |
 | --- | --- | --- |
 | `base: 0` | `INDEX_POSITIONS` (arrays) and `INDEX_SCALARS` (scalars, `index: true`) in `bin/spec-gen/build.cjs` | 0-based where the reference is 1-based |
-| `base: 1` | `INDEX_SCALARS`, for a routine listed in `bin/spec-gen/index-base-pending.json` (ticket 0174) | a scalar index not yet converted: still 1-based |
 | `none: -1` | `INDEX_POSITIONS` | -1 where the reference stores 0 ("none") |
 | `blocks: true` | `bin/spec-gen/build.cjs` (symmetric-indefinite `IPIV`) | a negative entry, a 2-by-2 block, is `~p`: the reference's value |
 
@@ -23,9 +22,6 @@ function of `base.js`, `strided.js` and `<routine>.js`, and reports:
 - `oneBased`: it says `1-based` (other than about the reference: "the
   reference's is 1-based" is fine);
 - `none`: a `none: -1` parameter whose description does not mention `-1`;
-- `pendingZero`: a scalar index the spec still marks `base: 1` whose
-  description calls it 0-based (and never 1-based): the spec or the code is
-  wrong (ticket 0173).
 
 The README's "Known divergence from the reference implementation" entry for
 these parameters is generated from the same fields (`bin/docs/extract.js`), so

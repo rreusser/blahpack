@@ -26,10 +26,10 @@
             stride length for `LD`.
 
         clstrt: integer
-            clstrt.
+            First index of the cluster (0-based).
 
         clend: integer
-            clend.
+            Last index of the cluster (0-based).
 
         w: Float64Array
             input array.
@@ -128,10 +128,10 @@
             starting index for `LD`.
 
         clstrt: integer
-            clstrt.
+            First index of the cluster (0-based).
 
         clend: integer
-            clend.
+            Last index of the cluster (0-based).
 
         w: Float64Array
             input array.

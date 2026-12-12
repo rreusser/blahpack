@@ -17,7 +17,7 @@ interface Routine {
 	/**
 	* Compute the square root of the i-th eigenvalue of a positive symmetric rank-one modification of a 2-by-2 diagonal matrix.
 	*
-	* @param i - `i`
+	* @param i - index of the eigenvalue to compute (0-based: 0 or 1)
 	* @param D - `D`
 	* @param strideD - stride of `D`
 	* @param Z - `Z`
@@ -34,7 +34,7 @@ interface Routine {
 	/**
 	* Compute the square root of the i-th eigenvalue of a positive symmetric rank-one modification of a 2-by-2 diagonal matrix using alternative indexing semantics.
 	*
-	* @param i - `i`
+	* @param i - index of the eigenvalue to compute (0-based: 0 or 1)
 	* @param d - `d`
 	* @param strideD - stride of `D`
 	* @param offsetD - starting index for `D`

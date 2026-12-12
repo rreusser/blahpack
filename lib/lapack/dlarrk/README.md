@@ -23,7 +23,7 @@ dlarrk( N, iw, gl, gu, d, strideD, E2, strideE2, pivmin, reltol, w, werr ) → i
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Number of columns |
-| `iw` | `integer` | The index of the eigenvalues to be returned. |
+| `iw` | `integer` | The index of the eigenvalue to be returned (0-based) |
 | `gl` | `number` | An upper and a lower bound on the eigenvalue. |
 | `gu` | `number` | An upper and a lower bound on the eigenvalue. |
 | `d` | `Float64Array`<br><sub>length N</sub> | Input array |
@@ -74,7 +74,7 @@ dlarrk.strided(
 | Parameter | Type | Description |
 |---|---|---|
 | `N` | `NonNegativeInteger` | Order of the matrix |
-| `iw` | `integer` | 1-based index of the eigenvalue to compute |
+| `iw` | `integer` | 0-based index of the eigenvalue to compute |
 | `gl` | `number` | Lower bound of the initial interval |
 | `gu` | `number` | Upper bound of the initial interval |
 | `D` | `Float64Array`<br><sub>length N</sub> | Diagonal elements (length `N`) |
@@ -120,7 +120,7 @@ for `null`.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `iw` | `integer` | The index of the eigenvalues to be returned. |
+| `iw` | `integer` | The index of the eigenvalue to be returned (0-based) |
 | `gl` | `number` | An upper and a lower bound on the eigenvalue. |
 | `gu` | `number` | An upper and a lower bound on the eigenvalue. |
 | `d` | `float64ndarray`<br><sub>length N</sub> | Input array |
@@ -165,9 +165,12 @@ The reference documents `INFO` as:
 ## Notes
 
 -   `dlarrk()` corresponds to the reference LAPACK routine [`DLARRK`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarrk.f).
--   **1-based index argument.** `iw` is 1-based, as in the reference, unlike the library's other indices (CONVENTIONS S12). A future release will make it 0-based.
 -   `dlarrk` is a helper routine used internally by `dlarrd` to refine individual eigenvalues via bisection on the Sturm count of a symmetric tridiagonal matrix.
 -   The eigenvalue is refined within the interval `[gl, gu]`, which is widened slightly to ensure the target eigenvalue is bracketed.
+
+### Known divergence from the reference implementation
+
+-   **0-based indices** (CONVENTIONS S12). `iw` is 0-based where the reference's is 1-based. The reference notes for each argument use the reference's 1-based indices.
 
 </section>
 
@@ -188,13 +191,13 @@ const e2 = new Float64Array( [ 1.0, 1.0 ] );
 const w = new Float64Array( 1 );
 const werr = new Float64Array( 1 );
 
-let info = dlarrk( 3, 1, 0.0, 4.0, d, 1, e2, 1, 1.0e-18, 1.0e-12, w, werr );
+let info = dlarrk( 3, 0, 0.0, 4.0, d, 1, e2, 1, 1.0e-18, 1.0e-12, w, werr );
 console.log( 'First eigenvalue: %d (error: %d, info: %d)', w[ 0 ], werr[ 0 ], info ); // eslint-disable-line no-console
 
-info = dlarrk( 3, 2, 0.0, 4.0, d, 1, e2, 1, 1.0e-18, 1.0e-12, w, werr );
+info = dlarrk( 3, 1, 0.0, 4.0, d, 1, e2, 1, 1.0e-18, 1.0e-12, w, werr );
 console.log( 'Second eigenvalue: %d (error: %d, info: %d)', w[ 0 ], werr[ 0 ], info ); // eslint-disable-line no-console
 
-info = dlarrk( 3, 3, 0.0, 4.0, d, 1, e2, 1, 1.0e-18, 1.0e-12, w, werr );
+info = dlarrk( 3, 2, 0.0, 4.0, d, 1, e2, 1, 1.0e-18, 1.0e-12, w, werr );
 console.log( 'Third eigenvalue: %d (error: %d, info: %d)', w[ 0 ], werr[ 0 ], info ); // eslint-disable-line no-console
 ```
 

@@ -34,6 +34,14 @@
 *     in its declared range, and so must each entry it writes to a `base: 0`
 *     index array (`ARRAY_RANGES`), apart from the spec's `none` and `~p`
 *     values: a routine that returns 1-based positions returns N for the last.
+*     ARPACK's IPNTR has one range per entry (the fixed WORKL layout).
+* 7.  Inputs: each entry a recorded call passes in a `base: 0` index array
+*     must lie in its declared range (tests that pass the reference's 1-based
+*     values pass N somewhere). Pivot arrays (IPIV, JPIV) are also probed as
+*     in steps 3-4, every entry moved at once (a `~p` block entry stays one):
+*     to each end of the range, and through base.js to one past the end.
+* 8.  The recorded call itself, relocated, must stay inside its storage: one
+*     that does not ignores an offset or a stride (dgerfs's WORK).
 *
 * A probe value need not make sense for the problem (ILO = 0 on a matrix
 * balanced for ILO = 2); the routine only has to stay inside the storage,
@@ -168,7 +176,9 @@ const NOT_TIGHT = {
 // whose values are not bounded by the call's scalars (reported unchecked).
 // Default: 0..N-1.
 const ARRAY_RANGES = {
-	'IPIV': ( names ) => ( names.includes( 'M' ) ? [ '0', 'M - 1' ] : [ '0', 'N - 1' ] ),
+	'IPIV': ( names, routine ) => ( ( /laswp$/.test( routine ) ) ? null : ( names.includes( 'M' ) ? [ '0', 'M - 1' ] : [ '0', 'N - 1' ] ) ),
+	// dlaswp/zlaswp: IPIV names rows of A, whose row count is not an argument
+	// (N counts columns); the solvers that call them are probed.
 	// dlapmr/dlapmt restore K on exit: it is an input, which is not checked.
 	'K': null,
 	'INDEX': { 'dlamrg': [ '0', 'n1 + n2 - 1' ] },
@@ -179,8 +189,22 @@ const ARRAY_RANGES = {
 	'IDXQ': [ '0', 'nl + nr' ],
 	'PERM': { 'dlasd7': [ '0', 'nl + nr' ] },
 	'GIVCOL': { 'dlasd7': [ '0', 'nl + nr + sqre' ] },
-	// ARPACK: pointers into WORKD and WORKL, bounded by their lengths.
-	'IPNTR': null
+	// ARPACK: IPNTR(1:3) point to vectors of length N in WORKD; dsaupd and
+	// dseupd point into WORKL by the fixed layout of dsaupd.f:582-595 and
+	// dseupd.f:399-412 (LDH = NCV), so each of those entries has one value.
+	'IPNTR': {
+		'dgetv0': { 'entries': [ [ '0', 'N' ], [ '0', 'N' ] ] },
+		'dsaitr': { 'entries': [ [ '0', '2 * N' ], [ '0', '2 * N' ], [ '0', '2 * N' ] ] },
+		'dsaup2': { 'entries': [ [ '0', '2 * N' ], [ '0', '2 * N' ], [ '0', '2 * N' ] ] },
+		'dsaupd': { 'entries': [ [ '0', '2 * N' ], [ '0', '2 * N' ], [ '0', '2 * N' ], [ '( ncv * ncv ) + ( 7 * ncv )', '( ncv * ncv ) + ( 7 * ncv )' ], [ '0', '0' ], [ '2 * ncv', '2 * ncv' ], [ '3 * ncv', '3 * ncv' ], null, null, null, [ '( ncv * ncv ) + ( 4 * ncv )', '( ncv * ncv ) + ( 4 * ncv )' ] ] },
+		'dseupd': { 'entries': [ null, null, null, [ '( ncv * ncv ) + ( 8 * ncv )', '( ncv * ncv ) + ( 8 * ncv )' ], null, null, null, [ '4 * ncv', '4 * ncv' ], [ '5 * ncv', '5 * ncv' ], [ '6 * ncv', '6 * ncv' ] ] }
+	},
+	// dlaeda: pointers into Q, PERM and GIVCOL, where one past the last block
+	// is valid and the length of the array pointed into (N lg N) is not an
+	// argument, so no range tells a 0-based pointer from a 1-based one.
+	'QPTR': null,
+	'PRMPTR': null,
+	'GIVPTR': null
 };
 
 // Arrays of which only the first `m` entries (the output count) are output;
@@ -199,7 +223,7 @@ const COUNTED = /^(IBLOCK|INDEXW|IFAIL)$/;
 function arrayRangeOf( routine, p, names ) {
 	let r = Object.prototype.hasOwnProperty.call( ARRAY_RANGES, p.fortran ) ? ARRAY_RANGES[ p.fortran ] : void 0;
 	if ( typeof r === 'function' ) {
-		r = r( names );
+		r = r( names, routine );
 	}
 	if ( r && !Array.isArray( r ) ) {
 		r = r[ routine ];
@@ -225,11 +249,20 @@ function checkArrays( arrays, before, after, names, routine, pos, checked ) {
 		if ( !r || !isIntArray( x ) ) {
 			continue;
 		}
-		const lo = evalRange( r[ 0 ], names, before );
-		const hi = evalRange( r[ 1 ], names, before );
-		if ( lo === null || hi === null || hi < lo ) {
-			continue;
-		}
+		// The range of entry j: one for the array, or one per entry (IPNTR).
+		const rangeAt = ( j ) => {
+			let e = r;
+			if ( r.entries ) {
+				const k = ( j - before[ i + 2 ] ) / before[ i + 1 ];
+				e = ( Number.isInteger( k ) && k >= 0 ) ? r.entries[ k ] : null;
+				if ( !e ) {
+					return null;
+				}
+			}
+			const a = evalRange( e[ 0 ], names, before );
+			const b = evalRange( e[ 1 ], names, before );
+			return ( a === null || b === null || b < a ) ? null : [ a, b ];
+		};
 		// The positions that hold output: the first `m` entries of a counted
 		// array, else every entry the call changed.
 		let at = null;
@@ -245,11 +278,149 @@ function checkArrays( arrays, before, after, names, routine, pos, checked ) {
 			if ( ( at && !at.has( j ) ) || v === x0[ j ] ) {
 				continue;
 			}
+			const lh = rangeAt( j );
+			if ( !lh ) {
+				continue;
+			}
+			const lo = lh[ 0 ];
+			const hi = lh[ 1 ];
 			checked.add( p.name );
 			if ( v === p.none || ( v >= lo && v <= hi ) || ( p.blocks && v < 0 && ~v >= lo && ~v <= hi ) ) {
 				continue;
 			}
 			out.push( p.name + '[' + j + '] = ' + v + ', outside its declared range [' + lo + ', ' + hi + ']' + ( ( p.none === void 0 ) ? '' : ' (or ' + p.none + ')' ) );
+			break;
+		}
+	}
+	return out;
+}
+
+// Pivot arrays: each entry names a row or column on its own, so every entry
+// can be moved to either end of the range (a block entry `~p` stays a block
+// entry). Other input index arrays (ISPLIT, IBLOCK, dlaeda's pointers) are
+// structured: only their recorded values are checked.
+const PIVOTS = /^(IPIV|JPIV)$/;
+
+// Routines that apply IPIV only to a vector in WORK (2N or 3N long) or pass
+// it to a solver with WORK as the right-hand side: a pivot one past the range
+// stays in WORK. Their solvers (dgetrs, dsytrs, ...) are probed on their own.
+[ 'gbcon', 'gbrfs', 'gerfs', 'spcon', 'sprfs', 'sycon', 'sycon_3', 'sycon_rook', 'syrfs', 'la_gbrcond', 'la_gercond', 'la_syrcond' ].forEach( ( r ) => {
+	NOT_TIGHT[ 'd' + r ] = { 'IPIV:above': 'IPIV permutes a vector in WORK, which is longer than N' };
+});
+[ 'gbcon', 'gbrfs', 'gerfs', 'hecon', 'hecon_3', 'hecon_rook', 'herfs', 'hpcon', 'hprfs', 'spcon', 'sprfs', 'sycon', 'sycon_3', 'sycon_rook', 'syrfs', 'la_gbrcond_c', 'la_gbrcond_x', 'la_gercond_c', 'la_gercond_x', 'la_hercond_c', 'la_hercond_x', 'la_syrcond_c', 'la_syrcond_x' ].forEach( ( r ) => {
+	NOT_TIGHT[ 'z' + r ] = { 'IPIV:above': 'IPIV permutes a vector in WORK, which is longer than N' };
+});
+
+// dla_syrpvgrw and its complex twins read WORK(N+KP): one past the range is
+// just past the end of WORK (2N long), where the probe puts no poison (a
+// workspace is padded before only, CONVENTIONS W6).
+[ 'dla_syrpvgrw', 'zla_herpvgrw', 'zla_syrpvgrw' ].forEach( ( r ) => {
+	NOT_TIGHT[ r ] = { 'IPIV:above': 'WORK(N+KP) with KP one past the range is just past the end of WORK, where a workspace has no poison' };
+});
+
+// Pivot arrays whose entries are not free row numbers, with the reason: their
+// recorded values are checked, but no entry is moved to an end of the range.
+const STRUCTURED = {};
+[ 'gttrs', 'gtts2', 'gtcon', 'gtrfs' ].forEach( ( r ) => {
+	const why = 'a tridiagonal IPIV(I) is I or I+1 (B(I+1-IP+I) is read with one right-hand side), not any row';
+	STRUCTURED[ 'd' + r ] = why;
+	STRUCTURED[ 'z' + r ] = why;
+});
+
+// Input index arrays of which the routine reads fewer entries than their
+// dimension: the count, an expression in the call's scalars or a function of
+// the call (`at( name, k )` reads entry k of an array argument).
+const PASSED_COUNT = {
+	'IBLOCK': 'M',
+	'INDEXW': 'M',
+	// One entry per block: NSPLIT where it is an argument, else the last
+	// eigenvalue's block number + 1.
+	'ISPLIT': ( names, args, at ) => ( names.includes( 'nsplit' ) ? args[ names.indexOf( 'nsplit' ) ] : ( ( names.includes( 'IBLOCK' ) && names.includes( 'M' ) && args[ names.indexOf( 'M' ) ] > 0 ) ? at( 'IBLOCK', args[ names.indexOf( 'M' ) ] - 1 ) + 1 : null ) )
+};
+
+// Entries a routine never reads, by routine: the entry number (0-based) as an
+// expression in the call's scalars.
+const PASSED_SKIP = {
+	// dlagts reads IN(1..N-1), the interchange flags; IN(N) is dlagtf's output.
+	'dlagts': { 'IN': 'N - 1' },
+	// IDXQ(NL+1) is overwritten before it is read (dlasd7.f:365).
+	'dlasd7': { 'IDXQ': 'nl' }
+};
+
+/**
+* Returns the strided positions of the entries of input index array `p` in a
+* call: `dims[0]` entries (all from the offset when it cannot be evaluated),
+* or the count `PASSED_COUNT` gives, less those `PASSED_SKIP` names.
+*
+* @private
+*/
+function entriesOf( p, args, names, i, routine ) {
+	const x = args[ i ];
+	const stride = args[ i + 1 ];
+	const offset = args[ i + 2 ];
+	if ( !isIntArray( x ) || typeof stride !== 'number' || typeof offset !== 'number' ) {
+		return [];
+	}
+	const at = ( name, k ) => {
+		const a = names.indexOf( name );
+		return args[ a ][ args[ a + 2 ] + ( k * args[ a + 1 ] ) ];
+	};
+	const c = PASSED_COUNT[ p.fortran ];
+	let n = null;
+	if ( typeof c === 'function' ) {
+		n = c( names, args, at );
+	} else if ( typeof c === 'string' && names.includes( c ) ) {
+		n = evalRange( c, names, args );
+	}
+	const sk = PASSED_SKIP[ routine ] && PASSED_SKIP[ routine ][ p.name ];
+	const skipK = sk ? evalRange( sk, names, args ) : null;
+	if ( n === null && p.dims && p.dims.length === 1 ) {
+		n = evalRange( p.dims[ 0 ], names, args );
+	}
+	if ( typeof n !== 'number' || !( n >= 0 ) ) {
+		n = ( stride > 0 ) ? Math.floor( ( x.length - offset - 1 ) / stride ) + 1 : 0;
+	}
+	const out = [];
+	for ( let k = 0; k < n; k++ ) {
+		const j = offset + ( k * stride );
+		if ( j < 0 || j >= x.length ) {
+			break;
+		}
+		if ( k !== skipK ) {
+			out.push( j );
+		}
+	}
+	return out;
+}
+
+/**
+* Checks the values a recorded call passes in each input index array: tests
+* that pass the reference's 1-based values pass N somewhere (the last pivot,
+* the end of the last block).
+*
+* @private
+*/
+function checkInputs( inArrays, args, names, routine, pos, checked ) {
+	const out = [];
+	for ( const p of inArrays ) {
+		const r = arrayRangeOf( routine, p, names );
+		if ( !r ) {
+			continue;
+		}
+		const lo = evalRange( r[ 0 ], names, args );
+		const hi = evalRange( r[ 1 ], names, args );
+		if ( lo === null || hi === null || hi < lo ) {
+			continue;
+		}
+		const i = pos[ p.name ];
+		const x = args[ i ];
+		for ( const j of entriesOf( p, args, names, i, routine ) ) {
+			const v = x[ j ];
+			checked.add( p.name );
+			if ( v === p.none || ( v >= lo && v <= hi ) || ( p.blocks && v < 0 && ~v >= lo && ~v <= hi ) ) {
+				continue;
+			}
+			out.push( p.name + '[' + j + '] = ' + v + ' passed in, outside its declared range [' + lo + ', ' + hi + ']' + ( ( p.none === void 0 ) ? '' : ' (or ' + p.none + ')' ) );
 			break;
 		}
 	}
@@ -809,9 +980,11 @@ async function probeModule( dir, options ) {
 	const spec = specLib.load( routine );
 	const idx = ( spec && Array.isArray( spec.params ) ) ? spec.params.filter( ( p ) => p.index ) : [];
 	const arrays = ( spec && Array.isArray( spec.params ) ) ? spec.params.filter( ( p ) => p.base === 0 && p.dims && p.dtype === 'int32' && ( p.intent === 'out' || p.intent === 'inout' ) ) : [];
+	const inArrays = ( spec && Array.isArray( spec.params ) ) ? spec.params.filter( ( p ) => p.base === 0 && p.dims && p.dtype === 'int32' && p.intent === 'in' ) : [];
 	report.indices = idx.map( ( p ) => p.name );
 	report.arrays = arrays.map( ( p ) => p.name );
-	if ( !idx.length && !arrays.length ) {
+	report.inArrays = inArrays.map( ( p ) => p.name );
+	if ( !idx.length && !arrays.length && !inArrays.length ) {
 		return report;
 	}
 	const file = path.join( dir, 'lib', 'strided.js' );
@@ -829,7 +1002,7 @@ async function probeModule( dir, options ) {
 		return report;
 	}
 	const pos = {};
-	idx.concat( arrays ).forEach( ( p ) => {
+	idx.concat( arrays, inArrays ).forEach( ( p ) => {
 		pos[ p.name ] = names.indexOf( p.name );
 		if ( pos[ p.name ] < 0 ) {
 			report.error = 'index `' + p.name + '` is not a strided.js argument';
@@ -838,6 +1011,8 @@ async function probeModule( dir, options ) {
 	if ( report.error ) {
 		return report;
 	}
+	const pivots = inArrays.filter( ( p ) => PIVOTS.test( p.fortran ) && !STRUCTURED[ routine ] );
+	const inChecked = new Set();
 	const inputs = idx.filter( ( p ) => ( p.intent === 'in' || p.intent === 'inout' ) && !( EXEMPT[ routine ] && EXEMPT[ routine ][ p.name ] ) );
 	const outputs = idx.filter( ( p ) => p.intent === 'out' || p.intent === 'inout' );
 	inputs.forEach( ( p ) => {
@@ -881,7 +1056,9 @@ async function probeModule( dir, options ) {
 				checkArrays( arrays, args0, after, names, routine, pos, arrChecked ).forEach( ( d ) => find( d.replace( /\[.*/, '' ), 'wrote ' + d, rec ) );
 			}
 		}
-		if ( !idx.length ) {
+		// Index arrays the call passes in: in their declared range.
+		checkInputs( inArrays, args0, names, routine, pos, inChecked ).forEach( ( d ) => find( d.replace( /\[.*/, '' ), d, rec ) );
+		if ( !idx.length && !pivots.length ) {
 			report.calls += 1;
 			continue;
 		}
@@ -901,10 +1078,58 @@ async function probeModule( dir, options ) {
 		}
 		const ms = Math.max( 1000, 20 * took );
 		if ( base !== null ) {
-			skip( ( base === 'timeout' ) ? 'recorded call did not return' : 'recorded call: ' + base.replace( /\[\d+\].*/, '' ) );
+			if ( /^(reads|writes) outside/.test( base ) ) {
+				// The test's own call, moved to an offset in poisoned storage:
+				// an offset or stride the routine ignores (dgerfs's WORK, ticket 0098).
+				find( '(recorded call)', 'the recorded call itself ' + base, rec );
+			} else {
+				skip( ( base === 'timeout' ) ? 'recorded call did not return' : 'recorded call: ' + base.replace( /\[\d+\].*/, '' ) );
+			}
 			continue;
 		}
 		report.calls += 1;
+		// Pivot arrays: every entry at either end of the range must keep the
+		// call inside its storage, and one past the upper end must leave it
+		// (on at least one call).
+		for ( const p of pivots ) {
+			const r = arrayRangeOf( routine, p, names );
+			const i = pos[ p.name ];
+			const at = entriesOf( p, args0, names, i, routine );
+			const lo = r ? evalRange( r[ 0 ], names, args0 ) : null;
+			const hi = r ? evalRange( r[ 1 ], names, args0 ) : null;
+			if ( lo === null || hi === null || hi < lo || !at.length ) {
+				continue;
+			}
+			const setTo = ( t ) => ( args ) => {
+				for ( const j of at ) {
+					args[ i ][ j ] = ( p.blocks && args[ i ][ j ] < 0 ) ? ~t : t;
+				}
+			};
+			for ( const t of new Set( [ lo, hi ] ) ) {
+				const res = probe( nd, rec, groups, names, setTo( t ), ms );
+				report.probes += 1;
+				if ( res === 'timeout' ) {
+					skip( p.name + ' = ' + t + ': did not return' );
+					continue;
+				}
+				probed.add( p.name + ( ( t === lo ) ? ':lo' : ':hi' ) );
+				if ( t === hi ) {
+					probed.add( p.name + ':hi' );
+				}
+				if ( res !== null ) {
+					find( p.name, 'every entry of ' + p.name + ' = ' + t + ' (declared range [' + lo + ', ' + hi + ']): ' + res, rec );
+				}
+			}
+			if ( !( NOT_TIGHT[ routine ] && NOT_TIGHT[ routine ][ p.name + ':above' ] ) ) {
+				const res = probe( baseFn, rec, groups, names, setTo( hi + 1 ), ms );
+				report.probes += 1;
+				if ( res === null ) {
+					inside.add( p.name + ':above' );
+				} else if ( res !== 'timeout' ) {
+					outside.add( p.name + ':above' );
+				}
+			}
+		}
 		// Outputs: in the declared range after the call.
 		if ( outputs.length ) {
 			const run = runPoisoned( nd, rec, groups, FILL[ 1 ], null, ms );
@@ -1026,6 +1251,25 @@ async function probeModule( dir, options ) {
 			}
 		});
 	}
+	pivots.forEach( ( p ) => {
+		if ( inside.has( p.name + ':above' ) && !outside.has( p.name + ':above' ) ) {
+			report.findings.push( { 'param': p.name, 'detail': 'every entry of ' + p.name + ' just above its declared range stays inside the storage on every probed call: the routine reads it with another base than the spec\'s (0), or the range in test/harness/index-probe.js is wrong' } );
+		}
+		if ( arrayRangeOf( routine, p, names ) ) {
+			[ 'lo', 'hi' ].forEach( ( end ) => {
+				if ( !probed.has( p.name + ':' + end ) ) {
+					report.unprobed.push( p.name + ':' + end );
+				}
+			});
+		}
+	});
+	inArrays.forEach( ( p ) => {
+		if ( !arrayRangeOf( routine, p, names ) ) {
+			report.unchecked = ( report.unchecked || [] ).concat( p.name );
+		} else if ( !inChecked.has( p.name ) ) {
+			report.unprobed.push( p.name + ':passed' );
+		}
+	});
 	arrays.forEach( ( p ) => {
 		if ( !arrayRangeOf( routine, p, names ) ) {
 			report.unchecked = ( report.unchecked || [] ).concat( p.name );

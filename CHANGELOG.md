@@ -166,6 +166,11 @@ an entry: [docs/changelog.md](docs/changelog.md).
 
 ### Fixed
 
+- `dgerfs`: with a nonzero `offsetWork`, solved the refinement and error-bound
+  systems in `WORK[N..2N-1]` instead of `WORK[offsetWork+N..]`, so the
+  refined `X` came out wrong (worse than the input), `FERR` and `BERR` were
+  wrong, and `WORK[N..2N-1]` was overwritten even where it lies before the
+  workspace.
 - `dstevr`, `dsyevr`, `zheevr`: with vectors and all eigenvalues wanted
   (`range = 'all'`, or `'index'` with `il = 1` and `iu = N`), computed the
   eigenvectors by bisection and inverse iteration where the reference uses

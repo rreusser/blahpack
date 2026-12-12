@@ -87,7 +87,7 @@ bin/lint-fix.sh <module-path>   # Auto-fix (codemods + eslint + test verify)
 bin/lint.sh lib/<path>/base.js  # Lint a single file
 bin/lint.sh lib/<path>/test/    # Lint a module's tests (test rule set: parse, no-undef,
                                 #   no-unused-vars, no-nan-blind-comparison, ...)
-node bin/wrapper-replay.mjs --all     # Per-module corpus checks (also coverage.mjs,
+node bin/wrapper-replay.mjs --all     # Per-module corpus checks (also coverage.mjs, index-probe.mjs,
                                       #   workspace-guard.mjs, break-mutants.mjs): results
                                       #   are cached in .cache/checks/ per module, keyed on
                                       #   every input; reruns redo only what changed.

@@ -28,5 +28,6 @@ these parameters is generated from the same fields (`bin/docs/extract.js`), so
 the published docs and the JSDoc say the same thing.
 
 What it does not check: that the code actually stores 0-based values. That is
-each module's tests (they compare with the reference fixture minus 1) and, for
-pivots, `harness:reconstruction`.
+`bin/index-probe.mjs` (scalar indices, and the entries a routine writes to a
+`base: 0` array), each module's tests (they compare with the reference fixture
+minus 1) and, for pivots, `harness:reconstruction`.

@@ -15,15 +15,15 @@
 *     use through the JSONL. Informational: the file is redundant.
 *
 * Usage:
-*   node bin/fixture-use.mjs <routine> [...] [--check] [--json] [--verbose] [--update-baseline]
+*   node bin/fixture-use.mjs <routine> [...] [--check] [--json] [--verbose]
 *   node bin/fixture-use.mjs --all [--check] [--json]
 *   node bin/fixture-use.mjs --changed [--base <ref>] [--check] [--json]
 *
 * Results are cached per module (bin/lib/corpus.mjs; `--no-cache`, `--jobs <n>`).
 *
 * `--check` exits 1 when a module's tests fail, or it has an unused case or
-* file that the baseline (test/fixture-use.baseline.json) does not list, or
-* the baseline lists one that is now used (delete it from the baseline).
+* file. CI runs it on the modules a PR changes; the modules nothing has
+* changed since are the backlog of ticket 0048 (`--all` lists them).
 */
 
 import fs from 'node:fs';
@@ -130,15 +130,9 @@ function fixtureUse( dir ) {
 	return report;
 }
 
-const BASELINE = path.join( ROOT, 'test', 'fixture-use.baseline.json' );
-
 // A module's unused entries: JSONL case names, and `fixtures/<file>` paths.
 function entries( r ) {
 	return r.unusedCases.concat( r.unused.map( ( f ) => 'fixtures/' + f ) );
-}
-
-function readBaseline() {
-	return fs.existsSync( BASELINE ) ? JSON.parse( fs.readFileSync( BASELINE, 'utf8' ) ) : {};
 }
 
 async function main() {
@@ -149,30 +143,7 @@ async function main() {
 		process.exit( 2 );
 	}
 	const results = ( await runCorpus( { 'tool': 'fixture-use', 'entry': ENTRY, 'extraFiles': [ RECORDER ], 'env': [], 'routines': routines, 'argv': argv } ) ).map( ( r ) => Object.assign( { 'duplicate': [], 'unused': [], 'unusedCases': [], 'fixtures': 0, 'loaded': 0 }, r ) );
-	const baseline = readBaseline();
-	if ( flag( '--update-baseline' ) ) {
-		for ( const r of results ) {
-			const e = entries( r );
-			if ( e.length && !r.error ) {
-				baseline[ r.routine ] = e.sort();
-			} else if ( !r.error ) {
-				delete baseline[ r.routine ];
-			}
-		}
-		const sorted = {};
-		Object.keys( baseline ).sort().forEach( ( k ) => { sorted[ k ] = baseline[ k ]; } );
-		fs.writeFileSync( BASELINE, JSON.stringify( sorted, null, '\t' ) + '\n' );
-	}
-	const failures = [];
-	for ( const r of results ) {
-		const known = new Set( baseline[ r.routine ] || [] );
-		const e = entries( r );
-		r.fresh = e.filter( ( x ) => !known.has( x ) );
-		r.stale = r.error ? [] : [ ...known ].filter( ( x ) => !e.includes( x ) );
-		if ( r.error || r.fresh.length || r.stale.length ) {
-			failures.push( r );
-		}
-	}
+	const failures = results.filter( ( r ) => r.error || entries( r ).length );
 	if ( flag( '--json' ) ) {
 		console.log( JSON.stringify( results, null, 1 ) );
 	} else {
@@ -180,18 +151,15 @@ async function main() {
 			if ( r.error ) {
 				console.log( 'ERROR      ' + r.routine + ': ' + r.error );
 			}
-			if ( r.fresh.length ) {
-				console.log( 'UNUSED     ' + r.routine + ': ' + r.fresh.join( ', ' ) );
-			}
-			if ( r.stale.length ) {
-				console.log( 'STALE      ' + r.routine + ': now used, delete from test/fixture-use.baseline.json: ' + r.stale.join( ', ' ) );
+			if ( entries( r ).length ) {
+				console.log( 'UNUSED     ' + r.routine + ': ' + entries( r ).join( ', ' ) );
 			}
 			if ( flag( '--verbose' ) && r.duplicate.length ) {
 				console.log( 'DUPLICATE  ' + r.routine + ': ' + r.duplicate.join( ', ' ) + ' (copies of cases the tests read from ' + r.routine + '.jsonl)' );
 			}
 		});
 		const sum = ( k ) => results.reduce( ( s, r ) => s + r[ k ].length, 0 );
-		console.log( '\n' + results.length + ' modules: ' + ( sum( 'unusedCases' ) + sum( 'unused' ) ) + ' unused cases (' + results.reduce( ( s, r ) => s + ( baseline[ r.routine ] || [] ).length, 0 ) + ' in the baseline), ' + sum( 'duplicate' ) + ' duplicate files; ' + failures.length + ' modules failing' );
+		console.log( '\n' + results.length + ' modules: ' + ( sum( 'unusedCases' ) + sum( 'unused' ) ) + ' unused cases, ' + sum( 'duplicate' ) + ' duplicate files; ' + failures.length + ' modules failing' );
 	}
 	if ( flag( '--check' ) && failures.length ) {
 		process.exit( 1 );

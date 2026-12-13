@@ -16,6 +16,7 @@ opened: 2026-12-12
 - `test_zgeevx.f90`: the same pattern. Found while adding fixture tests for ticket 0048 (2026-12-12): the n2_* and n3_scale_vr lines' VR/VL arrays hold values from outside the N×N block, including denormals. Their tests check eigenvector properties instead, so nothing fails.
 - `test_zheev.f90:111-112`: N = 3 with LDA = NMAX, printed with `print_array('A', A_r, 2*N*N)`. The N = 4 cases are fine.
 - `test_zsytrs.f90` and `test_zsytrf.f90` print all NMAX rows of `B(NMAX, nrhs)` but never set the rows past N, so `x` holds uninitialized memory there (about 6.4e-314). Their tests (ticket 0048, 2026-12-12) compare rows 0..N-1 only, and the zsytrf one copies the padding in to check it is left untouched.
+- `test_dtrttf.f90` (the other direction): `roundtrip_N_L` declares `A(NMAX,NMAX)` with NMAX = 8 but passes LDA = N = 5, so DTRTTF reads the 8×8 storage as if it were 5-leading and ARF holds zeros where matrix values were intended. The routine's result on that memory is still valid, and the test (ticket 0048, 2026-12-13) rebuilds the same 64-element memory, but the case does not exercise the matrix it was written for.
 - `test_zgebal`, `test_ztrsna`, `test_zheevr` and `test_zhpev` also print `2*N*N` but were not checked against their leading dimensions.
 
 ## Reproduce
